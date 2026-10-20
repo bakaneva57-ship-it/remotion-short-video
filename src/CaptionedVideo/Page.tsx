@@ -8,9 +8,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { TheBoldFont } from "../load-font";
+import { CaptionFont } from "../load-font";
 
-const fontFamily = TheBoldFont;
+const fontFamily = CaptionFont;
 
 const container: React.CSSProperties = {
   justifyContent: "center",
@@ -33,6 +33,7 @@ export const Page: React.FC<{
 
   const fittedText = fitText({
     fontFamily,
+    fontWeight: 900,
     text: page.text,
     withinWidth: width * 0.9,
     textTransform: "uppercase",
@@ -46,13 +47,14 @@ export const Page: React.FC<{
         style={{
           fontSize,
           color: "white",
-          WebkitTextStroke: "20px black",
+          WebkitTextStroke: "16px black",
           paintOrder: "stroke",
           transform: makeTransform([
             scale(interpolate(enterProgress, [0, 1], [0.8, 1])),
             translateY(interpolate(enterProgress, [0, 1], [50, 0])),
           ]),
           fontFamily,
+          fontWeight: 900,
           textTransform: "uppercase",
         }}
       >

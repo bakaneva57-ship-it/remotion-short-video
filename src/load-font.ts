@@ -1,25 +1,12 @@
-import { continueRender, delayRender, staticFile } from "remotion";
+import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 
-export const TheBoldFont = `TheBoldFont`;
+const { fontFamily, waitUntilDone } = loadMontserrat("normal", {
+  weights: ["900"],
+  subsets: ["cyrillic", "latin"],
+});
 
-let loaded = false;
+export const CaptionFont = fontFamily;
 
 export const loadFont = async (): Promise<void> => {
-  if (loaded) {
-    return Promise.resolve();
-  }
-
-  const waitForFont = delayRender();
-
-  loaded = true;
-
-  const font = new FontFace(
-    TheBoldFont,
-    `url('${staticFile("theboldfont.ttf")}') format('truetype')`,
-  );
-
-  await font.load();
-  document.fonts.add(font);
-
-  continueRender(waitForFont);
+  await waitUntilDone();
 };
