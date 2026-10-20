@@ -6,6 +6,7 @@ import { FlowCard } from "../blocks/FlowCard";
 import { FramesCard } from "../blocks/FramesCard";
 import { KeywordCard } from "../blocks/KeywordCard";
 import { ResultsRow } from "../blocks/ResultsRow";
+import { PhotoCard } from "../blocks/PhotoCard";
 import { ScreenCard } from "../blocks/ScreenCard";
 import { SlidesCard } from "../blocks/SlidesCard";
 import { StatCard } from "../blocks/StatCard";
@@ -372,13 +373,23 @@ const keyword = (fromSec: number, toSec: number, word: string, hint?: string): S
   render: () => createElement(KeywordCard, { word, hint }),
 });
 
+const STOCK = "assets/stock";
+
+const photo = (fromSec: number, toSec: number, name: string, chip: string): Scene => ({
+  fromSec,
+  toSec,
+  render: () => createElement(PhotoCard, { image: `${STOCK}/${name}.jpg`, chip }),
+});
+
 // Между вставками оставляем паузу не короче 0,6 с, чтобы они не слипались.
 const sb8348: readonly Scene[] = [
-  keyword(2.5, 5.6, "вайб-кодинг", "мужской мир"),
+  photo(2.5, 5.6, "coding", "вайб-кодинг"),
+  photo(7.4, 10.0, "woman", "я тоже хочу"),
   site(10.6, 14.2, 2, "Сайт", "сделала вчера"),
   slides(14.9, 22.0, ["01", "02", "03", "04"], "carousel"),
-  keyword(28.4, 30.8, "результат?"),
-  keyword(31.6, 35.0, "сделаю или научу"),
+  photo(22.6, 25.4, "silhouette", "у мужчин круче"),
+  photo(28.4, 30.8, "growth", "результат?"),
+  photo(31.6, 35.0, "teaching", "научу"),
   keyword(36.2, 38.7, "описание ↓"),
 ];
 

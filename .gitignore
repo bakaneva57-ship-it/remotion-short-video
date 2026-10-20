@@ -17,3 +17,4 @@ inbox/*
 # Видео проекта не храним в git (большие, личные); шаблонное sample-video.mp4 остаётся
 public/*.mp4
 !public/sample-video.mp4
+data/stock-candidates.json
