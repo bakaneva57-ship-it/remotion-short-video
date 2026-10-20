@@ -9,3 +9,7 @@ whisper.cpp
 public/video.mp4
 temp
 .venv
+
+# Сюда сгружаются материалы от пользователя (сортирует Claude); содержимое не в git
+inbox/*
+!inbox/README.md
