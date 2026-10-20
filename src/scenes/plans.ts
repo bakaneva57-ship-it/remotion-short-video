@@ -36,6 +36,11 @@ export const PLAN_IDS = [
   "s8348",
   "s8349",
   "sb8348",
+  "sb8343",
+  "sb8344",
+  "sb8345",
+  "sb8347",
+  "sb8349",
 ] as const;
 
 export type PlanId = (typeof PLAN_IDS)[number];
@@ -393,6 +398,60 @@ const sb8348: readonly Scene[] = [
   keyword(36.2, 38.7, "описание ↓"),
 ];
 
+// Остальные ролики в новом формате (v2): те же приёмы, что в песочнице.
+const flow = (fromSec: number, toSec: number, title: string, items: readonly string[]): Scene => ({
+  fromSec,
+  toSec,
+  render: () => createElement(FlowCard, { title, items }),
+});
+
+const sb8343: readonly Scene[] = [
+  lowViews(2.2, 5.6),
+  versionsFlow(10.0, 14.0),
+  results(14.7, 17.9),
+  photo(18.5, 20.1, "confused", "в чём логика?"),
+  keyword(20.7, 23.0, "описание ↓"),
+];
+
+const sb8344: readonly Scene[] = [
+  photo(2.4, 4.0, "woman", "несколько дней"),
+  lowViews(4.6, 7.8),
+  versionsFlow(10.6, 14.6),
+  results(15.3, 18.6),
+  photo(19.2, 20.8, "confused", "как так?"),
+  keyword(21.4, 23.9, "описание ↓"),
+];
+
+const sb8345: readonly Scene[] = [
+  photo(0.4, 3.6, "tired", "устала"),
+  lowViews(4.4, 7.8),
+  versionsFlow(9.9, 13.6),
+  results(14.3, 17.3),
+  photo(18.0, 21.6, "algorithm", "алгоритм"),
+  keyword(22.3, 25.0, "описание ↓"),
+];
+
+const sb8347: readonly Scene[] = [
+  photo(0.4, 3.4, "woman", "хочу зарабатывать"),
+  photo(6.6, 11.4, "coins", "кинули на деньги"),
+  photo(12.0, 15.4, "coding", "вайб-кодинг"),
+  site(20.9, 29.1, 0, "Сайт", "сделала сама"),
+  slides(29.7, 37.5, ["01", "02", "03", "04"], "carousel"),
+  photo(38.1, 41.2, "growth", "заказы?"),
+  keyword(44.6, 47.2, "нужен сайт?"),
+  keyword(47.8, 50.1, "описание ↓"),
+];
+
+const sb8349: readonly Scene[] = [
+  photo(3.0, 6.4, "coding", "вайб-кодинг"),
+  site(9.8, 15.0, 4, "Сайт", "за пару дней"),
+  flow(15.6, 19.0, "Как опубликовала", ["Хостинг", "Домен", "Сайт онлайн"]),
+  photo(19.6, 23.0, "hope", "есть надежда?"),
+  slides(24.4, 29.6, ["01", "02", "03", "04"], "carousel"),
+  photo(30.2, 33.6, "silhouette", "есть ли место?"),
+  keyword(34.2, 37.5, "продолжать?"),
+];
+
 export const PLANS: Record<PlanId, readonly Scene[]> = {
   video1,
   video2,
@@ -403,4 +462,9 @@ export const PLANS: Record<PlanId, readonly Scene[]> = {
   s8348,
   s8349,
   sb8348,
+  sb8343,
+  sb8344,
+  sb8345,
+  sb8347,
+  sb8349,
 };

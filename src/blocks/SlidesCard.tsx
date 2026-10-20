@@ -98,7 +98,16 @@ const FanSlides: React.FC<{
 };
 
 const ENTER_FRAMES = 9;
-const LEAVE_FRAMES = 6;
+
+const slideBox: React.CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  borderRadius: 32,
+  overflow: "hidden",
+  border: "var(--img-border)",
+  boxShadow: "var(--shadow)",
+};
+const slideImage: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
 
 // Слайды по одному, листаются: слайд въезжает справа, предыдущий уходит. Ничего не накладывается.
 const CarouselSlides: React.FC<{
@@ -116,14 +125,6 @@ const CarouselSlides: React.FC<{
   const enter = interpolate(local, [0, ENTER_FRAMES], [0, 1], {
     extrapolateRight: "clamp",
   });
-  const leave =
-    index < slides.length - 1
-      ? interpolate(local, [slot - LEAVE_FRAMES, slot], [1, 0], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        })
-      : 1;
-
   return (
     <AbsoluteFill
       style={{
@@ -146,23 +147,22 @@ const CarouselSlides: React.FC<{
       >
         {chip}
       </div>
-      <div
-        style={{
-          width: 760,
-          height: 428,
-          flexShrink: 0,
-          borderRadius: 32,
-          overflow: "hidden",
-          border: "var(--img-border)",
-          boxShadow: "var(--shadow)",
-          opacity: Math.min(enter, leave),
-          transform: `translateX(${(1 - enter) * 140}px) scale(${0.96 + 0.04 * enter})`,
-        }}
-      >
-        <Img
-          src={staticFile(slides[index])}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
+      <div style={{ position: "relative", width: 760, height: 428, flexShrink: 0 }}>
+        {index > 0 && enter < 1 ? (
+          // Предыдущий слайд остаётся под новым, пока тот наезжает: пустого места между слайдами нет
+          <div style={slideBox}>
+            <Img src={staticFile(slides[index - 1])} style={slideImage} />
+          </div>
+        ) : null}
+        <div
+          style={{
+            ...slideBox,
+            opacity: index === 0 ? enter : 1,
+            transform: `translateX(${(1 - enter) * 140}px) scale(${0.96 + 0.04 * enter})`,
+          }}
+        >
+          <Img src={staticFile(slides[index])} style={slideImage} />
+        </div>
       </div>
       <div style={{ display: "flex", gap: 14, flexShrink: 0 }}>
         {slides.map((image, dot) => (

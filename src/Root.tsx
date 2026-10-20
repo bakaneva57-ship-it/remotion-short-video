@@ -104,10 +104,28 @@ const buildSandbox = (): React.ReactNode[] => [
   }),
 ];
 
+// Остальные ролики в новом формате: тема "Стикер", раскладка mix, оформление v2.
+const NEW_FORMAT: readonly { id: string; file: string; plan: PlanId }[] = [
+  { id: "New-8343", file: "s8343.mp4", plan: "sb8343" },
+  { id: "New-8344", file: "s8344.mp4", plan: "sb8344" },
+  { id: "New-8345", file: "s8345.mp4", plan: "sb8345" },
+  { id: "New-8347", file: "s8347.mp4", plan: "sb8347" },
+  { id: "New-8349", file: "s8349.mp4", plan: "sb8349" },
+];
+
+const buildNewFormat = (): React.ReactNode[] =>
+  NEW_FORMAT.map((video) =>
+    makeComposition(video.id, video.file, video.plan, "sticker", "mix", {
+      design: "v2",
+      subtitleFont: "Onest",
+    }),
+  );
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       {buildSandbox()}
+      <Folder name="New-format">{buildNewFormat()}</Folder>
       <Composition
         id="FontLab"
         component={FontLab}
