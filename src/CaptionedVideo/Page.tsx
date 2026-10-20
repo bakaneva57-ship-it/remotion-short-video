@@ -22,6 +22,8 @@ const container: React.CSSProperties = {
 
 const DESIRED_FONT_SIZE = 120;
 const HIGHLIGHT_COLOR = "#39E508";
+// -1% от размера шрифта, как "-1" в трекинге Figma
+const LETTER_SPACING = "-0.01em";
 
 export const Page: React.FC<{
   readonly enterProgress: number;
@@ -34,6 +36,7 @@ export const Page: React.FC<{
   const fittedText = fitText({
     fontFamily,
     fontWeight: 900,
+    letterSpacing: LETTER_SPACING,
     text: page.text,
     withinWidth: width * 0.9,
     textTransform: "uppercase",
@@ -55,6 +58,7 @@ export const Page: React.FC<{
           ]),
           fontFamily,
           fontWeight: 900,
+          letterSpacing: LETTER_SPACING,
           textTransform: "uppercase",
         }}
       >
