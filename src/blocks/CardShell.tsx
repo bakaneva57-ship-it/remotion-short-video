@@ -23,8 +23,9 @@ const BRACKETS: readonly { name: string; style: React.CSSProperties }[] = [
 // Использовать внутри <Sequence>: durationInFrames там равен длине сцены.
 export const CardShell: React.FC<{
   readonly title?: string;
+  readonly width?: number;
   readonly children: React.ReactNode;
-}> = ({ title, children }) => {
+}> = ({ title, width = 820, children }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -41,7 +42,7 @@ export const CardShell: React.FC<{
       <div
         style={{
           position: "relative",
-          width: 820,
+          width,
           padding: "56px 64px",
           borderRadius: 48,
           backgroundColor: COLORS.card,

@@ -27,7 +27,7 @@ export type SubtitleProp = {
 
 export const captionedVideoSchema = z.object({
   src: z.string(),
-  plan: z.enum(["video1", "video2"]),
+  plan: z.enum(["video1", "video2", "s8343", "s8344", "s8345"]),
 });
 
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<

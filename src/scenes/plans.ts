@@ -6,8 +6,10 @@ import { FlowCard } from "../blocks/FlowCard";
 import { FramesCard } from "../blocks/FramesCard";
 import { StatCard } from "../blocks/StatCard";
 import { StepCard } from "../blocks/StepCard";
+import { ResultsRow } from "../blocks/ResultsRow";
 import { TimerCard } from "../blocks/TimerCard";
 import { TitleCard } from "../blocks/TitleCard";
+import { ViewsCard } from "../blocks/ViewsCard";
 
 export type Scene = {
   readonly fromSec: number;
@@ -15,7 +17,7 @@ export type Scene = {
   readonly render: () => ReactNode;
 };
 
-export type PlanId = "video1" | "video2";
+export type PlanId = "video1" | "video2" | "s8343" | "s8344" | "s8345";
 
 // План сцен по расшифровке речи: что показываем сверху и когда.
 // Блоки короткие (2-4 секунды), чтобы картинка менялась в темпе речи.
@@ -184,4 +186,73 @@ const video2: readonly Scene[] = [
   },
 ];
 
-export const PLANS: Record<PlanId, readonly Scene[]> = { video1, video2 };
+// Ролики про просмотры: "не набрало" -> 5 версий в trial -> набрало.
+const SHOTS = "assets/screens/slezy";
+
+const lowViews = (): ReactNode =>
+  createElement(ViewsCard, {
+    image: `${SHOTS}/views-1392.jpg`,
+    chip: "Было",
+    views: "1 392",
+    caption: "просмотров за несколько дней",
+    tone: "bad",
+  });
+
+const versionsFlow = (): ReactNode =>
+  createElement(FlowCard, {
+    title: "Что я сделала",
+    items: ["Тот же ролик", "5 версий", "Trial Reels"],
+  });
+
+const results = (): ReactNode =>
+  createElement(ResultsRow, {
+    title: "Что получилось",
+    results: [
+      { image: `${SHOTS}/views-3470.jpg`, views: 3470 },
+      { image: `${SHOTS}/views-3462-a.jpg`, views: 3462 },
+      { image: `${SHOTS}/views-3462-b.jpg`, views: 3462 },
+      { image: `${SHOTS}/views-57k.jpg`, views: 57200 },
+    ],
+    winnerIndex: 3,
+  });
+
+const inDescription = (): ReactNode =>
+  createElement(TitleCard, { title: "Как я это сделала", subtitle: "в описании ↓" });
+
+const s8343: readonly Scene[] = [
+  { fromSec: 2.1, toSec: 6.9, render: lowViews },
+  { fromSec: 10.8, toSec: 14.9, render: versionsFlow },
+  { fromSec: 15.1, toSec: 19.6, render: results },
+  { fromSec: 20.2, toSec: 23.5, render: inDescription },
+];
+
+const s8344: readonly Scene[] = [
+  { fromSec: 4.4, toSec: 9.0, render: lowViews },
+  { fromSec: 11.0, toSec: 14.9, render: versionsFlow },
+  { fromSec: 15.4, toSec: 20.2, render: results },
+  { fromSec: 20.4, toSec: 24.0, render: inDescription },
+];
+
+const s8345: readonly Scene[] = [
+  { fromSec: 4.6, toSec: 8.8, render: lowViews },
+  { fromSec: 9.2, toSec: 14.4, render: versionsFlow },
+  { fromSec: 14.6, toSec: 17.9, render: results },
+  {
+    fromSec: 18.0,
+    toSec: 22.0,
+    render: () =>
+      createElement(TitleCard, {
+        title: "Дело не в роликах",
+        subtitle: "а в алгоритме",
+      }),
+  },
+  { fromSec: 22.4, toSec: 25.2, render: inDescription },
+];
+
+export const PLANS: Record<PlanId, readonly Scene[]> = {
+  video1,
+  video2,
+  s8343,
+  s8344,
+  s8345,
+};
