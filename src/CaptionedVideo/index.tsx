@@ -8,7 +8,6 @@ import {
   Easing,
   getStaticFiles,
   interpolate,
-  OffthreadVideo,
   Sequence,
   useCurrentFrame,
   useDelayRender,
@@ -16,8 +15,11 @@ import {
   watchStaticFile,
 } from "remotion";
 import { z } from "zod";
+import { getSegments, toCutTime, totalSec } from "../cuts";
 import { loadFont } from "../load-font";
-import { PLAN_IDS, PLANS } from "../scenes/plans";
+import { PLAN_IDS } from "../scenes/plans";
+import { PopLayer } from "../scenes/PopLayer";
+import { getSplitIntervals, getTimedScenes } from "../scenes/timeline";
 import { TopStage } from "../scenes/TopStage";
 import {
   FRAME,
@@ -28,6 +30,7 @@ import {
 } from "../tokens/layout";
 import { ThemeProvider } from "../tokens/theme";
 import { NoCaptionFile } from "./NoCaptionFile";
+import { SegmentVideo } from "./SegmentVideo";
 import SubtitlePage from "./SubtitlePage";
 
 export type SubtitleProp = {
@@ -41,8 +44,9 @@ export const captionedVideoSchema = z.object({
   // Оформление: dark (тёмная, HUD), sticker (по референсу "стиль"), glass (по "стиль 2")
   theme: z.enum(["dark", "sticker", "glass"]),
   // Раскладка: split (графика сверху, видео снизу), overlay (вставки поверх видео),
-  // intro (сначала лицо на весь экран, потом разрез)
-  layout: z.enum(["split", "overlay", "intro"]),
+  // intro (сначала лицо на весь экран, потом разрез),
+  // mix (лицо на весь экран, а на время вставок экран разрезается пополам)
+  layout: z.enum(["split", "overlay", "intro", "mix"]),
 });
 
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
@@ -50,10 +54,11 @@ export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
 > = async ({ props }) => {
   const fps = 30;
   const metadata = await getVideoMetadata(props.src);
+  const segments = getSegments(props.src, metadata.durationInSeconds);
 
   return {
     fps,
-    durationInFrames: Math.floor(metadata.durationInSeconds * fps),
+    durationInFrames: Math.floor(totalSec(segments) * fps),
   };
 };
 
@@ -76,6 +81,9 @@ const MIN_INTRO_SEC = 1.5;
 const MAX_INTRO_SEC = 3;
 const TRANSITION_FRAMES = 14;
 
+// Режим mix: за сколько секунд экран разрезается и склеивается обратно
+const MIX_RAMP_SEC = 0.25;
+
 export const CaptionedVideo: React.FC<{
   src: string;
   plan: z.infer<typeof captionedVideoSchema>["plan"];
@@ -85,7 +93,7 @@ export const CaptionedVideo: React.FC<{
   const [subtitles, setSubtitles] = useState<Caption[]>([]);
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
 
   const subtitlesFile = src
@@ -124,30 +132,66 @@ export const CaptionedVideo: React.FC<{
     };
   }, [fetchSubtitles, src, subtitlesFile]);
 
+  // Куски видео без пауз; субтитры и сцены сдвигаются на вырезанное время.
+  const segments = useMemo(
+    () => getSegments(src, durationInFrames / fps),
+    [src, durationInFrames, fps],
+  );
+
   const { pages } = useMemo(() => {
+    const shifted = (subtitles ?? []).map((caption) => ({
+      ...caption,
+      startMs: Math.round(toCutTime(segments, caption.startMs / 1000) * 1000),
+      endMs: Math.round(toCutTime(segments, caption.endMs / 1000) * 1000),
+      timestampMs:
+        caption.timestampMs === null
+          ? null
+          : Math.round(toCutTime(segments, caption.timestampMs / 1000) * 1000),
+    }));
+
     return createTikTokStyleCaptions({
       combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS,
-      captions: subtitles ?? [],
+      captions: shifted,
     });
-  }, [subtitles]);
+  }, [subtitles, segments]);
+
+  const timedScenes = useMemo(() => getTimedScenes(plan, segments), [plan, segments]);
+  const splitIntervals = useMemo(() => getSplitIntervals(timedScenes), [timedScenes]);
 
   // split: доля "разреза" 0..1 (0 = видео на весь экран, 1 = видео в нижней половине)
-  const firstSceneSec = PLANS[plan][0]?.fromSec ?? MAX_INTRO_SEC;
-  const introSec = Math.min(
-    MAX_INTRO_SEC,
-    Math.max(MIN_INTRO_SEC, firstSceneSec - 0.2),
-  );
+  const firstSplitSec = splitIntervals.length > 0 ? splitIntervals[0][0] : MAX_INTRO_SEC;
+  const introSec = Math.min(MAX_INTRO_SEC, Math.max(MIN_INTRO_SEC, firstSplitSec - 0.2));
   const introFrames = Math.round(introSec * fps);
-  const split =
-    layout === "split"
-      ? 1
-      : layout === "overlay"
-        ? 0
-        : interpolate(frame, [introFrames, introFrames + TRANSITION_FRAMES], [0, 1], {
+  const seconds = frame / fps;
+
+  let split = 0;
+  if (layout === "split") {
+    split = 1;
+  } else if (layout === "intro") {
+    split = interpolate(frame, [introFrames, introFrames + TRANSITION_FRAMES], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.inOut(Easing.cubic),
+    });
+  } else if (layout === "mix") {
+    for (const interval of splitIntervals) {
+      const from = interval[0];
+      const to = interval[1];
+      if (to - from > 2 * MIX_RAMP_SEC + 0.1) {
+        const value = interpolate(
+          seconds,
+          [from, from + MIX_RAMP_SEC, to - MIX_RAMP_SEC, to],
+          [0, 1, 1, 0],
+          {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: Easing.inOut(Easing.cubic),
-          });
+          },
+        );
+        split = Math.max(split, value);
+      }
+    }
+  }
 
   const videoTop = split * TOP_HEIGHT;
   const subtitleCenter = interpolate(
@@ -156,11 +200,13 @@ export const CaptionedVideo: React.FC<{
     [SUBTITLE_CENTER_OVERLAY, SUBTITLE_CENTER_SPLIT],
   );
   const subtitleBottom = FRAME.height - subtitleCenter - SUBTITLE_HEIGHT / 2;
+  const stickerY = interpolate(split, [0, 1], [230, 1100]);
 
   return (
     <ThemeProvider name={theme}>
       <TopStage
         plan={plan}
+        segments={segments}
         mode={layout === "overlay" ? "overlay" : "stage"}
         visible={split}
         minFromSec={layout === "intro" ? introSec : 0}
@@ -172,16 +218,23 @@ export const CaptionedVideo: React.FC<{
           overflow: "hidden",
         }}
       >
-        <OffthreadVideo
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "50% 30%",
-          }}
-          src={src}
-        />
+        {segments.map((segment, index) => (
+          <Sequence
+            key={index}
+            from={Math.round(segment.offset * fps)}
+            durationInFrames={Math.max(1, Math.round((segment.to - segment.from) * fps))}
+            layout="none"
+          >
+            <SegmentVideo
+              src={src}
+              startFrom={Math.round(segment.from * fps)}
+              index={index}
+              split={split}
+            />
+          </Sequence>
+        ))}
       </AbsoluteFill>
+      <PopLayer plan={plan} segments={segments} anchorY={stickerY} />
       {pages.map((page, index) => {
         const nextPage = pages[index + 1] ?? null;
         const subtitleStartFrame = (page.startMs / 1000) * fps;

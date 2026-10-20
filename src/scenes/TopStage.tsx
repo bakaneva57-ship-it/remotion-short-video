@@ -1,25 +1,29 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { CutSegment } from "../cuts";
 import { FRAME, TOP_HEIGHT } from "../tokens/layout";
-import { PLANS, PlanId } from "./plans";
+import { PlanId } from "./plans";
+import { getTimedScenes } from "./timeline";
 
-// mode "stage": верхняя половина кадра с фоном темы (раскладки split и intro).
+// mode "stage": верхняя половина кадра с фоном темы (раскладки split, intro, mix).
 // mode "overlay": карточки поверх видео, уменьшенные и прижатые к низу.
+// Наклейки (сцены "pop") сюда не попадают: их рисует PopLayer.
 export const TopStage: React.FC<{
   readonly plan: PlanId;
+  readonly segments: readonly CutSegment[];
   readonly mode: "stage" | "overlay";
   readonly visible: number;
   readonly minFromSec: number;
-}> = ({ plan, mode, visible, minFromSec }) => {
+}> = ({ plan, segments, mode, visible, minFromSec }) => {
   const { fps } = useVideoConfig();
 
-  const scenes = PLANS[plan]
-    .filter((scene) => scene.fromSec >= minFromSec)
+  const scenes = getTimedScenes(plan, segments)
+    .filter((scene) => scene.mode !== "pop" && scene.from >= minFromSec)
     .map((scene) => (
       <Sequence
         key={scene.fromSec}
-        from={Math.round(scene.fromSec * fps)}
-        durationInFrames={Math.round((scene.toSec - scene.fromSec) * fps)}
+        from={Math.round(scene.from * fps)}
+        durationInFrames={Math.round((scene.to - scene.from) * fps)}
       >
         {scene.render()}
       </Sequence>

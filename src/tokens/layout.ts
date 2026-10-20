@@ -1,6 +1,6 @@
 export const FRAME = { width: 1080, height: 1920 } as const;
 
-export type LayoutName = "split" | "overlay" | "intro";
+export type LayoutName = "split" | "overlay" | "intro" | "mix";
 
 // Верхняя половина: графика. Нижняя: видео с человеком.
 export const TOP_HEIGHT = 960;

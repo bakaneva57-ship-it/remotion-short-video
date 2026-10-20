@@ -5,13 +5,15 @@ import {
   captionedVideoSchema,
 } from "./CaptionedVideo";
 import { PlanId } from "./scenes/plans";
-import { ThemeName } from "./tokens/theme";
 import { LayoutName } from "./tokens/layout";
+import { ThemeName } from "./tokens/theme";
 
 // Each <Composition> is an entry in the sidebar!
 
-// Основные ролики: тёмная тема и разрез экрана (прежний вид, который понравился).
-const VIDEOS: readonly { id: string; file: string; plan: PlanId }[] = [
+type VideoEntry = { id: string; file: string; plan: PlanId };
+
+// Основные ролики: тёмная тема, раскладка "mix" (лицо на весь экран, на время вставок разрез).
+const VIDEOS: readonly VideoEntry[] = [
   { id: "CaptionedVideo", file: "video.mp4", plan: "video1" },
   { id: "CaptionedVideo2", file: "video2.mp4", plan: "video2" },
   { id: "Slezy-8343", file: "s8343.mp4", plan: "s8343" },
@@ -28,25 +30,48 @@ const EXPERIMENT_VIDEOS: readonly { key: string; file: string; plan: PlanId }[] 
   { key: "8348", file: "s8348.mp4", plan: "s8348" },
 ];
 const EXPERIMENT_THEMES: readonly ThemeName[] = ["sticker", "glass"];
-const EXPERIMENT_LAYOUTS: readonly LayoutName[] = ["split", "overlay", "intro"];
+const EXPERIMENT_LAYOUTS: readonly LayoutName[] = ["mix", "split", "overlay", "intro"];
+
+const makeComposition = (
+  id: string,
+  file: string,
+  plan: PlanId,
+  theme: ThemeName,
+  layout: LayoutName,
+): React.ReactNode => (
+  <Composition
+    key={id}
+    id={id}
+    component={CaptionedVideo}
+    calculateMetadata={calculateCaptionedVideoMetadata}
+    schema={captionedVideoSchema}
+    width={1080}
+    height={1920}
+    defaultProps={{ src: staticFile(file), plan, theme, layout }}
+  />
+);
+
+const buildMain = (): React.ReactNode[] =>
+  VIDEOS.map((video) => makeComposition(video.id, video.file, video.plan, "dark", "mix"));
+
+const buildClassic = (): React.ReactNode[] =>
+  VIDEOS.map((video) =>
+    makeComposition(`Classic-${video.id}`, video.file, video.plan, "dark", "split"),
+  );
 
 const buildExperiments = (): React.ReactNode[] => {
   const items: React.ReactNode[] = [];
   for (const video of EXPERIMENT_VIDEOS) {
     for (const theme of EXPERIMENT_THEMES) {
       for (const layout of EXPERIMENT_LAYOUTS) {
-        const id = `${video.key}-${theme}-${layout}`;
         items.push(
-          <Composition
-            key={id}
-            id={id}
-            component={CaptionedVideo}
-            calculateMetadata={calculateCaptionedVideoMetadata}
-            schema={captionedVideoSchema}
-            width={1080}
-            height={1920}
-            defaultProps={{ src: staticFile(video.file), plan: video.plan, theme, layout }}
-          />,
+          makeComposition(
+            `${video.key}-${theme}-${layout}`,
+            video.file,
+            video.plan,
+            theme,
+            layout,
+          ),
         );
       }
     }
@@ -55,28 +80,11 @@ const buildExperiments = (): React.ReactNode[] => {
 };
 
 export const RemotionRoot: React.FC = () => {
-  const experiments = buildExperiments();
-
   return (
     <>
-      {VIDEOS.map((video) => (
-        <Composition
-          key={video.id}
-          id={video.id}
-          component={CaptionedVideo}
-          calculateMetadata={calculateCaptionedVideoMetadata}
-          schema={captionedVideoSchema}
-          width={1080}
-          height={1920}
-          defaultProps={{
-            src: staticFile(video.file),
-            plan: video.plan,
-            theme: "dark" as const,
-            layout: "split" as const,
-          }}
-        />
-      ))}
-      <Folder name="Experiments-style">{experiments}</Folder>
+      {buildMain()}
+      <Folder name="Classic-split">{buildClassic()}</Folder>
+      <Folder name="Experiments-style">{buildExperiments()}</Folder>
     </>
   );
 };

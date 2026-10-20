@@ -9,14 +9,19 @@ import { ScreenCard } from "../blocks/ScreenCard";
 import { SlidesCard } from "../blocks/SlidesCard";
 import { StatCard } from "../blocks/StatCard";
 import { StepCard } from "../blocks/StepCard";
+import { StickerPop } from "../blocks/StickerPop";
 import { TimerCard } from "../blocks/TimerCard";
 import { TitleCard } from "../blocks/TitleCard";
 import { ViewsCard } from "../blocks/ViewsCard";
+import { VisualCard } from "../blocks/VisualCard";
 
+// fromSec/toSec: секунды в ИСХОДНОМ видео (до вырезания пауз), их пересчитывает timeline.ts.
+// mode "split": карточка в верхней половине (экран разрезан); "pop": наклейка поверх видео.
 export type Scene = {
   readonly fromSec: number;
   readonly toSec: number;
   readonly render: () => ReactNode;
+  readonly mode?: "split" | "pop";
 };
 
 export const PLAN_IDS = [
@@ -32,11 +37,35 @@ export const PLAN_IDS = [
 
 export type PlanId = (typeof PLAN_IDS)[number];
 
-// План сцен по расшифровке речи: что показываем сверху и когда.
-// Блоки короткие (2-4 секунды), чтобы картинка менялась в темпе речи.
+// План сцен по расшифровке речи: что показываем и когда.
+// Приоритет картинкам: крупные анимированные эмодзи, скриншоты, запись сайта, слайды.
+// Текст только короткий (1-3 слова).
 
 const title = (text: string, subtitle?: string) => (): ReactNode =>
   createElement(TitleCard, { title: text, subtitle });
+
+const visual = (
+  fromSec: number,
+  toSec: number,
+  emoji: string,
+  label?: string,
+): Scene => ({
+  fromSec,
+  toSec,
+  render: () => createElement(VisualCard, { emoji, label }),
+});
+
+const pop = (
+  fromSec: number,
+  toSec: number,
+  emoji: string,
+  side: "left" | "right",
+): Scene => ({
+  fromSec,
+  toSec,
+  mode: "pop",
+  render: () => createElement(StickerPop, { emoji, side }),
+});
 
 const video1: readonly Scene[] = [
   {
@@ -168,130 +197,164 @@ const video2: readonly Scene[] = [
 // Ролики про просмотры: "не набрало" -> 5 версий в trial -> набрало.
 const SHOTS = "assets/screens/slezy";
 
-const lowViews = (): ReactNode =>
-  createElement(ViewsCard, {
-    image: `${SHOTS}/views-1392.jpg`,
-    chip: "Было",
-    views: "1 392",
-    caption: "просмотров за несколько дней",
-    tone: "bad",
-  });
+const lowViews = (fromSec: number, toSec: number): Scene => ({
+  fromSec,
+  toSec,
+  render: () =>
+    createElement(ViewsCard, {
+      image: `${SHOTS}/views-1392.jpg`,
+      chip: "Было",
+      views: "1 392",
+      caption: "просмотров за несколько дней",
+      tone: "bad",
+    }),
+});
 
-const versionsFlow = (): ReactNode =>
-  createElement(FlowCard, {
-    title: "Что я сделала",
-    items: ["Тот же ролик", "5 версий", "Trial Reels"],
-  });
+const versionsFlow = (fromSec: number, toSec: number): Scene => ({
+  fromSec,
+  toSec,
+  render: () =>
+    createElement(FlowCard, {
+      title: "Что я сделала",
+      items: ["Тот же ролик", "5 версий", "Trial Reels"],
+    }),
+});
 
-const results = (): ReactNode =>
-  createElement(ResultsRow, {
-    title: "Что получилось",
-    results: [
-      { image: `${SHOTS}/views-3470.jpg`, views: 3470 },
-      { image: `${SHOTS}/views-3462-a.jpg`, views: 3462 },
-      { image: `${SHOTS}/views-3462-b.jpg`, views: 3462 },
-      { image: `${SHOTS}/views-57k.jpg`, views: 57200 },
-    ],
-    winnerIndex: 3,
-  });
+const results = (fromSec: number, toSec: number): Scene => ({
+  fromSec,
+  toSec,
+  render: () =>
+    createElement(ResultsRow, {
+      title: "Что получилось",
+      results: [
+        { image: `${SHOTS}/views-3470.jpg`, views: 3470 },
+        { image: `${SHOTS}/views-3462-a.jpg`, views: 3462 },
+        { image: `${SHOTS}/views-3462-b.jpg`, views: 3462 },
+        { image: `${SHOTS}/views-57k.jpg`, views: 57200 },
+      ],
+      winnerIndex: 3,
+    }),
+});
 
-const inDescription = title("Как я это сделала", "в описании ↓");
+const inDescription = (fromSec: number, toSec: number): Scene =>
+  visual(fromSec, toSec, "speech", "в описании ↓");
 
 const s8343: readonly Scene[] = [
-  { fromSec: 2.2, toSec: 5.4, render: lowViews },
-  { fromSec: 11.0, toSec: 14.0, render: versionsFlow },
-  { fromSec: 15.2, toSec: 18.7, render: results },
-  { fromSec: 20.2, toSec: 22.8, render: inDescription },
+  pop(0.3, 2.0, "think", "right"),
+  lowViews(2.2, 6.2),
+  pop(7.0, 8.7, "sad", "left"),
+  versionsFlow(10.0, 14.4),
+  results(14.8, 18.8),
+  pop(18.9, 20.1, "mind-blown", "right"),
+  inDescription(20.4, 23.4),
 ];
 
 const s8344: readonly Scene[] = [
-  { fromSec: 4.6, toSec: 7.8, render: lowViews },
-  { fromSec: 11.2, toSec: 14.2, render: versionsFlow },
-  { fromSec: 15.6, toSec: 19.2, render: results },
-  { fromSec: 20.6, toSec: 23.4, render: inDescription },
+  pop(0.3, 2.2, "think", "right"),
+  pop(2.4, 4.2, "laptop", "left"),
+  lowViews(4.6, 8.0),
+  pop(8.3, 10.0, "sad", "right"),
+  versionsFlow(10.6, 15.0),
+  results(15.5, 19.2),
+  pop(19.3, 21.0, "mind-blown", "left"),
+  inDescription(21.2, 24.0),
 ];
 
 const s8345: readonly Scene[] = [
-  { fromSec: 4.8, toSec: 7.9, render: lowViews },
-  { fromSec: 9.4, toSec: 12.9, render: versionsFlow },
-  { fromSec: 14.6, toSec: 17.6, render: results },
-  { fromSec: 18.4, toSec: 21.4, render: title("Дело не в роликах", "а в алгоритме") },
-  { fromSec: 22.6, toSec: 25.0, render: inDescription },
+  pop(0.3, 3.6, "sad", "right"),
+  lowViews(4.8, 8.2),
+  versionsFlow(9.9, 14.0),
+  results(14.5, 17.8),
+  pop(16.0, 17.6, "wow", "left"),
+  visual(18.0, 22.0, "robot", "алгоритм"),
+  inDescription(22.4, 25.2),
 ];
 
 // Ролики про сайт и презентацию.
 const SITE = "site-scroll.mp4";
 const SLIDES = `${SHOTS}/slide`;
 
-const site = (startFromSec: number, label: string, caption: string) => (): ReactNode =>
-  createElement(ScreenCard, {
-    video: SITE,
-    startFromSec,
-    chip: "Мой сайт",
-    label,
-    caption,
-  });
+const site = (
+  fromSec: number,
+  toSec: number,
+  startFromSec: number,
+  label: string,
+  caption: string,
+): Scene => ({
+  fromSec,
+  toSec,
+  render: () =>
+    createElement(ScreenCard, {
+      video: SITE,
+      startFromSec,
+      chip: "Мой сайт",
+      label,
+      caption,
+    }),
+});
 
-const slides = (names: readonly string[]) => (): ReactNode =>
-  createElement(SlidesCard, {
-    chip: "Моя презентация",
-    slides: names.map((n) => `${SLIDES}-${n}.jpg`),
-  });
+const slides = (fromSec: number, toSec: number, names: readonly string[]): Scene => ({
+  fromSec,
+  toSec,
+  render: () =>
+    createElement(SlidesCard, {
+      chip: "Моя презентация",
+      slides: names.map((n) => `${SLIDES}-${n}.jpg`),
+    }),
+});
 
 const s8347: readonly Scene[] = [
-  { fromSec: 0.4, toSec: 3.0, render: title("Да, я блондинка", "хочу хорошо зарабатывать") },
-  { fromSec: 3.2, toSec: 6.4, render: title("Я ничего не умела", "и решила доказать") },
-  { fromSec: 7.6, toSec: 11.0, render: title("Доказать себе", "и бывшему партнёру") },
-  { fromSec: 12.4, toSec: 15.4, render: title("Решила учиться", "веб-кодингу") },
-  { fromSec: 17.4, toSec: 20.6, render: title("Что я сделала", "за пару дней") },
-  { fromSec: 21.5, toSec: 25.2, render: site(0, "Сайт", "сделала сама") },
-  { fromSec: 25.3, toSec: 29.3, render: site(9, "Вау", "раньше я так не умела") },
-  { fromSec: 29.6, toSec: 33.2, render: slides(["01", "02", "03"]) },
-  { fromSec: 33.4, toSec: 37.8, render: slides(["04", "06", "18"]) },
-  { fromSec: 38.2, toSec: 41.4, render: title("Будут ли заказы?", "не знаю") },
-  { fromSec: 41.8, toSec: 44.8, render: title("Крутая тема") },
-  { fromSec: 45.2, toSec: 47.5, render: title("Нужен сайт?") },
-  { fromSec: 47.7, toSec: 50.1, render: title("Пишите", "в комментариях ↓") },
+  pop(0.4, 2.2, "nails", "right"),
+  pop(2.4, 4.2, "money-wings", "left"),
+  pop(4.4, 5.9, "sad", "right"),
+  pop(6.3, 8.2, "think", "left"),
+  visual(8.4, 12.0, "money-wings", "кинули на деньги"),
+  visual(12.2, 15.5, "laptop", "веб-кодинг"),
+  pop(15.8, 17.6, "think", "right"),
+  pop(18.8, 20.6, "rocket", "left"),
+  site(20.9, 25.2, 0, "Сайт", "сделала сама"),
+  site(25.3, 29.3, 9, "Вау", "раньше так не умела"),
+  slides(29.4, 33.4, ["01", "02", "03"]),
+  slides(33.5, 37.4, ["04", "06", "18"]),
+  visual(38.0, 41.4, "cart", "заказы?"),
+  pop(42.0, 43.8, "fire", "right"),
+  visual(44.4, 47.4, "speech", "нужен сайт?"),
+  visual(47.6, 50.1, "sparkles", "в описании ↓"),
 ];
 
 const s8348: readonly Scene[] = [
-  { fromSec: 0.4, toSec: 3.4, render: title("«Ты блондинка»", "ничего не сможешь") },
-  { fromSec: 3.7, toSec: 7.2, render: title("Так и есть?") },
-  { fromSec: 7.6, toSec: 10.4, render: title("Но я хочу зарабатывать") },
-  { fromSec: 10.7, toSec: 14.4, render: site(2, "Сайт", "сделала вчера") },
-  { fromSec: 14.8, toSec: 19.4, render: slides(["01", "02", "03"]) },
-  { fromSec: 20.2, toSec: 25.0, render: title("Мужчины делают круче", "я пока так не умею") },
-  { fromSec: 27.4, toSec: 30.8, render: title("Как вам результат?", "получается ли?") },
-  {
-    fromSec: 31.2,
-    toSec: 35.2,
-    render: () =>
-      createElement(FlowCard, {
-        title: "Я готова",
-        items: ["Сделать для вас", "Или научить"],
-      }),
-  },
-  { fromSec: 36.4, toSec: 38.8, render: title("Читайте описание", "↓") },
+  pop(0.4, 2.4, "nails", "right"),
+  visual(2.6, 6.0, "laptop", "веб-кодинг"),
+  pop(6.2, 7.8, "sad", "left"),
+  visual(8.2, 10.5, "money-wings", "заработать"),
+  site(10.6, 14.6, 2, "Сайт", "сделала вчера"),
+  slides(14.7, 18.6, ["01", "02", "03"]),
+  slides(18.7, 22.4, ["04", "06", "18"]),
+  visual(22.6, 25.6, "trophy", "у мужчин круче"),
+  pop(26.0, 28.0, "think", "right"),
+  visual(28.4, 31.2, "eyes", "как вам результат?"),
+  visual(31.6, 35.6, "handshake", "сделаю или научу"),
+  visual(36.2, 38.8, "sparkles", "в описании ↓"),
 ];
 
 const s8349: readonly Scene[] = [
-  { fromSec: 0.4, toSec: 3.0, render: title("«Ты блондинка»", "говорили парни") },
-  { fromSec: 3.2, toSec: 7.0, render: title("«Лучше туда не лезть»") },
-  { fromSec: 7.6, toSec: 10.0, render: title("Но я полезла") },
-  { fromSec: 10.2, toSec: 14.4, render: site(4, "Сайт", "за пару дней") },
+  pop(0.3, 2.6, "nails", "right"),
+  visual(2.6, 6.4, "laptop", "веб-кодинг"),
+  pop(6.6, 8.8, "wow", "left"),
+  site(9.8, 15.0, 4, "Сайт", "за пару дней"),
   {
-    fromSec: 14.8,
-    toSec: 19.2,
+    fromSec: 15.2,
+    toSec: 19.0,
     render: () =>
       createElement(FlowCard, {
         title: "Как опубликовала",
         items: ["Хостинг", "Домен", "Сайт онлайн"],
       }),
   },
-  { fromSec: 19.8, toSec: 23.0, render: title("Есть ли надежда?") },
-  { fromSec: 25.0, toSec: 29.4, render: slides(["01", "02", "03"]) },
-  { fromSec: 30.0, toSec: 34.0, render: title("Есть ли мне место", "в веб-кодинге?") },
-  { fromSec: 34.4, toSec: 37.6, render: title("Продолжать или бросить?") },
+  visual(19.4, 23.2, "rocket", "есть надежда?"),
+  slides(24.4, 29.6, ["01", "02", "03", "04"]),
+  visual(30.2, 33.8, "think", "есть ли мне место?"),
+  visual(34.2, 37.6, "eyes", "продолжать?"),
 ];
 
 export const PLANS: Record<PlanId, readonly Scene[]> = {

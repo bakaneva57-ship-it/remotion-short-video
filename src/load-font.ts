@@ -1,21 +1,7 @@
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as loadTinos } from "@remotion/google-fonts/Tinos";
 import { continueRender, delayRender, staticFile } from "remotion";
 
+// Единственный шрифт проекта: Evolventa Bold (файл пользователя, public/fonts).
 export const CaptionFont = "Evolventa";
-
-const tinos = loadTinos("normal", {
-  weights: ["700"],
-  subsets: ["cyrillic", "latin"],
-});
-const inter = loadInter("normal", {
-  weights: ["800"],
-  subsets: ["cyrillic", "latin"],
-});
-
-// Шрифты тем: засечки (тема "Стикер") и гротеск (тема "Стекло").
-export const SerifFont = tinos.fontFamily;
-export const GroteskFont = inter.fontFamily;
 
 let loaded = false;
 
@@ -36,7 +22,6 @@ export const loadFont = async (): Promise<void> => {
 
   await font.load();
   document.fonts.add(font);
-  await Promise.all([tinos.waitUntilDone(), inter.waitUntilDone()]);
 
   continueRender(waitForFont);
 };

@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill } from "remotion";
-import { CaptionFont, GroteskFont, SerifFont } from "../load-font";
+import { CaptionFont } from "../load-font";
 
 export type ThemeName = "dark" | "sticker" | "glass";
 export type ShellKind = "hud" | "plain" | "selection";
@@ -75,16 +75,10 @@ export const THEMES: Record<ThemeName, Theme> = {
       "--danger": "#e5484d",
       "--shadow": "0 30px 80px rgba(120, 100, 180, 0.28)",
       "--radius": "64px",
-      "--weight": "800",
+      "--weight": "700",
       "--img-border": "6px solid #ffffff",
     },
   },
-};
-
-const FONT_BY_THEME: Record<ThemeName, string> = {
-  dark: CaptionFont,
-  sticker: SerifFont,
-  glass: GroteskFont,
 };
 
 const ThemeContext = createContext<{ name: ThemeName; theme: Theme }>({
@@ -102,7 +96,7 @@ export const ThemeProvider: React.FC<{
   const theme = THEMES[name];
   const style = {
     ...theme.vars,
-    "--font-body": FONT_BY_THEME[name],
+    "--font-body": CaptionFont,
     backgroundColor: theme.vars["--bg"],
   } as React.CSSProperties;
 
