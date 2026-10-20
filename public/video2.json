@@ -1,0 +1,716 @@
+[
+  {
+    "text": "как",
+    "startMs": 70,
+    "endMs": 260,
+    "timestampMs": 440,
+    "confidence": 0.453682
+  },
+  {
+    "text": " научиться",
+    "startMs": 260,
+    "endMs": 1030,
+    "timestampMs": 1040,
+    "confidence": 0.984699
+  },
+  {
+    "text": " у",
+    "startMs": 1030,
+    "endMs": 1110,
+    "timestampMs": 1640,
+    "confidence": 0.975403
+  },
+  {
+    "text": " популярных",
+    "startMs": 1110,
+    "endMs": 2010,
+    "timestampMs": 2000,
+    "confidence": 0.967497
+  },
+  {
+    "text": " авторов,",
+    "startMs": 2010,
+    "endMs": 2640,
+    "timestampMs": 2560,
+    "confidence": 0.76878
+  },
+  {
+    "text": " не",
+    "startMs": 2640,
+    "endMs": 2720,
+    "timestampMs": 2840,
+    "confidence": 0.814035
+  },
+  {
+    "text": " покупая",
+    "startMs": 2720,
+    "endMs": 3200,
+    "timestampMs": 3120,
+    "confidence": 0.975061
+  },
+  {
+    "text": " курсы",
+    "startMs": 3200,
+    "endMs": 3560,
+    "timestampMs": 3560,
+    "confidence": 0.976211
+  },
+  {
+    "text": " за",
+    "startMs": 3560,
+    "endMs": 3680,
+    "timestampMs": 3960,
+    "confidence": 0.936074
+  },
+  {
+    "text": " 500",
+    "startMs": 3680,
+    "endMs": 4030,
+    "timestampMs": 4320,
+    "confidence": 0.796148
+  },
+  {
+    "text": " тысяч",
+    "startMs": 4030,
+    "endMs": 4380,
+    "timestampMs": 4620,
+    "confidence": 0.660692
+  },
+  {
+    "text": " долларов.",
+    "startMs": 4380,
+    "endMs": 5000,
+    "timestampMs": 5180,
+    "confidence": 0.931917
+  },
+  {
+    "text": " Вы",
+    "startMs": 5000,
+    "endMs": 5190,
+    "timestampMs": 5700,
+    "confidence": 0.951787
+  },
+  {
+    "text": " берете",
+    "startMs": 5190,
+    "endMs": 5640,
+    "timestampMs": 5840,
+    "confidence": 0.995241
+  },
+  {
+    "text": " их",
+    "startMs": 5640,
+    "endMs": 5800,
+    "timestampMs": 6260,
+    "confidence": 0.991287
+  },
+  {
+    "text": " видео,",
+    "startMs": 5800,
+    "endMs": 6290,
+    "timestampMs": 6640,
+    "confidence": 0.987042
+  },
+  {
+    "text": " скачиваете",
+    "startMs": 6290,
+    "endMs": 7100,
+    "timestampMs": 6860,
+    "confidence": 0.985244
+  },
+  {
+    "text": " или",
+    "startMs": 7100,
+    "endMs": 7400,
+    "timestampMs": 7500,
+    "confidence": 0.901738
+  },
+  {
+    "text": " делаете",
+    "startMs": 7400,
+    "endMs": 7710,
+    "timestampMs": 7760,
+    "confidence": 0.930569
+  },
+  {
+    "text": " запись",
+    "startMs": 7710,
+    "endMs": 8000,
+    "timestampMs": 8000,
+    "confidence": 0.881477
+  },
+  {
+    "text": " экрана",
+    "startMs": 8000,
+    "endMs": 8500,
+    "timestampMs": 8460,
+    "confidence": 0.927294
+  },
+  {
+    "text": " и",
+    "startMs": 8500,
+    "endMs": 8610,
+    "timestampMs": 8760,
+    "confidence": 0.690519
+  },
+  {
+    "text": " закидываете",
+    "startMs": 8610,
+    "endMs": 9110,
+    "timestampMs": 8920,
+    "confidence": 0.796191
+  },
+  {
+    "text": " в",
+    "startMs": 9110,
+    "endMs": 9280,
+    "timestampMs": 9360,
+    "confidence": 0.947106
+  },
+  {
+    "text": " чат",
+    "startMs": 9280,
+    "endMs": 9400,
+    "timestampMs": 9520,
+    "confidence": 0.876976
+  },
+  {
+    "text": " GPT.",
+    "startMs": 9400,
+    "endMs": 10000,
+    "timestampMs": 9980,
+    "confidence": 0.120609
+  },
+  {
+    "text": " Чат",
+    "startMs": 10000,
+    "endMs": 10240,
+    "timestampMs": 10620,
+    "confidence": 0.978115
+  },
+  {
+    "text": " GPT",
+    "startMs": 10240,
+    "endMs": 10460,
+    "timestampMs": 10940,
+    "confidence": 0.96406
+  },
+  {
+    "text": " делает",
+    "startMs": 10460,
+    "endMs": 10840,
+    "timestampMs": 11460,
+    "confidence": 0.9785
+  },
+  {
+    "text": " вам",
+    "startMs": 10840,
+    "endMs": 11080,
+    "timestampMs": 11860,
+    "confidence": 0.99471
+  },
+  {
+    "text": " раскадровку,",
+    "startMs": 11080,
+    "endMs": 12080,
+    "timestampMs": 12200,
+    "confidence": 0.777446
+  },
+  {
+    "text": " и",
+    "startMs": 12080,
+    "endMs": 12160,
+    "timestampMs": 12820,
+    "confidence": 0.913375
+  },
+  {
+    "text": " вы",
+    "startMs": 12160,
+    "endMs": 12320,
+    "timestampMs": 13000,
+    "confidence": 0.984078
+  },
+  {
+    "text": " обсуждаете",
+    "startMs": 12320,
+    "endMs": 13140,
+    "timestampMs": 13120,
+    "confidence": 0.995659
+  },
+  {
+    "text": " каждый",
+    "startMs": 13140,
+    "endMs": 13630,
+    "timestampMs": 14140,
+    "confidence": 0.991289
+  },
+  {
+    "text": " кадр",
+    "startMs": 13630,
+    "endMs": 14000,
+    "timestampMs": 14440,
+    "confidence": 0.989361
+  },
+  {
+    "text": " с",
+    "startMs": 14000,
+    "endMs": 14250,
+    "timestampMs": 14620,
+    "confidence": 0.883373
+  },
+  {
+    "text": " ним",
+    "startMs": 14250,
+    "endMs": 15000,
+    "timestampMs": 14840,
+    "confidence": 0.996812
+  },
+  {
+    "text": " отдельно.",
+    "startMs": 15000,
+    "endMs": 15000,
+    "timestampMs": 15260,
+    "confidence": 0.945062
+  },
+  {
+    "text": " Просите",
+    "startMs": 15000,
+    "endMs": 15460,
+    "timestampMs": 15500,
+    "confidence": 0.649432
+  },
+  {
+    "text": " его",
+    "startMs": 15460,
+    "endMs": 15660,
+    "timestampMs": 15960,
+    "confidence": 0.963301
+  },
+  {
+    "text": " разложить",
+    "startMs": 15660,
+    "endMs": 16260,
+    "timestampMs": 16180,
+    "confidence": 0.983393
+  },
+  {
+    "text": " все",
+    "startMs": 16260,
+    "endMs": 16450,
+    "timestampMs": 17000,
+    "confidence": 0.974579
+  },
+  {
+    "text": " кадры",
+    "startMs": 16450,
+    "endMs": 16790,
+    "timestampMs": 17260,
+    "confidence": 0.991522
+  },
+  {
+    "text": " на",
+    "startMs": 16790,
+    "endMs": 16920,
+    "timestampMs": 17560,
+    "confidence": 0.993487
+  },
+  {
+    "text": " композиционную",
+    "startMs": 16920,
+    "endMs": 18000,
+    "timestampMs": 17800,
+    "confidence": 0.991253
+  },
+  {
+    "text": " составляющую",
+    "startMs": 18000,
+    "endMs": 19000,
+    "timestampMs": 18700,
+    "confidence": 0.931663
+  },
+  {
+    "text": " и",
+    "startMs": 19000,
+    "endMs": 19070,
+    "timestampMs": 19480,
+    "confidence": 0.992975
+  },
+  {
+    "text": " объяснить,",
+    "startMs": 19070,
+    "endMs": 19740,
+    "timestampMs": 19760,
+    "confidence": 0.997446
+  },
+  {
+    "text": " почему",
+    "startMs": 19740,
+    "endMs": 20150,
+    "timestampMs": 20300,
+    "confidence": 0.996983
+  },
+  {
+    "text": " здесь",
+    "startMs": 20150,
+    "endMs": 20510,
+    "timestampMs": 20560,
+    "confidence": 0.997096
+  },
+  {
+    "text": " выбран",
+    "startMs": 20510,
+    "endMs": 20940,
+    "timestampMs": 20760,
+    "confidence": 0.997227
+  },
+  {
+    "text": " тот",
+    "startMs": 20940,
+    "endMs": 21090,
+    "timestampMs": 21240,
+    "confidence": 0.988702
+  },
+  {
+    "text": " или",
+    "startMs": 21090,
+    "endMs": 21310,
+    "timestampMs": 21660,
+    "confidence": 0.983271
+  },
+  {
+    "text": " иной",
+    "startMs": 21310,
+    "endMs": 21560,
+    "timestampMs": 21820,
+    "confidence": 0.991554
+  },
+  {
+    "text": " прием.",
+    "startMs": 21560,
+    "endMs": 22000,
+    "timestampMs": 22180,
+    "confidence": 0.914681
+  },
+  {
+    "text": " Это",
+    "startMs": 22000,
+    "endMs": 22270,
+    "timestampMs": 22460,
+    "confidence": 0.989698
+  },
+  {
+    "text": " поможет",
+    "startMs": 22270,
+    "endMs": 22900,
+    "timestampMs": 22740,
+    "confidence": 0.996267
+  },
+  {
+    "text": " вам",
+    "startMs": 22900,
+    "endMs": 23170,
+    "timestampMs": 23060,
+    "confidence": 0.986402
+  },
+  {
+    "text": " понять",
+    "startMs": 23170,
+    "endMs": 23850,
+    "timestampMs": 23420,
+    "confidence": 0.997813
+  },
+  {
+    "text": " ход",
+    "startMs": 23850,
+    "endMs": 23980,
+    "timestampMs": 23800,
+    "confidence": 0.994074
+  },
+  {
+    "text": " мысли",
+    "startMs": 23980,
+    "endMs": 24430,
+    "timestampMs": 24140,
+    "confidence": 0.988825
+  },
+  {
+    "text": " автора.",
+    "startMs": 24430,
+    "endMs": 25000,
+    "timestampMs": 24720,
+    "confidence": 0.999237
+  },
+  {
+    "text": " Затем,",
+    "startMs": 25000,
+    "endMs": 25320,
+    "timestampMs": 25420,
+    "confidence": 0.826012
+  },
+  {
+    "text": " чтобы",
+    "startMs": 25320,
+    "endMs": 25610,
+    "timestampMs": 25880,
+    "confidence": 0.981266
+  },
+  {
+    "text": " укрепить",
+    "startMs": 25610,
+    "endMs": 26050,
+    "timestampMs": 26060,
+    "confidence": 0.99372
+  },
+  {
+    "text": " это",
+    "startMs": 26050,
+    "endMs": 26220,
+    "timestampMs": 26760,
+    "confidence": 0.982489
+  },
+  {
+    "text": " на",
+    "startMs": 26220,
+    "endMs": 26350,
+    "timestampMs": 26980,
+    "confidence": 0.982733
+  },
+  {
+    "text": " практике,",
+    "startMs": 26350,
+    "endMs": 26880,
+    "timestampMs": 27260,
+    "confidence": 0.998416
+  },
+  {
+    "text": " вам",
+    "startMs": 26880,
+    "endMs": 27000,
+    "timestampMs": 27700,
+    "confidence": 0.982412
+  },
+  {
+    "text": " нужно",
+    "startMs": 27000,
+    "endMs": 27330,
+    "timestampMs": 27980,
+    "confidence": 0.997607
+  },
+  {
+    "text": " повторить.",
+    "startMs": 27330,
+    "endMs": 28000,
+    "timestampMs": 27980,
+    "confidence": 0.995289
+  },
+  {
+    "text": " Вы",
+    "startMs": 28000,
+    "endMs": 28240,
+    "timestampMs": 28960,
+    "confidence": 0.967246
+  },
+  {
+    "text": " можете",
+    "startMs": 28240,
+    "endMs": 28980,
+    "timestampMs": 29400,
+    "confidence": 0.995807
+  },
+  {
+    "text": " попросить",
+    "startMs": 28980,
+    "endMs": 29540,
+    "timestampMs": 29620,
+    "confidence": 0.885399
+  },
+  {
+    "text": " чат",
+    "startMs": 29540,
+    "endMs": 29820,
+    "timestampMs": 30000,
+    "confidence": 0.895381
+  },
+  {
+    "text": " GPT,",
+    "startMs": 29820,
+    "endMs": 30080,
+    "timestampMs": 30320,
+    "confidence": 0.941314
+  },
+  {
+    "text": " взять",
+    "startMs": 30080,
+    "endMs": 30490,
+    "timestampMs": 31060,
+    "confidence": 0.978797
+  },
+  {
+    "text": " все",
+    "startMs": 30490,
+    "endMs": 30770,
+    "timestampMs": 31300,
+    "confidence": 0.983095
+  },
+  {
+    "text": " используемые",
+    "startMs": 30770,
+    "endMs": 31720,
+    "timestampMs": 31700,
+    "confidence": 0.927887
+  },
+  {
+    "text": " там",
+    "startMs": 31720,
+    "endMs": 32000,
+    "timestampMs": 32360,
+    "confidence": 0.964976
+  },
+  {
+    "text": " элементы,",
+    "startMs": 32000,
+    "endMs": 33000,
+    "timestampMs": 32600,
+    "confidence": 0.979141
+  },
+  {
+    "text": " камеры",
+    "startMs": 33000,
+    "endMs": 33390,
+    "timestampMs": 33280,
+    "confidence": 0.560598
+  },
+  {
+    "text": " монтажа,",
+    "startMs": 33390,
+    "endMs": 33900,
+    "timestampMs": 33680,
+    "confidence": 0.395587
+  },
+  {
+    "text": " пробовать",
+    "startMs": 33900,
+    "endMs": 34490,
+    "timestampMs": 34380,
+    "confidence": 0.885459
+  },
+  {
+    "text": " сделать",
+    "startMs": 34490,
+    "endMs": 34950,
+    "timestampMs": 34860,
+    "confidence": 0.986481
+  },
+  {
+    "text": " свое",
+    "startMs": 34950,
+    "endMs": 35210,
+    "timestampMs": 35200,
+    "confidence": 0.92666
+  },
+  {
+    "text": " в",
+    "startMs": 35210,
+    "endMs": 35320,
+    "timestampMs": 35340,
+    "confidence": 0.792199
+  },
+  {
+    "text": " том",
+    "startMs": 35320,
+    "endMs": 35470,
+    "timestampMs": 35500,
+    "confidence": 0.99731
+  },
+  {
+    "text": " же",
+    "startMs": 35470,
+    "endMs": 35600,
+    "timestampMs": 35760,
+    "confidence": 0.994552
+  },
+  {
+    "text": " стиле,",
+    "startMs": 35600,
+    "endMs": 36050,
+    "timestampMs": 35940,
+    "confidence": 0.99434
+  },
+  {
+    "text": " с",
+    "startMs": 36050,
+    "endMs": 36090,
+    "timestampMs": 36200,
+    "confidence": 0.612846
+  },
+  {
+    "text": " теми",
+    "startMs": 36090,
+    "endMs": 36320,
+    "timestampMs": 36320,
+    "confidence": 0.984575
+  },
+  {
+    "text": " же",
+    "startMs": 36320,
+    "endMs": 36430,
+    "timestampMs": 36500,
+    "confidence": 0.983939
+  },
+  {
+    "text": " решениями.",
+    "startMs": 36430,
+    "endMs": 37000,
+    "timestampMs": 36840,
+    "confidence": 0.99548
+  },
+  {
+    "text": " Не",
+    "startMs": 37000,
+    "endMs": 37140,
+    "timestampMs": 37600,
+    "confidence": 0.975122
+  },
+  {
+    "text": " благодарите,",
+    "startMs": 37140,
+    "endMs": 38000,
+    "timestampMs": 37940,
+    "confidence": 0.567857
+  },
+  {
+    "text": " еще",
+    "startMs": 38000,
+    "endMs": 38290,
+    "timestampMs": 38580,
+    "confidence": 0.956891
+  },
+  {
+    "text": " больше",
+    "startMs": 38290,
+    "endMs": 38640,
+    "timestampMs": 38820,
+    "confidence": 0.992186
+  },
+  {
+    "text": " лайфхаков",
+    "startMs": 38640,
+    "endMs": 39330,
+    "timestampMs": 39000,
+    "confidence": 0.984558
+  },
+  {
+    "text": " в",
+    "startMs": 39330,
+    "endMs": 39350,
+    "timestampMs": 39500,
+    "confidence": 0.888733
+  },
+  {
+    "text": " описании.",
+    "startMs": 39350,
+    "endMs": 40000,
+    "timestampMs": 39960,
+    "confidence": 0.997853
+  }
+]

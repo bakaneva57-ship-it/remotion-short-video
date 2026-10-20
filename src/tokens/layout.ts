@@ -14,4 +14,5 @@ export const COLORS = {
   text: "#ffffff",
   muted: "rgba(255, 255, 255, 0.6)",
   accent: "#39E508",
+  danger: "#FF4D4D",
 } as const;

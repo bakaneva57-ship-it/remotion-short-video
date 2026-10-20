@@ -14,6 +14,7 @@ import {
 } from "remotion";
 import { z } from "zod";
 import { loadFont } from "../load-font";
+import { PlanId } from "../scenes/plans";
 import { TopStage } from "../scenes/TopStage";
 import { COLORS, FRAME, TOP_HEIGHT } from "../tokens/layout";
 import { NoCaptionFile } from "./NoCaptionFile";
@@ -26,6 +27,7 @@ export type SubtitleProp = {
 
 export const captionedVideoSchema = z.object({
   src: z.string(),
+  plan: z.enum(["video1", "video2"]),
 });
 
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
@@ -56,7 +58,8 @@ const SWITCH_CAPTIONS_EVERY_MS = 1200;
 
 export const CaptionedVideo: React.FC<{
   src: string;
-}> = ({ src }) => {
+  plan: PlanId;
+}> = ({ src, plan }) => {
   const [subtitles, setSubtitles] = useState<Caption[]>([]);
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
@@ -107,7 +110,7 @@ export const CaptionedVideo: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
-      <TopStage />
+      <TopStage plan={plan} />
       <AbsoluteFill style={{ top: TOP_HEIGHT, height: FRAME.height - TOP_HEIGHT }}>
         <OffthreadVideo
           style={{
