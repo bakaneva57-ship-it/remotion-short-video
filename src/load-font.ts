@@ -1,12 +1,26 @@
-import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
+import { continueRender, delayRender, staticFile } from "remotion";
 
-const { fontFamily, waitUntilDone } = loadMontserrat("normal", {
-  weights: ["900"],
-  subsets: ["cyrillic", "latin"],
-});
+export const CaptionFont = "Evolventa";
 
-export const CaptionFont = fontFamily;
+let loaded = false;
 
 export const loadFont = async (): Promise<void> => {
-  await waitUntilDone();
+  if (loaded) {
+    return Promise.resolve();
+  }
+
+  const waitForFont = delayRender();
+
+  loaded = true;
+
+  const font = new FontFace(
+    CaptionFont,
+    `url('${staticFile("fonts/Evolventa-Bold.otf")}') format('opentype')`,
+    { weight: "700" },
+  );
+
+  await font.load();
+  document.fonts.add(font);
+
+  continueRender(waitForFont);
 };

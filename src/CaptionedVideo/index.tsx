@@ -14,6 +14,8 @@ import {
 } from "remotion";
 import { z } from "zod";
 import { loadFont } from "../load-font";
+import { TopStage } from "../scenes/TopStage";
+import { COLORS, FRAME, TOP_HEIGHT } from "../tokens/layout";
 import { NoCaptionFile } from "./NoCaptionFile";
 import SubtitlePage from "./SubtitlePage";
 
@@ -104,11 +106,15 @@ export const CaptionedVideo: React.FC<{
   }, [subtitles]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "white" }}>
-      <AbsoluteFill>
+    <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
+      <TopStage />
+      <AbsoluteFill style={{ top: TOP_HEIGHT, height: FRAME.height - TOP_HEIGHT }}>
         <OffthreadVideo
           style={{
+            width: "100%",
+            height: "100%",
             objectFit: "cover",
+            objectPosition: "50% 30%",
           }}
           src={src}
         />

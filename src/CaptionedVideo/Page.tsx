@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { CaptionFont } from "../load-font";
+import { SUBTITLE_BOTTOM, SUBTITLE_HEIGHT } from "../tokens/layout";
 
 const fontFamily = CaptionFont;
 
@@ -16,8 +17,8 @@ const container: React.CSSProperties = {
   justifyContent: "center",
   alignItems: "center",
   top: undefined,
-  bottom: 350,
-  height: 150,
+  bottom: SUBTITLE_BOTTOM,
+  height: SUBTITLE_HEIGHT,
 };
 
 const DESIRED_FONT_SIZE = 120;
@@ -35,7 +36,7 @@ export const Page: React.FC<{
 
   const fittedText = fitText({
     fontFamily,
-    fontWeight: 900,
+    fontWeight: 700,
     letterSpacing: LETTER_SPACING,
     text: page.text,
     withinWidth: width * 0.9,
@@ -57,7 +58,7 @@ export const Page: React.FC<{
             translateY(interpolate(enterProgress, [0, 1], [50, 0])),
           ]),
           fontFamily,
-          fontWeight: 900,
+          fontWeight: 700,
           letterSpacing: LETTER_SPACING,
           textTransform: "uppercase",
         }}
