@@ -13,3 +13,7 @@ temp
 # Сюда сгружаются материалы от пользователя (сортирует Claude); содержимое не в git
 inbox/*
 !inbox/README.md
+
+# Видео проекта не храним в git (большие, личные); шаблонное sample-video.mp4 остаётся
+public/*.mp4
+!public/sample-video.mp4
