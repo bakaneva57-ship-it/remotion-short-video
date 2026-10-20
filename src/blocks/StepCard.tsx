@@ -23,7 +23,7 @@ export const StepCard: React.FC<{
             flexShrink: 0,
             borderRadius: 65,
             backgroundColor: COLORS.accent,
-            color: "#0b0d12",
+            color: COLORS.onAccent,
             fontSize: 84,
             display: "flex",
             justifyContent: "center",

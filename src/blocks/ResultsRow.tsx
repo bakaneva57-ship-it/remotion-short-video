@@ -39,7 +39,7 @@ const ResultItem: React.FC<{
         overflow: "hidden",
         flexShrink: 0,
         border: `4px solid ${winner && focus > 0.5 ? COLORS.accent : COLORS.cardBorder}`,
-        boxShadow: winner ? `0 0 ${60 * focus}px rgba(57, 229, 8, ${0.55 * focus})` : "none",
+        boxShadow: winner ? `0 0 ${60 * focus}px color-mix(in srgb, var(--accent) ${Math.round(55 * focus)}%, transparent)` : "none",
         opacity: appear * opacity,
         transform: `translateY(${(1 - appear) * 50}px) scale(${scale})`,
       }}

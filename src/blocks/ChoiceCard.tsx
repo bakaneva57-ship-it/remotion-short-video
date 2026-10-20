@@ -36,8 +36,8 @@ export const ChoiceCard: React.FC<{
                 borderRadius: 32,
                 fontSize: 62,
                 backgroundColor: isActive
-                  ? "rgba(57, 229, 8, 0.16)"
-                  : "rgba(255, 255, 255, 0.04)",
+                  ? COLORS.accentSoft
+                  : COLORS.surface,
                 border: `3px solid ${isActive ? COLORS.accent : "transparent"}`,
                 color: isActive ? COLORS.text : COLORS.muted,
                 transform: `scale(${pop})`,

@@ -26,7 +26,7 @@ export const ViewsCard: React.FC<{
             flexShrink: 0,
             borderRadius: 32,
             overflow: "hidden",
-            border: `4px solid ${COLORS.cardBorder}`,
+            border: "var(--img-border)",
             transform: `scale(${0.9 + 0.1 * shot})`,
             opacity: shot,
           }}

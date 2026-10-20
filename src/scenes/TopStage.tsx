@@ -1,28 +1,58 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
-import { COLORS, FRAME, TOP_HEIGHT } from "../tokens/layout";
+import { FRAME, TOP_HEIGHT } from "../tokens/layout";
 import { PLANS, PlanId } from "./plans";
 
-export const TopStage: React.FC<{ readonly plan: PlanId }> = ({ plan }) => {
+// mode "stage": верхняя половина кадра с фоном темы (раскладки split и intro).
+// mode "overlay": карточки поверх видео, уменьшенные и прижатые к низу.
+export const TopStage: React.FC<{
+  readonly plan: PlanId;
+  readonly mode: "stage" | "overlay";
+  readonly visible: number;
+  readonly minFromSec: number;
+}> = ({ plan, mode, visible, minFromSec }) => {
   const { fps } = useVideoConfig();
+
+  const scenes = PLANS[plan]
+    .filter((scene) => scene.fromSec >= minFromSec)
+    .map((scene) => (
+      <Sequence
+        key={scene.fromSec}
+        from={Math.round(scene.fromSec * fps)}
+        durationInFrames={Math.round((scene.toSec - scene.fromSec) * fps)}
+      >
+        {scene.render()}
+      </Sequence>
+    ));
+
+  if (mode === "overlay") {
+    return (
+      <AbsoluteFill
+        style={{
+          top: undefined,
+          bottom: 40,
+          height: 880,
+          // Поверх видео (видео в DOM идёт после, поэтому слой поднимаем явно)
+          zIndex: 1,
+          transform: "scale(0.64)",
+          transformOrigin: "50% 100%",
+        }}
+      >
+        {scenes}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill
       style={{
         height: TOP_HEIGHT,
         width: FRAME.width,
-        background: `radial-gradient(120% 90% at 50% 0%, #1a2030 0%, ${COLORS.background} 70%)`,
+        background: "var(--stage)",
+        opacity: visible,
       }}
     >
-      {PLANS[plan].map((scene) => (
-        <Sequence
-          key={scene.fromSec}
-          from={Math.round(scene.fromSec * fps)}
-          durationInFrames={Math.round((scene.toSec - scene.fromSec) * fps)}
-        >
-          {scene.render()}
-        </Sequence>
-      ))}
+      {scenes}
     </AbsoluteFill>
   );
 };

@@ -19,7 +19,7 @@ const FlowItem: React.FC<{
           padding: "28px 40px",
           borderRadius: 32,
           fontSize: 66,
-          backgroundColor: last ? "rgba(57, 229, 8, 0.16)" : "rgba(255, 255, 255, 0.06)",
+          backgroundColor: last ? COLORS.accentSoft : COLORS.surface,
           border: `3px solid ${last ? COLORS.accent : COLORS.cardBorder}`,
           opacity: appear,
           transform: `translateY(${(1 - appear) * 30}px)`,

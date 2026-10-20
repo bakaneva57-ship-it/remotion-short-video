@@ -5,18 +5,28 @@ import {
   AbsoluteFill,
   CalculateMetadataFunction,
   cancelRender,
+  Easing,
   getStaticFiles,
+  interpolate,
   OffthreadVideo,
   Sequence,
+  useCurrentFrame,
   useDelayRender,
   useVideoConfig,
   watchStaticFile,
 } from "remotion";
 import { z } from "zod";
 import { loadFont } from "../load-font";
-import { PlanId } from "../scenes/plans";
+import { PLAN_IDS, PLANS } from "../scenes/plans";
 import { TopStage } from "../scenes/TopStage";
-import { COLORS, FRAME, TOP_HEIGHT } from "../tokens/layout";
+import {
+  FRAME,
+  SUBTITLE_CENTER_OVERLAY,
+  SUBTITLE_CENTER_SPLIT,
+  SUBTITLE_HEIGHT,
+  TOP_HEIGHT,
+} from "../tokens/layout";
+import { ThemeProvider } from "../tokens/theme";
 import { NoCaptionFile } from "./NoCaptionFile";
 import SubtitlePage from "./SubtitlePage";
 
@@ -27,7 +37,12 @@ export type SubtitleProp = {
 
 export const captionedVideoSchema = z.object({
   src: z.string(),
-  plan: z.enum(["video1", "video2", "s8343", "s8344", "s8345"]),
+  plan: z.enum(PLAN_IDS),
+  // Оформление: dark (тёмная, HUD), sticker (по референсу "стиль"), glass (по "стиль 2")
+  theme: z.enum(["dark", "sticker", "glass"]),
+  // Раскладка: split (графика сверху, видео снизу), overlay (вставки поверх видео),
+  // intro (сначала лицо на весь экран, потом разрез)
+  layout: z.enum(["split", "overlay", "intro"]),
 });
 
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
@@ -56,14 +71,22 @@ const getFileExists = (file: string) => {
 // - 200 to only display 1 word at a time
 const SWITCH_CAPTIONS_EVERY_MS = 1200;
 
+// Режим intro: сколько секунд лицо на весь экран, и сколько кадров идёт переход к разрезу
+const MIN_INTRO_SEC = 1.5;
+const MAX_INTRO_SEC = 3;
+const TRANSITION_FRAMES = 14;
+
 export const CaptionedVideo: React.FC<{
   src: string;
-  plan: PlanId;
-}> = ({ src, plan }) => {
+  plan: z.infer<typeof captionedVideoSchema>["plan"];
+  theme: z.infer<typeof captionedVideoSchema>["theme"];
+  layout: z.infer<typeof captionedVideoSchema>["layout"];
+}> = ({ src, plan, theme, layout }) => {
   const [subtitles, setSubtitles] = useState<Caption[]>([]);
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
   const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
 
   const subtitlesFile = src
     .replace(/.mp4$/, ".json")
@@ -108,10 +131,47 @@ export const CaptionedVideo: React.FC<{
     });
   }, [subtitles]);
 
+  // split: доля "разреза" 0..1 (0 = видео на весь экран, 1 = видео в нижней половине)
+  const firstSceneSec = PLANS[plan][0]?.fromSec ?? MAX_INTRO_SEC;
+  const introSec = Math.min(
+    MAX_INTRO_SEC,
+    Math.max(MIN_INTRO_SEC, firstSceneSec - 0.2),
+  );
+  const introFrames = Math.round(introSec * fps);
+  const split =
+    layout === "split"
+      ? 1
+      : layout === "overlay"
+        ? 0
+        : interpolate(frame, [introFrames, introFrames + TRANSITION_FRAMES], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.inOut(Easing.cubic),
+          });
+
+  const videoTop = split * TOP_HEIGHT;
+  const subtitleCenter = interpolate(
+    split,
+    [0, 1],
+    [SUBTITLE_CENTER_OVERLAY, SUBTITLE_CENTER_SPLIT],
+  );
+  const subtitleBottom = FRAME.height - subtitleCenter - SUBTITLE_HEIGHT / 2;
+
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
-      <TopStage plan={plan} />
-      <AbsoluteFill style={{ top: TOP_HEIGHT, height: FRAME.height - TOP_HEIGHT }}>
+    <ThemeProvider name={theme}>
+      <TopStage
+        plan={plan}
+        mode={layout === "overlay" ? "overlay" : "stage"}
+        visible={split}
+        minFromSec={layout === "intro" ? introSec : 0}
+      />
+      <AbsoluteFill
+        style={{
+          top: videoTop,
+          height: FRAME.height - videoTop,
+          overflow: "hidden",
+        }}
+      >
         <OffthreadVideo
           style={{
             width: "100%",
@@ -129,8 +189,8 @@ export const CaptionedVideo: React.FC<{
           nextPage ? (nextPage.startMs / 1000) * fps : Infinity,
           subtitleStartFrame + SWITCH_CAPTIONS_EVERY_MS,
         );
-        const durationInFrames = subtitleEndFrame - subtitleStartFrame;
-        if (durationInFrames <= 0) {
+        const durationInFramesOfPage = subtitleEndFrame - subtitleStartFrame;
+        if (durationInFramesOfPage <= 0) {
           return null;
         }
 
@@ -138,13 +198,13 @@ export const CaptionedVideo: React.FC<{
           <Sequence
             key={index}
             from={subtitleStartFrame}
-            durationInFrames={durationInFrames}
+            durationInFrames={durationInFramesOfPage}
           >
-            <SubtitlePage key={index} page={page} />;
+            <SubtitlePage key={index} page={page} bottom={subtitleBottom} />
           </Sequence>
         );
       })}
       {getFileExists(subtitlesFile) ? null : <NoCaptionFile />}
-    </AbsoluteFill>
+    </ThemeProvider>
   );
 };

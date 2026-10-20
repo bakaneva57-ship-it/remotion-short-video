@@ -24,7 +24,7 @@ const MiniFrame: React.FC<{ readonly index: number }> = ({ index }) => {
         aspectRatio: "4 / 5",
         borderRadius: 24,
         padding: 14,
-        backgroundColor: "rgba(255, 255, 255, 0.05)",
+        backgroundColor: COLORS.surface,
         border: `4px solid ${active ? COLORS.accent : COLORS.cardBorder}`,
         opacity: appear,
         transform: `scale(${appear * pulse})`,

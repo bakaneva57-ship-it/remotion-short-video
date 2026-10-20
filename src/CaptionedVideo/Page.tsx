@@ -9,7 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { CaptionFont } from "../load-font";
-import { SUBTITLE_BOTTOM, SUBTITLE_HEIGHT } from "../tokens/layout";
+import { SUBTITLE_HEIGHT } from "../tokens/layout";
 
 const fontFamily = CaptionFont;
 
@@ -17,19 +17,21 @@ const container: React.CSSProperties = {
   justifyContent: "center",
   alignItems: "center",
   top: undefined,
-  bottom: SUBTITLE_BOTTOM,
   height: SUBTITLE_HEIGHT,
 };
 
 const DESIRED_FONT_SIZE = 120;
-const HIGHLIGHT_COLOR = "#39E508";
+// Подсветка слова берёт цвет акцента выбранной темы
+const HIGHLIGHT_COLOR = "var(--accent)";
 // -1% от размера шрифта, как "-1" в трекинге Figma
 const LETTER_SPACING = "-0.01em";
 
 export const Page: React.FC<{
   readonly enterProgress: number;
   readonly page: TikTokPage;
-}> = ({ enterProgress, page }) => {
+  // Расстояние от нижнего края кадра до нижней границы плашки субтитров
+  readonly bottom: number;
+}> = ({ enterProgress, page, bottom }) => {
   const frame = useCurrentFrame();
   const { width, fps } = useVideoConfig();
   const timeInMs = (frame / fps) * 1000;
@@ -46,7 +48,7 @@ export const Page: React.FC<{
   const fontSize = Math.min(DESIRED_FONT_SIZE, fittedText.fontSize);
 
   return (
-    <AbsoluteFill style={container}>
+    <AbsoluteFill style={{ ...container, bottom }}>
       <div
         style={{
           fontSize,

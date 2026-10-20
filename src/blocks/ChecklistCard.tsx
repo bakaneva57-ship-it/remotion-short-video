@@ -34,7 +34,7 @@ const CheckItem: React.FC<{
           borderRadius: 18,
           border: `5px solid ${done ? COLORS.accent : COLORS.cardBorder}`,
           backgroundColor: done ? COLORS.accent : "transparent",
-          color: "#0b0d12",
+          color: COLORS.onAccent,
           fontSize: 44,
           display: "flex",
           justifyContent: "center",
