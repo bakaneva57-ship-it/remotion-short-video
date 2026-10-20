@@ -71,9 +71,11 @@ export const TopStage: React.FC<{
       }}
     >
       {design === "v2" ? (
-        // Карточки между верхней границей Instagram (250) и полосой субтитров (около 840)
-        <AbsoluteFill style={{ top: 250, height: 580 }}>
-          <AbsoluteFill style={{ transform: "scale(0.72)" }}>{scenes}</AbsoluteFill>
+        // Карточки между верхней границей Instagram (269) и полосой субтитров (после 790)
+        <AbsoluteFill style={{ top: 269, height: 500 }}>
+          <AbsoluteFill style={{ top: -97, height: 695, transform: "scale(0.72)" }}>
+            {scenes}
+          </AbsoluteFill>
         </AbsoluteFill>
       ) : (
         scenes

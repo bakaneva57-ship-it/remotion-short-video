@@ -295,13 +295,19 @@ const site = (
     }),
 });
 
-const slides = (fromSec: number, toSec: number, names: readonly string[]): Scene => ({
+const slides = (
+  fromSec: number,
+  toSec: number,
+  names: readonly string[],
+  mode: "fan" | "carousel" = "fan",
+): Scene => ({
   fromSec,
   toSec,
   render: () =>
     createElement(SlidesCard, {
       chip: "Моя презентация",
       slides: names.map((n) => `${SLIDES}-${n}.jpg`),
+      mode,
     }),
 });
 
@@ -366,13 +372,14 @@ const keyword = (fromSec: number, toSec: number, word: string, hint?: string): S
   render: () => createElement(KeywordCard, { word, hint }),
 });
 
+// Между вставками оставляем паузу не короче 0,6 с, чтобы они не слипались.
 const sb8348: readonly Scene[] = [
-  keyword(2.5, 5.8, "вайб-кодинг", "мужской мир"),
-  site(10.6, 14.6, 2, "Сайт", "сделала вчера"),
-  slides(14.7, 22.4, ["01", "02", "03", "04"]),
-  keyword(28.4, 31.2, "результат?"),
-  keyword(31.6, 35.2, "сделаю или научу"),
-  keyword(36.2, 38.8, "описание ↓"),
+  keyword(2.5, 5.6, "вайб-кодинг", "мужской мир"),
+  site(10.6, 14.2, 2, "Сайт", "сделала вчера"),
+  slides(14.9, 22.0, ["01", "02", "03", "04"], "carousel"),
+  keyword(28.4, 30.8, "результат?"),
+  keyword(31.6, 35.0, "сделаю или научу"),
+  keyword(36.2, 38.7, "описание ↓"),
 ];
 
 export const PLANS: Record<PlanId, readonly Scene[]> = {

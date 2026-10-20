@@ -8,13 +8,13 @@ import {
 } from "remotion";
 import { CaptionGroup } from "./captionGroups";
 
-// Границы безопасной зоны Instagram (px при 1080x1920): сверху и снизу интерфейс закрывает кадр,
-// справа колонка кнопок. Субтитры держим внутри: x от 60 до 960, y до нижней границы.
-const SAFE_LEFT = 60;
-const SAFE_WIDTH = 900;
-// Центр строки субтитров: на весь экран (под подбородком) и при разрезе (внизу верхней половины)
-const Y_FULLSCREEN = 1390;
-const Y_SPLIT = 880;
+// Безопасная область Instagram Reels по Meta Ads Guide (1080x1920): x от 65 до 1015, y от 269 до 1248.
+const SAFE_LEFT = 65;
+const SAFE_WIDTH = 950;
+// Центр строки субтитров: на весь экран (под подбородком, выше 1248) и при разрезе
+// (внизу верхней половины, под карточками)
+const Y_FULLSCREEN = 1170;
+const Y_SPLIT = 865;
 
 // Для каждой следующей группы свой вылет, положение и наклон: субтитры "гуляют" по нижней части кадра.
 const ENTRANCES = [
@@ -23,7 +23,7 @@ const ENTRANCES = [
   { x: 70, y: 0 },
 ] as const;
 const SHIFT_X = [0, -50, 40, -30, 55] as const;
-const SHIFT_Y = [0, -35, 25, -15, 30] as const;
+const SHIFT_Y = [0, -22, 18, -10, 22] as const;
 const TILT = [-1.5, 1.5, -1, 1] as const;
 
 const GroupView: React.FC<{

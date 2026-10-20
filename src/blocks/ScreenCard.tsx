@@ -21,8 +21,8 @@ export const ScreenCard: React.FC<{
       <div style={{ display: "flex", alignItems: "center", gap: 44 }}>
         <div
           style={{
-            width: 330,
-            height: 716,
+            width: 270,
+            height: 586,
             flexShrink: 0,
             padding: 12,
             borderRadius: 56,
@@ -61,7 +61,7 @@ export const ScreenCard: React.FC<{
           >
             {chip}
           </div>
-          <div style={{ fontSize: 96, lineHeight: 1.02, marginTop: 28, letterSpacing: "-0.01em" }}>
+          <div style={{ fontSize: 84, lineHeight: 1.02, marginTop: 24, letterSpacing: "-0.01em" }}>
             {label}
           </div>
           <div style={{ fontSize: 44, color: COLORS.muted, marginTop: 14 }}>

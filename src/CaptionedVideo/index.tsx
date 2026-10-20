@@ -34,7 +34,7 @@ import { buildGroups } from "./captionGroups";
 import { CaptionsV2 } from "./CaptionsV2";
 import { NoCaptionFile } from "./NoCaptionFile";
 import { SafeGuides } from "./SafeGuides";
-import { SegmentVideo } from "./SegmentVideo";
+import { CutVideo, SegmentVideo } from "./SegmentVideo";
 import SubtitlePage from "./SubtitlePage";
 
 export type SubtitleProp = {
@@ -179,6 +179,10 @@ export const CaptionedVideo: React.FC<{
 
   const groups = useMemo(() => buildGroups(shifted, 3), [shifted]);
 
+  // Если есть файл без пауз (-cut), играем его целиком: нет стыков и подгрузки на каждом куске
+  const cutCandidate = src.replace(/\.mp4$/, "-cut.mp4");
+  const cutSrc = segments.length > 1 && getFileExists(cutCandidate) ? cutCandidate : null;
+
   const timedScenes = useMemo(() => getTimedScenes(plan, segments), [plan, segments]);
   const splitIntervals = useMemo(() => getSplitIntervals(timedScenes), [timedScenes]);
 
@@ -243,21 +247,25 @@ export const CaptionedVideo: React.FC<{
           overflow: "hidden",
         }}
       >
-        {segments.map((segment, index) => (
-          <Sequence
-            key={index}
-            from={Math.round(segment.offset * fps)}
-            durationInFrames={Math.max(1, Math.round((segment.to - segment.from) * fps))}
-            layout="none"
-          >
-            <SegmentVideo
-              src={src}
-              startFrom={Math.round(segment.from * fps)}
-              index={index}
-              split={split}
-            />
-          </Sequence>
-        ))}
+        {cutSrc ? (
+          <CutVideo src={cutSrc} segments={segments} split={split} />
+        ) : (
+          segments.map((segment, index) => (
+            <Sequence
+              key={index}
+              from={Math.round(segment.offset * fps)}
+              durationInFrames={Math.max(1, Math.round((segment.to - segment.from) * fps))}
+              layout="none"
+            >
+              <SegmentVideo
+                src={src}
+                startFrom={Math.round(segment.from * fps)}
+                index={index}
+                split={split}
+              />
+            </Sequence>
+          ))
+        )}
       </AbsoluteFill>
       <PopLayer plan={plan} segments={segments} anchorY={stickerY} />
       {design === "v2" ? (
@@ -266,7 +274,7 @@ export const CaptionedVideo: React.FC<{
           split={split}
           fontFamily={subtitleFamily}
           fontWeight={FONT_WEIGHT[subtitleFont]}
-          fontSize={64}
+          fontSize={60}
         />
       ) : null}
       {design === "classic" ? pages.map((page, index) => {

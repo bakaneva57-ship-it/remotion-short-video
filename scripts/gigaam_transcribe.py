@@ -71,10 +71,25 @@ def fix_text(text: str, glossary: dict[str, str]) -> str:
     return text
 
 
+SENTENCE_END = re.compile(r"[.?!…][\"»]?$")
+
+
+def fix_capitals(words: list[dict]) -> None:
+    """Заглавная русская буква только в начале предложения: в середине делаем строчной.
+    Слова, целиком написанные заглавными (аббревиатуры), и латиница не трогаются."""
+    for index, word in enumerate(words):
+        text = word["text"]
+        starts_sentence = index == 0 or SENTENCE_END.search(words[index - 1]["text"])
+        is_acronym = len(text) > 1 and text.isupper()
+        if not starts_sentence and not is_acronym and re.match(r"[А-ЯЁ]", text):
+            word["text"] = text[0].lower() + text[1:]
+
+
 def to_captions(words: list[dict]) -> list[dict]:
     glossary = load_glossary()
     for word in words:
         word["text"] = fix_text(word["text"], glossary)
+    fix_capitals(words)
 
     captions = []
     for index, word in enumerate(words):

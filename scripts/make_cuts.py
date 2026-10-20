@@ -63,6 +63,32 @@ def kept_segments(duration: float, silences: list[tuple[float, float]]) -> list[
     return segments
 
 
+def render_cut_video(name: str, segments: list[list[float]]) -> None:
+    """Склеивает оставленные куски в один файл public/<имя>-cut.mp4: проигрывается без стыков-загрузок.
+    На краях кусков звук затухает на 12 мс, чтобы не было щелчков."""
+    fade = 0.012
+    parts = []
+    labels = []
+    for index, (start, end) in enumerate(segments):
+        length = end - start
+        parts.append(
+            f"[0:v]trim=start={start}:end={end},setpts=PTS-STARTPTS,fps=30[v{index}];"
+            f"[0:a]atrim=start={start}:end={end},asetpts=PTS-STARTPTS,"
+            f"afade=t=in:st=0:d={fade},afade=t=out:st={max(0.0, length - fade):.3f}:d={fade}[a{index}]"
+        )
+        labels.append(f"[v{index}][a{index}]")
+    graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(segments)}:v=1:a=1[v][a]"
+    subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-y", "-i", f"public/{name}.mp4",
+            "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+            f"public/{name}-cut.mp4",
+        ],
+        check=True,
+    )
+
+
 def main() -> None:
     names = sys.argv[1:]
     result: dict[str, list[list[float]]] = {}
@@ -73,6 +99,9 @@ def main() -> None:
         kept = sum(end - start for start, end in segments)
         print(f"{name}: {duration:.1f}s -> {kept:.1f}s (вырезано {duration - kept:.1f}s, кусков {len(segments)})")
         result[name] = segments
+        if len(segments) > 1:
+            render_cut_video(name, segments)
+            print(f"  -> public/{name}-cut.mp4")
 
     lines = [
         "// Создаётся скриптом scripts/make_cuts.py. Куски видео (секунды), которые остаются после вырезания пауз.",

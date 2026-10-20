@@ -102,17 +102,12 @@ const buildSandbox = (): React.ReactNode[] => [
     design: "v2",
     subtitleFont: "Onest",
   }),
-  makeComposition("Sandbox-glass-overlay", "s8348.mp4", "sb8348", "glass", "overlay", {
-    design: "v2",
-    subtitleFont: "Onest",
-  }),
 ];
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       {buildSandbox()}
-      {buildMain()}
       <Composition
         id="FontLab"
         component={FontLab}
@@ -121,8 +116,11 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-      <Folder name="Classic-split">{buildClassic()}</Folder>
-      <Folder name="Experiments-style">{buildExperiments()}</Folder>
+      <Folder name="Archive">
+        <Folder name="Old-videos">{buildMain()}</Folder>
+        <Folder name="Classic-split">{buildClassic()}</Folder>
+        <Folder name="Experiments-style">{buildExperiments()}</Folder>
+      </Folder>
     </>
   );
 };

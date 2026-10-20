@@ -1,5 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { COLORS } from "../tokens/layout";
 import { useAppear, useExit } from "./useAppear";
 
@@ -44,8 +51,17 @@ const Slide: React.FC<{ readonly image: string; readonly index: number }> = ({
   );
 };
 
-// Слайды презентации веером; подпись-плашка вверху.
-export const SlidesCard: React.FC<{
+const chipStyle: React.CSSProperties = {
+  padding: "14px 40px",
+  borderRadius: 999,
+  fontSize: 48,
+  color: COLORS.onAccent,
+  backgroundColor: COLORS.accent,
+  boxShadow: "var(--shadow)",
+};
+
+// Слайды веером; подпись-плашка вверху.
+const FanSlides: React.FC<{
   readonly chip: string;
   readonly slides: readonly string[];
 }> = ({ chip, slides }) => {
@@ -64,15 +80,10 @@ export const SlidesCard: React.FC<{
     >
       <div
         style={{
+          ...chipStyle,
           position: "absolute",
           top: 24,
           zIndex: 5,
-          padding: "14px 40px",
-          borderRadius: 999,
-          fontSize: 48,
-          color: COLORS.onAccent,
-          backgroundColor: COLORS.accent,
-          boxShadow: "var(--shadow)",
           opacity: chipAppear,
           transform: `translateY(${(1 - chipAppear) * -30}px)`,
         }}
@@ -85,3 +96,99 @@ export const SlidesCard: React.FC<{
     </AbsoluteFill>
   );
 };
+
+const ENTER_FRAMES = 9;
+const LEAVE_FRAMES = 6;
+
+// Слайды по одному, листаются: слайд въезжает справа, предыдущий уходит. Ничего не накладывается.
+const CarouselSlides: React.FC<{
+  readonly chip: string;
+  readonly slides: readonly string[];
+}> = ({ chip, slides }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const exit = useExit();
+  const chipAppear = useAppear(0);
+
+  const slot = durationInFrames / slides.length;
+  const index = Math.min(slides.length - 1, Math.floor(frame / slot));
+  const local = frame - index * slot;
+  const enter = interpolate(local, [0, ENTER_FRAMES], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+  const leave =
+    index < slides.length - 1
+      ? interpolate(local, [slot - LEAVE_FRAMES, slot], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "center",
+        alignItems: "center",
+        flexDirection: "column",
+        gap: 26,
+        opacity: exit,
+        fontFamily: "var(--font-body)",
+        fontWeight: "var(--weight)" as React.CSSProperties["fontWeight"],
+      }}
+    >
+      <div
+        style={{
+          ...chipStyle,
+          flexShrink: 0,
+          opacity: chipAppear,
+          transform: `translateY(${(1 - chipAppear) * -30}px)`,
+        }}
+      >
+        {chip}
+      </div>
+      <div
+        style={{
+          width: 760,
+          height: 428,
+          flexShrink: 0,
+          borderRadius: 32,
+          overflow: "hidden",
+          border: "var(--img-border)",
+          boxShadow: "var(--shadow)",
+          opacity: Math.min(enter, leave),
+          transform: `translateX(${(1 - enter) * 140}px) scale(${0.96 + 0.04 * enter})`,
+        }}
+      >
+        <Img
+          src={staticFile(slides[index])}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </div>
+      <div style={{ display: "flex", gap: 14, flexShrink: 0 }}>
+        {slides.map((image, dot) => (
+          <div
+            key={image}
+            style={{
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              backgroundColor: dot === index ? COLORS.accent : COLORS.cardBorder,
+            }}
+          />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const SlidesCard: React.FC<{
+  readonly chip: string;
+  readonly slides: readonly string[];
+  // fan: веером (прежний вид); carousel: по одному, листаются
+  readonly mode?: "fan" | "carousel";
+}> = ({ chip, slides, mode = "fan" }) =>
+  mode === "carousel" ? (
+    <CarouselSlides chip={chip} slides={slides} />
+  ) : (
+    <FanSlides chip={chip} slides={slides} />
+  );
