@@ -16,6 +16,7 @@ import {
 } from "remotion";
 import { z } from "zod";
 import { getSegments, toCutTime, totalSec } from "../cuts";
+import { FONT_KEYS, FONT_WEIGHT, FontKey, loadSubtitleFont } from "../fonts";
 import { loadFont } from "../load-font";
 import { PLAN_IDS } from "../scenes/plans";
 import { PopLayer } from "../scenes/PopLayer";
@@ -29,7 +30,10 @@ import {
   TOP_HEIGHT,
 } from "../tokens/layout";
 import { ThemeProvider } from "../tokens/theme";
+import { buildGroups } from "./captionGroups";
+import { CaptionsV2 } from "./CaptionsV2";
 import { NoCaptionFile } from "./NoCaptionFile";
+import { SafeGuides } from "./SafeGuides";
 import { SegmentVideo } from "./SegmentVideo";
 import SubtitlePage from "./SubtitlePage";
 
@@ -47,6 +51,13 @@ export const captionedVideoSchema = z.object({
   // intro (сначала лицо на весь экран, потом разрез),
   // mix (лицо на весь экран, а на время вставок экран разрезается пополам)
   layout: z.enum(["split", "overlay", "intro", "mix"]),
+  // Оформление: classic (прежние субтитры и карточки) или v2 (новые субтитры по 3 слова,
+  // карточки в безопасной зоне Instagram)
+  design: z.enum(["classic", "v2"]),
+  // Шрифт субтитров в режиме v2
+  subtitleFont: z.enum(FONT_KEYS),
+  // Показать красные зоны интерфейса Instagram (только для просмотра в Studio)
+  safeGuides: z.boolean(),
 });
 
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
@@ -89,8 +100,12 @@ export const CaptionedVideo: React.FC<{
   plan: z.infer<typeof captionedVideoSchema>["plan"];
   theme: z.infer<typeof captionedVideoSchema>["theme"];
   layout: z.infer<typeof captionedVideoSchema>["layout"];
-}> = ({ src, plan, theme, layout }) => {
+  design: z.infer<typeof captionedVideoSchema>["design"];
+  subtitleFont: FontKey;
+  safeGuides: boolean;
+}> = ({ src, plan, theme, layout, design, subtitleFont, safeGuides }) => {
   const [subtitles, setSubtitles] = useState<Caption[]>([]);
+  const [subtitleFamily, setSubtitleFamily] = useState<string>("sans-serif");
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
   const { fps, durationInFrames } = useVideoConfig();
@@ -105,6 +120,7 @@ export const CaptionedVideo: React.FC<{
   const fetchSubtitles = useCallback(async () => {
     try {
       await loadFont();
+      setSubtitleFamily(await loadSubtitleFont(subtitleFont));
       if (!getFileExists(subtitlesFile)) {
         setSubtitles([]);
         continueRender(handle);
@@ -118,7 +134,7 @@ export const CaptionedVideo: React.FC<{
     } catch (e) {
       cancelRender(e);
     }
-  }, [continueRender, handle, subtitlesFile]);
+  }, [continueRender, handle, subtitlesFile, subtitleFont]);
 
   useEffect(() => {
     fetchSubtitles();
@@ -138,22 +154,30 @@ export const CaptionedVideo: React.FC<{
     [src, durationInFrames, fps],
   );
 
-  const { pages } = useMemo(() => {
-    const shifted = (subtitles ?? []).map((caption) => ({
-      ...caption,
-      startMs: Math.round(toCutTime(segments, caption.startMs / 1000) * 1000),
-      endMs: Math.round(toCutTime(segments, caption.endMs / 1000) * 1000),
-      timestampMs:
-        caption.timestampMs === null
-          ? null
-          : Math.round(toCutTime(segments, caption.timestampMs / 1000) * 1000),
-    }));
+  const shifted = useMemo(
+    () =>
+      (subtitles ?? []).map((caption) => ({
+        ...caption,
+        startMs: Math.round(toCutTime(segments, caption.startMs / 1000) * 1000),
+        endMs: Math.round(toCutTime(segments, caption.endMs / 1000) * 1000),
+        timestampMs:
+          caption.timestampMs === null
+            ? null
+            : Math.round(toCutTime(segments, caption.timestampMs / 1000) * 1000),
+      })),
+    [subtitles, segments],
+  );
 
-    return createTikTokStyleCaptions({
-      combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS,
-      captions: shifted,
-    });
-  }, [subtitles, segments]);
+  const { pages } = useMemo(
+    () =>
+      createTikTokStyleCaptions({
+        combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS,
+        captions: shifted,
+      }),
+    [shifted],
+  );
+
+  const groups = useMemo(() => buildGroups(shifted, 3), [shifted]);
 
   const timedScenes = useMemo(() => getTimedScenes(plan, segments), [plan, segments]);
   const splitIntervals = useMemo(() => getSplitIntervals(timedScenes), [timedScenes]);
@@ -210,6 +234,7 @@ export const CaptionedVideo: React.FC<{
         mode={layout === "overlay" ? "overlay" : "stage"}
         visible={split}
         minFromSec={layout === "intro" ? introSec : 0}
+        design={design}
       />
       <AbsoluteFill
         style={{
@@ -235,7 +260,16 @@ export const CaptionedVideo: React.FC<{
         ))}
       </AbsoluteFill>
       <PopLayer plan={plan} segments={segments} anchorY={stickerY} />
-      {pages.map((page, index) => {
+      {design === "v2" ? (
+        <CaptionsV2
+          groups={groups}
+          split={split}
+          fontFamily={subtitleFamily}
+          fontWeight={FONT_WEIGHT[subtitleFont]}
+          fontSize={64}
+        />
+      ) : null}
+      {design === "classic" ? pages.map((page, index) => {
         const nextPage = pages[index + 1] ?? null;
         const subtitleStartFrame = (page.startMs / 1000) * fps;
         const subtitleEndFrame = Math.min(
@@ -256,7 +290,8 @@ export const CaptionedVideo: React.FC<{
             <SubtitlePage key={index} page={page} bottom={subtitleBottom} />
           </Sequence>
         );
-      })}
+      }) : null}
+      {safeGuides ? <SafeGuides /> : null}
       {getFileExists(subtitlesFile) ? null : <NoCaptionFile />}
     </ThemeProvider>
   );

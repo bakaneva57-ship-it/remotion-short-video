@@ -9,10 +9,10 @@ const STAGGER_FRAMES = 9;
 
 // Положение слайдов каскадом: смещение и поворот, как разложенные листы.
 const PLACES = [
-  { x: -150, y: -190, rotate: -5 },
-  { x: 130, y: 20, rotate: 3.5 },
-  { x: -110, y: 230, rotate: -2.5 },
-  { x: 150, y: 390, rotate: 4 },
+  { x: -150, y: -170, rotate: -5 },
+  { x: 130, y: -20, rotate: 3.5 },
+  { x: -110, y: 130, rotate: -2.5 },
+  { x: 150, y: 270, rotate: 4 },
 ] as const;
 
 const Slide: React.FC<{ readonly image: string; readonly index: number }> = ({

@@ -4,6 +4,7 @@ import { ChecklistCard } from "../blocks/ChecklistCard";
 import { ChoiceCard } from "../blocks/ChoiceCard";
 import { FlowCard } from "../blocks/FlowCard";
 import { FramesCard } from "../blocks/FramesCard";
+import { KeywordCard } from "../blocks/KeywordCard";
 import { ResultsRow } from "../blocks/ResultsRow";
 import { ScreenCard } from "../blocks/ScreenCard";
 import { SlidesCard } from "../blocks/SlidesCard";
@@ -33,6 +34,7 @@ export const PLAN_IDS = [
   "s8347",
   "s8348",
   "s8349",
+  "sb8348",
 ] as const;
 
 export type PlanId = (typeof PLAN_IDS)[number];
@@ -309,7 +311,7 @@ const s8347: readonly Scene[] = [
   pop(4.4, 5.9, "sad", "right"),
   pop(6.3, 8.2, "think", "left"),
   visual(8.4, 12.0, "money-wings", "кинули на деньги"),
-  visual(12.2, 15.5, "laptop", "веб-кодинг"),
+  visual(12.2, 15.5, "laptop", "вайб-кодинг"),
   pop(15.8, 17.6, "think", "right"),
   pop(18.8, 20.6, "rocket", "left"),
   site(20.9, 25.2, 0, "Сайт", "сделала сама"),
@@ -324,7 +326,7 @@ const s8347: readonly Scene[] = [
 
 const s8348: readonly Scene[] = [
   pop(0.4, 2.4, "nails", "right"),
-  visual(2.6, 6.0, "laptop", "веб-кодинг"),
+  visual(2.6, 6.0, "laptop", "вайб-кодинг"),
   pop(6.2, 7.8, "sad", "left"),
   visual(8.2, 10.5, "money-wings", "заработать"),
   site(10.6, 14.6, 2, "Сайт", "сделала вчера"),
@@ -339,7 +341,7 @@ const s8348: readonly Scene[] = [
 
 const s8349: readonly Scene[] = [
   pop(0.3, 2.6, "nails", "right"),
-  visual(2.6, 6.4, "laptop", "веб-кодинг"),
+  visual(2.6, 6.4, "laptop", "вайб-кодинг"),
   pop(6.6, 8.8, "wow", "left"),
   site(9.8, 15.0, 4, "Сайт", "за пару дней"),
   {
@@ -357,6 +359,22 @@ const s8349: readonly Scene[] = [
   visual(34.2, 37.6, "eyes", "продолжать?"),
 ];
 
+// Песочница для нового оформления (ролик 8348): без эмодзи, минимум текста, длинные вставки сайта и слайдов.
+const keyword = (fromSec: number, toSec: number, word: string, hint?: string): Scene => ({
+  fromSec,
+  toSec,
+  render: () => createElement(KeywordCard, { word, hint }),
+});
+
+const sb8348: readonly Scene[] = [
+  keyword(2.5, 5.8, "вайб-кодинг", "мужской мир"),
+  site(10.6, 14.6, 2, "Сайт", "сделала вчера"),
+  slides(14.7, 22.4, ["01", "02", "03", "04"]),
+  keyword(28.4, 31.2, "результат?"),
+  keyword(31.6, 35.2, "сделаю или научу"),
+  keyword(36.2, 38.8, "описание ↓"),
+];
+
 export const PLANS: Record<PlanId, readonly Scene[]> = {
   video1,
   video2,
@@ -366,4 +384,5 @@ export const PLANS: Record<PlanId, readonly Scene[]> = {
   s8347,
   s8348,
   s8349,
+  sb8348,
 };

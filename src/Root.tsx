@@ -4,6 +4,8 @@ import {
   calculateCaptionedVideoMetadata,
   captionedVideoSchema,
 } from "./CaptionedVideo";
+import { FontKey } from "./fonts";
+import { FontLab } from "./FontLab";
 import { PlanId } from "./scenes/plans";
 import { LayoutName } from "./tokens/layout";
 import { ThemeName } from "./tokens/theme";
@@ -32,12 +34,15 @@ const EXPERIMENT_VIDEOS: readonly { key: string; file: string; plan: PlanId }[] 
 const EXPERIMENT_THEMES: readonly ThemeName[] = ["sticker", "glass"];
 const EXPERIMENT_LAYOUTS: readonly LayoutName[] = ["mix", "split", "overlay", "intro"];
 
+type Extras = { design?: "classic" | "v2"; subtitleFont?: FontKey };
+
 const makeComposition = (
   id: string,
   file: string,
   plan: PlanId,
   theme: ThemeName,
   layout: LayoutName,
+  extras: Extras = {},
 ): React.ReactNode => (
   <Composition
     key={id}
@@ -47,7 +52,15 @@ const makeComposition = (
     schema={captionedVideoSchema}
     width={1080}
     height={1920}
-    defaultProps={{ src: staticFile(file), plan, theme, layout }}
+    defaultProps={{
+      src: staticFile(file),
+      plan,
+      theme,
+      layout,
+      design: extras.design ?? "classic",
+      subtitleFont: extras.subtitleFont ?? "Evolventa",
+      safeGuides: false,
+    }}
   />
 );
 
@@ -79,10 +92,35 @@ const buildExperiments = (): React.ReactNode[] => {
   return items;
 };
 
+// Песочница: один ролик (8348) в новом оформлении; здесь обкатываем субтитры, шрифт и рамки Instagram.
+const buildSandbox = (): React.ReactNode[] => [
+  makeComposition("Sandbox-sticker-mix", "s8348.mp4", "sb8348", "sticker", "mix", {
+    design: "v2",
+    subtitleFont: "Onest",
+  }),
+  makeComposition("Sandbox-glass-mix", "s8348.mp4", "sb8348", "glass", "mix", {
+    design: "v2",
+    subtitleFont: "Onest",
+  }),
+  makeComposition("Sandbox-glass-overlay", "s8348.mp4", "sb8348", "glass", "overlay", {
+    design: "v2",
+    subtitleFont: "Onest",
+  }),
+];
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {buildSandbox()}
       {buildMain()}
+      <Composition
+        id="FontLab"
+        component={FontLab}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Folder name="Classic-split">{buildClassic()}</Folder>
       <Folder name="Experiments-style">{buildExperiments()}</Folder>
     </>

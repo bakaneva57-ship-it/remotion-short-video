@@ -6,7 +6,8 @@ import { PlanId } from "./plans";
 import { getTimedScenes } from "./timeline";
 
 // mode "stage": верхняя половина кадра с фоном темы (раскладки split, intro, mix).
-// mode "overlay": карточки поверх видео, уменьшенные и прижатые к низу.
+// mode "overlay": карточки поверх видео, уменьшенные.
+// design "v2": карточки уменьшены и сдвинуты в безопасную зону Instagram; в режиме overlay стоят вверху.
 // Наклейки (сцены "pop") сюда не попадают: их рисует PopLayer.
 export const TopStage: React.FC<{
   readonly plan: PlanId;
@@ -14,7 +15,8 @@ export const TopStage: React.FC<{
   readonly mode: "stage" | "overlay";
   readonly visible: number;
   readonly minFromSec: number;
-}> = ({ plan, segments, mode, visible, minFromSec }) => {
+  readonly design: "classic" | "v2";
+}> = ({ plan, segments, mode, visible, minFromSec, design }) => {
   const { fps } = useVideoConfig();
 
   const scenes = getTimedScenes(plan, segments)
@@ -30,17 +32,29 @@ export const TopStage: React.FC<{
     ));
 
   if (mode === "overlay") {
+    const v2 = design === "v2";
     return (
       <AbsoluteFill
-        style={{
-          top: undefined,
-          bottom: 40,
-          height: 880,
-          // Поверх видео (видео в DOM идёт после, поэтому слой поднимаем явно)
-          zIndex: 1,
-          transform: "scale(0.64)",
-          transformOrigin: "50% 100%",
-        }}
+        style={
+          v2
+            ? {
+                // Вверху, под верхней границей интерфейса Instagram
+                top: 230,
+                height: 700,
+                zIndex: 1,
+                transform: "scale(0.6)",
+                transformOrigin: "50% 0%",
+              }
+            : {
+                top: undefined,
+                bottom: 40,
+                height: 880,
+                // Поверх видео (видео в DOM идёт после, поэтому слой поднимаем явно)
+                zIndex: 1,
+                transform: "scale(0.64)",
+                transformOrigin: "50% 100%",
+              }
+        }
       >
         {scenes}
       </AbsoluteFill>
@@ -56,7 +70,14 @@ export const TopStage: React.FC<{
         opacity: visible,
       }}
     >
-      {scenes}
+      {design === "v2" ? (
+        // Карточки между верхней границей Instagram (250) и полосой субтитров (около 840)
+        <AbsoluteFill style={{ top: 250, height: 580 }}>
+          <AbsoluteFill style={{ transform: "scale(0.72)" }}>{scenes}</AbsoluteFill>
+        </AbsoluteFill>
+      ) : (
+        scenes
+      )}
     </AbsoluteFill>
   );
 };
