@@ -15,6 +15,7 @@
 - Предпросмотр: `node node_modules/@remotion/cli/remotion-cli.js studio --no-open --port=3000` (http://localhost:3000).
 - Рендер: из Studio кнопкой Render, либо `npx remotion render CaptionedVideo <путь>.mp4 --port=3100` (порт отличается от Studio).
 - Субтитры (основной способ, GigaAM, русский): `.venv/bin/python scripts/gigaam_transcribe.py public/<видео>.mp4 public/<видео>.json`. Исправления слов: `data/glossary.json`. Старый вариант через Whisper: `node sub.mjs public/<видео>.mp4`.
+- Пересборка видео после очистки места: `zsh scripts/rebuild_media.sh` (из исходников `inbox/slezy`; сконвертированные и «без пауз» файлы в `public/` можно спокойно удалять).
 - Вырезание пауз: `python3 -I scripts/make_cuts.py <имя1> <имя2> …` (пишет `src/data/cuts.ts`, видео при этом не режется, Remotion проигрывает оставленные куски).
 - Проверка типов: `npx tsc --noEmit`.
 
