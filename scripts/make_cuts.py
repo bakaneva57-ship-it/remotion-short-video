@@ -7,6 +7,8 @@ Remotion не режет файл: он проигрывает только ос
 а субтитры и вставки сдвигает на удалённое время (см. src/cuts.ts).
 """
 
+from __future__ import annotations
+
 import json
 import re
 import subprocess
@@ -48,6 +50,37 @@ def detect_silences(video: Path, duration: float) -> list[tuple[float, float]]:
     return pairs
 
 
+LEAD_SEC = 0.15  # запас перед первым словом фразы
+TAIL_SEC = 0.12  # запас после последнего слова (конец слова в расшифровке уже с запасом ~0,25 с)
+WORD_GAP_SEC = 0.3  # пауза между словами длиннее этого (по расшифровке) вырезается
+
+
+def transcript_segments(name: str, duration: float) -> list[list[float]] | None:
+    """Куски речи по словам расшифровки public/<имя>.json. Надёжнее, чем по уровню звука:
+    не зависит от шума на фоне (улица, ветер)."""
+    path = Path("public") / f"{name}.json"
+    if not path.exists():
+        return None
+    words = json.loads(path.read_text(encoding="utf-8"))
+    if not words:
+        return None
+    spans: list[list[float]] = []
+    for word in words:
+        start, end = word["startMs"] / 1000, word["endMs"] / 1000
+        if spans and start - spans[-1][1] < WORD_GAP_SEC:
+            spans[-1][1] = max(spans[-1][1], end)
+        else:
+            spans.append([start, end])
+    segments: list[list[float]] = []
+    for start, end in spans:
+        piece = [max(0.0, start - LEAD_SEC), min(duration, end + TAIL_SEC)]
+        if segments and piece[0] <= segments[-1][1]:
+            segments[-1][1] = piece[1]
+        else:
+            segments.append(piece)
+    return [[round(a, 3), round(b, 3)] for a, b in segments]
+
+
 def kept_segments(duration: float, silences: list[tuple[float, float]]) -> list[list[float]]:
     segments: list[list[float]] = []
     pos = 0.0
@@ -68,15 +101,20 @@ MIN_SEGMENT_SEC = 0.4  # куски короче не оставляем: на �
 
 
 def merge_short(segments: list[list[float]]) -> list[list[float]]:
-    """Если оставленный кусок короче MIN_SEGMENT_SEC, паузу рядом с ним не режем:
-    куски склеиваются вместе с паузой между ними."""
-    merged: list[list[float]] = []
-    for start, end in segments:
-        if merged and ((end - start) < MIN_SEGMENT_SEC or (merged[-1][1] - merged[-1][0]) < MIN_SEGMENT_SEC):
-            merged[-1][1] = end
+    """Если оставленный кусок короче MIN_SEGMENT_SEC, склеиваем его с тем соседом, до которого пауза короче
+    (короткая пауза остаётся, длинная вырезается). Так микро-куски не мелькают, а лишних пауз не появляется."""
+    segs = [list(x) for x in segments]
+    while True:
+        short = next((i for i, x in enumerate(segs) if (x[1] - x[0]) < MIN_SEGMENT_SEC and len(segs) > 1), None)
+        if short is None:
+            return segs
+        gap_prev = segs[short][0] - segs[short - 1][1] if short > 0 else float("inf")
+        gap_next = segs[short + 1][0] - segs[short][1] if short < len(segs) - 1 else float("inf")
+        if gap_prev <= gap_next:
+            segs[short - 1][1] = segs[short][1]
         else:
-            merged.append([start, end])
-    return merged
+            segs[short + 1][0] = segs[short][0]
+        del segs[short]
 
 
 def render_cut_video(name: str, segments: list[list[float]]) -> None:
@@ -118,7 +156,8 @@ def main() -> None:
     for name in names:
         video = Path("public") / f"{name}.mp4"
         duration = duration_of(video)
-        segments = merge_short(kept_segments(duration, detect_silences(video, duration)))
+        by_words = transcript_segments(name, duration)
+        segments = merge_short(by_words if by_words is not None else kept_segments(duration, detect_silences(video, duration)))
         kept = sum(end - start for start, end in segments)
         print(f"{name}: {duration:.1f}s -> {kept:.1f}s (вырезано {duration - kept:.1f}s, кусков {len(segments)})")
         result[name] = segments

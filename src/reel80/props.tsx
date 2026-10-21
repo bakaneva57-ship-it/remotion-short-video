@@ -1,6 +1,9 @@
 import React from "react";
 import {
   interpolate,
+  OffthreadVideo,
+  Sequence,
+  staticFile,
   spring,
   useCurrentFrame,
   useVideoConfig,
@@ -17,8 +20,9 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // Стеклянная карточка в стиле интерфейса: тёмная, с тонкой рамкой, появляется и исчезает мягко.
 const GlassCard: React.FC<{
   readonly width?: number;
+  readonly pad?: number;
   readonly children: React.ReactNode;
-}> = ({ width = 780, children }) => {
+}> = ({ width = 780, pad = 34, children }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 17, stiffness: 160 } });
@@ -28,7 +32,7 @@ const GlassCard: React.FC<{
     <div
       style={{
         width,
-        padding: 34,
+        padding: pad,
         borderRadius: 40,
         background: "linear-gradient(160deg, rgba(46, 41, 43, 0.9), rgba(24, 21, 23, 0.86))",
         border: "1.5px solid rgba(255, 255, 255, 0.15)",
@@ -476,6 +480,71 @@ export const ToggleCard: React.FC<{ readonly onAt: number }> = ({ onAt }) => {
           }}
         >
           <div style={{ width: 68, height: 68, borderRadius: 34, backgroundColor: "#fff", transform: `translateX(${p * 60}px)` }} />
+        </div>
+      </div>
+    </GlassCard>
+  );
+};
+
+export type ClipItem = {
+  readonly src: string;
+  readonly label: string;
+  readonly fromAt: number;
+};
+
+// Видео-вставки: ролик меняется на каждом слове ("биты", "барабан", "гитара", "поёт")
+export const VideoClipsCard: React.FC<{ readonly clips: readonly ClipItem[] }> = ({ clips }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const at = useFrameAt();
+
+  let active = 0;
+  for (let i = 0; i < clips.length; i++) {
+    if (frame >= at(clips[i].fromAt)) {
+      active = i;
+    }
+  }
+  const sinceSwap = frame - at(clips[active].fromAt);
+  const chip = spring({ frame: sinceSwap - 3, fps, config: { damping: 14, stiffness: 200 } });
+  const pop = interpolate(sinceSwap, [0, 5], [1.05, 1], clamp);
+
+  return (
+    <GlassCard pad={10}>
+      <div style={{ position: "relative", width: "100%", height: 430, borderRadius: 32, overflow: "hidden", backgroundColor: "#000" }}>
+        {clips.map((clip, i) => (
+          <Sequence
+            key={clip.src}
+            from={Math.max(0, Math.round(at(clip.fromAt)))}
+            durationInFrames={Math.max(
+              1,
+              Math.round((i + 1 < clips.length ? at(clips[i + 1].fromAt) : at(clip.fromAt) + 90) - at(clip.fromAt)),
+            )}
+            layout="none"
+          >
+            <OffthreadVideo
+              src={staticFile(clip.src)}
+              muted
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${i === active ? pop : 1})` }}
+            />
+          </Sequence>
+        ))}
+        <div
+          style={{
+            position: "absolute",
+            left: 24,
+            bottom: 22,
+            padding: "10px 30px",
+            borderRadius: 999,
+            fontSize: 38,
+            fontWeight: 700,
+            color: "#1b1210",
+            backgroundColor: "#ffd3a8",
+            boxShadow: "0 0 30px rgba(255, 211, 168, 0.5)",
+            opacity: Math.min(1, chip * 1.3),
+            transform: `translateY(${(1 - chip) * 24}px)`,
+          }}
+        >
+          {clips[active].label}
         </div>
       </div>
     </GlassCard>

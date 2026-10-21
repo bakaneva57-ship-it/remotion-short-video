@@ -8,6 +8,7 @@ import {
   SliderCard,
   TeamCard,
   ToggleCard,
+  VideoClipsCard,
 } from "./props";
 
 // Времена: секунды в ИСХОДНОМ видео (до вырезания пауз); их пересчитывает Reel80.
@@ -24,19 +25,25 @@ export const P2_PROPS: readonly PropScene[] = [
   // "сотрудник или команда сотрудников"
   { fromSec: 15.2, toSec: 18.3, render: () => createElement(TeamCard, { teamAt: 16.3 }) },
   // "один пишет биты, один на барабане, другой на гитаре, третий поёт ... не умеешь управлять"
+  // видео-вставки на слова: биты (пластинка), барабан, гитара, поёт (певица)
   {
-    fromSec: 18.7,
-    toSec: 28.3,
+    fromSec: 19.3,
+    toSec: 24.95,
     render: () =>
-      createElement(MixerCard, {
-        activeAt: [
-          [19.4, 20.7],
-          [22.0, 22.85],
-          [22.95, 23.65],
-          [23.75, 24.6],
+      createElement(VideoClipsCard, {
+        clips: [
+          { src: "assets/stock/video/vinyl.mp4", label: "биты", fromAt: 19.3 },
+          { src: "assets/stock/video/drums.mp4", label: "барабан", fromAt: 21.95 },
+          { src: "assets/stock/video/guitar.mp4", label: "гитара", fromAt: 22.9 },
+          { src: "assets/stock/video/singer.mp4", label: "вокал", fromAt: 23.7 },
         ],
-        chaosAt: 25.2,
       }),
+  },
+  // "не умеешь всеми ими управлять": микшер уходит в перегруз
+  {
+    fromSec: 25.1,
+    toSec: 28.3,
+    render: () => createElement(MixerCard, { activeAt: [], chaosAt: 25.5 }),
   },
   // "нейронка выдаст картинку, но вкус и смысл твои"
   {

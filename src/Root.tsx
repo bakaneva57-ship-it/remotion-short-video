@@ -6,6 +6,7 @@ import {
 } from "./CaptionedVideo";
 import { FontKey } from "./fonts";
 import { FontLab } from "./FontLab";
+import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
 import { PlanId } from "./scenes/plans";
 import { LayoutName } from "./tokens/layout";
@@ -136,6 +137,14 @@ export const RemotionRoot: React.FC = () => {
       />
       {buildSandbox()}
       <Folder name="New-format">{buildNewFormat()}</Folder>
+      <Composition
+        id="FontLab80"
+        component={FontLab80}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="FontLab"
         component={FontLab}

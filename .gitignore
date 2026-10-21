@@ -20,3 +20,4 @@ public/*.mp4
 data/stock-candidates.json
 public/**/*.mp4
 !public/sample-video.mp4
+data/stock-video-candidates.json
