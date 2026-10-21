@@ -1,0 +1,1 @@
+highpass=f=90,arnndn=m=models/bd.rnnn:mix=0.85,adeclick=w=55:o=75:t=2,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=3,alimiter=limit=0.9

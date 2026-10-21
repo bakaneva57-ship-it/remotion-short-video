@@ -10,6 +10,7 @@ Remotion не режет файл: он проигрывает только ос
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -119,6 +120,15 @@ def merge_short(segments: list[list[float]]) -> list[list[float]]:
         del segs[short]
 
 
+def voice_chain() -> str:
+    """Очистка голоса (шум, щелчки, тембр, ровная громкость): цепочка лежит в models/voice-chain.txt.
+    Отключить: VOICE_CLEAN=0."""
+    chain = Path("models/voice-chain.txt")
+    if os.environ.get("VOICE_CLEAN") == "0" or not chain.exists():
+        return "anull"
+    return chain.read_text(encoding="utf-8").strip()
+
+
 def render_cut_video(name: str, segments: list[list[float]]) -> None:
     """Склеивает оставленные куски в один файл public/<имя>-cut.mp4: проигрывается без стыков-загрузок.
     На краях кусков звук затухает на 12 мс, чтобы не было щелчков."""
@@ -133,7 +143,7 @@ def render_cut_video(name: str, segments: list[list[float]]) -> None:
             f"afade=t=in:st=0:d={fade},afade=t=out:st={max(0.0, length - fade):.3f}:d={fade}[a{index}]"
         )
         labels.append(f"[v{index}][a{index}]")
-    graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(segments)}:v=1:a=1[v][a]"
+    graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(segments)}:v=1:a=1[v][araw];[araw]{voice_chain()}[a]"
     subprocess.run(
         [
             "ffmpeg", "-v", "error", "-y", "-i", f"public/{name}.mp4",
@@ -155,10 +165,12 @@ ATTEMPTS = [
 ]
 # Основной способ: детектор речи Silero (не зависит от шума на фоне). Параметры: (мин. пауза мс, запас мс).
 VAD_PYTHON = Path(".venv/bin/python")
-VAD_ATTEMPTS = [(180, 40), (140, 30), (100, 20)]
+VAD_ATTEMPTS = [(140, 30), (100, 25), (70, 20)]
 VAD_EXTRA_PAD_SEC = 0.06  # дополнительный запас вокруг речи, чтобы слова не обрывались
-VAD_MAX_PAUSE_SEC = 0.35  # после нарезки пауза между речью длиннее этого недопустима
-VAD_MAX_EDGE_SEC = 0.25  # и тишина в начале/конце длиннее этого тоже
+VAD_MAX_PAUSE_SEC = 0.3  # после нарезки пауза между речью длиннее этого недопустима
+VAD_MAX_EDGE_SEC = 0.2  # и тишина в начале/конце длиннее этого тоже
+WORD_LEAD_SEC = 0.18  # речь не раньше, чем за столько до первого слова куска
+WORD_TAIL_SEC = 0.15  # и не позже, чем через столько после конца последнего слова (отрезает щелчок петлички)
 VERIFY_NOISE_DB = -35
 VERIFY_MIN_SEC = 0.4
 
@@ -169,6 +181,25 @@ def vad_speech(video: Path, min_silence_ms: float, pad_ms: float) -> list[list[f
         capture_output=True, text=True, check=True,
     ).stdout
     return json.loads(out)
+
+
+def clamp_to_words(name: str, segments: list[list[float]]) -> list[list[float]]:
+    """Края кусков подрезаем по словам расшифровки: щелчок петлички и вздох VAD считает речью, а слов там нет.
+    Куски, в которых нет ни одного слова, выбрасываем."""
+    path = Path("public") / f"{name}.json"
+    if not path.exists():
+        return segments
+    words = [
+        (w["startMs"] / 1000, w.get("speechEndMs", w["endMs"]) / 1000)
+        for w in json.loads(path.read_text(encoding="utf-8"))
+    ]
+    clamped = []
+    for a, b in segments:
+        inside = [w for w in words if w[0] < b and w[1] > a]
+        if not inside:
+            continue
+        clamped.append([round(max(a, inside[0][0] - WORD_LEAD_SEC), 3), round(min(b, inside[-1][1] + WORD_TAIL_SEC), 3)])
+    return clamped
 
 
 def vad_problems(video: Path) -> list[str]:
@@ -218,7 +249,7 @@ def main() -> None:
                         merged[-1][1] = max(merged[-1][1], seg[1])
                     else:
                         merged.append(seg)
-                segments = merged
+                segments = clamp_to_words(name, merged)
                 if len(segments) <= 1:
                     break
                 render_cut_video(name, segments)
