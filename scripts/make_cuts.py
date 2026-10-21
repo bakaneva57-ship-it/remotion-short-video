@@ -153,8 +153,39 @@ ATTEMPTS = [
     {"noise_db": -30, "min_silence": 0.24, "edge_pad": 0.06},
     {"noise_db": -27, "min_silence": 0.20, "edge_pad": 0.05},
 ]
+# Основной способ: детектор речи Silero (не зависит от шума на фоне). Параметры: (мин. пауза мс, запас мс).
+VAD_PYTHON = Path(".venv/bin/python")
+VAD_ATTEMPTS = [(180, 40), (140, 30), (100, 20)]
+VAD_EXTRA_PAD_SEC = 0.06  # дополнительный запас вокруг речи, чтобы слова не обрывались
+VAD_MAX_PAUSE_SEC = 0.35  # после нарезки пауза между речью длиннее этого недопустима
+VAD_MAX_EDGE_SEC = 0.25  # и тишина в начале/конце длиннее этого тоже
 VERIFY_NOISE_DB = -35
 VERIFY_MIN_SEC = 0.4
+
+
+def vad_speech(video: Path, min_silence_ms: float, pad_ms: float) -> list[list[float]]:
+    out = subprocess.run(
+        [str(VAD_PYTHON), "scripts/vad_segments.py", str(video), str(min_silence_ms), str(pad_ms)],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    return json.loads(out)
+
+
+def vad_problems(video: Path) -> list[str]:
+    """Проверка готового файла детектором речи: слишком длинные паузы между речью и тишина по краям."""
+    duration = duration_of(video)
+    speech = vad_speech(video, 100, 20)
+    if not speech:
+        return ["речь не найдена"]
+    problems = []
+    if speech[0][0] > VAD_MAX_EDGE_SEC:
+        problems.append(f"тишина в начале {speech[0][0]:.2f} с")
+    for (_, prev_end), (next_start, _) in zip(speech, speech[1:]):
+        if next_start - prev_end > VAD_MAX_PAUSE_SEC:
+            problems.append(f"пауза {next_start - prev_end:.2f} с на {prev_end:.1f} с")
+    if duration - speech[-1][1] > VAD_MAX_EDGE_SEC:
+        problems.append(f"тишина в конце {duration - speech[-1][1]:.2f} с")
+    return problems
 
 
 def leftover_silences(video: Path) -> list[tuple[float, float]]:
@@ -174,19 +205,45 @@ def main() -> None:
         video = Path("public") / f"{name}.mp4"
         duration = duration_of(video)
         segments = []
-        for attempt, params in enumerate(ATTEMPTS, 1):
-            silences = detect_silences(video, duration, params["noise_db"], params["min_silence"])
-            segments = merge_short(kept_segments(duration, silences, params["edge_pad"]))
-            if len(segments) <= 1:
-                break
-            render_cut_video(name, segments)
-            left = leftover_silences(Path("public") / f"{name}-cut.mp4")
-            if not left:
-                print(f"  проверка пройдена с попытки {attempt}: тишины длиннее {VERIFY_MIN_SEC} с не осталось")
-                break
-            print(f"  попытка {attempt}: осталась тишина {[(round(a, 1), round(b, 1)) for a, b in left]}, ужесточаю")
+        if VAD_PYTHON.exists():
+            for attempt, (silence_ms, pad_ms) in enumerate(VAD_ATTEMPTS, 1):
+                speech = vad_speech(video, silence_ms, pad_ms)
+                segments = [
+                    [max(0.0, round(a - VAD_EXTRA_PAD_SEC, 3)), min(duration, round(b + VAD_EXTRA_PAD_SEC, 3))]
+                    for a, b in speech
+                ]
+                merged = []  # соседние куски с перекрытием склеиваем
+                for seg in segments:
+                    if merged and seg[0] <= merged[-1][1]:
+                        merged[-1][1] = max(merged[-1][1], seg[1])
+                    else:
+                        merged.append(seg)
+                segments = merged
+                if len(segments) <= 1:
+                    break
+                render_cut_video(name, segments)
+                problems = vad_problems(Path("public") / f"{name}-cut.mp4")
+                if not problems:
+                    print(f"  проверка речи пройдена с попытки {attempt} (пауза не длиннее {VAD_MAX_PAUSE_SEC} с, по краям не длиннее {VAD_MAX_EDGE_SEC} с)")
+                    break
+                print(f"  попытка {attempt}: {problems}, ужесточаю")
+            else:
+                print("  ВНИМАНИЕ: после всех попыток остались паузы (проверьте вручную)")
         else:
-            print(f"  ВНИМАНИЕ: после всех попыток осталась тишина в готовом файле (проверьте вручную)")
+            segments = []
+            for attempt, params in enumerate(ATTEMPTS, 1):
+                silences = detect_silences(video, duration, params["noise_db"], params["min_silence"])
+                segments = merge_short(kept_segments(duration, silences, params["edge_pad"]))
+                if len(segments) <= 1:
+                    break
+                render_cut_video(name, segments)
+                left = leftover_silences(Path("public") / f"{name}-cut.mp4")
+                if not left:
+                    print(f"  проверка пройдена с попытки {attempt}: тишины длиннее {VERIFY_MIN_SEC} с не осталось")
+                    break
+                print(f"  попытка {attempt}: осталась тишина {[(round(a, 1), round(b, 1)) for a, b in left]}, ужесточаю")
+            else:
+                print(f"  ВНИМАНИЕ: после всех попыток осталась тишина в готовом файле (проверьте вручную)")
         kept = sum(end - start for start, end in segments)
         print(f"{name}: {duration:.1f}s -> {kept:.1f}s (вырезано {duration - kept:.1f}s, кусков {len(segments)})")
         result[name] = segments

@@ -1,5 +1,5 @@
 import React from "react";
-import { CutSegment } from "../cuts";
+import { CutSegment, zoomedSegments } from "../cuts";
 import {
   interpolate,
   OffthreadVideo,
@@ -27,7 +27,7 @@ export const CutVideo: React.FC<{
   const segment = segments[index];
   const length = Math.max(0.01, segment.to - segment.from);
   const progress = Math.min(1, Math.max(0, (seconds - segment.offset) / length));
-  const punch = index % 2 === 1 ? interpolate(split, [0, 1], [0.14, 0.08]) : 0;
+  const punch = zoomedSegments(segments)[index] ? interpolate(split, [0, 1], [0.14, 0.08]) : 0;
 
   return (
     <OffthreadVideo

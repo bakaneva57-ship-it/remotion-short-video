@@ -567,3 +567,84 @@ export const VideoClipsCard: React.FC<{ readonly clips: readonly ClipItem[] }> =
     </GlassCard>
   );
 };
+
+// "останутся не у дел": статус специалиста меняется с "в сети" на "не у дел"
+export const StatusCard: React.FC<{ readonly offAt: number }> = ({ offAt }) => {
+  const frame = useCurrentFrame();
+  const at = useFrameAt();
+  const off = frame >= at(offAt);
+  const fade = interpolate(frame, [at(offAt), at(offAt) + 8], [0, 1], clamp);
+
+  return (
+    <GlassCard>
+      <Sfx src={SFX.alert} volume={VOLUME.alert} atFrame={at(offAt)} maxFrames={30} />
+      <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+        <div
+          style={{
+            width: 120,
+            height: 120,
+            borderRadius: 60,
+            background: "linear-gradient(145deg, #ff8a3d, #6b3a1f)",
+            filter: `grayscale(${fade})`,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            fontSize: 52,
+            fontWeight: 700,
+            color: "#fff",
+          }}
+        >
+          Я
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 46, fontWeight: 700 }}>Специалист</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 10 }}>
+            <div style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: off ? "#ff453a" : GREEN, boxShadow: `0 0 18px ${off ? "#ff453a" : GREEN}` }} />
+            <div style={{ fontSize: 34, color: off ? "#ff9d96" : MUTED }}>{off ? "не у дел" : "в деле"}</div>
+          </div>
+        </div>
+      </div>
+    </GlassCard>
+  );
+};
+
+// "не замена человеку": "Замена" зачёркивается, "Помощник" отмечается
+export const CompareCard: React.FC<{ readonly strikeAt: number; readonly okAt: number }> = ({
+  strikeAt,
+  okAt,
+}) => {
+  const frame = useCurrentFrame();
+  const at = useFrameAt();
+  const strike = interpolate(frame, [at(strikeAt), at(strikeAt) + 10], [0, 1], clamp);
+  const ok = interpolate(frame, [at(okAt), at(okAt) + 8], [0, 1], clamp);
+
+  return (
+    <GlassCard>
+      <Sfx src={SFX.click} volume={VOLUME.click} atFrame={at(strikeAt)} maxFrames={10} />
+      <Sfx src={SFX.toggle} volume={VOLUME.click * 0.7} atFrame={at(okAt)} maxFrames={14} />
+      <div style={{ position: "relative", display: "inline-block", marginBottom: 26 }}>
+        <div style={{ fontSize: 60, fontWeight: 700, color: strike > 0.5 ? MUTED : CREAM }}>ИИ заменит человека</div>
+        <div style={{ position: "absolute", left: 0, top: "52%", height: 8, width: `${strike * 100}%`, borderRadius: 4, backgroundColor: "#ff453a" }} />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 20, opacity: 0.35 + 0.65 * ok }}>
+        <div
+          style={{
+            width: 62,
+            height: 62,
+            borderRadius: 31,
+            backgroundColor: ok > 0.5 ? GREEN : "rgba(255,255,255,0.15)",
+            color: "#1b1210",
+            fontSize: 40,
+            fontWeight: 700,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          {ok > 0.5 ? "✓" : ""}
+        </div>
+        <div style={{ fontSize: 60, fontWeight: 700 }}>ИИ — сотрудник</div>
+      </div>
+    </GlassCard>
+  );
+};

@@ -6,6 +6,8 @@ import {
   MixerCard,
   PromptCard,
   SliderCard,
+  StatusCard,
+  CompareCard,
   TeamCard,
   ToggleCard,
   VideoClipsCard,
@@ -20,8 +22,34 @@ export type PropScene = {
 
 // Пробный ролик "проба монтаж 2": что показываем под каждую мысль.
 export const P2_PROPS: readonly PropScene[] = [
+  // "зачем учиться делать контент ИИ": видео про нейросеть
+  {
+    fromSec: 0.6,
+    toSec: 4.45,
+    render: () =>
+      createElement(VideoClipsCard, {
+        clips: [{ src: "assets/stock/video/ai-brain.mp4", label: "контент ИИ", fromAt: 0.6 }],
+      }),
+  },
   // "по одной кнопке": курсор жмёт кнопку
   { fromSec: 4.6, toSec: 7.1, render: () => createElement(GenerateCard, { clickAt: 5.75 }) },
+  // "даже если вдруг так случится, те, кто этого ждут": время идёт (часы)
+  {
+    fromSec: 7.2,
+    toSec: 9.95,
+    render: () =>
+      createElement(VideoClipsCard, {
+        clips: [{ src: "assets/stock/video/time-spiral.mp4", label: "ждут", fromAt: 7.2 }],
+      }),
+  },
+  // "останутся не у дел": статус меняется
+  { fromSec: 10.05, toSec: 12.0, render: () => createElement(StatusCard, { offAt: 10.2 }) },
+  // "ИИшка не замена человеку"
+  {
+    fromSec: 13.5,
+    toSec: 15.1,
+    render: () => createElement(CompareCard, { strikeAt: 14.45, okAt: 14.9 }),
+  },
   // "сотрудник или команда сотрудников"
   { fromSec: 15.2, toSec: 18.3, render: () => createElement(TeamCard, { teamAt: 16.3 }) },
   // "один пишет биты, один на барабане, другой на гитаре, третий поёт ... не умеешь управлять"
@@ -51,6 +79,15 @@ export const P2_PROPS: readonly PropScene[] = [
     toSec: 33.3,
     render: () => createElement(PromptCard, { tasteAt: 30.39, meaningAt: 30.75 }),
   },
+  // "без знания всех инструментов и работы каждого из них": руки с инструментом
+  {
+    fromSec: 33.4,
+    toSec: 37.3,
+    render: () =>
+      createElement(VideoClipsCard, {
+        clips: [{ src: "assets/stock/video/tools.mp4", label: "инструменты", fromAt: 33.4 }],
+      }),
+  },
   // "получается херня"
   { fromSec: 37.4, toSec: 41.0, render: () => createElement(ErrorCard, { shakeAt: 38.3 }) },
   // "тыкать на кнопки"
@@ -61,6 +98,15 @@ export const P2_PROPS: readonly PropScene[] = [
   },
   // "умение ими управлять"
   { fromSec: 45.3, toSec: 47.1, render: () => createElement(SliderCard, { fromAt: 45.4, toAt: 46.6 }) },
+  // "если ты новичок и не знаешь как": человек за ноутбуком
+  {
+    fromSec: 47.1,
+    toSec: 50.4,
+    render: () =>
+      createElement(VideoClipsCard, {
+        clips: [{ src: "assets/stock/video/learning.mp4", label: "новичок", fromAt: 47.1 }],
+      }),
+  },
   // "читай описание"
   { fromSec: 50.5, toSec: 53.5, render: () => createElement(ToggleCard, { onAt: 52.0 }) },
 ];

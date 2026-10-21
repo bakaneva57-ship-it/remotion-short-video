@@ -53,3 +53,17 @@ export const toCutTime = (
   }
   return totalSec(segments);
 };
+
+// Какие куски приближены (прячет склейку). Меняем приближение только на кусках не короче 0,8 с:
+// на коротких оно "дёргалось" бы. Короткий кусок остаётся в том же состоянии, что и предыдущий.
+export const zoomedSegments = (segments: readonly CutSegment[]): readonly boolean[] => {
+  const flags: boolean[] = [];
+  let zoomed = false;
+  segments.forEach((segment, index) => {
+    if (index > 0 && segment.to - segment.from >= 0.8) {
+      zoomed = !zoomed;
+    }
+    flags.push(zoomed);
+  });
+  return flags;
+};

@@ -15,13 +15,13 @@ export const SFX = {
 
 // Громкости: голос = 1. Подбираются на слух; меняются только здесь.
 export const VOLUME = {
-  cardEnter: 0.55,
-  cardSweep: 0.18,
-  click: 0.9,
-  alert: 0.45,
-  whoosh: 0.35,
-  zoom: 0.4,
-  music: 0.1,
+  cardEnter: 0.4,
+  cardSweep: 0.12,
+  click: 0.65,
+  alert: 0.32,
+  whoosh: 0.25,
+  zoom: 0.3,
+  music: 0.06,
 } as const;
 
 // Музыка на фоне (4 варианта лежат в public/assets/music/).
@@ -43,14 +43,24 @@ export const Sfx: React.FC<{
 );
 
 // Фоновая музыка: плавно входит в начале и затихает в конце ролика.
-export const Music: React.FC<{ readonly durationInFrames: number }> = ({ durationInFrames }) => (
+// dips: промежутки (в кадрах), где музыка затихает почти до нуля: на чёрно-белом/затемнении
+// звук тоже "проваливается", поэтому смысловой удар слышно так же, как видно.
+export const Music: React.FC<{
+  readonly durationInFrames: number;
+  readonly dips?: readonly (readonly [number, number])[];
+}> = ({ durationInFrames, dips = [] }) => (
   <Audio
     src={staticFile(MUSIC_TRACK)}
     loop
     volume={(f) => {
       const fadeIn = Math.min(1, f / 30);
       const fadeOut = Math.min(1, Math.max(0, (durationInFrames - f) / 45));
-      return VOLUME.music * fadeIn * fadeOut;
+      let duck = 1;
+      for (const dip of dips) {
+        const ramp = Math.min(1, Math.max(0, Math.min((f - (dip[0] - 8)) / 8, (dip[1] + 8 - f) / 8)));
+        duck = Math.min(duck, 1 - 0.85 * ramp);
+      }
+      return VOLUME.music * fadeIn * fadeOut * duck;
     }}
   />
 );

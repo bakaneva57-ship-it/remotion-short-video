@@ -16,7 +16,7 @@ import {
   watchStaticFile,
 } from "remotion";
 import { z } from "zod";
-import { CutSegment, getSegments, toCutTime, totalSec } from "../cuts";
+import { CutSegment, getSegments, toCutTime, totalSec, zoomedSegments } from "../cuts";
 import { SceneClockContext } from "./clock";
 import { REEL_FONT, waitReelFont } from "./font";
 import { KineticText } from "./KineticText";
@@ -75,7 +75,7 @@ const Reel80Video: React.FC<{
     1,
     Math.max(0, (seconds - segment.offset) / Math.max(0.01, segment.to - segment.from)),
   );
-  const scale = 1 + (index % 2 === 1 ? 0.06 : 0) + 0.03 * progress;
+  const scale = 1 + (zoomedSegments(segments)[index] ? 0.06 : 0) + 0.03 * progress;
 
   const style = {
     width: "100%",
@@ -204,7 +204,16 @@ export const Reel80: React.FC<{ src: string }> = ({ src }) => {
         </Sequence>
       ))}
       <KineticText phrases={phrases} />
-      <Music durationInFrames={durationInFrames} />
+      <Music
+        durationInFrames={durationInFrames}
+        dips={P2_GRAY.map(
+          (range) =>
+            [
+              Math.round(toCutTime(segments, range[0]) * fps),
+              Math.round(toCutTime(segments, range[1]) * fps),
+            ] as const,
+        )}
+      />
       {P2_GRAY.map((range) => (
         <Sfx
           key={range[0]}
