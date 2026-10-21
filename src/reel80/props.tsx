@@ -540,7 +540,9 @@ export const VideoClipsCard: React.FC<{ readonly clips: readonly ClipItem[] }> =
           >
             <OffthreadVideo
               src={staticFile(clip.src)}
-              muted
+              // у вставок из библиотеки оставляем свой звук тихо (3%), как в регламенте: вставки не должны быть немыми
+              muted={!clip.src.includes("/library/")}
+              volume={VOLUME.insertAmbient}
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${i === active ? pop : 1})` }}
             />
           </Sequence>

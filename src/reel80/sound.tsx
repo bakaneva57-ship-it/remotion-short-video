@@ -22,6 +22,7 @@ export const VOLUME = {
   whoosh: 0.25,
   zoom: 0.3,
   music: 0.06,
+  insertAmbient: 0.03, // собственный звук видео-вставок
 } as const;
 
 // Музыка на фоне (4 варианта лежат в public/assets/music/).

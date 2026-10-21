@@ -22,3 +22,6 @@ public/**/*.mp4
 !public/sample-video.mp4
 data/stock-video-candidates.json
 public/assets/music/*.mp3
+
+# Личная библиотека вставок (чаты, фото, видео): не в git
+public/assets/library/

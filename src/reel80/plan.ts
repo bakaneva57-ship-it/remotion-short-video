@@ -22,24 +22,24 @@ export type PropScene = {
 
 // Пробный ролик "проба монтаж 2": что показываем под каждую мысль.
 export const P2_PROPS: readonly PropScene[] = [
-  // "зачем учиться делать контент ИИ": видео про нейросеть
+  // "зачем учиться делать контент ИИ": ИИ как пульт в руках (не мозг): руки на микшере
   {
     fromSec: 0.6,
     toSec: 4.45,
     render: () =>
       createElement(VideoClipsCard, {
-        clips: [{ src: "assets/stock/video/ai-brain.mp4", label: "контент ИИ", fromAt: 0.6 }],
+        clips: [{ src: "assets/library/экран-монтаж-звук/119-монтажёр-за-пультом.mp4", label: "ИИ в твоих руках", fromAt: 0.6 }],
       }),
   },
   // "по одной кнопке": курсор жмёт кнопку
   { fromSec: 4.6, toSec: 7.1, render: () => createElement(GenerateCard, { clickAt: 5.75 }) },
-  // "даже если вдруг так случится, те, кто этого ждут": время идёт (часы)
+  // "те, кто этого ждут": очередь за чем-то (ожидание вместо часов)
   {
     fromSec: 7.2,
     toSec: 9.95,
     render: () =>
       createElement(VideoClipsCard, {
-        clips: [{ src: "assets/stock/video/time-spiral.mp4", label: "ждут", fromAt: 7.2 }],
+        clips: [{ src: "assets/library/мультики-3д/049-очередь-в-гум-3д.mp4", label: "ждут", fromAt: 7.2 }],
       }),
   },
   // "останутся не у дел": статус меняется
@@ -79,13 +79,13 @@ export const P2_PROPS: readonly PropScene[] = [
     toSec: 33.3,
     render: () => createElement(PromptCard, { tasteAt: 30.39, meaningAt: 30.75 }),
   },
-  // "без знания всех инструментов и работы каждого из них": руки с инструментом
+  // "без знания всех инструментов": таймлайн с десятками дорожек и кнопок
   {
     fromSec: 33.4,
     toSec: 37.3,
     render: () =>
       createElement(VideoClipsCard, {
-        clips: [{ src: "assets/stock/video/tools.mp4", label: "инструменты", fromAt: 33.4 }],
+        clips: [{ src: "assets/library/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4", label: "инструменты", fromAt: 33.4 }],
       }),
   },
   // "получается херня"
@@ -98,13 +98,13 @@ export const P2_PROPS: readonly PropScene[] = [
   },
   // "умение ими управлять"
   { fromSec: 45.3, toSec: 47.1, render: () => createElement(SliderCard, { fromAt: 45.4, toAt: 46.6 }) },
-  // "если ты новичок и не знаешь как": человек за ноутбуком
+  // "если ты новичок и не знаешь как": растерянный человек перед машиной
   {
     fromSec: 47.1,
     toSec: 50.4,
     render: () =>
       createElement(VideoClipsCard, {
-        clips: [{ src: "assets/stock/video/learning.mp4", label: "новичок", fromAt: 47.1 }],
+        clips: [{ src: "assets/library/мультики-3д/055-мотоциклист-расстроен.mp4", label: "новичок", fromAt: 47.1 }],
       }),
   },
   // "читай описание"
