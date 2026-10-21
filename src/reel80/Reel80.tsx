@@ -22,6 +22,7 @@ import { REEL_FONT, waitReelFont } from "./font";
 import { KineticText } from "./KineticText";
 import { buildPhrases } from "./phrases";
 import { P2_GRAY, P2_PROPS } from "./plan";
+import { Music, SFX, Sfx, VOLUME } from "./sound";
 
 export const reel80Schema = z.object({ src: z.string() });
 
@@ -203,6 +204,16 @@ export const Reel80: React.FC<{ src: string }> = ({ src }) => {
         </Sequence>
       ))}
       <KineticText phrases={phrases} />
+      <Music durationInFrames={durationInFrames} />
+      {P2_GRAY.map((range) => (
+        <Sfx
+          key={range[0]}
+          src={SFX.zoom}
+          volume={VOLUME.zoom}
+          atFrame={toCutTime(segments, range[0]) * fps}
+          maxFrames={40}
+        />
+      ))}
     </AbsoluteFill>
   );
 };

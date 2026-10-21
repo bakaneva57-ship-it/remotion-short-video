@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { useFrameAt } from "./clock";
+import { SFX, Sfx, VOLUME } from "./sound";
 
 const CREAM = "#f6ead7";
 const MUTED = "rgba(246, 234, 215, 0.55)";
@@ -43,6 +44,8 @@ const GlassCard: React.FC<{
         transform: `translateY(${(1 - enter) * 50}px) scale(${0.92 + 0.08 * enter})`,
       }}
     >
+      <Sfx src={SFX.popWhoosh} volume={VOLUME.cardEnter} maxFrames={20} />
+      <Sfx src={SFX.sweep} volume={VOLUME.cardSweep} maxFrames={24} />
       {children}
     </div>
   );
@@ -89,6 +92,8 @@ export const GenerateCard: React.FC<{ readonly clickAt: number }> = ({ clickAt }
 
   return (
     <GlassCard>
+      <Sfx src={SFX.mouseClick} volume={VOLUME.click} atFrame={click} maxFrames={12} />
+      <Sfx src={SFX.toggle} volume={VOLUME.click * 0.7} atFrame={click + 34} maxFrames={14} />
       <Title>Нейросеть</Title>
       <div style={{ position: "relative", height: 150 }}>
         <div
@@ -151,6 +156,7 @@ export const TeamCard: React.FC<{ readonly teamAt: number }> = ({ teamAt }) => {
 
   return (
     <GlassCard>
+      <Sfx src={SFX.popWhoosh} volume={VOLUME.cardEnter} atFrame={switchFrame} maxFrames={20} />
       <Title>{team ? "ИИ: команда" : "ИИ: сотрудник"}</Title>
       <div style={{ display: "flex", gap: 26, justifyContent: "space-between", alignItems: "flex-end" }}>
         {AVATARS.map((avatar, i) => {
@@ -198,6 +204,7 @@ export const MixerCard: React.FC<{
 
   return (
     <GlassCard>
+      <Sfx src={SFX.alert} volume={VOLUME.alert} atFrame={at(chaosAt)} maxFrames={30} />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Title>Микшер</Title>
         <div
@@ -269,6 +276,8 @@ export const PromptCard: React.FC<{ readonly tasteAt: number; readonly meaningAt
 
   return (
     <GlassCard>
+      <Sfx src={SFX.click} volume={VOLUME.click} atFrame={at(tasteAt)} maxFrames={10} />
+      <Sfx src={SFX.click} volume={VOLUME.click} atFrame={at(meaningAt)} maxFrames={10} />
       <div
         style={{
           alignSelf: "flex-end",
@@ -337,6 +346,7 @@ export const ErrorCard: React.FC<{ readonly shakeAt: number }> = ({ shakeAt }) =
   return (
     <div style={{ transform: `translateX(${shake}px)` }}>
       <GlassCard>
+        <Sfx src={SFX.alert} volume={VOLUME.alert} atFrame={at(shakeAt)} maxFrames={30} />
         <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
           <div
             style={{
@@ -390,6 +400,9 @@ export const ButtonsCard: React.FC<{ readonly clicksAt: readonly number[] }> = (
 
   return (
     <GlassCard>
+      {clicksAt.map((clickAt) => (
+        <Sfx key={clickAt} src={SFX.mouseClick} volume={VOLUME.click} atFrame={at(clickAt)} maxFrames={12} />
+      ))}
       <Title>Кнопки</Title>
       <div style={{ position: "relative", display: "grid", gridTemplateColumns: `repeat(${COLS}, ${CELL}px)`, gap: GAP }}>
         {BUTTON_GLYPHS.map((glyph, i) => {
@@ -464,6 +477,7 @@ export const ToggleCard: React.FC<{ readonly onAt: number }> = ({ onAt }) => {
 
   return (
     <GlassCard>
+      <Sfx src={SFX.toggle} volume={VOLUME.click} atFrame={at(onAt)} maxFrames={14} />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
           <div style={{ fontSize: 46, fontWeight: 700 }}>Читай описание</div>
@@ -510,6 +524,9 @@ export const VideoClipsCard: React.FC<{ readonly clips: readonly ClipItem[] }> =
 
   return (
     <GlassCard pad={10}>
+      {clips.map((clip) => (
+        <Sfx key={clip.src} src={SFX.whoosh} volume={VOLUME.whoosh} atFrame={at(clip.fromAt)} maxFrames={22} />
+      ))}
       <div style={{ position: "relative", width: "100%", height: 430, borderRadius: 32, overflow: "hidden", backgroundColor: "#000" }}>
         {clips.map((clip, i) => (
           <Sequence

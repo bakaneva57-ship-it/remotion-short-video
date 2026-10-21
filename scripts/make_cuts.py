@@ -31,11 +31,11 @@ def duration_of(video: Path) -> float:
     return float(out)
 
 
-def detect_silences(video: Path, duration: float) -> list[tuple[float, float]]:
+def detect_silences(video: Path, duration: float, noise_db: float = NOISE_DB, min_silence: float = MIN_SILENCE_SEC) -> list[tuple[float, float]]:
     proc = subprocess.run(
         [
             "ffmpeg", "-hide_banner", "-nostats", "-i", str(video),
-            "-af", f"silencedetect=noise={NOISE_DB}dB:d={MIN_SILENCE_SEC}",
+            "-af", f"silencedetect=noise={noise_db}dB:d={min_silence}",
             "-f", "null", "-",
         ],
         capture_output=True,
@@ -66,7 +66,9 @@ def transcript_segments(name: str, duration: float) -> list[list[float]] | None:
         return None
     spans: list[list[float]] = []
     for word in words:
-        start, end = word["startMs"] / 1000, word["endMs"] / 1000
+        start = word["startMs"] / 1000
+        # speechEndMs: настоящий конец речи слова (endMs растянут до следующего слова и скрывает паузы)
+        end = word.get("speechEndMs", word["endMs"]) / 1000
         if spans and start - spans[-1][1] < WORD_GAP_SEC:
             spans[-1][1] = max(spans[-1][1], end)
         else:
@@ -81,12 +83,12 @@ def transcript_segments(name: str, duration: float) -> list[list[float]] | None:
     return [[round(a, 3), round(b, 3)] for a, b in segments]
 
 
-def kept_segments(duration: float, silences: list[tuple[float, float]]) -> list[list[float]]:
+def kept_segments(duration: float, silences: list[tuple[float, float]], edge_pad: float = EDGE_PAD_SEC) -> list[list[float]]:
     segments: list[list[float]] = []
     pos = 0.0
     for start, end in silences:
-        cut_from = start + EDGE_PAD_SEC if start > 0.01 else 0.0
-        cut_to = end - EDGE_PAD_SEC if end < duration - 0.01 else duration
+        cut_from = start + edge_pad if start > 0.01 else 0.0
+        cut_to = end - edge_pad if end < duration - 0.01 else duration
         if cut_to - cut_from < MIN_CUT_SEC:
             continue
         if cut_from > pos:
@@ -145,6 +147,21 @@ def render_cut_video(name: str, segments: list[list[float]]) -> None:
     )
 
 
+# Попытки: всё более чувствительное вырезание. Проверка идёт по готовому файлу (тишина > 0,4 с при -35 дБ).
+ATTEMPTS = [
+    {"noise_db": -33, "min_silence": 0.30, "edge_pad": 0.07},
+    {"noise_db": -30, "min_silence": 0.24, "edge_pad": 0.06},
+    {"noise_db": -27, "min_silence": 0.20, "edge_pad": 0.05},
+]
+VERIFY_NOISE_DB = -35
+VERIFY_MIN_SEC = 0.4
+
+
+def leftover_silences(video: Path) -> list[tuple[float, float]]:
+    duration = duration_of(video)
+    return detect_silences(video, duration, VERIFY_NOISE_DB, VERIFY_MIN_SEC)
+
+
 def main() -> None:
     names = sys.argv[1:]
     # Записи других роликов в src/data/cuts.ts сохраняем: обновляются только названные в аргументах
@@ -156,13 +173,24 @@ def main() -> None:
     for name in names:
         video = Path("public") / f"{name}.mp4"
         duration = duration_of(video)
-        by_words = transcript_segments(name, duration)
-        segments = merge_short(by_words if by_words is not None else kept_segments(duration, detect_silences(video, duration)))
+        segments = []
+        for attempt, params in enumerate(ATTEMPTS, 1):
+            silences = detect_silences(video, duration, params["noise_db"], params["min_silence"])
+            segments = merge_short(kept_segments(duration, silences, params["edge_pad"]))
+            if len(segments) <= 1:
+                break
+            render_cut_video(name, segments)
+            left = leftover_silences(Path("public") / f"{name}-cut.mp4")
+            if not left:
+                print(f"  проверка пройдена с попытки {attempt}: тишины длиннее {VERIFY_MIN_SEC} с не осталось")
+                break
+            print(f"  попытка {attempt}: осталась тишина {[(round(a, 1), round(b, 1)) for a, b in left]}, ужесточаю")
+        else:
+            print(f"  ВНИМАНИЕ: после всех попыток осталась тишина в готовом файле (проверьте вручную)")
         kept = sum(end - start for start, end in segments)
         print(f"{name}: {duration:.1f}s -> {kept:.1f}s (вырезано {duration - kept:.1f}s, кусков {len(segments)})")
         result[name] = segments
         if len(segments) > 1:
-            render_cut_video(name, segments)
             print(f"  -> public/{name}-cut.mp4")
 
     lines = [

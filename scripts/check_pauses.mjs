@@ -19,7 +19,7 @@ const map = (sec) => {
   return offset;
 };
 const total = cuts.reduce((sum, [from, to]) => sum + to - from, 0);
-const words = captions.map((w) => ({ t: w.text.trim(), s: map(w.startMs / 1000), e: map(w.endMs / 1000) }));
+const words = captions.map((w) => ({ t: w.text.trim(), s: map(w.startMs / 1000), e: map((w.speechEndMs ?? w.endMs) / 1000) }));
 
 let longest = 0;
 for (let i = 1; i < words.length; i++) {

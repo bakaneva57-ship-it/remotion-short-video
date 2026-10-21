@@ -1,0 +1,4 @@
+{
+  "_comment": "Каталог вставок. Заполняется после разбора inbox/library. Поля: id, file, tags, when, duration, orientation, source (my/stock).",
+  "items": []
+}

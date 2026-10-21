@@ -18,6 +18,7 @@ import onnx_asr
 
 MODEL = "gigaam-v3-e2e-ctc"
 LAST_TOKEN_TAIL_SEC = 0.25
+SPEECH_END_PAD_SEC = 0.16
 MAX_WORD_GAP_SEC = 0.4
 
 
@@ -44,13 +45,16 @@ def words_from_segment(segment) -> list[dict]:
         if not piece:
             continue
 
+        has_sound = any(ch.isalnum() for ch in piece)
         if new_word or current is None:
-            current = {"text": piece, "start": absolute, "last": absolute}
+            current = {"text": piece, "start": absolute, "last": absolute, "voiced": absolute}
             words.append(current)
             new_word = False
         else:
             current["text"] += piece
             current["last"] = absolute
+            if has_sound:
+                current["voiced"] = absolute
 
     return words
 
@@ -89,6 +93,18 @@ def to_captions(words: list[dict]) -> list[dict]:
     glossary = load_glossary()
     for word in words:
         word["text"] = fix_text(word["text"], glossary)
+    for wrong, right in glossary.items():
+        if " " not in wrong:
+            continue
+        parts, fixes = wrong.split(), right.split()
+        if len(parts) != len(fixes):
+            continue
+        for i in range(len(words) - len(parts) + 1):
+            window = [re.sub(r"[^\w]", "", words[i + k]["text"]).lower() for k in range(len(parts))]
+            if window == [x.lower() for x in parts]:
+                for k, fix in enumerate(fixes):
+                    tail = re.search(r"[^\w]+$", words[i + k]["text"])
+                    words[i + k]["text"] = fix + (tail.group(0) if tail else "")
     fix_capitals(words)
 
     captions = []
@@ -110,6 +126,8 @@ def to_captions(words: list[dict]) -> list[dict]:
                 "endMs": end_ms,
                 "timestampMs": (start_ms + end_ms) // 2,
                 "confidence": 1.0,
+                # Настоящий конец речи слова (последний звучащий токен + запас): по нему режутся паузы
+                "speechEndMs": round((word["voiced"] + SPEECH_END_PAD_SEC) * 1000),
             }
         )
     return captions

@@ -21,3 +21,4 @@ data/stock-candidates.json
 public/**/*.mp4
 !public/sample-video.mp4
 data/stock-video-candidates.json
+public/assets/music/*.mp3

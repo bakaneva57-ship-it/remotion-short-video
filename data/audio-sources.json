@@ -1,0 +1,29 @@
+{
+ "music": [
+  {
+   "file": "public/assets/music/trap-electro-vibes.mp3",
+   "title": "Trap Electro Vibes",
+   "source": "https://assets.mixkit.co/music/126/126.mp3",
+   "license": "Mixkit Free License"
+  },
+  {
+   "file": "public/assets/music/uplifting-bass.mp3",
+   "title": "Uplifting Bass",
+   "source": "https://assets.mixkit.co/music/726/726.mp3",
+   "license": "Mixkit Free License"
+  },
+  {
+   "file": "public/assets/music/stylz.mp3",
+   "title": "Stylz",
+   "source": "https://assets.mixkit.co/music/102/102.mp3",
+   "license": "Mixkit Free License"
+  },
+  {
+   "file": "public/assets/music/hip-hop-02.mp3",
+   "title": "Hip Hop 02",
+   "source": "https://assets.mixkit.co/music/738/738.mp3",
+   "license": "Mixkit Free License"
+  }
+ ],
+ "note": "Скачивание: curl -L -A 'Mozilla/5.0' -o <file> <source>. Файлы музыки в git не хранятся."
+}
