@@ -82,7 +82,9 @@ def render_cut_video(name: str, segments: list[list[float]]) -> None:
         [
             "ffmpeg", "-v", "error", "-y", "-i", f"public/{name}.mp4",
             "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
-            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+            # Опорный кадр каждую секунду: так Remotion быстро и надёжно достаёт любой кадр при рендере
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "30", "-keyint_min", "30",
+            "-pix_fmt", "yuv420p", "-c:a", "aac",
             f"public/{name}-cut.mp4",
         ],
         check=True,
