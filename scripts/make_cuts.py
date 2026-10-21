@@ -7,6 +7,7 @@ Remotion не режет файл: он проигрывает только ос
 а субтитры и вставки сдвигает на удалённое время (см. src/cuts.ts).
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -63,6 +64,21 @@ def kept_segments(duration: float, silences: list[tuple[float, float]]) -> list[
     return segments
 
 
+MIN_SEGMENT_SEC = 0.4  # куски короче не оставляем: на них картинка «мелькает» (склеиваем с соседним)
+
+
+def merge_short(segments: list[list[float]]) -> list[list[float]]:
+    """Если оставленный кусок короче MIN_SEGMENT_SEC, паузу рядом с ним не режем:
+    куски склеиваются вместе с паузой между ними."""
+    merged: list[list[float]] = []
+    for start, end in segments:
+        if merged and ((end - start) < MIN_SEGMENT_SEC or (merged[-1][1] - merged[-1][0]) < MIN_SEGMENT_SEC):
+            merged[-1][1] = end
+        else:
+            merged.append([start, end])
+    return merged
+
+
 def render_cut_video(name: str, segments: list[list[float]]) -> None:
     """Склеивает оставленные куски в один файл public/<имя>-cut.mp4: проигрывается без стыков-загрузок.
     На краях кусков звук затухает на 12 мс, чтобы не было щелчков."""
@@ -93,11 +109,16 @@ def render_cut_video(name: str, segments: list[list[float]]) -> None:
 
 def main() -> None:
     names = sys.argv[1:]
+    # Записи других роликов в src/data/cuts.ts сохраняем: обновляются только названные в аргументах
     result: dict[str, list[list[float]]] = {}
+    existing = Path("src/data/cuts.ts")
+    if existing.exists():
+        for key, body in re.findall(r'"([\w-]+)": (\[\[.*?\]\]),', existing.read_text(encoding="utf-8")):
+            result[key] = json.loads(body)
     for name in names:
         video = Path("public") / f"{name}.mp4"
         duration = duration_of(video)
-        segments = kept_segments(duration, detect_silences(video, duration))
+        segments = merge_short(kept_segments(duration, detect_silences(video, duration)))
         kept = sum(end - start for start, end in segments)
         print(f"{name}: {duration:.1f}s -> {kept:.1f}s (вырезано {duration - kept:.1f}s, кусков {len(segments)})")
         result[name] = segments

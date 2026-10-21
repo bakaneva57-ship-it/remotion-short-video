@@ -6,6 +6,7 @@ import {
 } from "./CaptionedVideo";
 import { FontKey } from "./fonts";
 import { FontLab } from "./FontLab";
+import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
 import { PlanId } from "./scenes/plans";
 import { LayoutName } from "./tokens/layout";
 import { ThemeName } from "./tokens/theme";
@@ -124,6 +125,15 @@ const buildNewFormat = (): React.ReactNode[] =>
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Proba2-80"
+        component={Reel80}
+        calculateMetadata={calculateReel80Metadata}
+        schema={reel80Schema}
+        width={1080}
+        height={1920}
+        defaultProps={{ src: staticFile("p2all.mp4") }}
+      />
       {buildSandbox()}
       <Folder name="New-format">{buildNewFormat()}</Folder>
       <Composition
