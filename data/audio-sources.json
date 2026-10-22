@@ -23,6 +23,18 @@
    "title": "Hip Hop 02",
    "source": "https://assets.mixkit.co/music/738/738.mp3",
    "license": "Mixkit Free License"
+  },
+  {
+   "file": "public/assets/music/mixkit-644.mp3",
+   "title": "Comical",
+   "source": "https://assets.mixkit.co/music/644/644.mp3",
+   "license": "Mixkit Free License"
+  },
+  {
+   "file": "public/assets/music/mixkit-613.mp3",
+   "title": "Kidding Around",
+   "source": "https://assets.mixkit.co/music/613/613.mp3",
+   "license": "Mixkit Free License"
   }
  ],
  "note": "Скачивание: curl -L -A 'Mozilla/5.0' -o <file> <source>. Файлы музыки в git не хранятся."

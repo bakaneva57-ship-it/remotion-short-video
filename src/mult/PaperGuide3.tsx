@@ -89,6 +89,31 @@ const PLAN: readonly (readonly Seg[])[] = [
   ],
 ];
 
+// Звук под каждое действие: шаги при ходьбе и беге, взмах на смене позы/плана, поп на появлении скрина.
+type Snd = { readonly at: number; readonly src: string; readonly vol: number; readonly len?: number };
+const buildSounds = (shots: readonly Shot[]): Snd[] => {
+  const out: Snd[] = [];
+  shots.forEach((sh, i) => {
+    const seg = sh.seg;
+    if (i > 0) out.push({ at: sh.from, src: SFX.swish, vol: 0.16, len: 12 });
+    if (seg.kind === "shot") out.push({ at: sh.from + 0.05, src: SFX.popWhoosh, vol: 0.32, len: 18 });
+    if (seg.kind === "wide") {
+      for (const a of seg.actors) {
+        if (a.x1 === undefined) continue;
+        const run = a.pose === "run";
+        const gap = run ? 0.17 : 0.3;
+        for (let t = sh.from + 0.1; t < sh.to - 0.05; t += gap) {
+          out.push({ at: t, src: run ? SFX.stepFast : SFX.step, vol: run ? 0.5 : 0.42, len: 8 });
+        }
+      }
+    }
+  });
+  out.push({ at: 23.75, src: SFX.popWhoosh, vol: 0.32, len: 18 });
+  return out;
+};
+
+const BOTTOM_CARD = { from: 23.75, to: 26.5 }; // «голые фотки»: скрин внизу под субтитрами (размыт)
+
 type Shot = { readonly from: number; readonly to: number; readonly seg: Seg; readonly line: number };
 const SHOTS: Shot[] = [];
 dialog.lines.forEach((l, i) => {
@@ -103,6 +128,8 @@ dialog.lines.forEach((l, i) => {
     acc += d;
   }
 });
+
+const SOUNDS = buildSounds(SHOTS);
 
 const Person: React.FC<{ readonly a: Actor; readonly frame: number; readonly p: number; readonly speaking: boolean }> = ({ a, frame, p, speaking }) => {
   const e = dialog.env[a.who];
@@ -185,14 +212,19 @@ export const PaperGuide3: React.FC = () => {
         </div>
       )}
       <div style={{ position: "absolute", left: 0, right: 0, top: 1000, height: 920, background: "linear-gradient(180deg, rgba(20,12,6,0) 0%, rgba(20,12,6,0.55) 35%, rgba(20,12,6,0.7) 100%)", pointerEvents: "none" }} />
+      {t >= BOTTOM_CARD.from && t <= BOTTOM_CARD.to && (
+        <div style={{ position: "absolute", left: 40, right: 40, top: 1330 + (1 - spring({ frame: frame - BOTTOM_CARD.from * FPS, fps, config: { damping: 13, stiffness: 140 } })) * 600, borderRadius: 16, overflow: "hidden", border: "10px solid #fff6e6", boxShadow: "0 20px 44px rgba(0,0,0,0.55)", transform: "rotate(-1.2deg)" }}>
+          <Img src={staticFile("mult/res/eta-bottom.jpg")} style={{ width: "100%", display: "block" }} />
+        </div>
+      )}
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ ["--r80-font" as string]: REEL_FONT }}>
         <KineticText phrases={PHRASES} top={1085} />
       </AbsoluteFill>
-      {SHOTS.filter((s, i) => i > 0 && s.seg.bg !== SHOTS[i - 1].seg.bg).map((s, i) => (
-        <Sfx key={i} src={SFX.whoosh} volume={0.22} atFrame={Math.round(s.from * FPS)} maxFrames={18} />
+      {SOUNDS.map((x, i) => (
+        <Sfx key={i} src={x.src} volume={x.vol} atFrame={Math.round(x.at * FPS)} maxFrames={x.len ?? 14} />
       ))}
-      <Music durationInFrames={GUIDE3_FRAMES} dips={[]} />
+      <Music durationInFrames={GUIDE3_FRAMES} dips={[]} track="assets/music/mixkit-644.mp3" volume={0.05} />
       <Audio src={staticFile("mult/dialog4.wav")} />
     </AbsoluteFill>
   );

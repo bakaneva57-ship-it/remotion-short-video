@@ -8,6 +8,7 @@ import { FontKey } from "./fonts";
 import { FontLab } from "./FontLab";
 import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
+import { ReelMemes } from "./reel80/ReelMemes";
 import { PuppetDialog } from "./mult/PuppetDialog";
 import { GUIDE3_FRAMES, PaperGuide3 } from "./mult/PaperGuide3";
 import { GUIDE_FRAMES, PaperGuide } from "./mult/PaperGuide";
@@ -140,6 +141,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ src: staticFile("p2all.mp4") }}
+      />
+      <Composition
+        id="Church-Memes"
+        component={ReelMemes}
+        calculateMetadata={calculateReel80Metadata}
+        schema={reel80Schema}
+        width={1080}
+        height={1920}
+        defaultProps={{ src: staticFile("church.mp4") }}
       />
       <Composition id="Mult-voxel-test" component={VoxelDialog} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Mult-puppet-test" component={PuppetDialog} width={1080} height={1920} fps={30} durationInFrames={330} />

@@ -46,7 +46,13 @@ const Word: React.FC<{
   );
 };
 
-const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = ({ phrase, top }) => {
+export type TextTop = number | ((seconds: number, blockHeight: number) => number);
+
+const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: TextTop; readonly scale: number }> = ({
+  phrase,
+  top,
+  scale,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const nowMs = phrase.startMs + (frame / fps) * 1000;
@@ -55,6 +61,9 @@ const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = 
     extrapolateRight: "clamp",
   });
   const delay = (word: PhraseWord) => ((word.fromMs - phrase.startMs) / 1000) * fps;
+  // Высота блока текста (две строки или одна крупная); по ней положение подбирается относительно лица
+  const blockHeight = (phrase.small.length > 0 ? 54 * 1.08 + 4 + 100 * 1.08 : 112 * 1.08) * scale;
+  const topPx = typeof top === "function" ? top(nowMs / 1000, blockHeight) : top;
 
   return (
     <div
@@ -62,7 +71,7 @@ const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = 
         position: "absolute",
         left: 65,
         width: 950,
-        top,
+        top: topPx,
         textAlign: "center",
         fontFamily: "var(--r80-font)",
         lineHeight: 1.08,
@@ -71,7 +80,7 @@ const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = 
       }}
     >
       {phrase.small.length > 0 ? (
-        <div style={{ fontSize: 54, fontWeight: 500, letterSpacing: "-0.01em" }}>
+        <div style={{ fontSize: 54 * scale, fontWeight: 500, letterSpacing: "-0.01em" }}>
           {phrase.small.map((word, i) => (
             <Word
               key={i}
@@ -87,7 +96,7 @@ const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = 
       ) : null}
       <div
         style={{
-          fontSize: phrase.small.length > 0 ? 100 : 112,
+          fontSize: (phrase.small.length > 0 ? 100 : 112) * scale,
           fontWeight: 700,
           letterSpacing: "-0.025em",
           marginTop: 4,
@@ -111,10 +120,11 @@ const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = 
 
 // Текст по словам прямо поверх говорящего (вместо обычных субтитров): два уровня размера, мягкое свечение,
 // слово, которое говорят сейчас, светится сильнее.
-export const KineticText: React.FC<{ readonly phrases: readonly Phrase[]; readonly top?: number }> = ({
-  phrases,
-  top = TEXT_TOP,
-}) => {
+export const KineticText: React.FC<{
+  readonly phrases: readonly Phrase[];
+  readonly top?: TextTop;
+  readonly scale?: number;
+}> = ({ phrases, top = TEXT_TOP, scale = 1 }) => {
   const { fps } = useVideoConfig();
 
   return (
@@ -129,7 +139,7 @@ export const KineticText: React.FC<{ readonly phrases: readonly Phrase[]; readon
           )}
           layout="none"
         >
-          <PhraseView phrase={phrase} top={top} />
+          <PhraseView phrase={phrase} top={top} scale={scale} />
         </Sequence>
       ))}
     </>

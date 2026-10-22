@@ -11,6 +11,9 @@ export const SFX = {
   click: "assets/sfx/click.wav", // клик по метке
   mouseClick: "assets/sfx/mouseclick.wav", // нажатие кнопки курсором
   toggle: "assets/sfx/switch.wav", // переключатель
+  step: "assets/sfx/step.wav", // шаг (ходьба)
+  stepFast: "assets/sfx/step-fast.wav", // шаг (бег)
+  swish: "assets/sfx/swish.wav", // взмах/смена позы
 } as const;
 
 // Громкости: голос = 1. Подбираются на слух; меняются только здесь.
@@ -49,9 +52,11 @@ export const Sfx: React.FC<{
 export const Music: React.FC<{
   readonly durationInFrames: number;
   readonly dips?: readonly (readonly [number, number])[];
-}> = ({ durationInFrames, dips = [] }) => (
+  readonly track?: string;
+  readonly volume?: number;
+}> = ({ durationInFrames, dips = [], track = MUSIC_TRACK, volume = VOLUME.music }) => (
   <Audio
-    src={staticFile(MUSIC_TRACK)}
+    src={staticFile(track)}
     loop
     volume={(f) => {
       const fadeIn = Math.min(1, f / 30);
@@ -61,7 +66,7 @@ export const Music: React.FC<{
         const ramp = Math.min(1, Math.max(0, Math.min((f - (dip[0] - 8)) / 8, (dip[1] + 8 - f) / 8)));
         duck = Math.min(duck, 1 - 0.85 * ramp);
       }
-      return VOLUME.music * fadeIn * fadeOut * duck;
+      return volume * fadeIn * fadeOut * duck;
     }}
   />
 );
