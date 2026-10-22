@@ -4,8 +4,12 @@ import dialog from "../data/mult-dialog4.json";
 import { REEL_FONT } from "../reel80/font";
 import { Music, SFX, Sfx } from "../reel80/sound";
 import { Body, Head } from "./PaperDialog";
-import { MemoryCard, SizeTag } from "./cardboard";
-import { AdultFolder, AngryCard, BeforeAfter, ClockCard, CtaCard, FolderGroups, GeniusBadge, MessageCard, PickList, ScanCard, SecretFolder } from "./cardboard2";
+import { Caption as CaptionWord } from "@remotion/captions";
+import { buildPhrases } from "../reel80/phrases";
+import { KineticText } from "../reel80/KineticText";
+import captionsJson from "../../public/mult/guide-captions.json";
+import { MessageCard } from "./cardboard2";
+import { AdultProp, AngryProp, BeforeAfterProp, BigNumber, ClockProp, CtaProp, DriveProp, FolderGroups, GeniusProp, PickProp, ScanProp, SecretProp } from "./paperprops";
 
 // Гайд-шутка «Как очистить память»: бумажные герои, реплики озвучены Fish Audio, реквизит из картона под каждый момент.
 export const GUIDE_FRAMES = dialog.frames + 20;
@@ -62,46 +66,24 @@ const build = (): { shots: Shot[]; props: PropWin[] } => {
 };
 const { shots: SHOTS, props: PROPS } = build();
 
-const KEY: Record<string, string> = { "5": "#ffd23f", "ох*рел?": "#ff5a4d", "г*вно.": "#ff5a4d", "г*вна": "#ff5a4d", "40": "#ffd23f", "13": "#ffd23f", "18+": "#ff5a4d", "голыми": "#ff5a4d", "тайную": "#ffd23f", "корзину,": "#ffd23f", "гений,": "#ffd23f", "гайд": "#ffd23f", "описании": "#ffd23f" };
-const Caption: React.FC<{ readonly t: number }> = ({ t }) => {
-  const line = dialog.lines.find((l) => t >= l.start && t < l.end + 0.2);
-  if (!line) return null;
-  const words = line.text.split(" ");
-  const total = words.reduce((n, w) => n + w.length + 2, 0);
-  let acc = 0;
-  return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1400, textAlign: "center", fontFamily: REEL_FONT, fontWeight: 800, fontSize: 70, textTransform: "uppercase", lineHeight: 1.1 }}>
-      {words.map((w, i) => {
-        const at = line.start + ((line.end - line.start) * acc) / total;
-        acc += w.length + 2;
-        const key = KEY[w.toLowerCase()];
-        const pop = interpolate(t - at, [0, 0.12], [1.25, 1], clamp);
-        return (
-          <span key={i} style={{ display: "inline-block", marginRight: 12, opacity: t >= at ? 1 : 0, color: key ?? "#fff", transform: `scale(${pop})`, textShadow: "0 5px 0 rgba(0,0,0,0.6), 0 0 30px rgba(0,0,0,0.7)", WebkitTextStroke: "2px rgba(0,0,0,0.55)" }}>
-            {w}
-          </span>
-        );
-      })}
-    </div>
-  );
-};
+const PHRASES = buildPhrases(captionsJson as CaptionWord[], 6);
 
 const renderProp = (p: PropWin): React.ReactNode => {
   const w = { at: p.at, until: p.until };
   switch (p.id) {
-    case "clock": return <ClockCard {...w} label="5 ЧАСОВ" />;
-    case "memory": return <MemoryCard {...w} />;
-    case "scan": return <ScanCard {...w} />;
+    case "clock": return <ClockProp {...w} />;
+    case "memory": return <DriveProp {...w} />;
+    case "scan": return <ScanProp {...w} />;
     case "groups": return <FolderGroups {...w} />;
-    case "pick": return <PickList {...w} />;
-    case "adult": return <AdultFolder {...w} />;
-    case "secret": return <SecretFolder {...w} />;
-    case "angry": return <AngryCard {...w} />;
+    case "pick": return <PickProp {...w} />;
+    case "adult": return <AdultProp {...w} />;
+    case "secret": return <SecretProp {...w} />;
+    case "angry": return <AngryProp {...w} />;
     case "message": return <MessageCard {...w} />;
-    case "q40": return <SizeTag {...w} label="40 ГБ?" />;
-    case "after": return <BeforeAfter {...w} />;
-    case "genius": return <GeniusBadge {...w} />;
-    case "cta": return <CtaCard {...w} />;
+    case "q40": return <BigNumber {...w} text="40 ГБ?" />;
+    case "after": return <BeforeAfterProp {...w} />;
+    case "genius": return <GeniusProp {...w} />;
+    case "cta": return <CtaProp {...w} />;
     default: return null;
   }
 };
@@ -138,7 +120,9 @@ export const PaperGuide: React.FC = () => {
       {PROPS.map((p, i) => (
         <React.Fragment key={i}>{renderProp(p)}</React.Fragment>
       ))}
-      <Caption t={t} />
+      <AbsoluteFill style={{ ['--r80-font' as string]: REEL_FONT }}>
+        <KineticText phrases={PHRASES} top={1010} />
+      </AbsoluteFill>
       {PROPS.map((p, i) => (
         <Sfx key={i} src={SFX[(p.sfx ?? "popWhoosh") as keyof typeof SFX]} volume={p.sfx === "alert" ? 0.32 : 0.28} atFrame={Math.round(p.at * FPS)} maxFrames={22} />
       ))}

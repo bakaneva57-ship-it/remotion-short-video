@@ -46,7 +46,7 @@ const Word: React.FC<{
   );
 };
 
-const PhraseView: React.FC<{ readonly phrase: Phrase }> = ({ phrase }) => {
+const PhraseView: React.FC<{ readonly phrase: Phrase; readonly top: number }> = ({ phrase, top }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const nowMs = phrase.startMs + (frame / fps) * 1000;
@@ -62,7 +62,7 @@ const PhraseView: React.FC<{ readonly phrase: Phrase }> = ({ phrase }) => {
         position: "absolute",
         left: 65,
         width: 950,
-        top: TEXT_TOP,
+        top,
         textAlign: "center",
         fontFamily: "var(--r80-font)",
         lineHeight: 1.08,
@@ -111,8 +111,9 @@ const PhraseView: React.FC<{ readonly phrase: Phrase }> = ({ phrase }) => {
 
 // Текст по словам прямо поверх говорящего (вместо обычных субтитров): два уровня размера, мягкое свечение,
 // слово, которое говорят сейчас, светится сильнее.
-export const KineticText: React.FC<{ readonly phrases: readonly Phrase[] }> = ({
+export const KineticText: React.FC<{ readonly phrases: readonly Phrase[]; readonly top?: number }> = ({
   phrases,
+  top = TEXT_TOP,
 }) => {
   const { fps } = useVideoConfig();
 
@@ -128,7 +129,7 @@ export const KineticText: React.FC<{ readonly phrases: readonly Phrase[] }> = ({
           )}
           layout="none"
         >
-          <PhraseView phrase={phrase} />
+          <PhraseView phrase={phrase} top={top} />
         </Sequence>
       ))}
     </>

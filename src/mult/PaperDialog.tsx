@@ -71,7 +71,7 @@ export const Head: React.FC<{ readonly who: Who; readonly emotion: string; reado
   const bob = Math.sin(t * 6) * 8 + talk * -16;
   const rot = Math.sin(t * 2.2 + (who === "hero" ? 0 : 1.7)) * 2.2 + talk * 2;
   return (
-    <div style={{ position: "absolute", left: 90, right: 90, top: 590 + bob, transform: `rotate(${rot}deg) scale(${pop})`, transformOrigin: "50% 80%" }}>
+    <div style={{ position: "absolute", left: 150, right: 150, top: 530 + bob, transform: `rotate(${rot}deg) scale(${pop})`, transformOrigin: "50% 80%" }}>
       <Img src={paper(`${who}-head-${expr}`)} style={{ width: "100%", display: "block", filter: "drop-shadow(0 34px 30px rgba(0,0,0,0.5))" }} />
     </div>
   );
