@@ -11,7 +11,7 @@ const FPS = 30;
 type Who = "hero" | "claude";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const Puppet: React.FC<{
+export const Puppet: React.FC<{
   readonly who: Who;
   readonly src: string;
   readonly width: number;
