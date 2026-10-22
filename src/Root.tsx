@@ -9,6 +9,7 @@ import { FontLab } from "./FontLab";
 import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
 import { PuppetDialog } from "./mult/PuppetDialog";
+import { PaperDialog } from "./mult/PaperDialog";
 import { PuppetDialog2 } from "./mult/PuppetDialog2";
 import { VoxelDialog } from "./mult/VoxelDialog";
 import { PlanId } from "./scenes/plans";
@@ -141,6 +142,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Mult-voxel-test" component={VoxelDialog} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Mult-puppet-test" component={PuppetDialog} width={1080} height={1920} fps={30} durationInFrames={330} />
       <Composition id="Mult-puppet-v2" component={PuppetDialog2} width={1080} height={1920} fps={30} durationInFrames={330} />
+      <Composition id="Mult-paper-test" component={PaperDialog} width={1080} height={1920} fps={30} durationInFrames={400} />
       {buildSandbox()}
       <Folder name="New-format">{buildNewFormat()}</Folder>
       <Composition
