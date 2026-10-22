@@ -1,0 +1,80 @@
+{
+ "01_cringe": {
+  "w": 512,
+  "h": 640,
+  "dur": 3.67,
+  "static": false
+ },
+ "02_frog": {
+  "w": 320,
+  "h": 320,
+  "dur": 1.92,
+  "static": false
+ },
+ "03_monkey": {
+  "w": 388,
+  "h": 480,
+  "dur": 3.93,
+  "static": false
+ },
+ "04_hamster": {
+  "w": 320,
+  "h": 320,
+  "dur": 1.4,
+  "static": false
+ },
+ "05_math": {
+  "w": 600,
+  "h": 386,
+  "dur": 4.1,
+  "static": false
+ },
+ "06_cat_typing": {
+  "w": 168,
+  "h": 176,
+  "dur": 1.49,
+  "static": false
+ },
+ "07_cry_cat": {
+  "w": 226,
+  "h": 150,
+  "dur": 4.0,
+  "static": true
+ },
+ "08_oldbook": {
+  "w": 498,
+  "h": 312,
+  "dur": 5.07,
+  "static": false
+ },
+ "09_noaura": {
+  "w": 320,
+  "h": 320,
+  "dur": 8.07,
+  "static": false
+ },
+ "10_jesus": {
+  "w": 320,
+  "h": 246,
+  "dur": 4.0,
+  "static": true
+ },
+ "11_stonks": {
+  "w": 640,
+  "h": 480,
+  "dur": 1.08,
+  "static": false
+ },
+ "12_pedro": {
+  "w": 382,
+  "h": 480,
+  "dur": 6.47,
+  "static": false
+ },
+ "13_madea": {
+  "w": 640,
+  "h": 338,
+  "dur": 1.5,
+  "static": false
+ }
+}

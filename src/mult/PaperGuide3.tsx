@@ -30,62 +30,62 @@ type Seg =
   | { readonly w: number; readonly kind: "head"; readonly bg: string; readonly who: Who; readonly emotion: string; readonly mirror?: boolean }
   | { readonly w: number; readonly kind: "shot"; readonly src: string; readonly bg: string };
 
-const H = 650;
+const H = 610;
 const PLAN: readonly (readonly Seg[])[] = [
   // 0 «ты шо одну задачку делаешь пять часов»
   [
-    { w: 0.55, kind: "wide", bg: "bgOffice", actors: [{ who: "hero", pose: "point", x0: 260 }, { who: "claude", pose: "cross", x0: 780, h: 700 }] },
-    { w: 0.45, kind: "head", bg: "bgOffice", who: "hero", emotion: "angry" },
+    { w: 0.55, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "point", x0: 260 }, { who: "claude", pose: "cross", x0: 780, h: 660 }] },
+    { w: 0.45, kind: "head", bg: "roomC", who: "hero", emotion: "angry" },
   ],
   // 1 «Так у меня память забита»
-  [{ w: 1, kind: "head", bg: "bgStreet", who: "claude", emotion: "sad" }],
+  [{ w: 1, kind: "head", bg: "roomC", who: "claude", emotion: "sad" }],
   // 2 «придумай решение, посмотри мой комп, удали всё г*вно»: герой подходит
   [
-    { w: 0.6, kind: "wide", bg: "bgStreet", actors: [{ who: "hero", pose: "walk", x0: -140, x1: 330 }, { who: "claude", pose: "proud", x0: 800, h: 620 }] },
-    { w: 0.4, kind: "head", bg: "bgStreet", who: "hero", emotion: "smirk", mirror: true },
+    { w: 0.6, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "walk", x0: -140, x1: 330 }, { who: "claude", pose: "proud", x0: 800, h: 560 }] },
+    { w: 0.4, kind: "head", bg: "roomC", who: "hero", emotion: "smirk", mirror: true },
   ],
   // 3 «Г*вна найдено на 40 гигов»: реальный скрин со списком групп
   [
-    { w: 0.4, kind: "head", bg: "bgOffice", who: "claude", emotion: "smirk" },
-    { w: 0.6, kind: "shot", src: "mult/res/oldfiles-top.jpg", bg: "bgOffice" },
+    { w: 0.4, kind: "head", bg: "roomC", who: "claude", emotion: "smirk" },
+    { w: 0.6, kind: "shot", src: "files", bg: "roomC" },
   ],
   // 4 «А что, так можно было?»
-  [{ w: 1, kind: "wide", bg: "bgOffice", actors: [{ who: "hero", pose: "shrug", x0: 300 }, { who: "claude", pose: "think", x0: 790 }] }],
+  [{ w: 1, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "shrug", x0: 300 }, { who: "claude", pose: "think", x0: 790 }] }],
   // 5 «Нужно. Скажите, какую группу удалить»
   [
-    { w: 0.5, kind: "head", bg: "bgOffice", who: "claude", emotion: "grin", mirror: true },
-    { w: 0.5, kind: "wide", bg: "bgOffice", actors: [{ who: "hero", pose: "lean", x0: 250, h: 680 }, { who: "claude", pose: "lookdown", x0: 760 }] },
+    { w: 0.5, kind: "head", bg: "roomC", who: "claude", emotion: "grin", mirror: true },
+    { w: 0.5, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "lean", x0: 250, h: 640 }, { who: "claude", pose: "lookdown", x0: 760 }] },
   ],
   // 6 «Давай вот эту, с голыми фотками»
-  [{ w: 1, kind: "head", bg: "bgStreet", who: "hero", emotion: "grin" }],
+  [{ w: 1, kind: "head", bg: "roomC", who: "hero", emotion: "grin" }],
   // 7 «Эту я спрячу себе в тайную папку»: Клод уходит
   [
-    { w: 0.35, kind: "head", bg: "bgStreet", who: "claude", emotion: "smirk" },
-    { w: 0.65, kind: "wide", bg: "bgStreet", actors: [{ who: "hero", pose: "point", x0: 250 }, { who: "claude", pose: "walk", x0: 760, x1: 1450, flip: true }] },
+    { w: 0.35, kind: "head", bg: "roomC", who: "claude", emotion: "smirk" },
+    { w: 0.65, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "point", x0: 250 }, { who: "claude", pose: "walk", x0: 760, x1: 1450, flip: true }] },
   ],
   // 8 «Клод, етить твою!»: герой бежит следом
   [
-    { w: 0.4, kind: "head", bg: "bgStreet", who: "hero", emotion: "angry" },
-    { w: 0.6, kind: "wide", bg: "bgStreet", actors: [{ who: "hero", pose: "run", x0: 250, x1: 1450 }] },
+    { w: 0.4, kind: "head", bg: "roomC", who: "hero", emotion: "angry" },
+    { w: 0.6, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "run", x0: 250, x1: 1450 }] },
   ],
   // 9 «Ладно. Очистите корзину, и всё будет гуд»: новая локация, герой приходит
   [
-    { w: 0.5, kind: "wide", bg: "bgOffice", actors: [{ who: "claude", pose: "hip", x0: 400, h: 690 }, { who: "hero", pose: "walk", x0: 1250, x1: 800, flip: true }] },
-    { w: 0.5, kind: "head", bg: "bgOffice", who: "claude", emotion: "grin" },
+    { w: 0.5, kind: "wide", bg: "roomC", actors: [{ who: "claude", pose: "hip", x0: 400, h: 650 }, { who: "hero", pose: "walk", x0: 1250, x1: 800, flip: true }] },
+    { w: 0.5, kind: "head", bg: "roomC", who: "claude", emotion: "grin" },
   ],
   // 10 «40 гигабайт?»
-  [{ w: 1, kind: "head", bg: "bgOffice", who: "hero", emotion: "shock", mirror: true }],
+  [{ w: 1, kind: "head", bg: "roomC", who: "hero", emotion: "shock", mirror: true }],
   // 11 «Да. Вместо 13 в начале»: реальный скрин результата
   [
-    { w: 0.3, kind: "head", bg: "bgStreet", who: "claude", emotion: "smirk" },
-    { w: 0.7, kind: "shot", src: "mult/res/msg.jpg", bg: "bgStreet" },
+    { w: 0.3, kind: "head", bg: "roomC", who: "claude", emotion: "smirk" },
+    { w: 0.7, kind: "shot", src: "chat", bg: "roomC" },
   ],
   // 12 «Да ты гений, бро!»
-  [{ w: 1, kind: "wide", bg: "bgOffice", actors: [{ who: "hero", pose: "joy", x0: 270 }, { who: "claude", pose: "proud", x0: 780, h: 600 }], cam: 1.1 }],
+  [{ w: 1, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "joy", x0: 270 }, { who: "claude", pose: "proud", x0: 780, h: 560 }], cam: 1.1 }],
   // 13 «Читай гайд в описании и сохраняй»
   [
-    { w: 0.5, kind: "head", bg: "bgStreet", who: "claude", emotion: "grin" },
-    { w: 0.5, kind: "wide", bg: "bgStreet", actors: [{ who: "hero", pose: "wave", x0: 280 }, { who: "claude", pose: "thumbs", x0: 780 }] },
+    { w: 0.5, kind: "head", bg: "roomC", who: "claude", emotion: "grin" },
+    { w: 0.5, kind: "wide", bg: "roomC", actors: [{ who: "hero", pose: "wave", x0: 280 }, { who: "claude", pose: "thumbs", x0: 780 }] },
   ],
 ];
 
@@ -121,11 +121,11 @@ const Person: React.FC<{ readonly a: Actor; readonly frame: number; readonly p: 
   return (
     <div
       style={{
-        position: "absolute", left: x, bottom: 870, height: h, transform: `translateX(-50%) translateY(${-step - talk * 14}px) rotate(${sway}deg) scaleX(${flipX}) scale(${speaking ? 1.03 : 0.99})`,
+        position: "absolute", left: x, bottom: 855, height: h, transform: `translateX(-50%) translateY(${-step - talk * 14}px) rotate(${sway}deg) scaleX(${flipX}) scale(${speaking ? 1.03 : 0.99})`,
         transformOrigin: "50% 100%", filter: speaking ? "none" : "brightness(0.86)",
       }}
     >
-      <Img src={staticFile(`mult/paper/${a.who}-pose-${pose}.png`)} style={{ height: "100%", width: "auto", display: "block", filter: "drop-shadow(0 22px 20px rgba(0,0,0,0.45))" }} />
+      <Img src={staticFile(`mult/paper/${a.who}-pose-${pose}.png`)} style={{ height: "100%", width: "auto", display: "block", filter: "drop-shadow(0 14px 12px rgba(0,0,0,0.4))" }} />
     </div>
   );
 };
@@ -148,8 +148,8 @@ export const PaperGuide3: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0e1020", overflow: "hidden" }}>
-      <AbsoluteFill style={{ background: bg === "bgOffice" ? "linear-gradient(180deg, #9a8a80 0%, #8f7f78 100%)" : "linear-gradient(180deg, #73605f 0%, #6a5858 100%)" }}>
-        <AbsoluteFill style={{ transform: isHead ? `scale(${bgScale + bgDrift}) ${seg.mirror ? "scaleX(-1)" : ""}` : `translateY(-150px) scale(${1.2 + bgDrift + (seg.kind === "wide" ? ((seg.cam ?? 1) - 1) * 0.5 : 0)})`, transformOrigin: isHead ? "50% 40%" : "50% 100%", filter: isHead ? "blur(6px) brightness(0.7)" : "brightness(0.92)" }}>
+      <AbsoluteFill style={{ backgroundColor: "#b08a60" }}>
+        <AbsoluteFill style={{ transform: isHead ? `scale(${bgScale + bgDrift}) ${seg.mirror ? "scaleX(-1)" : ""}` : "none", transformOrigin: "50% 40%", filter: isHead ? "blur(6px) brightness(0.7)" : "none" }}>
         <Img src={staticFile(`mult/paper/${bg}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </AbsoluteFill>
       </AbsoluteFill>
@@ -168,13 +168,26 @@ export const PaperGuide3: React.FC = () => {
         </AbsoluteFill>
       )}
       {seg.kind === "shot" && (
-        <div style={{ position: "absolute", left: 90, right: 90, top: 330, transform: `scale(${0.92 + 0.08 * enter}) rotate(${-1.5}deg)`, borderRadius: 14, overflow: "hidden", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", border: "10px solid #fff6e6", background: "#fff" }}>
-          <Img src={staticFile(seg.src)} style={{ width: "100%", display: "block" }} />
+        <div style={{ position: "absolute", left: 40, right: 40, top: 360, transform: `scale(${0.94 + 0.06 * enter})`, borderRadius: 18, overflow: "hidden", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", border: "12px solid #fff6e6", background: "#fff" }}>
+          {seg.src === "files" ? (
+            <div style={{ background: "#fff", padding: "50px 52px 56px", fontFamily: REEL_FONT, color: "#111" }}>
+              <div style={{ fontSize: 74, fontWeight: 800, lineHeight: 1.1 }}>Старые файлы: подробный просмотр</div>
+              <div style={{ fontSize: 60, fontWeight: 800, marginTop: 34 }}>Видео IMG_… (с телефона)</div>
+              <div style={{ fontSize: 96, fontWeight: 800, marginTop: 20, color: "#c0392b" }}>251 файл · 7,54 ГБ</div>
+            </div>
+          ) : seg.src === "chat" ? (
+            <div style={{ background: "#15171c", padding: "52px 52px 56px", fontFamily: REEL_FONT, color: "#f3f4f6", fontSize: 54, lineHeight: 1.3, fontWeight: 500 }}>
+              <b style={{ fontWeight: 800 }}>Место освободится по-настоящему, когда вы очистите Корзину:</b> в ней уже около 14 ГБ (дубликаты 2,8 + две группы 1,3 + эти 9,44). После очистки свободно будет примерно <b style={{ fontWeight: 800 }}>41 ГБ</b>, то есть вместо 13 ГБ в начале.
+            </div>
+          ) : (
+            <Img src={staticFile(seg.src)} style={{ width: "100%", display: "block" }} />
+          )}
         </div>
       )}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1000, height: 920, background: "linear-gradient(180deg, rgba(20,12,6,0) 0%, rgba(20,12,6,0.55) 35%, rgba(20,12,6,0.7) 100%)", pointerEvents: "none" }} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ ["--r80-font" as string]: REEL_FONT }}>
-        <KineticText phrases={PHRASES} top={1075} />
+        <KineticText phrases={PHRASES} top={1085} />
       </AbsoluteFill>
       {SHOTS.filter((s, i) => i > 0 && s.seg.bg !== SHOTS[i - 1].seg.bg).map((s, i) => (
         <Sfx key={i} src={SFX.whoosh} volume={0.22} atFrame={Math.round(s.from * FPS)} maxFrames={18} />
