@@ -1,6 +1,7 @@
 """Озвучка диалога голосами Fish Audio -> public/mult/dialog3.wav и src/data/mult-dialog3.json.
 Ключ читается из .env (FISH_AUDIO_API_KEY), голоса из data/voices.json, реплики из data/mult-script-disk.json.
-Запуск: python3 scripts/make_dialog_fish.py [файл-сценария.json]"""
+Запуск: python3 scripts/make_dialog_fish.py [сценарий.json] [выход.wav] [выход.json]
+В реплике может быть поле display (текст субтитров с цензурой), озвучивается text."""
 from __future__ import annotations
 import json, math, struct, subprocess, sys, tempfile, urllib.error, urllib.request, wave
 from pathlib import Path
@@ -9,6 +10,8 @@ FPS, GAP, SR = 30, 0.3, 44100
 key = next(l.split("=", 1)[1].strip() for l in Path(".env").read_text(encoding="utf-8").splitlines() if l.startswith("FISH_AUDIO_API_KEY="))
 voices = json.loads(Path("data/voices.json").read_text(encoding="utf-8"))
 script = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "data/mult-script-disk.json").read_text(encoding="utf-8"))
+OUT_WAV = sys.argv[2] if len(sys.argv) > 2 else "public/mult/dialog3.wav"
+OUT_JSON = sys.argv[3] if len(sys.argv) > 3 else "src/data/mult-dialog3.json"
 
 
 def tts(text: str, voice: str, path: Path) -> None:
@@ -37,10 +40,10 @@ for i, line in enumerate(script):
     d = read(wav)
     start = len(total) / SR
     total += d
-    lines.append({"who": line["who"], "text": line["text"], "start": round(start, 3), "end": round(len(total) / SR, 3)})
+    lines.append({"who": line["who"], "text": line.get("display", line["text"]), "start": round(start, 3), "end": round(len(total) / SR, 3)})
     total += [0] * int(GAP * SR)
 total += [0] * int(1.0 * SR)
-with wave.open("public/mult/dialog3.wav", "wb") as w:
+with wave.open(OUT_WAV, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(struct.pack(f"<{len(total)}h", *total))
 frames = math.ceil(len(total) / SR * FPS)
@@ -51,5 +54,5 @@ for f in range(frames):
     who = next((l["who"] for l in lines if l["start"] <= f / FPS < l["end"]), None)
     for k in env:
         env[k].append(round(min(1.0, rms * 6), 3) if k == who else 0)
-Path("src/data/mult-dialog3.json").write_text(json.dumps({"fps": FPS, "frames": frames, "lines": lines, "env": env}, ensure_ascii=False), encoding="utf-8")
+Path(OUT_JSON).write_text(json.dumps({"fps": FPS, "frames": frames, "lines": lines, "env": env}, ensure_ascii=False), encoding="utf-8")
 print(lines, frames)

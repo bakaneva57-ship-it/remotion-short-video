@@ -6,7 +6,7 @@ import { REEL_FONT } from "../reel80/font";
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const NOISE = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+export const NOISE = `url("data:image/svg+xml;utf8,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0.55 0'/></filter><rect width='300' height='300' filter='url(#n)'/></svg>",
 )}")`;
 
@@ -32,12 +32,12 @@ export const Paper: React.FC<{
   </div>
 );
 
-const Tape: React.FC<{ readonly left: string; readonly rot: number }> = ({ left, rot }) => (
+export const Tape: React.FC<{ readonly left: string; readonly rot: number }> = ({ left, rot }) => (
   <div style={{ position: "absolute", top: -22, left, width: 130, height: 46, background: "rgba(255,244,190,0.78)", transform: `rotate(${rot}deg)`, boxShadow: "0 3px 6px rgba(0,0,0,0.25)", zIndex: 2 }} />
 );
 
 // Появление карточки: вылет с «пружиной», уход сжатием.
-const useCard = (at: number, until: number) => {
+export const useCard = (at: number, until: number) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / FPS;
@@ -46,7 +46,7 @@ const useCard = (at: number, until: number) => {
   return { visible: t >= at && t <= until, scale: inS * out, t: t - at };
 };
 
-const Wrap: React.FC<{ readonly scale: number; readonly rot: number; readonly top: number; readonly children: React.ReactNode }> = ({ scale, rot, top, children }) => (
+export const Wrap: React.FC<{ readonly scale: number; readonly rot: number; readonly top: number; readonly children: React.ReactNode }> = ({ scale, rot, top, children }) => (
   <div style={{ position: "absolute", left: 540, top, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${scale})`, transformOrigin: "50% 50%" }}>{children}</div>
 );
 

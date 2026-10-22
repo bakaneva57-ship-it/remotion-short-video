@@ -61,23 +61,25 @@ const mouthFor = (talk: number, emotion: string): string => {
   return emotion;
 };
 
-const Head: React.FC<{ readonly who: Who; readonly emotion: string; readonly frame: number; readonly since: number }> = ({ who, emotion, frame, since }) => {
+export const Head: React.FC<{ readonly who: Who; readonly emotion: string; readonly frame: number; readonly since: number; readonly env?: typeof dialog.env }> = ({ who, emotion, frame, since, env }) => {
   const t = frame / FPS;
-  const talk = dialog.env[who][Math.min(frame, dialog.env[who].length - 1)] ?? 0;
+  const e = (env ?? dialog.env)[who];
+  const talk = e[Math.min(frame, e.length - 1)] ?? 0;
   const blinkPhase = (frame + (who === "hero" ? 0 : 40)) % 90;
   const expr = blinkPhase > 86 ? "blink" : mouthFor(talk, emotion);
   const pop = interpolate(since, [0, 4], [0.88, 1], clamp);
   const bob = Math.sin(t * 6) * 8 + talk * -16;
   const rot = Math.sin(t * 2.2 + (who === "hero" ? 0 : 1.7)) * 2.2 + talk * 2;
   return (
-    <div style={{ position: "absolute", left: 90, right: 90, top: 470 + bob, transform: `rotate(${rot}deg) scale(${pop})`, transformOrigin: "50% 80%" }}>
+    <div style={{ position: "absolute", left: 90, right: 90, top: 590 + bob, transform: `rotate(${rot}deg) scale(${pop})`, transformOrigin: "50% 80%" }}>
       <Img src={paper(`${who}-head-${expr}`)} style={{ width: "100%", display: "block", filter: "drop-shadow(0 34px 30px rgba(0,0,0,0.5))" }} />
     </div>
   );
 };
 
-const Body: React.FC<{ readonly who: Who; readonly pose: Pose; readonly left: number; readonly width: number; readonly frame: number; readonly speaking: boolean; readonly enter: number }> = ({ who, pose, left, width, frame, speaking, enter }) => {
-  const talk = dialog.env[who][Math.min(frame, dialog.env[who].length - 1)] ?? 0;
+export const Body: React.FC<{ readonly who: Who; readonly pose: Pose; readonly left: number; readonly width: number; readonly frame: number; readonly speaking: boolean; readonly enter: number; readonly env?: typeof dialog.env }> = ({ who, pose, left, width, frame, speaking, enter, env }) => {
+  const e = (env ?? dialog.env)[who];
+  const talk = e[Math.min(frame, e.length - 1)] ?? 0;
   const sway = Math.sin(frame / 12 + (who === "hero" ? 0 : 2)) * 1.4 + talk * 2.5;
   const lift = -talk * 22 - (speaking ? 8 : 0);
   return (
