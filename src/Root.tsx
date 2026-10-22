@@ -8,6 +8,7 @@ import { FontKey } from "./fonts";
 import { FontLab } from "./FontLab";
 import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
+import { VoxelDialog } from "./mult/VoxelDialog";
 import { PlanId } from "./scenes/plans";
 import { LayoutName } from "./tokens/layout";
 import { ThemeName } from "./tokens/theme";
@@ -135,6 +136,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ src: staticFile("p2all.mp4") }}
       />
+      <Composition id="Mult-voxel-test" component={VoxelDialog} width={1080} height={1920} fps={30} durationInFrames={240} />
       {buildSandbox()}
       <Folder name="New-format">{buildNewFormat()}</Folder>
       <Composition
