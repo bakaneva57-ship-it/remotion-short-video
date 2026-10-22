@@ -9,6 +9,7 @@ import { FontLab } from "./FontLab";
 import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
 import { PuppetDialog } from "./mult/PuppetDialog";
+import { GUIDE3_FRAMES, PaperGuide3 } from "./mult/PaperGuide3";
 import { GUIDE_FRAMES, PaperGuide } from "./mult/PaperGuide";
 import { PaperDialog } from "./mult/PaperDialog";
 import { PuppetDialog2 } from "./mult/PuppetDialog2";
@@ -145,6 +146,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Mult-puppet-v2" component={PuppetDialog2} width={1080} height={1920} fps={30} durationInFrames={330} />
       <Composition id="Mult-paper-test" component={PaperDialog} width={1080} height={1920} fps={30} durationInFrames={400} />
       <Composition id="Mult-guide" component={PaperGuide} width={1080} height={1920} fps={30} durationInFrames={GUIDE_FRAMES} />
+      <Composition id="Mult-guide3" component={PaperGuide3} width={1080} height={1920} fps={30} durationInFrames={GUIDE3_FRAMES} />
       {buildSandbox()}
       <Folder name="New-format">{buildNewFormat()}</Folder>
       <Composition
