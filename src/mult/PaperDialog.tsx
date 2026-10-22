@@ -2,7 +2,8 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import dialog from "../data/mult-dialog3.json";
 import { REEL_FONT } from "../reel80/font";
-import { SFX, Sfx } from "../reel80/sound";
+import { Music, SFX, Sfx } from "../reel80/sound";
+import { MemoryCard, QuestionCard, SizeTag, TrashCard } from "./cardboard";
 
 // «Бумажный» мульт-диалог: детали (позы, головы с разным ртом) сгенерированы в Magnific, анимация и монтаж кодом.
 // Крупные планы: рот переключается по громкости голоса (закрыт / «о» / «а»), моргание, лёгкое покачивание.
@@ -86,20 +87,6 @@ const Body: React.FC<{ readonly who: Who; readonly pose: Pose; readonly left: nu
   );
 };
 
-const Sticker: React.FC<{ readonly t: number }> = ({ t }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const at = 6.4;
-  const s = spring({ frame: frame - at * FPS, fps, config: { damping: 9, stiffness: 160 } });
-  if (t < at || t > 8.0) return null;
-  const out = interpolate(t, [7.8, 8.0], [1, 0], clamp);
-  return (
-    <div style={{ position: "absolute", left: 540, top: 430, transform: `translate(-50%,-50%) rotate(-6deg) scale(${s * out})`, fontFamily: REEL_FONT, fontWeight: 900, fontSize: 190, color: "#fff", background: "#e8402e", padding: "10px 50px", borderRadius: 18, boxShadow: "0 18px 0 #7a1f14, 0 40px 50px rgba(0,0,0,0.5)", border: "6px solid #fff" }}>
-      14 ГБ
-    </div>
-  );
-};
-
 export const PaperDialog: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -128,10 +115,17 @@ export const PaperDialog: React.FC = () => {
         <Head who={shot.who} emotion={shot.emotion} frame={frame} since={since} />
       )}
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
-      <Sticker t={t} />
+      <MemoryCard at={0.55} until={2.3} />
+      <SizeTag at={6.4} until={8.0} label="14 ГБ" />
+      <TrashCard at={9.75} until={11.0} />
+      <QuestionCard at={11.1} until={13.2} />
       <Caption t={t} />
       {dialog.lines.map((l, i) => (
         <Sfx key={i} src={i === 4 ? SFX.alert : SFX.popWhoosh} volume={0.3} atFrame={Math.round(l.start * FPS)} maxFrames={20} />
+      ))}
+      <Music durationInFrames={400} dips={[]} />
+      {[0.55, 6.4, 9.75, 11.1].map((a) => (
+        <Sfx key={a} src={SFX.popWhoosh} volume={0.3} atFrame={Math.round(a * FPS)} maxFrames={20} />
       ))}
       <Audio src={staticFile("mult/dialog3.wav")} />
     </AbsoluteFill>
