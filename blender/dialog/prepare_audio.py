@@ -22,18 +22,10 @@ LEAD = 0.10           # тишина в начале, с
 SR = 44100
 
 # (файл без расширения, кто говорит, текст на экране, ускорение голоса)
-LINES = [
-    ("1_woman", "woman", "Чем больше я общаюсь с Клодом, тем меньше я начинаю понимать людей.", 1.0),
-    ("2_man", "man", "Почему?", 1.0),
-    ("3_woman", "woman", "У них в жизни нет Клод-кода. Как они мыслят? Как они могут просто выйти на улицу, на пляж, отдыхать без открытой сессии?", 1.0),
-    ("4_man", "man", "Ну, как-то?", 1.0),
-    ("5_woman", "woman", "Вообще не понимаю. Это так меняет моё мышление. Кажется, я схожу с ума.", 1.0),
-    ("6_man", "man", "Сходи пообщайся с людьми. Они реальны.", 1.0),
-    ("7_woman", "woman", "А я реально?", 1.0),
-    ("8_man", "man", "Ты точно реально. Я подтверждаю.", 1.0),
-    ("9_woman", "woman", "Лимиты закончились.", 1.0),
-    ("10_man", "man", "И у меня тоже. Я знаю.", 1.0),
-]
+# реплики: из script.json (name, who, text для субтитров); скорость голоса 1.0
+SPEED = 1.12          # S2-Pro с акцентами говорит медленнее S1; слегка ускоряем (высота голоса не меняется)
+LINES = [(l["name"], l["who"], l["text"], SPEED) for l in json.load(open(os.path.join(HERE, "script.json"), encoding="utf-8"))["lines"]]
+MAX_PAUSE = 0.24      # самая длинная пауза внутри реплики, с
 TAIL = 1.6            # после последней реплики: ещё держат объятие
 
 
@@ -85,8 +77,10 @@ parts, timing, t = [], [], LEAD
 for name, who, text, speed in LINES:
     out = os.path.join(AUDIO, "trim", name + ".wav")
     run("ffmpeg", "-y", "-i", find(name), "-af",
-        "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
-        "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-55dB,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-55dB,areverse,"
+        # паузы внутри реплики сжимаем до MAX_PAUSE (разметка [break] у Fish даёт слишком долгие)
+        f"silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-42dB:stop_silence={MAX_PAUSE},"
         f"atempo={speed}", "-ar", str(SR), "-ac", "1", out)
     x = read_wav(out)
     dur = len(x) / SR

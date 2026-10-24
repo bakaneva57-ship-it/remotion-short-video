@@ -60,6 +60,7 @@ CAM_MAN = (1.0, -5.0, 1.85)         # камеры «вопрос–ответ»
 CAM_WOMAN = (-1.0, -5.0, 1.85)
 CAM_WIDE = (0.0, -7.8, 2.2)
 CAM_TWO = (0.0, -5.8, 1.9)          # двойной план для объятия
+ORBIT_DEG = 55                      # на сколько градусов камера облетает пару
 HUG_DX = 0.45                       # на сколько метров каждый шагает навстречу
 HUG_LINE, HUG_FRAC = 7, 0.55        # объятие начинается на 55% этой реплики
 CHAR_MAN_X, CHAR_WOMAN_X = -1.35, 1.35
@@ -738,11 +739,11 @@ DIALOGUE = [   # «Клод-код»: она боится, что переста
     dict(who="man", text="Почему?",
          react={"woman": ("hope", 0.5)}),
     dict(who="woman", text="У них в жизни нет Клод-кода. Как они мыслят? Как они могут просто выйти на улицу, на пляж, отдыхать без открытой сессии?",
-         react={"man": ("shock", 0.75)}, cut=0.75),
+         react={"man": ("shock", 0.75)}),
     dict(who="man", text="Ну, как-то?",
          react={"woman": ("blank", 0.6)}),
     dict(who="woman", text="Вообще не понимаю. Это так меняет моё мышление. Кажется, я схожу с ума.",
-         react={"man": ("shock", 0.85)}, cut=0.85),
+         react={"man": ("shock", 0.85)}),
     dict(who="man", text="Сходи пообщайся с людьми. Они реальны.",
          react={"woman": ("ashamed", 0.8)}),
     dict(who="woman", text="А я реально?",
@@ -1073,8 +1074,12 @@ def main():
     cam_man = make_camera("Cam_Man", CAM_MAN, aim_man, 50)
     cam_woman = make_camera("Cam_Woman", CAM_WOMAN, aim_woman, 50)
     cam_wide = make_camera("Cam_Wide", CAM_WIDE, aim_wide, 28)
-    cam_two = make_camera("Cam_Two", CAM_TWO, aim_two, 32)
-    cams = {"man": cam_man, "woman": cam_woman, "wide": cam_wide, "two": cam_two}
+    pivot = bpy.data.objects.new("orbit_pivot", None)          # камера облёта висит на нём и вращается вокруг пары
+    scene.collection.objects.link(pivot)
+    pivot.location = (0, 0, CAM_TWO[2] - 0.55)
+    cam_orbit = make_camera("Cam_Orbit", (0, CAM_TWO[1], 0.55), aim_two, 32)
+    cam_orbit.parent = pivot
+    cams = {"man": cam_man, "woman": cam_woman, "wide": cam_wide, "orbit": cam_orbit}
 
     # --- расписание ---
     t = INTRO_SEC
@@ -1116,13 +1121,18 @@ def main():
             if nxt:      # реакция обрывается, когда слушатель сам начинает говорить
                 anim.prune(snap, [a.ch.pose(b) for b in ("head", "torso", "root", "jaw", "arm.L", "arm.R")]
                            + list(a.ch.eyes.values()) + list(a.ch.brows.values()), fr(nxt["t0"]))
-        cam_key = "two" if hug_f and n > HUG_LINE else who
+        cam_key = "orbit" if hug_f and n > HUG_LINE else who
         cuts.append((max(1, fr(ln["t0"] - 0.05)), cam_key))
         if "cut" in ln:
             cuts.append((fr(ln["t0"] + ln["dur"] * ln["cut"]), other))
         if hug_f and n == HUG_LINE:
-            cuts.append((hug_f, "two"))
+            cuts.append((hug_f, "orbit"))
     if hug_f:
+        # облёт: фронтальный план → на 55° с её стороны (видно её лицо и его руки) → на 55° с его стороны
+        # (за 60° волосы закрывают пару, поэтому дальше не уходим)
+        anim.key(pivot, "rotation_euler", 2, hug_f, 0.0)
+        anim.key(pivot, "rotation_euler", 2, hug_f + int((total_f - hug_f) * 0.4), math.radians(ORBIT_DEG))
+        anim.key(pivot, "rotation_euler", 2, total_f, -math.radians(ORBIT_DEG))
         for a in A.values():
             hug(a, hug_f)
             # держим позу объятия до конца ролика (иначе поза «уплывёт» к исходной)
@@ -1155,8 +1165,10 @@ def main():
 
     # лёгкий дрейф камер (наезд) на всём ролике
     for key, cam in cams.items():
+        if key == "orbit":
+            continue
         d = 0.35 if key != "wide" else 0.8
-        tgt = {"man": aim_man, "woman": aim_woman, "wide": aim_wide, "two": aim_two}[key]
+        tgt = {"man": aim_man, "woman": aim_woman, "wide": aim_wide}[key]
         v = (tgt.location - cam.location).normalized() * d
         anim.key(cam, "location", 0, 1, cam.location.x)
         anim.key(cam, "location", 1, 1, cam.location.y)
