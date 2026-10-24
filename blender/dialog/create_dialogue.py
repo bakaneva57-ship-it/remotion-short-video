@@ -9,6 +9,7 @@ Blender 5.x. Строит сцену, риг, анимацию, камеры (Sh
   --stills 40,120,200   отрендерить только эти кадры (PNG) вместо видео
   --preview             половинное разрешение и мало сэмплов
   --no-render           только собрать сцену и сохранить .blend
+  --frames 1-200        рендерить только этот диапазон кадров (для параллельного рендера, JPEG в --frames-dir)
   --burn-subs           вшить субтитры в кадр (по умолчанию НЕТ: субтитры накладывает Remotion)
   --out ПАПКА           куда класть результат (по умолчанию рядом со скриптом)
 """
@@ -42,6 +43,8 @@ PREVIEW = "--preview" in argv
 STILLS = [int(x) for x in arg_val("--stills", "").split(",") if x]
 NO_RENDER = "--no-render" in argv
 BURN_SUBS = "--burn-subs" in argv
+FRAME_RANGE = tuple(int(x) for x in arg_val("--frames", "").split("-")) if arg_val("--frames") else None
+FRAMES_DIR = arg_val("--frames-dir")        # куда класть JPEG-кадры (в параллельном режиме)
 PH = os.path.join(HERE, "assets", "polyhaven")   # ассеты Poly Haven (download_polyhaven.py)
 TIMING = None
 _tp = arg_val("--timing", os.path.join(HERE, "timing.json"))
@@ -51,8 +54,16 @@ if os.path.exists(_tp) and "--no-audio" not in argv:
 AUDIO_FILE = os.path.join(HERE, "аудио", "dialogue_audio.wav")
 
 FPS = 30
+CAM_MAN = (1.0, -5.0, 1.85)         # камеры «вопрос–ответ»: над плечом собеседника
+CAM_WOMAN = (-1.0, -5.0, 1.85)
+CAM_WIDE = (0.0, -7.8, 2.2)
+CHAR_MAN_X, CHAR_WOMAN_X = -1.35, 1.35
+BACKDROP_Y = 2.6                      # плоскость фона-фото за персонажами
+BACKDROP_W, BACKDROP_H = 4.4, 5.87    # м; фото 3:4
+# где на фото голова человека (доли ширины/высоты): по ней фото совмещается с 3D-головой
+BACKDROP_HEAD = {"man": (0.613, 0.34), "woman": (0.447, 0.44)}
 RES_X, RES_Y = (540, 960) if PREVIEW else (1080, 1920)
-SAMPLES = 8 if PREVIEW else 32
+SAMPLES = int(arg_val("--samples", 8 if PREVIEW else 10))
 SYL = 0.17            # секунд на слог
 MAX_JAW = 0.10        # максимальное раскрытие рта, рад
 JAW_SIGN = 1.0        # знак поворота челюсти (проверено визуально)
@@ -620,12 +631,58 @@ def build_room():
     new_box("fdesk_front", (9.0, 0.08, 0.95), Matrix.Translation((0, -1.81, 0.475)), desk_m, 0.01)
     new_box("fdesk_glow_a", (8.8, 0.03, 0.04), Matrix.Translation((0, -1.86, 0.9)), neon("neon_pink", pink, 14), 0)
     new_box("fdesk_glow_b", (8.8, 0.03, 0.04), Matrix.Translation((0, -1.86, 0.06)), neon("neon_blue", blue, 14), 0)
-    for x in (-1.35, 1.35):
-        new_box(f"fkbd{x}", (0.9, 0.3, 0.04), Matrix.Translation((x, -1.0, 1.02)), mat("kbd"), 0.005)
-        new_box(f"fkbd_glow{x}", (0.9, 0.02, 0.01), Matrix.Translation((x, -1.15, 1.045)),
-                neon("neon_purple", purple, 8), 0)
+    # ноутбуки: крышкой (с логотипом) к камере, экраном к персонажу
+    scr = neon("laptop_screen", (0.25, 0.55, 1.0), 3.0)
+    for x in (CHAR_MAN_X, CHAR_WOMAN_X):
+        new_box(f"lap_base{x}", (0.62, 0.42, 0.03), Matrix.Translation((x, -0.95, 1.015)), mat("lap_metal", (0.07, 0.07, 0.1), rough=0.35, metal=0.8), 0.004)
+        hinge = Matrix.Translation((x, -0.75, 1.03)) @ Matrix.Rotation(0.3, 4, "X") @ Matrix.Translation((0, 0, 0.2))
+        new_box(f"lap_lid{x}", (0.62, 0.02, 0.4), hinge, mat("lap_metal"), 0.004)
+        new_box(f"lap_screen{x}", (0.56, 0.01, 0.34), hinge @ Matrix.Translation((0, 0.011, 0)), scr, 0)
+        new_box(f"lap_logo{x}", (0.09, 0.008, 0.09), hinge @ Matrix.Translation((0, -0.012, 0)), neon("lap_logo", (1, 1, 1), 5.0), 0)
     new_box("fmug", (0.16, 0.16, 0.2), Matrix.Translation((-0.1, -1.0, 1.14)), mat("mug", (0.15, 0.55, 0.6)), 0.01)
     new_box("fcan", (0.12, 0.12, 0.26), Matrix.Translation((0.15, -1.0, 1.17)), neon("neon_blue", blue, 3), 0.01)
+
+    # фон за каждым персонажем: его комната с фото (человек убран), у каждого свой
+    cams = {"man": (CAM_MAN, CHAR_MAN_X, 1), "woman": (CAM_WOMAN, CHAR_WOMAN_X, -1)}
+    for who, (cam, cx, sgn) in cams.items():
+        img = os.path.join(HERE, "assets", "backdrops", f"{who}.jpg")
+        if not os.path.exists(img):
+            continue
+        k = (BACKDROP_Y - cam[1]) / (0 - cam[1])             # луч камера -> голова -> плоскость фона
+        x_hit = cam[0] + (cx - cam[0]) * k
+        hu, hv = BACKDROP_HEAD[who]
+        x = x_hit - (hu - 0.5) * BACKDROP_W
+        z = 1.85 - (hv - 0.5) * BACKDROP_H
+        bm = bpy.data.materials.new(f"backdrop_{who}")
+        bm.use_nodes = True
+        nt = bm.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(img)
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs["B"].default_value = (0.75, 0.72, 1.0, 1.0)      # холодный оттенок под неон
+        nt.links.new(tex.outputs["Color"], mix.inputs["A"])
+        bsdf.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        nt.links.new(mix.outputs["Result"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = 0.7
+        bsdf.inputs["Roughness"].default_value = 1.0
+        for nm in ("Specular IOR Level", "Specular"):       # без бликов от ламп: фон должен быть «картинкой»
+            if nm in bsdf.inputs:
+                bsdf.inputs[nm].default_value = 0.0
+        me = bpy.data.meshes.new(f"backdrop_{who}")
+        hw, hh = BACKDROP_W / 2, BACKDROP_H / 2
+        me.from_pydata([(-hw, 0, -hh), (hw, 0, -hh), (hw, 0, hh), (-hw, 0, hh)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="UV")
+        for i, (u, v) in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+            uv.data[i].uv = (u, v)
+        me.materials.append(bm)
+        ob = bpy.data.objects.new(f"backdrop_{who}", me)
+        scene.collection.objects.link(ob)
+        ob.location = (x, BACKDROP_Y, z)
+    new_box("divider", (0.12, 0.12, 7), Matrix.Translation((0, 2.55, 3.4)), neon("neon_purple", purple, 14), 0)
 
     # свет
     def area(name, loc, target, color, power, size):
@@ -669,20 +726,22 @@ def build_room():
 # Сценарий диалога
 # -----------------------------------------------------------------------------
 # who: man/woman. react: {кто: (тип реакции, доля реплики)}; cut — перебивка на слушающего
-DIALOGUE = [   # реплики из референса (первые 10 с)
-    dict(who="man", text="Клод, я удалил базу...",
-         react={"woman": ("blank", 0.8)}),
-    dict(who="woman", text="Какую?",
-         react={"man": ("ashamed", 0.4)}),
-    dict(who="man", text="Их что, несколько?",
-         react={"woman": ("blank", 0.6)}),
-    dict(who="woman", text="Есть «production». И «production-old-НЕ-УДАЛЯТЬ».",
-         react={"man": ("hope", 0.7)}, cut=0.62),
-    dict(who="man", text="Я удалил вторую.",
-         react={"woman": ("shock", 0.55)}, cut=0.5),
+DIALOGUE = [   # диалог про Клода
+    dict(who="man", text="Слушай, когда есть будем?",
+         react={"woman": ("hope", 0.6)}),
+    dict(who="woman", text="Я у Клода спросила. Он считает, лучше через час.",
+         react={"man": ("blank", 0.75)}),
+    dict(who="man", text="Ага. А я что, с Клодом теперь живу?",
+         react={"woman": ("hope", 0.8)}),
+    dict(who="woman", text="Теперь да. Я без него не могу.",
+         react={"man": ("shock", 0.7)}, cut=0.55),
+    dict(who="man", text="Хорошо. Тогда пойду со своим Клодом пообщаюсь.",
+         react={"woman": ("blank", 0.75)}),
+    dict(who="woman", text="Давай сконнектим наши Клоды, чтобы они общались вместе.",
+         react={"man": ("hope", 0.55)}, cut=0.5),
 ]
 INTRO_TITLE = "Клод, я удалил базу..."
-INTRO_SEC, OUTRO_SEC = (0.0, 0.0) if TIMING else (1.4, 1.6)
+INTRO_SEC, OUTRO_SEC = (0.0, 3.0) if TIMING else (1.4, 1.6)
 
 VOWELS = {"а": 1.0, "я": 0.9, "о": 0.85, "ё": 0.8, "э": 0.7, "е": 0.6, "и": 0.4, "ы": 0.45,
           "у": 0.45, "ю": 0.5, "a": 0.9, "o": 0.85, "e": 0.6, "i": 0.4, "u": 0.45, "y": 0.4}
@@ -885,6 +944,17 @@ def react(a, kind, f):
         a.eyes_scale(f + 6, 1, 1.15)
         a.eyes_scale(f + 36, 1, 1.15)
         a.eyes_scale(f + 48, 1, 1)
+    elif kind == "typing":              # финал: оба сидят в компьютерах и печатают
+        a.bone_rot("head", f, (0, 0, 0))
+        a.bone_rot("head", f + 12, (0.28, 0, 0.04))
+        a.bone_rot("torso", f + 12, (0.1, 0, 0))
+        a.brows(f + 12, -0.03, -0.03)
+        for i in range(60):
+            t = f + 10 + i * 3
+            a.arm("L", t, -1.15 + (0.12 if i % 2 else 0.0), 0.05)
+            a.arm("R", t, -1.15 + (0.0 if i % 2 else 0.12), 0.05)
+            if i % 7 == 3:
+                a.blink(t)
     elif kind == "panic":               # паника: тряска головой, руки машут
         for i in range(8):
             a.bone_rot("head", f + i * 3, (0.0, 0.3 * (-1) ** i, 0.08 * (-1) ** i))
@@ -964,10 +1034,10 @@ def main():
         return e
     aim_man = aim("aim_man", (-1.35, 0, 1.12))
     aim_woman = aim("aim_woman", (1.35, 0, 1.12))
-    aim_wide = aim("aim_wide", (0, 0, 1.55))
-    cam_man = make_camera("Cam_Man", (1.0, -5.0, 1.85), aim_man, 50)
-    cam_woman = make_camera("Cam_Woman", (-1.0, -5.0, 1.85), aim_woman, 50)
-    cam_wide = make_camera("Cam_Wide", (0, -8.0, 2.3), aim_wide, 30)
+    aim_wide = aim("aim_wide", (0, 0, 1.3))
+    cam_man = make_camera("Cam_Man", CAM_MAN, aim_man, 50)
+    cam_woman = make_camera("Cam_Woman", CAM_WOMAN, aim_woman, 50)
+    cam_wide = make_camera("Cam_Wide", CAM_WIDE, aim_wide, 28)
     cams = {"man": cam_man, "woman": cam_woman, "wide": cam_wide}
 
     # --- расписание ---
@@ -1010,7 +1080,11 @@ def main():
         if "cut" in ln:
             cuts.append((fr(ln["t0"] + ln["dur"] * ln["cut"]), other))
     if OUTRO_SEC > 0:
-        cuts.append((fr(total_t - OUTRO_SEC), "wide"))
+        end_speech = max(l["t0"] + l["dur"] for l in schedule) + 0.35
+        cuts.append((fr(end_speech) if TIMING else fr(total_t - OUTRO_SEC), "wide"))
+        if TIMING:
+            for a in A.values():
+                react(a, "typing", fr(end_speech))
     cuts.sort()
     for f, who in cuts:
         m = scene.timeline_markers.new(f"cut_{who}", frame=f)
@@ -1091,18 +1165,29 @@ def main():
             break
         except TypeError:
             continue
-    try:
-        scene.eevee.taa_render_samples = SAMPLES
-        scene.eevee.use_raytracing = True
-    except Exception:
-        pass
+    ev = scene.eevee
+    for attr, val in (("taa_render_samples", SAMPLES), ("use_raytracing", True)):
+        try:
+            setattr(ev, attr, val)
+        except Exception:
+            pass
+    # настройки скорости: трассировка и тени в пониженном качестве (на кадре почти незаметно)
+    for obj, attr, val in ((getattr(ev, "ray_tracing_options", None), "resolution_scale", "2"),
+                           (ev, "shadow_ray_count", 1), (ev, "shadow_step_count", 6),
+                           (ev, "use_volumetric_shadows", False), (r, "use_persistent_data", True)):
+        try:
+            if obj is not None:
+                setattr(obj, attr, val)
+        except Exception:
+            pass
     try:
         scene.view_settings.view_transform = "Standard"
     except Exception:
         pass
 
-    bpy.ops.wm.save_as_mainfile(filepath=BLEND_FILE)
-    print(f"[ok] сцена сохранена: {BLEND_FILE}, кадров: {total_f}, длительность {total_t:.1f} c")
+    if not FRAME_RANGE:
+        bpy.ops.wm.save_as_mainfile(filepath=BLEND_FILE)
+    print(f"[ok] сцена собрана, кадров: {total_f}, длительность {total_t:.1f} c")
     if NO_RENDER:
         return
 
@@ -1114,16 +1199,25 @@ def main():
             bpy.ops.render.render(write_still=True)
         return
 
-    frames_dir = os.path.join(OUT, "dialogue_frames")
+    # кадры: JPEG (в разы быстрее PNG и меньше), диапазон можно отдать отдельному процессу
+    frames_dir = FRAMES_DIR or os.path.join(OUT, "dialogue_frames")
     os.makedirs(frames_dir, exist_ok=True)
-    r.image_settings.file_format = "PNG"
+    r.image_settings.file_format = "JPEG"
+    r.image_settings.quality = 95
+    r.image_settings.color_mode = "RGB"
     r.filepath = os.path.join(frames_dir, "f_")
+    if FRAME_RANGE:
+        scene.frame_start, scene.frame_end = FRAME_RANGE
     bpy.ops.render.render(animation=True)
-    cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", os.path.join(frames_dir, "f_%04d.png")]
+    if FRAME_RANGE:
+        print(f"[ok] кадры {FRAME_RANGE[0]}-{FRAME_RANGE[1]} готовы")
+        return
+    cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", os.path.join(frames_dir, "f_%04d.jpg")]
     if TIMING and os.path.exists(AUDIO_FILE):
         cmd += ["-i", AUDIO_FILE, "-c:a", "aac", "-b:a", "192k", "-t", f"{TIMING['total']}"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", VIDEO_FILE]
     subprocess.run(cmd, check=True)
     print(f"[ok] видео: {VIDEO_FILE}")
+
 
 main()

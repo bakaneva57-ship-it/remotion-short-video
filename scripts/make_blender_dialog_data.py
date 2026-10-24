@@ -1,15 +1,20 @@
 """Данные для ролика «Blender-диалог» (Mult-blender-dialog).
 Берёт timing.json из Blender-проекта (реплики, тайминги озвучки), прогоняет озвучку через GigaAM,
 выравнивает субтитры (align_captions.py) и считает моменты склеек камер.
-Запуск: .venv/bin/python scripts/make_blender_dialog_data.py <timing.json> <cuts-доли.json|-> """
+Запуск: .venv/bin/python scripts/make_blender_dialog_data.py <timing.json> <cuts-доли.json|-> [папка в public/mult]"""
 from __future__ import annotations
 import json, subprocess, sys
 from pathlib import Path
 
 FPS = 30
 timing = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-out = Path("public/mult/blender-dialog")
+out = Path("public/mult") / (sys.argv[3] if len(sys.argv) > 3 else "blender-dialog")
+out.mkdir(parents=True, exist_ok=True)
 wav = out / "dialog.wav"
+src_wav = Path(sys.argv[1]).parent / "аудио" / "dialogue_audio.wav"
+if src_wav.exists():
+    import shutil
+    shutil.copy(src_wav, wav)
 frames = round(timing["total"] * FPS)
 # доля реплики, на которой камера перескакивает на слушающего (как в create_dialogue.py: DIALOGUE[..].cut)
 cut_fracs = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")) if len(sys.argv) > 2 and sys.argv[2] != "-" else {}
