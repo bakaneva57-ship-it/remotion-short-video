@@ -10,6 +10,7 @@ Blender 5.x. Строит сцену, риг, анимацию, камеры (Sh
   --preview             половинное разрешение и мало сэмплов
   --no-render           только собрать сцену и сохранить .blend
   --frames 1-200        рендерить только этот диапазон кадров (для параллельного рендера, JPEG в --frames-dir)
+  --hq                  полное качество (по умолчанию быстрый режим: кадр ~1,4 с)
   --burn-subs           вшить субтитры в кадр (по умолчанию НЕТ: субтитры накладывает Remotion)
   --out ПАПКА           куда класть результат (по умолчанию рядом со скриптом)
 """
@@ -43,6 +44,7 @@ PREVIEW = "--preview" in argv
 STILLS = [int(x) for x in arg_val("--stills", "").split(",") if x]
 NO_RENDER = "--no-render" in argv
 BURN_SUBS = "--burn-subs" in argv
+HQ = "--hq" in argv        # полное качество: размытие фона, трассировка, тени у всех ламп (в 2 раза дольше)
 FRAME_RANGE = tuple(int(x) for x in arg_val("--frames", "").split("-")) if arg_val("--frames") else None
 FRAMES_DIR = arg_val("--frames-dir")        # куда класть JPEG-кадры (в параллельном режиме)
 PH = os.path.join(HERE, "assets", "polyhaven")   # ассеты Poly Haven (download_polyhaven.py)
@@ -57,6 +59,9 @@ FPS = 30
 CAM_MAN = (1.0, -5.0, 1.85)         # камеры «вопрос–ответ»: над плечом собеседника
 CAM_WOMAN = (-1.0, -5.0, 1.85)
 CAM_WIDE = (0.0, -7.8, 2.2)
+CAM_TWO = (0.0, -5.8, 1.9)          # двойной план для объятия
+HUG_DX = 0.45                       # на сколько метров каждый шагает навстречу
+HUG_LINE, HUG_FRAC = 7, 0.55        # объятие начинается на 55% этой реплики
 CHAR_MAN_X, CHAR_WOMAN_X = -1.35, 1.35
 BACKDROP_Y = 2.6                      # плоскость фона-фото за персонажами
 BACKDROP_W, BACKDROP_H = 4.4, 5.87    # м; фото 3:4
@@ -638,7 +643,7 @@ def build_room():
         hinge = Matrix.Translation((x, -0.75, 1.03)) @ Matrix.Rotation(0.3, 4, "X") @ Matrix.Translation((0, 0, 0.2))
         new_box(f"lap_lid{x}", (0.62, 0.02, 0.4), hinge, mat("lap_metal"), 0.004)
         new_box(f"lap_screen{x}", (0.56, 0.01, 0.34), hinge @ Matrix.Translation((0, 0.011, 0)), scr, 0)
-        new_box(f"lap_logo{x}", (0.09, 0.008, 0.09), hinge @ Matrix.Translation((0, -0.012, 0)), neon("lap_logo", (1, 1, 1), 5.0), 0)
+        new_box(f"lap_logo{x}", (0.14, 0.008, 0.14), hinge @ Matrix.Translation((0, -0.012, 0)), neon("lap_logo", (1, 1, 1), 5.0), 0)
     new_box("fmug", (0.16, 0.16, 0.2), Matrix.Translation((-0.1, -1.0, 1.14)), mat("mug", (0.15, 0.55, 0.6)), 0.01)
     new_box("fcan", (0.12, 0.12, 0.26), Matrix.Translation((0.15, -1.0, 1.17)), neon("neon_blue", blue, 3), 0.01)
 
@@ -688,6 +693,7 @@ def build_room():
     def area(name, loc, target, color, power, size):
         ld = bpy.data.lights.new(name, "AREA")
         ld.energy, ld.color, ld.size = power, color, size
+        ld.use_shadow = HQ or name in ("key", "rim_pink", "rim_blue")
         ob = bpy.data.objects.new(name, ld)
         scene.collection.objects.link(ob)
         ob.location = loc
@@ -726,22 +732,27 @@ def build_room():
 # Сценарий диалога
 # -----------------------------------------------------------------------------
 # who: man/woman. react: {кто: (тип реакции, доля реплики)}; cut — перебивка на слушающего
-DIALOGUE = [   # диалог про Клода
-    dict(who="man", text="Слушай, когда есть будем?",
-         react={"woman": ("hope", 0.6)}),
-    dict(who="woman", text="Я у Клода спросила. Он считает, лучше через час.",
-         react={"man": ("blank", 0.75)}),
-    dict(who="man", text="Ага. А я что, с Клодом теперь живу?",
-         react={"woman": ("hope", 0.8)}),
-    dict(who="woman", text="Теперь да. Я без него не могу.",
-         react={"man": ("shock", 0.7)}, cut=0.55),
-    dict(who="man", text="Хорошо. Тогда пойду со своим Клодом пообщаюсь.",
-         react={"woman": ("blank", 0.75)}),
-    dict(who="woman", text="Давай сконнектим наши Клоды, чтобы они общались вместе.",
-         react={"man": ("hope", 0.55)}, cut=0.5),
+DIALOGUE = [   # «Клод-код»: она боится, что перестаёт понимать людей
+    dict(who="woman", text="Чем больше я общаюсь с Клодом, тем меньше я начинаю понимать людей.",
+         react={"man": ("blank", 0.8)}),
+    dict(who="man", text="Почему?",
+         react={"woman": ("hope", 0.5)}),
+    dict(who="woman", text="У них в жизни нет Клод-кода. Как они мыслят? Как они могут просто выйти на улицу, на пляж, отдыхать без открытой сессии?",
+         react={"man": ("shock", 0.75)}, cut=0.75),
+    dict(who="man", text="Ну, как-то?",
+         react={"woman": ("blank", 0.6)}),
+    dict(who="woman", text="Вообще не понимаю. Это так меняет моё мышление. Кажется, я схожу с ума.",
+         react={"man": ("shock", 0.85)}, cut=0.85),
+    dict(who="man", text="Сходи пообщайся с людьми. Они реальны.",
+         react={"woman": ("ashamed", 0.8)}),
+    dict(who="woman", text="А я реально?",
+         react={"man": ("blank", 0.5)}),
+    dict(who="man", text="Ты точно реально. Я подтверждаю."),      # здесь он обнимает её
+    dict(who="woman", text="Лимиты закончились."),                  # логотипы на ноутбуках краснеют
+    dict(who="man", text="И у меня тоже. Я знаю."),
 ]
 INTRO_TITLE = "Клод, я удалил базу..."
-INTRO_SEC, OUTRO_SEC = (0.0, 3.0) if TIMING else (1.4, 1.6)
+INTRO_SEC, OUTRO_SEC = (0.0, 0.0) if TIMING else (1.4, 1.6)
 
 VOWELS = {"а": 1.0, "я": 0.9, "о": 0.85, "ё": 0.8, "э": 0.7, "е": 0.6, "и": 0.4, "ы": 0.45,
           "у": 0.45, "ю": 0.5, "a": 0.9, "o": 0.85, "e": 0.6, "i": 0.4, "u": 0.45, "y": 0.4}
@@ -855,10 +866,10 @@ def rest_pose(a, total_f):
     anim.key(ch.pose("root"), "location", 2, total_f, 0)
 
 
-def idle(a, total_f):
+def idle(a, total_f, sway_end=None):
     """Дыхание, лёгкое покачивание головы и моргание на всём протяжении."""
     f = 1
-    while f < total_f:
+    while f < (sway_end or total_f):
         a.bone_rot("head", f, (random.uniform(-0.03, 0.04), random.uniform(-0.05, 0.05), random.uniform(-0.04, 0.04)))
         a.bone_rot("torso", f, (random.uniform(-0.015, 0.015), 0, random.uniform(-0.02, 0.02)))
         f += random.randint(14, 22)
@@ -976,7 +987,29 @@ def react(a, kind, f):
         a.jaw(f + 26, 0)
 
 
-def speak(a, t0, text, words, gesture_side, env=None, dur=None, shape=None):
+def hug(a, f):
+    """Шаг навстречу, разворот друг к другу, руки обхватывают, головы склоняются."""
+    sgn = 1 if a.ch.look == "man" else -1
+    import math as _m
+    th = _m.radians(62)
+    # смещение HUG_DX по миру -> в пространстве кости: (lx, ly, lz) = (dx*cos, 0, dx*sin)
+    lx, lz = sgn * HUG_DX * _m.cos(th), HUG_DX * _m.sin(th)
+    root = a.ch.pose("root")
+    for i, (v0, v1) in enumerate(((0, lx), (0, 0), (0, lz))):
+        anim.key(root, "location", i, f, v0)
+        anim.key(root, "location", i, f + 20, v1)
+    a.bone_rot("root", f, (0, 0, 0))
+    a.bone_rot("root", f + 20, (0, sgn * 0.49, 0))
+    a.bone_rot("head", f + 18, (0.06, -sgn * 0.9, -sgn * 0.22))
+    a.bone_rot("torso", f + 18, (0.06, 0, 0))
+    for side in ("L", "R"):
+        a.arm(side, f + 6, 0, 0)
+        a.arm(side, f + 22, -1.3, -0.55)
+    a.prop("smile", f + 20, 0.5)
+    a.brows(f + 20, 0.03, 0.03)
+
+
+def speak(a, t0, text, words, gesture_side, env=None, dur=None, shape=None, no_gesture_from=None):
     """Липсинк (по слогам или по огибающей громкости озвучки) + кивки + жесты."""
     if env:
         f0 = fr(t0)
@@ -985,14 +1018,15 @@ def speak(a, t0, text, words, gesture_side, env=None, dur=None, shape=None):
         a.mouth(f0 + len(env), 0, 0.5)
     for wi, (word, tw, sy) in enumerate(words):
         f0 = fr(t0 + tw)
-        a.bone_rot("head", f0, (random.uniform(-0.04, 0.08), random.uniform(-0.06, 0.06), random.uniform(-0.05, 0.05)))
+        if not (no_gesture_from and f0 >= no_gesture_from - 20):      # в объятии голова держит позу
+            a.bone_rot("head", f0, (random.uniform(-0.04, 0.08), random.uniform(-0.06, 0.06), random.uniform(-0.05, 0.05)))
         a.brows(f0, 0.03 * random.random(), 0.03 * random.random())
         for ts, amp in (sy if not env else []):
             fs = fr(t0 + ts)
             a.jaw(fs, 0)
             a.jaw(fs + 2, amp)
             a.jaw(fs + 4, 0.05)
-        if wi % 3 == 1:                  # жест на каждом третьем слове
+        if wi % 3 == 1 and not (no_gesture_from and f0 >= no_gesture_from):   # жест на каждом третьем слове
             s = gesture_side if wi % 2 else ("L" if gesture_side == "R" else "R")
             a.arm(s, f0 - 3, 0, 0)
             a.arm(s, f0 + 5, -random.uniform(0.5, 0.9), random.uniform(0.2, 0.5))
@@ -1007,7 +1041,7 @@ def make_camera(name, loc, aim_obj, lens):
     cd = bpy.data.cameras.new(name)
     cd.lens = lens
     cd.sensor_fit = "AUTO"
-    cd.dof.use_dof = True
+    cd.dof.use_dof = HQ
     cd.dof.aperture_fstop = 5.6
     cd.dof.focus_object = aim_obj
     ob = bpy.data.objects.new(name, cd)
@@ -1035,10 +1069,12 @@ def main():
     aim_man = aim("aim_man", (-1.35, 0, 1.12))
     aim_woman = aim("aim_woman", (1.35, 0, 1.12))
     aim_wide = aim("aim_wide", (0, 0, 1.3))
+    aim_two = aim("aim_two", (0, 0, 1.35))
     cam_man = make_camera("Cam_Man", CAM_MAN, aim_man, 50)
     cam_woman = make_camera("Cam_Woman", CAM_WOMAN, aim_woman, 50)
     cam_wide = make_camera("Cam_Wide", CAM_WIDE, aim_wide, 28)
-    cams = {"man": cam_man, "woman": cam_woman, "wide": cam_wide}
+    cam_two = make_camera("Cam_Two", CAM_TWO, aim_two, 32)
+    cams = {"man": cam_man, "woman": cam_woman, "wide": cam_wide, "two": cam_two}
 
     # --- расписание ---
     t = INTRO_SEC
@@ -1057,9 +1093,13 @@ def main():
     total_f = fr(total_t)
     scene.frame_start, scene.frame_end = 1, total_f
 
+    hug_f = None
+    if TIMING and len(TIMING["lines"]) > HUG_LINE:
+        hl = TIMING["lines"][HUG_LINE]
+        hug_f = fr(hl["t0"] + hl["dur"] * HUG_FRAC)
     for a in A.values():
         rest_pose(a, total_f)
-        idle(a, total_f)
+        idle(a, total_f, hug_f)
 
     # --- реплики, реакции, склейки ---
     cuts = [(1, "wide")] if INTRO_SEC > 0 else []
@@ -1067,7 +1107,7 @@ def main():
     for n, ln in enumerate(schedule):
         who = ln["who"]
         other = "woman" if who == "man" else "man"
-        speak(A[who], ln["t0"], ln["text"], ln["words"], gesture_side[who], ln.get("env"), ln["dur"], ln.get("shape"))
+        speak(A[who], ln["t0"], ln["text"], ln["words"], gesture_side[who], ln.get("env"), ln["dur"], ln.get("shape"), hug_f)
         for target, (kind, frac) in ln.get("react", {}).items():
             a = A[target]
             snap = anim.snapshot()
@@ -1076,15 +1116,37 @@ def main():
             if nxt:      # реакция обрывается, когда слушатель сам начинает говорить
                 anim.prune(snap, [a.ch.pose(b) for b in ("head", "torso", "root", "jaw", "arm.L", "arm.R")]
                            + list(a.ch.eyes.values()) + list(a.ch.brows.values()), fr(nxt["t0"]))
-        cuts.append((max(1, fr(ln["t0"] - 0.05)), who))
+        cam_key = "two" if hug_f and n > HUG_LINE else who
+        cuts.append((max(1, fr(ln["t0"] - 0.05)), cam_key))
         if "cut" in ln:
             cuts.append((fr(ln["t0"] + ln["dur"] * ln["cut"]), other))
-    if OUTRO_SEC > 0:
-        end_speech = max(l["t0"] + l["dur"] for l in schedule) + 0.35
-        cuts.append((fr(end_speech) if TIMING else fr(total_t - OUTRO_SEC), "wide"))
-        if TIMING:
-            for a in A.values():
-                react(a, "typing", fr(end_speech))
+        if hug_f and n == HUG_LINE:
+            cuts.append((hug_f, "two"))
+    if hug_f:
+        for a in A.values():
+            hug(a, hug_f)
+            # держим позу объятия до конца ролика (иначе поза «уплывёт» к исходной)
+            for i in range(3):
+                for key in [k for k in anim.ch if k[1] in ("rotation_euler", "location") and k[2] == i and anim.ch[k][0] in
+                            [a.ch.pose(b) for b in ("root", "head", "torso", "arm.L", "arm.R")]]:
+                    d = anim.ch[key][3]
+                    last = max(f for f in d if f <= total_f)
+                    d[total_f] = d[last]
+        # логотипы на ноутбуках краснеют на «Лимиты закончились»
+        lim = fr(schedule[HUG_LINE + 1]["t0"])
+        bs = next((n for n in _mats["lap_logo"].node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bs:
+            try:
+                for f, col, st in ((lim - 1, (1, 1, 1, 1), 5.0), (lim + 2, (1.0, 0.05, 0.05, 1), 12.0)):
+                    bs.inputs["Base Color"].default_value = col
+                    bs.inputs["Emission Color"].default_value = col
+                    bs.inputs["Emission Strength"].default_value = st
+                    bs.inputs["Base Color"].keyframe_insert("default_value", frame=f)
+                    bs.inputs["Emission Color"].keyframe_insert("default_value", frame=f)
+                    bs.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+            except Exception as e:
+                print("логотипы: ключи не поставились:", e)
+    cuts = [c for i, c in enumerate(sorted(cuts)) if i == 0 or c[1] != sorted(cuts)[i - 1][1]]
     cuts.sort()
     for f, who in cuts:
         m = scene.timeline_markers.new(f"cut_{who}", frame=f)
@@ -1094,7 +1156,7 @@ def main():
     # лёгкий дрейф камер (наезд) на всём ролике
     for key, cam in cams.items():
         d = 0.35 if key != "wide" else 0.8
-        tgt = {"man": aim_man, "woman": aim_woman, "wide": aim_wide}[key]
+        tgt = {"man": aim_man, "woman": aim_woman, "wide": aim_wide, "two": aim_two}[key]
         v = (tgt.location - cam.location).normalized() * d
         anim.key(cam, "location", 0, 1, cam.location.x)
         anim.key(cam, "location", 1, 1, cam.location.y)
@@ -1166,7 +1228,7 @@ def main():
         except TypeError:
             continue
     ev = scene.eevee
-    for attr, val in (("taa_render_samples", SAMPLES), ("use_raytracing", True)):
+    for attr, val in (("taa_render_samples", SAMPLES), ("use_raytracing", HQ)):
         try:
             setattr(ev, attr, val)
         except Exception:
