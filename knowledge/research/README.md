@@ -13,3 +13,4 @@
 | [2026-10-24-ultra-reference-breakdown.md](2026-10-24-ultra-reference-breakdown.md) | Ультра-монтаж: разбор референса @gp__multimedia, что нужно для точного повтора |
 | [2026-10-26-best-montage-analysis.md](2026-10-26-best-montage-analysis.md) | Разбор папки «ЛУЧШИЙ МОНТАЖ»: 10 роликов по типам монтажа, общие приёмы, что брать и что нет |
 | [2026-10-27-obsion-motion-skill.md](2026-10-27-obsion-motion-skill.md) | Навык OBSION Motion: разбор, что берём, почему не ставим целиком, Codex для картинок |
+| [2026-11-03-higgsfield-skills-and-ai-video-cost.md](2026-11-03-higgsfield-skills-and-ai-video-cost.md) | Навыки Higgsfield (MIT): как устроен faceless-video, цены 20 с у Higgsfield и Magnific, вывод |
