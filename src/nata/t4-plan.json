@@ -1,0 +1,614 @@
+{
+ "video": "v3/r4-final.mp4",
+ "faces": "public/v3/r4-faces.json",
+ "end": 43.21,
+ "phrases": [
+  {
+   "from": 0.074,
+   "to": 1.989,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Мы живём во",
+     "at": 0.074
+    },
+    {
+     "text": "время, когда нам",
+     "at": 1.042,
+     "white": true
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 2.009,
+   "to": 2.654,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "вообще бесполезно",
+     "at": 2.009
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 2.674,
+   "to": 4.114,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "конкурировать с",
+     "at": 2.674
+    },
+    {
+     "text": "нейронкой, но",
+     "at": 3.274,
+     "white": true
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 4.154,
+   "to": 4.574,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "у нас",
+     "at": 4.154
+    },
+    {
+     "text": "всё",
+     "at": 4.394,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 4.594,
+   "to": 5.594,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "ещё есть",
+     "at": 4.594
+    },
+    {
+     "text": "одно конкурентное",
+     "at": 4.914,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 5.634,
+   "to": 6.654,
+   "place": "body",
+   "plates": [
+    {
+     "text": "преимущество, которого",
+     "at": 5.634
+    },
+    {
+     "text": "нет",
+     "at": 6.474,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 6.674,
+   "to": 7.094,
+   "place": "body",
+   "plates": [
+    {
+     "text": "у неё.",
+     "at": 6.674
+    }
+   ]
+  },
+  {
+   "from": 7.114,
+   "to": 9.646,
+   "place": "body",
+   "plates": [
+    {
+     "text": "И это понимание,",
+     "at": 7.114
+    },
+    {
+     "text": "что создавать.",
+     "at": 8.194,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 9.666,
+   "to": 11.406,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Потому что зачастую,",
+     "at": 9.666
+    },
+    {
+     "text": "почему у нас",
+     "at": 10.706,
+     "white": true
+    },
+    {
+     "text": "так",
+     "at": 11.266
+    }
+   ]
+  },
+  {
+   "from": 11.426,
+   "to": 12.986,
+   "place": "body",
+   "plates": [
+    {
+     "text": "много какого-то",
+     "at": 11.426
+    },
+    {
+     "text": "х*рового, странного",
+     "at": 12.106,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 13.026,
+   "to": 14.406,
+   "place": "body",
+   "plates": [
+    {
+     "text": "контента в",
+     "at": 13.026
+    },
+    {
+     "text": "ленте,",
+     "at": 14.106,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 14.426,
+   "to": 15.446,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "сделанного нейронкой?",
+     "at": 14.426
+    }
+   ]
+  },
+  {
+   "from": 15.466,
+   "to": 17.686,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Потому что человек",
+     "at": 15.466
+    },
+    {
+     "text": "отдаёт ей и",
+     "at": 16.226,
+     "white": true
+    },
+    {
+     "text": "эту",
+     "at": 17.466
+    }
+   ]
+  },
+  {
+   "from": 17.706,
+   "to": 20.126,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "часть работы, типа",
+     "at": 17.706
+    },
+    {
+     "text": "«реши, что будет",
+     "at": 18.666,
+     "white": true
+    },
+    {
+     "text": "круто,",
+     "at": 19.586
+    }
+   ]
+  },
+  {
+   "from": 20.146,
+   "to": 21.606,
+   "place": "body",
+   "plates": [
+    {
+     "text": "реши, как это",
+     "at": 20.146
+    },
+    {
+     "text": "круто показать».",
+     "at": 20.826,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 21.626,
+   "to": 22.726,
+   "place": "body",
+   "plates": [
+    {
+     "text": "И мы видим один",
+     "at": 21.626
+    },
+    {
+     "text": "и тот же",
+     "at": 22.386,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 22.746,
+   "to": 23.486,
+   "place": "body",
+   "plates": [
+    {
+     "text": "почерк у всех.",
+     "at": 22.746
+    }
+   ]
+  },
+  {
+   "from": 23.506,
+   "to": 25.266,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Индивидуальность автора",
+     "at": 23.506
+    },
+    {
+     "text": "зачастую выражается",
+     "at": 24.466,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 25.306,
+   "to": 26.166,
+   "place": "body",
+   "plates": [
+    {
+     "text": "в инструментах,",
+     "at": 25.306
+    },
+    {
+     "text": "которые",
+     "at": 25.946,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 26.186,
+   "to": 28.726,
+   "place": "body",
+   "plates": [
+    {
+     "text": "он использует в каком-то",
+     "at": 26.186
+    },
+    {
+     "text": "почерке, да, маленьких",
+     "at": 27.466,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 28.746,
+   "to": 30.546,
+   "place": "body",
+   "plates": [
+    {
+     "text": "деталях, в том о",
+     "at": 28.746
+    },
+    {
+     "text": "чём он говорит?",
+     "at": 29.966,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 30.566,
+   "to": 32.026,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Почему и как это",
+     "at": 30.566
+    },
+    {
+     "text": "укладывается в его",
+     "at": 31.206,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 32.046,
+   "to": 32.386,
+   "place": "body",
+   "plates": [
+    {
+     "text": "лор?",
+     "at": 32.046
+    }
+   ]
+  },
+  {
+   "from": 32.406,
+   "to": 33.486,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Потому что",
+     "at": 32.406
+    },
+    {
+     "text": "сейчас человеку",
+     "at": 32.766,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 33.526,
+   "to": 35.026,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "приходится осваивать",
+     "at": 33.526
+    },
+    {
+     "text": "реальный",
+     "at": 34.606,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 35.046,
+   "to": 37.226,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "брендинг, потому что все",
+     "at": 35.046
+    },
+    {
+     "text": "остальные инструменты не",
+     "at": 36.166,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 37.246,
+   "to": 39.186,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "работают, просто потому",
+     "at": 37.246
+    },
+    {
+     "text": "что они стали",
+     "at": 38.286,
+     "white": true
+    },
+    {
+     "text": "массово",
+     "at": 38.806
+    }
+   ],
+   "top": 212
+  },
+  {
+   "from": 39.206,
+   "to": 39.746,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "доступными.",
+     "at": 39.206
+    }
+   ]
+  },
+  {
+   "from": 39.766,
+   "to": 41.746,
+   "place": "body",
+   "plates": [
+    {
+     "text": "А если хочешь узнать,",
+     "at": 39.766
+    },
+    {
+     "text": "как это применить",
+     "at": 40.926,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 41.766,
+   "to": 43.21,
+   "place": "body",
+   "plates": [
+    {
+     "text": "на себе, читай описание.",
+     "at": 41.766
+    }
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "from": 14.2,
+   "to": 18.8,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v3/st-d8.mp4",
+     "video": true,
+     "at": 14.2,
+     "wide": true
+    }
+   ],
+   "lift": true
+  },
+  {
+   "from": 32.4,
+   "to": 36.6,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v3/st-d6.mp4",
+     "video": true,
+     "at": 32.4,
+     "wide": true
+    }
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "from": 0.1,
+   "to": 5.0,
+   "hook": true,
+   "box": {
+    "left": 340,
+    "top": 1130,
+    "width": 400,
+    "height": 400
+   },
+   "rotate": 2,
+   "src": "v3/hk-r4.mp4",
+   "loopFrames": 40,
+   "text": "paper",
+   "sfx": "nata/sfx/shutter.mp3"
+  },
+  {
+   "from": 5.2,
+   "to": 9.4,
+   "box": {
+    "left": 180,
+    "top": 140,
+    "width": 720,
+    "height": 405
+   },
+   "rotate": -2,
+   "src": "v3/st-d2.mp4",
+   "text": "body"
+  },
+  {
+   "from": 9.7,
+   "to": 13.9,
+   "box": {
+    "left": 260,
+    "top": 140,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v3/mm-creator.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  },
+  {
+   "from": 19.2,
+   "to": 23.4,
+   "box": {
+    "left": 199,
+    "top": 140,
+    "width": 681,
+    "height": 383
+   },
+   "rotate": -2,
+   "src": "v3/st-d3.mp4",
+   "text": "body"
+  },
+  {
+   "from": 23.8,
+   "to": 28.0,
+   "box": {
+    "left": 199,
+    "top": 140,
+    "width": 681,
+    "height": 383
+   },
+   "rotate": 2,
+   "src": "v3/st-d4.mp4",
+   "text": "body"
+  },
+  {
+   "from": 28.0,
+   "to": 32.1,
+   "box": {
+    "left": 260,
+    "top": 140,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": -2,
+   "src": "v3/mm-mindblown.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  },
+  {
+   "from": 37.0,
+   "to": 41.2,
+   "box": {
+    "left": 268,
+    "top": 140,
+    "width": 545,
+    "height": 306
+   },
+   "rotate": 2,
+   "src": "v3/st-d7.mp4",
+   "text": "body"
+  }
+ ],
+ "punches": [],
+ "sfx": [],
+ "title": {
+  "text": "Нейронка не заменит автора",
+  "from": 0.1,
+  "to": 3.1,
+  "fun": true
+ },
+ "noSettle": true,
+ "theme": {
+  "main": "#5C9EE6"
+ },
+ "maxGap": 6.5
+}

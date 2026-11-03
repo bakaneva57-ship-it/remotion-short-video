@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Приносят",
+    "startMs": 514,
+    "endMs": 994,
+    "timestampMs": 754,
+    "confidence": 1.0,
+    "speechEndMs": 1034
+  },
+  {
+    "text": " миллион",
+    "startMs": 994,
+    "endMs": 1554,
+    "timestampMs": 1274,
+    "confidence": 1.0,
+    "speechEndMs": 1554
+  },
+  {
+    "text": " рублей",
+    "startMs": 1554,
+    "endMs": 1874,
+    "timestampMs": 1714,
+    "confidence": 1.0,
+    "speechEndMs": 1874
+  },
+  {
+    "text": " наличкой.",
+    "startMs": 1874,
+    "endMs": 2538,
+    "timestampMs": 2206,
+    "confidence": 1.0,
+    "speechEndMs": 2354
+  },
+  {
+    "text": " Чтобы",
+    "startMs": 2538,
+    "endMs": 2818,
+    "timestampMs": 2678,
+    "confidence": 1.0,
+    "speechEndMs": 2858
+  },
+  {
+    "text": " ты",
+    "startMs": 2818,
+    "endMs": 2938,
+    "timestampMs": 2878,
+    "confidence": 1.0,
+    "speechEndMs": 2978
+  },
+  {
+    "text": " нажала",
+    "startMs": 2938,
+    "endMs": 3258,
+    "timestampMs": 3098,
+    "confidence": 1.0,
+    "speechEndMs": 3298
+  },
+  {
+    "text": " одну",
+    "startMs": 3258,
+    "endMs": 3578,
+    "timestampMs": 3418,
+    "confidence": 1.0,
+    "speechEndMs": 3578
+  },
+  {
+    "text": " кнопку",
+    "startMs": 3578,
+    "endMs": 3938,
+    "timestampMs": 3758,
+    "confidence": 1.0,
+    "speechEndMs": 3978
+  },
+  {
+    "text": " и",
+    "startMs": 3938,
+    "endMs": 4098,
+    "timestampMs": 4018,
+    "confidence": 1.0,
+    "speechEndMs": 4098
+  },
+  {
+    "text": " сделала",
+    "startMs": 4098,
+    "endMs": 4458,
+    "timestampMs": 4278,
+    "confidence": 1.0,
+    "speechEndMs": 4498
+  },
+  {
+    "text": " ему",
+    "startMs": 4458,
+    "endMs": 4658,
+    "timestampMs": 4558,
+    "confidence": 1.0,
+    "speechEndMs": 4698
+  },
+  {
+    "text": " такой",
+    "startMs": 4658,
+    "endMs": 4938,
+    "timestampMs": 4798,
+    "confidence": 1.0,
+    "speechEndMs": 4978
+  },
+  {
+    "text": " же.",
+    "startMs": 4938,
+    "endMs": 5348,
+    "timestampMs": 5143,
+    "confidence": 1.0,
+    "speechEndMs": 5098
+  }
+]

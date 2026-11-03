@@ -1,0 +1,138 @@
+[
+  {
+    "text": "И",
+    "startMs": 194,
+    "endMs": 434,
+    "timestampMs": 314,
+    "confidence": 1.0,
+    "speechEndMs": 354
+  },
+  {
+    "text": " всё,",
+    "startMs": 434,
+    "endMs": 674,
+    "timestampMs": 554,
+    "confidence": 1.0,
+    "speechEndMs": 674
+  },
+  {
+    "text": " что",
+    "startMs": 674,
+    "endMs": 834,
+    "timestampMs": 754,
+    "confidence": 1.0,
+    "speechEndMs": 834
+  },
+  {
+    "text": " мне",
+    "startMs": 834,
+    "endMs": 954,
+    "timestampMs": 894,
+    "confidence": 1.0,
+    "speechEndMs": 994
+  },
+  {
+    "text": " оставалось",
+    "startMs": 954,
+    "endMs": 1394,
+    "timestampMs": 1174,
+    "confidence": 1.0,
+    "speechEndMs": 1394
+  },
+  {
+    "text": " делать,",
+    "startMs": 1394,
+    "endMs": 1794,
+    "timestampMs": 1594,
+    "confidence": 1.0,
+    "speechEndMs": 1714
+  },
+  {
+    "text": " это",
+    "startMs": 1794,
+    "endMs": 1954,
+    "timestampMs": 1874,
+    "confidence": 1.0,
+    "speechEndMs": 1954
+  },
+  {
+    "text": " согласовывать",
+    "startMs": 1954,
+    "endMs": 2754,
+    "timestampMs": 2354,
+    "confidence": 1.0,
+    "speechEndMs": 2794
+  },
+  {
+    "text": " с",
+    "startMs": 2754,
+    "endMs": 2994,
+    "timestampMs": 2874,
+    "confidence": 1.0,
+    "speechEndMs": 2914
+  },
+  {
+    "text": " клод-кодом",
+    "startMs": 2994,
+    "endMs": 3914,
+    "timestampMs": 3454,
+    "confidence": 1.0,
+    "speechEndMs": 3794
+  },
+  {
+    "text": " первые",
+    "startMs": 3914,
+    "endMs": 4274,
+    "timestampMs": 4094,
+    "confidence": 1.0,
+    "speechEndMs": 4314
+  },
+  {
+    "text": " минуты",
+    "startMs": 4274,
+    "endMs": 4674,
+    "timestampMs": 4474,
+    "confidence": 1.0,
+    "speechEndMs": 4674
+  },
+  {
+    "text": " и",
+    "startMs": 4674,
+    "endMs": 4834,
+    "timestampMs": 4754,
+    "confidence": 1.0,
+    "speechEndMs": 4834
+  },
+  {
+    "text": " транши",
+    "startMs": 4834,
+    "endMs": 5314,
+    "timestampMs": 5074,
+    "confidence": 1.0,
+    "speechEndMs": 5314
+  },
+  {
+    "text": " наших",
+    "startMs": 5314,
+    "endMs": 5634,
+    "timestampMs": 5474,
+    "confidence": 1.0,
+    "speechEndMs": 5674
+  },
+  {
+    "text": " итераций",
+    "startMs": 5634,
+    "endMs": 6314,
+    "timestampMs": 5974,
+    "confidence": 1.0,
+    "speechEndMs": 6234
+  },
+  {
+    "text": " видео.",
+    "startMs": 6314,
+    "endMs": 7204,
+    "timestampMs": 6759,
+    "confidence": 1.0,
+    "speechEndMs": 6674
+  }
+]

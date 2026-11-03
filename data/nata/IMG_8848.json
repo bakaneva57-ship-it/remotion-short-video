@@ -1,0 +1,178 @@
+[
+  {
+    "text": "И",
+    "startMs": 418,
+    "endMs": 658,
+    "timestampMs": 538,
+    "confidence": 1.0,
+    "speechEndMs": 578
+  },
+  {
+    "text": " пока",
+    "startMs": 658,
+    "endMs": 858,
+    "timestampMs": 758,
+    "confidence": 1.0,
+    "speechEndMs": 898
+  },
+  {
+    "text": " одни",
+    "startMs": 858,
+    "endMs": 1098,
+    "timestampMs": 978,
+    "confidence": 1.0,
+    "speechEndMs": 1098
+  },
+  {
+    "text": " люди",
+    "startMs": 1098,
+    "endMs": 1338,
+    "timestampMs": 1218,
+    "confidence": 1.0,
+    "speechEndMs": 1338
+  },
+  {
+    "text": " просто",
+    "startMs": 1338,
+    "endMs": 1578,
+    "timestampMs": 1458,
+    "confidence": 1.0,
+    "speechEndMs": 1618
+  },
+  {
+    "text": " смеялись",
+    "startMs": 1578,
+    "endMs": 2138,
+    "timestampMs": 1858,
+    "confidence": 1.0,
+    "speechEndMs": 2138
+  },
+  {
+    "text": " над",
+    "startMs": 2138,
+    "endMs": 2298,
+    "timestampMs": 2218,
+    "confidence": 1.0,
+    "speechEndMs": 2338
+  },
+  {
+    "text": " тем,",
+    "startMs": 2298,
+    "endMs": 2498,
+    "timestampMs": 2398,
+    "confidence": 1.0,
+    "speechEndMs": 2538
+  },
+  {
+    "text": " что",
+    "startMs": 2498,
+    "endMs": 2618,
+    "timestampMs": 2558,
+    "confidence": 1.0,
+    "speechEndMs": 2658
+  },
+  {
+    "text": " он",
+    "startMs": 2618,
+    "endMs": 2778,
+    "timestampMs": 2698,
+    "confidence": 1.0,
+    "speechEndMs": 2818
+  },
+  {
+    "text": " существует,",
+    "startMs": 2778,
+    "endMs": 3418,
+    "timestampMs": 3098,
+    "confidence": 1.0,
+    "speechEndMs": 3338
+  },
+  {
+    "text": " кто-то",
+    "startMs": 3418,
+    "endMs": 3738,
+    "timestampMs": 3578,
+    "confidence": 1.0,
+    "speechEndMs": 3738
+  },
+  {
+    "text": " пытался",
+    "startMs": 3738,
+    "endMs": 4098,
+    "timestampMs": 3918,
+    "confidence": 1.0,
+    "speechEndMs": 4138
+  },
+  {
+    "text": " повторять,",
+    "startMs": 4098,
+    "endMs": 4538,
+    "timestampMs": 4318,
+    "confidence": 1.0,
+    "speechEndMs": 4538
+  },
+  {
+    "text": " да,",
+    "startMs": 4538,
+    "endMs": 4778,
+    "timestampMs": 4658,
+    "confidence": 1.0,
+    "speechEndMs": 4698
+  },
+  {
+    "text": " видели",
+    "startMs": 4778,
+    "endMs": 5058,
+    "timestampMs": 4918,
+    "confidence": 1.0,
+    "speechEndMs": 5098
+  },
+  {
+    "text": " множество",
+    "startMs": 5058,
+    "endMs": 5498,
+    "timestampMs": 5278,
+    "confidence": 1.0,
+    "speechEndMs": 5498
+  },
+  {
+    "text": " примеров,",
+    "startMs": 5498,
+    "endMs": 6178,
+    "timestampMs": 5838,
+    "confidence": 1.0,
+    "speechEndMs": 5978
+  },
+  {
+    "text": " ребята",
+    "startMs": 6178,
+    "endMs": 6658,
+    "timestampMs": 6418,
+    "confidence": 1.0,
+    "speechEndMs": 6618
+  },
+  {
+    "text": " решили",
+    "startMs": 6658,
+    "endMs": 7218,
+    "timestampMs": 6938,
+    "confidence": 1.0,
+    "speechEndMs": 7018
+  },
+  {
+    "text": " делать",
+    "startMs": 7218,
+    "endMs": 7538,
+    "timestampMs": 7378,
+    "confidence": 1.0,
+    "speechEndMs": 7578
+  },
+  {
+    "text": " по-умному.",
+    "startMs": 7538,
+    "endMs": 8588,
+    "timestampMs": 8063,
+    "confidence": 1.0,
+    "speechEndMs": 8138
+  }
+]

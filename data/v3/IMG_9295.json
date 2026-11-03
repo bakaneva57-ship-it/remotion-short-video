@@ -1,0 +1,194 @@
+[
+  {
+    "text": "Мы",
+    "startMs": 2,
+    "endMs": 202,
+    "timestampMs": 102,
+    "confidence": 1.0,
+    "speechEndMs": 202
+  },
+  {
+    "text": " живём",
+    "startMs": 202,
+    "endMs": 482,
+    "timestampMs": 342,
+    "confidence": 1.0,
+    "speechEndMs": 522
+  },
+  {
+    "text": " во",
+    "startMs": 482,
+    "endMs": 562,
+    "timestampMs": 522,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " время,",
+    "startMs": 562,
+    "endMs": 922,
+    "timestampMs": 742,
+    "confidence": 1.0,
+    "speechEndMs": 882
+  },
+  {
+    "text": " когда",
+    "startMs": 922,
+    "endMs": 1282,
+    "timestampMs": 1102,
+    "confidence": 1.0,
+    "speechEndMs": 1242
+  },
+  {
+    "text": " нам",
+    "startMs": 1282,
+    "endMs": 1642,
+    "timestampMs": 1462,
+    "confidence": 1.0,
+    "speechEndMs": 1562
+  },
+  {
+    "text": " вообще",
+    "startMs": 1642,
+    "endMs": 2122,
+    "timestampMs": 1882,
+    "confidence": 1.0,
+    "speechEndMs": 2042
+  },
+  {
+    "text": " бесполезно",
+    "startMs": 2122,
+    "endMs": 2642,
+    "timestampMs": 2382,
+    "confidence": 1.0,
+    "speechEndMs": 2682
+  },
+  {
+    "text": " конкурировать",
+    "startMs": 2642,
+    "endMs": 3162,
+    "timestampMs": 2902,
+    "confidence": 1.0,
+    "speechEndMs": 3242
+  },
+  {
+    "text": " с",
+    "startMs": 3162,
+    "endMs": 3282,
+    "timestampMs": 3222,
+    "confidence": 1.0,
+    "speechEndMs": 3322
+  },
+  {
+    "text": " нейронкой,",
+    "startMs": 3282,
+    "endMs": 3962,
+    "timestampMs": 3622,
+    "confidence": 1.0,
+    "speechEndMs": 3922
+  },
+  {
+    "text": " но",
+    "startMs": 3962,
+    "endMs": 4122,
+    "timestampMs": 4042,
+    "confidence": 1.0,
+    "speechEndMs": 4122
+  },
+  {
+    "text": " у",
+    "startMs": 4122,
+    "endMs": 4202,
+    "timestampMs": 4162,
+    "confidence": 1.0,
+    "speechEndMs": 4282
+  },
+  {
+    "text": " нас",
+    "startMs": 4202,
+    "endMs": 4362,
+    "timestampMs": 4282,
+    "confidence": 1.0,
+    "speechEndMs": 4442
+  },
+  {
+    "text": " всё",
+    "startMs": 4362,
+    "endMs": 4562,
+    "timestampMs": 4462,
+    "confidence": 1.0,
+    "speechEndMs": 4602
+  },
+  {
+    "text": " ещё",
+    "startMs": 4562,
+    "endMs": 4802,
+    "timestampMs": 4682,
+    "confidence": 1.0,
+    "speechEndMs": 4842
+  },
+  {
+    "text": " есть",
+    "startMs": 4802,
+    "endMs": 4882,
+    "timestampMs": 4842,
+    "confidence": 1.0,
+    "speechEndMs": 4962
+  },
+  {
+    "text": " одно",
+    "startMs": 4882,
+    "endMs": 5122,
+    "timestampMs": 5002,
+    "confidence": 1.0,
+    "speechEndMs": 5162
+  },
+  {
+    "text": " конкурентное",
+    "startMs": 5122,
+    "endMs": 5602,
+    "timestampMs": 5362,
+    "confidence": 1.0,
+    "speechEndMs": 5682
+  },
+  {
+    "text": " преимущество,",
+    "startMs": 5602,
+    "endMs": 6162,
+    "timestampMs": 5882,
+    "confidence": 1.0,
+    "speechEndMs": 6162
+  },
+  {
+    "text": " которого",
+    "startMs": 6162,
+    "endMs": 6482,
+    "timestampMs": 6322,
+    "confidence": 1.0,
+    "speechEndMs": 6522
+  },
+  {
+    "text": " нет",
+    "startMs": 6482,
+    "endMs": 6642,
+    "timestampMs": 6562,
+    "confidence": 1.0,
+    "speechEndMs": 6722
+  },
+  {
+    "text": " у",
+    "startMs": 6642,
+    "endMs": 6762,
+    "timestampMs": 6702,
+    "confidence": 1.0,
+    "speechEndMs": 6802
+  },
+  {
+    "text": " неё.",
+    "startMs": 6762,
+    "endMs": 7452,
+    "timestampMs": 7107,
+    "confidence": 1.0,
+    "speechEndMs": 7042
+  }
+]

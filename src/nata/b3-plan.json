@@ -1,0 +1,1114 @@
+{
+ "video": "b3/b3-final.mp4",
+ "faces": "public/b3/b3-faces.json",
+ "end": 127.2,
+ "phrases": [
+  {
+   "from": 3.34,
+   "to": 4.8,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "мне скинули вот",
+     "at": 3.34
+    },
+    {
+     "text": "такой исходник",
+     "at": 4.118,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 4.84,
+   "to": 8.3,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и сказали: «нужны мемные",
+     "at": 4.84
+    },
+    {
+     "text": "вставки для монтажа»",
+     "at": 6.358,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 8.36,
+   "to": 9.88,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и мы отправляемся",
+     "at": 8.36
+    },
+    {
+     "text": "в Claude Code",
+     "at": 9.385,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 9.92,
+   "to": 14.662,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вопросы были: сможет ли",
+     "at": 9.92
+    },
+    {
+     "text": "Claude Code понять,",
+     "at": 11.722,
+     "white": true
+    },
+    {
+     "text": "под какое предложение",
+     "at": 13.28
+    }
+   ]
+  },
+  {
+   "from": 14.702,
+   "to": 19.9,
+   "place": "body",
+   "plates": [
+    {
+     "text": "какую вставку сделать,",
+     "at": 14.702,
+     "white": true
+    },
+    {
+     "text": "чтобы было смешно",
+     "at": 17.22
+    },
+    {
+     "text": "и вызывало эмоции",
+     "at": 17.902,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 19.91,
+   "to": 22.62,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и честно, с",
+     "at": 19.91
+    },
+    {
+     "text": "некоторых результатов",
+     "at": 20.434,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "я прям очень",
+     "поугарала"
+    ],
+    "at": 21.35
+   }
+  },
+  {
+   "from": 22.67,
+   "to": 23.46,
+   "place": "body",
+   "plates": [
+    {
+     "text": "смотрите дальше",
+     "at": 22.67
+    }
+   ]
+  },
+  {
+   "from": 23.47,
+   "to": 25.31,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "важное замечание:",
+     "at": 23.47
+    },
+    {
+     "text": "я ленивая,",
+     "at": 24.434,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 25.35,
+   "to": 28.62,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "не кидала ему мемы",
+     "at": 25.35
+    },
+    {
+     "text": "и не создавала папки",
+     "at": 26.114,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 28.62,
+   "to": 32.42,
+   "place": "body",
+   "plates": [
+    {
+     "text": "я дала ему свободный",
+     "at": 28.62
+    },
+    {
+     "text": "доступ в интернет",
+     "at": 29.954,
+     "white": true
+    },
+    {
+     "text": "и свои ТЗ",
+     "at": 31.02
+    }
+   ]
+  },
+  {
+   "from": 32.454,
+   "to": 37.44,
+   "place": "body",
+   "plates": [
+    {
+     "text": "по подбору мемов:",
+     "at": 32.454,
+     "white": true
+    },
+    {
+     "text": "чем руководствоваться,",
+     "at": 34.13
+    },
+    {
+     "text": "чем нет",
+     "at": 34.454,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 37.5,
+   "to": 39.06,
+   "place": "body",
+   "plates": [
+    {
+     "text": "на самом деле, я",
+     "at": 37.5
+    },
+    {
+     "text": "была очень удивлена,",
+     "at": 38.222,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 39.1,
+   "to": 43.31,
+   "place": "body",
+   "plates": [
+    {
+     "text": "как быстро получилось",
+     "at": 39.1
+    },
+    {
+     "text": "сделать ролик",
+     "at": 40.302,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "с 4–5 попытки"
+    ],
+    "at": 42.02
+   }
+  },
+  {
+   "from": 43.38,
+   "to": 46.36,
+   "place": "body",
+   "plates": [
+    {
+     "text": "получился вот такой, я",
+     "at": 43.38
+    },
+    {
+     "text": "им очень довольна",
+     "at": 44.962,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 46.44,
+   "to": 49.88,
+   "place": "body",
+   "plates": [
+    {
+     "text": "где-то он подбирал",
+     "at": 46.44
+    },
+    {
+     "text": "картинки и видео",
+     "at": 47.682,
+     "white": true
+    },
+    {
+     "text": "неподходящие",
+     "at": 48.762
+    }
+   ]
+  },
+  {
+   "from": 49.92,
+   "to": 51.72,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и приходилось давать",
+     "at": 49.92,
+     "white": true
+    },
+    {
+     "text": "ему правки",
+     "at": 50.762
+    }
+   ]
+  },
+  {
+   "from": 51.8,
+   "to": 55.506,
+   "place": "body",
+   "plates": [
+    {
+     "text": "сейчас мы работаем",
+     "at": 51.8
+    },
+    {
+     "text": "над механикой вставок:",
+     "at": 52.382,
+     "white": true
+    },
+    {
+     "text": "как делать",
+     "at": 55.15
+    }
+   ]
+  },
+  {
+   "from": 55.546,
+   "to": 59.22,
+   "place": "body",
+   "plates": [
+    {
+     "text": "их нешаблонными,",
+     "at": 55.546,
+     "white": true
+    },
+    {
+     "text": "весёлыми и в",
+     "at": 57.31
+    },
+    {
+     "text": "нужный момент",
+     "at": 58.466,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 59.31,
+   "to": 61.91,
+   "place": "body",
+   "plates": [
+    {
+     "text": "это непростая работа",
+     "at": 59.31
+    },
+    {
+     "text": "даже для наших",
+     "at": 60.546,
+     "white": true
+    },
+    {
+     "text": "монтажёров,",
+     "at": 61.346
+    }
+   ]
+  },
+  {
+   "from": 61.95,
+   "to": 63.42,
+   "place": "body",
+   "plates": [
+    {
+     "text": "которые работали с",
+     "at": 61.95,
+     "white": true
+    },
+    {
+     "text": "нами полгода назад",
+     "at": 62.586
+    }
+   ]
+  },
+  {
+   "from": 63.51,
+   "to": 66.78,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "мы постоянно ср*лись",
+     "at": 63.51
+    },
+    {
+     "text": "из-за логики вставок",
+     "at": 64.31,
+     "white": true
+    },
+    {
+     "text": "друг друга",
+     "at": 64.906
+    }
+   ]
+  },
+  {
+   "from": 66.8,
+   "to": 71.76,
+   "place": "body",
+   "plates": [
+    {
+     "text": "самое смешное: когда",
+     "at": 66.8
+    },
+    {
+     "text": "была фраза",
+     "at": 67.922,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "про Библию"
+    ],
+    "at": 70.58
+   }
+  },
+  {
+   "from": 71.86,
+   "to": 74.042,
+   "place": "body",
+   "plates": [
+    {
+     "text": "он вставил очень",
+     "at": 71.86
+    },
+    {
+     "text": "смешную картинку,",
+     "at": 72.582,
+     "white": true
+    },
+    {
+     "text": "которая реально",
+     "at": 73.38
+    }
+   ]
+  },
+  {
+   "from": 74.082,
+   "to": 75.75,
+   "place": "body",
+   "plates": [
+    {
+     "text": "отображает эту",
+     "at": 74.082,
+     "white": true
+    },
+    {
+     "text": "фразу",
+     "at": 75.242
+    }
+   ]
+  },
+  {
+   "from": 75.84,
+   "to": 79.3,
+   "place": "body",
+   "plates": [
+    {
+     "text": "я угарнула и",
+     "at": 75.84
+    },
+    {
+     "text": "думаю: «офигеть,",
+     "at": 76.322,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "я бы лучше",
+     "не нашла»"
+    ],
+    "at": 77.76
+   }
+  },
+  {
+   "from": 79.3,
+   "to": 82.1,
+   "place": "body",
+   "plates": [
+    {
+     "text": "такой же кейс",
+     "at": 79.3
+    },
+    {
+     "text": "я повторила",
+     "at": 80.13,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "на ролике Курчанова"
+    ],
+    "at": 80.69
+   }
+  },
+  {
+   "from": 82.13,
+   "to": 85.17,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "нейронка искала",
+     "at": 82.13
+    },
+    {
+     "text": "вставки самостоятельно",
+     "at": 83.054,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 85.21,
+   "to": 87.86,
+   "place": "body",
+   "plates": [
+    {
+     "text": "по моим инструкциям",
+     "at": 85.21
+    },
+    {
+     "text": "и правкам",
+     "at": 86.214,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 87.93,
+   "to": 90.45,
+   "place": "body",
+   "plates": [
+    {
+     "text": "мне кажется, получилось",
+     "at": 87.93
+    },
+    {
+     "text": "довольно хорошо:",
+     "at": 88.694,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 90.46,
+   "to": 93.38,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ролик цельный и",
+     "at": 90.46
+    },
+    {
+     "text": "похож на оригинал",
+     "at": 91.494,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 93.38,
+   "to": 95.66,
+   "place": "body",
+   "plates": [
+    {
+     "text": "так что, если вы",
+     "at": 93.38
+    },
+    {
+     "text": "устали сами монтировать",
+     "at": 94.102,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 95.7,
+   "to": 97.51,
+   "place": "body",
+   "plates": [
+    {
+     "text": "или платить монтажёрам",
+     "at": 95.7
+    },
+    {
+     "text": "за это,",
+     "at": 96.982,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 97.58,
+   "to": 100.94,
+   "place": "body",
+   "plates": [
+    {
+     "text": "сейчас есть система в",
+     "at": 97.58
+    },
+    {
+     "text": "ваш Claude Code",
+     "at": 98.942,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 100.98,
+   "to": 103.78,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "или отдаёте ролики",
+     "at": 100.98
+    },
+    {
+     "text": "мне в работу",
+     "at": 102.422,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 103.82,
+   "to": 106.93,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и мы за",
+     "at": 103.82
+    },
+    {
+     "text": "несколько дней делаем",
+     "at": 104.662,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "классный монтаж"
+    ],
+    "at": 106.14
+   }
+  },
+  {
+   "from": 106.98,
+   "to": 108.68,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "сразу на большом",
+     "at": 106.98
+    },
+    {
+     "text": "количестве роликов",
+     "at": 107.862,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 108.68,
+   "to": 112.9,
+   "place": "body",
+   "plates": [
+    {
+     "text": "монтаж и",
+     "at": 108.68
+    },
+    {
+     "text": "производство контента",
+     "at": 109.562,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "ещё никогда не были",
+     "такими лёгкими"
+    ],
+    "at": 111.04
+   }
+  },
+  {
+   "from": 112.91,
+   "to": 115.506,
+   "place": "body",
+   "plates": [
+    {
+     "text": "тебе остаётся",
+     "at": 112.91
+    },
+    {
+     "text": "просто снимать",
+     "at": 113.266,
+     "white": true
+    },
+    {
+     "text": "классные ролики в",
+     "at": 114.67
+    }
+   ]
+  },
+  {
+   "from": 115.546,
+   "to": 118.0,
+   "place": "body",
+   "plates": [
+    {
+     "text": "классных декорациях",
+     "at": 115.546,
+     "white": true
+    },
+    {
+     "text": "под классные сценарии",
+     "at": 116.63
+    }
+   ]
+  },
+  {
+   "from": 118.0,
+   "to": 121.3,
+   "place": "body",
+   "plates": [
+    {
+     "text": "всё остальное сделаем мы",
+     "at": 118.0
+    }
+   ],
+   "accent": {
+    "lines": [
+     "дешевле и проще"
+    ],
+    "at": 119.49
+   }
+  },
+  {
+   "from": 121.38,
+   "to": 124.7,
+   "place": "body",
+   "plates": [
+    {
+     "text": "подробнее: читай",
+     "at": 121.38
+    },
+    {
+     "text": "описание",
+     "at": 121.898,
+     "white": true
+    },
+    {
+     "text": "подписывайся на аккаунт",
+     "at": 123.46
+    }
+   ]
+  },
+  {
+   "from": 124.72,
+   "to": 127.2,
+   "place": "body",
+   "plates": [
+    {
+     "text": "тут я разбираю",
+     "at": 124.72,
+     "white": true
+    },
+    {
+     "text": "ИИ в контенте",
+     "at": 125.518
+    }
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "from": 4.32,
+   "to": 8.37,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/r-church-src.mp4",
+     "video": true,
+     "at": 4.32
+    }
+   ],
+   "bg": "cream"
+  },
+  {
+   "from": 14.16,
+   "to": 18.98,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/r-church2.mp4",
+     "video": true,
+     "at": 14.16
+    }
+   ],
+   "bg": "sky",
+   "lift": true
+  },
+  {
+   "from": 23.6,
+   "to": 28.4,
+   "layout": "single",
+   "items": [
+    {
+     "src": "assets/library/жизнь-работа-за-ноутом/131-девушка-с-ноутом-на-кровати.mp4",
+     "video": true,
+     "at": 23.6
+    }
+   ],
+   "bg": "grid"
+  },
+  {
+   "from": 43.26,
+   "to": 47.64,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/r-church3.mp4",
+     "video": true,
+     "at": 43.26
+    }
+   ],
+   "bg": "peach",
+   "lift": true
+  },
+  {
+   "from": 52.06,
+   "to": 56.86,
+   "layout": "single",
+   "items": [
+    {
+     "src": "assets/library/экран-монтаж-звук/119-монтажёр-за-пультом.mp4",
+     "video": true,
+     "at": 52.06,
+     "sfx": "b1/sfx/click.mp3"
+    }
+   ],
+   "bg": "dark",
+   "lift": true
+  },
+  {
+   "from": 63.51,
+   "to": 67.56,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/m-catsfight.mp4",
+     "video": true,
+     "at": 63.51,
+     "contain": true,
+     "sfx": "nata/sfx/womp.mp3"
+    }
+   ],
+   "bg": "cream",
+   "lift": true
+  },
+  {
+   "from": 70.58,
+   "to": 75.24,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/r-bible.mp4",
+     "video": true,
+     "at": 70.58,
+     "sfx": "b1/sfx/boing.mp3"
+    }
+   ],
+   "bg": "sky",
+   "lift": true
+  },
+  {
+   "from": 79.3,
+   "to": 83.46,
+   "layout": "pair",
+   "items": [
+    {
+     "src": "b3/r-kurch-orig.mp4",
+     "video": true,
+     "at": 79.3
+    },
+    {
+     "src": "b3/r-kurch-ours.mp4",
+     "video": true,
+     "at": 79.86,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ],
+   "labels": [
+    "оригинал",
+    "повтор"
+   ],
+   "bg": "grid",
+   "lift": true
+  },
+  {
+   "from": 97.96,
+   "to": 102.18,
+   "layout": "single",
+   "items": [
+    {
+     "at": 97.96,
+     "sfx": "b1/sfx/click.mp3",
+     "src": "shots/scripts.mp4",
+     "video": true,
+     "wide": true
+    }
+   ],
+   "bg": "peach",
+   "lift": true
+  },
+  {
+   "from": 105.38,
+   "to": 109.72,
+   "layout": "pair",
+   "items": [
+    {
+     "src": "b3/r-jean.mp4",
+     "video": true,
+     "at": 105.38
+    },
+    {
+     "src": "b3/r-mult3.mp4",
+     "video": true,
+     "at": 105.88,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ],
+   "labels": [
+    "",
+    ""
+   ],
+   "bg": "dark",
+   "lift": true
+  },
+  {
+   "from": 112.91,
+   "to": 117.76,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b3/r-decor.mp4",
+     "video": true,
+     "at": 112.91
+    }
+   ],
+   "bg": "cream",
+   "lift": true
+  },
+  {
+   "from": 122.2,
+   "to": 127.2,
+   "layout": "single",
+   "items": [
+    {
+     "card": "account",
+     "at": 122.2,
+     "sfx": "nata/sfx/notify.mp3"
+    }
+   ],
+   "bg": "sky",
+   "lift": true
+  }
+ ],
+ "windows": [
+  {
+   "from": 0.0,
+   "to": 4.2,
+   "hook": true,
+   "box": {
+    "left": 220,
+    "top": 1118,
+    "width": 640,
+    "height": 436
+   },
+   "rotate": 2,
+   "src": "b3/m-robot.mp4",
+   "loopFrames": 36,
+   "text": "paper",
+   "sfx": "nata/sfx/shutter.mp3"
+  },
+  {
+   "from": 28.98,
+   "to": 37.36,
+   "box": {
+    "left": 263,
+    "top": 819,
+    "width": 553,
+    "height": 311
+   },
+   "rotate": 0,
+   "ui": {
+    "kind": "terminal",
+    "title": "claude code",
+    "lines": [
+     "> найди мемы по моему ТЗ",
+     "✓ по смыслу фразы",
+     "✓ свой мем на каждый пункт",
+     "✓ звук по эмоции мема"
+    ],
+    "times": [
+     0,
+     2.6,
+     4.2,
+     6.0
+    ]
+   },
+   "sfx": "b1/sfx/typing.mp3",
+   "text": "body"
+  },
+  {
+   "from": 56.96,
+   "to": 61.12,
+   "box": {
+    "left": 263,
+    "top": 819,
+    "width": 553,
+    "height": 311
+   },
+   "rotate": -3,
+   "src": "b3/m-chef.mp4",
+   "loopFrames": 29,
+   "text": "body"
+  },
+  {
+   "from": 85.36,
+   "to": 90.36,
+   "box": {
+    "left": 298,
+    "top": 857,
+    "width": 485,
+    "height": 273
+   },
+   "rotate": 2,
+   "ui": {
+    "kind": "terminal",
+    "title": "claude code",
+    "lines": [
+     "> найди вставки по моим правилам",
+     "✓ известные клипы и лица",
+     "✓ без надписей",
+     "✓ хиты 90-х и 2000-х"
+    ],
+    "times": [
+     0,
+     0.8,
+     1.8,
+     2.8
+    ]
+   },
+   "sfx": "b1/sfx/typing.mp3",
+   "text": "body"
+  },
+  {
+   "from": 93.38,
+   "to": 97.66,
+   "box": {
+    "left": 335,
+    "top": 140,
+    "width": 410,
+    "height": 231
+   },
+   "rotate": -3,
+   "src": "b3/m-money.mp4",
+   "loopFrames": 29,
+   "sfx": "nata/sfx/cash.mp3",
+   "text": "body"
+  }
+ ],
+ "punches": [
+  {
+   "from": 19.91,
+   "to": 22.62,
+   "scale": 1.3,
+   "x": 0.5,
+   "y": 0.35
+  },
+  {
+   "from": 37.76,
+   "to": 41.96,
+   "scale": 1.2,
+   "x": 0.5,
+   "y": 0.35
+  },
+  {
+   "from": 75.84,
+   "to": 79.3,
+   "scale": 1.3,
+   "x": 0.5,
+   "y": 0.35
+  },
+  {
+   "from": 118.0,
+   "to": 121.3,
+   "scale": 1.3,
+   "x": 0.5,
+   "y": 0.35
+  }
+ ],
+ "sfx": [
+  {
+   "at": 21.91,
+   "src": "b1/sfx/boing.mp3",
+   "volume": 0.25
+  }
+ ],
+ "title": {
+  "text": "Понимает ли ИИ юмор?",
+  "from": 0.0,
+  "to": 2.91,
+  "fun": true
+ },
+ "noSettle": true
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Это",
+    "startMs": 74,
+    "endMs": 434,
+    "timestampMs": 254,
+    "confidence": 1.0,
+    "speechEndMs": 474
+  },
+  {
+    "text": " такое",
+    "startMs": 434,
+    "endMs": 794,
+    "timestampMs": 614,
+    "confidence": 1.0,
+    "speechEndMs": 754
+  },
+  {
+    "text": " неявное",
+    "startMs": 794,
+    "endMs": 1514,
+    "timestampMs": 1154,
+    "confidence": 1.0,
+    "speechEndMs": 1474
+  },
+  {
+    "text": " оружие,",
+    "startMs": 1514,
+    "endMs": 2274,
+    "timestampMs": 1894,
+    "confidence": 1.0,
+    "speechEndMs": 2074
+  },
+  {
+    "text": " но",
+    "startMs": 2274,
+    "endMs": 2524,
+    "timestampMs": 2399,
+    "confidence": 1.0,
+    "speechEndMs": 2434
+  },
+  {
+    "text": " оно",
+    "startMs": 3138,
+    "endMs": 3668,
+    "timestampMs": 3403,
+    "confidence": 1.0,
+    "speechEndMs": 3578
+  },
+  {
+    "text": " как",
+    "startMs": 4578,
+    "endMs": 4858,
+    "timestampMs": 4718,
+    "confidence": 1.0,
+    "speechEndMs": 4938
+  },
+  {
+    "text": " бы",
+    "startMs": 4858,
+    "endMs": 4978,
+    "timestampMs": 4918,
+    "confidence": 1.0,
+    "speechEndMs": 5018
+  },
+  {
+    "text": " влияет",
+    "startMs": 4978,
+    "endMs": 5298,
+    "timestampMs": 5138,
+    "confidence": 1.0,
+    "speechEndMs": 5378
+  },
+  {
+    "text": " на",
+    "startMs": 5298,
+    "endMs": 5418,
+    "timestampMs": 5358,
+    "confidence": 1.0,
+    "speechEndMs": 5458
+  },
+  {
+    "text": " нашу",
+    "startMs": 5418,
+    "endMs": 5738,
+    "timestampMs": 5578,
+    "confidence": 1.0,
+    "speechEndMs": 5738
+  },
+  {
+    "text": " жизнь.",
+    "startMs": 5738,
+    "endMs": 6468,
+    "timestampMs": 6103,
+    "confidence": 1.0,
+    "speechEndMs": 6098
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Как",
+    "startMs": 2,
+    "endMs": 282,
+    "timestampMs": 142,
+    "confidence": 1.0,
+    "speechEndMs": 322
+  },
+  {
+    "text": " перенять",
+    "startMs": 282,
+    "endMs": 562,
+    "timestampMs": 422,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " эту",
+    "startMs": 562,
+    "endMs": 722,
+    "timestampMs": 642,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " систему",
+    "startMs": 722,
+    "endMs": 1042,
+    "timestampMs": 882,
+    "confidence": 1.0,
+    "speechEndMs": 1082
+  },
+  {
+    "text": " и",
+    "startMs": 1042,
+    "endMs": 1162,
+    "timestampMs": 1102,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " настроить",
+    "startMs": 1162,
+    "endMs": 1562,
+    "timestampMs": 1362,
+    "confidence": 1.0,
+    "speechEndMs": 1602
+  },
+  {
+    "text": " её",
+    "startMs": 1562,
+    "endMs": 1682,
+    "timestampMs": 1622,
+    "confidence": 1.0,
+    "speechEndMs": 1762
+  },
+  {
+    "text": " в",
+    "startMs": 1682,
+    "endMs": 1762,
+    "timestampMs": 1722,
+    "confidence": 1.0,
+    "speechEndMs": 1842
+  },
+  {
+    "text": " своём",
+    "startMs": 1762,
+    "endMs": 2042,
+    "timestampMs": 1902,
+    "confidence": 1.0,
+    "speechEndMs": 2122
+  },
+  {
+    "text": " проекте?",
+    "startMs": 2042,
+    "endMs": 2562,
+    "timestampMs": 2302,
+    "confidence": 1.0,
+    "speechEndMs": 2402
+  },
+  {
+    "text": " чиитай",
+    "startMs": 2562,
+    "endMs": 2842,
+    "timestampMs": 2702,
+    "confidence": 1.0,
+    "speechEndMs": 2922
+  },
+  {
+    "text": " в",
+    "startMs": 2842,
+    "endMs": 2892,
+    "timestampMs": 2867,
+    "confidence": 1.0,
+    "speechEndMs": 3002
+  },
+  {
+    "text": " описание.",
+    "startMs": 2882,
+    "endMs": 3812,
+    "timestampMs": 3347,
+    "confidence": 1.0,
+    "speechEndMs": 3442
+  }
+]

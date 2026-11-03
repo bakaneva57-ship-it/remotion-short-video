@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Если",
+    "startMs": 82,
+    "endMs": 282,
+    "timestampMs": 182,
+    "confidence": 1.0,
+    "speechEndMs": 362
+  },
+  {
+    "text": " у",
+    "startMs": 282,
+    "endMs": 362,
+    "timestampMs": 322,
+    "confidence": 1.0,
+    "speechEndMs": 442
+  },
+  {
+    "text": " вас",
+    "startMs": 362,
+    "endMs": 522,
+    "timestampMs": 442,
+    "confidence": 1.0,
+    "speechEndMs": 562
+  },
+  {
+    "text": " реально",
+    "startMs": 522,
+    "endMs": 802,
+    "timestampMs": 662,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " есть",
+    "startMs": 802,
+    "endMs": 922,
+    "timestampMs": 862,
+    "confidence": 1.0,
+    "speechEndMs": 962
+  },
+  {
+    "text": " классный",
+    "startMs": 922,
+    "endMs": 1362,
+    "timestampMs": 1142,
+    "confidence": 1.0,
+    "speechEndMs": 1442
+  },
+  {
+    "text": " рабочий",
+    "startMs": 1362,
+    "endMs": 1722,
+    "timestampMs": 1542,
+    "confidence": 1.0,
+    "speechEndMs": 1762
+  },
+  {
+    "text": " продукт",
+    "startMs": 1722,
+    "endMs": 2042,
+    "timestampMs": 1882,
+    "confidence": 1.0,
+    "speechEndMs": 2082
+  },
+  {
+    "text": " и",
+    "startMs": 2042,
+    "endMs": 2202,
+    "timestampMs": 2122,
+    "confidence": 1.0,
+    "speechEndMs": 2202
+  },
+  {
+    "text": " вы",
+    "startMs": 2202,
+    "endMs": 2322,
+    "timestampMs": 2262,
+    "confidence": 1.0,
+    "speechEndMs": 2402
+  },
+  {
+    "text": " хотите",
+    "startMs": 2322,
+    "endMs": 2562,
+    "timestampMs": 2442,
+    "confidence": 1.0,
+    "speechEndMs": 2642
+  },
+  {
+    "text": " быть",
+    "startMs": 2562,
+    "endMs": 2762,
+    "timestampMs": 2662,
+    "confidence": 1.0,
+    "speechEndMs": 2802
+  },
+  {
+    "text": " везде",
+    "startMs": 2762,
+    "endMs": 3202,
+    "timestampMs": 2982,
+    "confidence": 1.0,
+    "speechEndMs": 3082
+  },
+  {
+    "text": " хотите",
+    "startMs": 3202,
+    "endMs": 3602,
+    "timestampMs": 3402,
+    "confidence": 1.0,
+    "speechEndMs": 3522
+  },
+  {
+    "text": " медийность,",
+    "startMs": 3602,
+    "endMs": 4202,
+    "timestampMs": 3902,
+    "confidence": 1.0,
+    "speechEndMs": 4122
+  },
+  {
+    "text": " вам",
+    "startMs": 4202,
+    "endMs": 4362,
+    "timestampMs": 4282,
+    "confidence": 1.0,
+    "speechEndMs": 4402
+  },
+  {
+    "text": " нужно",
+    "startMs": 4362,
+    "endMs": 4562,
+    "timestampMs": 4462,
+    "confidence": 1.0,
+    "speechEndMs": 4602
+  },
+  {
+    "text": " делать",
+    "startMs": 4562,
+    "endMs": 4842,
+    "timestampMs": 4702,
+    "confidence": 1.0,
+    "speechEndMs": 4882
+  },
+  {
+    "text": " много",
+    "startMs": 4842,
+    "endMs": 5082,
+    "timestampMs": 4962,
+    "confidence": 1.0,
+    "speechEndMs": 5122
+  },
+  {
+    "text": " контента",
+    "startMs": 5082,
+    "endMs": 5562,
+    "timestampMs": 5322,
+    "confidence": 1.0,
+    "speechEndMs": 5482
+  },
+  {
+    "text": " априори.",
+    "startMs": 5562,
+    "endMs": 6772,
+    "timestampMs": 6167,
+    "confidence": 1.0,
+    "speechEndMs": 6122
+  }
+]

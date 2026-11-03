@@ -1,0 +1,290 @@
+[
+  {
+    "text": "А",
+    "startMs": 386,
+    "endMs": 666,
+    "timestampMs": 526,
+    "confidence": 1.0,
+    "speechEndMs": 546
+  },
+  {
+    "text": " вот",
+    "startMs": 666,
+    "endMs": 826,
+    "timestampMs": 746,
+    "confidence": 1.0,
+    "speechEndMs": 826
+  },
+  {
+    "text": " такую",
+    "startMs": 826,
+    "endMs": 1066,
+    "timestampMs": 946,
+    "confidence": 1.0,
+    "speechEndMs": 1106
+  },
+  {
+    "text": " штуку",
+    "startMs": 1066,
+    "endMs": 1386,
+    "timestampMs": 1226,
+    "confidence": 1.0,
+    "speechEndMs": 1386
+  },
+  {
+    "text": " он",
+    "startMs": 1386,
+    "endMs": 1586,
+    "timestampMs": 1486,
+    "confidence": 1.0,
+    "speechEndMs": 1586
+  },
+  {
+    "text": " мне",
+    "startMs": 1586,
+    "endMs": 1666,
+    "timestampMs": 1626,
+    "confidence": 1.0,
+    "speechEndMs": 1746
+  },
+  {
+    "text": " сделал.",
+    "startMs": 1666,
+    "endMs": 2026,
+    "timestampMs": 1846,
+    "confidence": 1.0,
+    "speechEndMs": 2026
+  },
+  {
+    "text": " Я",
+    "startMs": 2026,
+    "endMs": 2106,
+    "timestampMs": 2066,
+    "confidence": 1.0,
+    "speechEndMs": 2186
+  },
+  {
+    "text": " не",
+    "startMs": 2106,
+    "endMs": 2226,
+    "timestampMs": 2166,
+    "confidence": 1.0,
+    "speechEndMs": 2266
+  },
+  {
+    "text": " знаю,",
+    "startMs": 2226,
+    "endMs": 2506,
+    "timestampMs": 2366,
+    "confidence": 1.0,
+    "speechEndMs": 2506
+  },
+  {
+    "text": " насколько",
+    "startMs": 2506,
+    "endMs": 2826,
+    "timestampMs": 2666,
+    "confidence": 1.0,
+    "speechEndMs": 2906
+  },
+  {
+    "text": " она",
+    "startMs": 2826,
+    "endMs": 3026,
+    "timestampMs": 2926,
+    "confidence": 1.0,
+    "speechEndMs": 3066
+  },
+  {
+    "text": " сработает,",
+    "startMs": 3026,
+    "endMs": 3546,
+    "timestampMs": 3286,
+    "confidence": 1.0,
+    "speechEndMs": 3546
+  },
+  {
+    "text": " потому",
+    "startMs": 3546,
+    "endMs": 3786,
+    "timestampMs": 3666,
+    "confidence": 1.0,
+    "speechEndMs": 3826
+  },
+  {
+    "text": " что",
+    "startMs": 3786,
+    "endMs": 3866,
+    "timestampMs": 3826,
+    "confidence": 1.0,
+    "speechEndMs": 3946
+  },
+  {
+    "text": " она",
+    "startMs": 3866,
+    "endMs": 4066,
+    "timestampMs": 3966,
+    "confidence": 1.0,
+    "speechEndMs": 4106
+  },
+  {
+    "text": " всё",
+    "startMs": 4066,
+    "endMs": 4266,
+    "timestampMs": 4166,
+    "confidence": 1.0,
+    "speechEndMs": 4306
+  },
+  {
+    "text": " ещё",
+    "startMs": 4266,
+    "endMs": 4426,
+    "timestampMs": 4346,
+    "confidence": 1.0,
+    "speechEndMs": 4506
+  },
+  {
+    "text": " довольно",
+    "startMs": 4426,
+    "endMs": 4746,
+    "timestampMs": 4586,
+    "confidence": 1.0,
+    "speechEndMs": 4786
+  },
+  {
+    "text": " шаблонная,",
+    "startMs": 4746,
+    "endMs": 5866,
+    "timestampMs": 5306,
+    "confidence": 1.0,
+    "speechEndMs": 5426
+  },
+  {
+    "text": " но",
+    "startMs": 5866,
+    "endMs": 6116,
+    "timestampMs": 5991,
+    "confidence": 1.0,
+    "speechEndMs": 6026
+  },
+  {
+    "text": " слава",
+    "startMs": 6626,
+    "endMs": 6906,
+    "timestampMs": 6766,
+    "confidence": 1.0,
+    "speechEndMs": 6986
+  },
+  {
+    "text": " богу,",
+    "startMs": 6906,
+    "endMs": 7226,
+    "timestampMs": 7066,
+    "confidence": 1.0,
+    "speechEndMs": 7186
+  },
+  {
+    "text": " мы",
+    "startMs": 7226,
+    "endMs": 7346,
+    "timestampMs": 7286,
+    "confidence": 1.0,
+    "speechEndMs": 7426
+  },
+  {
+    "text": " с",
+    "startMs": 7346,
+    "endMs": 7426,
+    "timestampMs": 7386,
+    "confidence": 1.0,
+    "speechEndMs": 7506
+  },
+  {
+    "text": " вами,",
+    "startMs": 7426,
+    "endMs": 7746,
+    "timestampMs": 7586,
+    "confidence": 1.0,
+    "speechEndMs": 7666
+  },
+  {
+    "text": " у",
+    "startMs": 7746,
+    "endMs": 7906,
+    "timestampMs": 7826,
+    "confidence": 1.0,
+    "speechEndMs": 7906
+  },
+  {
+    "text": " мамы",
+    "startMs": 7906,
+    "endMs": 8346,
+    "timestampMs": 8126,
+    "confidence": 1.0,
+    "speechEndMs": 8226
+  },
+  {
+    "text": " умные",
+    "startMs": 8346,
+    "endMs": 8786,
+    "timestampMs": 8566,
+    "confidence": 1.0,
+    "speechEndMs": 8746
+  },
+  {
+    "text": " гении.",
+    "startMs": 8786,
+    "endMs": 9890,
+    "timestampMs": 9338,
+    "confidence": 1.0,
+    "speechEndMs": 9226
+  },
+  {
+    "text": " Имеем",
+    "startMs": 9890,
+    "endMs": 10580,
+    "timestampMs": 10235,
+    "confidence": 1.0,
+    "speechEndMs": 10490
+  },
+  {
+    "text": " умеем",
+    "startMs": 11338,
+    "endMs": 11738,
+    "timestampMs": 11538,
+    "confidence": 1.0,
+    "speechEndMs": 11818
+  },
+  {
+    "text": " думать",
+    "startMs": 11738,
+    "endMs": 11978,
+    "timestampMs": 11858,
+    "confidence": 1.0,
+    "speechEndMs": 12058
+  },
+  {
+    "text": " самостоятельно",
+    "startMs": 11978,
+    "endMs": 12938,
+    "timestampMs": 12458,
+    "confidence": 1.0,
+    "speechEndMs": 12698
+  },
+  {
+    "text": " всё",
+    "startMs": 12938,
+    "endMs": 13178,
+    "timestampMs": 13058,
+    "confidence": 1.0,
+    "speechEndMs": 13178
+  },
+  {
+    "text": " ещё.",
+    "startMs": 13178,
+    "endMs": 13708,
+    "timestampMs": 13443,
+    "confidence": 1.0,
+    "speechEndMs": 13458
+  }
+]

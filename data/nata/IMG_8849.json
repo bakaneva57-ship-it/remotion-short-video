@@ -1,0 +1,106 @@
+[
+  {
+    "text": "И",
+    "startMs": 162,
+    "endMs": 442,
+    "timestampMs": 302,
+    "confidence": 1.0,
+    "speechEndMs": 322
+  },
+  {
+    "text": " вот",
+    "startMs": 442,
+    "endMs": 682,
+    "timestampMs": 562,
+    "confidence": 1.0,
+    "speechEndMs": 602
+  },
+  {
+    "text": " где",
+    "startMs": 682,
+    "endMs": 882,
+    "timestampMs": 782,
+    "confidence": 1.0,
+    "speechEndMs": 922
+  },
+  {
+    "text": " начинается",
+    "startMs": 882,
+    "endMs": 1362,
+    "timestampMs": 1122,
+    "confidence": 1.0,
+    "speechEndMs": 1362
+  },
+  {
+    "text": " настоящая",
+    "startMs": 1362,
+    "endMs": 1882,
+    "timestampMs": 1622,
+    "confidence": 1.0,
+    "speechEndMs": 1962
+  },
+  {
+    "text": " история,",
+    "startMs": 1882,
+    "endMs": 2402,
+    "timestampMs": 2142,
+    "confidence": 1.0,
+    "speechEndMs": 2282
+  },
+  {
+    "text": " ради",
+    "startMs": 2402,
+    "endMs": 2682,
+    "timestampMs": 2542,
+    "confidence": 1.0,
+    "speechEndMs": 2642
+  },
+  {
+    "text": " чего",
+    "startMs": 2682,
+    "endMs": 2962,
+    "timestampMs": 2822,
+    "confidence": 1.0,
+    "speechEndMs": 2962
+  },
+  {
+    "text": " всё",
+    "startMs": 2962,
+    "endMs": 3282,
+    "timestampMs": 3122,
+    "confidence": 1.0,
+    "speechEndMs": 3242
+  },
+  {
+    "text": " это",
+    "startMs": 3282,
+    "endMs": 3442,
+    "timestampMs": 3362,
+    "confidence": 1.0,
+    "speechEndMs": 3442
+  },
+  {
+    "text": " было,",
+    "startMs": 3442,
+    "endMs": 3882,
+    "timestampMs": 3662,
+    "confidence": 1.0,
+    "speechEndMs": 3722
+  },
+  {
+    "text": " появился",
+    "startMs": 3882,
+    "endMs": 4522,
+    "timestampMs": 4202,
+    "confidence": 1.0,
+    "speechEndMs": 4442
+  },
+  {
+    "text": " мем-Коин.",
+    "startMs": 4522,
+    "endMs": 5492,
+    "timestampMs": 5007,
+    "confidence": 1.0,
+    "speechEndMs": 5242
+  }
+]

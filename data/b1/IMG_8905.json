@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Ну",
+    "startMs": 418,
+    "endMs": 538,
+    "timestampMs": 478,
+    "confidence": 1.0,
+    "speechEndMs": 578
+  },
+  {
+    "text": " и,",
+    "startMs": 538,
+    "endMs": 698,
+    "timestampMs": 618,
+    "confidence": 1.0,
+    "speechEndMs": 698
+  },
+  {
+    "text": " в-третьих,",
+    "startMs": 698,
+    "endMs": 1138,
+    "timestampMs": 918,
+    "confidence": 1.0,
+    "speechEndMs": 1178
+  },
+  {
+    "text": " подписаться",
+    "startMs": 1138,
+    "endMs": 1658,
+    "timestampMs": 1398,
+    "confidence": 1.0,
+    "speechEndMs": 1698
+  },
+  {
+    "text": " на",
+    "startMs": 1658,
+    "endMs": 1818,
+    "timestampMs": 1738,
+    "confidence": 1.0,
+    "speechEndMs": 1818
+  },
+  {
+    "text": " этот",
+    "startMs": 1818,
+    "endMs": 2018,
+    "timestampMs": 1918,
+    "confidence": 1.0,
+    "speechEndMs": 2058
+  },
+  {
+    "text": " канал.",
+    "startMs": 2018,
+    "endMs": 2418,
+    "timestampMs": 2218,
+    "confidence": 1.0,
+    "speechEndMs": 2338
+  },
+  {
+    "text": " Тут",
+    "startMs": 2418,
+    "endMs": 2698,
+    "timestampMs": 2558,
+    "confidence": 1.0,
+    "speechEndMs": 2738
+  },
+  {
+    "text": " я",
+    "startMs": 2698,
+    "endMs": 2818,
+    "timestampMs": 2758,
+    "confidence": 1.0,
+    "speechEndMs": 2858
+  },
+  {
+    "text": " рассказываю",
+    "startMs": 2818,
+    "endMs": 3418,
+    "timestampMs": 3118,
+    "confidence": 1.0,
+    "speechEndMs": 3418
+  },
+  {
+    "text": " про",
+    "startMs": 3418,
+    "endMs": 3618,
+    "timestampMs": 3518,
+    "confidence": 1.0,
+    "speechEndMs": 3578
+  },
+  {
+    "text": " яичный",
+    "startMs": 3618,
+    "endMs": 4138,
+    "timestampMs": 3878,
+    "confidence": 1.0,
+    "speechEndMs": 4218
+  },
+  {
+    "text": " контент",
+    "startMs": 4138,
+    "endMs": 4578,
+    "timestampMs": 4358,
+    "confidence": 1.0,
+    "speechEndMs": 4578
+  },
+  {
+    "text": " через",
+    "startMs": 4578,
+    "endMs": 4818,
+    "timestampMs": 4698,
+    "confidence": 1.0,
+    "speechEndMs": 4858
+  },
+  {
+    "text": " нейронки.",
+    "startMs": 4818,
+    "endMs": 5668,
+    "timestampMs": 5243,
+    "confidence": 1.0,
+    "speechEndMs": 5378
+  }
+]

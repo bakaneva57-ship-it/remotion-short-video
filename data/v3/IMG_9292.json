@@ -1,0 +1,74 @@
+[
+  {
+    "text": "И",
+    "startMs": 130,
+    "endMs": 490,
+    "timestampMs": 310,
+    "confidence": 1.0,
+    "speechEndMs": 290
+  },
+  {
+    "text": " нам",
+    "startMs": 490,
+    "endMs": 690,
+    "timestampMs": 590,
+    "confidence": 1.0,
+    "speechEndMs": 730
+  },
+  {
+    "text": " уже",
+    "startMs": 690,
+    "endMs": 1050,
+    "timestampMs": 870,
+    "confidence": 1.0,
+    "speechEndMs": 970
+  },
+  {
+    "text": " не",
+    "startMs": 1050,
+    "endMs": 1250,
+    "timestampMs": 1150,
+    "confidence": 1.0,
+    "speechEndMs": 1210
+  },
+  {
+    "text": " нужно",
+    "startMs": 1250,
+    "endMs": 1650,
+    "timestampMs": 1450,
+    "confidence": 1.0,
+    "speechEndMs": 1610
+  },
+  {
+    "text": " делать",
+    "startMs": 1650,
+    "endMs": 2010,
+    "timestampMs": 1830,
+    "confidence": 1.0,
+    "speechEndMs": 2010
+  },
+  {
+    "text": " эту",
+    "startMs": 2010,
+    "endMs": 2250,
+    "timestampMs": 2130,
+    "confidence": 1.0,
+    "speechEndMs": 2290
+  },
+  {
+    "text": " работу",
+    "startMs": 2250,
+    "endMs": 2610,
+    "timestampMs": 2430,
+    "confidence": 1.0,
+    "speechEndMs": 2650
+  },
+  {
+    "text": " самостоятельно.",
+    "startMs": 2610,
+    "endMs": 3700,
+    "timestampMs": 3155,
+    "confidence": 1.0,
+    "speechEndMs": 3330
+  }
+]

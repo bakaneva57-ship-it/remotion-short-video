@@ -1,0 +1,210 @@
+[
+  {
+    "text": "Это",
+    "startMs": 234,
+    "endMs": 514,
+    "timestampMs": 374,
+    "confidence": 1.0,
+    "speechEndMs": 554
+  },
+  {
+    "text": " непростая",
+    "startMs": 514,
+    "endMs": 1074,
+    "timestampMs": 794,
+    "confidence": 1.0,
+    "speechEndMs": 1114
+  },
+  {
+    "text": " работа",
+    "startMs": 1074,
+    "endMs": 1514,
+    "timestampMs": 1294,
+    "confidence": 1.0,
+    "speechEndMs": 1434
+  },
+  {
+    "text": " даже",
+    "startMs": 1514,
+    "endMs": 1794,
+    "timestampMs": 1654,
+    "confidence": 1.0,
+    "speechEndMs": 1754
+  },
+  {
+    "text": " для",
+    "startMs": 1794,
+    "endMs": 2034,
+    "timestampMs": 1914,
+    "confidence": 1.0,
+    "speechEndMs": 1994
+  },
+  {
+    "text": " наших",
+    "startMs": 2034,
+    "endMs": 2354,
+    "timestampMs": 2194,
+    "confidence": 1.0,
+    "speechEndMs": 2394
+  },
+  {
+    "text": " монтажёров,",
+    "startMs": 2354,
+    "endMs": 2914,
+    "timestampMs": 2634,
+    "confidence": 1.0,
+    "speechEndMs": 2954
+  },
+  {
+    "text": " которые",
+    "startMs": 2914,
+    "endMs": 3194,
+    "timestampMs": 3054,
+    "confidence": 1.0,
+    "speechEndMs": 3234
+  },
+  {
+    "text": " работали",
+    "startMs": 3194,
+    "endMs": 3474,
+    "timestampMs": 3334,
+    "confidence": 1.0,
+    "speechEndMs": 3554
+  },
+  {
+    "text": " с",
+    "startMs": 3474,
+    "endMs": 3554,
+    "timestampMs": 3514,
+    "confidence": 1.0,
+    "speechEndMs": 3634
+  },
+  {
+    "text": " нами",
+    "startMs": 3554,
+    "endMs": 3754,
+    "timestampMs": 3654,
+    "confidence": 1.0,
+    "speechEndMs": 3794
+  },
+  {
+    "text": " полгода",
+    "startMs": 3754,
+    "endMs": 4154,
+    "timestampMs": 3954,
+    "confidence": 1.0,
+    "speechEndMs": 4194
+  },
+  {
+    "text": " назад.",
+    "startMs": 4154,
+    "endMs": 4474,
+    "timestampMs": 4314,
+    "confidence": 1.0,
+    "speechEndMs": 4434
+  },
+  {
+    "text": " Мы",
+    "startMs": 4474,
+    "endMs": 4594,
+    "timestampMs": 4534,
+    "confidence": 1.0,
+    "speechEndMs": 4674
+  },
+  {
+    "text": " постоянно",
+    "startMs": 4594,
+    "endMs": 4914,
+    "timestampMs": 4754,
+    "confidence": 1.0,
+    "speechEndMs": 4994
+  },
+  {
+    "text": " срались",
+    "startMs": 4914,
+    "endMs": 5274,
+    "timestampMs": 5094,
+    "confidence": 1.0,
+    "speechEndMs": 5354
+  },
+  {
+    "text": " из-за",
+    "startMs": 5274,
+    "endMs": 5594,
+    "timestampMs": 5434,
+    "confidence": 1.0,
+    "speechEndMs": 5674
+  },
+  {
+    "text": " того,",
+    "startMs": 5594,
+    "endMs": 5754,
+    "timestampMs": 5674,
+    "confidence": 1.0,
+    "speechEndMs": 5834
+  },
+  {
+    "text": " что",
+    "startMs": 5754,
+    "endMs": 5874,
+    "timestampMs": 5814,
+    "confidence": 1.0,
+    "speechEndMs": 5914
+  },
+  {
+    "text": " мы",
+    "startMs": 5874,
+    "endMs": 5994,
+    "timestampMs": 5934,
+    "confidence": 1.0,
+    "speechEndMs": 6074
+  },
+  {
+    "text": " не",
+    "startMs": 5994,
+    "endMs": 6074,
+    "timestampMs": 6034,
+    "confidence": 1.0,
+    "speechEndMs": 6154
+  },
+  {
+    "text": " понимаем",
+    "startMs": 6074,
+    "endMs": 6474,
+    "timestampMs": 6274,
+    "confidence": 1.0,
+    "speechEndMs": 6514
+  },
+  {
+    "text": " логику",
+    "startMs": 6474,
+    "endMs": 6834,
+    "timestampMs": 6654,
+    "confidence": 1.0,
+    "speechEndMs": 6834
+  },
+  {
+    "text": " вставок",
+    "startMs": 6834,
+    "endMs": 7314,
+    "timestampMs": 7074,
+    "confidence": 1.0,
+    "speechEndMs": 7314
+  },
+  {
+    "text": " друг",
+    "startMs": 7314,
+    "endMs": 7554,
+    "timestampMs": 7434,
+    "confidence": 1.0,
+    "speechEndMs": 7554
+  },
+  {
+    "text": " друга.",
+    "startMs": 7554,
+    "endMs": 8564,
+    "timestampMs": 8059,
+    "confidence": 1.0,
+    "speechEndMs": 7874
+  }
+]

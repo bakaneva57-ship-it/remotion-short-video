@@ -1,0 +1,130 @@
+[
+  {
+    "text": "В",
+    "startMs": 642,
+    "endMs": 802,
+    "timestampMs": 722,
+    "confidence": 1.0,
+    "speechEndMs": 802
+  },
+  {
+    "text": " чём",
+    "startMs": 802,
+    "endMs": 1082,
+    "timestampMs": 942,
+    "confidence": 1.0,
+    "speechEndMs": 1082
+  },
+  {
+    "text": " секрет?",
+    "startMs": 1082,
+    "endMs": 1954,
+    "timestampMs": 1518,
+    "confidence": 1.0,
+    "speechEndMs": 1522
+  },
+  {
+    "text": " Странная",
+    "startMs": 1954,
+    "endMs": 2594,
+    "timestampMs": 2274,
+    "confidence": 1.0,
+    "speechEndMs": 2594
+  },
+  {
+    "text": " причёска,",
+    "startMs": 2594,
+    "endMs": 3634,
+    "timestampMs": 3114,
+    "confidence": 1.0,
+    "speechEndMs": 3194
+  },
+  {
+    "text": " манеры,",
+    "startMs": 3634,
+    "endMs": 4154,
+    "timestampMs": 3894,
+    "confidence": 1.0,
+    "speechEndMs": 4074
+  },
+  {
+    "text": " серьёзное",
+    "startMs": 4154,
+    "endMs": 4674,
+    "timestampMs": 4414,
+    "confidence": 1.0,
+    "speechEndMs": 4754
+  },
+  {
+    "text": " лицо.",
+    "startMs": 4674,
+    "endMs": 5194,
+    "timestampMs": 4934,
+    "confidence": 1.0,
+    "speechEndMs": 4994
+  },
+  {
+    "text": " Чувак",
+    "startMs": 5194,
+    "endMs": 5554,
+    "timestampMs": 5374,
+    "confidence": 1.0,
+    "speechEndMs": 5594
+  },
+  {
+    "text": " ходит",
+    "startMs": 5554,
+    "endMs": 5874,
+    "timestampMs": 5714,
+    "confidence": 1.0,
+    "speechEndMs": 5954
+  },
+  {
+    "text": " по",
+    "startMs": 5874,
+    "endMs": 5994,
+    "timestampMs": 5934,
+    "confidence": 1.0,
+    "speechEndMs": 6034
+  },
+  {
+    "text": " улице",
+    "startMs": 5994,
+    "endMs": 6354,
+    "timestampMs": 6174,
+    "confidence": 1.0,
+    "speechEndMs": 6354
+  },
+  {
+    "text": " и",
+    "startMs": 6354,
+    "endMs": 6514,
+    "timestampMs": 6434,
+    "confidence": 1.0,
+    "speechEndMs": 6514
+  },
+  {
+    "text": " боксирует",
+    "startMs": 6514,
+    "endMs": 7074,
+    "timestampMs": 6794,
+    "confidence": 1.0,
+    "speechEndMs": 7154
+  },
+  {
+    "text": " с",
+    "startMs": 7074,
+    "endMs": 7234,
+    "timestampMs": 7154,
+    "confidence": 1.0,
+    "speechEndMs": 7234
+  },
+  {
+    "text": " воздухом.",
+    "startMs": 7234,
+    "endMs": 8004,
+    "timestampMs": 7619,
+    "confidence": 1.0,
+    "speechEndMs": 7754
+  }
+]

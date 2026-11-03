@@ -1,0 +1,66 @@
+[
+  {
+    "text": "На",
+    "startMs": 162,
+    "endMs": 362,
+    "timestampMs": 262,
+    "confidence": 1.0,
+    "speechEndMs": 322
+  },
+  {
+    "text": " следующий",
+    "startMs": 362,
+    "endMs": 802,
+    "timestampMs": 582,
+    "confidence": 1.0,
+    "speechEndMs": 882
+  },
+  {
+    "text": " день",
+    "startMs": 802,
+    "endMs": 1082,
+    "timestampMs": 942,
+    "confidence": 1.0,
+    "speechEndMs": 1042
+  },
+  {
+    "text": " ты",
+    "startMs": 1082,
+    "endMs": 1202,
+    "timestampMs": 1142,
+    "confidence": 1.0,
+    "speechEndMs": 1242
+  },
+  {
+    "text": " делаешь",
+    "startMs": 1202,
+    "endMs": 1602,
+    "timestampMs": 1402,
+    "confidence": 1.0,
+    "speechEndMs": 1562
+  },
+  {
+    "text": " первые",
+    "startMs": 1602,
+    "endMs": 1922,
+    "timestampMs": 1762,
+    "confidence": 1.0,
+    "speechEndMs": 1962
+  },
+  {
+    "text": " пять",
+    "startMs": 1922,
+    "endMs": 2202,
+    "timestampMs": 2062,
+    "confidence": 1.0,
+    "speechEndMs": 2202
+  },
+  {
+    "text": " сайтов.",
+    "startMs": 2202,
+    "endMs": 3052,
+    "timestampMs": 2627,
+    "confidence": 1.0,
+    "speechEndMs": 2722
+  }
+]

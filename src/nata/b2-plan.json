@@ -1,0 +1,760 @@
+{
+ "video": "b2/b2-final.mp4",
+ "faces": "public/b2/b2-faces.json",
+ "end": 73.2,
+ "phrases": [
+  {
+   "from": 0.05,
+   "to": 3.19,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ещё полгода назад",
+     "at": 0.05
+    },
+    {
+     "text": "мы платили около",
+     "at": 1.046,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "700–1000 ₽"
+    ],
+    "at": 1.93
+   },
+   "top": 340
+  },
+  {
+   "from": 3.25,
+   "to": 4.44,
+   "place": "body",
+   "plates": [
+    {
+     "text": "за вот такой ролик",
+     "at": 3.25
+    }
+   ]
+  },
+  {
+   "from": 4.49,
+   "to": 7.06,
+   "place": "body",
+   "plates": [
+    {
+     "text": "сейчас этот ролик",
+     "at": 4.49
+    },
+    {
+     "text": "обходится мне ровно",
+     "at": 5.486,
+     "white": true
+    },
+    {
+     "text": "в",
+     "at": 6.326
+    }
+   ],
+   "accent": {
+    "lines": [
+     "0 ₽"
+    ],
+    "at": 6.49
+   }
+  },
+  {
+   "from": 7.07,
+   "to": 8.02,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "сейчас расскажу как",
+     "at": 7.07
+    }
+   ]
+  },
+  {
+   "from": 8.04,
+   "to": 9.43,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "короче, Claude Code",
+     "at": 8.04
+    }
+   ]
+  },
+  {
+   "from": 9.49,
+   "to": 14.34,
+   "place": "body",
+   "plates": [
+    {
+     "text": "я загрузила ему",
+     "at": 9.49
+    },
+    {
+     "text": "примеры референсов",
+     "at": 10.726,
+     "white": true
+    },
+    {
+     "text": "работ наших монтажёров",
+     "at": 11.97
+    },
+    {
+     "text": "в отдельную папку",
+     "at": 13.286,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 14.37,
+   "to": 19.22,
+   "place": "body",
+   "plates": [
+    {
+     "text": "загрузила нужные плагины",
+     "at": 14.37
+    },
+    {
+     "text": "и скиллы",
+     "at": 15.886,
+     "white": true
+    },
+    {
+     "text": "и сказала:",
+     "at": 16.49
+    },
+    {
+     "text": "«проанализируй весь",
+     "at": 17.766,
+     "white": true
+    },
+    {
+     "text": "этот объём»",
+     "at": 18.286
+    }
+   ]
+  },
+  {
+   "from": 19.24,
+   "to": 24.96,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и через множественные",
+     "at": 19.24
+    },
+    {
+     "text": "итерации и ошибки",
+     "at": 20.278,
+     "white": true
+    },
+    {
+     "text": "настроила систему, где",
+     "at": 21.4
+    },
+    {
+     "text": "он мне такой",
+     "at": 22.558,
+     "white": true
+    },
+    {
+     "text": "ролик",
+     "at": 23.198
+    }
+   ],
+   "accent": {
+    "lines": [
+     "выдаёт на автомате"
+    ],
+    "at": 23.84
+   }
+  },
+  {
+   "from": 24.99,
+   "to": 27.76,
+   "place": "body",
+   "plates": [
+    {
+     "text": "самое прекрасное, мне",
+     "at": 24.99
+    },
+    {
+     "text": "не нужно",
+     "at": 26.186,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "ср*ться с монтажёрами"
+    ],
+    "at": 26.55
+   }
+  },
+  {
+   "from": 27.83,
+   "to": 30.84,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ждать их, знать,",
+     "at": 27.83
+    },
+    {
+     "text": "что они пр*ёбывают",
+     "at": 28.546,
+     "white": true
+    },
+    {
+     "text": "дедлайны и всё такое",
+     "at": 29.47
+    }
+   ]
+  },
+  {
+   "from": 30.84,
+   "to": 32.3,
+   "place": "body",
+   "plates": [
+    {
+     "text": "у меня есть",
+     "at": 30.84
+    }
+   ],
+   "accent": {
+    "lines": [
+     "вечный сотрудник,"
+    ],
+    "at": 31.53
+   }
+  },
+  {
+   "from": 32.37,
+   "to": 34.48,
+   "place": "body",
+   "plates": [
+    {
+     "text": "который 24/7",
+     "at": 32.37
+    },
+    {
+     "text": "включён в розетку",
+     "at": 33.61,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 34.49,
+   "to": 38.0,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и он может повторить",
+     "at": 34.49
+    }
+   ],
+   "accent": {
+    "lines": [
+     "стиль монтажа",
+     "любого блогера"
+    ],
+    "at": 36.13
+   }
+  },
+  {
+   "from": 38.01,
+   "to": 41.66,
+   "place": "body",
+   "plates": [
+    {
+     "text": "например, вот это",
+     "at": 38.01
+    },
+    {
+     "text": "оригинальный ролик,",
+     "at": 39.09,
+     "white": true
+    },
+    {
+     "text": "а вот это",
+     "at": 40.17
+    },
+    {
+     "text": "я повторила",
+     "at": 40.89,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 41.66,
+   "to": 42.76,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "просто на изи"
+    ],
+    "at": 41.66
+   }
+  },
+  {
+   "from": 42.77,
+   "to": 44.66,
+   "place": "body",
+   "plates": [
+    {
+     "text": "теперь у меня есть",
+     "at": 42.77
+    },
+    {
+     "text": "эта связка и система",
+     "at": 43.925,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 44.69,
+   "to": 50.28,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вот этот ролик я",
+     "at": 44.69
+    },
+    {
+     "text": "также повторила для себя",
+     "at": 45.77,
+     "white": true
+    },
+    {
+     "text": "и могу использовать",
+     "at": 47.13
+    },
+    {
+     "text": "любые стили",
+     "at": 47.61,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 50.35,
+   "to": 53.1,
+   "place": "body",
+   "plates": [
+    {
+     "text": "более того, вот",
+     "at": 50.35
+    },
+    {
+     "text": "такие ролики",
+     "at": 51.426,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "анимационные"
+    ],
+    "at": 52.43
+   }
+  },
+  {
+   "from": 53.19,
+   "to": 58.66,
+   "place": "body",
+   "plates": [
+    {
+     "text": "я тоже научилась делать",
+     "at": 53.19
+    },
+    {
+     "text": "через копирование",
+     "at": 54.83,
+     "white": true
+    },
+    {
+     "text": "чужих стилей",
+     "at": 55.986
+    },
+    {
+     "text": "и добавление",
+     "at": 56.71,
+     "white": true
+    },
+    {
+     "text": "чего-то своего",
+     "at": 57.586
+    }
+   ]
+  },
+  {
+   "from": 58.69,
+   "to": 63.71,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и сейчас у меня",
+     "at": 58.69
+    },
+    {
+     "text": "вся эта связка настроена",
+     "at": 59.486,
+     "white": true
+    },
+    {
+     "text": "вы скидываете любой",
+     "at": 60.97
+    },
+    {
+     "text": "ролик и исходники",
+     "at": 61.846,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 63.77,
+   "to": 65.58,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "мы настраиваем систему",
+     "at": 63.77
+    },
+    {
+     "text": "под вас",
+     "at": 64.566,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 65.63,
+   "to": 70.05,
+   "place": "body",
+   "plates": [
+    {
+     "text": "чтобы вы просто",
+     "at": 65.63
+    },
+    {
+     "text": "кидали свои ролики",
+     "at": 66.51,
+     "white": true
+    },
+    {
+     "text": "в Claude Code",
+     "at": 67.75
+    }
+   ]
+  },
+  {
+   "from": 70.05,
+   "to": 71.18,
+   "place": "body",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "хороший годный",
+     "результат"
+    ],
+    "at": 70.05
+   }
+  },
+  {
+   "from": 71.21,
+   "to": 73.2,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "как это получить?",
+     "at": 71.21
+    }
+   ],
+   "accent": {
+    "lines": [
+     "читай описание"
+    ],
+    "at": 72.13
+   }
+  }
+ ],
+ "inserts": [
+  {
+   "from": 5.04,
+   "to": 9.09,
+   "layout": "pair",
+   "items": [
+    {
+     "src": "b2/r-korea-raw.mp4",
+     "video": true,
+     "at": 5.04
+    },
+    {
+     "src": "b2/r-p80.mp4",
+     "video": true,
+     "at": 5.14,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ],
+   "labels": [
+    "исходник",
+    "монтаж за 0 ₽"
+   ],
+   "bg": "cream",
+   "lift": true
+  },
+  {
+   "from": 22.7,
+   "to": 27.56,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b2/r-b1.mp4",
+     "video": true,
+     "at": 22.7
+    }
+   ],
+   "bg": "sky",
+   "lift": true
+  },
+  {
+   "from": 38.01,
+   "to": 42.06,
+   "layout": "pair",
+   "items": [
+    {
+     "src": "b2/r-nata-orig.mp4",
+     "video": true,
+     "at": 38.01
+    },
+    {
+     "src": "b2/r-nata-ours.mp4",
+     "video": true,
+     "at": 38.56,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ],
+   "labels": [
+    "оригинал",
+    "повтор"
+   ],
+   "bg": "grid",
+   "lift": true
+  },
+  {
+   "from": 45.3,
+   "to": 49.74,
+   "layout": "pair",
+   "items": [
+    {
+     "src": "b2/r-kurch-orig.mp4",
+     "video": true,
+     "at": 45.3
+    },
+    {
+     "src": "b2/r-kurch-ours.mp4",
+     "video": true,
+     "at": 45.92,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ],
+   "labels": [
+    "оригинал",
+    "повтор"
+   ],
+   "bg": "peach",
+   "lift": true
+  },
+  {
+   "from": 52.8,
+   "to": 57.52,
+   "layout": "single",
+   "items": [
+    {
+     "src": "b2/r-mult.mp4",
+     "video": true,
+     "at": 52.8,
+     "sfx": "b1/sfx/boing.mp3"
+    }
+   ],
+   "bg": "dark",
+   "lift": true
+  },
+  {
+   "from": 60.76,
+   "to": 65.56,
+   "layout": "single",
+   "items": [
+    {
+     "src": "assets/library/экран-чаты-соцсети/059-телеграм-исходники-чат.mp4",
+     "video": true,
+     "at": 60.76,
+     "sfx": "b1/sfx/sent.mp3"
+    }
+   ],
+   "bg": "cream",
+   "lift": true
+  }
+ ],
+ "windows": [
+  {
+   "from": 0.05,
+   "to": 4.64,
+   "box": {
+    "left": 160,
+    "top": 1118,
+    "width": 320,
+    "height": 570
+   },
+   "rotate": -2,
+   "src": "b2/r-feb.mp4",
+   "phone": true,
+   "sfx": "nata/sfx/cash.mp3"
+  },
+  {
+   "from": 0.05,
+   "to": 4.64,
+   "box": {
+    "left": 600,
+    "top": 1118,
+    "width": 320,
+    "height": 570
+   },
+   "rotate": 2,
+   "src": "b2/r-vlad.mp4",
+   "phone": true
+  },
+  {
+   "from": 12.18,
+   "to": 16.23,
+   "box": {
+    "left": 234,
+    "top": 140,
+    "width": 613,
+    "height": 345
+   },
+   "rotate": -2,
+   "src": "shots/best.mp4",
+   "sfx": "b1/sfx/click.mp3",
+   "text": "body"
+  },
+  {
+   "from": 16.28,
+   "to": 20.33,
+   "box": {
+    "left": 242,
+    "top": 140,
+    "width": 596,
+    "height": 335
+   },
+   "rotate": 2,
+   "ui": {
+    "kind": "terminal",
+    "title": "claude code",
+    "lines": [
+     "> подключи навыки",
+     "✓ remotion-best-practices",
+     "✓ remotion-captions",
+     "✓ remotion-create",
+     "> проанализируй весь этот объём",
+     "✓ 10 роликов, 3 типа монтажа"
+    ],
+    "times": [
+     0,
+     0.6,
+     1.0,
+     1.4,
+     2.1,
+     3.4
+    ]
+   },
+   "sfx": "b1/sfx/typing.mp3",
+   "text": "body"
+  },
+  {
+   "from": 20.38,
+   "to": 24.43,
+   "box": {
+    "left": 268,
+    "top": 140,
+    "width": 545,
+    "height": 306
+   },
+   "rotate": -2,
+   "src": "shots/drafts.mp4",
+   "sfx": "b1/sfx/click.mp3",
+   "text": "body"
+  },
+  {
+   "from": 28.16,
+   "to": 33.3,
+   "box": {
+    "left": 242,
+    "top": 140,
+    "width": 596,
+    "height": 335
+   },
+   "rotate": 3,
+   "src": "b2/m-thisisfine.mp4",
+   "loopFrames": 81,
+   "text": "body"
+  },
+  {
+   "from": 33.7,
+   "to": 37.75,
+   "box": {
+    "left": 225,
+    "top": 140,
+    "width": 630,
+    "height": 354
+   },
+   "rotate": 2,
+   "ui": {
+    "kind": "terminal",
+    "title": "claude code",
+    "lines": [
+     "> claude --status",
+     "✓ работает 24/7",
+     "✓ выходных: 0",
+     "✓ сорванных дедлайнов: 0"
+    ],
+    "times": [
+     0,
+     0.8,
+     1.6,
+     2.4
+    ]
+   },
+   "sfx": "b1/sfx/typing.mp3",
+   "text": "body"
+  }
+ ],
+ "punches": [],
+ "sfx": [
+  {
+   "at": 6.49,
+   "src": "b1/sfx/boing.mp3",
+   "volume": 0.25
+  },
+  {
+   "at": 26.55,
+   "src": "nata/sfx/womp.mp3"
+  }
+ ],
+ "title": {
+  "text": "Ролик за 700–1000 ₽ теперь 0 ₽",
+  "from": 0.05,
+  "to": 3.05
+ },
+ "noSettle": true
+}

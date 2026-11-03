@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Собственно,",
+    "startMs": 578,
+    "endMs": 1258,
+    "timestampMs": 918,
+    "confidence": 1.0,
+    "speechEndMs": 1218
+  },
+  {
+    "text": " есть",
+    "startMs": 1258,
+    "endMs": 1378,
+    "timestampMs": 1318,
+    "confidence": 1.0,
+    "speechEndMs": 1418
+  },
+  {
+    "text": " прецедент",
+    "startMs": 1378,
+    "endMs": 1898,
+    "timestampMs": 1638,
+    "confidence": 1.0,
+    "speechEndMs": 1938
+  },
+  {
+    "text": " и",
+    "startMs": 1898,
+    "endMs": 2138,
+    "timestampMs": 2018,
+    "confidence": 1.0,
+    "speechEndMs": 2058
+  },
+  {
+    "text": " есть",
+    "startMs": 2138,
+    "endMs": 2666,
+    "timestampMs": 2402,
+    "confidence": 1.0,
+    "speechEndMs": 2298
+  },
+  {
+    "text": " реакция.",
+    "startMs": 2666,
+    "endMs": 3516,
+    "timestampMs": 3091,
+    "confidence": 1.0,
+    "speechEndMs": 3226
+  }
+]

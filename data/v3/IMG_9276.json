@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Если",
+    "startMs": 122,
+    "endMs": 322,
+    "timestampMs": 222,
+    "confidence": 1.0,
+    "speechEndMs": 402
+  },
+  {
+    "text": " вы",
+    "startMs": 322,
+    "endMs": 442,
+    "timestampMs": 382,
+    "confidence": 1.0,
+    "speechEndMs": 522
+  },
+  {
+    "text": " хотите",
+    "startMs": 442,
+    "endMs": 682,
+    "timestampMs": 562,
+    "confidence": 1.0,
+    "speechEndMs": 762
+  },
+  {
+    "text": " так",
+    "startMs": 682,
+    "endMs": 882,
+    "timestampMs": 782,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " же,",
+    "startMs": 882,
+    "endMs": 1042,
+    "timestampMs": 962,
+    "confidence": 1.0,
+    "speechEndMs": 1042
+  },
+  {
+    "text": " читайте",
+    "startMs": 1042,
+    "endMs": 1362,
+    "timestampMs": 1202,
+    "confidence": 1.0,
+    "speechEndMs": 1402
+  },
+  {
+    "text": " описание,",
+    "startMs": 1362,
+    "endMs": 1842,
+    "timestampMs": 1602,
+    "confidence": 1.0,
+    "speechEndMs": 1802
+  },
+  {
+    "text": " расскажу,",
+    "startMs": 1842,
+    "endMs": 2322,
+    "timestampMs": 2082,
+    "confidence": 1.0,
+    "speechEndMs": 2322
+  },
+  {
+    "text": " как",
+    "startMs": 2322,
+    "endMs": 2522,
+    "timestampMs": 2422,
+    "confidence": 1.0,
+    "speechEndMs": 2482
+  },
+  {
+    "text": " это",
+    "startMs": 2522,
+    "endMs": 2602,
+    "timestampMs": 2562,
+    "confidence": 1.0,
+    "speechEndMs": 2682
+  },
+  {
+    "text": " сделать",
+    "startMs": 2602,
+    "endMs": 2922,
+    "timestampMs": 2762,
+    "confidence": 1.0,
+    "speechEndMs": 3002
+  },
+  {
+    "text": " у",
+    "startMs": 2922,
+    "endMs": 3042,
+    "timestampMs": 2982,
+    "confidence": 1.0,
+    "speechEndMs": 3082
+  },
+  {
+    "text": " себя.",
+    "startMs": 3042,
+    "endMs": 3652,
+    "timestampMs": 3347,
+    "confidence": 1.0,
+    "speechEndMs": 3362
+  }
+]

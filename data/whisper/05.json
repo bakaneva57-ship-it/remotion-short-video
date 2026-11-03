@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Скоро",
+    "startMs": 162,
+    "endMs": 482,
+    "timestampMs": 322,
+    "confidence": 1.0,
+    "speechEndMs": 522
+  },
+  {
+    "text": " ты",
+    "startMs": 482,
+    "endMs": 562,
+    "timestampMs": 522,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " осваиваешь",
+    "startMs": 562,
+    "endMs": 1042,
+    "timestampMs": 802,
+    "confidence": 1.0,
+    "speechEndMs": 1042
+  },
+  {
+    "text": " автомонтаж",
+    "startMs": 1042,
+    "endMs": 1602,
+    "timestampMs": 1322,
+    "confidence": 1.0,
+    "speechEndMs": 1602
+  },
+  {
+    "text": " видео",
+    "startMs": 1602,
+    "endMs": 1882,
+    "timestampMs": 1742,
+    "confidence": 1.0,
+    "speechEndMs": 1922
+  },
+  {
+    "text": " через",
+    "startMs": 1882,
+    "endMs": 2082,
+    "timestampMs": 1982,
+    "confidence": 1.0,
+    "speechEndMs": 2122
+  },
+  {
+    "text": " клод?",
+    "startMs": 2082,
+    "endMs": 2732,
+    "timestampMs": 2407,
+    "confidence": 1.0,
+    "speechEndMs": 2482
+  }
+]

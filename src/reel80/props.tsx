@@ -11,15 +11,15 @@ import {
 import { useFrameAt } from "./clock";
 import { SFX, Sfx, VOLUME } from "./sound";
 
-const CREAM = "#f6ead7";
-const MUTED = "rgba(246, 234, 215, 0.55)";
-const ORANGE = "#ff8a3d";
-const GREEN = "#34c759";
+export const CREAM = "#f6ead7";
+export const MUTED = "rgba(246, 234, 215, 0.55)";
+export const ORANGE = "#ff8a3d";
+export const GREEN = "#34c759";
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // Стеклянная карточка в стиле интерфейса: тёмная, с тонкой рамкой, появляется и исчезает мягко.
-const GlassCard: React.FC<{
+export const GlassCard: React.FC<{
   readonly width?: number;
   readonly pad?: number;
   readonly children: React.ReactNode;
@@ -51,13 +51,13 @@ const GlassCard: React.FC<{
   );
 };
 
-const Title: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => (
+export const Title: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => (
   <div style={{ fontSize: 30, fontWeight: 500, color: MUTED, marginBottom: 24, letterSpacing: "0.01em" }}>
     {children}
   </div>
 );
 
-const Cursor: React.FC<{ readonly x: number; readonly y: number; readonly press: number }> = ({
+export const Cursor: React.FC<{ readonly x: number; readonly y: number; readonly press: number }> = ({
   x,
   y,
   press,

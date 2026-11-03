@@ -1,0 +1,154 @@
+[
+  {
+    "text": "Клод,",
+    "startMs": 450,
+    "endMs": 1130,
+    "timestampMs": 790,
+    "confidence": 1.0,
+    "speechEndMs": 1010
+  },
+  {
+    "text": " я",
+    "startMs": 1130,
+    "endMs": 1210,
+    "timestampMs": 1170,
+    "confidence": 1.0,
+    "speechEndMs": 1290
+  },
+  {
+    "text": " удалил",
+    "startMs": 1210,
+    "endMs": 1570,
+    "timestampMs": 1390,
+    "confidence": 1.0,
+    "speechEndMs": 1610
+  },
+  {
+    "text": " базу.",
+    "startMs": 1570,
+    "endMs": 2210,
+    "timestampMs": 1890,
+    "confidence": 1.0,
+    "speechEndMs": 1850
+  },
+  {
+    "text": " Какую?",
+    "startMs": 2210,
+    "endMs": 2978,
+    "timestampMs": 2594,
+    "confidence": 1.0,
+    "speechEndMs": 2730
+  },
+  {
+    "text": " И",
+    "startMs": 2978,
+    "endMs": 3298,
+    "timestampMs": 3138,
+    "confidence": 1.0,
+    "speechEndMs": 3138
+  },
+  {
+    "text": " что",
+    "startMs": 3298,
+    "endMs": 3498,
+    "timestampMs": 3398,
+    "confidence": 1.0,
+    "speechEndMs": 3458
+  },
+  {
+    "text": " несколько?",
+    "startMs": 3498,
+    "endMs": 4266,
+    "timestampMs": 3882,
+    "confidence": 1.0,
+    "speechEndMs": 3978
+  },
+  {
+    "text": " Yes",
+    "startMs": 4266,
+    "endMs": 4586,
+    "timestampMs": 4426,
+    "confidence": 1.0,
+    "speechEndMs": 4586
+  },
+  {
+    "text": " Production.",
+    "startMs": 4586,
+    "endMs": 5218,
+    "timestampMs": 4902,
+    "confidence": 1.0,
+    "speechEndMs": 5146
+  },
+  {
+    "text": " И",
+    "startMs": 5218,
+    "endMs": 5458,
+    "timestampMs": 5338,
+    "confidence": 1.0,
+    "speechEndMs": 5378
+  },
+  {
+    "text": " продакшн",
+    "startMs": 5458,
+    "endMs": 6138,
+    "timestampMs": 5798,
+    "confidence": 1.0,
+    "speechEndMs": 5938
+  },
+  {
+    "text": " не",
+    "startMs": 6138,
+    "endMs": 6258,
+    "timestampMs": 6198,
+    "confidence": 1.0,
+    "speechEndMs": 6298
+  },
+  {
+    "text": " удалять.",
+    "startMs": 6258,
+    "endMs": 6882,
+    "timestampMs": 6570,
+    "confidence": 1.0,
+    "speechEndMs": 6658
+  },
+  {
+    "text": " АI",
+    "startMs": 6882,
+    "endMs": 7242,
+    "timestampMs": 7062,
+    "confidence": 1.0,
+    "speechEndMs": 7082
+  },
+  {
+    "text": " лет",
+    "startMs": 7242,
+    "endMs": 7738,
+    "timestampMs": 7490,
+    "confidence": 1.0,
+    "speechEndMs": 7522
+  },
+  {
+    "text": " я",
+    "startMs": 7738,
+    "endMs": 7858,
+    "timestampMs": 7798,
+    "confidence": 1.0,
+    "speechEndMs": 7898
+  },
+  {
+    "text": " удалил",
+    "startMs": 7858,
+    "endMs": 8218,
+    "timestampMs": 8038,
+    "confidence": 1.0,
+    "speechEndMs": 8298
+  },
+  {
+    "text": " вторую.",
+    "startMs": 8218,
+    "endMs": 8908,
+    "timestampMs": 8563,
+    "confidence": 1.0,
+    "speechEndMs": 8658
+  }
+]

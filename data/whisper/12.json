@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Организация",
+    "startMs": 162,
+    "endMs": 842,
+    "timestampMs": 502,
+    "confidence": 1.0,
+    "speechEndMs": 922
+  },
+  {
+    "text": " объединённых",
+    "startMs": 842,
+    "endMs": 1442,
+    "timestampMs": 1142,
+    "confidence": 1.0,
+    "speechEndMs": 1522
+  },
+  {
+    "text": " наций",
+    "startMs": 1442,
+    "endMs": 1842,
+    "timestampMs": 1642,
+    "confidence": 1.0,
+    "speechEndMs": 1842
+  },
+  {
+    "text": " выдвигает",
+    "startMs": 1842,
+    "endMs": 2658,
+    "timestampMs": 2250,
+    "confidence": 1.0,
+    "speechEndMs": 2402
+  },
+  {
+    "text": " твою",
+    "startMs": 2658,
+    "endMs": 3138,
+    "timestampMs": 2898,
+    "confidence": 1.0,
+    "speechEndMs": 3098
+  },
+  {
+    "text": " кандидатуру.",
+    "startMs": 3138,
+    "endMs": 4188,
+    "timestampMs": 3663,
+    "confidence": 1.0,
+    "speechEndMs": 3818
+  }
+]

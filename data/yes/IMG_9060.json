@@ -1,0 +1,58 @@
+[
+  {
+    "text": "И",
+    "startMs": 738,
+    "endMs": 1058,
+    "timestampMs": 898,
+    "confidence": 1.0,
+    "speechEndMs": 898
+  },
+  {
+    "text": " мне",
+    "startMs": 1058,
+    "endMs": 1298,
+    "timestampMs": 1178,
+    "confidence": 1.0,
+    "speechEndMs": 1218
+  },
+  {
+    "text": " правда",
+    "startMs": 1298,
+    "endMs": 1738,
+    "timestampMs": 1518,
+    "confidence": 1.0,
+    "speechEndMs": 1658
+  },
+  {
+    "text": " очень.",
+    "startMs": 1738,
+    "endMs": 2338,
+    "timestampMs": 2038,
+    "confidence": 1.0,
+    "speechEndMs": 2058
+  },
+  {
+    "text": " И",
+    "startMs": 2338,
+    "endMs": 2538,
+    "timestampMs": 2438,
+    "confidence": 1.0,
+    "speechEndMs": 2498
+  },
+  {
+    "text": " чем",
+    "startMs": 2538,
+    "endMs": 2738,
+    "timestampMs": 2638,
+    "confidence": 1.0,
+    "speechEndMs": 2778
+  },
+  {
+    "text": " больше",
+    "startMs": 2738,
+    "endMs": 3148,
+    "timestampMs": 2943,
+    "confidence": 1.0,
+    "speechEndMs": 3058
+  }
+]

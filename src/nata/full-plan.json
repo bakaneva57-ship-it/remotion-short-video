@@ -1,0 +1,1503 @@
+{
+ "video": "nata/full-tight.mp4",
+ "end": 153.98,
+ "music": "assets/music/trap-electro-vibes-mono-long.mp3",
+ "phrases": [
+  {
+   "from": 0.01,
+   "to": 0.64,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и блогер",
+     "at": 0.01
+    }
+   ]
+  },
+  {
+   "from": 0.65,
+   "to": 3.84,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "за две недели набрал",
+     "at": 1.49
+    },
+    {
+     "text": "230 000 подписчиков",
+     "at": 2.45,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "Жан Филантроп"
+    ],
+    "at": 0.65
+   }
+  },
+  {
+   "from": 3.85,
+   "to": 5.82,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и заскамил кучу народу",
+     "at": 3.97
+    },
+    {
+     "text": "на бабки",
+     "at": 5.17,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 5.88,
+   "to": 9.48,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вот вы говорите, да,",
+     "at": 5.88,
+     "white": true
+    },
+    {
+     "text": "какие способы монетизировать",
+     "at": 6.92
+    },
+    {
+     "text": "этих ИИ-аватаров?",
+     "at": 8.28,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 9.52,
+   "to": 12.02,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "они же просто набирают охват",
+     "at": 9.52
+    },
+    {
+     "text": "и ничего не продают",
+     "at": 11.04,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 12.06,
+   "to": 13.58,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "а вот Жан",
+     "at": 12.06
+    },
+    {
+     "text": "стал мемом",
+     "at": 12.82,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 13.62,
+   "to": 14.98,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и продал",
+     "at": 13.62
+    }
+   ],
+   "accent": {
+    "lines": [
+     "мем-коин"
+    ],
+    "at": 13.92
+   }
+  },
+  {
+   "from": 15.01,
+   "to": 17.37,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и в один момент",
+     "at": 15.01
+    },
+    {
+     "text": "рыночная капитализация достигла",
+     "at": 15.81,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 17.41,
+   "to": 19.32,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "12 миллионов",
+     "долларов"
+    ],
+    "at": 17.41
+   }
+  },
+  {
+   "from": 19.34,
+   "to": 20.28,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "в чём секрет?",
+     "at": 19.34
+    }
+   ]
+  },
+  {
+   "from": 20.3,
+   "to": 23.38,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "странная причёска,",
+     "at": 20.3
+    },
+    {
+     "text": "манеры,",
+     "at": 21.82,
+     "white": true
+    },
+    {
+     "text": "серьёзное лицо",
+     "at": 22.34
+    }
+   ]
+  },
+  {
+   "from": 23.42,
+   "to": 25.92,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "чувак ходит по улице",
+     "at": 23.42
+    }
+   ],
+   "accent": {
+    "lines": [
+     "и боксирует",
+     "с воздухом"
+    ],
+    "at": 24.54
+   }
+  },
+  {
+   "from": 25.98,
+   "to": 30.15,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "никаких сложных диалогов,",
+     "at": 25.98,
+     "white": true,
+     "strike": 27.3
+    },
+    {
+     "text": "сюжетов,",
+     "at": 27.46,
+     "strike": 28.0
+    },
+    {
+     "text": "продаж,",
+     "at": 28.1,
+     "white": true,
+     "strike": 28.5
+    },
+    {
+     "text": "лакшери, картинок",
+     "at": 28.58,
+     "strike": 29.75
+    }
+   ]
+  },
+  {
+   "from": 30.22,
+   "to": 33.52,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "просто странный чувак,",
+     "at": 30.22
+    },
+    {
+     "text": "который ведёт себя так,",
+     "at": 31.46,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "будто бы",
+     "это нормально"
+    ],
+    "at": 32.62
+   }
+  },
+  {
+   "from": 33.52,
+   "to": 34.5,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "почему это",
+     "сработало?"
+    ],
+    "at": 33.52
+   }
+  },
+  {
+   "from": 34.54,
+   "to": 36.1,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "потому что по сравнению",
+     "at": 34.54
+    },
+    {
+     "text": "с конкурентами,",
+     "at": 35.42,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 36.14,
+   "to": 38.08,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "которые делают",
+     "at": 36.14
+    },
+    {
+     "text": "идеальных классных аватаров,",
+     "at": 36.74,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 38.12,
+   "to": 39.54,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "этот абсурдный"
+    ],
+    "at": 38.54
+   }
+  },
+  {
+   "from": 39.55,
+   "to": 40.34,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "записываем:"
+    ],
+    "at": 39.55
+   }
+  },
+  {
+   "from": 40.39,
+   "to": 44.7,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "узнаваемая внешность,",
+     "at": 40.39
+    },
+    {
+     "text": "странный, максимально аутентичный",
+     "at": 42.03,
+     "white": true
+    },
+    {
+     "text": "паттерн поведения,",
+     "at": 43.75
+    }
+   ]
+  },
+  {
+   "from": 44.75,
+   "to": 48.98,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "вот это вот боксирование",
+     "at": 44.75
+    },
+    {
+     "text": "и бесконечное количество ситуаций,",
+     "at": 46.19,
+     "white": true
+    },
+    {
+     "text": "в которых можно его показать",
+     "at": 47.91
+    }
+   ]
+  },
+  {
+   "from": 48.98,
+   "to": 51.93,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и пока одни люди просто смеялись",
+     "at": 48.98
+    },
+    {
+     "text": "над тем, что он существует,",
+     "at": 50.71,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 51.99,
+   "to": 54.7,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "кто-то пытался повторять, да,",
+     "at": 51.99
+    },
+    {
+     "text": "видели множество примеров,",
+     "at": 53.35,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 54.75,
+   "to": 56.7,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "ребята решили делать",
+     "at": 54.75
+    }
+   ],
+   "accent": {
+    "lines": [
+     "по-умному"
+    ],
+    "at": 55.9
+   }
+  },
+  {
+   "from": 56.7,
+   "to": 58.88,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и вот где начинается",
+     "at": 56.7
+    }
+   ],
+   "accent": {
+    "lines": [
+     "настоящая история,"
+    ],
+    "at": 57.93
+   }
+  },
+  {
+   "from": 58.93,
+   "to": 60.41,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ради чего всё это было,",
+     "at": 58.93,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 60.45,
+   "to": 61.74,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "появился",
+     "at": 60.45
+    }
+   ],
+   "accent": {
+    "lines": [
+     "мем-коин"
+    ],
+    "at": 60.96
+   }
+  },
+  {
+   "from": 61.81,
+   "to": 63.39,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "что же такое",
+     "at": 61.81
+    }
+   ],
+   "accent": {
+    "lines": [
+     "эти мем-коины?"
+    ],
+    "at": 62.49
+   }
+  },
+  {
+   "from": 63.45,
+   "to": 67.92,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "это спекулятивные криптоактивы,",
+     "at": 63.45
+    },
+    {
+     "text": "которые растут на хайпе и спросе",
+     "at": 65.49,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 67.97,
+   "to": 69.18,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "например, это как",
+     "at": 67.97
+    }
+   ],
+   "accent": {
+    "lines": [
+     "лабубу"
+    ],
+    "at": 68.58
+   }
+  },
+  {
+   "from": 69.25,
+   "to": 71.13,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "в один момент они становятся",
+     "at": 69.25
+    },
+    {
+     "text": "очень популярными",
+     "at": 70.41,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 71.65,
+   "to": 75.15,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "я это вижу и закупаю",
+     "at": 71.65
+    },
+    {
+     "text": "у человека",
+     "at": 73.05,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "10 000 лабубу"
+    ],
+    "at": 73.95
+   }
+  },
+  {
+   "from": 75.16,
+   "to": 77.64,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и перепродаю их вам",
+     "at": 75.16
+    },
+    {
+     "text": "по цене немножко выше",
+     "at": 76.74,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 77.97,
+   "to": 80.3,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и вы хотите перепродать их",
+     "at": 77.97
+    },
+    {
+     "text": "другому человеку,",
+     "at": 79.25,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 80.37,
+   "to": 82.1,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "но в самый нужный момент",
+     "at": 80.37
+    }
+   ]
+  },
+  {
+   "from": 82.13,
+   "to": 83.59,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "спрос на лабубу",
+     "падает"
+    ],
+    "at": 82.13
+   }
+  },
+  {
+   "from": 83.63,
+   "to": 84.7,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "график идёт вниз,",
+     "at": 83.63
+    }
+   ]
+  },
+  {
+   "from": 84.7,
+   "to": 85.7,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и вы, к сожалению,",
+     "at": 84.7
+    }
+   ]
+  },
+  {
+   "from": 85.77,
+   "to": 86.26,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "не успели"
+    ],
+    "at": 85.77
+   }
+  },
+  {
+   "from": 86.29,
+   "to": 88.03,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "или не вы, а тот,",
+     "at": 86.29
+    },
+    {
+     "text": "кому продали вы",
+     "at": 87.29,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 88.04,
+   "to": 91.04,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "а если вы решили хранить лабубу",
+     "at": 88.04
+    },
+    {
+     "text": "до момента, когда они будут стоить",
+     "at": 89.91,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 91.07,
+   "to": 92.48,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "в три раза",
+     "дороже"
+    ],
+    "at": 91.07
+   }
+  },
+  {
+   "from": 92.53,
+   "to": 94.94,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и не дождались этого момента,",
+     "at": 92.53
+    },
+    {
+     "text": "к сожалению, вы потеряли",
+     "at": 93.85,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 94.98,
+   "to": 96.34,
+   "place": "body",
+   "plates": [
+    {
+     "text": "но такое тоже могло случиться",
+     "at": 94.98
+    }
+   ]
+  },
+  {
+   "from": 96.34,
+   "to": 99.58,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и как большинство мем-токенов,",
+     "at": 96.34
+    }
+   ],
+   "accent": {
+    "lines": [
+     "этот упал",
+     "на 99%"
+    ],
+    "at": 97.86
+   }
+  },
+  {
+   "from": 99.58,
+   "to": 103.1,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и как раз-таки после этого кейса,",
+     "at": 99.58
+    },
+    {
+     "text": "мне кажется, инста решила",
+     "at": 101.3,
+     "white": true
+    },
+    {
+     "text": "выпустить это новое правило,",
+     "at": 102.5
+    }
+   ]
+  },
+  {
+   "from": 103.14,
+   "to": 107.5,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "где если вы делаете ИИ-аватара",
+     "at": 103.9
+    },
+    {
+     "text": "и не помечаете его как-то,",
+     "at": 106.18,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 107.54,
+   "to": 110.18,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "то ваши ролики гарантированно",
+     "at": 107.54
+    },
+    {
+     "text": "не попадут в рекомендации",
+     "at": 109.1,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 110.67,
+   "to": 112.84,
+   "place": "body",
+   "plates": [
+    {
+     "text": "а чтобы выделять",
+     "at": 110.67
+    }
+   ],
+   "accent": {
+    "lines": [
+     "реальных людей,"
+    ],
+    "at": 111.55
+   }
+  },
+  {
+   "from": 112.89,
+   "to": 116.5,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "мета также вводит механику",
+     "at": 112.89
+    },
+    {
+     "text": "полутораминутных, двухминутных рилсов",
+     "at": 114.41,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 116.52,
+   "to": 118.98,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "потому что сделать ИИ-аватара",
+     "at": 116.52
+    },
+    {
+     "text": "на большое количество минут",
+     "at": 118.04,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 119.01,
+   "to": 120.56,
+   "place": "paper",
+   "plates": [],
+   "accent": {
+    "lines": [
+     "дороже",
+     "и сложнее"
+    ],
+    "at": 119.01
+   }
+  },
+  {
+   "from": 120.62,
+   "to": 122.96,
+   "place": "body",
+   "plates": [
+    {
+     "text": "собственно, есть прецедент,",
+     "at": 120.62
+    },
+    {
+     "text": "и есть реакция",
+     "at": 121.9,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 122.99,
+   "to": 125.56,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и что самое главное,",
+     "at": 122.99
+    }
+   ],
+   "accent": {
+    "lines": [
+     "представьте,",
+     "что это ваш кейс"
+    ],
+    "at": 124.15
+   }
+  },
+  {
+   "from": 125.59,
+   "to": 128.21,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "вы создали такого персонажа,",
+     "at": 125.59
+    },
+    {
+     "text": "который за две недели набрал",
+     "at": 126.95,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 128.27,
+   "to": 130.6,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "напоминаю,",
+     "at": 129.59
+    },
+    {
+     "text": "это немало",
+     "at": 130.11,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 130.6,
+   "to": 134.0,
+   "place": "body",
+   "plates": [
+    {
+     "text": "кто-то столько не набирает",
+     "at": 130.6
+    }
+   ],
+   "accent": {
+    "lines": [
+     "и за 5–10 лет",
+     "ведения блога"
+    ],
+    "at": 131.81
+   }
+  },
+  {
+   "from": 134.02,
+   "to": 135.78,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и здесь встаёт",
+     "at": 134.02
+    }
+   ],
+   "accent": {
+    "lines": [
+     "самый главный",
+     "вопрос:"
+    ],
+    "at": 134.7
+   }
+  },
+  {
+   "from": 135.82,
+   "to": 138.66,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "это скоординированная кем-то",
+     "at": 135.82
+    },
+    {
+     "text": "маркетинговая стратегия",
+     "at": 137.28,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 138.66,
+   "to": 140.78,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "или удачный заработок",
+     "at": 138.66
+    }
+   ],
+   "accent": {
+    "lines": [
+     "на волне хайпа?"
+    ],
+    "at": 139.98
+   }
+  },
+  {
+   "from": 140.78,
+   "to": 142.64,
+   "place": "body",
+   "plates": [
+    {
+     "text": "напишите, как думаете,",
+     "at": 140.78
+    },
+    {
+     "text": "вы в комментариях?",
+     "at": 141.78,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 142.66,
+   "to": 146.7,
+   "place": "body",
+   "plates": [
+    {
+     "text": "а здесь я рассказываю",
+     "at": 142.66
+    },
+    {
+     "text": "про создание роликов",
+     "at": 143.7,
+     "white": true
+    },
+    {
+     "text": "с помощью ИИ-контента и автоматизации",
+     "at": 144.54
+    }
+   ]
+  },
+  {
+   "from": 146.73,
+   "to": 149.62,
+   "place": "body",
+   "plates": [
+    {
+     "text": "кстати, этот ролик был",
+     "at": 146.73
+    },
+    {
+     "text": "тоже полностью",
+     "at": 147.85,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "смонтирован ИИ"
+    ],
+    "at": 148.53
+   }
+  },
+  {
+   "from": 149.65,
+   "to": 153.98,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "а если вы хотите так же,",
+     "at": 149.65
+    },
+    {
+     "text": "то читайте описание",
+     "at": 150.97,
+     "white": true
+    }
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "from": 0.0,
+   "to": 5.82,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-steps6.mp4",
+     "video": true,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "from": 9.52,
+   "to": 15.01,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-rooftop6.mp4",
+     "video": true,
+     "at": 9.52
+    }
+   ]
+  },
+  {
+   "from": 15.01,
+   "to": 19.32,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-chart45.mp4",
+     "video": true,
+     "at": 15.01,
+     "sfx": "nata/sfx/cash.mp3"
+    }
+   ]
+  },
+  {
+   "from": 19.32,
+   "to": 23.38,
+   "layout": "fan",
+   "items": [
+    {
+     "src": "nata/jean-face.jpg",
+     "at": 19.32
+    },
+    {
+     "src": "nata/v2-hair.jpg",
+     "at": 20.94
+    },
+    {
+     "src": "nata/v2-oysters.jpg",
+     "at": 21.82
+    },
+    {
+     "src": "nata/v2-serious.jpg",
+     "at": 22.38
+    }
+   ]
+  },
+  {
+   "from": 23.42,
+   "to": 30.18,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-box7.mp4",
+     "video": true,
+     "at": 23.42
+    }
+   ]
+  },
+  {
+   "from": 30.22,
+   "to": 34.5,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-cafe44.mp4",
+     "video": true,
+     "at": 30.22
+    }
+   ]
+  },
+  {
+   "from": 34.54,
+   "to": 39.54,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-bbc.mp4",
+     "video": true,
+     "at": 34.54,
+     "wide": true,
+     "sfx": "nata/sfx/shutter.mp3"
+    }
+   ]
+  },
+  {
+   "from": 39.54,
+   "to": 44.7,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-indoorA.mp4",
+     "video": true,
+     "at": 39.54
+    }
+   ]
+  },
+  {
+   "from": 44.75,
+   "to": 48.98,
+   "layout": "swap",
+   "items": [
+    {
+     "src": "nata/f-park.mp4",
+     "video": true,
+     "at": 44.75
+    },
+    {
+     "src": "nata/f-paris.mp4",
+     "video": true,
+     "at": 46.19
+    },
+    {
+     "src": "nata/f-showcrowd.mp4",
+     "video": true,
+     "at": 47.07
+    },
+    {
+     "src": "nata/f-oysters.mp4",
+     "video": true,
+     "at": 47.99
+    }
+   ],
+   "enum": true
+  },
+  {
+   "from": 51.99,
+   "to": 56.04,
+   "layout": "fan",
+   "items": [
+    {
+     "src": "nata/p-copy-phil.jpg",
+     "at": 51.99,
+     "sfx": "nata/sfx/shutter.mp3"
+    },
+    {
+     "src": "nata/p-copy-stachio.jpg",
+     "at": 53.15
+    },
+    {
+     "src": "nata/p-copy-lange.jpg",
+     "at": 54.11
+    }
+   ]
+  },
+  {
+   "from": 60.45,
+   "to": 67.93,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-chart78.mp4",
+     "video": true,
+     "at": 60.45,
+     "sfx": "nata/sfx/cash.mp3"
+    }
+   ]
+  },
+  {
+   "from": 67.97,
+   "to": 73.28,
+   "layout": "swap",
+   "items": [
+    {
+     "src": "nata/p-labubu.jpg",
+     "at": 67.97
+    },
+    {
+     "src": "nata/g-rush4.mp4",
+     "video": true,
+     "at": 69.25,
+     "sfx": "nata/sfx/crowd.mp3"
+    }
+   ]
+  },
+  {
+   "from": 73.28,
+   "to": 79.22,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-money54.mp4",
+     "video": true,
+     "at": 73.28,
+     "sfx": "nata/sfx/cash.mp3"
+    }
+   ]
+  },
+  {
+   "from": 79.25,
+   "to": 83.59,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-fire4.mp4",
+     "video": true,
+     "at": 79.25,
+     "sfx": "nata/sfx/fire.mp3"
+    }
+   ]
+  },
+  {
+   "from": 83.63,
+   "to": 88.04,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-bars52.mp4",
+     "video": true,
+     "at": 83.63,
+     "sfx": "nata/sfx/womp.mp3"
+    }
+   ]
+  },
+  {
+   "from": 88.04,
+   "to": 92.48,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-shelves46.mp4",
+     "video": true,
+     "at": 88.04
+    }
+   ]
+  },
+  {
+   "from": 96.34,
+   "to": 100.39,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-chart2-43.mp4",
+     "video": true,
+     "at": 96.34,
+     "sfx": "assets/sfx/bass-drop.mp3"
+    }
+   ]
+  },
+  {
+   "from": 103.14,
+   "to": 110.18,
+   "layout": "single",
+   "items": [
+    {
+     "card": "ig",
+     "at": 103.14,
+     "sfx": "nata/sfx/notify.mp3"
+    }
+   ]
+  },
+  {
+   "from": 112.89,
+   "to": 116.52,
+   "layout": "single",
+   "items": [
+    {
+     "card": "timer",
+     "at": 112.89,
+     "sfx": "assets/sfx/counter-ticks.mp3"
+    }
+   ]
+  },
+  {
+   "from": 116.52,
+   "to": 120.56,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-machine43.mp4",
+     "video": true,
+     "at": 116.52,
+     "sfx": "nata/sfx/cash.mp3"
+    }
+   ]
+  },
+  {
+   "from": 125.59,
+   "to": 130.6,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-showwalk52.mp4",
+     "video": true,
+     "at": 125.59
+    }
+   ]
+  },
+  {
+   "from": 135.82,
+   "to": 140.78,
+   "layout": "single",
+   "items": [
+    {
+     "src": "nata/g-paris53.mp4",
+     "video": true,
+     "at": 135.82
+    }
+   ]
+  },
+  {
+   "from": 149.65,
+   "to": 153.98,
+   "layout": "single",
+   "items": [
+    {
+     "card": "account",
+     "at": 149.65,
+     "sfx": "nata/sfx/notify.mp3"
+    }
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "from": 56.7,
+   "to": 60.75,
+   "box": {
+    "left": 590,
+    "top": 300,
+    "width": 440,
+    "height": 300
+   },
+   "rotate": 3,
+   "src": "nata/m-dramatic.mp4"
+  },
+  {
+   "from": 131.0,
+   "to": 135.07,
+   "box": {
+    "left": 590,
+    "top": 300,
+    "width": 440,
+    "height": 300
+   },
+   "rotate": 3,
+   "src": "nata/m-pablo.mp4"
+  },
+  {
+   "from": 140.78,
+   "to": 144.83,
+   "card": "comments",
+   "box": {
+    "left": 640,
+    "top": 180,
+    "width": 400,
+    "height": 240
+   },
+   "rotate": 3
+  },
+  {
+   "from": 144.68,
+   "to": 148.73,
+   "card": "reels",
+   "box": {
+    "left": 700,
+    "top": 130,
+    "width": 330,
+    "height": 586
+   },
+   "rotate": 3
+  }
+ ],
+ "punches": [
+  {
+   "from": 5.88,
+   "to": 9.48,
+   "scale": 1.15,
+   "x": 0.56,
+   "y": 0.47
+  },
+  {
+   "from": 92.53,
+   "to": 96.34,
+   "scale": 1.2,
+   "x": 0.5,
+   "y": 0.4
+  },
+  {
+   "from": 101.3,
+   "to": 103.1,
+   "scale": 1.6,
+   "x": 0.35,
+   "y": 0.39
+  },
+  {
+   "from": 111.55,
+   "to": 112.84,
+   "scale": 1.6,
+   "x": 0.38,
+   "y": 0.39
+  },
+  {
+   "from": 124.15,
+   "to": 125.56,
+   "scale": 1.8,
+   "x": 0.25,
+   "y": 0.37
+  },
+  {
+   "from": 144.54,
+   "to": 146.7,
+   "scale": 1.25,
+   "x": 0.43,
+   "y": 0.4
+  }
+ ],
+ "sfx": [
+  {
+   "at": 3.85,
+   "src": "nata/sfx/cash.mp3"
+  },
+  {
+   "at": 13.92,
+   "src": "nata/sfx/cash.mp3"
+  },
+  {
+   "at": 56.86,
+   "src": "nata/sfx/dramatic.mp3"
+  },
+  {
+   "at": 85.77,
+   "src": "nata/sfx/womp.mp3"
+  },
+  {
+   "at": 92.53,
+   "src": "nata/sfx/sadviolin.mp3"
+  },
+  {
+   "at": 109.1,
+   "src": "assets/sfx/switch.wav",
+   "volume": 0.5
+  },
+  {
+   "at": 140.78,
+   "src": "nata/sfx/notify.mp3"
+  }
+ ]
+}

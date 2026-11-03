@@ -1,0 +1,658 @@
+{
+ "video": "b1/b1-final.mp4",
+ "faces": "public/b1/b1-faces.json",
+ "end": 85.8,
+ "phrases": [
+  {
+   "from": 0.07,
+   "to": 3.26,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "у меня нет заказов на вайб-кодинг,",
+     "at": 0.07
+    },
+    {
+     "text": "поэтому я взяла заказ от мамы",
+     "at": 1.63,
+     "white": true
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 3.31,
+   "to": 6.23,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и навайбкодила",
+     "at": 3.31
+    }
+   ],
+   "accent": {
+    "lines": [
+     "мультик брату"
+    ],
+    "at": 4.33
+   }
+  },
+  {
+   "from": 6.29,
+   "to": 10.78,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "для этого я создала папку «Три кота пример»,",
+     "at": 6.29
+    },
+    {
+     "text": "куда загрузила серию «Трёх котов»,",
+     "at": 8.99,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 10.83,
+   "to": 14.98,
+   "place": "body",
+   "plates": [
+    {
+     "text": "чтобы Claude Code проанализировал,",
+     "at": 10.83
+    },
+    {
+     "text": "что это такое вообще",
+     "at": 12.47,
+     "white": true
+    },
+    {
+     "text": "и какие приёмы они используют",
+     "at": 13.39
+    }
+   ]
+  },
+  {
+   "from": 15.05,
+   "to": 19.66,
+   "place": "body",
+   "plates": [
+    {
+     "text": "потом подключила к Claude Code",
+     "at": 15.05
+    },
+    {
+     "text": "Magnific,",
+     "at": 16.53,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "карточки персонажей"
+    ],
+    "at": 18.01
+   }
+  },
+  {
+   "from": 19.73,
+   "to": 26.0,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "давайте посмотрим папки,",
+     "at": 19.73
+    },
+    {
+     "text": "которые он создал",
+     "at": 21.11,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 26.07,
+   "to": 30.6,
+   "place": "body",
+   "plates": [
+    {
+     "text": "фоны отдельно создал сам,",
+     "at": 26.07
+    }
+   ],
+   "accent": {
+    "lines": [
+     "по моему голосовому",
+     "описанию"
+    ],
+    "at": 28.67
+   }
+  },
+  {
+   "from": 30.67,
+   "to": 37.23,
+   "place": "body",
+   "plates": [
+    {
+     "text": "затем я подключила Fish Audio по API",
+     "at": 30.67
+    },
+    {
+     "text": "и сказала брать оттуда озвучки",
+     "at": 33.47,
+     "white": true
+    },
+    {
+     "text": "для всех персонажей",
+     "at": 35.91
+    }
+   ]
+  },
+  {
+   "from": 37.29,
+   "to": 39.62,
+   "place": "body",
+   "plates": [
+    {
+     "text": "это Коржик, мама, кот, папа, кот",
+     "at": 37.29,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 39.67,
+   "to": 43.86,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и отдельно с ChatGPT",
+     "at": 39.67
+    },
+    {
+     "text": "придумала сценарий",
+     "at": 41.03,
+     "white": true
+    },
+    {
+     "text": "и закинула его в Claude Code",
+     "at": 42.41
+    }
+   ]
+  },
+  {
+   "from": 43.91,
+   "to": 50.38,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и всё, что мне оставалось делать,",
+     "at": 43.91
+    },
+    {
+     "text": "это согласовывать с Claude Code",
+     "at": 45.47,
+     "white": true
+    },
+    {
+     "text": "первые минуты и версии видео",
+     "at": 47.59
+    }
+   ]
+  },
+  {
+   "from": 50.45,
+   "to": 55.42,
+   "place": "body",
+   "plates": [
+    {
+     "text": "в итоге я забила",
+     "at": 50.45
+    },
+    {
+     "text": "и на ночь поставила рендериться",
+     "at": 52.17,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "видос на 10 минут"
+    ],
+    "at": 54.09
+   }
+  },
+  {
+   "from": 55.47,
+   "to": 57.62,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "он сделал его за ночь,",
+     "at": 55.47
+    },
+    {
+     "text": "я скинула его маме",
+     "at": 56.55,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 57.65,
+   "to": 59.72,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и вот что я поняла",
+     "at": 57.65
+    }
+   ],
+   "accent": {
+    "lines": [
+     "из этого эксперимента"
+    ],
+    "at": 58.53
+   }
+  },
+  {
+   "from": 59.79,
+   "to": 64.22,
+   "place": "body",
+   "plates": [
+    {
+     "text": "во-первых, сейчас можно легко взять",
+     "at": 59.79
+    },
+    {
+     "text": "механику любого мультика,",
+     "at": 61.51,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "те же «Три кота»"
+    ],
+    "at": 63.17
+   }
+  },
+  {
+   "from": 64.29,
+   "to": 70.06,
+   "place": "body",
+   "plates": [
+    {
+     "text": "настроить систему и делать",
+     "at": 64.29
+    },
+    {
+     "text": "свою серию мультиков на YouTube",
+     "at": 65.85,
+     "white": true
+    }
+   ],
+   "accent": {
+    "lines": [
+     "с помощью вайб-кодинга"
+    ],
+    "at": 68.29
+   }
+  },
+  {
+   "from": 70.13,
+   "to": 73.38,
+   "place": "body",
+   "plates": [
+    {
+     "text": "затем вам больше не нужно хавать",
+     "at": 70.13
+    }
+   ],
+   "accent": {
+    "lines": [
+     "непонятные смыслы",
+     "для ваших детей"
+    ],
+    "at": 71.69
+   }
+  },
+  {
+   "from": 73.45,
+   "to": 78.19,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вы можете сами создавать их,",
+     "at": 73.45
+    },
+    {
+     "text": "сами решать, что в этом мультике будет,",
+     "at": 75.09,
+     "white": true
+    },
+    {
+     "text": "и отвечать за сценарий",
+     "at": 76.85
+    }
+   ]
+  },
+  {
+   "from": 78.27,
+   "to": 81.1,
+   "place": "body",
+   "plates": [
+    {
+     "text": "чтобы внести",
+     "at": 78.27
+    }
+   ],
+   "accent": {
+    "lines": [
+     "умную мысль",
+     "в голову ребёнка"
+    ],
+    "at": 78.99
+   }
+  },
+  {
+   "from": 81.15,
+   "to": 85.8,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "ну и, в-третьих, подписаться на этот канал",
+     "at": 81.15
+    },
+    {
+     "text": "тут я рассказываю про ИИ-контент через нейронки",
+     "at": 82.91,
+     "white": true
+    }
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "from": 55.47,
+   "to": 59.82,
+   "layout": "single",
+   "items": [
+    {
+     "card": "ui",
+     "at": 55.47,
+     "sfx": "b1/sfx/sent.mp3",
+     "ui": {
+      "kind": "message",
+      "title": "Мама",
+      "lines": [
+       "мультик-лёва.mp4"
+      ],
+      "image": "b1/c-track.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "from": 80.8,
+   "to": 85.8,
+   "layout": "single",
+   "items": [
+    {
+     "card": "account",
+     "at": 80.8,
+     "sfx": "nata/sfx/notify.mp3"
+    }
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "from": 0.07,
+   "to": 6.23,
+   "box": {
+    "left": 150,
+    "top": 1011,
+    "width": 780,
+    "height": 470
+   },
+   "rotate": 0,
+   "src": "b1/c-hook.mp4",
+   "phone": true,
+   "sfx": "b1/sfx/boing.mp3",
+   "text": "paper"
+  },
+  {
+   "from": 6.29,
+   "to": 10.66,
+   "box": {
+    "left": 110,
+    "top": 915,
+    "width": 860,
+    "height": 484
+   },
+   "rotate": -2,
+   "src": "shots/tri.mp4",
+   "sfx": "b1/sfx/click.mp3",
+   "text": "paper"
+  },
+  {
+   "from": 10.66,
+   "to": 15.44,
+   "box": {
+    "left": 677,
+    "top": 562,
+    "width": 373,
+    "height": 210
+   },
+   "rotate": 2,
+   "src": "b1/cats-home4.mp4",
+   "text": "body"
+  },
+  {
+   "from": 15.05,
+   "to": 19.71,
+   "box": {
+    "left": 30,
+    "top": 150,
+    "width": 300,
+    "height": 354
+   },
+   "rotate": -3,
+   "imgs": [
+    "lyova/chars/max/happy.png",
+    "lyova/chars/mama/happy.png",
+    "lyova/chars/max/proud.png",
+    "lyova/chars/gremlin/amazed.png"
+   ],
+   "contain": true,
+   "sfx": "nata/sfx/shutter.mp3",
+   "text": "body"
+  },
+  {
+   "from": 19.73,
+   "to": 25.78,
+   "box": {
+    "left": 110,
+    "top": 953,
+    "width": 860,
+    "height": 484
+   },
+   "rotate": 0,
+   "src": "shots/sborka.mp4",
+   "sfx": "b1/sfx/click.mp3",
+   "text": "paper"
+  },
+  {
+   "from": 25.78,
+   "to": 30.68,
+   "box": {
+    "left": 713,
+    "top": 322,
+    "width": 337,
+    "height": 190
+   },
+   "rotate": -2,
+   "src": "b1/c-room.mp4",
+   "text": "body"
+  },
+  {
+   "from": 33.83,
+   "to": 39.62,
+   "box": {
+    "left": 695,
+    "top": 293,
+    "width": 355,
+    "height": 200
+   },
+   "rotate": 0,
+   "ui": {
+    "kind": "terminal",
+    "title": "claude code",
+    "lines": [
+     "> fish.audio: озвучь всех героев",
+     "✓ голос: Коржик",
+     "✓ голос: мама",
+     "✓ голос: кот",
+     "✓ голос: папа"
+    ],
+    "times": [
+     0,
+     3.36,
+     4.32,
+     4.64,
+     4.92
+    ]
+   },
+   "sfx": "b1/sfx/typing.mp3",
+   "text": "body"
+  },
+  {
+   "from": 39.67,
+   "to": 43.96,
+   "box": {
+    "left": 602,
+    "top": 658,
+    "width": 420,
+    "height": 500
+   },
+   "rotate": 2,
+   "phone": true,
+   "ui": {
+    "kind": "chat",
+    "title": "ChatGPT",
+    "lines": [
+     "Придумай сценарий мультика про машинку Макса для мальчика 5 лет",
+     "Сцена 1. Гараж.",
+     "Маленькая синяя машинка Макс строит трассу из игрушек…"
+    ]
+   },
+   "text": "body"
+  },
+  {
+   "from": 45.96,
+   "to": 50.24,
+   "box": {
+    "left": 208,
+    "top": 1126,
+    "width": 665,
+    "height": 374
+   },
+   "rotate": 2,
+   "src": "b1/c-garage2.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 50.45,
+   "to": 55.42,
+   "box": {
+    "left": 740,
+    "top": 533,
+    "width": 310,
+    "height": 174
+   },
+   "rotate": -2,
+   "ui": {
+    "kind": "render",
+    "title": "render: мультик 10:00",
+    "lines": []
+   },
+   "sfx": "assets/sfx/riser.mp3",
+   "text": "body"
+  },
+  {
+   "from": 59.79,
+   "to": 64.32,
+   "box": {
+    "left": 125,
+    "top": 704,
+    "width": 829,
+    "height": 466
+   },
+   "rotate": -2,
+   "src": "b1/cats-sailor45.mp4",
+   "text": "body"
+  },
+  {
+   "from": 64.32,
+   "to": 68.7,
+   "box": {
+    "left": 110,
+    "top": 651,
+    "width": 860,
+    "height": 484
+   },
+   "rotate": 2,
+   "src": "b1/c-race4.mp4",
+   "text": "body"
+  },
+  {
+   "from": 70.13,
+   "to": 74.26,
+   "box": {
+    "left": 50,
+    "top": 150,
+    "width": 290,
+    "height": 514
+   },
+   "rotate": 3,
+   "src": "b1/m-skibidi.mp4",
+   "sfx": "b1/sfx/skibidi.mp3"
+  },
+  {
+   "from": 74.3,
+   "to": 79.3,
+   "box": {
+    "left": 30,
+    "top": 150,
+    "width": 523,
+    "height": 294
+   },
+   "rotate": 2,
+   "src": "b1/c-moral4.mp4",
+   "text": "body"
+  }
+ ],
+ "punches": [
+  {
+   "from": 68.87,
+   "to": 70.11,
+   "scale": 1.5,
+   "x": 0.49,
+   "y": 0.25
+  }
+ ],
+ "sfx": [
+  {
+   "at": 78.99,
+   "src": "b1/sfx/boing.mp3",
+   "volume": 0.25
+  }
+ ],
+ "title": {
+  "text": "Мультик брату за ночь",
+  "from": 0.07,
+  "to": 3.11
+ }
+}

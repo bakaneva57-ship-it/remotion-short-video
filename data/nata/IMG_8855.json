@@ -1,0 +1,66 @@
+[
+  {
+    "text": "И",
+    "startMs": 1666,
+    "endMs": 1826,
+    "timestampMs": 1746,
+    "confidence": 1.0,
+    "speechEndMs": 1826
+  },
+  {
+    "text": " как",
+    "startMs": 1826,
+    "endMs": 1986,
+    "timestampMs": 1906,
+    "confidence": 1.0,
+    "speechEndMs": 1986
+  },
+  {
+    "text": " большинство",
+    "startMs": 1986,
+    "endMs": 2386,
+    "timestampMs": 2186,
+    "confidence": 1.0,
+    "speechEndMs": 2426
+  },
+  {
+    "text": " мем-токенов,",
+    "startMs": 2386,
+    "endMs": 3186,
+    "timestampMs": 2786,
+    "confidence": 1.0,
+    "speechEndMs": 3106
+  },
+  {
+    "text": " этот",
+    "startMs": 3186,
+    "endMs": 3346,
+    "timestampMs": 3266,
+    "confidence": 1.0,
+    "speechEndMs": 3426
+  },
+  {
+    "text": " упал",
+    "startMs": 3346,
+    "endMs": 3586,
+    "timestampMs": 3466,
+    "confidence": 1.0,
+    "speechEndMs": 3666
+  },
+  {
+    "text": " на",
+    "startMs": 3586,
+    "endMs": 3746,
+    "timestampMs": 3666,
+    "confidence": 1.0,
+    "speechEndMs": 3746
+  },
+  {
+    "text": " 99%.",
+    "startMs": 3746,
+    "endMs": 5316,
+    "timestampMs": 4531,
+    "confidence": 1.0,
+    "speechEndMs": 4306
+  }
+]

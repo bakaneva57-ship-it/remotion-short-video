@@ -1,0 +1,795 @@
+{
+ "video": "v3/r3-final.mp4",
+ "faces": "public/v3/r3-faces.json",
+ "end": 57.01,
+ "phrases": [
+  {
+   "from": 0.426,
+   "to": 2.126,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "всегда есть тот, кто",
+     "at": 0.426
+    },
+    {
+     "text": "создаёт продукт и тот,",
+     "at": 1.106,
+     "white": true
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 2.146,
+   "to": 3.006,
+   "place": "body",
+   "plates": [
+    {
+     "text": "кто его распространяет.",
+     "at": 2.146
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 3.026,
+   "to": 6.506,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "И чаще всего",
+     "at": 3.026
+    },
+    {
+     "text": "это разные роли",
+     "at": 3.906,
+     "white": true
+    },
+    {
+     "text": "вообще, и невозможно",
+     "at": 4.906
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 6.546,
+   "to": 7.686,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "успеть сделать и",
+     "at": 6.546,
+     "white": true
+    },
+    {
+     "text": "то, и",
+     "at": 7.386
+    }
+   ]
+  },
+  {
+   "from": 7.706,
+   "to": 8.326,
+   "place": "body",
+   "plates": [
+    {
+     "text": "другое.",
+     "at": 7.706
+    }
+   ]
+  },
+  {
+   "from": 8.346,
+   "to": 10.026,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Но сейчас",
+     "at": 8.346
+    },
+    {
+     "text": "вам необязательно",
+     "at": 8.986,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 10.066,
+   "to": 11.766,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "распространять его",
+     "at": 10.066
+    },
+    {
+     "text": "самостоятельно.",
+     "at": 11.026,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 11.786,
+   "to": 13.866,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Вам даже нео обязательно",
+     "at": 11.786
+    },
+    {
+     "text": "нанимать на это людей,",
+     "at": 12.826,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 13.906,
+   "to": 15.726,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "потому что вы можете",
+     "at": 13.906
+    },
+    {
+     "text": "позволить себе",
+     "at": 14.946,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 15.746,
+   "to": 17.79,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "намного дешевле и",
+     "at": 15.746
+    },
+    {
+     "text": "проще делегировать это",
+     "at": 16.788,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 17.83,
+   "to": 19.566,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "роботу, а именно",
+     "at": 17.83
+    },
+    {
+     "text": "Claude Code.",
+     "at": 18.871,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 19.586,
+   "to": 20.906,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Ну какому у",
+     "at": 19.586
+    },
+    {
+     "text": "меня это работает.",
+     "at": 20.206,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 20.926,
+   "to": 22.126,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "У меня в",
+     "at": 20.926
+    },
+    {
+     "text": "пике работало четыре",
+     "at": 21.286,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 22.166,
+   "to": 24.226,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "монтажёра, с которыми",
+     "at": 22.166
+    },
+    {
+     "text": "мы постоянно ср*лись.",
+     "at": 23.046,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 24.246,
+   "to": 26.686,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Но сейчас у",
+     "at": 24.246
+    },
+    {
+     "text": "меня есть тупо",
+     "at": 24.966,
+     "white": true
+    },
+    {
+     "text": "настроенная система по",
+     "at": 25.646
+    }
+   ]
+  },
+  {
+   "from": 26.726,
+   "to": 28.546,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "моим алгоритмам, по",
+     "at": 26.726,
+     "white": true
+    },
+    {
+     "text": "роликам конкурентов,",
+     "at": 27.646
+    }
+   ]
+  },
+  {
+   "from": 28.566,
+   "to": 29.846,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "суперпростроенная",
+     "at": 28.566
+    },
+    {
+     "text": "со",
+     "at": 29.486,
+     "white": true
+    },
+    {
+     "text": "всеми",
+     "at": 29.606
+    }
+   ]
+  },
+  {
+   "from": 29.886,
+   "to": 31.086,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "там",
+     "at": 29.886,
+     "white": true
+    },
+    {
+     "text": "вставками,",
+     "at": 30.046
+    },
+    {
+     "text": "ошибками,",
+     "at": 30.566,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 31.126,
+   "to": 33.086,
+   "place": "body",
+   "plates": [
+    {
+     "text": "библиотеками,",
+     "at": 31.126
+    },
+    {
+     "text": "архитектурой",
+     "at": 31.886,
+     "white": true
+    },
+    {
+     "text": "проекта,",
+     "at": 32.606
+    }
+   ]
+  },
+  {
+   "from": 33.126,
+   "to": 34.206,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "которая",
+     "at": 33.126,
+     "white": true
+    },
+    {
+     "text": "просто",
+     "at": 33.526
+    },
+    {
+     "text": "монтирует",
+     "at": 33.766,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 34.246,
+   "to": 34.706,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "мне",
+     "at": 34.246
+    },
+    {
+     "text": "ролики.",
+     "at": 34.406,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 34.726,
+   "to": 36.595,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Я кидаю ему исходники",
+     "at": 34.726
+    },
+    {
+     "text": "Claude Code, он в",
+     "at": 35.681,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 36.635,
+   "to": 38.306,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "iloud же выдаёт мне",
+     "at": 36.635
+    },
+    {
+     "text": "уже готовый ролик,",
+     "at": 37.59,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 38.326,
+   "to": 39.926,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "и я ни единой",
+     "at": 38.326
+    },
+    {
+     "text": "правки не даю.",
+     "at": 39.24,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 39.946,
+   "to": 41.926,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Потому что",
+     "at": 39.946
+    },
+    {
+     "text": "в интернете",
+     "at": 40.626,
+     "white": true
+    },
+    {
+     "text": "работает правило.",
+     "at": 41.226
+    }
+   ]
+  },
+  {
+   "from": 41.946,
+   "to": 45.466,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "чем чаще тебя",
+     "at": 41.946
+    },
+    {
+     "text": "видят, чем больше",
+     "at": 42.746,
+     "white": true
+    },
+    {
+     "text": "ты снимаешь, публикуешь,",
+     "at": 43.666
+    }
+   ]
+  },
+  {
+   "from": 45.506,
+   "to": 48.126,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "а это невозможно",
+     "at": 45.506,
+     "white": true
+    },
+    {
+     "text": "вывести самостоятельно,",
+     "at": 46.586
+    }
+   ]
+  },
+  {
+   "from": 48.146,
+   "to": 50.206,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "тем у тебя больше",
+     "at": 48.146
+    },
+    {
+     "text": "касаний с аудиторией.",
+     "at": 48.946,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 50.226,
+   "to": 52.026,
+   "place": "body",
+   "plates": [
+    {
+     "text": "И нам",
+     "at": 50.226
+    },
+    {
+     "text": "уже не",
+     "at": 50.746,
+     "white": true
+    },
+    {
+     "text": "нужно делать",
+     "at": 51.306
+    }
+   ]
+  },
+  {
+   "from": 52.066,
+   "to": 53.446,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "эту работу",
+     "at": 52.066,
+     "white": true
+    },
+    {
+     "text": "самостоятельно.",
+     "at": 52.666
+    }
+   ]
+  },
+  {
+   "from": 53.466,
+   "to": 55.026,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Как перенять эту",
+     "at": 53.466
+    },
+    {
+     "text": "систему и настроить",
+     "at": 54.226,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 55.066,
+   "to": 57.01,
+   "place": "body",
+   "plates": [
+    {
+     "text": "её в своём",
+     "at": 55.066
+    },
+    {
+     "text": "проекте, читай описание.",
+     "at": 55.586,
+     "white": true
+    }
+   ]
+  }
+ ],
+ "inserts": [],
+ "windows": [
+  {
+   "from": 0.1,
+   "to": 5.0,
+   "hook": true,
+   "box": {
+    "left": 340,
+    "top": 140,
+    "width": 400,
+    "height": 400
+   },
+   "rotate": 2,
+   "src": "v3/hk-r3.mp4",
+   "loopFrames": 40,
+   "sfx": "nata/sfx/shutter.mp3",
+   "text": "body"
+  },
+  {
+   "from": 5.05,
+   "to": 7.4,
+   "box": {
+    "left": 210,
+    "top": 915,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e1.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 7.8,
+   "to": 10.6,
+   "box": {
+    "left": 180,
+    "top": 140,
+    "width": 720,
+    "height": 405
+   },
+   "rotate": 2,
+   "src": "v3/st-e2.mp4",
+   "text": "body"
+  },
+  {
+   "from": 11.0,
+   "to": 13.8,
+   "box": {
+    "left": 210,
+    "top": 924,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e5.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 14.2,
+   "to": 16.8,
+   "box": {
+    "left": 260,
+    "top": 934,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v3/mm-money.mp4",
+   "loopFrames": 60,
+   "text": "paper"
+  },
+  {
+   "from": 17.2,
+   "to": 20.0,
+   "box": {
+    "left": 210,
+    "top": 1011,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e6.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 20.4,
+   "to": 23.0,
+   "box": {
+    "left": 260,
+    "top": 982,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v3/mm-angry.mp4",
+   "loopFrames": 60,
+   "text": "paper"
+  },
+  {
+   "from": 23.4,
+   "to": 26.0,
+   "box": {
+    "left": 210,
+    "top": 982,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e10.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 26.4,
+   "to": 29.0,
+   "box": {
+    "left": 210,
+    "top": 972,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": 2,
+   "src": "v3/st-e13.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 29.6,
+   "to": 32.2,
+   "box": {
+    "left": 210,
+    "top": 1049,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e8.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 32.6,
+   "to": 35.2,
+   "box": {
+    "left": 210,
+    "top": 1068,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": 2,
+   "src": "v3/st-e9.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 35.6,
+   "to": 38.2,
+   "box": {
+    "left": 210,
+    "top": 1078,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e11.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 38.6,
+   "to": 41.2,
+   "box": {
+    "left": 260,
+    "top": 1049,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v3/mm-finally.mp4",
+   "loopFrames": 60,
+   "text": "paper"
+  },
+  {
+   "from": 41.6,
+   "to": 44.2,
+   "box": {
+    "left": 210,
+    "top": 1020,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e12.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 44.6,
+   "to": 47.2,
+   "box": {
+    "left": 210,
+    "top": 1030,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": 2,
+   "src": "v3/st-e14.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 47.6,
+   "to": 50.2,
+   "box": {
+    "left": 210,
+    "top": 1049,
+    "width": 660,
+    "height": 371
+   },
+   "rotate": -2,
+   "src": "v3/st-e15.mp4",
+   "text": "paper"
+  },
+  {
+   "from": 50.6,
+   "to": 53.2,
+   "box": {
+    "left": 260,
+    "top": 1059,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v3/mm-speed.mp4",
+   "loopFrames": 60,
+   "text": "paper"
+  }
+ ],
+ "punches": [],
+ "sfx": [],
+ "title": {
+  "text": "Делегируй распространение роботу",
+  "from": 0.1,
+  "to": 3.1,
+  "fun": true
+ },
+ "noSettle": true,
+ "theme": {
+  "main": "#5C9EE6"
+ },
+ "maxGap": 6.5,
+ "minInsert": 2.0
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Рамп",
+    "startMs": 170,
+    "endMs": 490,
+    "timestampMs": 330,
+    "confidence": 1.0,
+    "speechEndMs": 530
+  },
+  {
+    "text": " дарит",
+    "startMs": 490,
+    "endMs": 770,
+    "timestampMs": 630,
+    "confidence": 1.0,
+    "speechEndMs": 810
+  },
+  {
+    "text": " тебе",
+    "startMs": 770,
+    "endMs": 1010,
+    "timestampMs": 890,
+    "confidence": 1.0,
+    "speechEndMs": 1050
+  },
+  {
+    "text": " замок",
+    "startMs": 1010,
+    "endMs": 1370,
+    "timestampMs": 1190,
+    "confidence": 1.0,
+    "speechEndMs": 1410
+  },
+  {
+    "text": " в",
+    "startMs": 1370,
+    "endMs": 1450,
+    "timestampMs": 1410,
+    "confidence": 1.0,
+    "speechEndMs": 1530
+  },
+  {
+    "text": " америке.",
+    "startMs": 1450,
+    "endMs": 2306,
+    "timestampMs": 1878,
+    "confidence": 1.0,
+    "speechEndMs": 1930
+  },
+  {
+    "text": " Охрану",
+    "startMs": 2306,
+    "endMs": 2826,
+    "timestampMs": 2566,
+    "confidence": 1.0,
+    "speechEndMs": 2866
+  },
+  {
+    "text": " и",
+    "startMs": 2826,
+    "endMs": 2986,
+    "timestampMs": 2906,
+    "confidence": 1.0,
+    "speechEndMs": 2986
+  },
+  {
+    "text": " миллион",
+    "startMs": 2986,
+    "endMs": 3386,
+    "timestampMs": 3186,
+    "confidence": 1.0,
+    "speechEndMs": 3466
+  },
+  {
+    "text": " долларов.",
+    "startMs": 3386,
+    "endMs": 4234,
+    "timestampMs": 3810,
+    "confidence": 1.0,
+    "speechEndMs": 3986
+  },
+  {
+    "text": " Чтобы",
+    "startMs": 4234,
+    "endMs": 5034,
+    "timestampMs": 4634,
+    "confidence": 1.0,
+    "speechEndMs": 4954
+  },
+  {
+    "text": " тебя",
+    "startMs": 5034,
+    "endMs": 5194,
+    "timestampMs": 5114,
+    "confidence": 1.0,
+    "speechEndMs": 5194
+  },
+  {
+    "text": " не",
+    "startMs": 5194,
+    "endMs": 5394,
+    "timestampMs": 5294,
+    "confidence": 1.0,
+    "speechEndMs": 5354
+  },
+  {
+    "text": " перекупил",
+    "startMs": 5394,
+    "endMs": 5914,
+    "timestampMs": 5654,
+    "confidence": 1.0,
+    "speechEndMs": 5954
+  },
+  {
+    "text": " путин.",
+    "startMs": 5914,
+    "endMs": 6604,
+    "timestampMs": 6259,
+    "confidence": 1.0,
+    "speechEndMs": 6354
+  }
+]

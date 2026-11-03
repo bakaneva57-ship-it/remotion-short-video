@@ -1,0 +1,74 @@
+[
+  {
+    "text": "И",
+    "startMs": 226,
+    "endMs": 386,
+    "timestampMs": 306,
+    "confidence": 1.0,
+    "speechEndMs": 386
+  },
+  {
+    "text": " в",
+    "startMs": 386,
+    "endMs": 466,
+    "timestampMs": 426,
+    "confidence": 1.0,
+    "speechEndMs": 546
+  },
+  {
+    "text": " один",
+    "startMs": 466,
+    "endMs": 666,
+    "timestampMs": 566,
+    "confidence": 1.0,
+    "speechEndMs": 746
+  },
+  {
+    "text": " момент",
+    "startMs": 666,
+    "endMs": 1026,
+    "timestampMs": 846,
+    "confidence": 1.0,
+    "speechEndMs": 1026
+  },
+  {
+    "text": " рыночная",
+    "startMs": 1026,
+    "endMs": 1466,
+    "timestampMs": 1246,
+    "confidence": 1.0,
+    "speechEndMs": 1506
+  },
+  {
+    "text": " капитализация",
+    "startMs": 1466,
+    "endMs": 2186,
+    "timestampMs": 1826,
+    "confidence": 1.0,
+    "speechEndMs": 2226
+  },
+  {
+    "text": " достигла",
+    "startMs": 2186,
+    "endMs": 2626,
+    "timestampMs": 2406,
+    "confidence": 1.0,
+    "speechEndMs": 2666
+  },
+  {
+    "text": " $12",
+    "startMs": 2626,
+    "endMs": 2956,
+    "timestampMs": 2791,
+    "confidence": 1.0,
+    "speechEndMs": 2866
+  },
+  {
+    "text": " млн.",
+    "startMs": 3386,
+    "endMs": 4996,
+    "timestampMs": 4191,
+    "confidence": 1.0,
+    "speechEndMs": 3946
+  }
+]

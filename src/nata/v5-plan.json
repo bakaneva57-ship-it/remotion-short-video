@@ -1,0 +1,970 @@
+{
+ "video": "v2/IMG_9138-final.mp4",
+ "faces": "public/v2/IMG_9138-faces.json",
+ "end": 80.16,
+ "phrases": [
+  {
+   "from": 0.034,
+   "to": 0.994,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Моя",
+     "at": 0.034
+    },
+    {
+     "text": "церковь",
+     "at": 0.354,
+     "white": true
+    },
+    {
+     "text": "хочет",
+     "at": 0.754
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 1.034,
+   "to": 4.014,
+   "place": "body",
+   "plates": [
+    {
+     "text": "создать",
+     "at": 1.034,
+     "white": true
+    },
+    {
+     "text": "децентрализованную",
+     "at": 1.434
+    },
+    {
+     "text": "экономику.",
+     "at": 2.954,
+     "white": true
+    }
+   ],
+   "top": 340
+  },
+  {
+   "from": 4.034,
+   "to": 6.678,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "Сейчас идёт период",
+     "at": 4.034
+    },
+    {
+     "text": "финансовых кризисов.",
+     "at": 5.274,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 6.698,
+   "to": 7.398,
+   "place": "body",
+   "plates": [
+    {
+     "text": "упадков.",
+     "at": 6.698
+    }
+   ]
+  },
+  {
+   "from": 7.418,
+   "to": 9.858,
+   "place": "body",
+   "plates": [
+    {
+     "text": "И у нас",
+     "at": 7.418
+    },
+    {
+     "text": "была кафедра недавно,",
+     "at": 7.938,
+     "white": true
+    },
+    {
+     "text": "где пастор говорит",
+     "at": 9.018
+    }
+   ]
+  },
+  {
+   "from": 9.898,
+   "to": 11.438,
+   "place": "body",
+   "plates": [
+    {
+     "text": "о том, что",
+     "at": 9.898,
+     "white": true
+    },
+    {
+     "text": "да, всем",
+     "at": 10.618
+    }
+   ]
+  },
+  {
+   "from": 11.458,
+   "to": 15.038,
+   "place": "body",
+   "plates": [
+    {
+     "text": "п*зда, но нас",
+     "at": 11.458
+    },
+    {
+     "text": "так много, у",
+     "at": 12.938,
+     "white": true
+    },
+    {
+     "text": "нас огромное сообщество.",
+     "at": 13.658
+    }
+   ]
+  },
+  {
+   "from": 15.058,
+   "to": 17.058,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "И это значит,",
+     "at": 15.058
+    },
+    {
+     "text": "что мы в",
+     "at": 15.818,
+     "white": true
+    },
+    {
+     "text": "один момент, когда",
+     "at": 16.218
+    }
+   ]
+  },
+  {
+   "from": 17.098,
+   "to": 19.358,
+   "place": "paper",
+   "plates": [
+    {
+     "text": "совсем п*пец настанет,",
+     "at": 17.098,
+     "white": true
+    },
+    {
+     "text": "сможем просто",
+     "at": 18.618
+    }
+   ]
+  },
+  {
+   "from": 19.378,
+   "to": 21.838,
+   "place": "body",
+   "plates": [
+    {
+     "text": "друг друга,",
+     "at": 19.378
+    },
+    {
+     "text": "ну, обеспечивать",
+     "at": 20.218,
+     "white": true
+    },
+    {
+     "text": "услугами, обеспечивать.",
+     "at": 20.938
+    }
+   ]
+  },
+  {
+   "from": 21.858,
+   "to": 23.578,
+   "place": "body",
+   "plates": [
+    {
+     "text": "У нас есть там",
+     "at": 21.858
+    },
+    {
+     "text": "и повара, и там,",
+     "at": 22.298,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 23.618,
+   "to": 25.438,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ну, короче, все, по",
+     "at": 23.618
+    },
+    {
+     "text": "сути, профессии,",
+     "at": 24.538,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 25.458,
+   "to": 27.558,
+   "place": "body",
+   "plates": [
+    {
+     "text": "которые могут",
+     "at": 25.458
+    },
+    {
+     "text": "пригодиться мы",
+     "at": 26.098,
+     "white": true
+    },
+    {
+     "text": "можем по",
+     "at": 27.198
+    }
+   ]
+  },
+  {
+   "from": 27.598,
+   "to": 28.398,
+   "place": "body",
+   "plates": [
+    {
+     "text": "бартеру, да,",
+     "at": 27.598,
+     "white": true
+    },
+    {
+     "text": "друг с",
+     "at": 28.198
+    }
+   ]
+  },
+  {
+   "from": 28.438,
+   "to": 29.658,
+   "place": "body",
+   "plates": [
+    {
+     "text": "другом обмениваться,",
+     "at": 28.438,
+     "white": true
+    },
+    {
+     "text": "мы строим",
+     "at": 29.198
+    }
+   ]
+  },
+  {
+   "from": 29.678,
+   "to": 31.866,
+   "place": "body",
+   "plates": [
+    {
+     "text": "там какой-то",
+     "at": 29.678
+    },
+    {
+     "text": "...не знаю,",
+     "at": 30.506,
+     "white": true
+    },
+    {
+     "text": "комплекс христианский,",
+     "at": 30.986
+    }
+   ]
+  },
+  {
+   "from": 31.906,
+   "to": 32.266,
+   "place": "body",
+   "plates": [
+    {
+     "text": "то есть",
+     "at": 31.906,
+     "white": true
+    },
+    {
+     "text": "где мы",
+     "at": 32.066
+    }
+   ]
+  },
+  {
+   "from": 32.306,
+   "to": 32.886,
+   "place": "body",
+   "plates": [
+    {
+     "text": "все будем",
+     "at": 32.306,
+     "white": true
+    },
+    {
+     "text": "жить.",
+     "at": 32.746
+    }
+   ]
+  },
+  {
+   "from": 32.906,
+   "to": 34.646,
+   "place": "body",
+   "plates": [
+    {
+     "text": "В целом общины",
+     "at": 32.906
+    },
+    {
+     "text": "вот такое собираемся.",
+     "at": 33.706,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 34.666,
+   "to": 37.086,
+   "place": "body",
+   "plates": [
+    {
+     "text": "И, честно, я не",
+     "at": 34.666
+    },
+    {
+     "text": "знаю людей, которые не…",
+     "at": 35.546,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 37.106,
+   "to": 38.346,
+   "place": "body",
+   "plates": [
+    {
+     "text": "ну, есть как как",
+     "at": 37.106
+    },
+    {
+     "text": "люди, которые не верят",
+     "at": 37.706,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 38.386,
+   "to": 39.766,
+   "place": "body",
+   "plates": [
+    {
+     "text": "в бога, у которых",
+     "at": 38.386
+    },
+    {
+     "text": "нет церкви,",
+     "at": 39.186,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 39.786,
+   "to": 41.826,
+   "place": "body",
+   "plates": [
+    {
+     "text": "у которых нет",
+     "at": 39.786
+    },
+    {
+     "text": "вот этого плотного",
+     "at": 40.266,
+     "white": true
+    },
+    {
+     "text": "связи, как вы",
+     "at": 41.226
+    }
+   ]
+  },
+  {
+   "from": 41.866,
+   "to": 44.046,
+   "place": "body",
+   "plates": [
+    {
+     "text": "собираетесь выживать в",
+     "at": 41.866,
+     "white": true
+    },
+    {
+     "text": "мире ии,",
+     "at": 43.146
+    }
+   ]
+  },
+  {
+   "from": 44.066,
+   "to": 47.746,
+   "place": "body",
+   "plates": [
+    {
+     "text": "где большинство ваших",
+     "at": 44.066
+    },
+    {
+     "text": "функций скоро просто",
+     "at": 45.226,
+     "white": true
+    },
+    {
+     "text": "автоматизируется и типа,",
+     "at": 46.266
+    }
+   ]
+  },
+  {
+   "from": 47.786,
+   "to": 48.686,
+   "place": "body",
+   "plates": [
+    {
+     "text": "будет вообще не",
+     "at": 47.786,
+     "white": true
+    },
+    {
+     "text": "нужно.",
+     "at": 48.426
+    }
+   ]
+  },
+  {
+   "from": 48.706,
+   "to": 50.386,
+   "place": "body",
+   "plates": [
+    {
+     "text": "В том",
+     "at": 48.706
+    },
+    {
+     "text": "числе финансовый",
+     "at": 48.986,
+     "white": true
+    },
+    {
+     "text": "кризис, можете...",
+     "at": 49.666
+    }
+   ]
+  },
+  {
+   "from": 50.406,
+   "to": 53.086,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Очень легко потерять",
+     "at": 50.406
+    },
+    {
+     "text": "работу, потерять всё,",
+     "at": 51.406,
+     "white": true
+    },
+    {
+     "text": "просто вот так",
+     "at": 52.726
+    }
+   ]
+  },
+  {
+   "from": 53.126,
+   "to": 54.146,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вот из-за того,",
+     "at": 53.126,
+     "white": true
+    },
+    {
+     "text": "что вышел",
+     "at": 53.766
+    }
+   ]
+  },
+  {
+   "from": 54.166,
+   "to": 55.906,
+   "place": "body",
+   "plates": [
+    {
+     "text": "какой-нибудь новый",
+     "at": 54.166
+    },
+    {
+     "text": "Opus 5.5.",
+     "at": 54.806,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 55.926,
+   "to": 58.866,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Что-то, ну, фрики,",
+     "at": 55.926
+    },
+    {
+     "text": "типа, понимаете?",
+     "at": 57.486,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 58.886,
+   "to": 60.806,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Поэтому, поэтому,",
+     "at": 58.886
+    },
+    {
+     "text": "если вы",
+     "at": 59.926,
+     "white": true
+    },
+    {
+     "text": "хотите стать",
+     "at": 60.326
+    }
+   ]
+  },
+  {
+   "from": 60.846,
+   "to": 62.126,
+   "place": "body",
+   "plates": [
+    {
+     "text": "частью большого",
+     "at": 60.846,
+     "white": true
+    },
+    {
+     "text": "какого-то течения",
+     "at": 61.486
+    }
+   ]
+  },
+  {
+   "from": 62.166,
+   "to": 63.266,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и присоединиться",
+     "at": 62.166,
+     "white": true
+    },
+    {
+     "text": "к нему,",
+     "at": 62.846
+    }
+   ]
+  },
+  {
+   "from": 63.286,
+   "to": 66.786,
+   "place": "body",
+   "plates": [
+    {
+     "text": "в профиле моём, в",
+     "at": 63.286
+    },
+    {
+     "text": "телеграме есть ссылка на",
+     "at": 64.326,
+     "white": true
+    },
+    {
+     "text": "встречу с богом.",
+     "at": 65.806
+    }
+   ]
+  },
+  {
+   "from": 66.806,
+   "to": 69.086,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Как туда попасть, как",
+     "at": 66.806
+    },
+    {
+     "text": "стать частью счастья —",
+     "at": 67.846,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 69.126,
+   "to": 70.366,
+   "place": "body",
+   "plates": [
+    {
+     "text": "это быть частью чего-то",
+     "at": 69.126
+    },
+    {
+     "text": "большого..",
+     "at": 70.006,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 70.386,
+   "to": 72.906,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Большого, а-а, где цель",
+     "at": 70.386
+    },
+    {
+     "text": "за гранью твоей жизни",
+     "at": 72.066,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 72.946,
+   "to": 74.126,
+   "place": "body",
+   "plates": [
+    {
+     "text": "и вообще, и вы",
+     "at": 72.946
+    },
+    {
+     "text": "как одно",
+     "at": 73.746,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 74.146,
+   "to": 76.346,
+   "place": "body",
+   "plates": [
+    {
+     "text": "тело её реализуете,",
+     "at": 74.146
+    },
+    {
+     "text": "это очень мотивирует",
+     "at": 75.266,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 76.386,
+   "to": 78.526,
+   "place": "body",
+   "plates": [
+    {
+     "text": "вообще жить и",
+     "at": 76.386
+    },
+    {
+     "text": "развиваться.",
+     "at": 77.866,
+     "white": true
+    }
+   ]
+  },
+  {
+   "from": 78.546,
+   "to": 80.16,
+   "place": "body",
+   "plates": [
+    {
+     "text": "Поэтому welcome в семью.",
+     "at": 78.546
+    }
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "from": 14.1,
+   "to": 18.6,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v2/st-c3.mp4",
+     "video": true,
+     "at": 14.1,
+     "wide": true
+    }
+   ],
+   "lift": true
+  },
+  {
+   "from": 23.6,
+   "to": 28.4,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v2/st-c5.mp4",
+     "video": true,
+     "at": 23.6,
+     "wide": true
+    }
+   ],
+   "lift": true
+  },
+  {
+   "from": 38.2,
+   "to": 42.8,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v2/st-c8.mp4",
+     "video": true,
+     "at": 38.2,
+     "wide": true
+    }
+   ],
+   "lift": true
+  },
+  {
+   "from": 58.2,
+   "to": 62.8,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v2/st-c12.mp4",
+     "video": true,
+     "at": 58.2,
+     "wide": true
+    }
+   ],
+   "lift": true
+  },
+  {
+   "from": 68.0,
+   "to": 72.8,
+   "layout": "single",
+   "bg": "grid",
+   "items": [
+    {
+     "src": "v2/st-c14.mp4",
+     "video": true,
+     "at": 68.0,
+     "wide": true
+    }
+   ],
+   "lift": true
+  }
+ ],
+ "windows": [
+  {
+   "from": 0.1,
+   "to": 5.0,
+   "hook": true,
+   "box": {
+    "left": 340,
+    "top": 1040,
+    "width": 400,
+    "height": 400
+   },
+   "rotate": 2,
+   "src": "v2/hk-c.mp4",
+   "loopFrames": 40,
+   "text": "paper",
+   "sfx": "nata/sfx/shutter.mp3"
+  },
+  {
+   "from": 5.3,
+   "to": 9.35,
+   "box": {
+    "left": 478,
+    "top": 150,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": -2,
+   "src": "v2/mm-fine.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  },
+  {
+   "from": 9.6,
+   "to": 13.8,
+   "box": {
+    "left": 500,
+    "top": 150,
+    "width": 550,
+    "height": 310
+   },
+   "rotate": 2,
+   "src": "v2/mm-preach.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  },
+  {
+   "from": 19.0,
+   "to": 23.2,
+   "box": {
+    "left": 467,
+    "top": 150,
+    "width": 583,
+    "height": 328
+   },
+   "rotate": 2,
+   "src": "v2/st-c4.mp4",
+   "text": "body"
+  },
+  {
+   "from": 28.8,
+   "to": 33.0,
+   "box": {
+    "left": 195,
+    "top": 742,
+    "width": 690,
+    "height": 388
+   },
+   "rotate": 2,
+   "src": "v2/st-c6.mp4",
+   "text": "body"
+  },
+  {
+   "from": 33.4,
+   "to": 37.8,
+   "box": {
+    "left": 195,
+    "top": 742,
+    "width": 690,
+    "height": 388
+   },
+   "rotate": -2,
+   "src": "v2/st-c7.mp4",
+   "text": "body"
+  },
+  {
+   "from": 43.2,
+   "to": 47.8,
+   "box": {
+    "left": 180,
+    "top": 665,
+    "width": 720,
+    "height": 405
+   },
+   "rotate": 2,
+   "src": "v2/st-c9.mp4",
+   "text": "body"
+  },
+  {
+   "from": 48.2,
+   "to": 52.6,
+   "box": {
+    "left": 260,
+    "top": 675,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": -2,
+   "src": "v2/mm-unemp.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  },
+  {
+   "from": 53.0,
+   "to": 57.8,
+   "box": {
+    "left": 180,
+    "top": 713,
+    "width": 720,
+    "height": 405
+   },
+   "rotate": 2,
+   "src": "v2/st-c11.mp4",
+   "text": "body"
+  },
+  {
+   "from": 63.2,
+   "to": 67.6,
+   "box": {
+    "left": 180,
+    "top": 713,
+    "width": 720,
+    "height": 405
+   },
+   "rotate": -2,
+   "src": "v2/st-c13.mp4",
+   "text": "body"
+  },
+  {
+   "from": 73.4,
+   "to": 80.1,
+   "box": {
+    "left": 260,
+    "top": 684,
+    "width": 560,
+    "height": 315
+   },
+   "rotate": 2,
+   "src": "v2/mm-family.mp4",
+   "loopFrames": 60,
+   "text": "body"
+  }
+ ],
+ "punches": [],
+ "sfx": [],
+ "title": {
+  "text": "Церковь строит свою экономику",
+  "from": 0.1,
+  "to": 3.1,
+  "fun": true
+ },
+ "noSettle": true,
+ "theme": {
+  "main": "#5C9EE6"
+ },
+ "maxGap": 6.5
+}

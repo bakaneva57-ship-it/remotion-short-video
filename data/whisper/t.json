@@ -1,0 +1,66 @@
+[
+  {
+    "text": "Между",
+    "startMs": 2,
+    "endMs": 322,
+    "timestampMs": 162,
+    "confidence": 1.0,
+    "speechEndMs": 362
+  },
+  {
+    "text": " прочим,",
+    "startMs": 322,
+    "endMs": 682,
+    "timestampMs": 502,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " 2",
+    "startMs": 682,
+    "endMs": 842,
+    "timestampMs": 762,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " 000",
+    "startMs": 842,
+    "endMs": 1242,
+    "timestampMs": 1042,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " —",
+    "startMs": 1242,
+    "endMs": 1322,
+    "timestampMs": 1282,
+    "confidence": 1.0,
+    "speechEndMs": 1402
+  },
+  {
+    "text": " это",
+    "startMs": 1322,
+    "endMs": 1402,
+    "timestampMs": 1362,
+    "confidence": 1.0,
+    "speechEndMs": 1482
+  },
+  {
+    "text": " собралось",
+    "startMs": 1402,
+    "endMs": 1722,
+    "timestampMs": 1562,
+    "confidence": 1.0,
+    "speechEndMs": 1802
+  },
+  {
+    "text": " за",
+    "startMs": 1722,
+    "endMs": 1972,
+    "timestampMs": 1847,
+    "confidence": 1.0,
+    "speechEndMs": 1882
+  }
+]

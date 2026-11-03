@@ -1,0 +1,90 @@
+[
+  {
+    "text": "А",
+    "startMs": 322,
+    "endMs": 522,
+    "timestampMs": 422,
+    "confidence": 1.0,
+    "speechEndMs": 482
+  },
+  {
+    "text": " если",
+    "startMs": 522,
+    "endMs": 722,
+    "timestampMs": 622,
+    "confidence": 1.0,
+    "speechEndMs": 762
+  },
+  {
+    "text": " хочешь",
+    "startMs": 722,
+    "endMs": 962,
+    "timestampMs": 842,
+    "confidence": 1.0,
+    "speechEndMs": 1042
+  },
+  {
+    "text": " узнать,",
+    "startMs": 962,
+    "endMs": 1402,
+    "timestampMs": 1182,
+    "confidence": 1.0,
+    "speechEndMs": 1362
+  },
+  {
+    "text": " как",
+    "startMs": 1402,
+    "endMs": 1682,
+    "timestampMs": 1542,
+    "confidence": 1.0,
+    "speechEndMs": 1562
+  },
+  {
+    "text": " это",
+    "startMs": 1682,
+    "endMs": 1882,
+    "timestampMs": 1782,
+    "confidence": 1.0,
+    "speechEndMs": 1842
+  },
+  {
+    "text": " применить",
+    "startMs": 1882,
+    "endMs": 2242,
+    "timestampMs": 2062,
+    "confidence": 1.0,
+    "speechEndMs": 2322
+  },
+  {
+    "text": " на",
+    "startMs": 2242,
+    "endMs": 2362,
+    "timestampMs": 2302,
+    "confidence": 1.0,
+    "speechEndMs": 2402
+  },
+  {
+    "text": " себе,",
+    "startMs": 2362,
+    "endMs": 2802,
+    "timestampMs": 2582,
+    "confidence": 1.0,
+    "speechEndMs": 2682
+  },
+  {
+    "text": " читай",
+    "startMs": 2802,
+    "endMs": 3122,
+    "timestampMs": 2962,
+    "confidence": 1.0,
+    "speechEndMs": 3162
+  },
+  {
+    "text": " описание.",
+    "startMs": 3122,
+    "endMs": 4012,
+    "timestampMs": 3567,
+    "confidence": 1.0,
+    "speechEndMs": 3682
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "text": "Учёные",
+    "startMs": 202,
+    "endMs": 642,
+    "timestampMs": 422,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " бьют",
+    "startMs": 642,
+    "endMs": 922,
+    "timestampMs": 782,
+    "confidence": 1.0,
+    "speechEndMs": 962
+  },
+  {
+    "text": " тревогу.",
+    "startMs": 922,
+    "endMs": 1794,
+    "timestampMs": 1358,
+    "confidence": 1.0,
+    "speechEndMs": 1402
+  },
+  {
+    "text": " Теория",
+    "startMs": 1794,
+    "endMs": 2314,
+    "timestampMs": 2054,
+    "confidence": 1.0,
+    "speechEndMs": 2314
+  },
+  {
+    "text": " мёртвого",
+    "startMs": 2314,
+    "endMs": 2754,
+    "timestampMs": 2534,
+    "confidence": 1.0,
+    "speechEndMs": 2794
+  },
+  {
+    "text": " интернета",
+    "startMs": 2754,
+    "endMs": 3274,
+    "timestampMs": 3014,
+    "confidence": 1.0,
+    "speechEndMs": 3274
+  },
+  {
+    "text": " сбывается",
+    "startMs": 3274,
+    "endMs": 3794,
+    "timestampMs": 3534,
+    "confidence": 1.0,
+    "speechEndMs": 3834
+  },
+  {
+    "text": " слишком",
+    "startMs": 3794,
+    "endMs": 4274,
+    "timestampMs": 4034,
+    "confidence": 1.0,
+    "speechEndMs": 4314
+  },
+  {
+    "text": " быстро.",
+    "startMs": 4274,
+    "endMs": 5084,
+    "timestampMs": 4679,
+    "confidence": 1.0,
+    "speechEndMs": 4634
+  }
+]

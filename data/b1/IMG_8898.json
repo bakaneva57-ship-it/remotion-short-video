@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Затем",
+    "startMs": 386,
+    "endMs": 786,
+    "timestampMs": 586,
+    "confidence": 1.0,
+    "speechEndMs": 786
+  },
+  {
+    "text": " я",
+    "startMs": 786,
+    "endMs": 866,
+    "timestampMs": 826,
+    "confidence": 1.0,
+    "speechEndMs": 946
+  },
+  {
+    "text": " подключила",
+    "startMs": 866,
+    "endMs": 1386,
+    "timestampMs": 1126,
+    "confidence": 1.0,
+    "speechEndMs": 1386
+  },
+  {
+    "text": " фиш-аудио",
+    "startMs": 1386,
+    "endMs": 2226,
+    "timestampMs": 1806,
+    "confidence": 1.0,
+    "speechEndMs": 2186
+  },
+  {
+    "text": " по",
+    "startMs": 2226,
+    "endMs": 2546,
+    "timestampMs": 2386,
+    "confidence": 1.0,
+    "speechEndMs": 2386
+  },
+  {
+    "text": " Appе",
+    "startMs": 2546,
+    "endMs": 3226,
+    "timestampMs": 2886,
+    "confidence": 1.0,
+    "speechEndMs": 3026
+  },
+  {
+    "text": " и",
+    "startMs": 3226,
+    "endMs": 3586,
+    "timestampMs": 3406,
+    "confidence": 1.0,
+    "speechEndMs": 3386
+  },
+  {
+    "text": " сказала",
+    "startMs": 3586,
+    "endMs": 4026,
+    "timestampMs": 3806,
+    "confidence": 1.0,
+    "speechEndMs": 4026
+  },
+  {
+    "text": " ему",
+    "startMs": 4026,
+    "endMs": 4266,
+    "timestampMs": 4146,
+    "confidence": 1.0,
+    "speechEndMs": 4266
+  },
+  {
+    "text": " брать",
+    "startMs": 4266,
+    "endMs": 4586,
+    "timestampMs": 4426,
+    "confidence": 1.0,
+    "speechEndMs": 4586
+  },
+  {
+    "text": " оттуда",
+    "startMs": 4586,
+    "endMs": 5106,
+    "timestampMs": 4846,
+    "confidence": 1.0,
+    "speechEndMs": 4986
+  },
+  {
+    "text": " озвучки",
+    "startMs": 5106,
+    "endMs": 5666,
+    "timestampMs": 5386,
+    "confidence": 1.0,
+    "speechEndMs": 5666
+  },
+  {
+    "text": " для",
+    "startMs": 5666,
+    "endMs": 5786,
+    "timestampMs": 5726,
+    "confidence": 1.0,
+    "speechEndMs": 5866
+  },
+  {
+    "text": " всех",
+    "startMs": 5786,
+    "endMs": 6066,
+    "timestampMs": 5926,
+    "confidence": 1.0,
+    "speechEndMs": 6106
+  },
+  {
+    "text": " персонажей.",
+    "startMs": 6066,
+    "endMs": 7434,
+    "timestampMs": 6750,
+    "confidence": 1.0,
+    "speechEndMs": 6746
+  },
+  {
+    "text": " Это",
+    "startMs": 7434,
+    "endMs": 7754,
+    "timestampMs": 7594,
+    "confidence": 1.0,
+    "speechEndMs": 7714
+  },
+  {
+    "text": " коржик,",
+    "startMs": 7754,
+    "endMs": 8634,
+    "timestampMs": 8194,
+    "confidence": 1.0,
+    "speechEndMs": 8394
+  },
+  {
+    "text": " мама,",
+    "startMs": 8634,
+    "endMs": 8914,
+    "timestampMs": 8774,
+    "confidence": 1.0,
+    "speechEndMs": 8914
+  },
+  {
+    "text": " кот,",
+    "startMs": 8914,
+    "endMs": 9234,
+    "timestampMs": 9074,
+    "confidence": 1.0,
+    "speechEndMs": 9194
+  },
+  {
+    "text": " папа,",
+    "startMs": 9234,
+    "endMs": 9634,
+    "timestampMs": 9434,
+    "confidence": 1.0,
+    "speechEndMs": 9554
+  },
+  {
+    "text": " кот.",
+    "startMs": 9634,
+    "endMs": 10404,
+    "timestampMs": 10019,
+    "confidence": 1.0,
+    "speechEndMs": 9954
+  }
+]

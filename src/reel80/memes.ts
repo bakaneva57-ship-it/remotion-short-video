@@ -29,7 +29,7 @@ export const CHURCH_MEMES: readonly MemeClip[] = [
   { file: "16_wonder.mp4", sfx: "sfx/16_wonder.mp3", fromSec: 30.0, toSec: 31.9, w: 320, h: 320, dur: 2.0, why: "слишком мало настоящих ответов, почему-то: I wonder why" },
   { file: "17_book.mp4", sfx: "sfx/17_book.mp3", fromSec: 34.0, toSec: 35.8, w: 320, h: 266, dur: 4.0, why: "древняя книга актуальна как никогда" },
   { file: "07_cry_cat.mp4", sfx: "sfx/07_cry_cat.mp3", fromSec: 38.7, toSec: 40.7, w: 226, h: 150, dur: 4.0, why: "просто устали от пустоты" },
-  { file: "08_oldbook.mp4", sfx: "sfx/08_oldbook.mp3", fromSec: 41.1, toSec: 43.8, w: 498, h: 312, dur: 5.07, why: "вопросы, которые не менялись тысячи лет: старинная книга" },
+  { file: "37_bible.mp4", sfx: "sfx/37_bible.mp3", fromSec: 41.1, toSec: 43.8, w: 360, h: 468, dur: 4, why: "вопросы, которые не менялись тысячи лет: пёс с крестом и Библией" },
   { file: "30_life.mp4", sfx: "sfx/30_life.mp3", fromSec: 44.4, toSec: 45.6, w: 320, h: 320, dur: 0.6, why: "перечисление: о жизни" },
   { file: "31_love.mp4", sfx: "sfx/31_love.mp3", fromSec: 45.65, toSec: 46.85, w: 498, h: 498, dur: 4.0, why: "перечисление: о любви" },
   { file: "18_think.mp4", sfx: "sfx/18_think.mp3", fromSec: 46.9, toSec: 48.0, w: 320, h: 180, dur: 2.85, why: "перечисление: о смысле" },
@@ -48,5 +48,20 @@ export const CHURCH_MEMES: readonly MemeClip[] = [
   { file: "12_pedro.mp4", sfx: "sfx/12_pedro.mp3", fromSec: 72.85, toSec: 74.6, w: 382, h: 480, dur: 6.47, why: "приходи к нам в церковь: Педро танцует" },
   { file: "23_read.mp4", sfx: "sfx/23_read.mp3", fromSec: 76.3, toSec: 78.0, w: 320, h: 240, dur: 4.0, why: "узнать больше о Библии: читает книгу" },
   { file: "24_welcome.mp4", sfx: "sfx/24_welcome.mp3", fromSec: 78.8, toSec: 80.45, w: 320, h: 198, dur: 1.3, why: "Мы будем рады видеть тебя: welcome home" },
-  { file: "13_madea.mp4", sfx: "sfx/13_madea.mp3", fromSec: 80.6, toSec: 81.45, w: 640, h: 338, dur: 1.5, why: "Аллилуйя!" },
+];
+
+// Ролик заказчика «Крипто тест» (crypto1): мемы по смыслу каждые 3–5 с, на перечисление свой мем на каждый пункт.
+// Файлы: public/memes/crypto/<file>, звуки public/memes/crypto/sfx/. Времена в секундах public/crypto1.mp4 (до вырезания пауз).
+export const CRYPTO_MEMES: readonly MemeClip[] = [
+  { file: "crypto/01_chill.mp4", sfx: "crypto/sfx/01_chill.mp3", fromSec: 0.1, toSec: 1.6, w: 498, h: 398, dur: 3.87, why: "всё шло очень хорошо: chill guy" },
+  { file: "crypto/02_cheers.mp4", sfx: "crypto/sfx/02_cheers.mp3", fromSec: 1.7, toSec: 4.95, w: 320, h: 320, dur: 2.13, why: "первые большие деньги, первые покупки: Ди Каприо с бокалом" },
+  { file: "crypto/03_quad.mp4", sfx: "crypto/sfx/03_quad.mp3", fromSec: 6.25, toSec: 7.3, w: 320, h: 296, dur: 1.7, why: "перечисление: квадроциклов" },
+  { file: "crypto/04_moto.mp4", sfx: "crypto/sfx/04_moto.mp3", fromSec: 7.35, toSec: 8.7, w: 320, h: 180, dur: 1.9, why: "перечисление: мотоциклов" },
+  { file: "crypto/05_travel.mp4", sfx: "crypto/sfx/05_travel.mp3", fromSec: 8.76, toSec: 10.1, w: 498, h: 274, dur: 0.9, why: "перечисление: путешествий" },
+  { file: "crypto/06_rollsafe.mp4", sfx: "crypto/sfx/06_rollsafe.mp3", fromSec: 11.6, toSec: 14.8, w: 320, h: 208, dur: 2.4, why: "зародилась мысль, как зарабатывать ещё больше: roll safe" },
+  { file: "crypto/07_galaxy.mp4", sfx: "crypto/sfx/07_galaxy.mp3", fromSec: 16.6, toSec: 20.9, w: 320, h: 180, dur: 12.1, why: "не нашлось идеи лучше: galaxy brain (ирония)" },
+  { file: "crypto/08_stonks.mp4", sfx: "crypto/sfx/08_stonks.mp3", fromSec: 21.7, toSec: 26.9, w: 640, h: 480, dur: 1.08, why: "больше денег, больше процент доходности: stonks" },
+  { file: "crypto/09_success.mp4", sfx: "crypto/sfx/09_success.mp3", fromSec: 27.9, toSec: 29.9, w: 498, h: 498, dur: 2.0, why: "чистой прибыли: success kid" },
+  { file: "crypto/10_harold.mp4", sfx: "crypto/sfx/10_harold.mp3", fromSec: 30.37, toSec: 33.2, w: 300, h: 374, dur: 4.0, why: "как мне казалось, всё просто: Гарольд, скрывающий боль" },
+  { file: "crypto/11_tbc.mp4", sfx: "crypto/sfx/11_tbc.mp3", fromSec: 33.45, toSec: 35.25, w: 320, h: 178, dur: 9.0, why: "чем эта история продолжилась: To Be Continued" },
 ];

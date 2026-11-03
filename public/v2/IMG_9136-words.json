@@ -1,0 +1,2514 @@
+[
+  {
+    "text": "Лю,",
+    "startMs": 42,
+    "endMs": 322,
+    "timestampMs": 182,
+    "confidence": 1.0,
+    "speechEndMs": 242
+  },
+  {
+    "text": " которые",
+    "startMs": 322,
+    "endMs": 482,
+    "timestampMs": 402,
+    "confidence": 1.0,
+    "speechEndMs": 602
+  },
+  {
+    "text": " называют",
+    "startMs": 482,
+    "endMs": 762,
+    "timestampMs": 622,
+    "confidence": 1.0,
+    "speechEndMs": 882
+  },
+  {
+    "text": " себя",
+    "startMs": 762,
+    "endMs": 1002,
+    "timestampMs": 882,
+    "confidence": 1.0,
+    "speechEndMs": 1082
+  },
+  {
+    "text": " вайб-кодерами,",
+    "startMs": 1002,
+    "endMs": 1762,
+    "timestampMs": 1382,
+    "confidence": 1.0,
+    "speechEndMs": 1682
+  },
+  {
+    "text": " воспринимаются",
+    "startMs": 1762,
+    "endMs": 2442,
+    "timestampMs": 2102,
+    "confidence": 1.0,
+    "speechEndMs": 2442
+  },
+  {
+    "text": " часто",
+    "startMs": 2442,
+    "endMs": 2762,
+    "timestampMs": 2602,
+    "confidence": 1.0,
+    "speechEndMs": 2722
+  },
+  {
+    "text": " несерьёзно.",
+    "startMs": 2762,
+    "endMs": 3522,
+    "timestampMs": 3142,
+    "confidence": 1.0,
+    "speechEndMs": 3482
+  },
+  {
+    "text": " Так",
+    "startMs": 3522,
+    "endMs": 3882,
+    "timestampMs": 3702,
+    "confidence": 1.0,
+    "speechEndMs": 3922
+  },
+  {
+    "text": " же,",
+    "startMs": 3882,
+    "endMs": 4002,
+    "timestampMs": 3942,
+    "confidence": 1.0,
+    "speechEndMs": 4042
+  },
+  {
+    "text": " как",
+    "startMs": 4002,
+    "endMs": 4162,
+    "timestampMs": 4082,
+    "confidence": 1.0,
+    "speechEndMs": 4162
+  },
+  {
+    "text": " люди,",
+    "startMs": 4162,
+    "endMs": 4402,
+    "timestampMs": 4282,
+    "confidence": 1.0,
+    "speechEndMs": 4442
+  },
+  {
+    "text": " которые",
+    "startMs": 4402,
+    "endMs": 4642,
+    "timestampMs": 4522,
+    "confidence": 1.0,
+    "speechEndMs": 4722
+  },
+  {
+    "text": " называют",
+    "startMs": 4642,
+    "endMs": 5042,
+    "timestampMs": 4842,
+    "confidence": 1.0,
+    "speechEndMs": 5082
+  },
+  {
+    "text": " себя",
+    "startMs": 5042,
+    "endMs": 5322,
+    "timestampMs": 5182,
+    "confidence": 1.0,
+    "speechEndMs": 5322
+  },
+  {
+    "text": " и",
+    "startMs": 5322,
+    "endMs": 5602,
+    "timestampMs": 5462,
+    "confidence": 1.0,
+    "speechEndMs": 5482
+  },
+  {
+    "text": " креаторами,",
+    "startMs": 5602,
+    "endMs": 6682,
+    "timestampMs": 6142,
+    "confidence": 1.0,
+    "speechEndMs": 6362
+  },
+  {
+    "text": " потому",
+    "startMs": 6682,
+    "endMs": 6962,
+    "timestampMs": 6822,
+    "confidence": 1.0,
+    "speechEndMs": 7002
+  },
+  {
+    "text": " что",
+    "startMs": 6962,
+    "endMs": 7082,
+    "timestampMs": 7022,
+    "confidence": 1.0,
+    "speechEndMs": 7122
+  },
+  {
+    "text": " таких",
+    "startMs": 7082,
+    "endMs": 7442,
+    "timestampMs": 7262,
+    "confidence": 1.0,
+    "speechEndMs": 7442
+  },
+  {
+    "text": " якобы",
+    "startMs": 7442,
+    "endMs": 7882,
+    "timestampMs": 7662,
+    "confidence": 1.0,
+    "speechEndMs": 7882
+  },
+  {
+    "text": " стало",
+    "startMs": 7882,
+    "endMs": 8202,
+    "timestampMs": 8042,
+    "confidence": 1.0,
+    "speechEndMs": 8162
+  },
+  {
+    "text": " очень",
+    "startMs": 8202,
+    "endMs": 8522,
+    "timestampMs": 8362,
+    "confidence": 1.0,
+    "speechEndMs": 8522
+  },
+  {
+    "text": " много.",
+    "startMs": 8522,
+    "endMs": 9082,
+    "timestampMs": 8802,
+    "confidence": 1.0,
+    "speechEndMs": 8842
+  },
+  {
+    "text": " Но",
+    "startMs": 9082,
+    "endMs": 9402,
+    "timestampMs": 9242,
+    "confidence": 1.0,
+    "speechEndMs": 9282
+  },
+  {
+    "text": " когда",
+    "startMs": 9402,
+    "endMs": 9682,
+    "timestampMs": 9542,
+    "confidence": 1.0,
+    "speechEndMs": 9722
+  },
+  {
+    "text": " ты",
+    "startMs": 9682,
+    "endMs": 9802,
+    "timestampMs": 9742,
+    "confidence": 1.0,
+    "speechEndMs": 9842
+  },
+  {
+    "text": " начинаешь",
+    "startMs": 9802,
+    "endMs": 10202,
+    "timestampMs": 10002,
+    "confidence": 1.0,
+    "speechEndMs": 10242
+  },
+  {
+    "text": " этим",
+    "startMs": 10202,
+    "endMs": 10442,
+    "timestampMs": 10322,
+    "confidence": 1.0,
+    "speechEndMs": 10522
+  },
+  {
+    "text": " заниматься,",
+    "startMs": 10442,
+    "endMs": 11122,
+    "timestampMs": 10782,
+    "confidence": 1.0,
+    "speechEndMs": 10962
+  },
+  {
+    "text": " это",
+    "startMs": 11122,
+    "endMs": 11322,
+    "timestampMs": 11222,
+    "confidence": 1.0,
+    "speechEndMs": 11282
+  },
+  {
+    "text": " становится",
+    "startMs": 11322,
+    "endMs": 12042,
+    "timestampMs": 11682,
+    "confidence": 1.0,
+    "speechEndMs": 11882
+  },
+  {
+    "text": " твоим",
+    "startMs": 12042,
+    "endMs": 12482,
+    "timestampMs": 12262,
+    "confidence": 1.0,
+    "speechEndMs": 12442
+  },
+  {
+    "text": " мышлением.",
+    "startMs": 12482,
+    "endMs": 13162,
+    "timestampMs": 12822,
+    "confidence": 1.0,
+    "speechEndMs": 13082
+  },
+  {
+    "text": " По",
+    "startMs": 13162,
+    "endMs": 13322,
+    "timestampMs": 13242,
+    "confidence": 1.0,
+    "speechEndMs": 13322
+  },
+  {
+    "text": " сути,",
+    "startMs": 13322,
+    "endMs": 13682,
+    "timestampMs": 13502,
+    "confidence": 1.0,
+    "speechEndMs": 13642
+  },
+  {
+    "text": " ты",
+    "startMs": 13682,
+    "endMs": 13922,
+    "timestampMs": 13802,
+    "confidence": 1.0,
+    "speechEndMs": 13842
+  },
+  {
+    "text": " просто",
+    "startMs": 13922,
+    "endMs": 14162,
+    "timestampMs": 14042,
+    "confidence": 1.0,
+    "speechEndMs": 14202
+  },
+  {
+    "text": " начинаешь",
+    "startMs": 14162,
+    "endMs": 14562,
+    "timestampMs": 14362,
+    "confidence": 1.0,
+    "speechEndMs": 14562
+  },
+  {
+    "text": " думать,",
+    "startMs": 14562,
+    "endMs": 14882,
+    "timestampMs": 14722,
+    "confidence": 1.0,
+    "speechEndMs": 14882
+  },
+  {
+    "text": " не",
+    "startMs": 14882,
+    "endMs": 15002,
+    "timestampMs": 14942,
+    "confidence": 1.0,
+    "speechEndMs": 15042
+  },
+  {
+    "text": " как",
+    "startMs": 15002,
+    "endMs": 15282,
+    "timestampMs": 15142,
+    "confidence": 1.0,
+    "speechEndMs": 15162
+  },
+  {
+    "text": " мне",
+    "startMs": 15282,
+    "endMs": 15442,
+    "timestampMs": 15362,
+    "confidence": 1.0,
+    "speechEndMs": 15442
+  },
+  {
+    "text": " руками",
+    "startMs": 15442,
+    "endMs": 15722,
+    "timestampMs": 15582,
+    "confidence": 1.0,
+    "speechEndMs": 15762
+  },
+  {
+    "text": " сделать",
+    "startMs": 15722,
+    "endMs": 16042,
+    "timestampMs": 15882,
+    "confidence": 1.0,
+    "speechEndMs": 16082
+  },
+  {
+    "text": " ту",
+    "startMs": 16042,
+    "endMs": 16162,
+    "timestampMs": 16102,
+    "confidence": 1.0,
+    "speechEndMs": 16242
+  },
+  {
+    "text": " или",
+    "startMs": 16162,
+    "endMs": 16282,
+    "timestampMs": 16222,
+    "confidence": 1.0,
+    "speechEndMs": 16362
+  },
+  {
+    "text": " иную",
+    "startMs": 16282,
+    "endMs": 16522,
+    "timestampMs": 16402,
+    "confidence": 1.0,
+    "speechEndMs": 16602
+  },
+  {
+    "text": " задачу,",
+    "startMs": 16522,
+    "endMs": 16922,
+    "timestampMs": 16722,
+    "confidence": 1.0,
+    "speechEndMs": 16882
+  },
+  {
+    "text": " а",
+    "startMs": 16922,
+    "endMs": 17042,
+    "timestampMs": 16982,
+    "confidence": 1.0,
+    "speechEndMs": 17082
+  },
+  {
+    "text": " как",
+    "startMs": 17042,
+    "endMs": 17282,
+    "timestampMs": 17162,
+    "confidence": 1.0,
+    "speechEndMs": 17202
+  },
+  {
+    "text": " мне",
+    "startMs": 17282,
+    "endMs": 17482,
+    "timestampMs": 17382,
+    "confidence": 1.0,
+    "speechEndMs": 17442
+  },
+  {
+    "text": " так",
+    "startMs": 17482,
+    "endMs": 17642,
+    "timestampMs": 17562,
+    "confidence": 1.0,
+    "speechEndMs": 17642
+  },
+  {
+    "text": " сформулировать",
+    "startMs": 17642,
+    "endMs": 18402,
+    "timestampMs": 18022,
+    "confidence": 1.0,
+    "speechEndMs": 18402
+  },
+  {
+    "text": " задачу,",
+    "startMs": 18402,
+    "endMs": 19002,
+    "timestampMs": 18702,
+    "confidence": 1.0,
+    "speechEndMs": 18882
+  },
+  {
+    "text": " логику,",
+    "startMs": 19002,
+    "endMs": 19642,
+    "timestampMs": 19322,
+    "confidence": 1.0,
+    "speechEndMs": 19442
+  },
+  {
+    "text": " оценить,",
+    "startMs": 19642,
+    "endMs": 20242,
+    "timestampMs": 19942,
+    "confidence": 1.0,
+    "speechEndMs": 20082
+  },
+  {
+    "text": " ну,",
+    "startMs": 20242,
+    "endMs": 20442,
+    "timestampMs": 20342,
+    "confidence": 1.0,
+    "speechEndMs": 20402
+  },
+  {
+    "text": " поставить",
+    "startMs": 20442,
+    "endMs": 20762,
+    "timestampMs": 20602,
+    "confidence": 1.0,
+    "speechEndMs": 20802
+  },
+  {
+    "text": " критерии",
+    "startMs": 20762,
+    "endMs": 21162,
+    "timestampMs": 20962,
+    "confidence": 1.0,
+    "speechEndMs": 21202
+  },
+  {
+    "text": " результата,",
+    "startMs": 21162,
+    "endMs": 21722,
+    "timestampMs": 21442,
+    "confidence": 1.0,
+    "speechEndMs": 21642
+  },
+  {
+    "text": " чтобы",
+    "startMs": 21722,
+    "endMs": 21962,
+    "timestampMs": 21842,
+    "confidence": 1.0,
+    "speechEndMs": 21962
+  },
+  {
+    "text": " это",
+    "startMs": 21962,
+    "endMs": 22082,
+    "timestampMs": 22022,
+    "confidence": 1.0,
+    "speechEndMs": 22122
+  },
+  {
+    "text": " сделала,",
+    "startMs": 22082,
+    "endMs": 22562,
+    "timestampMs": 22322,
+    "confidence": 1.0,
+    "speechEndMs": 22482
+  },
+  {
+    "text": " ну,",
+    "startMs": 22562,
+    "endMs": 22682,
+    "timestampMs": 22622,
+    "confidence": 1.0,
+    "speechEndMs": 22722
+  },
+  {
+    "text": " на",
+    "startMs": 22682,
+    "endMs": 22762,
+    "timestampMs": 22722,
+    "confidence": 1.0,
+    "speechEndMs": 22842
+  },
+  {
+    "text": " автомате",
+    "startMs": 22762,
+    "endMs": 23162,
+    "timestampMs": 22962,
+    "confidence": 1.0,
+    "speechEndMs": 23162
+  },
+  {
+    "text": " машина.",
+    "startMs": 23162,
+    "endMs": 23462,
+    "timestampMs": 23312,
+    "confidence": 1.0,
+    "speechEndMs": 23482
+  },
+  {
+    "text": " Машина.",
+    "startMs": 23462,
+    "endMs": 24262,
+    "timestampMs": 23862,
+    "confidence": 1.0,
+    "speechEndMs": 23982
+  },
+  {
+    "text": " Именно",
+    "startMs": 24262,
+    "endMs": 24702,
+    "timestampMs": 24482,
+    "confidence": 1.0,
+    "speechEndMs": 24662
+  },
+  {
+    "text": " это,",
+    "startMs": 24702,
+    "endMs": 24862,
+    "timestampMs": 24782,
+    "confidence": 1.0,
+    "speechEndMs": 24862
+  },
+  {
+    "text": " на",
+    "startMs": 24862,
+    "endMs": 24942,
+    "timestampMs": 24902,
+    "confidence": 1.0,
+    "speechEndMs": 25022
+  },
+  {
+    "text": " мой",
+    "startMs": 24942,
+    "endMs": 25062,
+    "timestampMs": 25002,
+    "confidence": 1.0,
+    "speechEndMs": 25182
+  },
+  {
+    "text": " взгляд,",
+    "startMs": 25062,
+    "endMs": 25382,
+    "timestampMs": 25222,
+    "confidence": 1.0,
+    "speechEndMs": 25422
+  },
+  {
+    "text": " следует",
+    "startMs": 25382,
+    "endMs": 25622,
+    "timestampMs": 25502,
+    "confidence": 1.0,
+    "speechEndMs": 25742
+  },
+  {
+    "text": " называть",
+    "startMs": 25622,
+    "endMs": 25942,
+    "timestampMs": 25782,
+    "confidence": 1.0,
+    "speechEndMs": 25982
+  },
+  {
+    "text": " вайб-кодингом,",
+    "startMs": 25942,
+    "endMs": 26822,
+    "timestampMs": 26382,
+    "confidence": 1.0,
+    "speechEndMs": 26782
+  },
+  {
+    "text": " а",
+    "startMs": 26822,
+    "endMs": 26982,
+    "timestampMs": 26902,
+    "confidence": 1.0,
+    "speechEndMs": 26982
+  },
+  {
+    "text": " не",
+    "startMs": 26982,
+    "endMs": 27182,
+    "timestampMs": 27082,
+    "confidence": 1.0,
+    "speechEndMs": 27142
+  },
+  {
+    "text": " сам",
+    "startMs": 27182,
+    "endMs": 27502,
+    "timestampMs": 27342,
+    "confidence": 1.0,
+    "speechEndMs": 27462
+  },
+  {
+    "text": " продукт.",
+    "startMs": 27502,
+    "endMs": 27982,
+    "timestampMs": 27742,
+    "confidence": 1.0,
+    "speechEndMs": 27902
+  },
+  {
+    "text": " то",
+    "startMs": 27982,
+    "endMs": 28382,
+    "timestampMs": 28182,
+    "confidence": 1.0,
+    "speechEndMs": 28142
+  },
+  {
+    "text": " больше",
+    "startMs": 28382,
+    "endMs": 28622,
+    "timestampMs": 28502,
+    "confidence": 1.0,
+    "speechEndMs": 28702
+  },
+  {
+    "text": " как",
+    "startMs": 28622,
+    "endMs": 28822,
+    "timestampMs": 28722,
+    "confidence": 1.0,
+    "speechEndMs": 28782
+  },
+  {
+    "text": " образ",
+    "startMs": 28822,
+    "endMs": 29182,
+    "timestampMs": 29002,
+    "confidence": 1.0,
+    "speechEndMs": 29102
+  },
+  {
+    "text": " мышления.",
+    "startMs": 29182,
+    "endMs": 30050,
+    "timestampMs": 29616,
+    "confidence": 1.0,
+    "speechEndMs": 29702
+  },
+  {
+    "text": " Как",
+    "startMs": 30050,
+    "endMs": 30450,
+    "timestampMs": 30250,
+    "confidence": 1.0,
+    "speechEndMs": 30450
+  },
+  {
+    "text": " мне",
+    "startMs": 30450,
+    "endMs": 30610,
+    "timestampMs": 30530,
+    "confidence": 1.0,
+    "speechEndMs": 30610
+  },
+  {
+    "text": " автоматизировать",
+    "startMs": 30610,
+    "endMs": 31370,
+    "timestampMs": 30990,
+    "confidence": 1.0,
+    "speechEndMs": 31370
+  },
+  {
+    "text": " тот",
+    "startMs": 31370,
+    "endMs": 31490,
+    "timestampMs": 31430,
+    "confidence": 1.0,
+    "speechEndMs": 31570
+  },
+  {
+    "text": " или",
+    "startMs": 31490,
+    "endMs": 31610,
+    "timestampMs": 31550,
+    "confidence": 1.0,
+    "speechEndMs": 31730
+  },
+  {
+    "text": " иной",
+    "startMs": 31610,
+    "endMs": 31810,
+    "timestampMs": 31710,
+    "confidence": 1.0,
+    "speechEndMs": 31930
+  },
+  {
+    "text": " процесс?",
+    "startMs": 31810,
+    "endMs": 32250,
+    "timestampMs": 32030,
+    "confidence": 1.0,
+    "speechEndMs": 32210
+  },
+  {
+    "text": " Как",
+    "startMs": 32250,
+    "endMs": 32450,
+    "timestampMs": 32350,
+    "confidence": 1.0,
+    "speechEndMs": 32490
+  },
+  {
+    "text": " мне",
+    "startMs": 32450,
+    "endMs": 32570,
+    "timestampMs": 32510,
+    "confidence": 1.0,
+    "speechEndMs": 32610
+  },
+  {
+    "text": " убрать",
+    "startMs": 32570,
+    "endMs": 32850,
+    "timestampMs": 32710,
+    "confidence": 1.0,
+    "speechEndMs": 32930
+  },
+  {
+    "text": " из",
+    "startMs": 32850,
+    "endMs": 33010,
+    "timestampMs": 32930,
+    "confidence": 1.0,
+    "speechEndMs": 33090
+  },
+  {
+    "text": " него",
+    "startMs": 33010,
+    "endMs": 33250,
+    "timestampMs": 33130,
+    "confidence": 1.0,
+    "speechEndMs": 33250
+  },
+  {
+    "text": " рутину,",
+    "startMs": 33250,
+    "endMs": 33810,
+    "timestampMs": 33530,
+    "confidence": 1.0,
+    "speechEndMs": 33690
+  },
+  {
+    "text": " лишние",
+    "startMs": 33810,
+    "endMs": 34210,
+    "timestampMs": 34010,
+    "confidence": 1.0,
+    "speechEndMs": 34290
+  },
+  {
+    "text": " какие-то",
+    "startMs": 34210,
+    "endMs": 34650,
+    "timestampMs": 34430,
+    "confidence": 1.0,
+    "speechEndMs": 34650
+  },
+  {
+    "text": " действия?",
+    "startMs": 34650,
+    "endMs": 35210,
+    "timestampMs": 34930,
+    "confidence": 1.0,
+    "speechEndMs": 35130
+  },
+  {
+    "text": " Потому",
+    "startMs": 35210,
+    "endMs": 35490,
+    "timestampMs": 35350,
+    "confidence": 1.0,
+    "speechEndMs": 35530
+  },
+  {
+    "text": " что",
+    "startMs": 35490,
+    "endMs": 35810,
+    "timestampMs": 35650,
+    "confidence": 1.0,
+    "speechEndMs": 35650
+  },
+  {
+    "text": " если",
+    "startMs": 35810,
+    "endMs": 36090,
+    "timestampMs": 35950,
+    "confidence": 1.0,
+    "speechEndMs": 36130
+  },
+  {
+    "text": " вы",
+    "startMs": 36090,
+    "endMs": 36370,
+    "timestampMs": 36230,
+    "confidence": 1.0,
+    "speechEndMs": 36290
+  },
+  {
+    "text": " этого",
+    "startMs": 36370,
+    "endMs": 36570,
+    "timestampMs": 36470,
+    "confidence": 1.0,
+    "speechEndMs": 36610
+  },
+  {
+    "text": " не",
+    "startMs": 36570,
+    "endMs": 36650,
+    "timestampMs": 36610,
+    "confidence": 1.0,
+    "speechEndMs": 36730
+  },
+  {
+    "text": " сделаете,",
+    "startMs": 36650,
+    "endMs": 37170,
+    "timestampMs": 36910,
+    "confidence": 1.0,
+    "speechEndMs": 37090
+  },
+  {
+    "text": " если",
+    "startMs": 37170,
+    "endMs": 37370,
+    "timestampMs": 37270,
+    "confidence": 1.0,
+    "speechEndMs": 37450
+  },
+  {
+    "text": " вы",
+    "startMs": 37370,
+    "endMs": 37490,
+    "timestampMs": 37430,
+    "confidence": 1.0,
+    "speechEndMs": 37570
+  },
+  {
+    "text": " не",
+    "startMs": 37490,
+    "endMs": 37610,
+    "timestampMs": 37550,
+    "confidence": 1.0,
+    "speechEndMs": 37650
+  },
+  {
+    "text": " станете",
+    "startMs": 37610,
+    "endMs": 37970,
+    "timestampMs": 37790,
+    "confidence": 1.0,
+    "speechEndMs": 37930
+  },
+  {
+    "text": " вайб-кодером",
+    "startMs": 37970,
+    "endMs": 38850,
+    "timestampMs": 38410,
+    "confidence": 1.0,
+    "speechEndMs": 38770
+  },
+  {
+    "text": " в",
+    "startMs": 38850,
+    "endMs": 38930,
+    "timestampMs": 38890,
+    "confidence": 1.0,
+    "speechEndMs": 39010
+  },
+  {
+    "text": " какой-то",
+    "startMs": 38930,
+    "endMs": 39330,
+    "timestampMs": 39130,
+    "confidence": 1.0,
+    "speechEndMs": 39370
+  },
+  {
+    "text": " момент,",
+    "startMs": 39330,
+    "endMs": 39890,
+    "timestampMs": 39610,
+    "confidence": 1.0,
+    "speechEndMs": 39770
+  },
+  {
+    "text": " то",
+    "startMs": 39890,
+    "endMs": 40210,
+    "timestampMs": 40050,
+    "confidence": 1.0,
+    "speechEndMs": 40050
+  },
+  {
+    "text": " вы",
+    "startMs": 40210,
+    "endMs": 40410,
+    "timestampMs": 40310,
+    "confidence": 1.0,
+    "speechEndMs": 40410
+  },
+  {
+    "text": " просто",
+    "startMs": 40410,
+    "endMs": 40730,
+    "timestampMs": 40570,
+    "confidence": 1.0,
+    "speechEndMs": 40690
+  },
+  {
+    "text": " очень",
+    "startMs": 40730,
+    "endMs": 41010,
+    "timestampMs": 40870,
+    "confidence": 1.0,
+    "speechEndMs": 41050
+  },
+  {
+    "text": " сильно",
+    "startMs": 41010,
+    "endMs": 41410,
+    "timestampMs": 41210,
+    "confidence": 1.0,
+    "speechEndMs": 41330
+  },
+  {
+    "text": " отстанете.",
+    "startMs": 41410,
+    "endMs": 42330,
+    "timestampMs": 41870,
+    "confidence": 1.0,
+    "speechEndMs": 41970
+  },
+  {
+    "text": " Потому",
+    "startMs": 42330,
+    "endMs": 42650,
+    "timestampMs": 42490,
+    "confidence": 1.0,
+    "speechEndMs": 42650
+  },
+  {
+    "text": " что",
+    "startMs": 42650,
+    "endMs": 43090,
+    "timestampMs": 42870,
+    "confidence": 1.0,
+    "speechEndMs": 42810
+  },
+  {
+    "text": " либо",
+    "startMs": 43090,
+    "endMs": 43290,
+    "timestampMs": 43190,
+    "confidence": 1.0,
+    "speechEndMs": 43330
+  },
+  {
+    "text": " вы",
+    "startMs": 43290,
+    "endMs": 43450,
+    "timestampMs": 43370,
+    "confidence": 1.0,
+    "speechEndMs": 43530
+  },
+  {
+    "text": " будете",
+    "startMs": 43450,
+    "endMs": 43730,
+    "timestampMs": 43590,
+    "confidence": 1.0,
+    "speechEndMs": 43770
+  },
+  {
+    "text": " пользоваться",
+    "startMs": 43730,
+    "endMs": 44210,
+    "timestampMs": 43970,
+    "confidence": 1.0,
+    "speechEndMs": 44210
+  },
+  {
+    "text": " сервисами,",
+    "startMs": 44210,
+    "endMs": 44690,
+    "timestampMs": 44450,
+    "confidence": 1.0,
+    "speechEndMs": 44730
+  },
+  {
+    "text": " которые",
+    "startMs": 44690,
+    "endMs": 45010,
+    "timestampMs": 44850,
+    "confidence": 1.0,
+    "speechEndMs": 45050
+  },
+  {
+    "text": " создали",
+    "startMs": 45010,
+    "endMs": 45490,
+    "timestampMs": 45250,
+    "confidence": 1.0,
+    "speechEndMs": 45410
+  },
+  {
+    "text": " другие",
+    "startMs": 45490,
+    "endMs": 45970,
+    "timestampMs": 45730,
+    "confidence": 1.0,
+    "speechEndMs": 45890
+  },
+  {
+    "text": " на",
+    "startMs": 45970,
+    "endMs": 46130,
+    "timestampMs": 46050,
+    "confidence": 1.0,
+    "speechEndMs": 46130
+  },
+  {
+    "text": " вайб-коделе,",
+    "startMs": 46130,
+    "endMs": 46890,
+    "timestampMs": 46510,
+    "confidence": 1.0,
+    "speechEndMs": 46850
+  },
+  {
+    "text": " да,",
+    "startMs": 46890,
+    "endMs": 47050,
+    "timestampMs": 46970,
+    "confidence": 1.0,
+    "speechEndMs": 47050
+  },
+  {
+    "text": " опять",
+    "startMs": 47050,
+    "endMs": 47330,
+    "timestampMs": 47190,
+    "confidence": 1.0,
+    "speechEndMs": 47370
+  },
+  {
+    "text": " же-таки,",
+    "startMs": 47330,
+    "endMs": 48130,
+    "timestampMs": 47730,
+    "confidence": 1.0,
+    "speechEndMs": 47730
+  },
+  {
+    "text": " ну,",
+    "startMs": 48130,
+    "endMs": 48450,
+    "timestampMs": 48290,
+    "confidence": 1.0,
+    "speechEndMs": 48290
+  },
+  {
+    "text": " либо",
+    "startMs": 48450,
+    "endMs": 48770,
+    "timestampMs": 48610,
+    "confidence": 1.0,
+    "speechEndMs": 48690
+  },
+  {
+    "text": " будете",
+    "startMs": 48770,
+    "endMs": 49050,
+    "timestampMs": 48910,
+    "confidence": 1.0,
+    "speechEndMs": 49090
+  },
+  {
+    "text": " жить",
+    "startMs": 49050,
+    "endMs": 49170,
+    "timestampMs": 49110,
+    "confidence": 1.0,
+    "speechEndMs": 49290
+  },
+  {
+    "text": " свою",
+    "startMs": 49170,
+    "endMs": 49370,
+    "timestampMs": 49270,
+    "confidence": 1.0,
+    "speechEndMs": 49450
+  },
+  {
+    "text": " неэффективною",
+    "startMs": 49370,
+    "endMs": 50030,
+    "timestampMs": 49700,
+    "confidence": 1.0,
+    "speechEndMs": 50130
+  },
+  {
+    "text": " ...ну",
+    "startMs": 50030,
+    "endMs": 50430,
+    "timestampMs": 50230,
+    "confidence": 1.0,
+    "speechEndMs": 50470
+  },
+  {
+    "text": " жизнь.Еть",
+    "startMs": 50430,
+    "endMs": 50750,
+    "timestampMs": 50590,
+    "confidence": 1.0,
+    "speechEndMs": 50870
+  },
+  {
+    "text": " такой",
+    "startMs": 50750,
+    "endMs": 50870,
+    "timestampMs": 50810,
+    "confidence": 1.0,
+    "speechEndMs": 50990
+  },
+  {
+    "text": " очень",
+    "startMs": 50870,
+    "endMs": 51030,
+    "timestampMs": 50950,
+    "confidence": 1.0,
+    "speechEndMs": 51110
+  },
+  {
+    "text": " классный",
+    "startMs": 51030,
+    "endMs": 51350,
+    "timestampMs": 51190,
+    "confidence": 1.0,
+    "speechEndMs": 51430
+  },
+  {
+    "text": " мультик,",
+    "startMs": 51350,
+    "endMs": 51630,
+    "timestampMs": 51490,
+    "confidence": 1.0,
+    "speechEndMs": 51710
+  },
+  {
+    "text": " называется,",
+    "startMs": 51630,
+    "endMs": 52070,
+    "timestampMs": 51850,
+    "confidence": 1.0,
+    "speechEndMs": 52110
+  },
+  {
+    "text": " по-моему,",
+    "startMs": 52070,
+    "endMs": 52430,
+    "timestampMs": 52250,
+    "confidence": 1.0,
+    "speechEndMs": 52430
+  },
+  {
+    "text": " аполлон.",
+    "startMs": 52430,
+    "endMs": 53310,
+    "timestampMs": 52870,
+    "confidence": 1.0,
+    "speechEndMs": 53030
+  },
+  {
+    "text": " Точно",
+    "startMs": 53310,
+    "endMs": 53670,
+    "timestampMs": 53490,
+    "confidence": 1.0,
+    "speechEndMs": 53670
+  },
+  {
+    "text": " напишу,",
+    "startMs": 53670,
+    "endMs": 54270,
+    "timestampMs": 53970,
+    "confidence": 1.0,
+    "speechEndMs": 54070
+  },
+  {
+    "text": " где",
+    "startMs": 54270,
+    "endMs": 54590,
+    "timestampMs": 54430,
+    "confidence": 1.0,
+    "speechEndMs": 54510
+  },
+  {
+    "text": " говорится",
+    "startMs": 54590,
+    "endMs": 55030,
+    "timestampMs": 54810,
+    "confidence": 1.0,
+    "speechEndMs": 55030
+  },
+  {
+    "text": " про",
+    "startMs": 55030,
+    "endMs": 55150,
+    "timestampMs": 55090,
+    "confidence": 1.0,
+    "speechEndMs": 55190
+  },
+  {
+    "text": " то,",
+    "startMs": 55150,
+    "endMs": 55310,
+    "timestampMs": 55230,
+    "confidence": 1.0,
+    "speechEndMs": 55310
+  },
+  {
+    "text": " как",
+    "startMs": 55310,
+    "endMs": 55510,
+    "timestampMs": 55410,
+    "confidence": 1.0,
+    "speechEndMs": 55470
+  },
+  {
+    "text": " люди",
+    "startMs": 55510,
+    "endMs": 55710,
+    "timestampMs": 55610,
+    "confidence": 1.0,
+    "speechEndMs": 55750
+  },
+  {
+    "text": " начали,",
+    "startMs": 55710,
+    "endMs": 56390,
+    "timestampMs": 56050,
+    "confidence": 1.0,
+    "speechEndMs": 55990
+  },
+  {
+    "text": " ну,",
+    "startMs": 56390,
+    "endMs": 56990,
+    "timestampMs": 56690,
+    "confidence": 1.0,
+    "speechEndMs": 56550
+  },
+  {
+    "text": " сценарии",
+    "startMs": 56990,
+    "endMs": 57470,
+    "timestampMs": 57230,
+    "confidence": 1.0,
+    "speechEndMs": 57510
+  },
+  {
+    "text": " развития",
+    "startMs": 57470,
+    "endMs": 57870,
+    "timestampMs": 57670,
+    "confidence": 1.0,
+    "speechEndMs": 57910
+  },
+  {
+    "text": " нашего",
+    "startMs": 57870,
+    "endMs": 58150,
+    "timestampMs": 58010,
+    "confidence": 1.0,
+    "speechEndMs": 58190
+  },
+  {
+    "text": " будущего,",
+    "startMs": 58150,
+    "endMs": 58630,
+    "timestampMs": 58390,
+    "confidence": 1.0,
+    "speechEndMs": 58550
+  },
+  {
+    "text": " люди",
+    "startMs": 58630,
+    "endMs": 58830,
+    "timestampMs": 58730,
+    "confidence": 1.0,
+    "speechEndMs": 58910
+  },
+  {
+    "text": " начали",
+    "startMs": 58830,
+    "endMs": 59070,
+    "timestampMs": 58950,
+    "confidence": 1.0,
+    "speechEndMs": 59110
+  },
+  {
+    "text": " загружать",
+    "startMs": 59070,
+    "endMs": 59470,
+    "timestampMs": 59270,
+    "confidence": 1.0,
+    "speechEndMs": 59550
+  },
+  {
+    "text": " своё",
+    "startMs": 59470,
+    "endMs": 59710,
+    "timestampMs": 59590,
+    "confidence": 1.0,
+    "speechEndMs": 59750
+  },
+  {
+    "text": " сознание",
+    "startMs": 59710,
+    "endMs": 60110,
+    "timestampMs": 59910,
+    "confidence": 1.0,
+    "speechEndMs": 60190
+  },
+  {
+    "text": " в",
+    "startMs": 60110,
+    "endMs": 60270,
+    "timestampMs": 60190,
+    "confidence": 1.0,
+    "speechEndMs": 60270
+  },
+  {
+    "text": " облако.",
+    "startMs": 60270,
+    "endMs": 61090,
+    "timestampMs": 60680,
+    "confidence": 1.0,
+    "speechEndMs": 60630
+  },
+  {
+    "text": " Ии",
+    "startMs": 61090,
+    "endMs": 61650,
+    "timestampMs": 61370,
+    "confidence": 1.0,
+    "speechEndMs": 61570
+  },
+  {
+    "text": " мир",
+    "startMs": 61650,
+    "endMs": 61890,
+    "timestampMs": 61770,
+    "confidence": 1.0,
+    "speechEndMs": 61930
+  },
+  {
+    "text": " разделился",
+    "startMs": 61890,
+    "endMs": 62490,
+    "timestampMs": 62190,
+    "confidence": 1.0,
+    "speechEndMs": 62490
+  },
+  {
+    "text": " на",
+    "startMs": 62490,
+    "endMs": 62610,
+    "timestampMs": 62550,
+    "confidence": 1.0,
+    "speechEndMs": 62650
+  },
+  {
+    "text": " тех,",
+    "startMs": 62610,
+    "endMs": 62850,
+    "timestampMs": 62730,
+    "confidence": 1.0,
+    "speechEndMs": 62810
+  },
+  {
+    "text": " кто",
+    "startMs": 62850,
+    "endMs": 62970,
+    "timestampMs": 62910,
+    "confidence": 1.0,
+    "speechEndMs": 63050
+  },
+  {
+    "text": " отказалися",
+    "startMs": 62970,
+    "endMs": 63450,
+    "timestampMs": 63210,
+    "confidence": 1.0,
+    "speechEndMs": 63490
+  },
+  {
+    "text": " это",
+    "startMs": 63450,
+    "endMs": 63610,
+    "timestampMs": 63530,
+    "confidence": 1.0,
+    "speechEndMs": 63610
+  },
+  {
+    "text": " делать,",
+    "startMs": 63610,
+    "endMs": 63890,
+    "timestampMs": 63750,
+    "confidence": 1.0,
+    "speechEndMs": 63930
+  },
+  {
+    "text": " и",
+    "startMs": 63890,
+    "endMs": 64130,
+    "timestampMs": 64010,
+    "confidence": 1.0,
+    "speechEndMs": 64050
+  },
+  {
+    "text": " стали,",
+    "startMs": 64130,
+    "endMs": 64490,
+    "timestampMs": 64310,
+    "confidence": 1.0,
+    "speechEndMs": 64370
+  },
+  {
+    "text": " ну,",
+    "startMs": 64490,
+    "endMs": 64650,
+    "timestampMs": 64570,
+    "confidence": 1.0,
+    "speechEndMs": 64650
+  },
+  {
+    "text": " там",
+    "startMs": 64650,
+    "endMs": 64810,
+    "timestampMs": 64730,
+    "confidence": 1.0,
+    "speechEndMs": 64850
+  },
+  {
+    "text": " сжигать",
+    "startMs": 64810,
+    "endMs": 65210,
+    "timestampMs": 65010,
+    "confidence": 1.0,
+    "speechEndMs": 65250
+  },
+  {
+    "text": " дата-центры",
+    "startMs": 65210,
+    "endMs": 65810,
+    "timestampMs": 65510,
+    "confidence": 1.0,
+    "speechEndMs": 65890
+  },
+  {
+    "text": " и",
+    "startMs": 65810,
+    "endMs": 65930,
+    "timestampMs": 65870,
+    "confidence": 1.0,
+    "speechEndMs": 65970
+  },
+  {
+    "text": " всё",
+    "startMs": 65930,
+    "endMs": 66050,
+    "timestampMs": 65990,
+    "confidence": 1.0,
+    "speechEndMs": 66170
+  },
+  {
+    "text": " остальное,",
+    "startMs": 66050,
+    "endMs": 66410,
+    "timestampMs": 66230,
+    "confidence": 1.0,
+    "speechEndMs": 66450
+  },
+  {
+    "text": " и",
+    "startMs": 66410,
+    "endMs": 66610,
+    "timestampMs": 66510,
+    "confidence": 1.0,
+    "speechEndMs": 66570
+  },
+  {
+    "text": " те,",
+    "startMs": 66610,
+    "endMs": 66770,
+    "timestampMs": 66690,
+    "confidence": 1.0,
+    "speechEndMs": 66770
+  },
+  {
+    "text": " кто",
+    "startMs": 66770,
+    "endMs": 66970,
+    "timestampMs": 66870,
+    "confidence": 1.0,
+    "speechEndMs": 67010
+  },
+  {
+    "text": " полностью",
+    "startMs": 66970,
+    "endMs": 67290,
+    "timestampMs": 67130,
+    "confidence": 1.0,
+    "speechEndMs": 67370
+  },
+  {
+    "text": " погрузили",
+    "startMs": 67290,
+    "endMs": 67770,
+    "timestampMs": 67530,
+    "confidence": 1.0,
+    "speechEndMs": 67770
+  },
+  {
+    "text": " сознание",
+    "startMs": 67770,
+    "endMs": 68210,
+    "timestampMs": 67990,
+    "confidence": 1.0,
+    "speechEndMs": 68250
+  },
+  {
+    "text": " в",
+    "startMs": 68210,
+    "endMs": 68370,
+    "timestampMs": 68290,
+    "confidence": 1.0,
+    "speechEndMs": 68370
+  },
+  {
+    "text": " облако,",
+    "startMs": 68370,
+    "endMs": 68970,
+    "timestampMs": 68670,
+    "confidence": 1.0,
+    "speechEndMs": 68730
+  },
+  {
+    "text": " и,",
+    "startMs": 68970,
+    "endMs": 69170,
+    "timestampMs": 69070,
+    "confidence": 1.0,
+    "speechEndMs": 69130
+  },
+  {
+    "text": " соответственно,",
+    "startMs": 69170,
+    "endMs": 70130,
+    "timestampMs": 69650,
+    "confidence": 1.0,
+    "speechEndMs": 69930
+  },
+  {
+    "text": " разогнались,",
+    "startMs": 70130,
+    "endMs": 70850,
+    "timestampMs": 70490,
+    "confidence": 1.0,
+    "speechEndMs": 70770
+  },
+  {
+    "text": " то",
+    "startMs": 70850,
+    "endMs": 70930,
+    "timestampMs": 70890,
+    "confidence": 1.0,
+    "speechEndMs": 71010
+  },
+  {
+    "text": " есть",
+    "startMs": 70930,
+    "endMs": 71050,
+    "timestampMs": 70990,
+    "confidence": 1.0,
+    "speechEndMs": 71090
+  },
+  {
+    "text": " они",
+    "startMs": 71050,
+    "endMs": 71210,
+    "timestampMs": 71130,
+    "confidence": 1.0,
+    "speechEndMs": 71250
+  },
+  {
+    "text": " уже",
+    "startMs": 71210,
+    "endMs": 71370,
+    "timestampMs": 71290,
+    "confidence": 1.0,
+    "speechEndMs": 71410
+  },
+  {
+    "text": " существовали",
+    "startMs": 71370,
+    "endMs": 71850,
+    "timestampMs": 71610,
+    "confidence": 1.0,
+    "speechEndMs": 71930
+  },
+  {
+    "text": " на",
+    "startMs": 71850,
+    "endMs": 71970,
+    "timestampMs": 71910,
+    "confidence": 1.0,
+    "speechEndMs": 72010
+  },
+  {
+    "text": " других",
+    "startMs": 71970,
+    "endMs": 72210,
+    "timestampMs": 72090,
+    "confidence": 1.0,
+    "speechEndMs": 72330
+  },
+  {
+    "text": " скоростях,",
+    "startMs": 72210,
+    "endMs": 72690,
+    "timestampMs": 72450,
+    "confidence": 1.0,
+    "speechEndMs": 72690
+  },
+  {
+    "text": " они",
+    "startMs": 72690,
+    "endMs": 72850,
+    "timestampMs": 72770,
+    "confidence": 1.0,
+    "speechEndMs": 72930
+  },
+  {
+    "text": " уже",
+    "startMs": 72850,
+    "endMs": 73010,
+    "timestampMs": 72930,
+    "confidence": 1.0,
+    "speechEndMs": 73050
+  },
+  {
+    "text": " там",
+    "startMs": 73010,
+    "endMs": 73210,
+    "timestampMs": 73110,
+    "confidence": 1.0,
+    "speechEndMs": 73250
+  },
+  {
+    "text": " мир",
+    "startMs": 73210,
+    "endMs": 73370,
+    "timestampMs": 73290,
+    "confidence": 1.0,
+    "speechEndMs": 73450
+  },
+  {
+    "text": " огромный",
+    "startMs": 73370,
+    "endMs": 73770,
+    "timestampMs": 73570,
+    "confidence": 1.0,
+    "speechEndMs": 73850
+  },
+  {
+    "text": " построили",
+    "startMs": 73770,
+    "endMs": 74210,
+    "timestampMs": 73990,
+    "confidence": 1.0,
+    "speechEndMs": 74210
+  },
+  {
+    "text": " невероятный",
+    "startMs": 74210,
+    "endMs": 74690,
+    "timestampMs": 74450,
+    "confidence": 1.0,
+    "speechEndMs": 74770
+  },
+  {
+    "text": " какой-то",
+    "startMs": 74690,
+    "endMs": 75050,
+    "timestampMs": 74870,
+    "confidence": 1.0,
+    "speechEndMs": 75090
+  },
+  {
+    "text": " масштабный.",
+    "startMs": 75050,
+    "endMs": 75730,
+    "timestampMs": 75390,
+    "confidence": 1.0,
+    "speechEndMs": 75650
+  },
+  {
+    "text": " А",
+    "startMs": 75730,
+    "endMs": 76010,
+    "timestampMs": 75870,
+    "confidence": 1.0,
+    "speechEndMs": 75890
+  },
+  {
+    "text": " люди,",
+    "startMs": 76010,
+    "endMs": 76290,
+    "timestampMs": 76150,
+    "confidence": 1.0,
+    "speechEndMs": 76250
+  },
+  {
+    "text": " которые",
+    "startMs": 76290,
+    "endMs": 76650,
+    "timestampMs": 76470,
+    "confidence": 1.0,
+    "speechEndMs": 76650
+  },
+  {
+    "text": " из",
+    "startMs": 76650,
+    "endMs": 76890,
+    "timestampMs": 76770,
+    "confidence": 1.0,
+    "speechEndMs": 76890
+  },
+  {
+    "text": " обычного",
+    "startMs": 76890,
+    "endMs": 77290,
+    "timestampMs": 77090,
+    "confidence": 1.0,
+    "speechEndMs": 77290
+  },
+  {
+    "text": " мира,",
+    "startMs": 77290,
+    "endMs": 77770,
+    "timestampMs": 77530,
+    "confidence": 1.0,
+    "speechEndMs": 77570
+  },
+  {
+    "text": " вообще",
+    "startMs": 77770,
+    "endMs": 78130,
+    "timestampMs": 77950,
+    "confidence": 1.0,
+    "speechEndMs": 78130
+  },
+  {
+    "text": " стали",
+    "startMs": 78130,
+    "endMs": 78330,
+    "timestampMs": 78230,
+    "confidence": 1.0,
+    "speechEndMs": 78370
+  },
+  {
+    "text": " очень",
+    "startMs": 78330,
+    "endMs": 78530,
+    "timestampMs": 78430,
+    "confidence": 1.0,
+    "speechEndMs": 78610
+  },
+  {
+    "text": " замедленными",
+    "startMs": 78530,
+    "endMs": 79010,
+    "timestampMs": 78770,
+    "confidence": 1.0,
+    "speechEndMs": 79130
+  },
+  {
+    "text": " и",
+    "startMs": 79010,
+    "endMs": 79130,
+    "timestampMs": 79070,
+    "confidence": 1.0,
+    "speechEndMs": 79170
+  },
+  {
+    "text": " медленными,",
+    "startMs": 79130,
+    "endMs": 79610,
+    "timestampMs": 79370,
+    "confidence": 1.0,
+    "speechEndMs": 79650
+  },
+  {
+    "text": " и",
+    "startMs": 79610,
+    "endMs": 79730,
+    "timestampMs": 79670,
+    "confidence": 1.0,
+    "speechEndMs": 79770
+  },
+  {
+    "text": " им",
+    "startMs": 79730,
+    "endMs": 79890,
+    "timestampMs": 79810,
+    "confidence": 1.0,
+    "speechEndMs": 79970
+  },
+  {
+    "text": " было",
+    "startMs": 79890,
+    "endMs": 80050,
+    "timestampMs": 79970,
+    "confidence": 1.0,
+    "speechEndMs": 80090
+  },
+  {
+    "text": " сложно",
+    "startMs": 80050,
+    "endMs": 80290,
+    "timestampMs": 80170,
+    "confidence": 1.0,
+    "speechEndMs": 80370
+  },
+  {
+    "text": " коммуницировать.",
+    "startMs": 80290,
+    "endMs": 81070,
+    "timestampMs": 80680,
+    "confidence": 1.0,
+    "speechEndMs": 80970
+  },
+  {
+    "text": " ...",
+    "startMs": 81070,
+    "endMs": 81350,
+    "timestampMs": 81210,
+    "confidence": 1.0,
+    "speechEndMs": 81230
+  },
+  {
+    "text": " общаться.",
+    "startMs": 81350,
+    "endMs": 81710,
+    "timestampMs": 81530,
+    "confidence": 1.0,
+    "speechEndMs": 81710
+  },
+  {
+    "text": " и",
+    "startMs": 81710,
+    "endMs": 81830,
+    "timestampMs": 81770,
+    "confidence": 1.0,
+    "speechEndMs": 81870
+  },
+  {
+    "text": " это",
+    "startMs": 81830,
+    "endMs": 81910,
+    "timestampMs": 81870,
+    "confidence": 1.0,
+    "speechEndMs": 81990
+  },
+  {
+    "text": " как",
+    "startMs": 81910,
+    "endMs": 82030,
+    "timestampMs": 81970,
+    "confidence": 1.0,
+    "speechEndMs": 82070
+  },
+  {
+    "text": " будто",
+    "startMs": 82030,
+    "endMs": 82190,
+    "timestampMs": 82110,
+    "confidence": 1.0,
+    "speechEndMs": 82310
+  },
+  {
+    "text": " бы",
+    "startMs": 82190,
+    "endMs": 82310,
+    "timestampMs": 82250,
+    "confidence": 1.0,
+    "speechEndMs": 82350
+  },
+  {
+    "text": " то,",
+    "startMs": 82310,
+    "endMs": 82470,
+    "timestampMs": 82390,
+    "confidence": 1.0,
+    "speechEndMs": 82470
+  },
+  {
+    "text": " к",
+    "startMs": 82470,
+    "endMs": 82590,
+    "timestampMs": 82530,
+    "confidence": 1.0,
+    "speechEndMs": 82630
+  },
+  {
+    "text": " чему",
+    "startMs": 82590,
+    "endMs": 82750,
+    "timestampMs": 82670,
+    "confidence": 1.0,
+    "speechEndMs": 82830
+  },
+  {
+    "text": " ведёт",
+    "startMs": 82750,
+    "endMs": 83200,
+    "timestampMs": 82975,
+    "confidence": 1.0,
+    "speechEndMs": 83110
+  },
+  {
+    "text": " наше",
+    "startMs": 83750,
+    "endMs": 84030,
+    "timestampMs": 83890,
+    "confidence": 1.0,
+    "speechEndMs": 84030
+  },
+  {
+    "text": " время",
+    "startMs": 84030,
+    "endMs": 84390,
+    "timestampMs": 84210,
+    "confidence": 1.0,
+    "speechEndMs": 84350
+  },
+  {
+    "text": " и",
+    "startMs": 84390,
+    "endMs": 84550,
+    "timestampMs": 84470,
+    "confidence": 1.0,
+    "speechEndMs": 84550
+  },
+  {
+    "text": " увлечение",
+    "startMs": 84550,
+    "endMs": 85190,
+    "timestampMs": 84870,
+    "confidence": 1.0,
+    "speechEndMs": 85030
+  },
+  {
+    "text": " каких-то",
+    "startMs": 85190,
+    "endMs": 85550,
+    "timestampMs": 85370,
+    "confidence": 1.0,
+    "speechEndMs": 85590
+  },
+  {
+    "text": " людей",
+    "startMs": 85550,
+    "endMs": 85790,
+    "timestampMs": 85670,
+    "confidence": 1.0,
+    "speechEndMs": 85870
+  },
+  {
+    "text": " нейронками,",
+    "startMs": 85790,
+    "endMs": 86510,
+    "timestampMs": 86150,
+    "confidence": 1.0,
+    "speechEndMs": 86430
+  },
+  {
+    "text": " и",
+    "startMs": 86510,
+    "endMs": 86990,
+    "timestampMs": 86750,
+    "confidence": 1.0,
+    "speechEndMs": 86670
+  },
+  {
+    "text": " как",
+    "startMs": 86990,
+    "endMs": 87150,
+    "timestampMs": 87070,
+    "confidence": 1.0,
+    "speechEndMs": 87150
+  },
+  {
+    "text": " бы,",
+    "startMs": 87150,
+    "endMs": 87510,
+    "timestampMs": 87330,
+    "confidence": 1.0,
+    "speechEndMs": 87310
+  },
+  {
+    "text": " с",
+    "startMs": 87510,
+    "endMs": 87630,
+    "timestampMs": 87570,
+    "confidence": 1.0,
+    "speechEndMs": 87670
+  },
+  {
+    "text": " другой",
+    "startMs": 87630,
+    "endMs": 87950,
+    "timestampMs": 87790,
+    "confidence": 1.0,
+    "speechEndMs": 87990
+  },
+  {
+    "text": " стороны,",
+    "startMs": 87950,
+    "endMs": 88590,
+    "timestampMs": 88270,
+    "confidence": 1.0,
+    "speechEndMs": 88310
+  },
+  {
+    "text": " отрицание",
+    "startMs": 88590,
+    "endMs": 89470,
+    "timestampMs": 89030,
+    "confidence": 1.0,
+    "speechEndMs": 89270
+  },
+  {
+    "text": " людей",
+    "startMs": 89470,
+    "endMs": 89830,
+    "timestampMs": 89650,
+    "confidence": 1.0,
+    "speechEndMs": 89790
+  },
+  {
+    "text": " нейронок,",
+    "startMs": 89830,
+    "endMs": 90630,
+    "timestampMs": 90230,
+    "confidence": 1.0,
+    "speechEndMs": 90390
+  },
+  {
+    "text": " потому",
+    "startMs": 90630,
+    "endMs": 90910,
+    "timestampMs": 90770,
+    "confidence": 1.0,
+    "speechEndMs": 90910
+  },
+  {
+    "text": " что",
+    "startMs": 90910,
+    "endMs": 91310,
+    "timestampMs": 91110,
+    "confidence": 1.0,
+    "speechEndMs": 91070
+  },
+  {
+    "text": " я",
+    "startMs": 91310,
+    "endMs": 91470,
+    "timestampMs": 91390,
+    "confidence": 1.0,
+    "speechEndMs": 91470
+  },
+  {
+    "text": " не",
+    "startMs": 91470,
+    "endMs": 91590,
+    "timestampMs": 91530,
+    "confidence": 1.0,
+    "speechEndMs": 91630
+  },
+  {
+    "text": " вижу",
+    "startMs": 91590,
+    "endMs": 91830,
+    "timestampMs": 91710,
+    "confidence": 1.0,
+    "speechEndMs": 91870
+  },
+  {
+    "text": " другого",
+    "startMs": 91830,
+    "endMs": 92270,
+    "timestampMs": 92050,
+    "confidence": 1.0,
+    "speechEndMs": 92230
+  },
+  {
+    "text": " сценария",
+    "startMs": 92270,
+    "endMs": 92750,
+    "timestampMs": 92510,
+    "confidence": 1.0,
+    "speechEndMs": 92790
+  },
+  {
+    "text": " развития",
+    "startMs": 92750,
+    "endMs": 93230,
+    "timestampMs": 92990,
+    "confidence": 1.0,
+    "speechEndMs": 93230
+  },
+  {
+    "text": " будущего,",
+    "startMs": 93230,
+    "endMs": 94030,
+    "timestampMs": 93630,
+    "confidence": 1.0,
+    "speechEndMs": 93710
+  },
+  {
+    "text": " кроме",
+    "startMs": 94030,
+    "endMs": 94390,
+    "timestampMs": 94210,
+    "confidence": 1.0,
+    "speechEndMs": 94430
+  },
+  {
+    "text": " как",
+    "startMs": 94390,
+    "endMs": 94750,
+    "timestampMs": 94570,
+    "confidence": 1.0,
+    "speechEndMs": 94550
+  },
+  {
+    "text": " того,",
+    "startMs": 94750,
+    "endMs": 95110,
+    "timestampMs": 94930,
+    "confidence": 1.0,
+    "speechEndMs": 95030
+  },
+  {
+    "text": " что",
+    "startMs": 95110,
+    "endMs": 95390,
+    "timestampMs": 95250,
+    "confidence": 1.0,
+    "speechEndMs": 95270
+  },
+  {
+    "text": " мы",
+    "startMs": 95390,
+    "endMs": 95910,
+    "timestampMs": 95650,
+    "confidence": 1.0,
+    "speechEndMs": 95590
+  },
+  {
+    "text": " очень",
+    "startMs": 95910,
+    "endMs": 96230,
+    "timestampMs": 96070,
+    "confidence": 1.0,
+    "speechEndMs": 96230
+  },
+  {
+    "text": " поляризуемся.",
+    "startMs": 96230,
+    "endMs": 97122,
+    "timestampMs": 96676,
+    "confidence": 1.0,
+    "speechEndMs": 97070
+  },
+  {
+    "text": " Делимся",
+    "startMs": 97122,
+    "endMs": 97762,
+    "timestampMs": 97442,
+    "confidence": 1.0,
+    "speechEndMs": 97762
+  },
+  {
+    "text": " на",
+    "startMs": 97762,
+    "endMs": 97922,
+    "timestampMs": 97842,
+    "confidence": 1.0,
+    "speechEndMs": 97922
+  },
+  {
+    "text": " разные",
+    "startMs": 97922,
+    "endMs": 98442,
+    "timestampMs": 98182,
+    "confidence": 1.0,
+    "speechEndMs": 98362
+  },
+  {
+    "text": " сйчас",
+    "startMs": 98442,
+    "endMs": 98922,
+    "timestampMs": 98682,
+    "confidence": 1.0,
+    "speechEndMs": 98842
+  },
+  {
+    "text": " касты,",
+    "startMs": 98922,
+    "endMs": 99322,
+    "timestampMs": 99122,
+    "confidence": 1.0,
+    "speechEndMs": 99282
+  },
+  {
+    "text": " потому",
+    "startMs": 99322,
+    "endMs": 99482,
+    "timestampMs": 99402,
+    "confidence": 1.0,
+    "speechEndMs": 99562
+  },
+  {
+    "text": " что",
+    "startMs": 99482,
+    "endMs": 99682,
+    "timestampMs": 99582,
+    "confidence": 1.0,
+    "speechEndMs": 99642
+  },
+  {
+    "text": " меняется",
+    "startMs": 99682,
+    "endMs": 100082,
+    "timestampMs": 99882,
+    "confidence": 1.0,
+    "speechEndMs": 100122
+  },
+  {
+    "text": " мышление.",
+    "startMs": 100082,
+    "endMs": 100722,
+    "timestampMs": 100402,
+    "confidence": 1.0,
+    "speechEndMs": 100522
+  },
+  {
+    "text": " С",
+    "startMs": 100722,
+    "endMs": 100962,
+    "timestampMs": 100842,
+    "confidence": 1.0,
+    "speechEndMs": 100882
+  },
+  {
+    "text": " ишками",
+    "startMs": 100962,
+    "endMs": 101522,
+    "timestampMs": 101242,
+    "confidence": 1.0,
+    "speechEndMs": 101562
+  },
+  {
+    "text": " очень",
+    "startMs": 101522,
+    "endMs": 101722,
+    "timestampMs": 101622,
+    "confidence": 1.0,
+    "speechEndMs": 101802
+  },
+  {
+    "text": " сильно",
+    "startMs": 101722,
+    "endMs": 102002,
+    "timestampMs": 101862,
+    "confidence": 1.0,
+    "speechEndMs": 102042
+  },
+  {
+    "text": " меняется",
+    "startMs": 102002,
+    "endMs": 102882,
+    "timestampMs": 102442,
+    "confidence": 1.0,
+    "speechEndMs": 102562
+  },
+  {
+    "text": " ход",
+    "startMs": 102882,
+    "endMs": 103322,
+    "timestampMs": 103102,
+    "confidence": 1.0,
+    "speechEndMs": 103242
+  },
+  {
+    "text": " задач.",
+    "startMs": 103322,
+    "endMs": 103842,
+    "timestampMs": 103582,
+    "confidence": 1.0,
+    "speechEndMs": 103722
+  },
+  {
+    "text": " Ты",
+    "startMs": 103842,
+    "endMs": 104122,
+    "timestampMs": 103982,
+    "confidence": 1.0,
+    "speechEndMs": 104042
+  },
+  {
+    "text": " начинаешь",
+    "startMs": 104122,
+    "endMs": 104562,
+    "timestampMs": 104342,
+    "confidence": 1.0,
+    "speechEndMs": 104562
+  },
+  {
+    "text": " конкретнее",
+    "startMs": 104562,
+    "endMs": 105082,
+    "timestampMs": 104822,
+    "confidence": 1.0,
+    "speechEndMs": 105122
+  },
+  {
+    "text": " мыслить,",
+    "startMs": 105082,
+    "endMs": 105482,
+    "timestampMs": 105282,
+    "confidence": 1.0,
+    "speechEndMs": 105482
+  },
+  {
+    "text": " конкретнее",
+    "startMs": 105482,
+    "endMs": 105962,
+    "timestampMs": 105722,
+    "confidence": 1.0,
+    "speechEndMs": 106002
+  },
+  {
+    "text": " формулировать,",
+    "startMs": 105962,
+    "endMs": 106522,
+    "timestampMs": 106242,
+    "confidence": 1.0,
+    "speechEndMs": 106522
+  },
+  {
+    "text": " по-другому",
+    "startMs": 106522,
+    "endMs": 107042,
+    "timestampMs": 106782,
+    "confidence": 1.0,
+    "speechEndMs": 107002
+  },
+  {
+    "text": " смотреть",
+    "startMs": 107042,
+    "endMs": 107282,
+    "timestampMs": 107162,
+    "confidence": 1.0,
+    "speechEndMs": 107322
+  },
+  {
+    "text": " на",
+    "startMs": 107282,
+    "endMs": 107402,
+    "timestampMs": 107342,
+    "confidence": 1.0,
+    "speechEndMs": 107442
+  },
+  {
+    "text": " мир",
+    "startMs": 107402,
+    "endMs": 107722,
+    "timestampMs": 107562,
+    "confidence": 1.0,
+    "speechEndMs": 107682
+  },
+  {
+    "text": " и",
+    "startMs": 107722,
+    "endMs": 107922,
+    "timestampMs": 107822,
+    "confidence": 1.0,
+    "speechEndMs": 107882
+  },
+  {
+    "text": " искать",
+    "startMs": 107922,
+    "endMs": 108442,
+    "timestampMs": 108182,
+    "confidence": 1.0,
+    "speechEndMs": 108362
+  },
+  {
+    "text": " уже",
+    "startMs": 108442,
+    "endMs": 108762,
+    "timestampMs": 108602,
+    "confidence": 1.0,
+    "speechEndMs": 108682
+  },
+  {
+    "text": " другие",
+    "startMs": 108762,
+    "endMs": 109082,
+    "timestampMs": 108922,
+    "confidence": 1.0,
+    "speechEndMs": 109162
+  },
+  {
+    "text": " решения.",
+    "startMs": 109082,
+    "endMs": 109522,
+    "timestampMs": 109302,
+    "confidence": 1.0,
+    "speechEndMs": 109482
+  },
+  {
+    "text": " Вот.",
+    "startMs": 109522,
+    "endMs": 109842,
+    "timestampMs": 109682,
+    "confidence": 1.0,
+    "speechEndMs": 109802
+  },
+  {
+    "text": " Чё",
+    "startMs": 109842,
+    "endMs": 110042,
+    "timestampMs": 109942,
+    "confidence": 1.0,
+    "speechEndMs": 110042
+  },
+  {
+    "text": " думаете?",
+    "startMs": 110042,
+    "endMs": 110652,
+    "timestampMs": 110347,
+    "confidence": 1.0,
+    "speechEndMs": 110402
+  }
+]

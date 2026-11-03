@@ -1,0 +1,242 @@
+[
+  {
+    "text": "А",
+    "startMs": 290,
+    "endMs": 530,
+    "timestampMs": 410,
+    "confidence": 1.0,
+    "speechEndMs": 450
+  },
+  {
+    "text": " если",
+    "startMs": 530,
+    "endMs": 690,
+    "timestampMs": 610,
+    "confidence": 1.0,
+    "speechEndMs": 770
+  },
+  {
+    "text": " вы",
+    "startMs": 690,
+    "endMs": 850,
+    "timestampMs": 770,
+    "confidence": 1.0,
+    "speechEndMs": 890
+  },
+  {
+    "text": " решили",
+    "startMs": 850,
+    "endMs": 1090,
+    "timestampMs": 970,
+    "confidence": 1.0,
+    "speechEndMs": 1130
+  },
+  {
+    "text": " хранить",
+    "startMs": 1090,
+    "endMs": 1410,
+    "timestampMs": 1250,
+    "confidence": 1.0,
+    "speechEndMs": 1450
+  },
+  {
+    "text": " слабубу",
+    "startMs": 1410,
+    "endMs": 1970,
+    "timestampMs": 1690,
+    "confidence": 1.0,
+    "speechEndMs": 2010
+  },
+  {
+    "text": " до",
+    "startMs": 1970,
+    "endMs": 2130,
+    "timestampMs": 2050,
+    "confidence": 1.0,
+    "speechEndMs": 2130
+  },
+  {
+    "text": " момента,",
+    "startMs": 2130,
+    "endMs": 2570,
+    "timestampMs": 2350,
+    "confidence": 1.0,
+    "speechEndMs": 2530
+  },
+  {
+    "text": " когда",
+    "startMs": 2570,
+    "endMs": 2770,
+    "timestampMs": 2670,
+    "confidence": 1.0,
+    "speechEndMs": 2850
+  },
+  {
+    "text": " они",
+    "startMs": 2770,
+    "endMs": 2970,
+    "timestampMs": 2870,
+    "confidence": 1.0,
+    "speechEndMs": 3010
+  },
+  {
+    "text": " будут",
+    "startMs": 2970,
+    "endMs": 3290,
+    "timestampMs": 3130,
+    "confidence": 1.0,
+    "speechEndMs": 3330
+  },
+  {
+    "text": " стоить",
+    "startMs": 3290,
+    "endMs": 3770,
+    "timestampMs": 3530,
+    "confidence": 1.0,
+    "speechEndMs": 3650
+  },
+  {
+    "text": " в",
+    "startMs": 3770,
+    "endMs": 3890,
+    "timestampMs": 3830,
+    "confidence": 1.0,
+    "speechEndMs": 3930
+  },
+  {
+    "text": " три",
+    "startMs": 3890,
+    "endMs": 4130,
+    "timestampMs": 4010,
+    "confidence": 1.0,
+    "speechEndMs": 4130
+  },
+  {
+    "text": " раза",
+    "startMs": 4130,
+    "endMs": 4450,
+    "timestampMs": 4290,
+    "confidence": 1.0,
+    "speechEndMs": 4450
+  },
+  {
+    "text": " дороже",
+    "startMs": 4450,
+    "endMs": 4770,
+    "timestampMs": 4610,
+    "confidence": 1.0,
+    "speechEndMs": 4770
+  },
+  {
+    "text": " и",
+    "startMs": 4770,
+    "endMs": 4970,
+    "timestampMs": 4870,
+    "confidence": 1.0,
+    "speechEndMs": 4930
+  },
+  {
+    "text": " не",
+    "startMs": 4970,
+    "endMs": 5090,
+    "timestampMs": 5030,
+    "confidence": 1.0,
+    "speechEndMs": 5130
+  },
+  {
+    "text": " дождались",
+    "startMs": 5090,
+    "endMs": 5530,
+    "timestampMs": 5310,
+    "confidence": 1.0,
+    "speechEndMs": 5530
+  },
+  {
+    "text": " этого",
+    "startMs": 5530,
+    "endMs": 5690,
+    "timestampMs": 5610,
+    "confidence": 1.0,
+    "speechEndMs": 5770
+  },
+  {
+    "text": " момента,",
+    "startMs": 5690,
+    "endMs": 6130,
+    "timestampMs": 5910,
+    "confidence": 1.0,
+    "speechEndMs": 6050
+  },
+  {
+    "text": " к",
+    "startMs": 6130,
+    "endMs": 6210,
+    "timestampMs": 6170,
+    "confidence": 1.0,
+    "speechEndMs": 6290
+  },
+  {
+    "text": " сожалению,",
+    "startMs": 6210,
+    "endMs": 6650,
+    "timestampMs": 6430,
+    "confidence": 1.0,
+    "speechEndMs": 6650
+  },
+  {
+    "text": " вы",
+    "startMs": 6650,
+    "endMs": 6810,
+    "timestampMs": 6730,
+    "confidence": 1.0,
+    "speechEndMs": 6850
+  },
+  {
+    "text": " потеряли.",
+    "startMs": 6810,
+    "endMs": 8010,
+    "timestampMs": 7410,
+    "confidence": 1.0,
+    "speechEndMs": 7250
+  },
+  {
+    "text": " Но",
+    "startMs": 8010,
+    "endMs": 8170,
+    "timestampMs": 8090,
+    "confidence": 1.0,
+    "speechEndMs": 8250
+  },
+  {
+    "text": " такое",
+    "startMs": 8170,
+    "endMs": 8450,
+    "timestampMs": 8310,
+    "confidence": 1.0,
+    "speechEndMs": 8490
+  },
+  {
+    "text": " тоже",
+    "startMs": 8450,
+    "endMs": 8650,
+    "timestampMs": 8550,
+    "confidence": 1.0,
+    "speechEndMs": 8730
+  },
+  {
+    "text": " могло",
+    "startMs": 8650,
+    "endMs": 8930,
+    "timestampMs": 8790,
+    "confidence": 1.0,
+    "speechEndMs": 8930
+  },
+  {
+    "text": " случиться.",
+    "startMs": 8930,
+    "endMs": 9740,
+    "timestampMs": 9335,
+    "confidence": 1.0,
+    "speechEndMs": 9410
+  }
+]

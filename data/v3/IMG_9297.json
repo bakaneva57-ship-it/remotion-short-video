@@ -1,0 +1,242 @@
+[
+  {
+    "text": "Индивидуальность",
+    "startMs": 0,
+    "endMs": 640,
+    "timestampMs": 320,
+    "confidence": 1.0,
+    "speechEndMs": 720
+  },
+  {
+    "text": " автора",
+    "startMs": 640,
+    "endMs": 960,
+    "timestampMs": 800,
+    "confidence": 1.0,
+    "speechEndMs": 1000
+  },
+  {
+    "text": " зачастую",
+    "startMs": 960,
+    "endMs": 1320,
+    "timestampMs": 1140,
+    "confidence": 1.0,
+    "speechEndMs": 1400
+  },
+  {
+    "text": " выражается",
+    "startMs": 1320,
+    "endMs": 1720,
+    "timestampMs": 1520,
+    "confidence": 1.0,
+    "speechEndMs": 1800
+  },
+  {
+    "text": " в",
+    "startMs": 1720,
+    "endMs": 1800,
+    "timestampMs": 1760,
+    "confidence": 1.0,
+    "speechEndMs": 1880
+  },
+  {
+    "text": " инструментах,",
+    "startMs": 1800,
+    "endMs": 2360,
+    "timestampMs": 2080,
+    "confidence": 1.0,
+    "speechEndMs": 2400
+  },
+  {
+    "text": " которые",
+    "startMs": 2360,
+    "endMs": 2600,
+    "timestampMs": 2480,
+    "confidence": 1.0,
+    "speechEndMs": 2680
+  },
+  {
+    "text": " он",
+    "startMs": 2600,
+    "endMs": 2720,
+    "timestampMs": 2660,
+    "confidence": 1.0,
+    "speechEndMs": 2800
+  },
+  {
+    "text": " использует,",
+    "startMs": 2720,
+    "endMs": 3200,
+    "timestampMs": 2960,
+    "confidence": 1.0,
+    "speechEndMs": 3200
+  },
+  {
+    "text": " в",
+    "startMs": 3200,
+    "endMs": 3280,
+    "timestampMs": 3240,
+    "confidence": 1.0,
+    "speechEndMs": 3360
+  },
+  {
+    "text": " каком-то",
+    "startMs": 3280,
+    "endMs": 3920,
+    "timestampMs": 3600,
+    "confidence": 1.0,
+    "speechEndMs": 3720
+  },
+  {
+    "text": " почерке,",
+    "startMs": 3920,
+    "endMs": 4640,
+    "timestampMs": 4280,
+    "confidence": 1.0,
+    "speechEndMs": 4520
+  },
+  {
+    "text": " да,",
+    "startMs": 4640,
+    "endMs": 4880,
+    "timestampMs": 4760,
+    "confidence": 1.0,
+    "speechEndMs": 4800
+  },
+  {
+    "text": " маленьких",
+    "startMs": 4880,
+    "endMs": 5240,
+    "timestampMs": 5060,
+    "confidence": 1.0,
+    "speechEndMs": 5320
+  },
+  {
+    "text": " деталяках,",
+    "startMs": 5240,
+    "endMs": 5800,
+    "timestampMs": 5520,
+    "confidence": 1.0,
+    "speechEndMs": 5800
+  },
+  {
+    "text": " а-а,",
+    "startMs": 5800,
+    "endMs": 6120,
+    "timestampMs": 5960,
+    "confidence": 1.0,
+    "speechEndMs": 6080
+  },
+  {
+    "text": " в",
+    "startMs": 6120,
+    "endMs": 6240,
+    "timestampMs": 6180,
+    "confidence": 1.0,
+    "speechEndMs": 6280
+  },
+  {
+    "text": " том,",
+    "startMs": 6240,
+    "endMs": 6520,
+    "timestampMs": 6380,
+    "confidence": 1.0,
+    "speechEndMs": 6520
+  },
+  {
+    "text": " о",
+    "startMs": 6520,
+    "endMs": 6640,
+    "timestampMs": 6580,
+    "confidence": 1.0,
+    "speechEndMs": 6680
+  },
+  {
+    "text": " чём",
+    "startMs": 6640,
+    "endMs": 6840,
+    "timestampMs": 6740,
+    "confidence": 1.0,
+    "speechEndMs": 6920
+  },
+  {
+    "text": " он",
+    "startMs": 6840,
+    "endMs": 7000,
+    "timestampMs": 6920,
+    "confidence": 1.0,
+    "speechEndMs": 7040
+  },
+  {
+    "text": " говорит,",
+    "startMs": 7000,
+    "endMs": 7360,
+    "timestampMs": 7180,
+    "confidence": 1.0,
+    "speechEndMs": 7360
+  },
+  {
+    "text": " почему",
+    "startMs": 7360,
+    "endMs": 7640,
+    "timestampMs": 7500,
+    "confidence": 1.0,
+    "speechEndMs": 7680
+  },
+  {
+    "text": " и",
+    "startMs": 7640,
+    "endMs": 7760,
+    "timestampMs": 7700,
+    "confidence": 1.0,
+    "speechEndMs": 7800
+  },
+  {
+    "text": " как",
+    "startMs": 7760,
+    "endMs": 7920,
+    "timestampMs": 7840,
+    "confidence": 1.0,
+    "speechEndMs": 7920
+  },
+  {
+    "text": " это",
+    "startMs": 7920,
+    "endMs": 8040,
+    "timestampMs": 7980,
+    "confidence": 1.0,
+    "speechEndMs": 8080
+  },
+  {
+    "text": " укладывается",
+    "startMs": 8040,
+    "endMs": 8560,
+    "timestampMs": 8300,
+    "confidence": 1.0,
+    "speechEndMs": 8640
+  },
+  {
+    "text": " в",
+    "startMs": 8560,
+    "endMs": 8680,
+    "timestampMs": 8620,
+    "confidence": 1.0,
+    "speechEndMs": 8720
+  },
+  {
+    "text": " его",
+    "startMs": 8680,
+    "endMs": 8920,
+    "timestampMs": 8800,
+    "confidence": 1.0,
+    "speechEndMs": 8920
+  },
+  {
+    "text": " лор.",
+    "startMs": 8920,
+    "endMs": 9570,
+    "timestampMs": 9245,
+    "confidence": 1.0,
+    "speechEndMs": 9240
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "text": "И",
+    "startMs": 354,
+    "endMs": 514,
+    "timestampMs": 434,
+    "confidence": 1.0,
+    "speechEndMs": 514
+  },
+  {
+    "text": " их",
+    "startMs": 514,
+    "endMs": 674,
+    "timestampMs": 594,
+    "confidence": 1.0,
+    "speechEndMs": 754
+  },
+  {
+    "text": " сразу",
+    "startMs": 674,
+    "endMs": 1034,
+    "timestampMs": 854,
+    "confidence": 1.0,
+    "speechEndMs": 1034
+  },
+  {
+    "text": " берут",
+    "startMs": 1034,
+    "endMs": 1314,
+    "timestampMs": 1174,
+    "confidence": 1.0,
+    "speechEndMs": 1394
+  },
+  {
+    "text": " в",
+    "startMs": 1314,
+    "endMs": 1474,
+    "timestampMs": 1394,
+    "confidence": 1.0,
+    "speechEndMs": 1474
+  },
+  {
+    "text": " журналы",
+    "startMs": 1474,
+    "endMs": 2074,
+    "timestampMs": 1774,
+    "confidence": 1.0,
+    "speechEndMs": 2034
+  },
+  {
+    "text": " и",
+    "startMs": 2074,
+    "endMs": 2274,
+    "timestampMs": 2174,
+    "confidence": 1.0,
+    "speechEndMs": 2234
+  },
+  {
+    "text": " музеи",
+    "startMs": 2274,
+    "endMs": 2874,
+    "timestampMs": 2574,
+    "confidence": 1.0,
+    "speechEndMs": 2794
+  },
+  {
+    "text": " как",
+    "startMs": 2874,
+    "endMs": 3074,
+    "timestampMs": 2974,
+    "confidence": 1.0,
+    "speechEndMs": 3034
+  },
+  {
+    "text": " искусства",
+    "startMs": 3074,
+    "endMs": 3754,
+    "timestampMs": 3414,
+    "confidence": 1.0,
+    "speechEndMs": 3674
+  },
+  {
+    "text": " нового",
+    "startMs": 3754,
+    "endMs": 4114,
+    "timestampMs": 3934,
+    "confidence": 1.0,
+    "speechEndMs": 4154
+  },
+  {
+    "text": " времени.",
+    "startMs": 4114,
+    "endMs": 4924,
+    "timestampMs": 4519,
+    "confidence": 1.0,
+    "speechEndMs": 4594
+  }
+]

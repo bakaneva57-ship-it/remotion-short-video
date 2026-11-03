@@ -1,0 +1,90 @@
+[
+  {
+    "text": "И",
+    "startMs": 258,
+    "endMs": 498,
+    "timestampMs": 378,
+    "confidence": 1.0,
+    "speechEndMs": 418
+  },
+  {
+    "text": " честно,",
+    "startMs": 498,
+    "endMs": 698,
+    "timestampMs": 598,
+    "confidence": 1.0,
+    "speechEndMs": 778
+  },
+  {
+    "text": " с",
+    "startMs": 698,
+    "endMs": 818,
+    "timestampMs": 758,
+    "confidence": 1.0,
+    "speechEndMs": 858
+  },
+  {
+    "text": " некоторых",
+    "startMs": 818,
+    "endMs": 1178,
+    "timestampMs": 998,
+    "confidence": 1.0,
+    "speechEndMs": 1218
+  },
+  {
+    "text": " результатов",
+    "startMs": 1178,
+    "endMs": 1698,
+    "timestampMs": 1438,
+    "confidence": 1.0,
+    "speechEndMs": 1698
+  },
+  {
+    "text": " я",
+    "startMs": 1698,
+    "endMs": 1818,
+    "timestampMs": 1758,
+    "confidence": 1.0,
+    "speechEndMs": 1858
+  },
+  {
+    "text": " прям",
+    "startMs": 1818,
+    "endMs": 2018,
+    "timestampMs": 1918,
+    "confidence": 1.0,
+    "speechEndMs": 2098
+  },
+  {
+    "text": " очень",
+    "startMs": 2018,
+    "endMs": 2258,
+    "timestampMs": 2138,
+    "confidence": 1.0,
+    "speechEndMs": 2338
+  },
+  {
+    "text": " поугарала.",
+    "startMs": 2258,
+    "endMs": 3018,
+    "timestampMs": 2638,
+    "confidence": 1.0,
+    "speechEndMs": 2858
+  },
+  {
+    "text": " Смотрите",
+    "startMs": 3018,
+    "endMs": 3498,
+    "timestampMs": 3258,
+    "confidence": 1.0,
+    "speechEndMs": 3498
+  },
+  {
+    "text": " дальше.",
+    "startMs": 3498,
+    "endMs": 4388,
+    "timestampMs": 3943,
+    "confidence": 1.0,
+    "speechEndMs": 3858
+  }
+]

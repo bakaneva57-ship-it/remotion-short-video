@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Чем",
+    "startMs": 106,
+    "endMs": 466,
+    "timestampMs": 286,
+    "confidence": 1.0,
+    "speechEndMs": 466
+  },
+  {
+    "text": " больше",
+    "startMs": 466,
+    "endMs": 906,
+    "timestampMs": 686,
+    "confidence": 1.0,
+    "speechEndMs": 826
+  },
+  {
+    "text": " я",
+    "startMs": 906,
+    "endMs": 1066,
+    "timestampMs": 986,
+    "confidence": 1.0,
+    "speechEndMs": 1066
+  },
+  {
+    "text": " общаюсь",
+    "startMs": 1066,
+    "endMs": 1386,
+    "timestampMs": 1226,
+    "confidence": 1.0,
+    "speechEndMs": 1466
+  },
+  {
+    "text": " с",
+    "startMs": 1386,
+    "endMs": 1506,
+    "timestampMs": 1446,
+    "confidence": 1.0,
+    "speechEndMs": 1546
+  },
+  {
+    "text": " клодом.",
+    "startMs": 1506,
+    "endMs": 2242,
+    "timestampMs": 1874,
+    "confidence": 1.0,
+    "speechEndMs": 2026
+  },
+  {
+    "text": " Тем",
+    "startMs": 2242,
+    "endMs": 2642,
+    "timestampMs": 2442,
+    "confidence": 1.0,
+    "speechEndMs": 2602
+  },
+  {
+    "text": " меньше",
+    "startMs": 2642,
+    "endMs": 3162,
+    "timestampMs": 2902,
+    "confidence": 1.0,
+    "speechEndMs": 3082
+  },
+  {
+    "text": " я",
+    "startMs": 3162,
+    "endMs": 3282,
+    "timestampMs": 3222,
+    "confidence": 1.0,
+    "speechEndMs": 3322
+  },
+  {
+    "text": " начинаю",
+    "startMs": 3282,
+    "endMs": 3762,
+    "timestampMs": 3522,
+    "confidence": 1.0,
+    "speechEndMs": 3762
+  },
+  {
+    "text": " понимать",
+    "startMs": 3762,
+    "endMs": 4282,
+    "timestampMs": 4022,
+    "confidence": 1.0,
+    "speechEndMs": 4242
+  },
+  {
+    "text": " людей.",
+    "startMs": 4282,
+    "endMs": 5012,
+    "timestampMs": 4647,
+    "confidence": 1.0,
+    "speechEndMs": 4682
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "text": "И",
+    "startMs": 482,
+    "endMs": 682,
+    "timestampMs": 582,
+    "confidence": 1.0,
+    "speechEndMs": 642
+  },
+  {
+    "text": " вот",
+    "startMs": 682,
+    "endMs": 882,
+    "timestampMs": 782,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " что",
+    "startMs": 882,
+    "endMs": 1042,
+    "timestampMs": 962,
+    "confidence": 1.0,
+    "speechEndMs": 1042
+  },
+  {
+    "text": " я",
+    "startMs": 1042,
+    "endMs": 1122,
+    "timestampMs": 1082,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " поняла",
+    "startMs": 1122,
+    "endMs": 1402,
+    "timestampMs": 1262,
+    "confidence": 1.0,
+    "speechEndMs": 1442
+  },
+  {
+    "text": " из",
+    "startMs": 1402,
+    "endMs": 1682,
+    "timestampMs": 1542,
+    "confidence": 1.0,
+    "speechEndMs": 1642
+  },
+  {
+    "text": " этого",
+    "startMs": 1682,
+    "endMs": 1842,
+    "timestampMs": 1762,
+    "confidence": 1.0,
+    "speechEndMs": 1882
+  },
+  {
+    "text": " эксперимента.",
+    "startMs": 1842,
+    "endMs": 2972,
+    "timestampMs": 2407,
+    "confidence": 1.0,
+    "speechEndMs": 2562
+  }
+]

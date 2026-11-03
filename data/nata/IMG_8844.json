@@ -1,0 +1,130 @@
+[
+  {
+    "text": "Почему",
+    "startMs": 674,
+    "endMs": 994,
+    "timestampMs": 834,
+    "confidence": 1.0,
+    "speechEndMs": 1034
+  },
+  {
+    "text": " это",
+    "startMs": 994,
+    "endMs": 1114,
+    "timestampMs": 1054,
+    "confidence": 1.0,
+    "speechEndMs": 1154
+  },
+  {
+    "text": " сработало?",
+    "startMs": 1114,
+    "endMs": 1634,
+    "timestampMs": 1374,
+    "confidence": 1.0,
+    "speechEndMs": 1554
+  },
+  {
+    "text": " Потому",
+    "startMs": 1634,
+    "endMs": 1834,
+    "timestampMs": 1734,
+    "confidence": 1.0,
+    "speechEndMs": 1914
+  },
+  {
+    "text": " что",
+    "startMs": 1834,
+    "endMs": 1954,
+    "timestampMs": 1894,
+    "confidence": 1.0,
+    "speechEndMs": 1994
+  },
+  {
+    "text": " по",
+    "startMs": 1954,
+    "endMs": 2074,
+    "timestampMs": 2014,
+    "confidence": 1.0,
+    "speechEndMs": 2114
+  },
+  {
+    "text": " сравнению",
+    "startMs": 2074,
+    "endMs": 2474,
+    "timestampMs": 2274,
+    "confidence": 1.0,
+    "speechEndMs": 2554
+  },
+  {
+    "text": " с",
+    "startMs": 2474,
+    "endMs": 2594,
+    "timestampMs": 2534,
+    "confidence": 1.0,
+    "speechEndMs": 2634
+  },
+  {
+    "text": " конкурентами,",
+    "startMs": 2594,
+    "endMs": 3234,
+    "timestampMs": 2914,
+    "confidence": 1.0,
+    "speechEndMs": 3234
+  },
+  {
+    "text": " которые",
+    "startMs": 3234,
+    "endMs": 3514,
+    "timestampMs": 3374,
+    "confidence": 1.0,
+    "speechEndMs": 3554
+  },
+  {
+    "text": " делают",
+    "startMs": 3514,
+    "endMs": 3794,
+    "timestampMs": 3654,
+    "confidence": 1.0,
+    "speechEndMs": 3874
+  },
+  {
+    "text": " идеальных",
+    "startMs": 3794,
+    "endMs": 4274,
+    "timestampMs": 4034,
+    "confidence": 1.0,
+    "speechEndMs": 4314
+  },
+  {
+    "text": " классных",
+    "startMs": 4274,
+    "endMs": 4714,
+    "timestampMs": 4494,
+    "confidence": 1.0,
+    "speechEndMs": 4754
+  },
+  {
+    "text": " аватаров,",
+    "startMs": 4714,
+    "endMs": 5594,
+    "timestampMs": 5154,
+    "confidence": 1.0,
+    "speechEndMs": 5274
+  },
+  {
+    "text": " этот",
+    "startMs": 5594,
+    "endMs": 5954,
+    "timestampMs": 5774,
+    "confidence": 1.0,
+    "speechEndMs": 5834
+  },
+  {
+    "text": " абсурдный",
+    "startMs": 5954,
+    "endMs": 6804,
+    "timestampMs": 6379,
+    "confidence": 1.0,
+    "speechEndMs": 6714
+  }
+]

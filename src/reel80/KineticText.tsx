@@ -8,8 +8,9 @@ import {
 } from "remotion";
 import { Phrase, PhraseWord } from "./phrases";
 
-const CREAM = "#f6ead7";
-const CREAM_BRIGHT = "#fffaf0";
+// Цвет можно переопределить CSS-переменными родителя (--r80-text, --r80-text-active, --r80-glow)
+const CREAM = "var(--r80-text, #f6ead7)";
+const CREAM_BRIGHT = "var(--r80-text-active, #fffaf0)";
 // Положение блока текста: над зоной вставок, под лицом, внутри безопасной зоны Instagram (до y 1248)
 const TEXT_TOP = 940;
 const JITTER = [0, -9, 6, -4] as const;
@@ -38,7 +39,7 @@ const Word: React.FC<{
         transform: `translateY(${(1 - appear) * 34 + (big ? JITTER[index % JITTER.length] : 0)}px) scale(${0.94 + 0.06 * appear})`,
         filter: `blur(${(1 - appear) * 10}px)`,
         color: active ? CREAM_BRIGHT : CREAM,
-        textShadow: `0 0 ${active ? 26 : 18}px rgba(255, 214, 160, ${glow}), 0 2px 14px rgba(0, 0, 0, 0.55)`,
+        textShadow: `0 0 ${active ? 26 : 18}px rgba(var(--r80-glow, 255, 214, 160), ${glow}), 0 2px 14px rgba(0, 0, 0, 0.55)`,
       }}
     >
       {word.text}

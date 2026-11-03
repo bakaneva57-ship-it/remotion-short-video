@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Особенно",
+    "startMs": 162,
+    "endMs": 642,
+    "timestampMs": 402,
+    "confidence": 1.0,
+    "speechEndMs": 722
+  },
+  {
+    "text": " в",
+    "startMs": 642,
+    "endMs": 762,
+    "timestampMs": 702,
+    "confidence": 1.0,
+    "speechEndMs": 802
+  },
+  {
+    "text": " узких",
+    "startMs": 762,
+    "endMs": 1082,
+    "timestampMs": 922,
+    "confidence": 1.0,
+    "speechEndMs": 1122
+  },
+  {
+    "text": " нишах",
+    "startMs": 1082,
+    "endMs": 1442,
+    "timestampMs": 1262,
+    "confidence": 1.0,
+    "speechEndMs": 1482
+  },
+  {
+    "text": " или",
+    "startMs": 1442,
+    "endMs": 1602,
+    "timestampMs": 1522,
+    "confidence": 1.0,
+    "speechEndMs": 1682
+  },
+  {
+    "text": " в",
+    "startMs": 1602,
+    "endMs": 1722,
+    "timestampMs": 1662,
+    "confidence": 1.0,
+    "speechEndMs": 1762
+  },
+  {
+    "text": " нишах",
+    "startMs": 1722,
+    "endMs": 2162,
+    "timestampMs": 1942,
+    "confidence": 1.0,
+    "speechEndMs": 2202
+  },
+  {
+    "text": " с",
+    "startMs": 2162,
+    "endMs": 2242,
+    "timestampMs": 2202,
+    "confidence": 1.0,
+    "speechEndMs": 2322
+  },
+  {
+    "text": " какими-то",
+    "startMs": 2242,
+    "endMs": 2842,
+    "timestampMs": 2542,
+    "confidence": 1.0,
+    "speechEndMs": 2722
+  },
+  {
+    "text": " очень",
+    "startMs": 2842,
+    "endMs": 3442,
+    "timestampMs": 3142,
+    "confidence": 1.0,
+    "speechEndMs": 3202
+  },
+  {
+    "text": " маленькими",
+    "startMs": 3442,
+    "endMs": 3962,
+    "timestampMs": 3702,
+    "confidence": 1.0,
+    "speechEndMs": 4002
+  },
+  {
+    "text": " целевыми",
+    "startMs": 3962,
+    "endMs": 4402,
+    "timestampMs": 4182,
+    "confidence": 1.0,
+    "speechEndMs": 4442
+  },
+  {
+    "text": " запросами.",
+    "startMs": 4402,
+    "endMs": 5292,
+    "timestampMs": 4847,
+    "confidence": 1.0,
+    "speechEndMs": 4962
+  }
+]

@@ -25,3 +25,16 @@ public/assets/music/*.mp3
 
 # Личная библиотека вставок (чаты, фото, видео): не в git
 public/assets/library/
+docs/research/graphify/src/
+
+# Тяжёлое и личное (аудит 2026-11-03): медиа, рабочие папки, бинарники, venv
+work/
+tools/bin/
+*.wav
+*.MOV
+*.mov
+*.m4a
+docs/projects/*/transcript-*.jsonl
+models/*.onnx
+public/**/*.mp3
+public/brand/rubric/*.png

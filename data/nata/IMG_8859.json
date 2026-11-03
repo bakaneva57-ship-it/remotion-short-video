@@ -1,0 +1,82 @@
+[
+  {
+    "text": "Кто-то",
+    "startMs": 322,
+    "endMs": 762,
+    "timestampMs": 542,
+    "confidence": 1.0,
+    "speechEndMs": 762
+  },
+  {
+    "text": " столько",
+    "startMs": 762,
+    "endMs": 1042,
+    "timestampMs": 902,
+    "confidence": 1.0,
+    "speechEndMs": 1082
+  },
+  {
+    "text": " не",
+    "startMs": 1042,
+    "endMs": 1122,
+    "timestampMs": 1082,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " набирает",
+    "startMs": 1122,
+    "endMs": 1522,
+    "timestampMs": 1322,
+    "confidence": 1.0,
+    "speechEndMs": 1562
+  },
+  {
+    "text": " и",
+    "startMs": 1522,
+    "endMs": 1682,
+    "timestampMs": 1602,
+    "confidence": 1.0,
+    "speechEndMs": 1682
+  },
+  {
+    "text": " за",
+    "startMs": 1682,
+    "endMs": 1842,
+    "timestampMs": 1762,
+    "confidence": 1.0,
+    "speechEndMs": 1842
+  },
+  {
+    "text": " 5—10",
+    "startMs": 1842,
+    "endMs": 2562,
+    "timestampMs": 2202,
+    "confidence": 1.0,
+    "speechEndMs": 2482
+  },
+  {
+    "text": " лет",
+    "startMs": 2562,
+    "endMs": 2722,
+    "timestampMs": 2642,
+    "confidence": 1.0,
+    "speechEndMs": 2762
+  },
+  {
+    "text": " ведения",
+    "startMs": 2722,
+    "endMs": 3122,
+    "timestampMs": 2922,
+    "confidence": 1.0,
+    "speechEndMs": 3162
+  },
+  {
+    "text": " блога.",
+    "startMs": 3122,
+    "endMs": 3972,
+    "timestampMs": 3547,
+    "confidence": 1.0,
+    "speechEndMs": 3522
+  }
+]

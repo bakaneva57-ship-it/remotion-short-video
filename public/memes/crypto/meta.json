@@ -1,0 +1,68 @@
+{
+ "01_chill": {
+  "w": 498,
+  "h": 398,
+  "dur": 3.87,
+  "static": false
+ },
+ "02_cheers": {
+  "w": 320,
+  "h": 320,
+  "dur": 2.13,
+  "static": false
+ },
+ "03_quad": {
+  "w": 320,
+  "h": 296,
+  "dur": 1.7,
+  "static": false
+ },
+ "04_moto": {
+  "w": 320,
+  "h": 180,
+  "dur": 1.9,
+  "static": false
+ },
+ "05_travel": {
+  "w": 498,
+  "h": 274,
+  "dur": 0.9,
+  "static": false
+ },
+ "06_rollsafe": {
+  "w": 320,
+  "h": 208,
+  "dur": 2.4,
+  "static": false
+ },
+ "07_galaxy": {
+  "w": 320,
+  "h": 180,
+  "dur": 12.1,
+  "static": false
+ },
+ "08_stonks": {
+  "w": 640,
+  "h": 480,
+  "dur": 1.08,
+  "static": false
+ },
+ "09_success": {
+  "w": 498,
+  "h": 498,
+  "dur": 2.0,
+  "static": false
+ },
+ "10_harold": {
+  "w": 300,
+  "h": 374,
+  "dur": 4.0,
+  "static": true
+ },
+ "11_tbc": {
+  "w": 320,
+  "h": 178,
+  "dur": 9.0,
+  "static": false
+ }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "text": "Потом",
+    "startMs": 226,
+    "endMs": 586,
+    "timestampMs": 406,
+    "confidence": 1.0,
+    "speechEndMs": 666
+  },
+  {
+    "text": " подключила",
+    "startMs": 586,
+    "endMs": 1146,
+    "timestampMs": 866,
+    "confidence": 1.0,
+    "speechEndMs": 1146
+  },
+  {
+    "text": " к",
+    "startMs": 1146,
+    "endMs": 1266,
+    "timestampMs": 1206,
+    "confidence": 1.0,
+    "speechEndMs": 1306
+  },
+  {
+    "text": " лоod-коду",
+    "startMs": 1266,
+    "endMs": 1826,
+    "timestampMs": 1546,
+    "confidence": 1.0,
+    "speechEndMs": 1786
+  },
+  {
+    "text": " Magnetic,",
+    "startMs": 1826,
+    "endMs": 2506,
+    "timestampMs": 2166,
+    "confidence": 1.0,
+    "speechEndMs": 2466
+  },
+  {
+    "text": " через",
+    "startMs": 2506,
+    "endMs": 2746,
+    "timestampMs": 2626,
+    "confidence": 1.0,
+    "speechEndMs": 2826
+  },
+  {
+    "text": " который",
+    "startMs": 2746,
+    "endMs": 3066,
+    "timestampMs": 2906,
+    "confidence": 1.0,
+    "speechEndMs": 3106
+  },
+  {
+    "text": " он",
+    "startMs": 3066,
+    "endMs": 3266,
+    "timestampMs": 3166,
+    "confidence": 1.0,
+    "speechEndMs": 3306
+  },
+  {
+    "text": " создал",
+    "startMs": 3266,
+    "endMs": 3706,
+    "timestampMs": 3486,
+    "confidence": 1.0,
+    "speechEndMs": 3706
+  },
+  {
+    "text": " карточки",
+    "startMs": 3706,
+    "endMs": 4226,
+    "timestampMs": 3966,
+    "confidence": 1.0,
+    "speechEndMs": 4226
+  },
+  {
+    "text": " персонажей.",
+    "startMs": 4226,
+    "endMs": 5196,
+    "timestampMs": 4711,
+    "confidence": 1.0,
+    "speechEndMs": 4946
+  }
+]

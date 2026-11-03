@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Короче,",
+    "startMs": 674,
+    "endMs": 1114,
+    "timestampMs": 894,
+    "confidence": 1.0,
+    "speechEndMs": 1114
+  },
+  {
+    "text": " аклот.",
+    "startMs": 1114,
+    "endMs": 1826,
+    "timestampMs": 1470,
+    "confidence": 1.0,
+    "speechEndMs": 1674
+  },
+  {
+    "text": " Кот.",
+    "startMs": 1826,
+    "endMs": 2410,
+    "timestampMs": 2118,
+    "confidence": 1.0,
+    "speechEndMs": 2226
+  },
+  {
+    "text": " Я",
+    "startMs": 2410,
+    "endMs": 2650,
+    "timestampMs": 2530,
+    "confidence": 1.0,
+    "speechEndMs": 2570
+  },
+  {
+    "text": " загрузила",
+    "startMs": 2650,
+    "endMs": 3330,
+    "timestampMs": 2990,
+    "confidence": 1.0,
+    "speechEndMs": 3250
+  },
+  {
+    "text": " ему",
+    "startMs": 3330,
+    "endMs": 3690,
+    "timestampMs": 3510,
+    "confidence": 1.0,
+    "speechEndMs": 3610
+  },
+  {
+    "text": " примеры",
+    "startMs": 3690,
+    "endMs": 4210,
+    "timestampMs": 3950,
+    "confidence": 1.0,
+    "speechEndMs": 4130
+  },
+  {
+    "text": " референсы",
+    "startMs": 4210,
+    "endMs": 4890,
+    "timestampMs": 4550,
+    "confidence": 1.0,
+    "speechEndMs": 4890
+  },
+  {
+    "text": " работ",
+    "startMs": 4890,
+    "endMs": 5250,
+    "timestampMs": 5070,
+    "confidence": 1.0,
+    "speechEndMs": 5250
+  },
+  {
+    "text": " наших",
+    "startMs": 5250,
+    "endMs": 5570,
+    "timestampMs": 5410,
+    "confidence": 1.0,
+    "speechEndMs": 5610
+  },
+  {
+    "text": " монтажёров",
+    "startMs": 5570,
+    "endMs": 6210,
+    "timestampMs": 5890,
+    "confidence": 1.0,
+    "speechEndMs": 6250
+  },
+  {
+    "text": " в",
+    "startMs": 6210,
+    "endMs": 6330,
+    "timestampMs": 6270,
+    "confidence": 1.0,
+    "speechEndMs": 6370
+  },
+  {
+    "text": " отдельную",
+    "startMs": 6330,
+    "endMs": 6850,
+    "timestampMs": 6590,
+    "confidence": 1.0,
+    "speechEndMs": 6850
+  },
+  {
+    "text": " папку.",
+    "startMs": 6850,
+    "endMs": 7620,
+    "timestampMs": 7235,
+    "confidence": 1.0,
+    "speechEndMs": 7250
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Постепенно",
+    "startMs": 66,
+    "endMs": 826,
+    "timestampMs": 446,
+    "confidence": 1.0,
+    "speechEndMs": 826
+  },
+  {
+    "text": " все",
+    "startMs": 826,
+    "endMs": 1106,
+    "timestampMs": 966,
+    "confidence": 1.0,
+    "speechEndMs": 1106
+  },
+  {
+    "text": " сайты",
+    "startMs": 1106,
+    "endMs": 1506,
+    "timestampMs": 1306,
+    "confidence": 1.0,
+    "speechEndMs": 1506
+  },
+  {
+    "text": " в",
+    "startMs": 1506,
+    "endMs": 1626,
+    "timestampMs": 1566,
+    "confidence": 1.0,
+    "speechEndMs": 1666
+  },
+  {
+    "text": " интернете.",
+    "startMs": 1626,
+    "endMs": 2730,
+    "timestampMs": 2178,
+    "confidence": 1.0,
+    "speechEndMs": 2146
+  },
+  {
+    "text": " становятся",
+    "startMs": 2730,
+    "endMs": 3290,
+    "timestampMs": 3010,
+    "confidence": 1.0,
+    "speechEndMs": 3290
+  },
+  {
+    "text": " твоими",
+    "startMs": 3290,
+    "endMs": 3900,
+    "timestampMs": 3595,
+    "confidence": 1.0,
+    "speechEndMs": 3810
+  }
+]

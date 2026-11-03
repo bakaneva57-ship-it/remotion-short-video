@@ -1,0 +1,306 @@
+[
+  {
+    "text": "Важное",
+    "startMs": 258,
+    "endMs": 698,
+    "timestampMs": 478,
+    "confidence": 1.0,
+    "speechEndMs": 778
+  },
+  {
+    "text": " замечание.",
+    "startMs": 698,
+    "endMs": 1218,
+    "timestampMs": 958,
+    "confidence": 1.0,
+    "speechEndMs": 1178
+  },
+  {
+    "text": " я",
+    "startMs": 1218,
+    "endMs": 1338,
+    "timestampMs": 1278,
+    "confidence": 1.0,
+    "speechEndMs": 1378
+  },
+  {
+    "text": " ленивая,",
+    "startMs": 1338,
+    "endMs": 1778,
+    "timestampMs": 1558,
+    "confidence": 1.0,
+    "speechEndMs": 1818
+  },
+  {
+    "text": " поэтому",
+    "startMs": 1778,
+    "endMs": 2138,
+    "timestampMs": 1958,
+    "confidence": 1.0,
+    "speechEndMs": 2138
+  },
+  {
+    "text": " я",
+    "startMs": 2138,
+    "endMs": 2218,
+    "timestampMs": 2178,
+    "confidence": 1.0,
+    "speechEndMs": 2298
+  },
+  {
+    "text": " не",
+    "startMs": 2218,
+    "endMs": 2338,
+    "timestampMs": 2278,
+    "confidence": 1.0,
+    "speechEndMs": 2378
+  },
+  {
+    "text": " кидала",
+    "startMs": 2338,
+    "endMs": 2658,
+    "timestampMs": 2498,
+    "confidence": 1.0,
+    "speechEndMs": 2698
+  },
+  {
+    "text": " ему",
+    "startMs": 2658,
+    "endMs": 2898,
+    "timestampMs": 2778,
+    "confidence": 1.0,
+    "speechEndMs": 2898
+  },
+  {
+    "text": " мемы",
+    "startMs": 2898,
+    "endMs": 3218,
+    "timestampMs": 3058,
+    "confidence": 1.0,
+    "speechEndMs": 3258
+  },
+  {
+    "text": " самостоятельно,",
+    "startMs": 3218,
+    "endMs": 3858,
+    "timestampMs": 3538,
+    "confidence": 1.0,
+    "speechEndMs": 3858
+  },
+  {
+    "text": " не",
+    "startMs": 3858,
+    "endMs": 3978,
+    "timestampMs": 3918,
+    "confidence": 1.0,
+    "speechEndMs": 4018
+  },
+  {
+    "text": " создавала",
+    "startMs": 3978,
+    "endMs": 4418,
+    "timestampMs": 4198,
+    "confidence": 1.0,
+    "speechEndMs": 4418
+  },
+  {
+    "text": " никакие",
+    "startMs": 4418,
+    "endMs": 4818,
+    "timestampMs": 4618,
+    "confidence": 1.0,
+    "speechEndMs": 4818
+  },
+  {
+    "text": " папки.",
+    "startMs": 4818,
+    "endMs": 5498,
+    "timestampMs": 5158,
+    "confidence": 1.0,
+    "speechEndMs": 5218
+  },
+  {
+    "text": " Я",
+    "startMs": 5498,
+    "endMs": 5658,
+    "timestampMs": 5578,
+    "confidence": 1.0,
+    "speechEndMs": 5658
+  },
+  {
+    "text": " дала",
+    "startMs": 5658,
+    "endMs": 5938,
+    "timestampMs": 5798,
+    "confidence": 1.0,
+    "speechEndMs": 5938
+  },
+  {
+    "text": " ему",
+    "startMs": 5938,
+    "endMs": 6258,
+    "timestampMs": 6098,
+    "confidence": 1.0,
+    "speechEndMs": 6178
+  },
+  {
+    "text": " свободный",
+    "startMs": 6258,
+    "endMs": 6858,
+    "timestampMs": 6558,
+    "confidence": 1.0,
+    "speechEndMs": 6898
+  },
+  {
+    "text": " доступ",
+    "startMs": 6858,
+    "endMs": 7218,
+    "timestampMs": 7038,
+    "confidence": 1.0,
+    "speechEndMs": 7258
+  },
+  {
+    "text": " в",
+    "startMs": 7218,
+    "endMs": 7338,
+    "timestampMs": 7278,
+    "confidence": 1.0,
+    "speechEndMs": 7378
+  },
+  {
+    "text": " интернет",
+    "startMs": 7338,
+    "endMs": 8018,
+    "timestampMs": 7678,
+    "confidence": 1.0,
+    "speechEndMs": 7858
+  },
+  {
+    "text": " и",
+    "startMs": 8018,
+    "endMs": 8418,
+    "timestampMs": 8218,
+    "confidence": 1.0,
+    "speechEndMs": 8178
+  },
+  {
+    "text": " свои",
+    "startMs": 8418,
+    "endMs": 8778,
+    "timestampMs": 8598,
+    "confidence": 1.0,
+    "speechEndMs": 8778
+  },
+  {
+    "text": " ТЗ.",
+    "startMs": 8778,
+    "endMs": 9666,
+    "timestampMs": 9222,
+    "confidence": 1.0,
+    "speechEndMs": 9138
+  },
+  {
+    "text": " По",
+    "startMs": 9666,
+    "endMs": 9906,
+    "timestampMs": 9786,
+    "confidence": 1.0,
+    "speechEndMs": 9826
+  },
+  {
+    "text": " подбору",
+    "startMs": 9906,
+    "endMs": 10586,
+    "timestampMs": 10246,
+    "confidence": 1.0,
+    "speechEndMs": 10386
+  },
+  {
+    "text": " мемов.",
+    "startMs": 10586,
+    "endMs": 10986,
+    "timestampMs": 10786,
+    "confidence": 1.0,
+    "speechEndMs": 10986
+  },
+  {
+    "text": " То",
+    "startMs": 10986,
+    "endMs": 11146,
+    "timestampMs": 11066,
+    "confidence": 1.0,
+    "speechEndMs": 11186
+  },
+  {
+    "text": " есть",
+    "startMs": 11146,
+    "endMs": 11386,
+    "timestampMs": 11266,
+    "confidence": 1.0,
+    "speechEndMs": 11306
+  },
+  {
+    "text": " как",
+    "startMs": 11386,
+    "endMs": 11586,
+    "timestampMs": 11486,
+    "confidence": 1.0,
+    "speechEndMs": 11546
+  },
+  {
+    "text": " он",
+    "startMs": 11586,
+    "endMs": 11706,
+    "timestampMs": 11646,
+    "confidence": 1.0,
+    "speechEndMs": 11786
+  },
+  {
+    "text": " должен,",
+    "startMs": 11706,
+    "endMs": 12066,
+    "timestampMs": 11886,
+    "confidence": 1.0,
+    "speechEndMs": 12026
+  },
+  {
+    "text": " чем",
+    "startMs": 12066,
+    "endMs": 12306,
+    "timestampMs": 12186,
+    "confidence": 1.0,
+    "speechEndMs": 12346
+  },
+  {
+    "text": " руководствоваться?",
+    "startMs": 12306,
+    "endMs": 13674,
+    "timestampMs": 12990,
+    "confidence": 1.0,
+    "speechEndMs": 13026
+  },
+  {
+    "text": " Чем",
+    "startMs": 13674,
+    "endMs": 14074,
+    "timestampMs": 13874,
+    "confidence": 1.0,
+    "speechEndMs": 14114
+  },
+  {
+    "text": " не",
+    "startMs": 14074,
+    "endMs": 14234,
+    "timestampMs": 14154,
+    "confidence": 1.0,
+    "speechEndMs": 14234
+  },
+  {
+    "text": " руководствоваться?",
+    "startMs": 14234,
+    "endMs": 15484,
+    "timestampMs": 14859,
+    "confidence": 1.0,
+    "speechEndMs": 14954
+  }
+]

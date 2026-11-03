@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Нхватка",
+    "startMs": 42,
+    "endMs": 442,
+    "timestampMs": 242,
+    "confidence": 1.0,
+    "speechEndMs": 482
+  },
+  {
+    "text": " реально",
+    "startMs": 442,
+    "endMs": 722,
+    "timestampMs": 582,
+    "confidence": 1.0,
+    "speechEndMs": 762
+  },
+  {
+    "text": " классных",
+    "startMs": 722,
+    "endMs": 1162,
+    "timestampMs": 942,
+    "confidence": 1.0,
+    "speechEndMs": 1162
+  },
+  {
+    "text": " качественных",
+    "startMs": 1162,
+    "endMs": 1522,
+    "timestampMs": 1342,
+    "confidence": 1.0,
+    "speechEndMs": 1602
+  },
+  {
+    "text": " специалистов.",
+    "startMs": 1522,
+    "endMs": 2412,
+    "timestampMs": 1967,
+    "confidence": 1.0,
+    "speechEndMs": 2122
+  }
+]

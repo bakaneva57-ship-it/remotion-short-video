@@ -1,0 +1,90 @@
+[
+  {
+    "text": "Что",
+    "startMs": 298,
+    "endMs": 578,
+    "timestampMs": 438,
+    "confidence": 1.0,
+    "speechEndMs": 538
+  },
+  {
+    "text": " если",
+    "startMs": 578,
+    "endMs": 818,
+    "timestampMs": 698,
+    "confidence": 1.0,
+    "speechEndMs": 858
+  },
+  {
+    "text": " однажды",
+    "startMs": 818,
+    "endMs": 1378,
+    "timestampMs": 1098,
+    "confidence": 1.0,
+    "speechEndMs": 1338
+  },
+  {
+    "text": " утром",
+    "startMs": 1378,
+    "endMs": 1778,
+    "timestampMs": 1578,
+    "confidence": 1.0,
+    "speechEndMs": 1778
+  },
+  {
+    "text": " ты",
+    "startMs": 1778,
+    "endMs": 1978,
+    "timestampMs": 1878,
+    "confidence": 1.0,
+    "speechEndMs": 1938
+  },
+  {
+    "text": " проснёшься",
+    "startMs": 1978,
+    "endMs": 2618,
+    "timestampMs": 2298,
+    "confidence": 1.0,
+    "speechEndMs": 2618
+  },
+  {
+    "text": " с",
+    "startMs": 2618,
+    "endMs": 2778,
+    "timestampMs": 2698,
+    "confidence": 1.0,
+    "speechEndMs": 2778
+  },
+  {
+    "text": " неудержимой",
+    "startMs": 2778,
+    "endMs": 3658,
+    "timestampMs": 3218,
+    "confidence": 1.0,
+    "speechEndMs": 3698
+  },
+  {
+    "text": " тягой",
+    "startMs": 3658,
+    "endMs": 4018,
+    "timestampMs": 3838,
+    "confidence": 1.0,
+    "speechEndMs": 4058
+  },
+  {
+    "text": " к",
+    "startMs": 4018,
+    "endMs": 4098,
+    "timestampMs": 4058,
+    "confidence": 1.0,
+    "speechEndMs": 4178
+  },
+  {
+    "text": " вейп-кодингу?",
+    "startMs": 4098,
+    "endMs": 5268,
+    "timestampMs": 4683,
+    "confidence": 1.0,
+    "speechEndMs": 5018
+  }
+]

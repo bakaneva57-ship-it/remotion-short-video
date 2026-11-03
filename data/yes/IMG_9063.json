@@ -1,0 +1,242 @@
+[
+  {
+    "text": "Потому",
+    "startMs": 0,
+    "endMs": 320,
+    "timestampMs": 160,
+    "confidence": 1.0,
+    "speechEndMs": 440
+  },
+  {
+    "text": " что",
+    "startMs": 320,
+    "endMs": 440,
+    "timestampMs": 380,
+    "confidence": 1.0,
+    "speechEndMs": 480
+  },
+  {
+    "text": " это",
+    "startMs": 440,
+    "endMs": 560,
+    "timestampMs": 500,
+    "confidence": 1.0,
+    "speechEndMs": 600
+  },
+  {
+    "text": " объективная",
+    "startMs": 560,
+    "endMs": 1040,
+    "timestampMs": 800,
+    "confidence": 1.0,
+    "speechEndMs": 1080
+  },
+  {
+    "text": " технология,",
+    "startMs": 1040,
+    "endMs": 1520,
+    "timestampMs": 1280,
+    "confidence": 1.0,
+    "speechEndMs": 1600
+  },
+  {
+    "text": " которая",
+    "startMs": 1520,
+    "endMs": 1800,
+    "timestampMs": 1660,
+    "confidence": 1.0,
+    "speechEndMs": 1880
+  },
+  {
+    "text": " изменит",
+    "startMs": 1800,
+    "endMs": 2320,
+    "timestampMs": 2060,
+    "confidence": 1.0,
+    "speechEndMs": 2320
+  },
+  {
+    "text": " всё,",
+    "startMs": 2320,
+    "endMs": 2760,
+    "timestampMs": 2540,
+    "confidence": 1.0,
+    "speechEndMs": 2560
+  },
+  {
+    "text": " и",
+    "startMs": 2760,
+    "endMs": 3000,
+    "timestampMs": 2880,
+    "confidence": 1.0,
+    "speechEndMs": 2920
+  },
+  {
+    "text": " об",
+    "startMs": 3000,
+    "endMs": 3120,
+    "timestampMs": 3060,
+    "confidence": 1.0,
+    "speechEndMs": 3160
+  },
+  {
+    "text": " этом",
+    "startMs": 3120,
+    "endMs": 3320,
+    "timestampMs": 3220,
+    "confidence": 1.0,
+    "speechEndMs": 3360
+  },
+  {
+    "text": " говорят",
+    "startMs": 3320,
+    "endMs": 3800,
+    "timestampMs": 3560,
+    "confidence": 1.0,
+    "speechEndMs": 3760
+  },
+  {
+    "text": " все,",
+    "startMs": 3800,
+    "endMs": 4520,
+    "timestampMs": 4160,
+    "confidence": 1.0,
+    "speechEndMs": 4080
+  },
+  {
+    "text": " и",
+    "startMs": 4520,
+    "endMs": 5040,
+    "timestampMs": 4780,
+    "confidence": 1.0,
+    "speechEndMs": 4680
+  },
+  {
+    "text": " мы",
+    "startMs": 5040,
+    "endMs": 5240,
+    "timestampMs": 5140,
+    "confidence": 1.0,
+    "speechEndMs": 5240
+  },
+  {
+    "text": " не",
+    "startMs": 5240,
+    "endMs": 5320,
+    "timestampMs": 5280,
+    "confidence": 1.0,
+    "speechEndMs": 5400
+  },
+  {
+    "text": " можем",
+    "startMs": 5320,
+    "endMs": 5680,
+    "timestampMs": 5500,
+    "confidence": 1.0,
+    "speechEndMs": 5680
+  },
+  {
+    "text": " это",
+    "startMs": 5680,
+    "endMs": 5840,
+    "timestampMs": 5760,
+    "confidence": 1.0,
+    "speechEndMs": 5840
+  },
+  {
+    "text": " откатить",
+    "startMs": 5840,
+    "endMs": 6280,
+    "timestampMs": 6060,
+    "confidence": 1.0,
+    "speechEndMs": 6320
+  },
+  {
+    "text": " уже",
+    "startMs": 6280,
+    "endMs": 6520,
+    "timestampMs": 6400,
+    "confidence": 1.0,
+    "speechEndMs": 6520
+  },
+  {
+    "text": " назад,",
+    "startMs": 6520,
+    "endMs": 6880,
+    "timestampMs": 6700,
+    "confidence": 1.0,
+    "speechEndMs": 6880
+  },
+  {
+    "text": " поэтому",
+    "startMs": 6880,
+    "endMs": 7400,
+    "timestampMs": 7140,
+    "confidence": 1.0,
+    "speechEndMs": 7280
+  },
+  {
+    "text": " приходится",
+    "startMs": 7400,
+    "endMs": 7800,
+    "timestampMs": 7600,
+    "confidence": 1.0,
+    "speechEndMs": 7840
+  },
+  {
+    "text": " либо",
+    "startMs": 7800,
+    "endMs": 8040,
+    "timestampMs": 7920,
+    "confidence": 1.0,
+    "speechEndMs": 8040
+  },
+  {
+    "text": " быть",
+    "startMs": 8040,
+    "endMs": 8240,
+    "timestampMs": 8140,
+    "confidence": 1.0,
+    "speechEndMs": 8280
+  },
+  {
+    "text": " частью",
+    "startMs": 8240,
+    "endMs": 8600,
+    "timestampMs": 8420,
+    "confidence": 1.0,
+    "speechEndMs": 8600
+  },
+  {
+    "text": " этого",
+    "startMs": 8600,
+    "endMs": 8800,
+    "timestampMs": 8700,
+    "confidence": 1.0,
+    "speechEndMs": 8840
+  },
+  {
+    "text": " мира,",
+    "startMs": 8800,
+    "endMs": 9120,
+    "timestampMs": 8960,
+    "confidence": 1.0,
+    "speechEndMs": 9040
+  },
+  {
+    "text": " либо",
+    "startMs": 9120,
+    "endMs": 9360,
+    "timestampMs": 9240,
+    "confidence": 1.0,
+    "speechEndMs": 9360
+  },
+  {
+    "text": " нет.",
+    "startMs": 9360,
+    "endMs": 10210,
+    "timestampMs": 9785,
+    "confidence": 1.0,
+    "speechEndMs": 9720
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Он",
+    "startMs": 34,
+    "endMs": 714,
+    "timestampMs": 374,
+    "confidence": 1.0,
+    "speechEndMs": 714
+  },
+  {
+    "text": " выдвигает",
+    "startMs": 714,
+    "endMs": 1394,
+    "timestampMs": 1054,
+    "confidence": 1.0,
+    "speechEndMs": 1434
+  },
+  {
+    "text": " твою",
+    "startMs": 1394,
+    "endMs": 1754,
+    "timestampMs": 1574,
+    "confidence": 1.0,
+    "speechEndMs": 1754
+  },
+  {
+    "text": " кандидатуру.",
+    "startMs": 1754,
+    "endMs": 2924,
+    "timestampMs": 2339,
+    "confidence": 1.0,
+    "speechEndMs": 2554
+  }
+]

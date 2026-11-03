@@ -1,0 +1,154 @@
+[
+  {
+    "text": "В",
+    "startMs": 98,
+    "endMs": 218,
+    "timestampMs": 158,
+    "confidence": 1.0,
+    "speechEndMs": 258
+  },
+  {
+    "text": " среднем",
+    "startMs": 218,
+    "endMs": 538,
+    "timestampMs": 378,
+    "confidence": 1.0,
+    "speechEndMs": 618
+  },
+  {
+    "text": " одна",
+    "startMs": 538,
+    "endMs": 778,
+    "timestampMs": 658,
+    "confidence": 1.0,
+    "speechEndMs": 818
+  },
+  {
+    "text": " единица",
+    "startMs": 778,
+    "endMs": 1138,
+    "timestampMs": 958,
+    "confidence": 1.0,
+    "speechEndMs": 1178
+  },
+  {
+    "text": " контента",
+    "startMs": 1138,
+    "endMs": 1538,
+    "timestampMs": 1338,
+    "confidence": 1.0,
+    "speechEndMs": 1578
+  },
+  {
+    "text": " у",
+    "startMs": 1538,
+    "endMs": 1658,
+    "timestampMs": 1598,
+    "confidence": 1.0,
+    "speechEndMs": 1698
+  },
+  {
+    "text": " обычного",
+    "startMs": 1658,
+    "endMs": 2018,
+    "timestampMs": 1838,
+    "confidence": 1.0,
+    "speechEndMs": 2058
+  },
+  {
+    "text": " юзера",
+    "startMs": 2018,
+    "endMs": 2458,
+    "timestampMs": 2238,
+    "confidence": 1.0,
+    "speechEndMs": 2458
+  },
+  {
+    "text": " набирает",
+    "startMs": 2458,
+    "endMs": 2978,
+    "timestampMs": 2718,
+    "confidence": 1.0,
+    "speechEndMs": 2938
+  },
+  {
+    "text": " от",
+    "startMs": 2978,
+    "endMs": 3098,
+    "timestampMs": 3038,
+    "confidence": 1.0,
+    "speechEndMs": 3138
+  },
+  {
+    "text": " 1",
+    "startMs": 3098,
+    "endMs": 3258,
+    "timestampMs": 3178,
+    "confidence": 1.0,
+    "speechEndMs": 3258
+  },
+  {
+    "text": " 000",
+    "startMs": 3258,
+    "endMs": 3578,
+    "timestampMs": 3418,
+    "confidence": 1.0,
+    "speechEndMs": 3618
+  },
+  {
+    "text": " до",
+    "startMs": 3578,
+    "endMs": 3738,
+    "timestampMs": 3658,
+    "confidence": 1.0,
+    "speechEndMs": 3738
+  },
+  {
+    "text": " 5",
+    "startMs": 3738,
+    "endMs": 3978,
+    "timestampMs": 3858,
+    "confidence": 1.0,
+    "speechEndMs": 3898
+  },
+  {
+    "text": " 000.",
+    "startMs": 3978,
+    "endMs": 4546,
+    "timestampMs": 4262,
+    "confidence": 1.0,
+    "speechEndMs": 4378
+  },
+  {
+    "text": " П",
+    "startMs": 4546,
+    "endMs": 4666,
+    "timestampMs": 4606,
+    "confidence": 1.0,
+    "speechEndMs": 4706
+  },
+  {
+    "text": " просмотров.",
+    "startMs": 4666,
+    "endMs": 5642,
+    "timestampMs": 5154,
+    "confidence": 1.0,
+    "speechEndMs": 5226
+  },
+  {
+    "text": " Редко",
+    "startMs": 5642,
+    "endMs": 6082,
+    "timestampMs": 5862,
+    "confidence": 1.0,
+    "speechEndMs": 6082
+  },
+  {
+    "text": " больше.",
+    "startMs": 6082,
+    "endMs": 6692,
+    "timestampMs": 6387,
+    "confidence": 1.0,
+    "speechEndMs": 6402
+  }
+]

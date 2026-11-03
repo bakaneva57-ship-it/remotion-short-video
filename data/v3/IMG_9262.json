@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Окей,",
+    "startMs": 98,
+    "endMs": 498,
+    "timestampMs": 298,
+    "confidence": 1.0,
+    "speechEndMs": 498
+  },
+  {
+    "text": " одно",
+    "startMs": 498,
+    "endMs": 698,
+    "timestampMs": 598,
+    "confidence": 1.0,
+    "speechEndMs": 738
+  },
+  {
+    "text": " дело",
+    "startMs": 698,
+    "endMs": 938,
+    "timestampMs": 818,
+    "confidence": 1.0,
+    "speechEndMs": 898
+  },
+  {
+    "text": " снять",
+    "startMs": 938,
+    "endMs": 1258,
+    "timestampMs": 1098,
+    "confidence": 1.0,
+    "speechEndMs": 1298
+  },
+  {
+    "text": " больше",
+    "startMs": 1258,
+    "endMs": 1538,
+    "timestampMs": 1398,
+    "confidence": 1.0,
+    "speechEndMs": 1578
+  },
+  {
+    "text": " контента,",
+    "startMs": 1538,
+    "endMs": 2098,
+    "timestampMs": 1818,
+    "confidence": 1.0,
+    "speechEndMs": 1978
+  },
+  {
+    "text": " но",
+    "startMs": 2098,
+    "endMs": 2298,
+    "timestampMs": 2198,
+    "confidence": 1.0,
+    "speechEndMs": 2258
+  },
+  {
+    "text": " другое",
+    "startMs": 2298,
+    "endMs": 2698,
+    "timestampMs": 2498,
+    "confidence": 1.0,
+    "speechEndMs": 2738
+  },
+  {
+    "text": " дело",
+    "startMs": 2698,
+    "endMs": 3178,
+    "timestampMs": 2938,
+    "confidence": 1.0,
+    "speechEndMs": 2978
+  },
+  {
+    "text": " его",
+    "startMs": 3178,
+    "endMs": 3538,
+    "timestampMs": 3358,
+    "confidence": 1.0,
+    "speechEndMs": 3418
+  },
+  {
+    "text": " обработать,",
+    "startMs": 3538,
+    "endMs": 4458,
+    "timestampMs": 3998,
+    "confidence": 1.0,
+    "speechEndMs": 4258
+  },
+  {
+    "text": " выложить,",
+    "startMs": 4458,
+    "endMs": 4978,
+    "timestampMs": 4718,
+    "confidence": 1.0,
+    "speechEndMs": 4978
+  },
+  {
+    "text": " подписать",
+    "startMs": 4978,
+    "endMs": 5458,
+    "timestampMs": 5218,
+    "confidence": 1.0,
+    "speechEndMs": 5498
+  },
+  {
+    "text": " описание,",
+    "startMs": 5458,
+    "endMs": 6058,
+    "timestampMs": 5758,
+    "confidence": 1.0,
+    "speechEndMs": 6018
+  },
+  {
+    "text": " придумать",
+    "startMs": 6058,
+    "endMs": 6498,
+    "timestampMs": 6278,
+    "confidence": 1.0,
+    "speechEndMs": 6498
+  },
+  {
+    "text": " воронки",
+    "startMs": 6498,
+    "endMs": 6978,
+    "timestampMs": 6738,
+    "confidence": 1.0,
+    "speechEndMs": 6938
+  },
+  {
+    "text": " —",
+    "startMs": 6978,
+    "endMs": 7098,
+    "timestampMs": 7038,
+    "confidence": 1.0,
+    "speechEndMs": 7138
+  },
+  {
+    "text": " это",
+    "startMs": 7098,
+    "endMs": 7218,
+    "timestampMs": 7158,
+    "confidence": 1.0,
+    "speechEndMs": 7258
+  },
+  {
+    "text": " всё",
+    "startMs": 7218,
+    "endMs": 7418,
+    "timestampMs": 7318,
+    "confidence": 1.0,
+    "speechEndMs": 7458
+  },
+  {
+    "text": " огромная",
+    "startMs": 7418,
+    "endMs": 7898,
+    "timestampMs": 7658,
+    "confidence": 1.0,
+    "speechEndMs": 7938
+  },
+  {
+    "text": " работа.",
+    "startMs": 7898,
+    "endMs": 9028,
+    "timestampMs": 8463,
+    "confidence": 1.0,
+    "speechEndMs": 8258
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "text": "И",
+    "startMs": 450,
+    "endMs": 690,
+    "timestampMs": 570,
+    "confidence": 1.0,
+    "speechEndMs": 610
+  },
+  {
+    "text": " блогер",
+    "startMs": 690,
+    "endMs": 1050,
+    "timestampMs": 870,
+    "confidence": 1.0,
+    "speechEndMs": 1090
+  },
+  {
+    "text": " жан",
+    "startMs": 1050,
+    "endMs": 1330,
+    "timestampMs": 1190,
+    "confidence": 1.0,
+    "speechEndMs": 1370
+  },
+  {
+    "text": " филантроп",
+    "startMs": 1330,
+    "endMs": 1930,
+    "timestampMs": 1630,
+    "confidence": 1.0,
+    "speechEndMs": 1930
+  },
+  {
+    "text": " за",
+    "startMs": 1930,
+    "endMs": 2010,
+    "timestampMs": 1970,
+    "confidence": 1.0,
+    "speechEndMs": 2090
+  },
+  {
+    "text": " две",
+    "startMs": 2010,
+    "endMs": 2210,
+    "timestampMs": 2110,
+    "confidence": 1.0,
+    "speechEndMs": 2210
+  },
+  {
+    "text": " недели",
+    "startMs": 2210,
+    "endMs": 2530,
+    "timestampMs": 2370,
+    "confidence": 1.0,
+    "speechEndMs": 2530
+  },
+  {
+    "text": " набрал",
+    "startMs": 2530,
+    "endMs": 2850,
+    "timestampMs": 2690,
+    "confidence": 1.0,
+    "speechEndMs": 2890
+  },
+  {
+    "text": " 230",
+    "startMs": 2850,
+    "endMs": 3450,
+    "timestampMs": 3150,
+    "confidence": 1.0,
+    "speechEndMs": 3450
+  },
+  {
+    "text": " 000",
+    "startMs": 3450,
+    "endMs": 3730,
+    "timestampMs": 3590,
+    "confidence": 1.0,
+    "speechEndMs": 3810
+  },
+  {
+    "text": " подписчиков",
+    "startMs": 3730,
+    "endMs": 4250,
+    "timestampMs": 3990,
+    "confidence": 1.0,
+    "speechEndMs": 4330
+  },
+  {
+    "text": " и",
+    "startMs": 4250,
+    "endMs": 4410,
+    "timestampMs": 4330,
+    "confidence": 1.0,
+    "speechEndMs": 4410
+  },
+  {
+    "text": " заскамил",
+    "startMs": 4410,
+    "endMs": 4970,
+    "timestampMs": 4690,
+    "confidence": 1.0,
+    "speechEndMs": 5010
+  },
+  {
+    "text": " кучу",
+    "startMs": 4970,
+    "endMs": 5250,
+    "timestampMs": 5110,
+    "confidence": 1.0,
+    "speechEndMs": 5290
+  },
+  {
+    "text": " народу",
+    "startMs": 5250,
+    "endMs": 5610,
+    "timestampMs": 5430,
+    "confidence": 1.0,
+    "speechEndMs": 5610
+  },
+  {
+    "text": " на",
+    "startMs": 5610,
+    "endMs": 5730,
+    "timestampMs": 5670,
+    "confidence": 1.0,
+    "speechEndMs": 5770
+  },
+  {
+    "text": " бабки.",
+    "startMs": 5730,
+    "endMs": 6540,
+    "timestampMs": 6135,
+    "confidence": 1.0,
+    "speechEndMs": 6170
+  }
+]

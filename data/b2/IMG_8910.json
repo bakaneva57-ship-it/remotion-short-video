@@ -1,0 +1,138 @@
+[
+  {
+    "text": "И",
+    "startMs": 354,
+    "endMs": 674,
+    "timestampMs": 514,
+    "confidence": 1.0,
+    "speechEndMs": 514
+  },
+  {
+    "text": " через",
+    "startMs": 674,
+    "endMs": 874,
+    "timestampMs": 774,
+    "confidence": 1.0,
+    "speechEndMs": 914
+  },
+  {
+    "text": " множественные",
+    "startMs": 874,
+    "endMs": 1394,
+    "timestampMs": 1134,
+    "confidence": 1.0,
+    "speechEndMs": 1474
+  },
+  {
+    "text": " итераций",
+    "startMs": 1394,
+    "endMs": 1874,
+    "timestampMs": 1634,
+    "confidence": 1.0,
+    "speechEndMs": 1954
+  },
+  {
+    "text": " и",
+    "startMs": 1874,
+    "endMs": 1994,
+    "timestampMs": 1934,
+    "confidence": 1.0,
+    "speechEndMs": 2034
+  },
+  {
+    "text": " ошибки",
+    "startMs": 1994,
+    "endMs": 2474,
+    "timestampMs": 2234,
+    "confidence": 1.0,
+    "speechEndMs": 2434
+  },
+  {
+    "text": " настроила",
+    "startMs": 2474,
+    "endMs": 2994,
+    "timestampMs": 2734,
+    "confidence": 1.0,
+    "speechEndMs": 2994
+  },
+  {
+    "text": " систему,",
+    "startMs": 2994,
+    "endMs": 3474,
+    "timestampMs": 3234,
+    "confidence": 1.0,
+    "speechEndMs": 3394
+  },
+  {
+    "text": " где",
+    "startMs": 3474,
+    "endMs": 3634,
+    "timestampMs": 3554,
+    "confidence": 1.0,
+    "speechEndMs": 3714
+  },
+  {
+    "text": " он",
+    "startMs": 3634,
+    "endMs": 3914,
+    "timestampMs": 3774,
+    "confidence": 1.0,
+    "speechEndMs": 3874
+  },
+  {
+    "text": " мне",
+    "startMs": 3914,
+    "endMs": 4074,
+    "timestampMs": 3994,
+    "confidence": 1.0,
+    "speechEndMs": 4074
+  },
+  {
+    "text": " вот",
+    "startMs": 4074,
+    "endMs": 4314,
+    "timestampMs": 4194,
+    "confidence": 1.0,
+    "speechEndMs": 4234
+  },
+  {
+    "text": " такой",
+    "startMs": 4314,
+    "endMs": 4594,
+    "timestampMs": 4454,
+    "confidence": 1.0,
+    "speechEndMs": 4634
+  },
+  {
+    "text": " ролик",
+    "startMs": 4594,
+    "endMs": 4954,
+    "timestampMs": 4774,
+    "confidence": 1.0,
+    "speechEndMs": 4954
+  },
+  {
+    "text": " выдаёт",
+    "startMs": 4954,
+    "endMs": 5394,
+    "timestampMs": 5174,
+    "confidence": 1.0,
+    "speechEndMs": 5434
+  },
+  {
+    "text": " на",
+    "startMs": 5394,
+    "endMs": 5514,
+    "timestampMs": 5454,
+    "confidence": 1.0,
+    "speechEndMs": 5554
+  },
+  {
+    "text": " автомате.",
+    "startMs": 5514,
+    "endMs": 6364,
+    "timestampMs": 5939,
+    "confidence": 1.0,
+    "speechEndMs": 6034
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "text": "Летает",
+    "startMs": 362,
+    "endMs": 842,
+    "timestampMs": 602,
+    "confidence": 1.0,
+    "speechEndMs": 842
+  },
+  {
+    "text": " НЛО?",
+    "startMs": 842,
+    "endMs": 1314,
+    "timestampMs": 1078,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " И",
+    "startMs": 1314,
+    "endMs": 1594,
+    "timestampMs": 1454,
+    "confidence": 1.0,
+    "speechEndMs": 1474
+  },
+  {
+    "text": " хочет",
+    "startMs": 1594,
+    "endMs": 1834,
+    "timestampMs": 1714,
+    "confidence": 1.0,
+    "speechEndMs": 1914
+  },
+  {
+    "text": " поговорить",
+    "startMs": 1834,
+    "endMs": 2154,
+    "timestampMs": 1994,
+    "confidence": 1.0,
+    "speechEndMs": 2234
+  },
+  {
+    "text": " с",
+    "startMs": 2154,
+    "endMs": 2274,
+    "timestampMs": 2214,
+    "confidence": 1.0,
+    "speechEndMs": 2314
+  },
+  {
+    "text": " самым",
+    "startMs": 2274,
+    "endMs": 2674,
+    "timestampMs": 2474,
+    "confidence": 1.0,
+    "speechEndMs": 2714
+  },
+  {
+    "text": " крутым",
+    "startMs": 2674,
+    "endMs": 3074,
+    "timestampMs": 2874,
+    "confidence": 1.0,
+    "speechEndMs": 3114
+  },
+  {
+    "text": " человеком",
+    "startMs": 3074,
+    "endMs": 3514,
+    "timestampMs": 3294,
+    "confidence": 1.0,
+    "speechEndMs": 3554
+  },
+  {
+    "text": " на",
+    "startMs": 3514,
+    "endMs": 3634,
+    "timestampMs": 3574,
+    "confidence": 1.0,
+    "speechEndMs": 3674
+  },
+  {
+    "text": " земле.",
+    "startMs": 3634,
+    "endMs": 4204,
+    "timestampMs": 3919,
+    "confidence": 1.0,
+    "speechEndMs": 3954
+  }
+]

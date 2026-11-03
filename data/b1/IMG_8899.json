@@ -1,0 +1,106 @@
+[
+  {
+    "text": "И",
+    "startMs": 322,
+    "endMs": 522,
+    "timestampMs": 422,
+    "confidence": 1.0,
+    "speechEndMs": 482
+  },
+  {
+    "text": " отдельно",
+    "startMs": 522,
+    "endMs": 802,
+    "timestampMs": 662,
+    "confidence": 1.0,
+    "speechEndMs": 882
+  },
+  {
+    "text": " с",
+    "startMs": 802,
+    "endMs": 922,
+    "timestampMs": 862,
+    "confidence": 1.0,
+    "speechEndMs": 962
+  },
+  {
+    "text": " чатом",
+    "startMs": 922,
+    "endMs": 1202,
+    "timestampMs": 1062,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " GPT",
+    "startMs": 1202,
+    "endMs": 1722,
+    "timestampMs": 1462,
+    "confidence": 1.0,
+    "speechEndMs": 1642
+  },
+  {
+    "text": " придумала",
+    "startMs": 1722,
+    "endMs": 2162,
+    "timestampMs": 1942,
+    "confidence": 1.0,
+    "speechEndMs": 2162
+  },
+  {
+    "text": " сценарий",
+    "startMs": 2162,
+    "endMs": 2722,
+    "timestampMs": 2442,
+    "confidence": 1.0,
+    "speechEndMs": 2802
+  },
+  {
+    "text": " и",
+    "startMs": 2722,
+    "endMs": 2962,
+    "timestampMs": 2842,
+    "confidence": 1.0,
+    "speechEndMs": 2882
+  },
+  {
+    "text": " просто",
+    "startMs": 2962,
+    "endMs": 3202,
+    "timestampMs": 3082,
+    "confidence": 1.0,
+    "speechEndMs": 3202
+  },
+  {
+    "text": " закинула",
+    "startMs": 3202,
+    "endMs": 3642,
+    "timestampMs": 3422,
+    "confidence": 1.0,
+    "speechEndMs": 3682
+  },
+  {
+    "text": " его",
+    "startMs": 3642,
+    "endMs": 3842,
+    "timestampMs": 3742,
+    "confidence": 1.0,
+    "speechEndMs": 3882
+  },
+  {
+    "text": " в",
+    "startMs": 3842,
+    "endMs": 3962,
+    "timestampMs": 3902,
+    "confidence": 1.0,
+    "speechEndMs": 4002
+  },
+  {
+    "text": " кладкод.",
+    "startMs": 3962,
+    "endMs": 5132,
+    "timestampMs": 4547,
+    "confidence": 1.0,
+    "speechEndMs": 4642
+  }
+]

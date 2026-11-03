@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Загрузила",
+    "startMs": 450,
+    "endMs": 1090,
+    "timestampMs": 770,
+    "confidence": 1.0,
+    "speechEndMs": 1090
+  },
+  {
+    "text": " нужные",
+    "startMs": 1090,
+    "endMs": 1450,
+    "timestampMs": 1270,
+    "confidence": 1.0,
+    "speechEndMs": 1490
+  },
+  {
+    "text": " плагины",
+    "startMs": 1450,
+    "endMs": 1930,
+    "timestampMs": 1690,
+    "confidence": 1.0,
+    "speechEndMs": 1930
+  },
+  {
+    "text": " и",
+    "startMs": 1930,
+    "endMs": 2130,
+    "timestampMs": 2030,
+    "confidence": 1.0,
+    "speechEndMs": 2090
+  },
+  {
+    "text": " скиллы",
+    "startMs": 2130,
+    "endMs": 2530,
+    "timestampMs": 2330,
+    "confidence": 1.0,
+    "speechEndMs": 2570
+  },
+  {
+    "text": " и",
+    "startMs": 2530,
+    "endMs": 2690,
+    "timestampMs": 2610,
+    "confidence": 1.0,
+    "speechEndMs": 2690
+  },
+  {
+    "text": " сказала:",
+    "startMs": 2690,
+    "endMs": 3090,
+    "timestampMs": 2890,
+    "confidence": 1.0,
+    "speechEndMs": 3090
+  },
+  {
+    "text": " «Проанализируй",
+    "startMs": 3090,
+    "endMs": 3810,
+    "timestampMs": 3450,
+    "confidence": 1.0,
+    "speechEndMs": 3850
+  },
+  {
+    "text": " весь",
+    "startMs": 3810,
+    "endMs": 4130,
+    "timestampMs": 3970,
+    "confidence": 1.0,
+    "speechEndMs": 4130
+  },
+  {
+    "text": " этот",
+    "startMs": 4130,
+    "endMs": 4330,
+    "timestampMs": 4230,
+    "confidence": 1.0,
+    "speechEndMs": 4370
+  },
+  {
+    "text": " объём",
+    "startMs": 4330,
+    "endMs": 4650,
+    "timestampMs": 4490,
+    "confidence": 1.0,
+    "speechEndMs": 4690
+  },
+  {
+    "text": " информации».",
+    "startMs": 4650,
+    "endMs": 5620,
+    "timestampMs": 5135,
+    "confidence": 1.0,
+    "speechEndMs": 5290
+  }
+]

@@ -9,12 +9,53 @@ import { FontLab } from "./FontLab";
 import { FontLab80 } from "./FontLab80";
 import { calculateReel80Metadata, Reel80, reel80Schema } from "./reel80/Reel80";
 import { ReelMemes } from "./reel80/ReelMemes";
+import { LyovaFull, LYOVA_FULL_FRAMES } from "./lyova/LyovaFull";
+import { LyovaGarage, LYOVA_GARAGE_FRAMES } from "./lyova/LyovaGarage";
+import { LyovaMinute, LYOVA_MINUTE_FRAMES } from "./lyova/LyovaMinute";
 import { PuppetDialog } from "./mult/PuppetDialog";
 import { GUIDE3_FRAMES, PaperGuide3 } from "./mult/PaperGuide3";
 import { GUIDE_FRAMES, PaperGuide } from "./mult/PaperGuide";
 import { PaperDialog } from "./mult/PaperDialog";
 import { PuppetDialog2 } from "./mult/PuppetDialog2";
 import { VoxelDialog } from "./mult/VoxelDialog";
+import { BLENDER_DIALOG_FRAMES, BlenderDialog } from "./mult/BlenderDialog";
+import { BLENDER_DIALOG2_FRAMES, BlenderDialog2 } from "./mult/BlenderDialog2";
+import { BLENDER_DIALOG3_FRAMES, BlenderDialog3 } from "./mult/BlenderDialog3";
+import { VIBE_FRAMES, VibeReel } from "./vibe/VibeReel";
+import { LIFT_FRAMES, LiftReel } from "./lift/LiftReel";
+import { BeforeAfter, BEFORE_AFTER_FRAMES } from "./demo/BeforeAfter";
+import { HowTo, HOWTO_FRAMES } from "./demo/HowTo";
+import { HowToMin, HOWTO_MIN_FRAMES } from "./demo/HowToMin";
+import { HowToDyn } from "./demo/HowToDyn";
+import { TutorFormat } from "./demo/TutorFormat";
+import howtoGirl from "./data/howto-voice.json";
+import howtoGoblin from "./data/howto-voice-goblin.json";
+import { CryptoV1Memes, CryptoV2Korea } from "./crypto/CryptoFeb";
+import { HookReel, HOOK_FPS, HOOK_FRAMES } from "./crypto/HookReel";
+import { NataProba, NATA_FPS, NATA_PROBA_FRAMES } from "./nata/NataProba";
+import { NataFull, NATA_FULL_FRAMES } from "./nata/NataFull";
+import { B1, B1_FRAMES } from "./nata/B1";
+import { Yes, YES_FRAMES } from "./nata/Yes";
+import { Vtoraya, V2_FRAMES } from "./nata/Vtoraya";
+import { T1, T1_FRAMES } from "./nata/T1";
+import { F1, F1_FRAMES, S1, S1_FRAMES, H1, H1_FRAMES, K1, K1_FRAMES, L1, L1_FRAMES } from "./free/Reels";
+import { T2, T2_FRAMES } from "./nata/T2";
+import { T3, T3_FRAMES } from "./nata/T3";
+import { T4, T4_FRAMES } from "./nata/T4";
+import { Mono3, MONO3_FRAMES } from "./nata/Mono3";
+import { Mono4, MONO4_FRAMES } from "./nata/Mono4";
+import { Mono5, MONO5_FRAMES } from "./nata/Mono5";
+import { B2, B2_FRAMES } from "./nata/B2";
+import { B3, B3_FRAMES } from "./nata/B3";
+import { FeedReel, FEED_FPS, FEED_FRAMES } from "./feed/FeedReel";
+import { UltraReel } from "./ultra/UltraReel";
+import { VladReel, VLAD_FPS, VLAD_FRAMES } from "./ultra/vlad/VladReel";
+import { VladV3, VLAD_V3_FRAMES } from "./ultra/vlad/VladV3";
+import { PhoneVariants } from "./ultra/vlad/PhoneVariants";
+import { VladFinal, VLAD_FINAL_FRAMES } from "./ultra/vlad/VladFinal";
+import { WalkReel, WALK_FPS, WALK_FRAMES } from "./ultra/walk/WalkReel";
+import { PlaneTest, PLANE_TEST_FRAMES } from "./ultra/PlaneTest";
+import { ULTRA_FPS, ULTRA_FRAMES } from "./ultra/timing";
 import { PlanId } from "./scenes/plans";
 import { LayoutName } from "./tokens/layout";
 import { ThemeName } from "./tokens/theme";
@@ -133,49 +174,158 @@ const buildNewFormat = (): React.ReactNode[] =>
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Vlad-V3" component={VladV3} width={1080} height={1920} fps={30} durationInFrames={VLAD_V3_FRAMES} defaultProps={{ draft: false, num400: "chat" as const }} />
+      <Composition id="Phone-Variants" component={PhoneVariants} width={1080} height={1920} fps={30} durationInFrames={60} defaultProps={{ variant: 1 }} />
+      <Composition id="Feed-Reel" component={FeedReel} width={1080} height={1920} fps={FEED_FPS} durationInFrames={FEED_FRAMES} />
+      <Composition id="Vlad-Final" component={VladFinal} width={1080} height={1920} fps={30} durationInFrames={VLAD_FINAL_FRAMES} />
       <Composition
-        id="Proba2-80"
-        component={Reel80}
-        calculateMetadata={calculateReel80Metadata}
-        schema={reel80Schema}
+        id="Ultra-Vlad"
+        component={VladReel}
         width={1080}
         height={1920}
-        defaultProps={{ src: staticFile("p2all.mp4") }}
+        fps={VLAD_FPS}
+        durationInFrames={VLAD_FRAMES}
       />
-      <Composition
-        id="Church-Memes"
-        component={ReelMemes}
-        calculateMetadata={calculateReel80Metadata}
-        schema={reel80Schema}
-        width={1080}
-        height={1920}
-        defaultProps={{ src: staticFile("church.mp4") }}
-      />
-      <Composition id="Mult-voxel-test" component={VoxelDialog} width={1080} height={1920} fps={30} durationInFrames={240} />
-      <Composition id="Mult-puppet-test" component={PuppetDialog} width={1080} height={1920} fps={30} durationInFrames={330} />
-      <Composition id="Mult-puppet-v2" component={PuppetDialog2} width={1080} height={1920} fps={30} durationInFrames={330} />
-      <Composition id="Mult-paper-test" component={PaperDialog} width={1080} height={1920} fps={30} durationInFrames={400} />
-      <Composition id="Mult-guide" component={PaperGuide} width={1080} height={1920} fps={30} durationInFrames={GUIDE_FRAMES} />
-      <Composition id="Mult-guide3" component={PaperGuide3} width={1080} height={1920} fps={30} durationInFrames={GUIDE3_FRAMES} />
-      {buildSandbox()}
-      <Folder name="New-format">{buildNewFormat()}</Folder>
-      <Composition
-        id="FontLab80"
-        component={FontLab80}
-        durationInFrames={1}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="FontLab"
-        component={FontLab}
-        durationInFrames={1}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
+      <Folder name="Ultra-tests">
+        <Composition
+          id="Ultra-Walk"
+          component={WalkReel}
+          width={1080}
+          height={1920}
+          fps={WALK_FPS}
+          durationInFrames={WALK_FRAMES}
+        />
+        <Composition
+          id="Ultra-PlaneTest"
+          component={PlaneTest}
+          width={1080}
+          height={1920}
+          fps={ULTRA_FPS}
+          durationInFrames={PLANE_TEST_FRAMES}
+        />
+        <Composition
+          id="Ultra-Montage"
+          component={UltraReel}
+          width={1080}
+          height={1920}
+          fps={ULTRA_FPS}
+          durationInFrames={ULTRA_FRAMES}
+        />
+      </Folder>
+      <Folder name="Crypto-Test">
+        <Composition
+          id="Crypto-Reel"
+          component={ReelMemes}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("crypto1.mp4") }}
+        />
+        <Composition
+          id="Crypto-V1-Memes"
+          component={CryptoV1Memes}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("crypto1.mp4") }}
+        />
+        <Composition
+          id="Crypto-V2-Korea"
+          component={CryptoV2Korea}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("crypto1.mp4") }}
+        />
+        <Composition id="Crypto-Hook" component={HookReel} width={720} height={1280} fps={HOOK_FPS} durationInFrames={HOOK_FRAMES} />
+      </Folder>
+      <Folder name="Nata">
+        <Composition id="Nata-Proba" component={NataProba} width={1080} height={1920} fps={NATA_FPS} durationInFrames={NATA_PROBA_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Nata-Full" component={NataFull} width={1080} height={1920} fps={NATA_FPS} durationInFrames={NATA_FULL_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Free-S1" component={S1} width={1080} height={1920} fps={30} durationInFrames={S1_FRAMES} />
+        <Composition id="Free-H1" component={H1} width={1080} height={1920} fps={30} durationInFrames={H1_FRAMES} />
+        <Composition id="Free-K1" component={K1} width={1080} height={1920} fps={30} durationInFrames={K1_FRAMES} />
+        <Composition id="Free-L1" component={L1} width={1080} height={1920} fps={30} durationInFrames={L1_FRAMES} />
+        <Composition id="Free-F1" component={F1} width={1080} height={1920} fps={30} durationInFrames={F1_FRAMES} />
+        <Composition id="Tretya-1" component={T1} width={1080} height={1920} fps={NATA_FPS} durationInFrames={T1_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Tretya-2" component={T2} width={1080} height={1920} fps={NATA_FPS} durationInFrames={T2_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Tretya-3" component={T3} width={1080} height={1920} fps={NATA_FPS} durationInFrames={T3_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Tretya-4" component={T4} width={1080} height={1920} fps={NATA_FPS} durationInFrames={T4_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Vtoraya-2" component={Mono3} width={1080} height={1920} fps={NATA_FPS} durationInFrames={MONO3_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Vtoraya-3" component={Mono4} width={1080} height={1920} fps={NATA_FPS} durationInFrames={MONO4_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Vtoraya-4" component={Mono5} width={1080} height={1920} fps={NATA_FPS} durationInFrames={MONO5_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Vtoraya-1" component={Vtoraya} width={1080} height={1920} fps={NATA_FPS} durationInFrames={V2_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Yes-1" component={Yes} width={1080} height={1920} fps={NATA_FPS} durationInFrames={YES_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Batch28-1" component={B1} width={1080} height={1920} fps={NATA_FPS} durationInFrames={B1_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Batch28-2" component={B2} width={1080} height={1920} fps={NATA_FPS} durationInFrames={B2_FRAMES} defaultProps={{ draft: false }} />
+        <Composition id="Batch28-3" component={B3} width={1080} height={1920} fps={NATA_FPS} durationInFrames={B3_FRAMES} defaultProps={{ draft: false }} />
+      </Folder>
+      <Folder name="Kids-Max">
+        <Composition id="Lyova-Full" component={LyovaFull} width={1920} height={1080} fps={30} durationInFrames={LYOVA_FULL_FRAMES} />
+        <Composition id="Lyova-Garage" component={LyovaGarage} width={1920} height={1080} fps={30} durationInFrames={LYOVA_GARAGE_FRAMES} />
+        <Composition id="Lyova-Minute" component={LyovaMinute} width={1920} height={1080} fps={30} durationInFrames={LYOVA_MINUTE_FRAMES} />
+      </Folder>
+      <Folder name="Demo">
+        <Composition id="BeforeAfter-Shlem" component={BeforeAfter} width={1080} height={1920} fps={30} durationInFrames={BEFORE_AFTER_FRAMES} />
+        <Composition id="HowTo-Claude-Montage" component={HowTo} width={1080} height={1920} fps={30} durationInFrames={HOWTO_FRAMES} />
+        <Composition id="HowTo-Min" component={HowToMin} width={1080} height={1920} fps={30} durationInFrames={HOWTO_MIN_FRAMES} />
+        <Composition id="HowTo-Dyn-Girl" component={HowToDyn} width={1080} height={1920} fps={30} durationInFrames={howtoGirl.frames} defaultProps={{ voice: howtoGirl, wav: "howto/voice.wav" }} />
+        <Composition id="Tutor-Girl" component={TutorFormat} width={1080} height={1920} fps={30} durationInFrames={howtoGirl.frames} defaultProps={{ voice: howtoGirl, wav: "howto/voice.wav" }} />
+        <Composition id="Tutor-Goblin" component={TutorFormat} width={1080} height={1920} fps={30} durationInFrames={howtoGoblin.frames} defaultProps={{ voice: howtoGoblin, wav: "howto/voice-goblin.wav" }} />
+        <Composition id="HowTo-Dyn-Goblin" component={HowToDyn} width={1080} height={1920} fps={30} durationInFrames={howtoGoblin.frames} defaultProps={{ voice: howtoGoblin, wav: "howto/voice-goblin.wav" }} />
+      </Folder>
+      <Folder name="Reels-Church">
+        <Composition
+          id="Church-Memes"
+          component={ReelMemes}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("church.mp4") }}
+        />
+        <Composition
+          id="Vlad-Reel"
+          component={ReelMemes}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("vlad1.mp4") }}
+        />
+        <Composition
+          id="Proba2-80"
+          component={Reel80}
+          calculateMetadata={calculateReel80Metadata}
+          schema={reel80Schema}
+          width={1080}
+          height={1920}
+          defaultProps={{ src: staticFile("p2all.mp4") }}
+        />
+      </Folder>
       <Folder name="Archive">
+        <Folder name="Mult-tests">
+          <Composition id="Mult-voxel-test" component={VoxelDialog} width={1080} height={1920} fps={30} durationInFrames={240} />
+          <Composition id="Mult-puppet-test" component={PuppetDialog} width={1080} height={1920} fps={30} durationInFrames={330} />
+          <Composition id="Mult-puppet-v2" component={PuppetDialog2} width={1080} height={1920} fps={30} durationInFrames={330} />
+          <Composition id="Mult-paper-test" component={PaperDialog} width={1080} height={1920} fps={30} durationInFrames={400} />
+          <Composition id="Mult-guide" component={PaperGuide} width={1080} height={1920} fps={30} durationInFrames={GUIDE_FRAMES} />
+          <Composition id="Mult-guide3" component={PaperGuide3} width={1080} height={1920} fps={30} durationInFrames={GUIDE3_FRAMES} />
+          <Composition id="Mult-blender-dialog" component={BlenderDialog} width={1080} height={1920} fps={30} durationInFrames={BLENDER_DIALOG_FRAMES} />
+          <Composition id="Mult-blender-dialog2" component={BlenderDialog2} width={1080} height={1920} fps={30} durationInFrames={BLENDER_DIALOG2_FRAMES} />
+          <Composition id="Mult-blender-dialog3" component={BlenderDialog3} width={1080} height={1920} fps={30} durationInFrames={BLENDER_DIALOG3_FRAMES} />
+          <Composition id="Vibe-reel" component={VibeReel} width={1080} height={1920} fps={30} durationInFrames={VIBE_FRAMES} />
+          <Composition id="Lift-reel" component={LiftReel} width={1080} height={1920} fps={30} durationInFrames={LIFT_FRAMES} />
+        </Folder>
+        <Folder name="Sandbox">{buildSandbox()}</Folder>
+        <Folder name="New-format">{buildNewFormat()}</Folder>
+        <Folder name="Fonts">
+          <Composition id="FontLab80" component={FontLab80} durationInFrames={1} fps={30} width={1080} height={1920} />
+          <Composition id="FontLab" component={FontLab} durationInFrames={1} fps={30} width={1080} height={1920} />
+        </Folder>
         <Folder name="Old-videos">{buildMain()}</Folder>
         <Folder name="Classic-split">{buildClassic()}</Folder>
         <Folder name="Experiments-style">{buildExperiments()}</Folder>

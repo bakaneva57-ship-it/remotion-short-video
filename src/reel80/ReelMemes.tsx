@@ -16,11 +16,11 @@ import {
   useVideoConfig,
   watchStaticFile,
 } from "remotion";
-import { CutSegment, getSegments, toCutTime, zoomedSegments } from "../cuts";
+import { CutSegment, getSegments, toCutTime, videoKey, zoomedSegments } from "../cuts";
 import { REEL_FONT, waitReelFont } from "./font";
-import { KineticText, TextTop } from "./KineticText";
+import { KineticText } from "./KineticText";
 import { buildPhrases } from "./phrases";
-import { MemeClip, CHURCH_MEMES } from "./memes";
+import { MemeClip, CHURCH_MEMES, CRYPTO_MEMES } from "./memes";
 
 type FaceBox = { readonly top: number; readonly bottom: number } | null;
 type FacesFile = { readonly fps: number; readonly faces: readonly FaceBox[] };
@@ -29,13 +29,19 @@ import { Music, Sfx } from "./sound";
 const getFileExists = (file: string) =>
   Boolean(getStaticFiles().find((f) => f.src === file));
 
+// Мемы по роликам (ключ = имя файла без расширения)
+const MEMES_BY_VIDEO: Record<string, readonly MemeClip[]> = { church: CHURCH_MEMES, crypto1: CRYPTO_MEMES };
+// Цвет субтитров по роликам: по умолчанию кремовый (subtitle-rules.md); заказчику «Крипто» белый (решение пользователя 27.10.2026)
+const TEXT_COLORS: Record<string, { readonly text: string; readonly active: string; readonly glow: string }> = {
+  crypto1: { text: "#ffffff", active: "#ffffff", glow: "255, 255, 255" },
+};
+
 // Субтитры: нижняя часть безопасной зоны Instagram (до y 1248), под лицом. Блок из двух строк ~170 px.
 const SUBTITLES_TOP = 1105;
 const SUBTITLES_SCALE = 0.84;
-// Если лицо доходит до субтитров, текст на этом отрезке уходит над головой (правило пользователя, 22.10.2026)
+// Субтитры всегда внизу; если лицо доходит до них, поднимаем весь план (правило пользователя, 22.10.2026)
 const FACE_MARGIN_BELOW = 40;
-const FACE_MARGIN_ABOVE = 170; // запас на причёску над рамкой лица
-const SUBTITLES_UP_MIN = 290; // верх безопасной зоны Instagram
+const MAX_SHIFT = 220; // насколько можно поднять план, чтобы лицо не дошло до субтитров, px
 const FACE_ORIGIN_Y = 1920 * 0.3; // transformOrigin видео
 // Карточка мема: над субтитрами, по центру верхней половины
 const MEME_CENTER_Y = 560;
@@ -76,11 +82,19 @@ const videoScaleAt = (segments: readonly CutSegment[], seconds: number): number 
 const ChurchVideo: React.FC<{
   readonly src: string;
   readonly segments: readonly CutSegment[];
+  readonly shifts: readonly number[];
   readonly blur: number;
-}> = ({ src, segments, blur }) => {
+}> = ({ src, segments, shifts, blur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const scale = videoScaleAt(segments, frame / fps);
+  let shiftIndex = 0;
+  for (let i = 0; i < segments.length; i++) {
+    if (frame / fps >= segments[i].offset) {
+      shiftIndex = i;
+    }
+  }
+  const shift = shifts[shiftIndex] ?? 0;
 
   return (
     <OffthreadVideo
@@ -90,7 +104,7 @@ const ChurchVideo: React.FC<{
         height: "100%",
         objectFit: "cover",
         objectPosition: "50% 30%",
-        transform: `scale(${scale + 0.04 * blur})`,
+        transform: `translateY(${-shift}px) scale(${scale + 0.04 * blur})`,
         transformOrigin: "50% 30%",
         filter: `blur(${18 * blur}px) brightness(${1 - 0.5 * blur})`,
       }}
@@ -99,7 +113,7 @@ const ChurchVideo: React.FC<{
 };
 
 // Карточка мема: выпрыгивает с лёгким наклоном, уходит мягко.
-const MemeCard: React.FC<{ readonly clip: MemeClip; readonly tilt: number; readonly sfxFrames: number }> = ({
+export const MemeCard: React.FC<{ readonly clip: MemeClip; readonly tilt: number; readonly sfxFrames: number }> = ({
   clip,
   tilt,
   sfxFrames,
@@ -199,12 +213,12 @@ export const ReelMemes: React.FC<{ src: string }> = ({ src }) => {
 
   const memes = useMemo(
     () =>
-      CHURCH_MEMES.map((clip) => ({
+      (MEMES_BY_VIDEO[videoKey(src)] ?? []).map((clip) => ({
         clip,
         from: toCutTime(segments, clip.fromSec),
         to: Math.min(toCutTime(segments, clip.toSec), durationInFrames / fps),
       })).filter((item) => item.to - item.from >= 0.6),
-    [segments, durationInFrames, fps],
+    [src, segments, durationInFrames, fps],
   );
 
   // Подряд идущие мемы (перечисления) делят одно размытие фона, чтобы фон не мигал между пунктами
@@ -226,41 +240,53 @@ export const ReelMemes: React.FC<{ src: string }> = ({ src }) => {
   );
   const blur = blurAt(frame / fps);
 
-  // Куда ставить субтитры: по умолчанию низ, а над головой, если лицо (с учётом приближения) доходит до текста.
-  // На мемах лицо скрыто, там текст остаётся внизу. Положение сглажено по соседним отсчётам.
-  const subtitlesTop: TextTop = useMemo(() => {
-    const targetAt = (sec: number, height: number): number => {
-      if (!faces || blurAt(sec) > 0.4) {
-        return SUBTITLES_TOP;
-      }
-      const index = Math.min(faces.faces.length - 1, Math.max(0, Math.floor(sec * faces.fps)));
-      const face = faces.faces[index];
-      if (!face) {
-        return SUBTITLES_TOP;
-      }
-      const k = videoScaleAt(segments, sec);
-      const faceTop = FACE_ORIGIN_Y + (face.top * 1920 - FACE_ORIGIN_Y) * k;
-      const faceBottom = FACE_ORIGIN_Y + (face.bottom * 1920 - FACE_ORIGIN_Y) * k;
-      if (faceBottom + FACE_MARGIN_BELOW <= SUBTITLES_TOP) {
-        return SUBTITLES_TOP;
-      }
-      return Math.max(SUBTITLES_UP_MIN, faceTop - height - FACE_MARGIN_ABOVE);
-    };
-    return (sec: number, height: number) =>
-      (targetAt(sec - 0.15, height) + targetAt(sec, height) + targetAt(sec + 0.15, height)) / 3;
-  }, [faces, segments, blurAt]);
+  // Субтитры всегда внизу и не двигаются. Если на плане лицо (с учётом приближения) доходит до текста,
+  // весь этот план поднимаем вверх на постоянную величину: сдвиг совпадает со склейкой, поэтому его не видно.
+  const segmentShifts = useMemo(
+    () =>
+      segments.map((segment) => {
+        if (!faces) {
+          return 0;
+        }
+        const length = segment.to - segment.from;
+        let need = 0;
+        for (let t = segment.offset; t < segment.offset + length; t += 1 / faces.fps) {
+          const face = faces.faces[Math.min(faces.faces.length - 1, Math.floor(t * faces.fps))];
+          if (!face) {
+            continue;
+          }
+          const k = videoScaleAt(segments, t);
+          const faceBottom = FACE_ORIGIN_Y + (face.bottom * 1920 - FACE_ORIGIN_Y) * k;
+          need = Math.max(need, faceBottom + FACE_MARGIN_BELOW - SUBTITLES_TOP);
+        }
+        return need < 20 ? 0 : Math.min(MAX_SHIFT, Math.ceil(need));
+      }),
+    [faces, segments],
+  );
 
   return (
     <AbsoluteFill
-      style={{ backgroundColor: "#0c0a0b", ["--r80-font" as string]: REEL_FONT } as React.CSSProperties}
+      style={
+        {
+          backgroundColor: "#0c0a0b",
+          ["--r80-font" as string]: REEL_FONT,
+          ...(TEXT_COLORS[videoKey(src)]
+            ? {
+                ["--r80-text" as string]: TEXT_COLORS[videoKey(src)].text,
+                ["--r80-text-active" as string]: TEXT_COLORS[videoKey(src)].active,
+                ["--r80-glow" as string]: TEXT_COLORS[videoKey(src)].glow,
+              }
+            : {}),
+        } as React.CSSProperties
+      }
     >
       <AbsoluteFill>
-        <ChurchVideo src={videoSrc} segments={segments} blur={blur} />
+        <ChurchVideo src={videoSrc} segments={segments} shifts={segmentShifts} blur={blur} />
       </AbsoluteFill>
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0) 46%, rgba(8,6,7,0.62) 66%, rgba(8,6,7,0.88) 100%)",
+            "linear-gradient(180deg, rgba(0,0,0,0) 46%, rgba(8,6,7,0.62) 66%, rgba(12,10,11,0.95) 86%, rgba(12,10,11,1) 91%)",
         }}
       />
       {memes.map((item, i) => (
@@ -276,7 +302,7 @@ export const ReelMemes: React.FC<{ src: string }> = ({ src }) => {
           />
         </Sequence>
       ))}
-      <KineticText phrases={phrases} top={subtitlesTop} scale={SUBTITLES_SCALE} />
+      <KineticText phrases={phrases} top={SUBTITLES_TOP} scale={SUBTITLES_SCALE} />
       <Music durationInFrames={durationInFrames} />
     </AbsoluteFill>
   );

@@ -1,0 +1,90 @@
+[
+  {
+    "text": "А",
+    "startMs": 1026,
+    "endMs": 1276,
+    "timestampMs": 1151,
+    "confidence": 1.0,
+    "speechEndMs": 1186
+  },
+  {
+    "text": " хappy",
+    "startMs": 3914,
+    "endMs": 4634,
+    "timestampMs": 4274,
+    "confidence": 1.0,
+    "speechEndMs": 4274
+  },
+  {
+    "text": " .",
+    "startMs": 4634,
+    "endMs": 4884,
+    "timestampMs": 4759,
+    "confidence": 1.0,
+    "speechEndMs": 4794
+  },
+  {
+    "text": " Happy",
+    "startMs": 5434,
+    "endMs": 5754,
+    "timestampMs": 5594,
+    "confidence": 1.0,
+    "speechEndMs": 5794
+  },
+  {
+    "text": " Helln,",
+    "startMs": 5754,
+    "endMs": 6404,
+    "timestampMs": 6079,
+    "confidence": 1.0,
+    "speechEndMs": 6234
+  },
+  {
+    "text": " .",
+    "startMs": 8674,
+    "endMs": 9162,
+    "timestampMs": 8918,
+    "confidence": 1.0,
+    "speechEndMs": 8834
+  },
+  {
+    "text": " Я",
+    "startMs": 9162,
+    "endMs": 9482,
+    "timestampMs": 9322,
+    "confidence": 1.0,
+    "speechEndMs": 9322
+  },
+  {
+    "text": " окей,",
+    "startMs": 9482,
+    "endMs": 10002,
+    "timestampMs": 9742,
+    "confidence": 1.0,
+    "speechEndMs": 9922
+  },
+  {
+    "text": " окей.",
+    "startMs": 10002,
+    "endMs": 12892,
+    "timestampMs": 11447,
+    "confidence": 1.0,
+    "speechEndMs": 10442
+  },
+  {
+    "text": " Так,",
+    "startMs": 14274,
+    "endMs": 14634,
+    "timestampMs": 14454,
+    "confidence": 1.0,
+    "speechEndMs": 14594
+  },
+  {
+    "text": " ладно.",
+    "startMs": 14634,
+    "endMs": 15084,
+    "timestampMs": 14859,
+    "confidence": 1.0,
+    "speechEndMs": 14914
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "text": "А",
+    "startMs": 130,
+    "endMs": 370,
+    "timestampMs": 250,
+    "confidence": 1.0,
+    "speechEndMs": 290
+  },
+  {
+    "text": " потом?",
+    "startMs": 370,
+    "endMs": 1314,
+    "timestampMs": 842,
+    "confidence": 1.0,
+    "speechEndMs": 730
+  },
+  {
+    "text": " Ты",
+    "startMs": 1314,
+    "endMs": 1594,
+    "timestampMs": 1454,
+    "confidence": 1.0,
+    "speechEndMs": 1594
+  },
+  {
+    "text": " просыпаешься.",
+    "startMs": 1594,
+    "endMs": 2644,
+    "timestampMs": 2119,
+    "confidence": 1.0,
+    "speechEndMs": 2274
+  }
+]

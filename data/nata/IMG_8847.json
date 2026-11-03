@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Записываем:",
+    "startMs": 290,
+    "endMs": 1130,
+    "timestampMs": 710,
+    "confidence": 1.0,
+    "speechEndMs": 1050
+  },
+  {
+    "text": " узнаваемая",
+    "startMs": 1130,
+    "endMs": 1850,
+    "timestampMs": 1490,
+    "confidence": 1.0,
+    "speechEndMs": 1890
+  },
+  {
+    "text": " внешность,",
+    "startMs": 1850,
+    "endMs": 2890,
+    "timestampMs": 2370,
+    "confidence": 1.0,
+    "speechEndMs": 2450
+  },
+  {
+    "text": " странный,",
+    "startMs": 2890,
+    "endMs": 3410,
+    "timestampMs": 3150,
+    "confidence": 1.0,
+    "speechEndMs": 3410
+  },
+  {
+    "text": " максимально",
+    "startMs": 3410,
+    "endMs": 3930,
+    "timestampMs": 3670,
+    "confidence": 1.0,
+    "speechEndMs": 3970
+  },
+  {
+    "text": " аутентичный",
+    "startMs": 3930,
+    "endMs": 4650,
+    "timestampMs": 4290,
+    "confidence": 1.0,
+    "speechEndMs": 4650
+  },
+  {
+    "text": " паттерн",
+    "startMs": 4650,
+    "endMs": 5090,
+    "timestampMs": 4870,
+    "confidence": 1.0,
+    "speechEndMs": 5130
+  },
+  {
+    "text": " поведения,",
+    "startMs": 5090,
+    "endMs": 5650,
+    "timestampMs": 5370,
+    "confidence": 1.0,
+    "speechEndMs": 5610
+  },
+  {
+    "text": " вот",
+    "startMs": 5650,
+    "endMs": 5850,
+    "timestampMs": 5750,
+    "confidence": 1.0,
+    "speechEndMs": 5810
+  },
+  {
+    "text": " это",
+    "startMs": 5850,
+    "endMs": 5970,
+    "timestampMs": 5910,
+    "confidence": 1.0,
+    "speechEndMs": 6010
+  },
+  {
+    "text": " вот",
+    "startMs": 5970,
+    "endMs": 6170,
+    "timestampMs": 6070,
+    "confidence": 1.0,
+    "speechEndMs": 6130
+  },
+  {
+    "text": " боксирование",
+    "startMs": 6170,
+    "endMs": 7090,
+    "timestampMs": 6630,
+    "confidence": 1.0,
+    "speechEndMs": 6890
+  },
+  {
+    "text": " и",
+    "startMs": 7090,
+    "endMs": 7370,
+    "timestampMs": 7230,
+    "confidence": 1.0,
+    "speechEndMs": 7250
+  },
+  {
+    "text": " бесконечное",
+    "startMs": 7370,
+    "endMs": 7930,
+    "timestampMs": 7650,
+    "confidence": 1.0,
+    "speechEndMs": 8010
+  },
+  {
+    "text": " количество",
+    "startMs": 7930,
+    "endMs": 8330,
+    "timestampMs": 8130,
+    "confidence": 1.0,
+    "speechEndMs": 8370
+  },
+  {
+    "text": " ситуаций,",
+    "startMs": 8330,
+    "endMs": 8770,
+    "timestampMs": 8550,
+    "confidence": 1.0,
+    "speechEndMs": 8850
+  },
+  {
+    "text": " в",
+    "startMs": 8770,
+    "endMs": 8850,
+    "timestampMs": 8810,
+    "confidence": 1.0,
+    "speechEndMs": 8930
+  },
+  {
+    "text": " которых",
+    "startMs": 8850,
+    "endMs": 9130,
+    "timestampMs": 8990,
+    "confidence": 1.0,
+    "speechEndMs": 9210
+  },
+  {
+    "text": " можно",
+    "startMs": 9130,
+    "endMs": 9370,
+    "timestampMs": 9250,
+    "confidence": 1.0,
+    "speechEndMs": 9410
+  },
+  {
+    "text": " его",
+    "startMs": 9370,
+    "endMs": 9490,
+    "timestampMs": 9430,
+    "confidence": 1.0,
+    "speechEndMs": 9570
+  },
+  {
+    "text": " показать.",
+    "startMs": 9490,
+    "endMs": 10180,
+    "timestampMs": 9835,
+    "confidence": 1.0,
+    "speechEndMs": 9930
+  }
+]

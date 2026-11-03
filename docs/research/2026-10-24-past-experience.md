@@ -44,4 +44,4 @@
 
 ## Что дальше
 
-См. `docs/director/montage-rules.md` (раздел 7 «Правила из опыта монтажёров») и `docs/director/insert-rules.md` (раздел «Логика вставок»), `docs/director/library.md` (структура библиотеки вставок).
+См. `docs/projects/reels-church/montage-rules.md` (раздел 7 «Правила из опыта монтажёров») и `docs/projects/reels-church/insert-rules.md` (раздел «Логика вставок»), `docs/projects/reels-church/library.md` (структура библиотеки вставок).

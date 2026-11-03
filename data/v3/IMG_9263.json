@@ -1,0 +1,234 @@
+[
+  {
+    "text": "Например,",
+    "startMs": 482,
+    "endMs": 1002,
+    "timestampMs": 742,
+    "confidence": 1.0,
+    "speechEndMs": 1002
+  },
+  {
+    "text": " у",
+    "startMs": 1002,
+    "endMs": 1122,
+    "timestampMs": 1062,
+    "confidence": 1.0,
+    "speechEndMs": 1162
+  },
+  {
+    "text": " нас,",
+    "startMs": 1122,
+    "endMs": 1362,
+    "timestampMs": 1242,
+    "confidence": 1.0,
+    "speechEndMs": 1322
+  },
+  {
+    "text": " когда",
+    "startMs": 1362,
+    "endMs": 1722,
+    "timestampMs": 1542,
+    "confidence": 1.0,
+    "speechEndMs": 1682
+  },
+  {
+    "text": " выходило",
+    "startMs": 1722,
+    "endMs": 2242,
+    "timestampMs": 1982,
+    "confidence": 1.0,
+    "speechEndMs": 2242
+  },
+  {
+    "text": " по",
+    "startMs": 2242,
+    "endMs": 2402,
+    "timestampMs": 2322,
+    "confidence": 1.0,
+    "speechEndMs": 2402
+  },
+  {
+    "text": " 50—60",
+    "startMs": 2402,
+    "endMs": 3322,
+    "timestampMs": 2862,
+    "confidence": 1.0,
+    "speechEndMs": 3282
+  },
+  {
+    "text": " единиц",
+    "startMs": 3322,
+    "endMs": 3762,
+    "timestampMs": 3542,
+    "confidence": 1.0,
+    "speechEndMs": 3762
+  },
+  {
+    "text": " контента",
+    "startMs": 3762,
+    "endMs": 4282,
+    "timestampMs": 4022,
+    "confidence": 1.0,
+    "speechEndMs": 4202
+  },
+  {
+    "text": " в",
+    "startMs": 4282,
+    "endMs": 4402,
+    "timestampMs": 4342,
+    "confidence": 1.0,
+    "speechEndMs": 4442
+  },
+  {
+    "text": " месяц,",
+    "startMs": 4402,
+    "endMs": 4922,
+    "timestampMs": 4662,
+    "confidence": 1.0,
+    "speechEndMs": 4802
+  },
+  {
+    "text": " а",
+    "startMs": 4922,
+    "endMs": 5122,
+    "timestampMs": 5022,
+    "confidence": 1.0,
+    "speechEndMs": 5082
+  },
+  {
+    "text": " да,",
+    "startMs": 5122,
+    "endMs": 5442,
+    "timestampMs": 5282,
+    "confidence": 1.0,
+    "speechEndMs": 5282
+  },
+  {
+    "text": " это",
+    "startMs": 5442,
+    "endMs": 5602,
+    "timestampMs": 5522,
+    "confidence": 1.0,
+    "speechEndMs": 5602
+  },
+  {
+    "text": " нужно,",
+    "startMs": 5602,
+    "endMs": 5922,
+    "timestampMs": 5762,
+    "confidence": 1.0,
+    "speechEndMs": 5882
+  },
+  {
+    "text": " чтобы",
+    "startMs": 5922,
+    "endMs": 6202,
+    "timestampMs": 6062,
+    "confidence": 1.0,
+    "speechEndMs": 6202
+  },
+  {
+    "text": " заполнять",
+    "startMs": 6202,
+    "endMs": 6722,
+    "timestampMs": 6462,
+    "confidence": 1.0,
+    "speechEndMs": 6722
+  },
+  {
+    "text": " ленту",
+    "startMs": 6722,
+    "endMs": 7042,
+    "timestampMs": 6882,
+    "confidence": 1.0,
+    "speechEndMs": 7082
+  },
+  {
+    "text": " людей",
+    "startMs": 7042,
+    "endMs": 7282,
+    "timestampMs": 7162,
+    "confidence": 1.0,
+    "speechEndMs": 7362
+  },
+  {
+    "text": " и",
+    "startMs": 7282,
+    "endMs": 7402,
+    "timestampMs": 7342,
+    "confidence": 1.0,
+    "speechEndMs": 7442
+  },
+  {
+    "text": " привлекать",
+    "startMs": 7402,
+    "endMs": 7802,
+    "timestampMs": 7602,
+    "confidence": 1.0,
+    "speechEndMs": 7842
+  },
+  {
+    "text": " к",
+    "startMs": 7802,
+    "endMs": 7882,
+    "timestampMs": 7842,
+    "confidence": 1.0,
+    "speechEndMs": 7962
+  },
+  {
+    "text": " себе",
+    "startMs": 7882,
+    "endMs": 8122,
+    "timestampMs": 8002,
+    "confidence": 1.0,
+    "speechEndMs": 8202
+  },
+  {
+    "text": " внимание,",
+    "startMs": 8122,
+    "endMs": 8962,
+    "timestampMs": 8542,
+    "confidence": 1.0,
+    "speechEndMs": 8642
+  },
+  {
+    "text": " работало",
+    "startMs": 8962,
+    "endMs": 9402,
+    "timestampMs": 9182,
+    "confidence": 1.0,
+    "speechEndMs": 9402
+  },
+  {
+    "text": " в",
+    "startMs": 9402,
+    "endMs": 9522,
+    "timestampMs": 9462,
+    "confidence": 1.0,
+    "speechEndMs": 9562
+  },
+  {
+    "text": " пике",
+    "startMs": 9522,
+    "endMs": 9842,
+    "timestampMs": 9682,
+    "confidence": 1.0,
+    "speechEndMs": 9882
+  },
+  {
+    "text": " «четыре",
+    "startMs": 9842,
+    "endMs": 10202,
+    "timestampMs": 10022,
+    "confidence": 1.0,
+    "speechEndMs": 10242
+  },
+  {
+    "text": " монтажёра.",
+    "startMs": 10202,
+    "endMs": 11052,
+    "timestampMs": 10627,
+    "confidence": 1.0,
+    "speechEndMs": 10762
+  }
+]

@@ -9,3 +9,7 @@
 | [2026-10-20-reference-videos-analysis.md](2026-10-20-reference-videos-analysis.md) | Разбор роликов-референсов |
 | [2026-10-20-visual-strategy.md](2026-10-20-visual-strategy.md) | Визуальный ряд, 3D, библиотека материалов, план обучения |
 | [2026-10-23-style-80-edit.md](2026-10-23-style-80-edit.md) | Стиль «$80 Edit»: разбор референса, что реализовано, библиотеки |
+| [2026-10-22-church-memes.md](2026-10-22-church-memes.md) | Ролик «Церковь»: мемы по смыслу, откуда брать, звуки, субтитры при крупном плане |
+| [2026-10-24-ultra-reference-breakdown.md](2026-10-24-ultra-reference-breakdown.md) | Ультра-монтаж: разбор референса @gp__multimedia, что нужно для точного повтора |
+| [2026-10-26-best-montage-analysis.md](2026-10-26-best-montage-analysis.md) | Разбор папки «ЛУЧШИЙ МОНТАЖ»: 10 роликов по типам монтажа, общие приёмы, что брать и что нет |
+| [2026-10-27-obsion-motion-skill.md](2026-10-27-obsion-motion-skill.md) | Навык OBSION Motion: разбор, что берём, почему не ставим целиком, Codex для картинок |
