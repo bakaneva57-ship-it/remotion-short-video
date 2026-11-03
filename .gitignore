@@ -48,6 +48,7 @@ projects/**/footage/frames/
 
 # --- медиа в доме (3.11): исходники проектов, общая библиотека, архив, ярлык на рендеры ---
 projects/*/media/
+games/*/media/
 library/**
 !library/README.md
 archive/

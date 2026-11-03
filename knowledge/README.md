@@ -24,7 +24,7 @@
 | История структуры (старые карты, переносы) | [`history/`](history/) | только при реорганизации |
 
 **Что не здесь:** всё про конкретный проект и ролик лежит в `projects/<проект>/` (README, CHANGELOG, `videos/<ролик>/PASSPORT.md`,
-`SCORE.md`, `moodboard/`). Код и его устройство в `engine/` (`engine/remotion/CLAUDE.md`).
+`SCORE.md`, `moodboard/`). Код и его устройство в `engine/` (`engine/remotion/CLAUDE.md`). Игры — в `games/<игра>/` (README, CHANGELOG, IDEA, CONCEPT).
 
 ## Зависимости (кто на кого ссылается)
 

@@ -14,6 +14,15 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-03 (вечер, 5) — новая дверь `games/`, игра «Другими глазами»
+- **Было:** игр в доме не было.
+- **Стало:** `games/README.md` (реестр игр), `games/drugimi-glazami/` (README-паспорт с решениями, IDEA дословно, CONCEPT на страницу,
+  CHANGELOG, `media/` вне git); строки в `CLAUDE.md`, `README.md`, `knowledge/README.md`; `.gitignore` → `games/*/media/`.
+- **Почему:** «Давай сделаем 2D-новеллу… Где держать? Хорошо, давай создавай папку».
+- **Затронуто:** `games/`, `CLAUDE.md`, `README.md`, `.gitignore`, `knowledge/README.md`, `knowledge/ROADMAP.md`.
+- **Проверено:** `tools/check.py`.
+- **Откат:** коммит `c5eedf0`.
+
 ## 2026-11-03 (вечер, 4) — озвучка Vibe: ключ Fish можно передать переменной окружения
 - **Было:** `make_vibe_voice.py` брал `FISH_AUDIO_API_KEY` только из `engine/remotion/.env`.
 - **Стало:** сначала переменная окружения `FISH_AUDIO_API_KEY` (ключ, данный в чате, не сохраняется в файл), иначе `.env`.
