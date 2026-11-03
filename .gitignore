@@ -1,40 +1,45 @@
-node_modules
-dist
+# content-factory: что НЕ хранится в git (тяжёлое, личное, восстановимое). Обновлено 2026-11-03.
 .DS_Store
 .env
+node_modules/
+.venv/
+.venv-*/
+dist/
+temp/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
-whisper.cpp
-public/video.mp4
-temp
-.venv
+# --- engine/remotion ---
+engine/remotion/out/
+engine/remotion/whisper.cpp/
+engine/remotion/work/
+engine/remotion/tools/bin/
+engine/remotion/inbox/*
+!engine/remotion/inbox/README.md
+engine/remotion/public/assets/library/
+engine/remotion/public/assets/music/*.mp3
+engine/remotion/public/brand/rubric/*.png
+engine/remotion/data/stock-candidates.json
+engine/remotion/data/stock-video-candidates.json
+engine/remotion/models/*.onnx
 
-# Сюда сгружаются материалы от пользователя (сортирует Claude); содержимое не в git
-inbox/*
-!inbox/README.md
+# --- hyperframes ---
+engine/hyperframes/**/renders/
+engine/hyperframes/**/output/
 
-# Видео проекта не храним в git (большие, личные); шаблонное sample-video.mp4 остаётся
-public/*.mp4
-!public/sample-video.mp4
-data/stock-candidates.json
-public/**/*.mp4
-!public/sample-video.mp4
-data/stock-video-candidates.json
-public/assets/music/*.mp3
-
-# Личная библиотека вставок (чаты, фото, видео): не в git
-public/assets/library/
-docs/research/graphify/src/
-
-# Тяжёлое и личное (аудит 2026-11-03): медиа, рабочие папки, бинарники, venv
-work/
-tools/bin/
-*.wav
-*.MOV
+# --- медиа где угодно (исходники и рендеры живут вне git: ~/Movies/Ролики, ~/Desktop/монтаж, iCloud) ---
+*.mp4
+*.MP4
 *.mov
+*.MOV
+*.webm
+*.wav
 *.m4a
-docs/projects/*/transcript-*.jsonl
-models/*.onnx
-public/**/*.mp3
-public/brand/rubric/*.png
+*.mp3
+!engine/remotion/public/sample-video.mp4
+# мелкие звуки и музыка, уже лежащие в git, остаются отслеживаемыми (git не забывает файлы из-за ignore)
+
+# --- знания: сырые расшифровки чатов и чужие исходники исследований ---
+knowledge/sessions/raw/
+knowledge/research/graphify/src/
+projects/*/transcript-*.jsonl
+projects/**/transcript-*.jsonl
+projects/**/moodboard/**/frames/
