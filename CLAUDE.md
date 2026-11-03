@@ -16,6 +16,7 @@
 | `engine/remotion/` | **код** Remotion: `src/` композиции, `scripts/` конвейер, `public/` ассеты. Команды: [`engine/remotion/CLAUDE.md`](engine/remotion/CLAUDE.md) | правки кода, рендер |
 | `engine/blender/` | 3D: скрипты Blender (диалог, лифт, вайб) | формат D |
 | `engine/hyperframes/` | HyperFrames (HTML → MP4) | моушен-графика HTML |
+| `engine/video-engineer/` | Higgsfield Video Engineer (вне git, `git pull`): фильмы кодом, свой WebGPU-трассировщик; навык `code-based-films` | код-мульты (проба) |
 | `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы), `watch_higgsfield.py` (сторож обновлений Higgsfield) | всегда |
 | `.claude/` | навыки Remotion, агенты-сценаристы, `settings.json` (Stop-хук: не даёт закончить, если код/план изменён без записи в CHANGELOG/PASSPORT) | Claude Code |
 

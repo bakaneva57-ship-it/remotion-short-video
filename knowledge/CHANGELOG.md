@@ -14,6 +14,15 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-03 (вечер, 3) — Higgsfield Video Engineer поставлен на пробу
+- **Было:** фильмов «кодом с трассировкой лучей» не было.
+- **Стало:** `engine/video-engineer/` (клон `higgsfield-ai/higgsfield-video-engineer`, MIT, вне git), навык `code-based-films`
+  ссылкой в `~/.claude/skills/`, строка в таблице дверей `CLAUDE.md`. Скорость на M1 записана в исследовании.
+- **Почему:** «Давай отдельно разберем… Hixfeld Video Engineer. Давай его поставим, если нужно. Проверим.»
+- **Затронуто:** `.gitignore`, `CLAUDE.md`, `knowledge/research/2026-11-03-higgsfield-skills-and-ai-video-cost.md`.
+- **Проверено:** `hve setup` ок, `hve hello` (10 с), кадр 300 примера в черновике (43 с), картинки просмотрены.
+- **Откат:** удалить `engine/video-engineer/` и ссылку `~/.claude/skills/code-based-films` (после «да»).
+
 ## 2026-11-03 (вечер, 2) — проект «А что если…», сторож Higgsfield
 - **Было:** AI-видео без лица не делали; за Higgsfield никто не следил.
 - **Стало:** проект `projects/what-if/` (README, CHANGELOG, паспорт ролика `claude-president`); композиция
