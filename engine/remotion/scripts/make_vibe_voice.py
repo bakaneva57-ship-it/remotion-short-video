@@ -1,8 +1,9 @@
 """Озвучка ролика Vibe: Fish S2-Pro, голос «Игривая Женщина», разметка эмоций, скорость, проверка GigaAM.
-Запуск: python3 scripts/make_vibe_voice.py <lines.tsv> <out_dir> [speed]"""
+Запуск: python3 scripts/make_vibe_voice.py <lines.tsv> <out_dir> [speed]
+Ключ: переменная FISH_AUDIO_API_KEY (если ключ дали в чате, не сохранять), иначе из .env."""
 import json, os, re, subprocess, sys, urllib.request, difflib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-key = next(l.split("=", 1)[1].strip().strip('"\'') for l in open(os.path.join(ROOT, ".env")).read().splitlines() if l.startswith("FISH_AUDIO_API_KEY="))
+key = os.environ.get("FISH_AUDIO_API_KEY") or next(l.split("=", 1)[1].strip().strip('"\'') for l in open(os.path.join(ROOT, ".env")).read().splitlines() if l.startswith("FISH_AUDIO_API_KEY="))
 VOICE = os.environ.get("VIBE_VOICE", "323c259514524ed5ad323726d1931273")
 src, out = sys.argv[1], sys.argv[2]
 speed = float(sys.argv[3]) if len(sys.argv) > 3 else 1.2

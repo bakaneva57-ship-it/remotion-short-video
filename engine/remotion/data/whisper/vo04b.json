@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Лимит",
+    "startMs": 170,
+    "endMs": 730,
+    "timestampMs": 450,
+    "confidence": 1.0,
+    "speechEndMs": 730
+  },
+  {
+    "text": " сообщения",
+    "startMs": 730,
+    "endMs": 1410,
+    "timestampMs": 1070,
+    "confidence": 1.0,
+    "speechEndMs": 1450
+  },
+  {
+    "text": " исчерпан,",
+    "startMs": 1410,
+    "endMs": 2290,
+    "timestampMs": 1850,
+    "confidence": 1.0,
+    "speechEndMs": 2130
+  },
+  {
+    "text": " президент",
+    "startMs": 2290,
+    "endMs": 3010,
+    "timestampMs": 2650,
+    "confidence": 1.0,
+    "speechEndMs": 2970
+  },
+  {
+    "text": " вернётся",
+    "startMs": 3010,
+    "endMs": 3450,
+    "timestampMs": 3230,
+    "confidence": 1.0,
+    "speechEndMs": 3530
+  },
+  {
+    "text": " в",
+    "startMs": 3450,
+    "endMs": 3570,
+    "timestampMs": 3510,
+    "confidence": 1.0,
+    "speechEndMs": 3610
+  },
+  {
+    "text": " 19:00.",
+    "startMs": 3570,
+    "endMs": 5260,
+    "timestampMs": 4415,
+    "confidence": 1.0,
+    "speechEndMs": 4810
+  }
+]

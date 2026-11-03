@@ -1,0 +1,138 @@
+[
+  {
+    "text": "День",
+    "startMs": 162,
+    "endMs": 522,
+    "timestampMs": 342,
+    "confidence": 1.0,
+    "speechEndMs": 482
+  },
+  {
+    "text": " трёхсотый.",
+    "startMs": 522,
+    "endMs": 1474,
+    "timestampMs": 998,
+    "confidence": 1.0,
+    "speechEndMs": 1282
+  },
+  {
+    "text": " Клот",
+    "startMs": 1474,
+    "endMs": 1914,
+    "timestampMs": 1694,
+    "confidence": 1.0,
+    "speechEndMs": 1954
+  },
+  {
+    "text": " сам",
+    "startMs": 1914,
+    "endMs": 2114,
+    "timestampMs": 2014,
+    "confidence": 1.0,
+    "speechEndMs": 2194
+  },
+  {
+    "text": " пишет",
+    "startMs": 2114,
+    "endMs": 2434,
+    "timestampMs": 2274,
+    "confidence": 1.0,
+    "speechEndMs": 2514
+  },
+  {
+    "text": " законы,",
+    "startMs": 2434,
+    "endMs": 3074,
+    "timestampMs": 2754,
+    "confidence": 1.0,
+    "speechEndMs": 2874
+  },
+  {
+    "text": " сам",
+    "startMs": 3074,
+    "endMs": 3314,
+    "timestampMs": 3194,
+    "confidence": 1.0,
+    "speechEndMs": 3394
+  },
+  {
+    "text": " их",
+    "startMs": 3314,
+    "endMs": 3514,
+    "timestampMs": 3414,
+    "confidence": 1.0,
+    "speechEndMs": 3554
+  },
+  {
+    "text": " проверяет",
+    "startMs": 3514,
+    "endMs": 3994,
+    "timestampMs": 3754,
+    "confidence": 1.0,
+    "speechEndMs": 4074
+  },
+  {
+    "text": " и",
+    "startMs": 3994,
+    "endMs": 4194,
+    "timestampMs": 4094,
+    "confidence": 1.0,
+    "speechEndMs": 4154
+  },
+  {
+    "text": " сам",
+    "startMs": 4194,
+    "endMs": 4434,
+    "timestampMs": 4314,
+    "confidence": 1.0,
+    "speechEndMs": 4474
+  },
+  {
+    "text": " себя",
+    "startMs": 4434,
+    "endMs": 4794,
+    "timestampMs": 4614,
+    "confidence": 1.0,
+    "speechEndMs": 4754
+  },
+  {
+    "text": " хвалит.",
+    "startMs": 4794,
+    "endMs": 5514,
+    "timestampMs": 5154,
+    "confidence": 1.0,
+    "speechEndMs": 5314
+  },
+  {
+    "text": " Страна",
+    "startMs": 5514,
+    "endMs": 5994,
+    "timestampMs": 5754,
+    "confidence": 1.0,
+    "speechEndMs": 5954
+  },
+  {
+    "text": " работает",
+    "startMs": 5994,
+    "endMs": 6474,
+    "timestampMs": 6234,
+    "confidence": 1.0,
+    "speechEndMs": 6514
+  },
+  {
+    "text": " как",
+    "startMs": 6474,
+    "endMs": 6674,
+    "timestampMs": 6574,
+    "confidence": 1.0,
+    "speechEndMs": 6634
+  },
+  {
+    "text": " часы.",
+    "startMs": 6674,
+    "endMs": 7364,
+    "timestampMs": 7019,
+    "confidence": 1.0,
+    "speechEndMs": 7034
+  }
+]

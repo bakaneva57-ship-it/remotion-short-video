@@ -14,6 +14,17 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-03 (вечер, 4) — озвучка Vibe: ключ Fish можно передать переменной окружения
+- **Было:** `make_vibe_voice.py` брал `FISH_AUDIO_API_KEY` только из `engine/remotion/.env`.
+- **Стало:** сначала переменная окружения `FISH_AUDIO_API_KEY` (ключ, данный в чате, не сохраняется в файл), иначе `.env`.
+  Рядом появились разметки Whisper `engine/remotion/data/whisper/vo01.json`, `vo03.json`, `vo04a.json`.
+- **Почему:** правка из параллельного чата про озвучку Vibe; запись добавлена чатом «игра-новелла», чтобы паспорт не отставал
+  (тот чат может дописать подробности).
+- **Затронуто:** `engine/remotion/scripts/make_vibe_voice.py`, `engine/remotion/data/whisper/`.
+- **Проверено:** только просмотр diff (3 строки, логика чтения `.env` не изменена). Дополнение (чат what-if): правка моя, для озвучки «Claude — президент» ключом из чата;
+  `data/whisper/vo*.json` — резервные копии GigaAM при повторных попытках (так пишет `gigaam_transcribe.py`); 6 фраз сгенерированы, tsc 0, рендер v3 проверен.
+- **Откат:** `git checkout engine/remotion/scripts/make_vibe_voice.py` (коммит `c5eedf0`).
+
 ## 2026-11-03 (вечер, 3) — Higgsfield Video Engineer поставлен на пробу
 - **Было:** фильмов «кодом с трассировкой лучей» не было.
 - **Стало:** `engine/video-engineer/` (клон `higgsfield-ai/higgsfield-video-engineer`, MIT, вне git), навык `code-based-films`

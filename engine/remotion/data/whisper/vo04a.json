@@ -1,0 +1,58 @@
+[
+  {
+    "text": "А",
+    "startMs": 162,
+    "endMs": 362,
+    "timestampMs": 262,
+    "confidence": 1.0,
+    "speechEndMs": 322
+  },
+  {
+    "text": " в",
+    "startMs": 362,
+    "endMs": 482,
+    "timestampMs": 422,
+    "confidence": 1.0,
+    "speechEndMs": 522
+  },
+  {
+    "text": " пятницу,",
+    "startMs": 482,
+    "endMs": 1042,
+    "timestampMs": 762,
+    "confidence": 1.0,
+    "speechEndMs": 1002
+  },
+  {
+    "text": " в",
+    "startMs": 1042,
+    "endMs": 1162,
+    "timestampMs": 1102,
+    "confidence": 1.0,
+    "speechEndMs": 1202
+  },
+  {
+    "text": " 14:00,",
+    "startMs": 1162,
+    "endMs": 2522,
+    "timestampMs": 1842,
+    "confidence": 1.0,
+    "speechEndMs": 2362
+  },
+  {
+    "text": " страна",
+    "startMs": 2522,
+    "endMs": 2922,
+    "timestampMs": 2722,
+    "confidence": 1.0,
+    "speechEndMs": 2882
+  },
+  {
+    "text": " встала.",
+    "startMs": 2922,
+    "endMs": 3692,
+    "timestampMs": 3307,
+    "confidence": 1.0,
+    "speechEndMs": 3362
+  }
+]

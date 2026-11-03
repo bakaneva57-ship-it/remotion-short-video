@@ -27,25 +27,30 @@ const TERRA = "#d9774b"; // цвет Claude
 // Безопасная зона Reels (checklist): слева 60, справа 120, сверху 220, снизу 420.
 const SAFE = { left: 60, right: 120, top: 220, bottom: 420 };
 
-// Подписи: [начало, конец] в секундах; *слово* = акцент. Перетайминг по голосу — после озвучки.
+// Подписи: [начало, конец] в секундах; *слово* = акцент. Тайминг по словам голоса (GigaAM, 3.11).
 const CAPTIONS: [number, number, string][] = [
-  [0.2, 3.0, "Что, если Claude станет *президентом*?"],
-  [3.0, 4.3, "День *первый*."],
-  [4.3, 7.2, "Он ответил на *каждое* письмо граждан."],
-  [7.2, 10.0, "Все 140 миллионов. *До обеда.*"],
-  [10.0, 11.4, "День *сотый*."],
-  [11.4, 15.2, "Пробок нет. Очередей нет. Бюджет сходится *до копейки*."],
-  [15.2, 20.0, "Но каждый указ начинается словами: *«Отличный вопрос!»*"],
-  [20.0, 21.5, "День *трёхсотый*."],
-  [21.5, 25.6, "Claude сам пишет законы, сам их проверяет и сам себя *хвалит*."],
-  [25.6, 30.0, "Страна работает *как часы*."],
-  [30.0, 33.2, "А в пятницу в 14:00 страна *встала*."],
-  [40.0, 42.0, "*19:00.* Президент вернулся."],
-  [42.0, 45.6, "Но пока его не было, народ решил: *выборы*."],
-  [45.6, 48.0, "А напротив уже поднимают *второй флаг*…"],
-  [48.0, 50.0, "Кто победит? *Продолжение следует.*"],
+  [0.2, 2.79, "Что, если Claude станет *президентом*?"],
+  [2.79, 4.03, "День *первый*."],
+  [4.03, 6.43, "Он ответил на *каждое* письмо граждан."],
+  [6.43, 10.0, "Все 140 миллионов. *До обеда.*"],
+  [10.1, 11.51, "День *сотый*."],
+  [11.51, 15.58, "Пробок нет. Очередей нет. Бюджет сходится *до копейки*."],
+  [15.58, 20.0, "Но каждый указ начинается словами: *«Отличный вопрос!»*"],
+  [20.1, 21.49, "День *трёхсотый*."],
+  [21.49, 25.29, "Claude сам пишет законы, сам их проверяет и сам себя *хвалит*."],
+  [25.29, 30.0, "Страна работает *как часы*."],
+  [30.15, 34.2, "А в пятницу в 14:00 страна *встала*."],
+  [40.1, 42.84, "*19:00.* Президент вернулся."],
+  [42.84, 45.16, "Но пока его не было, народ решил: *выборы*."],
+  [45.16, 47.32, "А напротив уже поднимают *второй флаг*…"],
+  [47.32, 50.0, "Кто победит? *Продолжение следует.*"],
 ];
-const LIMIT: [number, number] = [33.2, 39.8]; // карточка «лимит исчерпан» и обратный отсчёт
+// Голос Fish («Игривая Женщина», S2-Pro, скорость 1.2): [файл, начало в секундах].
+const VOICE: [string, number][] = [
+  ["vo01", 0], ["vo02", 10], ["vo03", 20], ["vo04a", 30], ["vo04b", 34.0], ["vo05", 39.85],
+];
+const LIMIT: [number, number] = [34.2, 39.8];
+const ELECT = 44.65; // слово «выборы»: счётчик «до выборов», очередь на выборы // карточка «лимит исчерпан» и обратный отсчёт
 
 const fmt = (n: number) => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
 
@@ -90,14 +95,14 @@ const Hud: React.FC = () => {
   const inLimit = t >= LIMIT[0] && t < 40;
   const left = Math.round(18000 * (1 - interpolate(t, [LIMIT[0] + 0.3, LIMIT[1]], [0, 1], clamp)));
   const hms = `${Math.floor(left / 3600)}:${String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
-  const [title, value] = inLimit ? ["ПРЕЗИДЕНТ ВЕРНЁТСЯ ЧЕРЕЗ", hms] : t >= 45.6 ? ["ДО ВЫБОРОВ", "7 дней"] : ["ДЕНЬ ПРЕЗИДЕНТСТВА", String(day)];
+  const [title, value] = inLimit ? ["ПРЕЗИДЕНТ ВЕРНЁТСЯ ЧЕРЕЗ", hms] : t >= ELECT ? ["ДО ВЫБОРОВ", "7 дней"] : ["ДЕНЬ ПРЕЗИДЕНТСТВА", String(day)];
   const laws = interpolate(t, [21.5, 25.6], [0, 12_000], clamp);
   const letters = interpolate(t, [4.3, 7.4], [0, 140_000_000], clamp);
-  const approval = interpolate(t, [0, 10, 15, 18.5, 33.2, 35.5, 40, 42], [51, 74, 97, 99, 99, 3, 3, 64], clamp);
-  const jams = t < 10 ? "есть" : t >= 30.5 && t < 40 ? "10 баллов" : "0";
-  const queue = t < 10 ? ["ОЧЕРЕДЬ В МФЦ", "3 ч 40 мин"] : t >= 42 ? ["ОЧЕРЕДЬ НА ВЫБОРЫ", "2 км"] : ["ОЧЕРЕДЬ В МФЦ", "0"];
+  const approval = interpolate(t, [0, 10, 15, 18.5, 34.2, 36.2, 40, 42], [51, 74, 97, 99, 99, 3, 3, 64], clamp);
+  const jams = t < 10 ? "есть" : t >= 31.5 && t < 40 ? "10 баллов" : "0";
+  const queue = t < 10 ? ["ОЧЕРЕДЬ В МФЦ", "3 ч 40 мин"] : t >= ELECT ? ["ОЧЕРЕДЬ НА ВЫБОРЫ", "2 км"] : ["ОЧЕРЕДЬ В МФЦ", "0"];
   const fadeIn = interpolate(frame, [6, 18], [0, 1], clamp);
-  const pulse = (t >= 10 && t < 10.8) || (t >= 20 && t < 20.8) || (t >= 45.6 && t < 46.2) ? 1.06 : 1;
+  const pulse = (t >= 10 && t < 10.8) || (t >= 20 && t < 20.8) || (t >= ELECT && t < ELECT + 0.6) ? 1.06 : 1;
   const label: React.CSSProperties = { fontFamily: sans, fontWeight: 600, fontSize: 19, letterSpacing: 3.2, color: "rgba(255,255,255,.82)" };
   const row: React.CSSProperties = { fontFamily: sans, fontWeight: 500, fontSize: 20, letterSpacing: 1.6, color: "rgba(255,255,255,.9)", marginTop: 6 };
   return (
@@ -156,7 +161,7 @@ const LimitCard: React.FC = () => {
   );
 };
 
-export const WhatIfClaude: React.FC<{ voice?: string; clipVolume?: number }> = ({ voice, clipVolume = 0.35 }) => {
+export const WhatIfClaude: React.FC<{ withVoice?: boolean; clipVolume?: number }> = ({ withVoice = true, clipVolume = 0.22 }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {[1, 2, 3, 4, 5].map((n) => `whatif/block0${n}.mp4`).map((src, i) => (
@@ -173,7 +178,13 @@ export const WhatIfClaude: React.FC<{ voice?: string; clipVolume?: number }> = (
           <Caption text={text} dur={b - a} />
         </Sequence>
       ))}
-      {voice ? <Audio src={staticFile(voice)} /> : null}
+      {withVoice
+        ? VOICE.map(([name, at]) => (
+            <Sequence key={name} from={Math.round(at * WHATIF_FPS)}>
+              <Audio src={staticFile(`whatif/vo/${name}.mp3`)} />
+            </Sequence>
+          ))
+        : null}
     </AbsoluteFill>
   );
 };
