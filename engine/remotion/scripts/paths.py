@@ -9,7 +9,7 @@
   ARCHIVE    FACTORY/archive              старые копии и прототипы (вне git)
   RENDERS    ~/Movies/Ролики              готовые рендеры и черновики (локально; ярлык FACTORY/renders)
   EXCHANGE   iCloud Drive/Монтаж-обмен    обмен с телефоном: входящие/ и готовые/
-  DESKTOP_MEDIA ~/Desktop/монтаж          остаток в iCloud, который ещё не перенесён (см. knowledge/ROADMAP.md)
+  DESKTOP_MEDIA ~/Desktop/монтаж          архив исходников законченных проектов (iCloud; брать по запросу)
 Переопределить любой путь можно переменной окружения с тем же именем (FACTORY_RENDERS и т.д.).
 """
 import os
