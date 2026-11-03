@@ -6,7 +6,7 @@
 import subprocess
 from pathlib import Path
 
-from paths import DESKTOP_MEDIA, RENDERS
+from paths import RENDERS
 
 OUT = Path("public/b1")
 MULT = RENDERS / "kids-max"

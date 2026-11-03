@@ -4,10 +4,12 @@
   FACTORY    ~/content-factory            дом: git, документы, проекты
   ENGINE     FACTORY/engine/remotion      этот Remotion-проект (src, scripts, public)
   KNOWLEDGE  FACTORY/knowledge            правила, приёмы, ошибки, роадмап, хроника
-  PROJECTS   FACTORY/projects             видео-проекты: паспорта, партитуры, мудборды
-  RENDERS    ~/Movies/Ролики              готовые рендеры и черновики (локально, вне iCloud)
+  PROJECTS   FACTORY/projects             видео-проекты: паспорта, партитуры, мудборды, media/ (исходники, вне git)
+  LIBRARY    FACTORY/library              общая медиатека: refs/, past-experience/, persona/, fonts/ (вне git)
+  ARCHIVE    FACTORY/archive              старые копии и прототипы (вне git)
+  RENDERS    ~/Movies/Ролики              готовые рендеры и черновики (локально; ярлык FACTORY/renders)
   EXCHANGE   iCloud Drive/Монтаж-обмен    обмен с телефоном: входящие/ и готовые/
-  DESKTOP_MEDIA ~/Desktop/монтаж          исходники и референсы пользователя (в iCloud)
+  DESKTOP_MEDIA ~/Desktop/монтаж          остаток в iCloud, который ещё не перенесён (см. knowledge/ROADMAP.md)
 Переопределить любой путь можно переменной окружения с тем же именем (FACTORY_RENDERS и т.д.).
 """
 import os
@@ -23,10 +25,12 @@ ENGINE = Path(__file__).resolve().parent.parent
 FACTORY = _env("ROOT", ENGINE.parent.parent)
 KNOWLEDGE = FACTORY / "knowledge"
 PROJECTS = FACTORY / "projects"
+LIBRARY = FACTORY / "library"
+ARCHIVE = FACTORY / "archive"
 RENDERS = _env("RENDERS", HOME / "Movies/Ролики")
 EXCHANGE = _env("EXCHANGE", HOME / "Library/Mobile Documents/com~apple~CloudDocs/Монтаж-обмен")
 DESKTOP_MEDIA = _env("DESKTOP_MEDIA", HOME / "Desktop/монтаж")
 
 if __name__ == "__main__":
-    for k in ("FACTORY", "ENGINE", "KNOWLEDGE", "PROJECTS", "RENDERS", "EXCHANGE", "DESKTOP_MEDIA"):
+    for k in ("FACTORY", "ENGINE", "KNOWLEDGE", "PROJECTS", "LIBRARY", "ARCHIVE", "RENDERS", "EXCHANGE", "DESKTOP_MEDIA"):
         print(f"{k}={globals()[k]}")

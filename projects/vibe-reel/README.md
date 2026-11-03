@@ -5,7 +5,7 @@
 | Код проекта | `vibe-reel` |
 | Формат / стиль | [Blender D](../../knowledge/formats/README.md) |
 | Статус | одобрен 29.10 |
-| Исходники | фото пользователя `~/Desktop/монтаж/моя внешность` |
+| Исходники | фото пользователя `~/content-factory/library/persona` |
 | Код | `engine/blender/vibe/`, `engine/remotion/src/vibe/VibeReel.tsx` |
 | Готовое | `~/Movies/Ролики/vibe-reel.mp4` |
 | Документы | [BRIEF.md](BRIEF.md) |

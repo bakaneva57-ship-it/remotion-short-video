@@ -6,10 +6,10 @@
 import subprocess
 from pathlib import Path
 
-from paths import DESKTOP_MEDIA, RENDERS
+from paths import LIBRARY, RENDERS
 
 M = RENDERS
-NATA_ORIG = DESKTOP_MEDIA / "ЛУЧШИЙ МОНТАЖ/ната монтаж/2fd1c457d3144d63ae31a99e2baff6be.MP4"
+NATA_ORIG = LIBRARY / "refs/ЛУЧШИЙ МОНТАЖ/ната монтаж/2fd1c457d3144d63ae31a99e2baff6be.MP4"
 SPECS = [  # папка, имя, источник, начало, длина
     ("b2", "r-vlad", M / "ВЛАД/vlad-v3.mp4", 10.0, 6.6),
     ("b2", "r-nata-orig", NATA_ORIG, 0.0, 8.6),

@@ -9,7 +9,7 @@
 | Формат | ссылка на `knowledge/formats/...` |
 | Стиль | ссылка на `knowledge/styles/...` или «свой» |
 | Статус | идёт / пауза / закрыт (дата) |
-| Исходники | путь (обычно `~/Desktop/монтаж/...` или iCloud `входящие/...`) |
+| Исходники | `projects/<код>/media/` (копия из iCloud `входящие/...` — через `engine/remotion/scripts/sync_transcribe.sh` или `tools/move_from_icloud.py`) |
 | Код | композиции `engine/remotion/src/...`, планы `engine/remotion/scripts/plans/...` |
 | Готовое | путь в `~/Movies/Ролики/...` и iCloud `готовые/` |
 

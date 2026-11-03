@@ -43,3 +43,10 @@ knowledge/research/graphify/src/
 projects/*/transcript-*.jsonl
 projects/**/transcript-*.jsonl
 projects/**/moodboard/**/frames/
+
+# --- медиа в доме (3.11): исходники проектов, общая библиотека, архив, ярлык на рендеры ---
+projects/*/media/
+library/**
+!library/README.md
+archive/
+renders

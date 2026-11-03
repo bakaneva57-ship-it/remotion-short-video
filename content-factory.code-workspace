@@ -1,0 +1,18 @@
+{
+  "folders": [
+    { "name": "content-factory", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "engine/remotion/whisper.cpp": true,
+      "engine/remotion/.venv": true
+    },
+    "search.exclude": {
+      "knowledge/research/graphify": true,
+      "projects/*/media": true,
+      "library": true,
+      "archive": true
+    }
+  }
+}

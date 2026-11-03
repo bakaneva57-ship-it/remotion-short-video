@@ -7,7 +7,7 @@
 | Проект | [`projects/dadaria-reels/`](../../README.md) |
 | Композиция | `Batch28-1` в `engine/remotion/src/Root.tsx`, компонент `engine/remotion/src/nata/B1.tsx` |
 | План | `engine/remotion/scripts/plans/b1.py` → `engine/remotion/src/nata/b1-plan.json` |
-| Исходники | `~/Desktop/монтаж/28-е монтаж 1 ПАРТИЯ/ПЕРВЫЙ ` |
+| Исходники | `~/content-factory/projects/dadaria-reels/media/28-е монтаж 1 ПАРТИЯ/ПЕРВЫЙ ` |
 | Готовые файлы | `партия28-1-итог.mp4` (v4, одобрен): `~/Movies/Ролики/`, iCloud `Монтаж-обмен/готовые/`, 720p `для-телефона/` |
 | Формат и стиль | [разговорный ролик](../../../../knowledge/formats/talking-head/PLAYBOOK.md), [как Ната](../../../../knowledge/styles/nata.md) |
 | Партитура | [SCORE.md](SCORE.md) |

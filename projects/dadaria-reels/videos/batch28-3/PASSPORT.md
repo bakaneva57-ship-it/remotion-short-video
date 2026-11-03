@@ -7,7 +7,7 @@
 | Проект | [`projects/dadaria-reels/`](../../README.md) |
 | Композиция | `Batch28-3` в `engine/remotion/src/Root.tsx`, компонент `engine/remotion/src/nata/B3.tsx` |
 | План | `engine/remotion/scripts/plans/b3.py` → `engine/remotion/src/nata/b3-plan.json` |
-| Исходники | `~/Desktop/монтаж/28-е монтаж 1 ПАРТИЯ/ТРЕТИЙ` |
+| Исходники | `~/content-factory/projects/dadaria-reels/media/28-е монтаж 1 ПАРТИЯ/ТРЕТИЙ` |
 | Готовые файлы | `партия28-3-итог.mp4`: `~/Movies/Ролики/`, iCloud `Монтаж-обмен/готовые/`, 720p `для-телефона/` |
 | Формат и стиль | [разговорный ролик](../../../../knowledge/formats/talking-head/PLAYBOOK.md), [как Ната](../../../../knowledge/styles/nata.md) |
 | Партитура | [SCORE.md](SCORE.md) |

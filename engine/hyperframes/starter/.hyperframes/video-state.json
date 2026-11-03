@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "ac011028-21d9-4bf8-b6c8-217658df1d7b",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "26e43c63a41e1ba38ba287bea1af2795c55ba2e3787d3a635c062c3a8a9818f4",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/26/26e43c63a41e1ba38ba287bea1af2795c55ba2e3787d3a635c062c3a8a9818f4"
+    },
+    "CLAUDE.md": {
+      "hash": "26e43c63a41e1ba38ba287bea1af2795c55ba2e3787d3a635c062c3a8a9818f4",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/26/26e43c63a41e1ba38ba287bea1af2795c55ba2e3787d3a635c062c3a8a9818f4"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bc7ff2e743d8c95e30ff5c0cc87ad41e44151942473924011cdad94a9a5e35fe",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/bc/bc7ff2e743d8c95e30ff5c0cc87ad41e44151942473924011cdad94a9a5e35fe"
+    },
+    "meta.json": {
+      "hash": "1ef8f2194375591cbd131b770ab334f5f782bc959658db8a7d1ced9c804f9a4f",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/1e/1ef8f2194375591cbd131b770ab334f5f782bc959658db8a7d1ced9c804f9a4f"
+    },
+    "package.json": {
+      "hash": "644dc3e84dc058849c8b4525040d5a3363587e23a888a80c23ee0611961a296d",
+      "content": "/Users/darabakaneva/.cache/hyperframes/history/ac011028-21d9-4bf8-b6c8-217658df1d7b/blobs/64/644dc3e84dc058849c8b4525040d5a3363587e23a888a80c23ee0611961a296d"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "6bb47c9a-871c-42ad-b7ae-b0bf94d46aa6",
+      "completedAt": 1793685753465,
+      "output": "/private/tmp/claude-501/-Users-darabakaneva-Desktop-------/bc3e270c-90c7-400a-8293-d5b8ff8be1c4/scratchpad/hf-starter.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
