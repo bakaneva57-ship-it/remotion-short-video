@@ -12,6 +12,7 @@
   --f-voice:"Caveat", "Comic Sans MS", cursive;
   color-scheme:dark;
 }
+[hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--night);color:var(--ink);font-family:var(--f-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;
@@ -79,7 +80,8 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .dlg.on{opacity:1;transform:none}
 .dlg .who{font-family:var(--f-display);font-size:3.4cqw;letter-spacing:.08em;color:var(--ember);margin:0 0 1cqw}
 .dlg .txt{margin:0;text-wrap:pretty}
-.dlg.phone .txt{font-style:italic;color:#cfc6d4}
+.dlg.tel .txt{font-style:italic;color:#cfc6d4}
+.dlg:not(.on),.phone:not(.on),.voice-loud:not(.on),.voice-quiet:not(.on){pointer-events:none}
 .dlg.narr{background:transparent;backdrop-filter:none;text-align:center;font-style:italic;color:var(--ash)}
 .dlg .more{position:absolute;right:3.4cqw;bottom:2.2cqw;font-size:2.8cqw;color:var(--ash);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -112,13 +114,14 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .voice-quiet{position:absolute;right:5%;top:56%;width:46%;padding:3cqw;border:0;background:none;color:inherit;font:inherit;text-align:left;opacity:0;transition:opacity 1.6s;cursor:pointer;--p:0}
 .voice-quiet.on{opacity:.62}
 .voice-quiet.holding{opacity:1}
-.voice-quiet p{margin:0;font-size:3.4cqw;line-height:1.35;font-style:italic;color:var(--halo)}
+.voice-quiet p{margin:0;font-size:calc(3.4cqw * var(--qs,1));line-height:1.35;font-style:italic;color:var(--halo)}
 .voice-quiet .ring{display:flex;align-items:center;gap:2cqw;margin-top:2cqw;font-size:2.7cqw;color:#cdbf9c;letter-spacing:.05em;font-style:normal}
 .voice-quiet .ring i{width:6cqw;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--halo) calc(var(--p)*360deg),rgba(246,230,189,.15) 0);
   box-shadow:0 0 calc(var(--p)*18px) rgba(246,230,189,.8)}
 .voice-quiet:focus-visible,.btn:focus-visible{outline:2px solid var(--halo);outline-offset:3px}
-.light{position:absolute;right:20%;top:52%;width:5%;aspect-ratio:1;border-radius:50%;background:var(--halo);box-shadow:0 0 18px 8px rgba(246,230,189,.4);opacity:0;transition:opacity 1.6s}
-.light.on{opacity:.7}
+.light{position:absolute;right:20%;top:52%;width:5%;aspect-ratio:1;border-radius:50%;background:var(--halo);box-shadow:0 0 18px 8px rgba(246,230,189,.4);opacity:0;transition:opacity 1.6s,right 1.4s,transform 1.4s}
+.light.on{opacity:calc(.75 * var(--life,1))}
+.voice-quiet.on:not(.holding){opacity:calc(.25 + .45 * var(--life,1))}
 /* вспышки */
 .flash{position:absolute;inset:0;z-index:5;pointer-events:none}
 .fcard{position:absolute;inset:0;display:grid;place-content:center;gap:3cqw;padding:10cqw;text-align:center;animation:fl .52s steps(3)}
@@ -191,7 +194,7 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
   <div class="over" id="start">
     <h1>Другими глазами</h1>
     <p>Визуальная проба: сцены 1–3. Картинки здесь заглушки, вместо них встанут кадры из Midjourney.</p>
-    <p class="small">Со звуком, лучше в наушниках. Громкий голос выбирается касанием, тихий нужно удерживать.</p>
+    <p class="small">Со звуком, лучше в наушниках. Громкий голос выбирается касанием, тихий нужно удерживать. Думать долго нельзя: свет гаснет.</p>
     <button class="btn" id="go" type="button">Начать</button>
   </div>
   <div class="over end" id="end">
@@ -209,25 +212,25 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 const $=s=>document.querySelector(s);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const stage=$('#stage'), world=$('#world');
-const HOLD_MS=3000;
+const HOLDS=[3000,4000,5000];   // тихий голос с каждым разом труднее удержать
+const CHOICE_MS=9000;           // столько горит свет; не успела — громкий выбирает сам
 
 const STEPS=[
- {t:'scene',bg:'street',title:'День',sub:'Звонит мама'},
- {t:'line',who:'Мама',tone:'phone',text:'Ну конечно. У тебя опять всё не как у людей. В кого ты такая?'},
- {t:'phone',text:'Мама опять… Мне очень плохо. Можешь позвонить?',read:'Прочитано 14:02',times:['15:10','17:40','19:55'],after:'Ответа нет.'},
+ {t:'scene',bg:'street',title:'День',sub:'Она пишет ему'},
+ {t:'phone',text:'Мне сегодня очень тяжело. Можешь позвонить?',read:'Прочитано 14:02',times:['15:10','17:40','19:55'],after:'Он в сети. Ответа нет.'},
  {t:'choice',loud:'Прочитал и промолчал. Ты для него лишняя. Как всегда.',quiet:'Ты не знаешь, что у него сейчас. Тебе больно — скажи ему об этом вечером.',
-  flash:[{w:'Тяну руки',c:'девочка 5 лет тянет руки к маме'},{w:'Мама отворачивается',c:'мама отворачивается к телефону, спина'},{w:'«не сейчас»',c:'ладонь «стоп», лицо в тени'}]},
+  flash:[{w:'Прочитано',c:'экран: её сообщения подряд, «прочитано», ответа нет'},{w:'Он смотрит в телефон',c:'она говорит, он смотрит в экран, её лицо не в фокусе'},{w:'«не сейчас»',c:'бывший отворачивается, ладонь «стоп»'}]},
  {t:'scene',bg:'home',title:'Вечер',sub:'Он пришёл',enter:true},
  {t:'line',who:'Макс',text:'Привет. Сорри, был завал.'},
  {t:'line',who:'Аня',text:'Ты видел моё сообщение?'},
- {t:'line',who:'Макс',text:'Видел. Ну мама и мама, ты же её знаешь. Не накручивай.'},
+ {t:'line',who:'Макс',text:'Видел. Слушай, был завал. Не накручивай, а?'},
  {t:'choice',loud:'«Не накручивай». Твои чувства для него — мусор. Ты слишком много чувствуешь. Таких не любят.',quiet:'Он не умеет с этим. Скажи прямо, что тебе нужно: просто чтобы он побыл рядом.',
   flash:[{w:'«Ты всё драматизируешь»',c:'бывший в дверях, полуоборот'},{w:'Дверь закрылась',c:'дверь, полоска света гаснет'},{w:'Со мной что-то не так',c:'искажённое отражение в зеркале'}]},
  {t:'scene',title:'Июнь',sub:''},
  {t:'line',who:'Аня',text:'Лена звала на свадьбу в июне. С тобой, плюс один.'},
  {t:'line',who:'Макс',text:'Июнь… Это далеко. Я не знаю, где я буду в июне.'},
  {t:'choice',loud:'Слышала? В его будущем тебя нет. Ты временная. Тебя всегда оставляют.',quiet:'Это прозвучало больно. Спроси, что он имел в виду, прежде чем решать за него.',
-  flash:[{w:'Мама',c:'мама уходит по коридору'},{w:'Папа не пришёл',c:'пустой стул в зале на утреннике'},{w:'Он ушёл',c:'бывший уходит, спина'},{w:'«С тобой тяжело»',c:'второй бывший, экран телефона'},{w:'Тебя всегда оставляют',c:'она одна в пустой комнате, вид сверху'}]},
+  flash:[{w:'Он ушёл',c:'первый бывший уходит, спина'},{w:'«С тобой тяжело»',c:'второй бывший, экран телефона'},{w:'«Посмотрим»',c:'Макс пожимает плечами, когда она говорит о планах'},{w:'Тебя всегда оставляют',c:'она одна в пустой комнате, вид сверху'}]},
  {t:'line',who:'Аня',text:s=>s.last==='loud'?'Мне так не окей. Ты меня вообще не видишь. Я для тебя кто — временный вариант?':'Мне так не окей. Мне стало страшно, когда ты сказал про июнь.'},
  {t:'line',who:'Макс',text:s=>s.last==='loud'?'Опять начинается. Я пришёл домой отдохнуть, а не на допрос.':'Давай не сейчас. Я устал.'},
  {t:'narr',text:'Он берёт ключи.'},
@@ -235,7 +238,7 @@ const STEPS=[
  {t:'end'}
 ];
 
-const S={i:-1,k:0,last:null,mode:'idle',cracks:[]};
+const S={i:-1,k:0,c:0,last:null,mode:'idle',cracks:[],left:0,timer:0};
 
 /* ---------- звук (синтез, без файлов) ---------- */
 const A={};
@@ -309,7 +312,7 @@ async function card(t,s){ hideSay(); $('#cardT').textContent=t; $('#cardS').text
 async function next(){
   S.i++; const st=STEPS[S.i]; if(!st) return; S.mode='busy';
   if(st.t==='scene'){ if(st.bg){ world.dataset.bg=st.bg; } if(st.enter){ $('#max').classList.add('in'); creak(.9,.3); } await card(st.title,st.sub); return next(); }
-  if(st.t==='line'){ const tx=typeof st.text==='function'?st.text(S):st.text; return say(st.who==='Мама'?'Мама (в трубке)':st.who,tx,st.tone); }
+  if(st.t==='line'){ const tx=typeof st.text==='function'?st.text(S):st.text; return say(st.who,tx,st.tone); }
   if(st.t==='narr'){ return say('',st.text,'narr'); }
   if(st.t==='phone'){ hideSay(); const p=$('#phone'); $('#bubble').textContent=st.text; $('#status').style.opacity=0; $('#none').style.opacity=0; $('#clock').textContent='14:01'; p.classList.add('on');
     await wait(900); $('#clock').textContent='14:02'; $('#status').textContent=st.read; $('#status').style.opacity=1; await wait(1100);
@@ -321,21 +324,30 @@ async function next(){
 
 /* ---------- выбор ---------- */
 const loud=$('#loud'), quiet=$('#quiet'); let cur=null, hold={t0:0,raf:0};
-async function choice(st){ hideSay(); cur=st; $('#loudTxt').textContent=st.loud; $('#quietTxt').textContent=st.quiet;
-  loud.className='voice-loud on'; quiet.className='voice-quiet'; quiet.style.setProperty('--p',0); whisper(.22); S.mode='choice';
-  await wait(1300); if(cur===st && S.mode==='choice'){ quiet.classList.add('on'); $('#light').classList.add('on'); } }
-async function chooseLoud(){ if(S.mode!=='choice') return; S.mode='busy'; cancelHold(); const st=cur; cur=null; S.last='loud'; S.k++;
+function setLife(v){ stage.style.setProperty('--life',v); }
+function stopTimer(){ cancelAnimationFrame(S.timer); S.timer=0; }
+function runTimer(){ let prev=performance.now();
+  const loop=t=>{ if(S.mode!=='choice'){ S.timer=0; return; } if(!hold.t0) S.left-=t-prev; prev=t; setLife(Math.max(0,S.left/CHOICE_MS));
+    if(S.left<=0){ S.timer=0; autoLoud(); return; } S.timer=requestAnimationFrame(loop); };
+  S.timer=requestAnimationFrame(loop); }
+async function autoLoud(){ if(S.mode!=='choice') return; cancelHold(); say('','Ты не успела. Громкий выбрал за тебя.','narr'); S.mode='choice'; await wait(1300); hideSay(); chooseLoud(); }
+async function choice(st){ hideSay(); cur=st; S.c++; $('#loudTxt').textContent=st.loud; $('#quietTxt').textContent=st.quiet;
+  loud.className='voice-loud on'; quiet.className='voice-quiet'; quiet.style.setProperty('--p',0); setLife(1); whisper(.22); S.mode='choice';
+  await wait(1300); if(cur===st && S.mode==='choice'){ quiet.classList.add('on'); $('#light').classList.add('on'); S.left=CHOICE_MS; runTimer(); } }
+function pushLight(){ // каждый громкий выбор отталкивает свет: он дальше и меньше
+  const n=S.k, l=$('#light'); l.style.right=Math.max(2,20-n*6)+'%'; l.style.transform=`scale(${Math.max(.35,1-n*.22)})`; quiet.style.setProperty('--qs',Math.max(.7,1-n*.1)); }
+async function chooseLoud(){ if(S.mode!=='choice') return; S.mode='busy'; stopTimer(); cancelHold(); const st=cur; cur=null; S.last='loud'; S.k++; pushLight();
   quiet.className='voice-quiet'; $('#light').classList.remove('on'); loud.classList.add('swallow'); whisper(.55,.1); await wait(500);
   const fl=$('#flash'); fl.hidden=false; const cls=['a','b','c'];
   for(const [i,it] of st.flash.entries()){ fl.innerHTML=`<div class="fcard ${cls[i%3]}"><p class="fword"></p><p class="fcap"></p></div>`; fl.querySelector('.fword').textContent=it.w; fl.querySelector('.fcap').textContent='кадр Midjourney: '+it.c; glass(.18); await wait(st.flash.length>3?430:560); }
   fl.hidden=true; fl.innerHTML=''; whisper(0,.4); loud.className='voice-loud';
   thud(); glass(.4); glass(.3,.08); creak(1.4); addCrack(); shake(false); setWorld();
   await wait(1300); next(); }
-async function chooseQuiet(){ if(S.mode!=='choice') return; S.mode='busy'; cur=null; S.last='quiet';
+async function chooseQuiet(){ if(S.mode!=='choice') return; S.mode='busy'; stopTimer(); cur=null; S.last='quiet';
   loud.className='voice-loud'; whisper(0,.3); chime(); addOrb(); quiet.classList.remove('holding'); await wait(900); quiet.className='voice-quiet'; $('#light').classList.remove('on'); await wait(600); next(); }
 function startHold(e){ if(S.mode!=='choice'||!quiet.classList.contains('on')||hold.t0) return; if(e&&e.preventDefault) e.preventDefault();
   hold.t0=performance.now(); quiet.classList.add('holding'); loud.classList.add('pressing'); whisper(.6,.15); drone(A.ctx?(.12+.06*S.k):0); tick(); }
-function tick(){ const p=Math.min(1,(performance.now()-hold.t0)/HOLD_MS); quiet.style.setProperty('--p',p); if(p>=1){ cancelAnimationFrame(hold.raf); hold.t0=0; loud.classList.remove('pressing'); setWorld(); chooseQuiet(); return; } hold.raf=requestAnimationFrame(tick); }
+function tick(){ const p=Math.min(1,(performance.now()-hold.t0)/HOLDS[Math.min(HOLDS.length,S.c)-1]); quiet.style.setProperty('--p',p); if(p>=1){ cancelAnimationFrame(hold.raf); hold.t0=0; loud.classList.remove('pressing'); setWorld(); chooseQuiet(); return; } hold.raf=requestAnimationFrame(tick); }
 function cancelHold(){ if(!hold.t0) return; cancelAnimationFrame(hold.raf); hold.t0=0; quiet.style.setProperty('--p',0); quiet.classList.remove('holding'); loud.classList.remove('pressing'); if(S.mode==='choice'){ whisper(.22); setWorld(); } }
 loud.addEventListener('click',e=>{e.stopPropagation(); chooseLoud();});
 loud.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); chooseLoud(); } });
@@ -347,14 +359,17 @@ quiet.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!e.repe
 quiet.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' ') cancelHold(); });
 
 /* ---------- финал пробы ---------- */
-async function ending(){ S.mode='busy'; hideSay(); thud(1); creak(1.8,.6); shake(false); await wait(700);
+async function ending(){ S.mode='busy'; hideSay(); thud(1); creak(1.8,.6); shake(false); await wait(900);
+  // обвинитель заходит с любой стороны: хорошие выборы без полной картины тоже приводят к «со мной что-то не так»
+  $('#loudTxt').textContent=S.k===0?'Видишь? Ты была хорошей — и он всё равно ушёл. Значит, дело в тебе.':'Видишь? Тебя всегда оставляют.';
+  loud.querySelector('.hint').hidden=true; loud.className='voice-loud on pressing'; whisper(.7,.2); await wait(3400); loud.className='voice-loud'; loud.querySelector('.hint').hidden=false; whisper(.3,.3);
   const extra=2+S.k*2; for(let i=0;i<extra;i++){ addCrack(); glass(.3); shake(false); await wait(240); }
   world.style.setProperty('--dark',1); drone(A.ctx?.32:0); await wait(500);
   shake(true); for(let i=0;i<14;i++) glass(.35,i*.05); thud(1); await wait(700);
   $('#whiteout').classList.remove('go'); void $('#whiteout').offsetWidth; $('#whiteout').classList.add('go'); drone(0); whisper(0);
   world.classList.add('fall'); await wait(1400); $('#godlight').classList.add('on'); chime(); await wait(600); $('#end').classList.add('on'); }
 
-function reset(){ S.i=-1; S.k=0; S.last=null; S.cracks=[]; drawCracks(); world.className='world'; world.dataset.bg='street'; setWorld(); world.style.setProperty('--dark',0);
+function reset(){ S.i=-1; S.k=0; S.c=0; S.last=null; S.cracks=[]; stopTimer(); setLife(1); const l=$('#light'); l.style.right=''; l.style.transform=''; quiet.style.setProperty('--qs',1); drawCracks(); world.className='world'; world.dataset.bg='street'; setWorld(); world.style.setProperty('--dark',0);
   $('#max').classList.remove('in'); world.querySelectorAll('.orb').forEach(o=>o.remove()); $('#end').classList.remove('on'); $('#godlight').classList.remove('on'); hideSay(); }
 
 /* ---------- управление ---------- */
