@@ -36,3 +36,19 @@
 Брать из навыка схему (блоки 10 с, сценарий-проверка, замер голоса, склейка), генерацию вести через Magnific, голос Fish,
 субтитры и монтаж — наш Remotion по своим правилам. Наш обычный монтаж из своих съёмок почти бесплатен по генерации;
 AI-ролик стоит $2–9 за 20 с плюс переделки, зато не нужна съёмка.
+
+## Поправка и находки (3.11, вечер)
+- **Content Factory у Higgsfield дешевле сырых моделей:** по их блогу 15 с = 15,75 кр. (~$0,79), 1 мин = 63 кр. (~$3,15) на тарифе Plus;
+  20 с ≈ 21 кр. ≈ $1. Это меньше нашего Seedance Mini в Magnific (2 800 кр. ≈ $2–3), но нужна подписка Higgsfield от $19/мес
+  (кредиты сгорают); у Magnific кредиты уже оплачены. Вероятно, Content Factory собирает из более дешёвых кадров — качество не сравнивали.
+  Источник: https://higgsfield.ai/blog/higgsfield-introduces-content-factory
+- Content Factory: 50+ пресетов, свои пресеты по ссылке на TikTok/Instagram (берёт структуру и темп, не текст), 1–4 эпизода,
+  15 с – 5 мин, голос по языку промпта (русский без акцента), перегенерация одной реплики. В Claude — `/content-factory` через MCP.
+- **Blender:** в навыках из `higgsfield-ai/skills` Blender нет (только генерация через облако + ffmpeg; у `higgsfield-websites` есть
+  Python-скрипты для GLB-риггинга игр). Отдельно есть **плагин Higgsfield для Blender** и MCP-мост `bridge.higgsfield.ai/mcp`:
+  Scene Builder, 3D-модель с UV и PBR, риг и анимация по описанию, камера от телефона, видео Seedance 2.5 из сцены.
+  Тратит кредиты Higgsfield. https://higgsfield.ai/blog/higgsfield-blender-plugin
+- **`higgsfield-ai/higgsfield-video-engineer`** (MIT, с 27.10): ролики, где каждый кадр рисует код, свой WebGPU-рендерер
+  (войлок, бумага, глина, стекло, дым), локально, без облака и кредитов; агентный процесс «сюжет → музыка → раскадровка → концепты →
+  персонажи и сцена → черновой монтаж → финал → звук». Ближе всего к нашим Remotion/Blender-мультам — кандидат на изучение.
+- Changelog: https://higgsfield.ai/creator-hub/changelog . Сторож: `tools/watch_higgsfield.py` → `higgsfield-watch.md`.

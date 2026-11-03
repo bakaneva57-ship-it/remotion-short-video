@@ -119,3 +119,5 @@
 | Навыки установились, а Claude Code их не видит | Установщик положил их в `~/.agents/skills`, не в `~/.claude/skills` | Ссылки: `for d in ~/.agents/skills/higgsfield-*; do ln -sn "$d" ~/.claude/skills/; done`, затем перезапуск Claude Code |
 | `higgsfield account status`: «No workspace selected» | После входа рабочее пространство не выбрано | `higgsfield workspace list`, затем `higgsfield workspace set <id>` |
 | Агент не может сам запустить `npm i -g` / `npx skills` | Автозащита Claude Code блокирует скачивание и запуск чужого кода | Пользователь вводит команды в терминале сам или добавляет правило-разрешение |
+| Fish: `HTTP 401`, ответ `{"message":"Token expired"}` | Ключ `FISH_AUDIO_API_KEY` в `engine/remotion/.env` просрочен | Попросить пользователя новый ключ, заменить в `.env`; на Magnific TTS без «да» не переходить |
+| Сторож/скрипт Higgsfield в zsh: `No model with job_type "seedance_2_5 --duration …"` | zsh не делит строку `$args` на слова | `bash -c` или массив |

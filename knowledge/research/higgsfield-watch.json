@@ -1,0 +1,288 @@
+{
+ "changelog": [
+  "Higgsfield Mangaka",
+  "Higgsfield Global Film Festival winners announced",
+  "Higgsfield Intone",
+  "Ideogram 4.5 Precise Edit",
+  "GPT-6.1 Terra",
+  "Higgsfield Playable",
+  "Ideogram Vector 1.0",
+  "Kimi K3.1 Pro",
+  "Content Factory",
+  "Higgsfield Weekly Challenge",
+  "Kling 4.0",
+  "Chinese language support",
+  "Genjutsu Lite",
+  "3D Angles",
+  "Higgsfield x Iman Gadzhi Discord contest",
+  "Higgsfield Academy adds the AI Creation: First Steps course",
+  "FLUX 3 Video Upscaler update",
+  "Higgsfield Community",
+  "Unlimited Wan 3.0 for 7 days and 60% off on the API",
+  "Katana",
+  "Film Festival Audience Choice voting is open",
+  "Higgsfield Discord 200K Contest",
+  "Ad Multiplier",
+  "Nano Banana 2.1",
+  "Higgsfield Global Film Festival dates updated",
+  "Seedance generation failures resolved",
+  "AI Influencer",
+  "Higgsfield API cashback",
+  "Grok Imagine Video 1.5",
+  "FLUX 3 Image",
+  "Seedance generation failures resolved",
+  "Ads Studio",
+  "Ideogram 4.5",
+  "Genjutsu Restyle",
+  "Higgsfield extension for ChatGPT",
+  "Seedance 2.0 generation failures and Seedance 2.5 delays resolved",
+  "OpenAI Dots",
+  "GPT-6.1 Sol",
+  "Credit reset: up to 2,000 free credits",
+  "Eleven v4",
+  "Claude Sonnet 5.5",
+  "Mobile interface redesign",
+  "Higgsfield API cashback",
+  "Production Skills Bundle",
+  "Seedream 5.0 Flash",
+  "Claude Opus 5.5",
+  "Seedance 2.5 Draft Mode",
+  "GPT Image 2.5",
+  "GPT-6 Sol and GPT-6 Luna",
+  "Grok 4.7",
+  "Higgsfield API",
+  "Presets for After Effects",
+  "AI Motion Designer",
+  "Effects 2.0 in the Higgsfield plugin for ChatGPT",
+  "Seedance 2.0 generation failures resolved",
+  "GPT Image 2 generation failures resolved",
+  "GPT-6 Astra in Higgsfield MCP",
+  "3D Jutsu",
+  "GPT-6 Astra",
+  "Claude Fable 5.1"
+ ],
+ "repos": {
+  "higgsfield-video-engineer": {
+   "pushed": "2026-11-03T01:55:02Z",
+   "desc": "Code-based films: every frame drawn by code, rendered by our own WebGPU path tracer on your local GPU. Agent skill inclu"
+  },
+  "higgsfield-js": {
+   "pushed": "2026-10-29T16:01:17Z",
+   "desc": "Official Higgsfield SDK for Node.js and TypeScript"
+  },
+  "skills": {
+   "pushed": "2026-10-27T17:54:03Z",
+   "desc": ""
+  },
+  "higgsfield": {
+   "pushed": "2026-10-26T23:17:51Z",
+   "desc": "Fault-tolerant, highly scalable GPU orchestration, and a machine learning framework designed for training models with bi"
+  },
+  "terraform-aws-alternat": {
+   "pushed": "2026-10-24T21:33:24Z",
+   "desc": "High availability implementation of AWS NAT instances."
+  },
+  "cli": {
+   "pushed": "2026-10-22T12:48:32Z",
+   "desc": "Higgsfield CLI"
+  },
+  "homebrew-tap": {
+   "pushed": "2026-10-16T23:43:08Z",
+   "desc": "Higgsfield Homebrew tap"
+  },
+  "app-templates": {
+   "pushed": "2026-10-15T21:28:04Z",
+   "desc": "Higgsfield app templates (studio, preset, app-detail) as a shadcn registry"
+  },
+  "higgsfield-client": {
+   "pushed": "2026-09-17T17:01:20Z",
+   "desc": "Python SDK for Higgsfield API"
+  },
+  "omagotchi": {
+   "pushed": "2026-09-05T10:47:17Z",
+   "desc": "AI-generated desktop avatar for Omarchy — 8-bit sprites of you from one photo, via Higgsfield"
+  },
+  "cursor-plugin": {
+   "pushed": "2026-08-22T17:55:54Z",
+   "desc": ""
+  }
+ },
+ "commits:skills": [
+  {
+   "sha": "4d07574",
+   "date": "2026-10-27",
+   "msg": "Merge pull request #15 from higgsfield-ai/feat/misteralen/faceless-video-skill"
+  },
+  {
+   "sha": "aa0041c",
+   "date": "2026-10-27",
+   "msg": "Clarify song retry and review"
+  },
+  {
+   "sha": "068db9b",
+   "date": "2026-10-27",
+   "msg": "Clarify scene generation order"
+  },
+  {
+   "sha": "22ae70f",
+   "date": "2026-10-27",
+   "msg": "Verify picture variation provenance"
+  },
+  {
+   "sha": "b7d7e20",
+   "date": "2026-10-27",
+   "msg": "Preserve explicit production modes"
+  },
+  {
+   "sha": "5e91d09",
+   "date": "2026-10-27",
+   "msg": "Enforce validated script duration"
+  },
+  {
+   "sha": "f519a48",
+   "date": "2026-10-27",
+   "msg": "Preserve dialogue audio during assembly"
+  },
+  {
+   "sha": "59e4e4a",
+   "date": "2026-10-27",
+   "msg": "Keep video helper checks dependency free"
+  },
+  {
+   "sha": "5c9966b",
+   "date": "2026-10-27",
+   "msg": "Install FFmpeg for video checks"
+  },
+  {
+   "sha": "eac5c12",
+   "date": "2026-10-27",
+   "msg": "Add faceless video skill"
+  },
+  {
+   "sha": "9b13ee6",
+   "date": "2026-10-26",
+   "msg": "Merge pull request #14 from higgsfield-ai/fix/misteralen/current-video-model-examples"
+  },
+  {
+   "sha": "04644ef",
+   "date": "2026-10-26",
+   "msg": "fix(video): refresh model examples and reference inputs"
+  },
+  {
+   "sha": "f83af0b",
+   "date": "2026-09-26",
+   "msg": "Merge pull request #11 from higgsfield-ai/chore/misteralen/release-0-13-0"
+  },
+  {
+   "sha": "07c145e",
+   "date": "2026-09-26",
+   "msg": "chore: release 0.13.0; fix Claude Code slash command names"
+  },
+  {
+   "sha": "1a93c0b",
+   "date": "2026-09-26",
+   "msg": "Merge pull request #10 from higgsfield-ai/fix/misteralen/claude-plugin-install"
+  }
+ ],
+ "commits:cli": [
+  {
+   "sha": "fd21e7c",
+   "date": "2026-10-16",
+   "msg": "Merge pull request #107 from higgsfield-ai/fix/arsu/install-sh-checksum"
+  },
+  {
+   "sha": "89388cd",
+   "date": "2026-10-16",
+   "msg": "fix(install): verify release tarball sha256 against checksums.txt"
+  },
+  {
+   "sha": "dc7e2d2",
+   "date": "2026-09-11",
+   "msg": "Merge pull request #88 from higgsfield-ai/codex/model-defaults-refresh"
+  },
+  {
+   "sha": "3e52877",
+   "date": "2026-09-11",
+   "msg": "docs: refresh recommended image and video models"
+  },
+  {
+   "sha": "50adef1",
+   "date": "2026-09-11",
+   "msg": "Merge pull request #87 from higgsfield-ai/codex/gpt-social-ratios-docs"
+  },
+  {
+   "sha": "14399dd",
+   "date": "2026-09-11",
+   "msg": "docs: describe GPT portrait and landscape social formats"
+  },
+  {
+   "sha": "8827135",
+   "date": "2026-07-18",
+   "msg": "docs(website): document required --category flag + website categories command"
+  },
+  {
+   "sha": "408a379",
+   "date": "2026-07-16",
+   "msg": "docs(game): document deploy and publish commands"
+  },
+  {
+   "sha": "242ac3a",
+   "date": "2026-07-16",
+   "msg": "docs(explainer): document block assembly workflow"
+  },
+  {
+   "sha": "2124b6f",
+   "date": "2026-07-15",
+   "msg": "feat(template-support): updated docs to sync app start-template"
+  },
+  {
+   "sha": "172e60e",
+   "date": "2026-07-11",
+   "msg": "feat(readme): document website create --template (app starter templates)"
+  },
+  {
+   "sha": "c5ad071",
+   "date": "2026-07-10",
+   "msg": "docs(readme): document website contest command; publish prints listing URL"
+  },
+  {
+   "sha": "e723aff",
+   "date": "2026-07-10",
+   "msg": "docs(readme): document website rename"
+  },
+  {
+   "sha": "ede1815",
+   "date": "2026-07-08",
+   "msg": "docs(readme): publish no longer deploys — deploy first"
+  },
+  {
+   "sha": "e627e0f",
+   "date": "2026-07-06",
+   "msg": "docs: document website create --subdomain (recommend always setting it)"
+  }
+ ],
+ "commits:higgsfield-video-engineer": [
+  {
+   "sha": "082bfd7",
+   "date": "2026-10-28",
+   "msg": "refactor(beatmap): replace librosa with numpy/scipy, one python lock file"
+  },
+  {
+   "sha": "6c29386",
+   "date": "2026-10-28",
+   "msg": "refactor(example): write sound with scipy, drop soundfile and the sound package group"
+  },
+  {
+   "sha": "bb9230a",
+   "date": "2026-10-28",
+   "msg": "fix(security): upload only known render inputs, resolve symlinks before serving web files"
+  },
+  {
+   "sha": "965e45b",
+   "date": "2026-10-27",
+   "msg": "feat: initial release of higgsfield video engineer"
+  }
+ ],
+ "npm_cli": "1.2.2",
+ "checked": "2026-11-03T17:10"
+}

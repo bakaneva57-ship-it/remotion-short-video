@@ -14,6 +14,19 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-03 (вечер, 2) — проект «А что если…», сторож Higgsfield
+- **Было:** AI-видео без лица не делали; за Higgsfield никто не следил.
+- **Стало:** проект `projects/what-if/` (README, CHANGELOG, паспорт ролика `claude-president`); композиция
+  `WhatIf-claude-president` (`engine/remotion/src/whatif/WhatIfClaude.tsx`): 2 блока Seedance 2.0 Mini из Magnific + счётчик,
+  шкала, курсивные подписи в стиле «Heatwave Park». Инструмент `tools/watch_higgsfield.py` (changelog, репозитории, коммиты, версия CLI;
+  состояние `knowledge/research/higgsfield-watch.json`, отчёт `higgsfield-watch.md`), шаг в протоколе начала сессии раз в 7 дней.
+- **Почему:** «да запускай» (Magnific, Seedance 2.0 Mini, 720p); «Я хочу, чтобы ты следил за Higgsfield, за обновлениями».
+- **Затронуто:** `CLAUDE.md`, `engine/remotion/src/Root.tsx`, `src/whatif/`, `tools/`, `projects/what-if/`, `projects/README.md`,
+  `knowledge/pitfalls.md`, `knowledge/research/`.
+- **Проверено:** `npx tsc --noEmit` 0 ошибок; черновик 20,0 с, кадры просмотрены; сторож отработал дважды (снимок + «без изменений»);
+  потрачено 2 800 кр. Magnific (остаток ~328 тыс.).
+- **Откат:** коммит `a145a6e`.
+
 ## 2026-11-03 (вечер) — Higgsfield: CLI и навыки установлены
 - **Было:** Higgsfield не был подключён; коннектор claude.ai требует авторизации (окно без входа OAuth).
 - **Стало:** `higgsfield` 1.2.2 в `/usr/local/bin` (ставила пользователь через sudo), вход выполнен (аккаунт dariawork042@gmail.com,

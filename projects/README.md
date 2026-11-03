@@ -19,6 +19,7 @@
 | [`mult-reels`](mult-reels/README.md) | Мульты-Reels про Claude (бумажные, кукольные, воксельные, гайды) | пробы 22–25.10 |
 | [`reels-church`](reels-church/README.md) | Проект «Reels про церковь» (Милена) и общие правила вертикальных Reels | работа 22.10–26.10 |
 | [`roliki-po-refam`](roliki-po-refam/README.md) | Ролики по рефам (акварельное аниме, пластилин) | проба (01-скала-доска-море) |
+| [`what-if`](what-if/README.md) | «А что если…»: AI-ролики без лица (Seedance в Magnific + Remotion) | черновик 3.11 |
 | [`vibe-reel`](vibe-reel/README.md) | 3D-ролик «Проснёшься с тягой к вайбкодингу» (героиня-копия) | одобрен 29.10 |
 | [`vlad`](vlad/README.md) | Влад: ультра-монтаж (V3, плашки-телефоны) | пауза (на 29.10) |
 | [`vystuplenie-youtube`](vystuplenie-youtube/README.md) | Выступление: длинный монтаж для YouTube (33 мин) | готово (`~/Desktop/ГОТОВОЕ-выступление-33-мин.mp4`) |

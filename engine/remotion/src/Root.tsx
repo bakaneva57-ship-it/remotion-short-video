@@ -22,6 +22,7 @@ import { BLENDER_DIALOG_FRAMES, BlenderDialog } from "./mult/BlenderDialog";
 import { BLENDER_DIALOG2_FRAMES, BlenderDialog2 } from "./mult/BlenderDialog2";
 import { BLENDER_DIALOG3_FRAMES, BlenderDialog3 } from "./mult/BlenderDialog3";
 import { VIBE_FRAMES, VibeReel } from "./vibe/VibeReel";
+import { WHATIF_FPS, WHATIF_FRAMES, WhatIfClaude } from "./whatif/WhatIfClaude";
 import { LIFT_FRAMES, LiftReel } from "./lift/LiftReel";
 import { BeforeAfter, BEFORE_AFTER_FRAMES } from "./demo/BeforeAfter";
 import { HowTo, HOWTO_FRAMES } from "./demo/HowTo";
@@ -305,6 +306,9 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={{ src: staticFile("p2all.mp4") }}
         />
+      </Folder>
+      <Folder name="What-if">
+        <Composition id="WhatIf-claude-president" component={WhatIfClaude} width={1080} height={1920} fps={WHATIF_FPS} durationInFrames={WHATIF_FRAMES} />
       </Folder>
       <Folder name="Archive">
         <Folder name="Mult-tests">

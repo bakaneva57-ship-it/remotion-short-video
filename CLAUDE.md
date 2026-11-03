@@ -16,7 +16,7 @@
 | `engine/remotion/` | **код** Remotion: `src/` композиции, `scripts/` конвейер, `public/` ассеты. Команды: [`engine/remotion/CLAUDE.md`](engine/remotion/CLAUDE.md) | правки кода, рендер |
 | `engine/blender/` | 3D: скрипты Blender (диалог, лифт, вайб) | формат D |
 | `engine/hyperframes/` | HyperFrames (HTML → MP4) | моушен-графика HTML |
-| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы) | всегда |
+| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы), `watch_higgsfield.py` (сторож обновлений Higgsfield) | всегда |
 | `.claude/` | навыки Remotion, агенты-сценаристы, `settings.json` (Stop-хук: не даёт закончить, если код/план изменён без записи в CHANGELOG/PASSPORT) | Claude Code |
 
 Вне дома: рендеры `~/Movies/Ролики` (ярлык `renders`), обмен с телефоном iCloud `Монтаж-обмен/входящие|готовые|для-телефона`,
@@ -28,6 +28,7 @@
 
 **Начало:**
 1. Прочитать `knowledge/README.md` → `knowledge/ROADMAP.md` (раздел «Сейчас») → последнюю запись `knowledge/CHANGELOG.md`.
+   Запустить `python3 tools/watch_higgsfield.py --if-older 7` (раз в неделю); если есть новое — коротко сказать пользователю.
 2. Определить проект → прочитать `projects/<проект>/README.md` и CHANGELOG проекта; для ролика его `PASSPORT.md`.
 3. Прочитать правила формата (`knowledge/formats/...`) и общий свод `knowledge/rules/README.md` + `knowledge/rules/checklist.md`.
 4. Повторить пользователю задачу и результат в двух строках, для нетривиального показать план.
