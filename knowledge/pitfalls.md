@@ -109,3 +109,13 @@
 | `npx hyperframes` падает `EACCES … ~/.npm`, «sudo chown -R 501:20 ~/.npm» | Папка кэша npm когда-то создана от root | Не трогать права, а давать свой кэш: `export npm_config_cache=/tmp/npm-cache-hf` (или в scratchpad) |
 | Перенос из iCloud идёт часами, `brctl status` показывает `downloading:20%` | Медленная сеть/облако, файлы `dataless` | `tools/move_from_icloud.py` в `nohup`: ставит все папки в очередь и переносит каждую, как только она скачалась; журнал `archive/move-from-icloud.log` |
 | Проверка «всё ли скачано из iCloud» показала 0 облачных файлов, а потом `cmp`/разбор завис на чтении (3.11.2026, Пусан: на деле 136 из 150 в облаке) | `find -flags dataless` на macOS молча ничего не находит; `du -sh` считает только скачанное (825 МБ вместо 5,7 ГБ) | Проверять по каждому файлу: флаг `dataless` в `ls -lO` или `st_blocks*512 < st_size`. `tools/footage.py` и `tools/move_from_icloud.py` проверяют сами и облачные файлы не читают |
+
+## Установка Higgsfield (3.11.2026)
+
+| Что случилось | Причина | Что делать |
+|---|---|---|
+| `npm i -g @higgsfield/cli` прошла, а команды `higgsfield` нет | `/usr/local/lib/node_modules` принадлежит root, установка молча упала с EACCES | Пользователь сам запускает `sudo npm i -g @higgsfield/cli`, пароль Mac при вводе не виден |
+| `npx skills add` показывает список, но навыки «не выбираются» | Меню с галочками в терминале, мышь в нём не работает | Стрелки, пробел ставит галочку, Enter подтверждает; без меню: `npx skills add higgsfield-ai/skills --skill '*' -g -a claude-code -y` |
+| Навыки установились, а Claude Code их не видит | Установщик положил их в `~/.agents/skills`, не в `~/.claude/skills` | Ссылки: `for d in ~/.agents/skills/higgsfield-*; do ln -sn "$d" ~/.claude/skills/; done`, затем перезапуск Claude Code |
+| `higgsfield account status`: «No workspace selected» | После входа рабочее пространство не выбрано | `higgsfield workspace list`, затем `higgsfield workspace set <id>` |
+| Агент не может сам запустить `npm i -g` / `npx skills` | Автозащита Claude Code блокирует скачивание и запуск чужого кода | Пользователь вводит команды в терминале сам или добавляет правило-разрешение |

@@ -14,6 +14,16 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-03 (вечер) — Higgsfield: CLI и навыки установлены
+- **Было:** Higgsfield не был подключён; коннектор claude.ai требует авторизации (окно без входа OAuth).
+- **Стало:** `higgsfield` 1.2.2 в `/usr/local/bin` (ставила пользователь через sudo), вход выполнен (аккаунт dariawork042@gmail.com,
+  workspace Private `fa591554-…`, тариф free, **0 кредитов**). 9 навыков `higgsfield-*` из официального `higgsfield-ai/skills`
+  лежат в `~/.agents/skills`, в `~/.claude/skills` на них ссылки (так их обновит `npx skills update`). Заодно поставился `find-skills`.
+- **Почему:** пользователь попросила: «Set up Higgsfield for me so I can generate images and videos from here».
+- **Затронуто:** только системные папки вне дома (`~/.claude/skills`, `~/.agents/skills`, глобальный npm); в доме `knowledge/pitfalls.md`.
+- **Проверено:** `higgsfield version`, `higgsfield account status`, 9 ссылок в `~/.claude/skills`. Тестовую генерацию не делали: нет кредитов, нужно «да».
+- **Откат:** `npm rm -g @higgsfield/cli`; `npx skills remove -g --skill 'higgsfield-*'` и удалить ссылки `~/.claude/skills/higgsfield-*` (после «да»).
+
 ## 2026-11-03 (день, 2-й чат) — инструмент разбора исходников `tools/footage.py`
 - **Было:** разбор папки клипов (дата, дубли « 2», группировка, контактные листы) делался вручную командами в чате; `cmp` дублей
   зависал на облачных файлах; готового инструмента не было (только `stock_sheet.sh` для стоков и `moodboard.py` для рефа).
