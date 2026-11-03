@@ -1,3 +1,5 @@
+"""Положение лица по кадрам (2 к/с, детектор YuNet models/yunet.onnx): печатает JSON для plan["faces"].
+Запуск из engine/remotion: .venv/bin/python scripts/tools/faces_xy.py <видео.mp4> > public/<код>/<имя>-faces.json"""
 import sys, subprocess, cv2, numpy as np, json
 src = sys.argv[1]
 w, h = 270, 480

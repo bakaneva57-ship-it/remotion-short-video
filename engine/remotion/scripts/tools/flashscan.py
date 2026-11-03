@@ -1,3 +1,5 @@
+"""Проверка готового ролика на мигание: ищет короткие (1–4 кадра) участки «бумажного» фона между вставками.
+Запуск: .venv/bin/python scripts/tools/flashscan.py <готовый.mp4>; печатает подозрительные отрезки (см. knowledge/rules/checklist.md)."""
 import sys, subprocess, numpy as np
 src=sys.argv[1]; w,h=54,96; fps=10
 p=subprocess.run(["ffmpeg","-v","error","-i",src,"-vf",f"fps={fps},scale={w}:{h}","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True).stdout

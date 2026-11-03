@@ -12,8 +12,8 @@
 | `engine/remotion/` | **код** Remotion: `src/` композиции, `scripts/` конвейер, `public/` ассеты. Команды: [`engine/remotion/CLAUDE.md`](engine/remotion/CLAUDE.md) | правки кода, рендер |
 | `engine/blender/` | 3D: скрипты Blender (диалог, лифт, вайб) | формат D |
 | `engine/hyperframes/` | HyperFrames (HTML → MP4) | моушен-графика HTML |
-| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика) | всегда |
-| `.claude/` | навыки Remotion и агенты-сценаристы | Claude Code |
+| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа) | всегда |
+| `.claude/` | навыки Remotion, агенты-сценаристы, `settings.json` (Stop-хук: не даёт закончить, если код/план изменён без записи в CHANGELOG/PASSPORT) | Claude Code |
 
 Вне дома (медиа, не код): исходники и референсы `~/Desktop/монтаж` (iCloud), рендеры `~/Movies/Ролики`,
 обмен с телефоном iCloud `Монтаж-обмен/входящие|готовые`. Все эти пути задаются только в

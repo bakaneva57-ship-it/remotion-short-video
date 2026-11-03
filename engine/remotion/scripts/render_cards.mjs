@@ -1,3 +1,5 @@
+// Рендер карточек ролика про автомонтаж (композиция TalkCard, ProRes 4444 с альфой) по списку cards.json.
+// Запуск из engine/remotion: node scripts/render_cards.mjs [фильтр_id]; данные и результат: projects/avtomontazh-reel/cards/.
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
