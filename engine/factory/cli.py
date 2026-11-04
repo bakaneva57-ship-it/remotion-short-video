@@ -281,5 +281,37 @@ def footage_cmd(src: str, project: str, as_json: bool) -> None:
     rep.done(0)
 
 
+@main.command("run", context_settings={"ignore_unknown_options": True, "allow_interspersed_args": False},
+              help="Шаг конвейера (существующий скрипт): tools/factory run <шаг> [аргументы скрипта]. Список: --list")
+@click.argument("step", required=False)
+@click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@click.option("--list", "list_", is_flag=True, help="все шаги по группам")
+@click.option("--approve-spend", is_flag=True, help="«да» на платный шаг")
+@json_opt
+def run_cmd(step: str | None, args: tuple[str, ...], list_: bool, approve_spend: bool, as_json: bool) -> None:
+    from . import pipeline as P
+    rep = Report("run", as_json)
+    if list_ or not step:
+        groups: dict[str, list[str]] = {}
+        for name, st in P.STEPS.items():
+            groups.setdefault(st.group, []).append(f"  {name:<18} {st.help}{'  [платно]' if st.paid else ''}")
+        rep.data["steps"] = {n: {"group": st.group, "help": st.help, "paid": st.paid} for n, st in P.STEPS.items()}
+        for g, lines in groups.items():
+            rep.say(f"{g}:")
+            for line in lines:
+                rep.say(line)
+        rep.done(0)
+    try:
+        res = P.run(step, list(args), approve_spend=approve_spend)
+    except P.StepError as e:
+        rep.fail(str(e), 3 if "платный" in str(e) else 1)
+    rep.data.update(res)
+    rep.say(res["stdout_tail"] or "")
+    if res["code"]:
+        rep.fail(f"шаг {step} завершился с кодом {res['code']}: {res['stderr_tail'][-500:]}")
+    rep.say(f"готово за {res['seconds']} с ({res['job']})")
+    rep.done(0)
+
+
 if __name__ == "__main__":
     main()
