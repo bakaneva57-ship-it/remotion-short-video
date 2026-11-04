@@ -8,12 +8,13 @@
 |---|---|---|
 | Цели, этапы, что сейчас и что дальше | [`ROADMAP.md`](ROADMAP.md) | начало и конец сессии, смена приоритета |
 | **Паспорт изменений системы** (код, структура, правила, инструменты) | [`CHANGELOG.md`](CHANGELOG.md) | сразу после изменения |
-| Аудит системы и найденные проблемы | [`AUDIT-2026-11-03.md`](AUDIT-2026-11-03.md), [`AUDIT-code-2026-11-04.md`](AUDIT-code-2026-11-04.md) | при каждом аудите новый файл |
+| Аудит системы и найденные проблемы | [`AUDIT-2026-11-03.md`](AUDIT-2026-11-03.md), [`AUDIT-code-2026-11-04.md`](AUDIT-code-2026-11-04.md), [`AUDIT-studio-ui-2026-11-04.md`](AUDIT-studio-ui-2026-11-04.md) | при каждом аудите новый файл |
 | **База завода** (факты, правила, правки, рефы, планы, векторы) — не здесь, а в двери `base/` | `base/README.md`; писать только `tools/factory base add`, читать `tools/factory base search` или Студию | сразу; записи не удаляются, исправление — новое событие (`supersedes`) |
 | Команды завода `tools/factory` (что запускает конвейер без Claude) | [`architecture/cli-v1.md`](architecture/cli-v1.md), код `engine/factory/` | новая команда или шаг |
 | Студия (интерфейс) | [`architecture/studio-v0.2.md`](architecture/studio-v0.2.md), код `engine/studio/` + `engine/factory/api.py` | новый раздел, решение по виду |
 | Ошибки и ловушки (симптом → причина → обход) | [`pitfalls.md`](pitfalls.md) | сразу, как ошибка понята |
 | Общие правила монтажа для всех роликов | [`rules/README.md`](rules/README.md) | новое общее правило пользователя |
+| Правила интерфейса Студии (слова пользователя) | [`rules/studio-ui.md`](rules/studio-ui.md) | новое замечание по интерфейсу |
 | Чек-лист перед показом черновика | [`rules/checklist.md`](rules/checklist.md) | правило, которое можно проверить |
 | Как мы работаем вместе; роль «главный по монтажу» | [`rules/rules-of-work.md`](rules/rules-of-work.md), [`rules/manager-role.md`](rules/manager-role.md) | редко |
 | Форматы (A ультра, B обычный, C код, D Blender, разговорный) | [`formats/README.md`](formats/README.md), [`formats/talking-head/PLAYBOOK.md`](formats/talking-head/PLAYBOOK.md) | новое правило формата |
