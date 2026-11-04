@@ -11,7 +11,8 @@ K = ROOT / "public/kurchanov"
 W_, H_ = 720, 1280
 STRIP_H, INS_H = 448, 832
 OUT = RENDERS / "КАК КУРЧАНОВ"
-WORK = Path("/private/tmp/kurchanov-work"); WORK.mkdir(exist_ok=True, parents=True)
+from paths import WORK as _W  # noqa: E402
+WORK = _W / "kurchanov"; WORK.mkdir(exist_ok=True, parents=True)
 (WORK / "shots").mkdir(exist_ok=True); (WORK / "caps").mkdir(exist_ok=True)
 plan = json.load(open(PROJECTS / "kurchanov/data/plan.json"))
 cfg = json.load(open(PROJECTS / "kurchanov/data/shots.json"))

@@ -1,13 +1,14 @@
 """Фото из экспорта чата -> public/assets/library/фото-*/ + дописывает data/library.json.
 Индексы взяты из раскадровок (порядок: дата, номер в чате). Дубли по картинке отбрасываются."""
 from __future__ import annotations
+from paths import WORK  # noqa: E402
 import json
 from pathlib import Path
 from PIL import Image
 
 PHOTOS = Path("inbox/past/телега чат с монтажерами/photos")
 OUT = Path("public/assets/library")
-names = json.loads(Path("/tmp/photolist.json").read_text(encoding="utf-8"))
+names = json.loads((WORK / "library" / "photolist.json").read_text(encoding="utf-8"))
 
 
 def rng(*parts):

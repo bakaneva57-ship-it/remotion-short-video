@@ -4,7 +4,7 @@
 Запуск (полный рецепт и шаги: projects/kurchanov/PLAYBOOK.md):
   .venv/bin/python scripts/build_kurchanov2.py [--redo] [--max=36] [--name=...]
       [--recipe=projects/kurchanov/data/recipe-v8.json] [--plan=projects/kurchanov/data/plan.json]
-      [--src=public/kurchanov/src.mp4] [--clips=public/kurchanov/clips] [--out=~/Movies/Ролики/ПАПКА] [--work=/private/tmp/имя]
+      [--src=public/kurchanov/src.mp4] [--clips=public/kurchanov/clips] [--out=~/Movies/Ролики/ПАПКА] [--work=work/kurchanov/v2]
 Без --recipe берётся список вставок, зашитый ниже (v8 «Курчанов»); для нового ролика сделайте свой recipe.json."""
 import json, subprocess, sys
 from pathlib import Path
@@ -21,7 +21,8 @@ W_, H_ = 720, 1280
 SEAM = 640; INS_H = H_ - SEAM
 FPS = 30
 OUT = Path(arg("--out", RENDERS / "КАК КУРЧАНОВ")).expanduser()
-WORK = Path(arg("--work", "/private/tmp/kurchanov-work/v2")); (WORK / "shots").mkdir(exist_ok=True, parents=True); (WORK / "caps").mkdir(exist_ok=True)
+from paths import WORK as _W  # noqa: E402
+WORK = Path(arg("--work", str(_W / "kurchanov" / "v2"))); (WORK / "shots").mkdir(exist_ok=True, parents=True); (WORK / "caps").mkdir(exist_ok=True)
 plan = json.load(open(arg("--plan", PROJECTS / "kurchanov/data/plan.json")))
 REDO = "--redo" in sys.argv
 MAXT = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--max=")), None)

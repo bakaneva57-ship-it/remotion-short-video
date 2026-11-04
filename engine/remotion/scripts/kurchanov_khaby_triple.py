@@ -1,5 +1,7 @@
 """Карточка «повторяемый формат»: три телефона с разными роликами Khaby Lame на бумаге в клетку (720x640, 2.1 с).
 Запуск: .venv/bin/python scripts/kurchanov_khaby_triple.py"""
+from paths import WORK  # noqa: E402
+KW = WORK / "kurchanov"; KW.mkdir(parents=True, exist_ok=True)
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -16,11 +18,11 @@ for x in xs:
     sh = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle(((x - 8 + 5) * S, (y0 - 8 + 14) * S, (x + cw + 8 + 5) * S, (y0 + ch + 8 + 14) * S), radius=34 * S, fill=(0, 0, 0, 70))
     bg.paste(sh, (0, 0), sh)
     d.rounded_rectangle(((x - 8) * S, (y0 - 8) * S, (x + cw + 8) * S, (y0 + ch + 8) * S), radius=32 * S, fill=INK)
-bg = bg.resize((W, H), Image.LANCZOS); bg.save("/private/tmp/kurchanov-work/triple_bg.png")
+bg = bg.resize((W, H), Image.LANCZOS); bg.save(str(KW / "triple_bg.png"))
 mask = Image.new("L", (cw * S, ch * S), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw * S - 1, ch * S - 1), radius=26 * S, fill=255)
-mask = mask.resize((cw, ch), Image.LANCZOS); mask.save("/private/tmp/kurchanov-work/triple_mask.png")
+mask = mask.resize((cw, ch), Image.LANCZOS); mask.save(str(KW / "triple_mask.png"))
 clips = [("kh/JG8sEqHWkVg.mp4", 6.6), ("kh/uMLPNVYBkdQ.mp4", 10.5), ("kh/3CTf_PkIKs4.mp4", 12.5)]
-cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", "/private/tmp/kurchanov-work/triple_bg.png", "-loop", "1", "-i", "/private/tmp/kurchanov-work/triple_mask.png"]
+cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(KW / "triple_bg.png"), "-loop", "1", "-i", str(KW / "triple_mask.png")]
 for f, ss in clips: cmd += ["-ss", str(ss), "-t", "2.4", "-i", str(K / f)]
 fg = ";".join(f"[{i+2}:v]scale={cw}:{ch},format=yuva420p[c{i}];[c{i}][1:v]alphamerge[m{i}]" for i in range(3))
 fg += ";[0:v][m0]overlay=%d:%d[o0];[o0][m1]overlay=%d:%d[o1];[o1][m2]overlay=%d:%d,format=yuv420p[o]" % (xs[0], y0, xs[1], y0, xs[2], y0)
