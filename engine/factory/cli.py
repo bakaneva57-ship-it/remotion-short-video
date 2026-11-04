@@ -211,5 +211,61 @@ def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookie
     rep.done(0)
 
 
+@main.group(help="Разбор: референсы, исходники")
+def analyze() -> None:
+    pass
+
+
+@analyze.command("ref", help="Авторазбор рефа: мудборд, планы с кадрами, камера, расшифровка (рус.) → База")
+@click.argument("ref")
+@click.option("--lang", help="язык речи, если в описании ролика не указан (ru — расшифровка GigaAM)")
+@click.option("--force", is_flag=True, help="разобрать заново (старые события остаются)")
+@json_opt
+def analyze_ref_cmd(ref: str, lang: str | None, force: bool, as_json: bool) -> None:
+    from . import analyze as A
+    rep = Report("analyze ref", as_json)
+    try:
+        res = A.analyze_ref(ref, lang=lang, force=force)
+    except A.AnalyzeError as e:
+        rep.data["warnings"].append(str(e))
+        rep.say(f"разбор не удался: {e}")
+        rep.done(1)
+    rep.data.update(res)
+    rep.data["events"] = res.get("events", [])
+    if res.get("skipped"):
+        rep.say(f"{ref}: {res['skipped']}")
+    else:
+        rep.say(f"{ref}: планов {res['shots']}, средний {res['avg_shot']} с, камера {res['camera']}")
+        rep.say(f"расшифровка: {res['transcript']}; событий: {len(res['events'])}; разбор: {res['folder']}")
+    rep.done(0)
+
+
+@main.command("footage", help="Разбор папки исходников (tools/footage.py) → projects/<проект>/footage/ + событие и листы в Базу")
+@click.argument("src")
+@click.option("--project", required=True, help="код проекта, например busan")
+@json_opt
+def footage_cmd(src: str, project: str, as_json: bool) -> None:
+    import subprocess
+    from .importers import _image
+    from .paths import FACTORY, PROJECTS, PYTHON
+    rep = Report("footage", as_json)
+    out = PROJECTS / project / "footage"
+    r = subprocess.run([str(PYTHON), str(FACTORY / "tools" / "footage.py"), src, str(out)], capture_output=True, text=True)
+    if r.returncode != 0:
+        rep.say(f"разбор не удался: {r.stderr.strip()[-300:]}")
+        rep.done(1)
+    rep.say(r.stdout.strip())
+    d = json.loads((out / "footage.json").read_text())
+    stamp = time.strftime("%Y%m%d-%H%M")
+    sheets = [x for sh in sorted(out.glob("sheet-*.jpg")) if (x := _image(sh, f"sheets/footage-{project}/{stamp}/{sh.name}"))]
+    cloud = sum(1 for line in (out / "FOOTAGE.md").read_text().splitlines() if "только в iCloud" in line)
+    e = ev_mod.emit("footage.analyzed", f"project:{project}",
+                    {"path": d["src"], "clips": len(d["clips"]), "report": str((out / "FOOTAGE.md").relative_to(FACTORY)),
+                     "sheets": sheets, "in_cloud_note": bool(cloud)}, actor="script:factory footage")
+    rep.data["events"].append(e["id"])
+    rep.data["outputs"] = [str(out.relative_to(FACTORY))] + sheets
+    rep.done(0)
+
+
 if __name__ == "__main__":
     main()
