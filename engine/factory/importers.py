@@ -110,7 +110,8 @@ def imp_catalog() -> list[dict]:
         for fm in re.finditer(r"^- ([А-ЯЁA-Za-z][^:\n]{1,60}): (.+)$", body, re.M):
             key, val = fm.group(1).strip(), fm.group(2).strip()
             if key.startswith("Реакция"):
-                reactions.append(f"{val} {key[len('Реакция'):].strip()}".strip())
+                if len(val.strip(" .«»")) > 4:  # «Реакция пользователя: нет.» — реакции нет, не записываем
+                    reactions.append(val)
             else:
                 fields[key] = f"{fields[key]} {val}" if key in fields else val
         status_raw = fields.get("Статус", "").lower()

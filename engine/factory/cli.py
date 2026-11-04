@@ -80,19 +80,45 @@ def base_rebuild(as_json: bool) -> None:
     rep.done(0)
 
 
-@base.command("search", help="Поиск по базе (по началу слов): tools/factory base search \"плашки лесенкой\"")
-@click.argument("query")
-@click.option("--type", "type_", help="только события этого типа, например rule.proposed")
+@base.command("search", help="Поиск: по словам (по умолчанию), по смыслу (--meaning) или похожие кадры (--image кадр.jpg)")
+@click.argument("query", required=False, default="")
+@click.option("--type", "type_", help="только события этого типа, например rule.proposed (поиск по словам)")
+@click.option("--meaning", is_flag=True, help="по смыслу (векторы USER-bge-m3)")
+@click.option("--image", "image", type=click.Path(exists=True), help="похожие кадры на эту картинку (SigLIP2)")
 @click.option("--limit", default=20, show_default=True)
 @json_opt
-def base_search(query: str, type_: str | None, limit: int, as_json: bool) -> None:
+def base_search(query: str, type_: str | None, meaning: bool, image: str | None, limit: int, as_json: bool) -> None:
+    from pathlib import Path
     from . import index
     rep = Report("base search", as_json)
+    if meaning or image:
+        from . import embed
+        embed.update()
+        hits = embed.search_image(Path(image), limit) if image else embed.search_text(query, limit)
+        rep.data["hits"] = hits
+        for h in hits:
+            rep.say(f"{h['score']:.2f}  {h['subject']:<44} {h['label'][:110]}")
+        rep.say(f"найдено: {len(hits)}")
+        rep.done(0)
     hits = index.search(query, limit=limit, type_=type_)
     rep.data["hits"] = hits
     for h in hits:
         rep.say(f"{h['time'][:10]}  {h['type']:<22} {h['subject']:<40} {h['snip']}")
     rep.say(f"найдено: {len(hits)}")
+    rep.done(0)
+
+
+@base.command("embed", help="Досчитать векторы (текст и картинки) для поиска по смыслу; --download — скачать модели")
+@click.option("--download", is_flag=True)
+@json_opt
+def base_embed(download: bool, as_json: bool) -> None:
+    from . import embed
+    rep = Report("base embed", as_json)
+    if download:
+        embed.download()
+    done = embed.update()
+    rep.data.update({"computed": done, "info": embed.info()})
+    rep.say(f"посчитано: текст {done['text']}, картинки {done['image']}; всего {embed.info()['items']}")
     rep.done(0)
 
 
