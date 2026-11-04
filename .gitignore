@@ -52,6 +52,9 @@ games/*/media/
 library/**
 !library/README.md
 archive/
+# База — свой приватный репозиторий (content-factory-base); индекс и векторы — производные
+base/
+.cache/
 renders
 
 # Higgsfield Video Engineer (чужой репозиторий, обновлять git pull)

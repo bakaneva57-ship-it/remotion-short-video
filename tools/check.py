@@ -31,7 +31,7 @@ REQUIRED = [
 SKIP_LINK_DIRS = {"research", "history", "node_modules", ".venv", "whisper.cpp", "public", "inbox", "work"}
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 HARDCODED = re.compile(r"/Users/darabakaneva|remotion-short-video|Movies/Ролики|Mobile Documents|Desktop/(?:монтаж|Сайты)")
-CODE_DIRS = ["engine/remotion/scripts", "engine/remotion/src", "engine/blender", "engine/hyperframes", "tools"]
+CODE_DIRS = ["engine/factory", "engine/remotion/scripts", "engine/remotion/src", "engine/blender", "engine/hyperframes", "tools"]
 CODE_EXT = {".py", ".sh", ".ts", ".tsx", ".mjs", ".js"}
 CODE_ALLOW = {"paths.py", "paths.sh", "check.py"}
 
