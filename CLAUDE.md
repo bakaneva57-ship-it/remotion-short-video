@@ -32,7 +32,7 @@
 ## Протокол сессии (обязательно)
 
 **Начало:**
-1. Прочитать `knowledge/README.md` → `knowledge/ROADMAP.md` (оба раздела: долгосрочный и краткосрочный) → последнюю запись `knowledge/CHANGELOG.md`.
+1. Прочитать `knowledge/PRODUCT.md` (о ферме: о чём продукт, кто что делает, путь ролика) → `knowledge/README.md` → `knowledge/ROADMAP.md` (оба раздела: долгосрочный и краткосрочный) → последнюю запись `knowledge/CHANGELOG.md`.
    Запустить `python3 tools/watch_higgsfield.py --if-older 7` (раз в неделю); если есть новое — коротко сказать пользователю.
 2. Определить проект → прочитать `projects/<проект>/README.md` и CHANGELOG проекта; для ролика его `PASSPORT.md`.
 3. Прочитать правила формата (`knowledge/formats/...`) и общий свод `knowledge/rules/README.md` + `knowledge/rules/checklist.md`.
@@ -43,6 +43,7 @@
 - правка пользователя по ролику → `PASSPORT.md` ролика (дословно, с датой) и, если это общее правило, в `knowledge/rules/` или `knowledge/patterns/catalog.md`;
 - правка по проекту (решение по серии, стилю, герою) → `projects/<проект>/CHANGELOG.md` (дословно, с датой);
 - правка по устройству завода (правила работы, процесс, интерфейс) → этот файл или `knowledge/rules/`, плюс запись в `knowledge/CHANGELOG.md`;
+- решение о самом продукте (для кого, роли, путь ролика, что делаем и не делаем) → `knowledge/PRODUCT.md` (журнал внизу файла);
 - ошибка/ловушка → `knowledge/pitfalls.md` (симптом → причина → обход);
 - изменение кода, структуры, правил → запись в `knowledge/CHANGELOG.md` (формат там же);
 - новый ролик → папка `projects/<проект>/videos/<ролик>/` из шаблонов `knowledge/templates/`; партитура `python3 tools/score.py`.

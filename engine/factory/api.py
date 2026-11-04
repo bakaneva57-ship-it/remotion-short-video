@@ -66,6 +66,58 @@ def overview() -> dict[str, Any]:
     }
 
 
+def _plain(text: str | None) -> str:
+    """Текст из паспорта без разметки Markdown: [слово](путь) → слово, без звёздочек и обратных кавычек."""
+    import re
+    return re.sub(r"[*`]", "", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text or "")).strip()
+
+
+_VIDEOS_SQL = ("SELECT v.id, v.title, v.project, p.name AS project_name, v.last_version, "
+               "(SELECT max(time) FROM events e WHERE e.subject = v.id AND e.superseded_by IS NULL) AS changed, "
+               "(SELECT count(*) FROM feedback f WHERE f.subject = v.id) AS feedback, "
+               "(SELECT quote FROM feedback f WHERE f.subject = v.id ORDER BY time DESC LIMIT 1) AS last_feedback "
+               "FROM videos v LEFT JOIN projects p ON p.id = v.project")
+
+
+@app.get("/api/desk")
+def desk() -> dict[str, Any]:
+    """Стол: ролики в работе, что ждёт решения пользователя, что делает завод — без служебных подробностей."""
+    from . import queue
+    _fresh()
+    jobs = E.find(("job.started", "job.finished", "job.failed"))
+    last: dict[str, dict] = {}
+    for j in jobs:  # последнее состояние каждой задачи
+        last[j["subject"]] = j
+    failed = [j for j in last.values() if j["type"] == "job.failed"][-5:][::-1]
+    running = [j for j in last.values() if j["type"] == "job.started"]
+    unanalyzed = _rows("SELECT r.id, r.author, r.platform FROM refs r WHERE r.platform IN ('tiktok','youtube','instagram') "
+                       "AND NOT EXISTS (SELECT 1 FROM shots s WHERE s.ref = r.id)")
+    st = index.stats()
+    return {
+        "videos": _rows(_VIDEOS_SQL + " ORDER BY changed DESC LIMIT 8"),
+        "pending_rules": index.rules("proposed"),
+        "failed": [{"id": j["id"], "step": j["data"].get("step"), "time": j["time"], "error": str(j["data"].get("error", ""))[-300:]}
+                   for j in failed],
+        "running": [{"step": j["data"].get("step"), "time": j["time"]} for j in running],
+        "waiting": queue.waiting(),
+        "unanalyzed": unanalyzed,
+        "base": {k: st[k] for k in ("styles", "patterns", "rules", "feedback", "refs", "events")},
+    }
+
+
+@app.get("/api/videos")
+def videos() -> list[dict[str, Any]]:
+    """Ролики по проектам (проекты без роликов — в конце, одной группой)."""
+    _fresh()
+    vids = _rows(_VIDEOS_SQL + " ORDER BY changed DESC")
+    out = []
+    for p in _rows("SELECT * FROM projects ORDER BY name"):
+        p["style"] = _plain(p["style"])
+        p["videos"] = [v for v in vids if v["project"] == p["id"]]
+        out.append(p)
+    return sorted(out, key=lambda p: (not p["videos"], -(len(p["videos"]))))
+
+
 @app.get("/api/engines")
 def engines() -> list[dict[str, Any]]:
     _fresh()
@@ -116,6 +168,7 @@ def project(project_id: str) -> dict[str, Any]:
     vids = _rows("SELECT * FROM videos WHERE project = ? ORDER BY id", project_id)
     for v in vids:
         v["feedback"] = _rows("SELECT quote, time FROM feedback WHERE subject = ? ORDER BY time", v["id"])
+    found[0]["style"] = _plain(found[0]["style"])
     return {"project": found[0], "videos": vids,
             "decisions": _rows("SELECT data, time FROM events WHERE subject = ? AND type = 'decision.recorded' "
                                "AND superseded_by IS NULL ORDER BY time", project_id)}
@@ -295,8 +348,9 @@ if DIST.exists():
 
     @app.get("/{full:path}")
     def spa(full: str) -> FileResponse:
-        """Любой адрес страницы отдаёт интерфейс (маршруты внутри React)."""
-        return FileResponse(DIST / "index.html")
+        """Любой адрес страницы отдаёт интерфейс (маршруты внутри React). index.html не кэшируется — иначе после сборки
+        браузер показывает прежнюю версию; файлы сборки с хешем в имени кэшировать можно."""
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 def serve(port: int = 8765) -> None:

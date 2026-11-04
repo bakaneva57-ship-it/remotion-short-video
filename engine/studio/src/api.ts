@@ -23,6 +23,14 @@ export type Insert = { id: number; name: string; url: string; when: string; tags
 export type Font = { name: string; family: string; url: string };
 export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
 export type Queued = { task: string };
+export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
+  changed: string | null; feedback: number; last_feedback: string | null };
+export type Desk = {
+  videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
+  running: { step: string; time: string }[]; waiting: { id: string; step: string; args: string[] }[];
+  unanalyzed: { id: string; author: string; platform: string }[]; base: Record<string, number>;
+};
+export type ProjectVideos = Project & { videos: VideoRow[] };
 export type Hit = { subject: string; label?: string; snip?: string; score?: number; type?: string; time?: string };
 
 // Ответ 402: платный шаг, в очередь ничего не ушло — страница показывает кнопку подтверждения траты.
@@ -58,6 +66,9 @@ export const api = {
     post<Queued>("/api/fetch", { url, style: style || null, analyze, approve_spend }),
   footage: (folder: string, project: string) => post<Queued>("/api/footage", { folder, project }),
   media: () => req<Media>("/api/media"),
+  desk: () => req<Desk>("/api/desk"),
+  videos: () => req<ProjectVideos[]>("/api/videos"),
+  addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
 };
 
 export const img = (path: string) => `/base/${path}`;

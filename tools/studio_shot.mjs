@@ -1,5 +1,6 @@
 // Снимки страниц Студии для самопроверки: node tools/studio_shot.mjs <папка> <страница[:кнопка]>…  (пример: /media /media:Шрифты /inbox)
 // Chrome без окна + протокол отладки: «--screenshot» висит на страницах с видео (pitfalls 4.11). Студия должна быть запущена.
+// Размер окна: SIZE=1440x900 (экран ноутбука — проверка правила «в один экран»); по умолчанию 1360x1500.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,6 +14,7 @@ if (!outDir || pages.length === 0) {
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const BASE = process.env.STUDIO ?? "http://127.0.0.1:8765";
 const PORT = 9333;
+const [W, H] = (process.env.SIZE ?? "1360x1500").split("x").map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(outDir, { recursive: true });
 
@@ -30,7 +32,7 @@ try {
   const wait = {};
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (wait[d.id]) wait[d.id](d.result); };
   const call = (method, params = {}) => new Promise((ok) => { wait[++id] = ok; ws.send(JSON.stringify({ id, method, params })); });
-  await call("Emulation.setDeviceMetricsOverride", { width: 1360, height: 1500, deviceScaleFactor: 1, mobile: false });
+  await call("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   for (const spec of pages) {
     const [path, button] = spec.split(":");
     await call("Page.navigate", { url: BASE + path });

@@ -1,0 +1,52 @@
+// Ролики: по проектам, плотной таблицей; проекты без роликов в Базе — одной строкой внизу.
+import { Link } from "react-router-dom";
+import { api } from "../api";
+import { Problem, useLoad } from "../ui/useLoad";
+
+const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "—");
+
+export default function Videos() {
+  const { data, error } = useLoad(api.videos);
+  if (error) return <Problem error={error} />;
+  if (!data) return <p className="muted">Загружаю…</p>;
+  const withVideos = data.filter((p) => p.videos.length > 0);
+  const empty = data.filter((p) => p.videos.length === 0);
+  return (
+    <>
+      <header className="page-head">
+        <h1>Ролики</h1>
+        <p>{withVideos.reduce((n, p) => n + p.videos.length, 0)} роликов в {withVideos.length} проектах. Ролик открывается в своём проекте.</p>
+      </header>
+      {withVideos.map((p) => (
+        <section className="card section-tight" key={p.id}>
+          <div className="card-head">
+            <h2><Link to={`/studio/project/${encodeURIComponent(p.id)}`}>{p.name}</Link></h2>
+            <span className="small muted">{p.style}</span>
+          </div>
+          <table className="grid-table">
+            <thead><tr><th>Ролик</th><th>Версия</th><th>Правок</th><th>Последняя правка</th><th>Изменён</th></tr></thead>
+            <tbody>
+              {p.videos.map((v) => (
+                <tr key={v.id}>
+                  <td><strong>{v.title}</strong></td>
+                  <td className="small">{v.last_version ?? "—"}</td>
+                  <td className="small">{v.feedback || ""}</td>
+                  <td className="small muted clip-cell">{v.last_feedback ?? ""}</td>
+                  <td className="small muted">{day(v.changed)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
+      {empty.length > 0 && (
+        <p className="small muted">
+          Проекты без роликов в Базе ({empty.length}):{" "}
+          {empty.map((p, i) => (
+            <span key={p.id}>{i > 0 && ", "}<Link to={`/studio/project/${encodeURIComponent(p.id)}`}>{p.name}</Link></span>
+          ))}. Их ролики появятся, когда паспорта перенесут в Базу или ролик соберёт конвейер.
+        </p>
+      )}
+    </>
+  );
+}

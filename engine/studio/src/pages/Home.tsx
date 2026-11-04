@@ -1,101 +1,95 @@
-// Главная: что ждёт решения, что делает очередь, что нового в Базе.
+// Стол: ролики в работе (слева), что ждёт вас и что делает завод (справа). Всё в один экран, без служебных id.
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api";
+import { api, type Desk } from "../api";
 import { Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 
-const KIND: Record<string, string> = {
-  "reference.added": "добавлен реф", "analysis.done": "разбор", "footage.analyzed": "разбор исходников",
-  "rule.approved": "правило утверждено", "rule.rejected": "правило отклонено", "event.retracted": "исправление",
-  "error.found": "ошибка записана", "feedback.said": "правка", "decision.recorded": "решение", "shot.detected": "план",
-  "spend.made": "трата", "research.recorded": "исследование",
-};
+const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "");
 
-// Понятное название записи: имя, заголовок, цитата или причина — а не технический id.
-function label(e: { subject: string; data: Record<string, unknown> }): string {
-  const d = typeof e.data === "string" ? (JSON.parse(e.data) as Record<string, unknown>) : e.data;
-  const text = d.name ?? d.title ?? d.quote ?? d.symptom ?? d.reason ?? d.topic ?? d.author;
-  const kind = d.kind ? `${String(d.kind)}: ` : "";
-  return text ? `${kind}${String(text)}`.slice(0, 140) : `${kind}${e.subject}`;
+function Waiting({ d, reload }: { d: Desk; reload: () => void }) {
+  const [sent, setSent] = useState<Record<string, string>>({});
+  const analyze = (ref: string) =>
+    api.addJob("analyze-ref", [ref]).then(() => { setSent({ ...sent, [ref]: "в очереди" }); reload(); },
+      (e: Error) => setSent({ ...sent, [ref]: e.message }));
+  const nothing = d.pending_rules.length === 0 && d.unanalyzed.length === 0;
+  return (
+    <section className="card">
+      <h2>{nothing ? "Ждёт вас" : <Pencil>Ждёт вас</Pencil>}</h2>
+      {nothing && <p className="muted small">Решать нечего.</p>}
+      {d.pending_rules.length > 0 && (
+        <p><Link to="/base">Правила на утверждение: {d.pending_rules.length}</Link></p>
+      )}
+      {d.unanalyzed.map((r) => (
+        <div key={r.id} className="line">
+          <span>Реф {r.author} ({r.platform}) скачан, но не разобран</span>
+          {sent[r.id] ? <span className="small muted">{sent[r.id]}</span>
+            : <button className="small-btn" onClick={() => analyze(r.id)}>Разобрать</button>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function Factory({ d }: { d: Desk }) {
+  const busy = d.running.length + d.waiting.length;
+  return (
+    <section className="card">
+      <h2>Завод сейчас</h2>
+      {busy === 0 ? <p className="muted small">Очередь пуста.</p> : (
+        <>
+          {d.running.map((r) => <div key={r.time} className="line"><span>Идёт: {r.step}</span><span className="small muted">с {r.time.slice(11, 16)}</span></div>)}
+          {d.waiting.length > 0 && <p className="small">Ждут очереди: {d.waiting.map((w) => w.step).join(", ")}</p>}
+        </>
+      )}
+      {d.failed.length > 0 && (
+        <details className="small">
+          <summary className="status-fail">Не получилось задач: {d.failed.length}</summary>
+          {d.failed.map((f) => (
+            <div key={f.id} className="fail">
+              <b>{f.step}</b> <span className="muted">{day(f.time)} {f.time.slice(11, 16)}</span>
+              <pre>{f.error.split("\n").slice(-2).join("\n")}</pre>
+            </div>
+          ))}
+        </details>
+      )}
+      <p className="small muted base-line">
+        В Базе: {d.base.styles} стилей, {d.base.patterns} паттернов, {d.base.rules} правил, {d.base.feedback} ваших правок,
+        {" "}{d.base.refs} рефов. <Link to="/base">Искать</Link>
+      </p>
+    </section>
+  );
 }
 
 export default function Home() {
-  const { data, error } = useLoad(api.overview);
+  const { data, error, reload } = useLoad(api.desk);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  const s = data.stats as Record<string, number>;
-  const pending = data.pending_rules;
   return (
     <>
-      <header className="page-head">
-        <h1>Что сегодня на столе</h1>
-        <p>Здесь собрано то, что ждёт вашего решения, что сейчас делает завод и что нового записано в Базу.</p>
-      </header>
-
-      <section className="section">
-        <h2>{pending.length ? <Pencil>Ждёт вашего решения</Pencil> : "Ждёт вашего решения"}</h2>
-        {pending.length === 0 ? (
-          <div className="empty-state">
-            <strong>Новых правил на утверждение нет</strong>
-            Когда ферма заметит повторяющиеся правки, предложение появится здесь и в Базе.
-          </div>
-        ) : (
-          <ul className="list panel">
-            {pending.map((r) => (
-              <li key={r.id}>
-                <span className="pencil-text">{r.id}</span>
-                <span>{r.text}</span>
-                <Link to="/base" className="small">Решить в Базе</Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="section grid-2">
-        <div>
-          <h2 style={{ marginBottom: 16 }}>Очередь</h2>
-          {data.jobs.length === 0 ? (
-            <p className="muted">Задач ещё не было.</p>
-          ) : (
-            <ul className="list">
-              {data.jobs.map((j) => (
-                <li key={j.id} className="row">
-                  <span className="muted small">{j.time.slice(11, 16)}</span>
-                  <span>{String(j.data.step)}</span>
-                  <span className={j.type === "job.failed" ? "status-fail small" : j.type === "job.finished" ? "status-ok small" : "small"}>
-                    {j.type === "job.failed" ? "ошибка" : j.type === "job.finished" ? `готово за ${j.data.seconds} с` : "началось"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div>
-          <h2 style={{ marginBottom: 16 }}>Новое в Базе</h2>
+      <header className="page-head"><h1>Стол</h1></header>
+      <div className="desk">
+        <section className="card">
+          <div className="card-head"><h2>Ролики в работе</h2><Link to="/videos" className="small">Все ролики</Link></div>
           <ul className="list">
-            {data.recent.map((e) => (
-              <li key={e.id}>
-                <span className="small muted">{e.time.slice(0, 10)} — {KIND[e.type] ?? e.type}</span>
-                <span>{label(e)}</span>
+            {data.videos.map((v) => (
+              <li key={v.id} className="video-line">
+                <div className="video-title">
+                  <Link to={`/studio/project/${encodeURIComponent(v.project)}`}><strong>{v.title}</strong></Link>
+                  <span className="small muted">{v.last_version ?? "без версии"}{v.feedback ? `, правок ${v.feedback}` : ""}</span>
+                </div>
+                <span className="small muted clip">{v.project_name}</span>
+                {v.last_feedback && <span className="small clip quote">«{v.last_feedback}»</span>}
+                <span className="small muted when">{day(v.changed)}</span>
               </li>
             ))}
           </ul>
+        </section>
+        <div className="desk-side">
+          <Waiting d={data} reload={reload} />
+          <Factory d={data} />
         </div>
-      </section>
-
-      <section className="section">
-        <h2>В Базе сейчас</h2>
-        <div className="numbers">
-          <div><b>{s.styles}</b><span>стилей</span></div>
-          <div><b>{s.patterns}</b><span>паттернов</span></div>
-          <div><b>{s.rules}</b><span>правил</span></div>
-          <div><b>{s.errors}</b><span>ошибок-уроков</span></div>
-          <div><b>{s.feedback}</b><span>ваших правок</span></div>
-          <div><b>{s.refs}</b><span>рефов</span></div>
-          <div><b>{s.events}</b><span>записей всего</span></div>
-        </div>
-      </section>
+      </div>
     </>
   );
 }
