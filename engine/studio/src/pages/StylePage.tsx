@@ -1,7 +1,8 @@
-// Этаж 3 — стиль: шапка и вкладки (Обзор, Рефы, Паттерны, Правила, Ролики) — всё на одном экране, без длинной ленты.
+// Этаж 3 — стиль: шапка (+ «Добавить рефы по ссылкам») и вкладки Обзор, Рефы, Паттерны, Правила, Мои ролики.
+import { useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, type StyleFull } from "../api";
-import { Crumbs, Help, Strip } from "../ui/marks";
+import { api, SpendNeeded, type Comment, type StyleFull } from "../api";
+import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
 
@@ -12,9 +13,42 @@ const CAMERA: Record<string, string> = {
 };
 const TABS = [
   { id: "overview", label: "Обзор" }, { id: "refs", label: "Рефы" }, { id: "patterns", label: "Паттерны" },
-  { id: "rules", label: "Правила" }, { id: "videos", label: "Ролики" },
+  { id: "rules", label: "Правила" }, { id: "videos", label: "Мои ролики" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
+
+// Строка для ссылок на ролики автора: каждая ссылка — скачать, привязать к стилю, разобрать. Трата — отдельной кнопкой.
+function AddRefs({ style, onDone }: { style: string; onDone: () => void }) {
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState<{ kind: "ok" | "spend" | "error"; text: string } | null>(null);
+  const urls = text.split(/\s+/).filter((u) => u.startsWith("http"));
+  const send = (approve: boolean) => {
+    setMsg(null);
+    api.addStyleRefs(style, urls, approve).then(
+      (r) => { setMsg({ kind: "ok", text: `Поставлено в очередь: ${r.count}. Каждый ролик скачается и разберётся, кадры появятся во вкладке «Рефы».` }); setText(""); onDone(); },
+      (e: Error) => setMsg(e instanceof SpendNeeded ? { kind: "spend", text: e.message } : { kind: "error", text: e.message }),
+    );
+  };
+  return (
+    <section className="card add-refs">
+      <div className="title-row"><h3>Добавить рефы по ссылкам</h3><Help k="style.addrefs" /></div>
+      <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)}
+        placeholder="https://www.instagram.com/reel/…   по одной ссылке в строке" aria-label="Ссылки на ролики автора" />
+      <div className="row">
+        <button onClick={() => send(false)} disabled={urls.length === 0}>Скачать и разобрать{urls.length > 1 ? ` (${urls.length})` : ""}</button>
+        {msg?.kind === "spend" && (
+          <>
+            <span className="small"><Pencil>Нужно ваше «да»</Pencil> {msg.text}</span>
+            <button className="pencil" onClick={() => send(true)}>Да, скачать</button>
+            <button onClick={() => setMsg(null)}>Отмена</button>
+          </>
+        )}
+        {msg?.kind === "ok" && <span className="small status-ok" role="status">{msg.text}</span>}
+        {msg?.kind === "error" && <span className="small status-fail" role="alert">{msg.text}</span>}
+      </div>
+    </section>
+  );
+}
 
 function Overview({ d }: { d: StyleFull }) {
   const n = d.numbers;
@@ -22,13 +56,30 @@ function Overview({ d }: { d: StyleFull }) {
   const frames = d.refs.flatMap((r) => r.frames).slice(0, 8);
   return (
     <div className="style-overview">
-      <section className="card">
-        {d.recipe.length === 0 ? <p className="muted small">Подробного рецепта пока нет: стиль описан одной строкой выше.</p> : (
-          <dl className="recipe">
-            {d.recipe.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>)}
-          </dl>
-        )}
-      </section>
+      <div className="style-main">
+        <section className="card">
+          <h3>Рецепт</h3>
+          {d.recipe.length === 0 ? <p className="muted small">Короткого рецепта нет — смотрите документы ниже.</p> : (
+            <dl className="recipe">
+              {d.recipe.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>)}
+            </dl>
+          )}
+        </section>
+        <section className="card">
+          <div className="title-row"><h3>Документы стиля</h3><Help k="style.docs" /><span className="muted small">{d.docs.length}</span></div>
+          {d.docs.length === 0 ? <p className="muted small">Документы ещё не привязаны к стилю.</p> : d.docs.map((doc) => (
+            <details key={doc.doc} className="doc">
+              <summary><strong>{doc.topic}</strong> <span className="muted small">{doc.sections.length} разделов</span></summary>
+              {doc.sections.map((s) => (
+                <details key={s.title} className="doc-section">
+                  <summary>{s.title}</summary>
+                  <p className="doc-text">{s.text}</p>
+                </details>
+              ))}
+            </details>
+          ))}
+        </section>
+      </div>
       <aside className="style-side">
         <section className="card">
           <div className="title-row"><h3>Кадры</h3><Help k="style.frames" /></div>
@@ -54,7 +105,7 @@ function Overview({ d }: { d: StyleFull }) {
 }
 
 function Refs({ d }: { d: StyleFull }) {
-  if (d.refs.length === 0) return <p className="muted small">Рефов пока нет: скачайте ролики автора во «Входящих» с этим стилем.</p>;
+  if (d.refs.length === 0) return <p className="muted small">Рефов пока нет: добавьте ссылки на ролики автора выше.</p>;
   return (
     <div className="refs-list">
       {d.refs.map((r) => (
@@ -76,10 +127,69 @@ function Lines({ items, empty }: { items: { key: string; main: string; note?: st
   return <ul className="list card">{items.map((i) => <li key={i.key} className="row"><span>{i.main}</span>{i.note && <span className="small muted">{i.note}</span>}</li>)}</ul>;
 }
 
+function Rules({ d }: { d: StyleFull }) {
+  return (
+    <div className="refs-list">
+      <Lines empty="Своих правил у стиля пока нет: они появятся, когда вы утвердите повторяющиеся правки по роликам этого стиля."
+        items={d.rules.map((r) => ({ key: r.id, main: r.text }))} />
+      <details className="card">
+        <summary><strong>Общие правила завода действуют и здесь: {d.factory_rules.length}</strong> <Help k="style.factoryRules" /></summary>
+        <ol className="rules-list small">{d.factory_rules.map((r) => <li key={r.id}>{r.text}</li>)}</ol>
+      </details>
+    </div>
+  );
+}
+
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// Мой ролик: видео последней версии и комментарии (что хорошо / что исправить) с секундой из плеера.
+function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
+  const full = useLoad(() => api.video(v.id), [v.id]);
+  const [list, setList] = useState<Comment[]>(v.feedback_list);
+  const [text, setText] = useState("");
+  const [err, setErr] = useState("");
+  const player = useRef<HTMLVideoElement>(null);
+  const src = full.data?.versions.find((x) => x.url)?.url;
+  const send = (kind: "like" | "fix") => {
+    const t = player.current && player.current.currentTime > 0 ? fmt(player.current.currentTime) : "";
+    api.comment(v.id, text, kind, t).then(() => {
+      setList([{ event: String(Date.now()), kind, quote: text, time: new Date().toISOString(), timecode: t || null, done: null }, ...list]);
+      setText(""); setErr("");
+    }, (e: Error) => setErr(e.message));
+  };
+  return (
+    <article className="card video-card">
+      <div className="frame player">
+        {src ? <video ref={player} src={src} controls preload="metadata" playsInline />
+          : <span className="small">{full.data ? "файл ролика ещё не связан" : "…"}</span>}
+      </div>
+      <div className="video-body">
+        <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}</span></div>
+        <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
+        <ul className="comments">
+          {list.map((c) => (
+            <li key={c.event} className={c.kind === "like" ? "good" : "fix"}>
+              <span className="mark" aria-label={c.kind === "like" ? "хорошо" : "исправить"}>{c.kind === "like" ? "+" : "−"}</span>
+              <span>{c.timecode && <b className="small">{c.timecode} </b>}{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}</span>
+            </li>
+          ))}
+        </ul>
+        <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label={`Комментарий к ролику ${v.title}`}
+          placeholder="Что получилось или что исправить (секунда возьмётся из плеера)" />
+        <div className="row">
+          <button onClick={() => send("like")} disabled={!text.trim()}>Хорошо</button>
+          <button className="pencil" onClick={() => send("fix")} disabled={!text.trim()}>Исправить</button>
+          {err && <span className="small status-fail">{err}</span>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function StylePage() {
   const { id = "" } = useParams();
   const [params, setParams] = useSearchParams();
-  const { data, error } = useLoad(() => api.style(id), [id]);
+  const { data, error, reload } = useLoad(() => api.style(id), [id]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const st = data.style;
@@ -89,15 +199,18 @@ export default function StylePage() {
   };
   return (
     <>
-      <header className="page-head">
-        <Crumbs path={[{ to: "/studio", label: "Студия" },
-          ...(data.engine ? [{ to: engineLink(data.engine.id), label: data.engine.name }] : []), { label: st.name }]} />
-        <div className="title-row">
-          <h1>{st.name}</h1><Help k="style.page" />
-          {st.params.status && <><span className="badge">{st.params.status}</span><Help k="style.status" /></>}
-          <span className="muted small">{st.author}</span>
+      <header className="page-head style-head">
+        <div>
+          <Crumbs path={[{ to: "/studio", label: "Студия" },
+            ...(data.engine ? [{ to: engineLink(data.engine.id), label: data.engine.name }] : []), { label: st.name }]} />
+          <div className="title-row">
+            <h1>{st.name}</h1><Help k="style.page" />
+            {st.params.status && <><span className="badge">{st.params.status}</span><Help k="style.status" /></>}
+            <span className="muted small">{st.author}</span>
+          </div>
+          {st.params.gist && <p>{st.params.gist}</p>}
         </div>
-        {st.params.gist && <p>{st.params.gist}</p>}
+        <AddRefs style={st.id} onDone={reload} />
       </header>
 
       <div className="tabs" role="tablist" aria-label="Разделы стиля">
@@ -114,21 +227,16 @@ export default function StylePage() {
       <div role="tabpanel">
         {tab === "overview" && <Overview d={data} />}
         {tab === "refs" && <Refs d={data} />}
-        {tab === "patterns" && <Lines empty="Паттернов пока нет: они появятся из разбора рефов и ваших правок."
-          items={data.patterns.map((p) => ({ key: p.id, main: p.name, note: STATUS[p.status] ?? p.status }))} />}
-        {tab === "rules" && <Lines empty="Своих правил у стиля пока нет: действуют общие правила завода."
-          items={data.rules.map((r) => ({ key: r.id, main: r.text }))} />}
+        {tab === "patterns" && <Lines empty="Паттерны ещё не привязаны к стилю."
+          items={data.patterns.map((p) => ({ key: p.id, main: p.name, note: `${STATUS[p.status] ?? p.status}${p.role === "core" ? ", основной" : ""}` }))} />}
+        {tab === "rules" && <Rules d={data} />}
         {tab === "videos" && (data.videos.length === 0 ? <p className="muted small">В этом стиле роликов ещё не делали.</p> : (
-          <table className="grid-table card">
-            <thead><tr><th>Ролик</th><th>Версия</th><th>Правок</th><th>Проект</th></tr></thead>
-            <tbody>{data.videos.map((v) => (
-              <tr key={v.id}><td><strong>{v.title}</strong></td><td className="small">{v.last_version ?? "—"}</td>
-                <td className="small">{v.feedback || ""}</td>
-                <td className="small muted"><Link to={`/studio/project/${encodeURIComponent(v.project)}`}>{v.project_name}</Link></td></tr>
-            ))}</tbody>
-          </table>
+          <div className="video-grid">{data.videos.map((v) => <VideoCard key={v.id} v={v} />)}</div>
         ))}
       </div>
+      <p className="small muted" style={{ marginTop: 12 }}>
+        {data.videos.length > 0 && <>Ролики стиля — в проекте <Link to={`/studio/project/${encodeURIComponent(data.videos[0].project)}`}>{data.videos[0].project_name}</Link>.</>}
+      </p>
     </>
   );
 }

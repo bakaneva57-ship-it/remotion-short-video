@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from . import events as E
 from . import index
 from . import engines as ENG
-from .paths import BASE, ENGINE, EXCHANGE, KNOWLEDGE, LIBRARY
+from .paths import BASE, ENGINE, EXCHANGE, KNOWLEDGE, LIBRARY, RENDERS
 from .util import VIDEO_EXT, in_cloud, mtime_iso
 
 DIST = ENGINE.parent / "studio" / "dist"
@@ -27,7 +27,7 @@ INSERTS = ENGINE / "public" / "assets" / "library"  # библиотека вс�
 FONTS = LIBRARY / "fonts"
 FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой формат брать, если есть несколько
 # адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
-SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS}
+SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS}
 
 app = FastAPI(title="Студия контент-завода")
 
@@ -193,6 +193,38 @@ def _recipe(name: str) -> list[dict[str, str]]:
             for m in re.finditer(r"^- \*\*([^*]+?):\*\*\s*(.+)$", card.split("\n## ")[0], flags=re.M) if m.group(1) not in hidden]
 
 
+def _doc_sections(rel_path: str) -> list[dict[str, str]]:
+    """Документ стиля по разделам «## …» простым текстом (без разметки): таблица — строками «ячейка — ячейка»."""
+    import re
+    from .paths import FACTORY
+    path = (FACTORY / rel_path).resolve()
+    if not path.is_relative_to(FACTORY) or not path.is_file():
+        return []
+    out: list[dict[str, str]] = []
+    for block in re.split(r"^## ", path.read_text(), flags=re.M)[1:]:
+        title, _, body = block.partition("\n")
+        lines = []
+        for ln in body.splitlines():
+            ln = ln.strip()
+            if not ln or re.fullmatch(r"\|?[\s:|-]+\|?", ln) or ln.startswith("```"):
+                continue
+            if ln.startswith("|"):
+                ln = " — ".join(c.strip() for c in ln.strip("|").split("|") if c.strip())
+            lines.append(_plain(re.sub(r"^#+\s*|^>\s*", "", ln)))
+        out.append({"title": _plain(title), "text": "\n".join(lines)[:6000]})
+    return out
+
+
+def _style_docs(style_id: str) -> list[dict[str, Any]]:
+    """Документы, привязанные к стилю в Базе (research.recorded со ссылкой на стиль): разбор, плейбук, исследования, правила."""
+    docs = []
+    for e in E.find("research.recorded"):
+        if style_id in (e.get("refs") or []):
+            doc = e["data"]["doc"]
+            docs.append({"doc": doc, "topic": e["data"].get("topic") or Path(doc).stem, "sections": _doc_sections(doc)})
+    return docs
+
+
 @app.get("/api/styles/{style_id}")
 def style(style_id: str) -> dict[str, Any]:
     """Стиль: рецепт, цифры разбора рефов, рефы с плёнкой, паттерны, правила, ролики в этом стиле."""
@@ -216,7 +248,9 @@ def style(style_id: str) -> dict[str, Any]:
             "patterns": _rows("SELECT p.*, sp.role FROM patterns p JOIN style_patterns sp ON sp.pattern = p.id WHERE sp.style = ?",
                               style_id),
             "rules": _rows("SELECT * FROM rules WHERE scope = ?", style_id),
-            "videos": _style_videos(st["name"])}
+            "factory_rules": _rows("SELECT id, text FROM rules WHERE scope = 'factory' AND status = 'approved' ORDER BY id"),
+            "docs": _style_docs(style_id),
+            "videos": [{**v, "feedback_list": _feedback(v["id"])} for v in _style_videos(st["name"])]}
 
 
 @app.get("/api/projects")
@@ -345,6 +379,74 @@ def fetch_job(body: FetchIn) -> Any:
     args = [url, *(["--style", body.style] if body.style else []), *(["--analyze"] if body.analyze else []),
             *(["--approve-spend"] if paid else [])]
     return _queue("fetch", args)
+
+
+class RefsIn(BaseModel):
+    urls: list[str]
+    approve_spend: bool = False
+
+
+@app.post("/api/styles/{style_id}/refs")
+def add_style_refs(style_id: str, body: RefsIn) -> Any:
+    """Добавить рефы к стилю списком ссылок: каждая — задача очереди «скачать + разобрать» с привязкой к стилю.
+    Instagram платный (Apify): без «да» ничего не ставится, ответ 402 с числом платных ссылок и ценой."""
+    from . import fetch as F
+    _fresh()
+    if not _rows("SELECT id FROM styles WHERE id = ?", style_id):
+        raise HTTPException(404, f"нет стиля {style_id}")
+    urls = list(dict.fromkeys(u.strip() for u in body.urls if u.strip()))
+    bad = [u for u in urls if not u.startswith(("https://", "http://"))]
+    if bad or not urls:
+        raise HTTPException(400, f"нужны ссылки вида https://… ({', '.join(bad[:3]) or 'пусто'})")
+    paid = [u for u in urls if isinstance(F.provider(u, None, False), F.ApifyInstagram)]
+    if paid and not body.approve_spend:
+        total = f"{len(paid) * 0.005:.3f}".replace(".", ",")
+        return JSONResponse({"spend": f"Instagram скачивается через Apify: {len(paid)} шт. × около $0,005 = около ${total}."},
+                            status_code=402)
+    tasks = [_queue("fetch", [u, "--style", style_id, "--analyze", *(["--approve-spend"] if u in paid else [])])["task"] for u in urls]
+    return {"tasks": tasks, "count": len(tasks)}
+
+
+def _feedback(video_id: str) -> list[dict[str, Any]]:
+    return _rows("SELECT f.event, f.kind, f.quote, f.time, json_extract(e.data, '$.timecode') AS timecode, "
+                 "json_extract(e.data, '$.done') AS done FROM feedback f JOIN events e ON e.id = f.event "
+                 "WHERE f.subject = ? ORDER BY f.time DESC", video_id)
+
+
+@app.get("/api/videos/{video_id:path}")
+def video(video_id: str) -> dict[str, Any]:
+    """Ролик: версии с файлами (только из папки «Ролики»), комментарии и правки."""
+    _fresh()
+    found = _rows(_VIDEOS_SQL + " WHERE v.id = ?", video_id)
+    if not found:
+        raise HTTPException(404, f"нет ролика {video_id}")
+    versions = []
+    for e in E.find("video.version_rendered", video_id):
+        path = Path(e["data"]["path"]).expanduser()
+        rel_path = path.relative_to(RENDERS) if path.is_absolute() and path.is_relative_to(RENDERS) else None
+        versions.append({"version": e["data"]["version"], "kind": e["data"]["kind"], "time": e["time"],
+                         "url": f"/files/renders/{rel_path}" if rel_path and path.exists() else None})
+    return {"video": found[0], "versions": versions[::-1], "feedback": _feedback(video_id)}
+
+
+class CommentIn(BaseModel):
+    text: str
+    kind: str  # like — что хорошо, fix — что исправить
+    timecode: str = ""
+
+
+@app.post("/api/videos/{video_id:path}/comments")
+def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
+    """Комментарий пользователя к ролику → feedback.said в Базе (по нему Claude учится и ведёт журнал ошибок)."""
+    _fresh()
+    if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
+        raise HTTPException(404, f"нет ролика {video_id}")
+    if body.kind not in ("like", "fix") or not body.text.strip():
+        raise HTTPException(400, "нужен текст и вид: like (хорошо) или fix (исправить)")
+    data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": body.timecode.strip()} if body.timecode.strip() else {})}
+    ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
+    _fresh()
+    return {"event": ev["id"]}
 
 
 class FootageIn(BaseModel):

@@ -15,19 +15,26 @@ const FLAG: Record<string, string> = {
 };
 const SAMPLE = "Съешь же ещё этих мягких французских булок";
 
-// Кадр вставки: первый кадр видео; при наведении ролик играет без звука (движение — ответ на действие).
+const isVideo = (url: string) => /\.(mp4|mov|m4v|webm)$/i.test(url);
+
+// Кадр вставки: у видео — первый кадр, при наведении играет без звука; фото — картинкой (у фото нет длительности).
 function InsertCell({ it }: { it: Insert }) {
+  const video = isVideo(it.url);
+  const meta = [video && it.duration ? `${it.duration.toFixed(1)} с` : "фото", it.orientation !== "вертикальное" ? it.orientation : ""]
+    .filter(Boolean).join(", ");
   return (
     <figure className="insert">
       <div className="frame">
-        <video src={`${it.url}#t=0.3`} preload="metadata" muted playsInline loop
-          onMouseEnter={(e) => void e.currentTarget.play().catch(() => {})}
-          onMouseLeave={(e) => e.currentTarget.pause()} aria-label={it.name} />
+        {video ? (
+          <video src={`${it.url}#t=0.3`} preload="metadata" muted playsInline loop
+            onMouseEnter={(e) => void e.currentTarget.play().catch(() => {})}
+            onMouseLeave={(e) => e.currentTarget.pause()} aria-label={it.name} />
+        ) : <img src={it.url} alt={it.name} loading="lazy" />}
       </div>
       <figcaption>
         <span className="name">{it.name}</span>
         <span className="small muted">{it.when}</span>
-        <span className="small muted">{it.duration.toFixed(1)} с{it.orientation !== "вертикальное" ? `, ${it.orientation}` : ""}</span>
+        <span className="small muted">{meta}</span>
         {it.flags.length > 0 && <span className="small pencil-text">{it.flags.map((f) => FLAG[f] ?? f).join(", ")}</span>}
       </figcaption>
     </figure>

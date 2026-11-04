@@ -17,15 +17,20 @@ export type Pattern = { id: string; name: string; description: string; status: s
 export type StyleFull = {
   style: Style; engine: { id: string; name: string } | null; recipe: { label: string; text: string }[];
   numbers: { refs_analyzed: number; shots: number; avg_shot: number | null; camera: Record<string, number> };
-  refs: (Ref & { shots: number })[]; patterns: Pattern[]; rules: Rule[]; videos: VideoRow[];
+  refs: (Ref & { shots: number })[]; patterns: Pattern[]; rules: Rule[];
+  factory_rules: { id: string; text: string }[];
+  docs: { doc: string; topic: string; sections: { title: string; text: string }[] }[];
+  videos: (VideoRow & { feedback_list: Comment[] })[];
 };
+export type Comment = { event: string; kind: string; quote: string; time: string; timecode: string | null; done: string | null };
+export type VideoFull = { video: VideoRow; versions: { version: string; kind: string; time: string; url: string | null }[]; feedback: Comment[] };
 export type Project = { id: string; name: string; style: string; videos: number };
 export type Video = { id: string; title: string; last_version: string | null; feedback: { quote: string; time: string }[] };
 export type ProjectFull = { project: Project; videos: Video[] };
 export type Folder = { name: string; path: string; videos: number; in_cloud: number; changed: string };
 export type Fetched = { id: string; url: string | null; platform: string; author: string; time: string; keyframe: string | null };
 export type Inbox = { incoming: string; folders: Folder[]; fetched: Fetched[]; footage: Ev[] };
-export type Insert = { id: number; name: string; url: string; when: string; tags: string[]; duration: number; orientation: string;
+export type Insert = { id: number; name: string; url: string; when: string; tags: string[]; duration: number | null; orientation: string;
   flags: string[]; source: string };
 export type Font = { name: string; family: string; url: string };
 export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
@@ -78,6 +83,11 @@ export const api = {
   desk: () => req<Desk>("/api/desk"),
   videos: () => req<ProjectVideos[]>("/api/videos"),
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
+  addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
+    post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),
+  video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
+  comment: (id: string, text: string, kind: "like" | "fix", timecode: string) =>
+    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
 };
 
 export const img = (path: string) => `/base/${path}`;

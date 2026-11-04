@@ -1,8 +1,8 @@
 // Каркас Студии: меню слева — только рабочие разделы (rules/studio-ui.md), внизу состояние очереди и что появится позже.
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { Help, Pencil } from "./ui/marks";
-import { useLoad } from "./ui/useLoad";
+import { PageGuard, useLoad } from "./ui/useLoad";
 import Home from "./pages/Home";
 import Videos from "./pages/Videos";
 import Studio from "./pages/Studio";
@@ -40,6 +40,7 @@ function QueueMark() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <div className="shell">
       <nav className="nav" aria-label="Разделы">
@@ -61,6 +62,7 @@ export default function App() {
         </div>
       </nav>
       <main className="main">
+        <PageGuard resetKey={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/videos" element={<Videos />} />
@@ -74,6 +76,7 @@ export default function App() {
           <Route path="/media" element={<Media />} />
           {LATER.map((d) => <Route key={d.to} path={d.to} element={<Later door={d.label} />} />)}
         </Routes>
+        </PageGuard>
       </main>
     </div>
   );

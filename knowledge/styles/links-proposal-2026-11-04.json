@@ -1,0 +1,430 @@
+{
+ "docs": {
+  "style:kak-nata": [
+   "knowledge/styles/nata.md",
+   "knowledge/formats/talking-head/PLAYBOOK.md"
+  ],
+  "style:kak-kurchanov": [
+   "projects/kurchanov/PLAYBOOK.md"
+  ],
+  "style:kak-milena": [
+   "projects/reels-church/montage-rules.md",
+   "projects/reels-church/insert-rules.md",
+   "projects/reels-church/subtitle-rules.md",
+   "projects/reels-church/show-rules.md",
+   "knowledge/research/2026-10-22-church-memes.md"
+  ],
+  "style:kak-koreya-80-edit-proba-80": [
+   "knowledge/research/2026-10-23-style-80-edit.md"
+  ],
+  "style:ultra-gp-multimedia": [
+   "knowledge/research/2026-10-24-ultra-montage.md",
+   "knowledge/research/2026-10-24-ultra-reference-breakdown.md"
+  ],
+  "style:kak-vlad": [
+   "knowledge/formats/ultra-montage/README.md",
+   "knowledge/research/2026-10-24-ultra-montage.md"
+  ],
+  "style:kak-v-fevrale": [
+   "projects/crypto-test/february-rules.md"
+  ],
+  "style:corbinsylk-13-effects-greenline": [
+   "projects/crypto-test/rules.md"
+  ],
+  "style:tenfoldmarc-v2-v3-v5": [
+   "knowledge/research/2026-10-26-best-montage-analysis.md"
+  ],
+  "style:dashi-agent-v8": [
+   "knowledge/research/2026-10-26-best-montage-analysis.md"
+  ],
+  "style:obyasnyalki-v1-v4-v6-v7-v9-v10": [
+   "knowledge/research/2026-10-26-best-montage-analysis.md",
+   "knowledge/research/2026-10-25-cartoon-reels.md",
+   "projects/kids-max/kids-rules.md"
+  ],
+  "style:lenta-3-07": [
+   "knowledge/research/2026-10-25-cartoon-reels.md"
+  ],
+  "style:montazhery-dashi-reglament": [
+   "knowledge/research/2026-10-24-past-experience.md",
+   "projects/reels-church/montage-rules.md"
+  ],
+  "style:primery-1-4-20-10": [
+   "knowledge/research/2026-10-20-reference-videos-analysis.md",
+   "knowledge/research/2026-10-20-visual-strategy.md"
+  ]
+ },
+ "patterns": {
+  "style:kak-nata": [
+   [
+    "plashki-lesenka-kursiv-aktsent-vstavki-na-bumage",
+    "core"
+   ],
+   [
+    "klyuchevye-frazy-ryadom-s-chelovekom-vmesto-splo",
+    "core"
+   ],
+   [
+    "vstavki-po-smyslu-kazhdye-3-5-s",
+    "core"
+   ],
+   [
+    "vstavka-illyustratsiya-skazannogo-a-ne-krasivyy",
+    "core"
+   ],
+   [
+    "narezka-po-slovam-pauzy-parazity",
+    "core"
+   ],
+   [
+    "kazhdaya-vstavka-odin-raz-za-rolik",
+    "optional"
+   ],
+   [
+    "mem-na-kazhdyy-punkt-perechisleniya",
+    "optional"
+   ],
+   [
+    "huk-vpered-potom-istoriya",
+    "optional"
+   ],
+   [
+    "krupnaya-tsifra-na-ekrane",
+    "optional"
+   ],
+   [
+    "otodvin-a-ne-ostav-mesto",
+    "optional"
+   ],
+   [
+    "proverka-teksta-za-kraem-kadra",
+    "optional"
+   ],
+   [
+    "final-kartochka-profilya-i-prizyv",
+    "optional"
+   ],
+   [
+    "tihiy-zvuk",
+    "optional"
+   ]
+  ],
+  "style:kak-kurchanov": [
+   [
+    "split-kurchanov-litso-sverhu-vstavki-po-slovu-sn",
+    "core"
+   ],
+   [
+    "vstavka-illyustratsiya-skazannogo-a-ne-krasivyy",
+    "core"
+   ],
+   [
+    "kazhdaya-vstavka-odin-raz-za-rolik",
+    "core"
+   ],
+   [
+    "narezka-po-slovam-pauzy-parazity",
+    "core"
+   ],
+   [
+    "podbor-tochki-razreza-po-pohozhesti-kadrov-nezam",
+    "optional"
+   ],
+   [
+    "krop-16-9-9-16-za-litsom",
+    "optional"
+   ]
+  ],
+  "style:kak-milena": [
+   [
+    "mem-na-kazhdyy-punkt-perechisleniya",
+    "core"
+   ],
+   [
+    "podpisi-2-4-slova-na-meste",
+    "core"
+   ],
+   [
+    "vstavki-po-smyslu-kazhdye-3-5-s",
+    "core"
+   ],
+   [
+    "tihiy-zvuk",
+    "core"
+   ],
+   [
+    "rezka-pauz-po-gromkosti-i-po-kontsam-mysley",
+    "core"
+   ]
+  ],
+  "style:kak-vlad": [
+   [
+    "vstavki-v-obemnom-makete-iphone-5s-sessii-s-tapo",
+    "core"
+   ],
+   [
+    "ogromnoe-slovo-za-chelovekom",
+    "optional"
+   ]
+  ],
+  "style:ultra-gp-multimedia": [
+   [
+    "ogromnoe-slovo-za-chelovekom",
+    "core"
+   ]
+  ],
+  "style:kak-v-fevrale": [
+   [
+    "skleyka-smena-plana-tsvet-i-podpisi-kak-v-fevral",
+    "core"
+   ]
+  ],
+  "style:lenta-3-07": [
+   [
+    "lenta-v-3-07-bumazhnyy-multik-ramka-vokrug-realn",
+    "core"
+   ]
+  ],
+  "style:tenfoldmarc-v2-v3-v5": [
+   [
+    "postoyannaya-plashka-zagolovok",
+    "core"
+   ],
+   [
+    "schetchik-panel-progressa",
+    "optional"
+   ]
+  ],
+  "style:corbinsylk-13-effects-greenline": [
+   [
+    "postoyannaya-plashka-zagolovok",
+    "core"
+   ],
+   [
+    "schetchik-panel-progressa",
+    "core"
+   ],
+   [
+    "split-50-50",
+    "optional"
+   ]
+  ],
+  "style:dashi-agent-v8": [
+   [
+    "split-50-50",
+    "core"
+   ],
+   [
+    "klyuchevaya-nadpis-na-plashke",
+    "core"
+   ]
+  ],
+  "style:maxjohnscn": [
+   [
+    "split-50-50",
+    "core"
+   ]
+  ],
+  "style:kak-koreya-80-edit-proba-80": [
+   [
+    "vstavki-kartochki-dvizhuschimsya-kodom-pil-mp4-k",
+    "core"
+   ],
+   [
+    "edinyy-vizualnyy-yazyk-infografiki",
+    "optional"
+   ],
+   [
+    "kartochki-novogo-stilya-druk-evolventa-kremovyy",
+    "optional"
+   ]
+  ],
+  "style:obyasnyalki-v1-v4-v6-v7-v9-v10": [
+   [
+    "animatsiya-kodom-iz-sloev-roliki-po-refam",
+    "core"
+   ],
+   [
+    "kukla-iz-chastey-s-sustavami",
+    "optional"
+   ],
+   [
+    "edinyy-vizualnyy-yazyk-infografiki",
+    "optional"
+   ]
+  ],
+  "style:3d-a-chto-esli": [
+   [
+    "razbor-3d-refa-ohuet-den-n-god-n",
+    "core"
+   ],
+   [
+    "3d-geroinya-po-foto-facebuilder-golova-na-tele-m",
+    "core"
+   ]
+  ],
+  "style:montazhery-dashi-reglament": [
+   [
+    "vstavki-po-smyslu-kazhdye-3-5-s",
+    "core"
+   ],
+   [
+    "kazhdaya-vstavka-odin-raz-za-rolik",
+    "core"
+   ],
+   [
+    "vstavka-illyustratsiya-skazannogo-a-ne-krasivyy",
+    "core"
+   ]
+  ],
+  "style:primery-1-4-20-10": [
+   [
+    "skrinshoty-na-temnom-fone-setke",
+    "core"
+   ]
+  ]
+ },
+ "renders": {
+  "video:dadaria-reels/batch28-1": [
+   [
+    "v4",
+    "/Users/darabakaneva/Movies/Ролики/партия28-1-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/batch28-2": [
+   [
+    "v7",
+    "/Users/darabakaneva/Movies/Ролики/партия28-2-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/batch28-3": [
+   [
+    "v4",
+    "/Users/darabakaneva/Movies/Ролики/партия28-3-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/exp1-funny": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/exp1-смешно.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/exp2-sad": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/exp2-грустно.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/exp3-hostage": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/exp3-заложник.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/exp4-kid": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/exp4-ребёнок.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/exp5-logic": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/exp5-логика.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/tretya-1": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/tretya1-контент.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/tretya-2": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/tretya2-монтажёры.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/tretya-3": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/tretya3-делегируй.mp4",
+    "final"
+   ],
+   [
+    "v2",
+    "/Users/darabakaneva/Movies/Ролики/tretya3-делегируй-v2.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/tretya-4": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/tretya4-автор.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/vtoraya-1": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/vtoraya-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/vtoraya-2": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/vtoraya2-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/vtoraya-3": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/vtoraya3-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/vtoraya-4": [
+   [
+    "v1",
+    "/Users/darabakaneva/Movies/Ролики/vtoraya4-итог.mp4",
+    "final"
+   ]
+  ],
+  "video:dadaria-reels/yes": [
+   [
+    "v2",
+    "/Users/darabakaneva/Movies/Ролики/yes-итог-v2.mp4",
+    "final"
+   ]
+  ],
+  "video:what-if/claude-president": [
+   [
+    "v1 без голоса",
+    "/Users/darabakaneva/Movies/Ролики/what-if/what-if-claude-president-v1-без-голоса.mp4",
+    "draft"
+   ],
+   [
+    "v2 50 с без голоса",
+    "/Users/darabakaneva/Movies/Ролики/what-if/what-if-claude-president-v2-50с-без-голоса.mp4",
+    "draft"
+   ],
+   [
+    "v3 50 с с голосом",
+    "/Users/darabakaneva/Movies/Ролики/what-if/what-if-claude-president-v3-50с-голос.mp4",
+    "final"
+   ]
+  ]
+ }
+}

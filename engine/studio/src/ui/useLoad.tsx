@@ -1,5 +1,5 @@
 // Загрузка данных страницы: данные, ошибка, перезагрузка.
-import { useCallback, useEffect, useState } from "react";
+import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
 
 export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
   const [data, setData] = useState<T | null>(null);
@@ -21,4 +21,22 @@ export function Problem({ error }: { error: string }) {
       {error}. Проверьте, что Студия запущена: tools/factory studio
     </div>
   );
+}
+
+// Ошибка внутри страницы не гасит всю Студию: на месте страницы — что случилось, меню остаётся (4.11: пустой экран у фото-вставок).
+export class PageGuard extends Component<{ children: ReactNode; resetKey: string }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="empty-state" role="alert">
+        <strong>Страница не открылась из-за ошибки в Студии</strong>
+        {this.state.error.message}. Остальные разделы работают; сообщите Claude, что было на экране перед этим.
+      </div>
+    );
+  }
 }
