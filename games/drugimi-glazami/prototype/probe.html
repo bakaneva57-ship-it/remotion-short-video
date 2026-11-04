@@ -95,6 +95,10 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .phone.on{opacity:1;transform:none}
 .phone .clock{font-family:var(--f-display);font-size:10cqw;text-align:center;margin:0 0 3cqw;font-variant-numeric:tabular-nums}
 .phone .to{color:var(--ash);font-size:3cqw;margin:0 0 2cqw}
+.phone .msgs{display:flex;flex-direction:column;gap:1.4cqw}
+.phone .bubble{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(20%)}}
+.phone .bubble small{display:block;text-align:right;font-size:2.4cqw;opacity:.6;margin-top:.6cqw}
 .phone .bubble{margin-left:auto;max-width:86%;padding:2.4cqw 3cqw;border-radius:3cqw 3cqw 1cqw 3cqw;background:#3b5f9c;line-height:1.35}
 .phone .status{text-align:right;color:var(--ash);font-size:2.8cqw;margin:1.4cqw 0 0;opacity:0;transition:opacity .4s}
 .phone .none{text-align:center;color:#c98a8a;margin:3cqw 0 0;opacity:0;transition:opacity .6s}
@@ -182,7 +186,7 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
     <div class="grain" id="grain"></div>
   </div>
 
-  <div class="phone" id="phone"><p class="clock" id="clock">14:02</p><p class="to">Макс</p><div class="bubble" id="bubble"></div><p class="status" id="status"></p><p class="none" id="none"></p></div>
+  <div class="phone" id="phone"><p class="clock" id="clock">14:02</p><p class="to">Макс</p><div class="msgs" id="msgs"></div><p class="status" id="status"></p><p class="none" id="none"></p></div>
   <div class="voice-loud" id="loud" role="button" tabindex="0"><p id="loudTxt"></p><span class="hint">коснись, чтобы поверить</span></div>
   <button class="voice-quiet" id="quiet" type="button"><p id="quietTxt"></p><span class="ring"><i></i><span>удерживай, чтобы выбрать</span></span></button>
   <div class="dlg" id="dlg"><p class="who" id="who"></p><p class="txt" id="txt"></p><span class="more">▸</span></div>
@@ -201,7 +205,8 @@ canvas.cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
     <h1>Ты видела это её глазами.</h1>
     <p class="l2">Посмотри шире.</p>
     <div class="rest">
-      <p class="small">Конец пробы. В игре дальше: скандал, вылет и «Глазами Отца».<br>Пройди ещё раз и выбери другой голос.</p>
+      <p class="small" id="endName"></p>
+      <p class="small">Конец пробы. В игре дальше: вылет и «Глазами Отца».<br>Пройди ещё раз и выбери другой голос.</p>
       <button class="btn" id="again" type="button">Пройти ещё раз</button>
     </div>
   </div>
@@ -216,14 +221,15 @@ const HOLDS=[3000,4000,5000];   // тихий голос с каждым раз�
 const CHOICE_MS=9000;           // столько горит свет; не успела — громкий выбирает сам
 
 const STEPS=[
- {t:'scene',bg:'street',title:'День',sub:'Она пишет ему'},
- {t:'phone',text:'Мне сегодня очень тяжело. Можешь позвонить?',read:'Прочитано 14:02',times:['15:10','17:40','19:55'],after:'Он в сети. Ответа нет.'},
- {t:'choice',loud:'Прочитал и промолчал. Ты для него лишняя. Как всегда.',quiet:'Ты не знаешь, что у него сейчас. Тебе больно — скажи ему об этом вечером.',
+ {t:'scene',bg:'street',title:'День',sub:'Она прилетела'},
+ {t:'phone',msgs:[['14:02','Как ты?'],['14:05','Я прилетела, кстати ✈️'],['14:06','Сможешь встретить? Я с чемоданом'],['14:41','Ты где?']],read:'Прочитано',times:['15:10','15:45'],after:'Он в сети. Ответа нет.'},
+ {t:'narr',text:'Она едет домой на такси. Одна.'},
+ {t:'choice',loud:'Прочитал и промолчал. Ты для него лишняя. Как всегда.',quiet:'Ты не знаешь, что у него сейчас. Тебе обидно — скажи ему об этом вечером.',
   flash:[{w:'Прочитано',c:'экран: её сообщения подряд, «прочитано», ответа нет'},{w:'Он смотрит в телефон',c:'она говорит, он смотрит в экран, её лицо не в фокусе'},{w:'«не сейчас»',c:'бывший отворачивается, ладонь «стоп»'}]},
  {t:'scene',bg:'home',title:'Вечер',sub:'Он пришёл',enter:true},
  {t:'line',who:'Макс',text:'Привет. Сорри, был завал.'},
- {t:'line',who:'Аня',text:'Ты видел моё сообщение?'},
- {t:'line',who:'Макс',text:'Видел. Слушай, был завал. Не накручивай, а?'},
+ {t:'line',who:'Аня',text:'Ты видел мои сообщения?'},
+ {t:'line',who:'Макс',text:'Видел. Слушай, был завал. Ну доехала же. Не накручивай, а?'},
  {t:'choice',loud:'«Не накручивай». Твои чувства для него — мусор. Ты слишком много чувствуешь. Таких не любят.',quiet:'Он не умеет с этим. Скажи прямо, что тебе нужно: просто чтобы он побыл рядом.',
   flash:[{w:'«Ты всё драматизируешь»',c:'бывший в дверях, полуоборот'},{w:'Дверь закрылась',c:'дверь, полоска света гаснет'},{w:'Со мной что-то не так',c:'искажённое отражение в зеркале'}]},
  {t:'scene',title:'Июнь',sub:''},
@@ -231,10 +237,16 @@ const STEPS=[
  {t:'line',who:'Макс',text:'Июнь… Это далеко. Я не знаю, где я буду в июне.'},
  {t:'choice',loud:'Слышала? В его будущем тебя нет. Ты временная. Тебя всегда оставляют.',quiet:'Это прозвучало больно. Спроси, что он имел в виду, прежде чем решать за него.',
   flash:[{w:'Он ушёл',c:'первый бывший уходит, спина'},{w:'«С тобой тяжело»',c:'второй бывший, экран телефона'},{w:'«Посмотрим»',c:'Макс пожимает плечами, когда она говорит о планах'},{w:'Тебя всегда оставляют',c:'она одна в пустой комнате, вид сверху'}]},
- {t:'line',who:'Аня',text:s=>s.last==='loud'?'Мне так не окей. Ты меня вообще не видишь. Я для тебя кто — временный вариант?':'Мне так не окей. Мне стало страшно, когда ты сказал про июнь.'},
- {t:'line',who:'Макс',text:s=>s.last==='loud'?'Опять начинается. Я пришёл домой отдохнуть, а не на допрос.':'Давай не сейчас. Я устал.'},
- {t:'narr',text:'Он берёт ключи.'},
- {t:'line',who:'Макс',text:'Может, нам вообще нужна пауза.'},
+ // две концовки: худшая (2–3 громких) и менее худшая (0–1 громкий)
+ {t:'line',who:'Аня',when:s=>s.k>=2,text:'Мне так не окей. Ты меня вообще не видишь. Я для тебя кто — временный вариант?'},
+ {t:'line',who:'Макс',when:s=>s.k>=2,text:'Опять начинается. Я пришёл домой отдохнуть, а не на допрос.'},
+ {t:'line',who:'Аня',when:s=>s.k>=2,fx:1,text:'Тебе вообще никто не нужен! Ты не умеешь любить!'},
+ {t:'line',who:'Макс',when:s=>s.k>=2,fx:1,text:'А ты меня душишь! От меня все чего-то хотят — работа, родители, теперь ты!'},
+ {t:'narr',when:s=>s.k>=2,text:'Он берёт ключи.'},
+ {t:'line',who:'Макс',when:s=>s.k>=2,text:'Может, нам вообще нужна пауза.'},
+ {t:'line',who:'Аня',when:s=>s.k<2,text:'Мне так не окей. Мне стало страшно, когда ты сказал про июнь.'},
+ {t:'line',who:'Макс',when:s=>s.k<2,text:'Давай не сейчас. Я устал.'},
+ {t:'narr',when:s=>s.k<2,text:'Он уходит на балкон и закрывает за собой дверь. Он остался. Но его здесь нет.'},
  {t:'end'}
 ];
 
@@ -310,12 +322,15 @@ async function card(t,s){ hideSay(); $('#cardT').textContent=t; $('#cardS').text
 
 /* ---------- шаги ---------- */
 async function next(){
-  S.i++; const st=STEPS[S.i]; if(!st) return; S.mode='busy';
+  S.i++; const st=STEPS[S.i]; if(!st) return; S.mode='busy'; if(st.when&&!st.when(S)) return next();
+  if(st.fx){ shake(false); thud(.55); creak(.6,.3); }
   if(st.t==='scene'){ if(st.bg){ world.dataset.bg=st.bg; } if(st.enter){ $('#max').classList.add('in'); creak(.9,.3); } await card(st.title,st.sub); return next(); }
   if(st.t==='line'){ const tx=typeof st.text==='function'?st.text(S):st.text; return say(st.who,tx,st.tone); }
   if(st.t==='narr'){ return say('',st.text,'narr'); }
-  if(st.t==='phone'){ hideSay(); const p=$('#phone'); $('#bubble').textContent=st.text; $('#status').style.opacity=0; $('#none').style.opacity=0; $('#clock').textContent='14:01'; p.classList.add('on');
-    await wait(900); $('#clock').textContent='14:02'; $('#status').textContent=st.read; $('#status').style.opacity=1; await wait(1100);
+  if(st.t==='phone'){ hideSay(); const p=$('#phone'), box=$('#msgs'); box.innerHTML=''; $('#status').style.opacity=0; $('#none').style.opacity=0; $('#clock').textContent=st.msgs[0][0]; p.classList.add('on');
+    await wait(700);
+    for(const [t,m] of st.msgs){ $('#clock').textContent=t; const b=document.createElement('div'); b.className='bubble'; b.textContent=m; const sm=document.createElement('small'); sm.textContent=t; b.appendChild(sm); box.appendChild(b); glass(.06); await wait(1100); }
+    $('#status').textContent=st.read; $('#status').style.opacity=1; await wait(1100);
     for(const t of st.times){ $('#clock').textContent=t; creak(.35,.18); await wait(850); }
     $('#none').textContent=st.after; $('#none').style.opacity=1; await wait(1500); p.classList.remove('on'); await wait(400); return next(); }
   if(st.t==='choice'){ return choice(st); }
@@ -359,14 +374,20 @@ quiet.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!e.repe
 quiet.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' ') cancelHold(); });
 
 /* ---------- финал пробы ---------- */
-async function ending(){ S.mode='busy'; hideSay(); thud(1); creak(1.8,.6); shake(false); await wait(900);
+async function ending(){ S.mode='busy'; hideSay(); const worst=S.k>=2; $('#max').classList.remove('in'); // в обеих концовках он уходит из кадра
+  if(worst){ thud(1); creak(1.8,.6); shake(false); } else { creak(2.6,.3); } // хлопок входной двери или тихо закрытая балконная
+  await wait(1000);
   // обвинитель заходит с любой стороны: хорошие выборы без полной картины тоже приводят к «со мной что-то не так»
-  $('#loudTxt').textContent=S.k===0?'Видишь? Ты была хорошей — и он всё равно ушёл. Значит, дело в тебе.':'Видишь? Тебя всегда оставляют.';
+  $('#loudTxt').textContent=worst?'Видишь? Тебя всегда оставляют.':'Видишь? Ты была хорошей — а он всё равно закрылся. Значит, дело в тебе.';
   loud.querySelector('.hint').hidden=true; loud.className='voice-loud on pressing'; whisper(.7,.2); await wait(3400); loud.className='voice-loud'; loud.querySelector('.hint').hidden=false; whisper(.3,.3);
-  const extra=2+S.k*2; for(let i=0;i<extra;i++){ addCrack(); glass(.3); shake(false); await wait(240); }
-  world.style.setProperty('--dark',1); drone(A.ctx?.32:0); await wait(500);
-  shake(true); for(let i=0;i<14;i++) glass(.35,i*.05); thud(1); await wait(700);
-  $('#whiteout').classList.remove('go'); void $('#whiteout').offsetWidth; $('#whiteout').classList.add('go'); drone(0); whisper(0);
+  if(worst){
+    const extra=2+S.k*2; for(let i=0;i<extra;i++){ addCrack(); glass(.3); shake(false); await wait(240); }
+    world.style.setProperty('--dark',1); drone(A.ctx?.32:0); await wait(500);
+    shake(true); for(let i=0;i<14;i++) glass(.35,i*.05); thud(1); await wait(700);
+    $('#whiteout').classList.remove('go'); void $('#whiteout').offsetWidth; $('#whiteout').classList.add('go');
+  } else { addCrack(); glass(.25); shake(false); await wait(1200); }
+  drone(0); whisper(0);
+  $('#endName').textContent=worst?'Концовка 1 из 2: «Пауза». Он ушёл.':'Концовка 2 из 2: «Закрытая дверь». Он остался, но закрылся.';
   world.classList.add('fall'); await wait(1400); $('#godlight').classList.add('on'); chime(); await wait(600); $('#end').classList.add('on'); }
 
 function reset(){ S.i=-1; S.k=0; S.c=0; S.last=null; S.cracks=[]; stopTimer(); setLife(1); const l=$('#light'); l.style.right=''; l.style.transform=''; quiet.style.setProperty('--qs',1); drawCracks(); world.className='world'; world.dataset.bg='street'; setWorld(); world.style.setProperty('--dark',0);
