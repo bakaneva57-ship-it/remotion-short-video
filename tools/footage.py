@@ -16,7 +16,6 @@
 import argparse
 import filecmp
 import json
-import os
 import re
 import subprocess
 import sys
@@ -27,19 +26,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine/remotion/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 from paths import EXCHANGE  # noqa: E402
+from factory.util import VIDEO_EXT, in_cloud  # noqa: E402  (одна проверка «только в облаке» на весь завод)
 
-VIDEO_EXT = {".mov", ".mp4", ".m4v"}
-SF_DATALESS = 0x40000000
 DUP = re.compile(r"^(?P<stem>.+) 2(?P<ext>\.\w+)$")
 CELL_W, CELL_H, LABEL_H = 200, 356, 34
 STRIP_H = 320
-
-
-def in_cloud(f: Path) -> bool:
-    """Файл iCloud не скачан: флаг dataless или на диске меньше половины размера (чтение такого файла зависает)."""
-    st = os.lstat(f)
-    return bool(st.st_flags & SF_DATALESS) or st.st_blocks * 512 < st.st_size // 2
 
 
 def probe(f: Path) -> dict:

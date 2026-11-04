@@ -216,9 +216,10 @@ def base_import(sources: tuple[str, ...], do_commit: bool, as_json: bool) -> Non
 @click.option("--cookies-from", help="взять вход из браузера (safari/chrome) для yt-dlp; без него Instagram идёт через Apify")
 @click.option("--approve-spend", is_flag=True, help="«да» на платный шаг (Instagram через Apify ≈ $0,005 за ролик)")
 @click.option("--dry-run", is_flag=True, help="только показать, куда ляжет")
+@click.option("--analyze", "then_analyze", is_flag=True, help="сразу разобрать скачанный реф (как analyze ref)")
 @json_opt
 def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookies_from: str | None, approve_spend: bool,
-              dry_run: bool, as_json: bool) -> None:
+              dry_run: bool, then_analyze: bool, as_json: bool) -> None:
     from . import fetch as F
     rep = Report("fetch", as_json)
     try:
@@ -234,6 +235,15 @@ def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookie
         rep.data["outputs"].append(res["path"])
     rep.say(f"{res['platform']} / {res['author']}: {res.get('title')} ({res.get('duration')} с)")
     rep.say(res.get("skipped") or ("пробный запуск: " if dry_run else "скачано: ") + res["folder"])
+    if then_analyze and as_ == "ref" and not dry_run:  # разбор без трат; уже разобранный реф пропускается сам
+        from . import analyze as A
+        try:
+            an = A.analyze_ref(res["subject"])
+        except A.AnalyzeError as e:
+            rep.fail(f"скачано, но разбор не удался: {e}")
+        rep.data["analysis"] = an
+        rep.data["events"] += an.get("events", [])
+        rep.say("разбор: " + (an.get("skipped") or f"планов {an['shots']}, расшифровка: {an['transcript']}"))
     rep.done(0)
 
 
@@ -245,7 +255,7 @@ def analyze() -> None:
 @analyze.command("ref", help="Авторазбор рефа: мудборд, планы с кадрами, камера, расшифровка (рус.) → База")
 @click.argument("ref")
 @click.option("--lang", help="язык речи, если в описании ролика не указан (ru — расшифровка GigaAM)")
-@click.option("--force", is_flag=True, help="разобрать заново (старые события остаются)")
+@click.option("--force", is_flag=True, help="разобрать заново: новые события исправляют прежние (в журнале остаётся всё)")
 @json_opt
 def analyze_ref_cmd(ref: str, lang: str | None, force: bool, as_json: bool) -> None:
     from . import analyze as A
@@ -375,7 +385,8 @@ def jobs_result(task_id: str, as_json: bool) -> None:
 @jobs.command("worker", help="Обработчик очереди (одна задача за раз); держать запущенным")
 def jobs_worker() -> None:
     from . import queue as Q
-    Q.worker()
+    if not Q.worker():
+        click.echo("обработчик уже запущен (например, вместе со Студией) — второй не нужен")
 
 
 @main.command("studio", help="Студия (интерфейс) на http://127.0.0.1:8765 — только на этом Mac")
@@ -384,8 +395,15 @@ def studio_cmd(port: int) -> None:
     from . import api
     if not api.DIST.exists():
         click.echo("интерфейс не собран: cd engine/studio && npm run build (API работает и без него)")
-    click.echo(f"Студия: http://127.0.0.1:{port}")
-    api.serve(port)
+    import subprocess
+    import sys
+    # обработчик очереди рядом со Студией, чтобы кнопки выполнялись; если уже запущен — сам выйдет (замок)
+    worker = subprocess.Popen([sys.executable, "-m", "factory", "jobs", "worker"])
+    click.echo(f"Студия: http://127.0.0.1:{port} (обработчик очереди запущен)")
+    try:
+        api.serve(port)
+    finally:
+        worker.terminate()
 
 
 if __name__ == "__main__":

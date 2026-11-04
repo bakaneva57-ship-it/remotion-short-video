@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -23,11 +23,12 @@ class Step:
     help: str
     kind: str = "py"  # py | zsh | node
     paid: bool = False  # платный шаг: без «да» на трату не запускается
+    pre: tuple[str, ...] = ()  # постоянные первые аргументы (команда tools/factory: «fetch», «analyze ref»…)
 
     def argv(self, args: list[str]) -> list[str]:
         path = str(FACTORY / self.script[1:]) if self.script.startswith("/") else self.script
         head = {"py": [str(PYTHON), "-s"], "zsh": ["zsh"], "node": ["node"]}[self.kind]  # -s, не -I: скрипту нужны соседние модули
-        return [*head, path, *args]
+        return [*head, path, *self.pre, *args]
 
 
 STEPS: dict[str, Step] = {
@@ -83,6 +84,13 @@ STEPS: dict[str, Step] = {
     # приём
     "inbox-sync": Step("приём", "scripts/sync_transcribe.sh", "клипы из iCloud «входящие» → inbox + расшифровка", "zsh"),
     "album": Step("приём", "scripts/icloud_shared_album.py", "общий альбом iCloud по ссылке"),
+    # команды завода в очереди (кнопки Студии): у fetch свой шлагбаум трат — Instagram только с --approve-spend
+    "fetch": Step("приём", "/tools/factory", "скачать по ссылке в library/refs + реф в Базу: <ссылка> [--style style:…] [--approve-spend]",
+                  "zsh", pre=("fetch",)),
+    "analyze-ref": Step("приём", "/tools/factory", "разбор рефа (мудборд, планы, камера, речь) → Базу: <ref:…> [--lang ru] [--force]",
+                        "zsh", pre=("analyze", "ref")),
+    "footage": Step("приём", "/tools/factory", "разбор исходников папки → projects/<п>/footage + Базу: <папка> --project <п>",
+                    "zsh", pre=("footage",)),
 }
 
 
@@ -116,7 +124,7 @@ def resolve(name: str, args: list[str], approve_spend: bool = False) -> tuple[St
         plan = name.partition(":")[2] or (args.pop(0) if args else "")
         if not plan:
             raise StepError("укажите план: tools/factory run plan <имя>")
-        step = Step(step.group, step.script.format(name=plan), step.help, step.kind)
+        step = replace(step, script=step.script.format(name=plan))
     return step, args
 
 

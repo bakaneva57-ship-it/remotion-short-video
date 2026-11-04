@@ -15,16 +15,31 @@ export type StyleFull = { style: Style; refs: Ref[]; patterns: Pattern[]; rules:
 export type Project = { id: string; name: string; style: string; videos: number };
 export type Video = { id: string; title: string; last_version: string | null; feedback: { quote: string; time: string }[] };
 export type ProjectFull = { project: Project; videos: Video[] };
+export type Folder = { name: string; path: string; videos: number; in_cloud: number; changed: string };
+export type Fetched = { id: string; url: string | null; platform: string; author: string; time: string; keyframe: string | null };
+export type Inbox = { incoming: string; folders: Folder[]; fetched: Fetched[]; footage: Ev[] };
+export type Insert = { id: number; name: string; url: string; when: string; tags: string[]; duration: number; orientation: string;
+  flags: string[]; source: string };
+export type Font = { name: string; family: string; url: string };
+export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
+export type Queued = { task: string };
 export type Hit = { subject: string; label?: string; snip?: string; score?: number; type?: string; time?: string };
+
+// Ответ 402: платный шаг, в очередь ничего не ушло — страница показывает кнопку подтверждения траты.
+export class SpendNeeded extends Error {}
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, init);
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
+    if (r.status === 402) throw new SpendNeeded(body.spend ?? "Нужно подтвердить трату");
     throw new Error(body.detail ?? `Ошибка ${r.status}`);
   }
   return r.json() as Promise<T>;
 }
+
+const post = <T,>(url: string, body: unknown) =>
+  req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export const api = {
   overview: () => req<Overview>("/api/overview"),
@@ -36,12 +51,13 @@ export const api = {
     req<Hit[]>(`/api/search?${new URLSearchParams({ q, mode })}`),
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
-    req<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ decision, reason }),
-    }),
+    post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[] }>("/api/jobs"),
+  inbox: () => req<Inbox>("/api/inbox"),
+  fetchUrl: (url: string, style: string, analyze: boolean, approve_spend = false) =>
+    post<Queued>("/api/fetch", { url, style: style || null, analyze, approve_spend }),
+  footage: (folder: string, project: string) => post<Queued>("/api/footage", { folder, project }),
+  media: () => req<Media>("/api/media"),
 };
 
 export const img = (path: string) => `/base/${path}`;

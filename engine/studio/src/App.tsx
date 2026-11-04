@@ -7,17 +7,19 @@ import StylePage from "./pages/StylePage";
 import ProjectPage from "./pages/ProjectPage";
 import Base from "./pages/Base";
 import Queue from "./pages/Queue";
+import Inbox from "./pages/Inbox";
+import Media from "./pages/Media";
 import Later from "./pages/Later";
 
 const DOORS: { to: string; label: string; later?: string }[] = [
   { to: "/", label: "Главная" },
-  { to: "/inbox", label: "Входящие", later: "Д" },
+  { to: "/inbox", label: "Входящие" },
   { to: "/studio", label: "Студия" },
   { to: "/editor", label: "Редактор", later: "Е" },
   { to: "/conveyor", label: "Конвейер", later: "Ж" },
   { to: "/base", label: "База" },
   { to: "/voices", label: "Голоса", later: "З" },
-  { to: "/media", label: "Медиатека", later: "Д" },
+  { to: "/media", label: "Медиатека" },
   { to: "/queue", label: "Очередь" },
   { to: "/rules", label: "Правила", later: "Д" },
 ];
@@ -48,6 +50,8 @@ export default function App() {
           <Route path="/studio/project/:id" element={<ProjectPage />} />
           <Route path="/base" element={<Base />} />
           <Route path="/queue" element={<Queue />} />
+          <Route path="/inbox" element={<Inbox />} />
+          <Route path="/media" element={<Media />} />
           {DOORS.filter((d) => d.later).map((d) => (
             <Route key={d.to} path={d.to} element={<Later door={d.label} />} />
           ))}

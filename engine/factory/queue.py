@@ -28,10 +28,18 @@ def add(name: str, args: list[str], approve_spend: bool = False) -> str:
     return run_step(name, args, approve_spend).id
 
 
-def worker() -> None:
-    """Обработчик очереди: одна задача за раз."""
+def worker() -> bool:
+    """Обработчик очереди: одна задача за раз. Второй обработчик не запускается (замок .cache/worker.lock) — иначе
+    два рендера шли бы одновременно. Возвращает False, если обработчик уже работает."""
+    import fcntl
     from huey.consumer import Consumer
+    lock = open(CACHE / "worker.lock", "w")  # держится открытым до выхода процесса
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return False
     Consumer(huey, workers=1, worker_type="thread").run()
+    return True
 
 
 def waiting() -> list[dict[str, Any]]:

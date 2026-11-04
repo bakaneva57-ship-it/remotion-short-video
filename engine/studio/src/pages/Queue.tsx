@@ -10,8 +10,8 @@ export default function Queue() {
     <>
       <header className="page-head">
         <h1>Очередь</h1>
-        <p>Шаги конвейера идут в фоне по одному — так рендеру хватает памяти. Обработчик запускается командой
-          <code> tools/factory jobs worker</code>.</p>
+        <p>Шаги конвейера идут в фоне по одному — так рендеру хватает памяти. Обработчик очереди запускается вместе со Студией
+          (<code>tools/factory studio</code>); без Студии — командой <code>tools/factory jobs worker</code>.</p>
       </header>
       <section className="section">
         <div className="row" style={{ justifyContent: "space-between", marginBottom: 16 }}>

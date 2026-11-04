@@ -1,4 +1,5 @@
-"""API Студии (FastAPI): чтение Базы, решения по правилам, очередь и шаги конвейера; отдаёт собранный интерфейс engine/studio/dist.
+"""API Студии (FastAPI): чтение Базы, решения по правилам, очередь и шаги конвейера, Входящие (скачать по ссылке, папки
+с телефона), Медиатека (вставки, шрифты, рефы); отдаёт собранный интерфейс engine/studio/dist.
 
 Запуск: `tools/factory studio` → http://127.0.0.1:8765 . Только локально (Mac); переезд на сервер — роадмап Д6.
 Архитектура: knowledge/architecture/studio-v0.2.md. Писать в Базу — только через events (как и команды).
@@ -6,18 +7,26 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import events as E
 from . import index
-from .paths import BASE, ENGINE
+from .paths import BASE, ENGINE, EXCHANGE, LIBRARY
+from .util import VIDEO_EXT, in_cloud, mtime_iso
 
 DIST = ENGINE.parent / "studio" / "dist"
+INCOMING = EXCHANGE / "входящие"  # клипы с телефона (iCloud «Монтаж-обмен»)
+INSERTS = ENGINE / "public" / "assets" / "library"  # библиотека вставок, каталог data/library.json
+FONTS = LIBRARY / "fonts"
+FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой формат брать, если есть несколько
+# адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
+SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS}
 ENGINES = {"engine:real": "Монтаж реальных видео", "engine:motion": "Моушен", "engine:mult": "Мультики",
            "engine:3d": "3D", "engine:html": "HTML-моушен"}
 
@@ -164,14 +173,94 @@ class JobIn(BaseModel):
     args: list[str] = []
 
 
-@app.post("/api/jobs")
-def add_job(body: JobIn) -> dict[str, Any]:
+def _queue(step: str, args: list[str]) -> dict[str, Any]:
     from . import pipeline
     from . import queue
     try:
-        return {"task": queue.add(body.step, body.args)}  # платные шаги из Студии — пока только через терминал с «да»
+        return {"task": queue.add(step, args)}
     except pipeline.StepError as e:
         raise HTTPException(400, str(e)) from e
+
+
+@app.post("/api/jobs")
+def add_job(body: JobIn) -> dict[str, Any]:
+    return _queue(body.step, body.args)  # платные шаги так не ставятся (нужно «да»): у трат свои кнопки, например /api/fetch
+
+
+@app.get("/api/inbox")
+def inbox() -> dict[str, Any]:
+    """Папки с телефона (только имена и размеры: облачные файлы не читаем — чтение зависает), скачанные рефы, разборы исходников."""
+    _fresh()
+    folders = []
+    if INCOMING.is_dir():
+        for d in (x for x in INCOMING.iterdir() if x.is_dir()):
+            vids = [f for f in d.iterdir() if f.suffix.lower() in VIDEO_EXT]
+            folders.append({"name": d.name, "path": str(d), "videos": len(vids), "in_cloud": sum(map(in_cloud, vids)),
+                            "changed": mtime_iso(d)})
+    folders.sort(key=lambda f: f["changed"], reverse=True)
+    # скачанное по ссылке = рефы, заведённые командой fetch (одна строка на реф, даже если его потом исправляли)
+    fetched = _rows("SELECT r.*, MIN(e.time) AS time, (SELECT keyframe FROM shots s WHERE s.ref = r.id ORDER BY n LIMIT 1) AS keyframe "
+                    "FROM refs r JOIN events e ON e.subject = r.id AND e.type = 'reference.added' "
+                    "WHERE e.actor = 'script:factory fetch' GROUP BY r.id ORDER BY time DESC LIMIT 12")
+    return {"incoming": str(INCOMING), "folders": folders, "fetched": fetched,
+            "footage": E.find("footage.analyzed")[-6:][::-1]}
+
+
+class FetchIn(BaseModel):
+    url: str
+    style: str | None = None
+    analyze: bool = True
+    approve_spend: bool = False  # «да» на трату — отдельной кнопкой на странице
+
+
+@app.post("/api/fetch")
+def fetch_job(body: FetchIn) -> Any:
+    from . import fetch as F
+    url = body.url.strip()
+    if not url.startswith(("https://", "http://")):
+        raise HTTPException(400, "нужна ссылка вида https://…")
+    paid = isinstance(F.provider(url, None, False), F.ApifyInstagram)
+    if paid and not body.approve_spend:  # 402: Студия показывает кнопку подтверждения, в очередь ничего не ушло
+        return JSONResponse({"spend": "Instagram скачивается через Apify: около $0,005 за ролик."}, status_code=402)
+    args = [url, *(["--style", body.style] if body.style else []), *(["--analyze"] if body.analyze else []),
+            *(["--approve-spend"] if paid else [])]
+    return _queue("fetch", args)
+
+
+class FootageIn(BaseModel):
+    folder: str
+    project: str
+
+
+@app.post("/api/footage")
+def footage_job(body: FootageIn) -> dict[str, Any]:
+    src = (INCOMING / body.folder).resolve()
+    if src.parent != INCOMING.resolve() or not src.is_dir():
+        raise HTTPException(404, f"нет папки {body.folder} во входящих")
+    return _queue("footage", [str(src), "--project", body.project.removeprefix("project:")])
+
+
+@app.get("/api/media")
+def media() -> dict[str, Any]:
+    """Медиатека: вставки по категориям (каталог data/library.json), шрифты library/fonts, рефы из Базы."""
+    _fresh()
+    cat = json.loads((ENGINE / "data" / "library.json").read_text())["items"]
+    inserts: dict[str, list[dict[str, Any]]] = {}
+    for it in cat:
+        inserts.setdefault(it["category"], []).append(
+            {**it, "url": f"/files/inserts/{Path(it['file']).relative_to('assets/library')}"})
+    # один шрифт лежит в нескольких форматах и копиях « 2» — показываем по одному, в лучшем формате
+    best: dict[str, Path] = {}
+    for f in sorted(FONTS.rglob("*"), key=lambda f: FONT_EXT.index(f.suffix.lower()) if f.suffix.lower() in FONT_EXT else 9):
+        if f.suffix.lower() in FONT_EXT:
+            best.setdefault(f.stem.removesuffix(" 2").lower(), f)
+    fonts = sorted(best.values(), key=lambda f: f.name.lower())
+    refs = _rows("SELECT r.*, (SELECT count(*) FROM shots s WHERE s.ref = r.id) AS shots FROM refs r ORDER BY r.author")
+    for r in refs:
+        r["frames"] = _keyframes([r["id"]], 6)
+    return {"inserts": [{"category": k, "items": v} for k, v in sorted(inserts.items())],
+            "fonts": [{"name": f.stem.removesuffix(" 2"), "family": f"f{i}", "url": f"/files/fonts/{f.relative_to(FONTS)}"} for i, f in enumerate(fonts)],
+            "refs": refs, "persona": sum(1 for _ in (LIBRARY / "persona").rglob("*") if _.is_file() and _.name != ".DS_Store")}
 
 
 @app.get("/api/jobs")
@@ -180,13 +269,25 @@ def jobs() -> dict[str, Any]:
     return {"waiting": queue.waiting(), "recent": E.find(("job.started", "job.finished", "job.failed"))[-30:][::-1]}
 
 
-@app.get("/base/{path:path}")
-def base_file(path: str) -> FileResponse:
-    """Картинки Базы (кадры, листы, палитры) — только из base/images."""
-    target = (BASE / path).resolve()
-    if not str(target).startswith(str((BASE / "images").resolve())) or not target.is_file():
+def _served(root: Path, path: str) -> FileResponse:
+    target = (root / path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
         raise HTTPException(404)
     return FileResponse(target)
+
+
+@app.get("/base/images/{path:path}")
+def base_file(path: str) -> FileResponse:
+    """Картинки Базы (кадры, листы, палитры) — только из base/images."""
+    return _served(SERVED["base"], path)
+
+
+@app.get("/files/{area}/{path:path}")
+def area_file(area: str, path: str) -> FileResponse:
+    """Вставки и шрифты для Медиатеки — только из своих папок."""
+    if area not in SERVED or area == "base":
+        raise HTTPException(404)
+    return _served(SERVED[area], path)
 
 
 if DIST.exists():

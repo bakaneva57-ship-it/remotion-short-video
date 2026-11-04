@@ -1,0 +1,50 @@
+// Снимки страниц Студии для самопроверки: node tools/studio_shot.mjs <папка> <страница[:кнопка]>…  (пример: /media /media:Шрифты /inbox)
+// Chrome без окна + протокол отладки: «--screenshot» висит на страницах с видео (pitfalls 4.11). Студия должна быть запущена.
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const [, , outDir, ...pages] = process.argv;
+if (!outDir || pages.length === 0) {
+  console.error("node tools/studio_shot.mjs <папка> /страница[:текст кнопки] …");
+  process.exit(2);
+}
+const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const BASE = process.env.STUDIO ?? "http://127.0.0.1:8765";
+const PORT = 9333;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+mkdirSync(outDir, { recursive: true });
+
+const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${PORT}`,
+  `--user-data-dir=${join(tmpdir(), "studio-shot-chrome")}`, "about:blank"], { stdio: "ignore" });
+try {
+  let list = null;
+  for (let i = 0; i < 20 && !list; i++) {
+    await sleep(500);
+    list = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json(), () => null);
+  }
+  const ws = new WebSocket(list.find((t) => t.type === "page").webSocketDebuggerUrl);
+  await new Promise((ok) => (ws.onopen = ok));
+  let id = 0;
+  const wait = {};
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (wait[d.id]) wait[d.id](d.result); };
+  const call = (method, params = {}) => new Promise((ok) => { wait[++id] = ok; ws.send(JSON.stringify({ id, method, params })); });
+  await call("Emulation.setDeviceMetricsOverride", { width: 1360, height: 1500, deviceScaleFactor: 1, mobile: false });
+  for (const spec of pages) {
+    const [path, button] = spec.split(":");
+    await call("Page.navigate", { url: BASE + path });
+    await sleep(5000);
+    if (button) {
+      const js = `[...document.querySelectorAll('button')].find(b => b.textContent.trim() === ${JSON.stringify(button)})?.click()`;
+      await call("Runtime.evaluate", { expression: js });
+      await sleep(4000);
+    }
+    const shot = await call("Page.captureScreenshot", { format: "png" });
+    const file = join(outDir, `${(path.replaceAll("/", "-").replace(/^-/, "") || "home") + (button ? `-${button}` : "")}.png`);
+    writeFileSync(file, Buffer.from(shot.data, "base64"));
+    console.log(file);
+  }
+} finally {
+  chrome.kill();
+}

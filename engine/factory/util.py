@@ -1,6 +1,8 @@
-"""Общие помощники пакета factory: латиница для id (slug), путь от корня дома, время файла, картинка в base/images."""
+"""Общие помощники пакета factory: латиница для id (slug), путь от корня дома, время файла, картинка в base/images,
+файл только в iCloud (in_cloud; им пользуется и tools/footage.py)."""
 from __future__ import annotations
 
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -10,6 +12,16 @@ from .paths import FACTORY, IMAGES_DIR
 TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
               ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
                "f", "h", "ts", "ch", "sh", "sch", "", "y", "", "e", "yu", "ya"]))
+
+
+VIDEO_EXT = {".mov", ".mp4", ".m4v"}
+SF_DATALESS = 0x40000000
+
+
+def in_cloud(f: Path) -> bool:
+    """Файл iCloud не скачан: флаг dataless или на диске меньше половины размера (чтение такого файла зависает)."""
+    st = os.lstat(f)
+    return bool(st.st_flags & SF_DATALESS) or st.st_blocks * 512 < st.st_size // 2
 
 
 def slug(text: str, limit: int = 48) -> str:

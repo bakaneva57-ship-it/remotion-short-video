@@ -35,7 +35,7 @@
 ### Приём
 | Команда | Что | Внутри | Статус |
 |---|---|---|---|
-| `fetch <ссылка> [--style s] [--project p] [--as ref|source]` | скачать и разложить по дверям, событие, в очередь разбор | yt-dlp, gallery-dl | новая |
+| `fetch <ссылка> [--style s] [--project p] [--as ref|source] [--analyze] [--approve-spend]` | скачать и разложить по дверям, событие; `--analyze` — сразу разбор (4.11); Instagram через Apify только с `--approve-spend` | yt-dlp, Apify | ✅ 4.11 |
 | `inbox sync <папка> --project p` | забрать клипы из iCloud «входящие» и расшифровать | `sync_transcribe.sh` | обёртка |
 | `footage <папка> [--project p]` | разбор исходников | `tools/footage.py` | есть (+события) |
 | `album <ссылка>` | общий альбом iCloud | `icloud_shared_album.py` | обёртка |
@@ -48,7 +48,7 @@
 | `analyze camera <видео>` | движение камеры по планам | `camera_motion.py` | обёртка |
 | `analyze faces <видео>` | где лицо по кадрам | `detect_faces.py`, `tools/faces_xy.py` | обёртка |
 | `analyze plane <видео>` | трекинг плоскости (стена/пол) для «слова в сцене» | `track_plane.py` | обёртка |
-| `analyze ref <ref-id>` | всё сразу для рефа (после `fetch`) | все выше | новая (сборка) |
+| `analyze ref <ref-id> [--lang ru] [--force]` | всё сразу для рефа; результаты в `<папка видео>/analysis/<имя видео>/`; `--force` — новые события исправляют прежние (4.11) | все выше | ✅ 4.11 |
 
 ### Нарезка
 | Команда | Что | Внутри | Статус |
@@ -108,7 +108,8 @@
 |---|---|---|---|
 | `house check` | проверка дома | `tools/check.py` | есть |
 | `house audit` | опись скриптов (как аудит 4.11) | скрипт описи из сессии 4.11 | новая (перенести) |
-| `jobs list|cancel|retry` | очередь задач | Huey + SqliteHuey | новая |
+| `jobs add|list|result|worker` | очередь задач; обработчик стартует вместе со `studio`, второй не запускается (замок `.cache/worker.lock`); шаги очереди `fetch`, `analyze-ref`, `footage` вызывают сами команды завода (4.11) | Huey + SqliteHuey | ✅ 4.11 (`cancel|retry` — позже) |
+| `studio [--port]` | Студия http://127.0.0.1:8765 + обработчик очереди | FastAPI + `engine/studio/dist` | ✅ 4.11 |
 | `spend approve <job>` | «да» на трату | событие `spend.approved` | новая |
 
 ## 3. Покрытие

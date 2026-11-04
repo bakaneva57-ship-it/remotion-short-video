@@ -2,8 +2,9 @@
 (им пользуются и команды `analyze ref` / `footage`, и импорт старого знания).
 
 analyze ref: мудборд (планы, ритм, палитра, лица) → движение камеры по планам → расшифровка (GigaAM, только русская речь).
-Результаты лежат рядом с видео: <папка рефа>/analysis/. Повторный разбор того же рефа пропускается (--force — заново, новые
-события дописываются, старые остаются). Скрипты внутри не переписаны: tools/moodboard.py, tools/footage.py,
+Результаты лежат рядом с видео: <папка видео>/analysis/<имя видео>/ (своя папка у каждого видео: в старой раскладке
+library/refs несколько рефов в одной папке). Повторный разбор того же рефа пропускается; --force — заново, и новые события
+исправляют прежние (supersedes), а лишние старые планы отзываются (event.retracted): в журнале остаётся всё, в поиске — новое. Скрипты внутри не переписаны: tools/moodboard.py, tools/footage.py,
 scripts/camera_motion.py, scripts/gigaam_transcribe.py.
 """
 from __future__ import annotations
@@ -73,6 +74,21 @@ def _maker(actor: str) -> Make:
     return lambda t, s, d, key, refs=None: E.build(t, s, d, actor=actor, refs=refs)
 
 
+def _replace_previous(ref: str, evs: list[dict], make: Make) -> list[dict]:
+    """Повторный разбор: каждое новое событие исправляет живое прежнее того же вида (разбор по kind, план по номеру);
+    прежние планы, которых в новом разборе нет, отзываются. Возвращает события-отзывы."""
+    def key(e: dict) -> tuple[str, str]:
+        return e["type"], e["data"]["kind"] if e["type"] == "analysis.done" else e["subject"]
+    old = {key(e): e["id"] for e in E.iter_live()
+           if (e["type"] == "analysis.done" and e["subject"] == ref)
+           or (e["type"] == "shot.detected" and e["subject"].startswith(f"shot:{ref}#"))}
+    for ev in evs:
+        if (prev := old.pop(key(ev), None)):
+            ev["supersedes"] = prev
+    return [make("event.retracted", ref, {"reason": "повторный разбор: такого плана больше нет"}, f"retract-{k[1]}")
+            | {"supersedes": prev} for k, prev in old.items() if k[0] == "shot.detected"]
+
+
 def _info_lang(ref_ev: dict[str, Any]) -> str | None:
     info = ref_ev["data"].get("info")
     if not info or not (FACTORY / info).exists():
@@ -90,8 +106,8 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
     video = FACTORY / ref_ev["data"]["path"]
     if not video.exists():
         raise AnalyzeError(f"нет файла {video}")
-    out = video.parent / "analysis"
-    out.mkdir(exist_ok=True)
+    out = video.parent / "analysis" / video.stem
+    out.mkdir(parents=True, exist_ok=True)
     tag = slug(ref.split(":", 1)[1], 60)
     make = _maker("script:factory analyze ref")
     evs: list[dict] = []
@@ -107,14 +123,19 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
                                                "classes": sorted({c["class"] for c in camera})}, "camera"))
     except AnalyzeError as e:
         evs.append(make("job.failed", f"job:camera-{tag}", {"step": "analyze camera", "error": str(e)}, "camera-failed"))
-    written, _ = E.append_many([*moodboard_events(out, ref, tag, make, camera), *evs])  # готовое — сразу в Базу
+    evs = [*moodboard_events(out, ref, tag, make, camera), *evs]
+    retracts = _replace_previous(ref, evs, make) if force else []
+    written, _ = E.append_many([*evs, *retracts])  # готовое — сразу в Базу
 
     lang = lang or _info_lang(ref_ev)
     transcript = None
     if lang == "ru":  # GigaAM знает только русский; её сбой не теряет мудборд и камеру
         _py([str(SCRIPTS / "gigaam_transcribe.py"), str(video), str(out / "words.json")])
         transcript = rel(out / "words.json")
-        tw, _ = E.append_many([make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, "lang": "ru"}, "transcript")])
+        tev = make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, "lang": "ru"}, "transcript")
+        if force:
+            _replace_previous(ref, [tev], make)
+        tw, _ = E.append_many([tev])
         written += tw
     return {"ref": ref, "folder": rel(out), "shots": mb["shots"], "avg_shot": mb.get("avg_shot"),
             "camera": dict(Counter(c["class"] for c in camera)),
