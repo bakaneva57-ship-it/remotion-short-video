@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -168,10 +169,16 @@ def _styles_rows() -> list[dict[str, Any]]:
     return rows
 
 
-def _style_videos(name: str) -> list[dict[str, Any]]:
+def _names(st: dict[str, Any]) -> list[str]:
+    """Прежние названия стиля (после переименования в Студии) и нынешнее: по ним ищутся рецепт и ролики.
+    Первым — самое старое: под ним стиль записан в документах."""
+    return [*st["params"].get("aliases", []), st["name"]]
+
+
+def _style_videos(st: dict[str, Any]) -> list[dict[str, Any]]:
     """Ролики проектов, у которых в паспорте указан этот стиль («как Ната» в поле «стиль/формат» проекта)."""
-    key = name.split(" (")[0].lower()
-    projects = [p["id"] for p in _rows("SELECT id, style FROM projects") if key in _plain(p["style"]).lower()]
+    keys = {n.split(" (")[0].lower() for n in _names(st)}
+    projects = [p["id"] for p in _rows("SELECT id, style FROM projects") if any(k in _plain(p["style"]).lower() for k in keys)]
     return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC") if v["project"] in projects]
 
 
@@ -208,7 +215,7 @@ def engine(engine_id: str) -> dict[str, Any]:
     styles = _styles_rows()
     mine = [s for s in styles if s["engine"] == engine_id]
     for s in mine:
-        s["videos"] = len(_style_videos(s["name"]))
+        s["videos"] = len(_style_videos(s))
     mine.sort(key=lambda s: (-len(s["frames"]), -s["videos"], s["name"]))
     projects = _rows("SELECT p.id, p.name, (SELECT count(*) FROM videos v WHERE v.project = p.id) AS videos FROM projects p "
                      "WHERE p.id IN (%s) ORDER BY videos DESC, p.name" % ",".join("?" * len(e["projects"])), *e["projects"])  # noqa: S608
@@ -285,13 +292,42 @@ def style(style_id: str) -> dict[str, Any]:
                "camera": {m["c"]: m["n"] for m in motion}}
     eng = ENG.get(st["engine"]) if st["engine"] else None
     return {"style": st, "engine": {"id": eng["id"], "name": eng["name"]} if eng else None,
-            "recipe": _recipe(st["name"], st["author"] or ""), "numbers": numbers, "refs": refs,
+            "recipe": next((r for n in _names(st) if (r := _recipe(n, st["author"] or ""))), []), "numbers": numbers, "refs": refs,
             "patterns": _rows("SELECT p.*, sp.role FROM patterns p JOIN style_patterns sp ON sp.pattern = p.id WHERE sp.style = ?",
                               style_id),
             "rules": _rows("SELECT * FROM rules WHERE scope = ?", style_id),
             "factory_rules": _rows("SELECT id, text FROM rules WHERE scope = 'factory' AND status = 'approved' ORDER BY id"),
             "docs": _style_docs(style_id),
-            "videos": [{**_video_extra(v), "feedback_list": _feedback(v["id"])} for v in _style_videos(st["name"])]}
+            "videos": [{**_video_extra(v), "feedback_list": _feedback(v["id"])} for v in _style_videos(st)]}
+
+
+class NameIn(BaseModel):
+    name: str
+
+
+@app.post("/api/styles/{style_id}/name")
+def rename_style(style_id: str, body: NameIn) -> dict[str, Any]:
+    """Пользователь переименовал стиль → style.renamed в Базе и строка в knowledge/styles/README.md (чтобы Claude видел новое имя)."""
+    _fresh()
+    styles = _styles_rows()
+    st = next((s for s in styles if s["id"] == style_id), None)
+    if not st:
+        raise HTTPException(404, f"нет стиля {style_id}")
+    new = " ".join(body.name.split())
+    if not new or len(new) > 80:
+        raise HTTPException(400, "название: от 1 до 80 знаков")
+    if new == st["name"]:
+        return {"name": new}
+    if any(s["name"].lower() == new.lower() for s in styles if s["id"] != style_id):
+        raise HTTPException(409, f"стиль «{new}» уже есть — выберите другое название")
+    E.emit("style.renamed", style_id, {"name": new, "previous": st["name"]}, actor="user", source="Студия: переименование стиля")
+    doc = KNOWLEDGE / "styles" / "README.md"
+    text = doc.read_text()
+    line = f"- {datetime.now():%d.%m.%Y}: «{st['name']}» → «{new}» (`{style_id}`)\n"
+    mark = "\n## Шаблон карточки стиля"
+    doc.write_text(text.replace(mark, line + mark, 1) if mark in text else text + line)
+    _fresh()
+    return {"name": new}
 
 
 @app.get("/api/projects")

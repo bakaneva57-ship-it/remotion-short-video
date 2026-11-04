@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, img, SpendNeeded, type Comment, type StyleFull } from "../api";
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
+import { StyleName } from "../ui/StyleName";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
 
@@ -239,7 +240,7 @@ export default function StylePage() {
           <Crumbs path={[{ to: "/studio", label: "Студия" },
             ...(data.engine ? [{ to: engineLink(data.engine.id), label: data.engine.name }] : []), { label: st.name }]} />
           <div className="title-row">
-            <h1>{st.name}</h1><Help k="style.page" />
+            <StyleName id={st.id} name={st.name} onRenamed={reload}><h1>{st.name}</h1></StyleName><Help k="style.page" />
             {st.params.status && <><span className="badge">{st.params.status}</span><Help k="style.status" /></>}
             <span className="muted small">{st.author}</span>
           </div>

@@ -87,6 +87,7 @@ export const api = {
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
     post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
+  renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
   comment: (id: string, text: string, kind: "like" | "fix", timecode: string) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),

@@ -40,14 +40,17 @@ try {
     await call("Page.navigate", { url: BASE + path });
     await sleep(5000);
     if (button) {
-      const js = `[...document.querySelectorAll('button')].find(b => b.textContent.trim() === ${JSON.stringify(button)})?.click()`;
+      const js = `[...document.querySelectorAll('button')].find(b => b.textContent.trim().startsWith(${JSON.stringify(button)}))?.click()`;
       await call("Runtime.evaluate", { expression: js });
       await sleep(4000);
     }
     const shot = await call("Page.captureScreenshot", { format: "png" });
     const file = join(outDir, `${(path.replaceAll("/", "-").replace(/^-/, "") || "home") + (button ? `-${button}` : "")}.png`);
     writeFileSync(file, Buffer.from(shot.data, "base64"));
-    console.log(file);
+    // правило 15 (rules/studio-ui.md): страница не шире окна — длинное прокручивается в своей плашке
+    const w = await call("Runtime.evaluate", { expression: "[document.documentElement.scrollWidth, innerWidth]", returnByValue: true });
+    const [sw, iw] = w.result.value;
+    console.log(file, sw > iw ? `ШИРЕ ОКНА: ${sw} > ${iw}` : "ширина в норме");
   }
 } finally {
   chrome.kill();

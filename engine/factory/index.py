@@ -53,6 +53,12 @@ def _apply(c: sqlite3.Connection, ev: dict[str, Any]) -> None:
                   (s, d["name"], d["engine"], d["author"], d.get("version", 1), j(d.get("params", {})), ev["workspace"]))
     elif t == "style.versioned":
         c.execute("UPDATE styles SET version=?, params=json_patch(params, ?) WHERE id=?", (d["version"], j(d["params"]), s))
+    elif t == "style.renamed":  # новое имя от пользователя; старые остаются псевдонимами — по ним находятся рецепт и ролики
+        row = c.execute("SELECT name, params FROM styles WHERE id = ?", (s,)).fetchone()
+        if row:
+            params = json.loads(row[1] or "{}")
+            params["aliases"] = [a for a in [*params.get("aliases", []), row[0]] if a != d["name"]]
+            c.execute("UPDATE styles SET name = ?, params = ? WHERE id = ?", (d["name"], j(params), s))
     elif t == "style.pattern_linked":
         c.execute("INSERT OR REPLACE INTO style_patterns VALUES (?,?,?)", (s, d["pattern"], d["role"]))
     elif t == "pattern.defined":
