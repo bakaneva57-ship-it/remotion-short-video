@@ -67,5 +67,89 @@ def base_add(src, as_json: bool) -> None:
     rep.done(0)
 
 
+@base.command("rebuild", help="Пересобрать индекс (SQLite + поиск) из журнала с нуля")
+@json_opt
+def base_rebuild(as_json: bool) -> None:
+    from . import index
+    rep = Report("base rebuild", as_json)
+    counts = index.rebuild()
+    rep.data["counts"] = counts
+    rep.say(f"индекс собран: {sum(counts.values())} событий")
+    for t, n in sorted(counts.items()):
+        rep.say(f"  {t}: {n}")
+    rep.done(0)
+
+
+@base.command("search", help="Поиск по базе (по началу слов): tools/factory base search \"плашки лесенкой\"")
+@click.argument("query")
+@click.option("--type", "type_", help="только события этого типа, например rule.proposed")
+@click.option("--limit", default=20, show_default=True)
+@json_opt
+def base_search(query: str, type_: str | None, limit: int, as_json: bool) -> None:
+    from . import index
+    rep = Report("base search", as_json)
+    hits = index.search(query, limit=limit, type_=type_)
+    rep.data["hits"] = hits
+    for h in hits:
+        rep.say(f"{h['time'][:10]}  {h['type']:<22} {h['subject']:<40} {h['snip']}")
+    rep.say(f"найдено: {len(hits)}")
+    rep.done(0)
+
+
+@base.command("stats", help="Сколько чего в базе")
+@json_opt
+def base_stats(as_json: bool) -> None:
+    from . import index
+    rep = Report("base stats", as_json)
+    st = index.stats()
+    rep.data["stats"] = st
+    for k, v in st.items():
+        rep.say(f"{k}: {v}")
+    rep.done(0)
+
+
+@base.command("rules", help="Правила: все или по статусу (--pending = ждут утверждения)")
+@click.option("--pending", is_flag=True)
+@click.option("--status", type=click.Choice(["proposed", "approved", "rejected"]))
+@json_opt
+def base_rules(pending: bool, status: str | None, as_json: bool) -> None:
+    from . import index
+    rep = Report("base rules", as_json)
+    rows = index.rules("proposed" if pending else status)
+    rep.data["rules"] = rows
+    for r in rows:
+        rep.say(f"{r['id']}  [{r['status']}]  {r['scope']}  {r['text']}")
+    rep.say(f"всего: {len(rows)}")
+    rep.done(0)
+
+
+@base.command("rule", help="Решение пользователя по правилу: tools/factory base rule approve rule:0001")
+@click.argument("decision", type=click.Choice(["approve", "reject"]))
+@click.argument("rule_id")
+@click.option("--reason", default="", help="почему (для reject обязательно)")
+@click.option("--by", "actor", default="user", show_default=True, help="кто решил (user — решение пользователя)")
+@json_opt
+def base_rule(decision: str, rule_id: str, reason: str, actor: str, as_json: bool) -> None:
+    from . import index
+    rep = Report("base rule", as_json)
+    found = [r for r in index.rules() if r["id"] == rule_id]
+    if not found:
+        rep.say(f"нет правила {rule_id}")
+        rep.done(1)
+    if found[0]["status"] != "proposed":
+        rep.say(f"{rule_id} уже {found[0]['status']}")
+        rep.done(1)
+    if decision == "reject" and not reason:
+        rep.say("для отклонения нужна причина: --reason")
+        rep.done(1)
+    data = {"rule": rule_id} if decision == "approve" else {"rule": rule_id, "reason": reason}
+    e = ev_mod.emit(f"rule.{'approved' if decision == 'approve' else 'rejected'}", rule_id, data,
+                    actor=actor, refs=[found[0]["proposed"]])
+    index.rebuild()
+    rep.data["events"].append(e["id"])
+    rep.say(f"{rule_id}: {'утверждено' if decision == 'approve' else 'отклонено'} ({e['id']})")
+    rep.done(0)
+
+
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
 #!/bin/zsh
 # Команды завода factory (База и конвейер): tools/factory <группа> <команда> [--json]. Описание: knowledge/architecture/cli-v1.md
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$HERE/engine" && exec "$HERE/engine/remotion/.venv/bin/python" -m factory "$@"
+PYTHONPATH="$HERE/engine${PYTHONPATH:+:$PYTHONPATH}" exec "$HERE/engine/remotion/.venv/bin/python" -m factory "$@"
