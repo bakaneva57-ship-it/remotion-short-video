@@ -426,5 +426,97 @@
     "final"
    ]
   ]
+ },
+ "refs": {
+  "ref:unknown:unknown:0663f423ad3749f68046d8bc7087d57e": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   null,
+   "v1 рисованная объяснялка (Chevrolet)"
+  ],
+  "ref:unknown:unknown:0918939646f84b219641c989c4009d56": [
+   "style:tenfoldmarc-v2-v3-v5",
+   "@tenfoldmarc",
+   "v2 «16 video effects»"
+  ],
+  "ref:unknown:unknown:2c0ddc94581f4c18a060dcf51abc89c2": [
+   "style:tenfoldmarc-v2-v3-v5",
+   "@tenfoldmarc",
+   "v3 «creator studio»"
+  ],
+  "ref:unknown:unknown:464748b54ef843d2b2a95a8a6dbfb911": [
+   "style:tenfoldmarc-v2-v3-v5",
+   "@tenfoldmarc",
+   "v5 «17 video effects»"
+  ],
+  "ref:unknown:unknown:3b35cf998bb2420aac9f1f547581e4a2": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   "@chingizkhan_yt",
+   "v4 пастельные стеклянные карточки"
+  ],
+  "ref:unknown:unknown:56b42eda9b6b4a53843a5d0986c29fbf": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   "@chingizkhan_yt",
+   "v6 тёмный граф знаний"
+  ],
+  "ref:unknown:unknown:7ec2f99ba7c84b5fb8ca6c2f4d8105a9": [
+   "style:dashi-agent-v8",
+   "@dashi_agent",
+   "v8 сплит"
+  ],
+  "ref:unknown:unknown:varik3": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   "@maxoboldoniy",
+   "v9 игровая объяснялка"
+  ],
+  "ref:unknown:unknown:varik32": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   "@bigtechprep",
+   "v10 плоская иллюстрация"
+  ],
+  "ref:unknown:unknown:mashina-primer": [
+   "style:obyasnyalki-v1-v4-v6-v7-v9-v10",
+   "@aiunpacked.explains",
+   "v7 3D-машина (по нему сделан lift-reel)"
+  ],
+  "ref:unknown:unknown:screenrecording-10-23-2026-17-37-29-1": [
+   "style:ultra-gp-multimedia",
+   "@gp__multimedia",
+   "запись экрана рефа ультра-монтажа"
+  ],
+  "ref:unknown:unknown:1-2": [
+   "style:primery-1-4-20-10",
+   null,
+   "примеры 20.10: с лицом"
+  ],
+  "ref:unknown:unknown:2-2": [
+   "style:primery-1-4-20-10",
+   null,
+   "примеры 20.10: без лица"
+  ],
+  "ref:unknown:unknown:580723348397605578": [
+   "style:primery-1-4-20-10",
+   null,
+   "примеры 20.10"
+  ],
+  "ref:unknown:unknown:ad108111590646cb961eb871bbeb660d-2": [
+   "style:primery-1-4-20-10",
+   null,
+   "примеры 20.10"
+  ],
+  "ref:unknown:unknown:tutor-montazh": [
+   null,
+   null,
+   "«Смонтировал Claude» — в исследовании нет, спросить пользователя"
+  ],
+  "ref:unknown:unknown:copy-85ce1202-bc76-471b-8abe-e59351070bb": [
+   null,
+   null,
+   "проба ИИ-видео (движок Нейро, стиля нет)"
+  ],
+  "ref:unknown:unknown:hf-20261016-113109-04a3288c-18b6-47ae-a5": [
+   null,
+   null,
+   "проба ИИ-видео Higgsfield (движок Нейро, стиля нет)"
+  ]
  }
 }
