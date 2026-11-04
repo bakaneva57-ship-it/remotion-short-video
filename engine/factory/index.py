@@ -1,8 +1,8 @@
 """Индекс Базы (производный): SQLite + полнотекстовый поиск FTS5 + таблицы сущностей, собранные из журнала событий.
 
 Пересобирается с нуля командой `tools/factory base rebuild` (файл .cache/base.sqlite можно удалить в любой момент).
-Порядок применения — порядок записи в журнал; событие с `supersedes` заменяет старое в таблицах сущностей
-(старое остаётся в таблице events с пометкой superseded_by).
+Порядок применения — порядок записи в журнал; исправленное событие (на него ссылается чьё-то `supersedes`) в таблицы
+сущностей не попадает, но остаётся в таблице events с пометкой superseded_by.
 """
 from __future__ import annotations
 
@@ -91,6 +91,7 @@ def rebuild() -> dict[str, int]:
     c = sqlite3.connect(tmp)
     c.executescript(SCHEMA)
     counts: dict[str, int] = {}
+    superseded = {ev["supersedes"] for ev, _, _ in iter_events() if ev.get("supersedes")}
     for ev, fname, line in iter_events():
         c.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,NULL)",
                   (ev["id"], ev["type"], ev["time"], ev["actor"], ev["workspace"], ev["subject"],
@@ -99,7 +100,8 @@ def rebuild() -> dict[str, int]:
         if ev.get("supersedes"):
             c.execute("UPDATE events SET superseded_by=? WHERE id=?", (ev["id"], ev["supersedes"]))
         c.execute("INSERT INTO fts VALUES (?,?,?,?)", (ev["id"], ev["type"], ev["subject"], " ".join(_texts(ev["data"]))))
-        _apply(c, ev)
+        if ev["id"] not in superseded:  # исправленное событие остаётся в журнале и в events, но не в таблицах сущностей
+            _apply(c, ev)
         counts[ev["type"]] = counts.get(ev["type"], 0) + 1
     c.commit()
     c.close()

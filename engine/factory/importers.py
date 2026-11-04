@@ -259,8 +259,11 @@ def imp_passports() -> list[dict]:
 def imp_refs() -> list[dict]:
     out = []
     refs = LIBRARY / "refs"
+    # файлы, уже записанные в Базу не импортом (например, tools/factory fetch), повторно не заводим
+    known = {e["data"].get("path") for e, _, _ in E.iter_events()
+             if e["type"] in ("reference.added", "source.added") and not e["actor"].startswith("import:")}
     for f in sorted(refs.rglob("*")):
-        if f.suffix.lower() not in (".mp4", ".mov", ".webm") or not f.is_file():
+        if f.suffix.lower() not in (".mp4", ".mov", ".webm") or not f.is_file() or rel(f) in known:
             continue
         parts = f.relative_to(refs).parts
         t = datetime.fromtimestamp(f.stat().st_mtime, TZ).isoformat(timespec="seconds")
