@@ -1,6 +1,6 @@
 // Ролики: по проектам, плотной таблицей; проекты без роликов в Базе — одной строкой внизу.
 import { Link } from "react-router-dom";
-import { api } from "../api";
+import { api, img } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 
 const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "—");
@@ -28,7 +28,8 @@ export default function Videos() {
             <tbody>
               {p.videos.map((v) => (
                 <tr key={v.id}>
-                  <td><strong>{v.title}</strong></td>
+                  <td><span className="row">{v.cover && <img className="thumb" src={img(v.cover)} alt="" />}<span><strong>{v.title}</strong>
+                    {v.about && <span className="small muted clip about-line">«{v.about}…»</span>}</span></span></td>
                   <td className="small">{v.last_version ?? "—"}</td>
                   <td className="small">{v.feedback || ""}</td>
                   <td className="small muted clip-cell">{v.last_feedback ?? ""}</td>

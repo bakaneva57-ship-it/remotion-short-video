@@ -1,5 +1,5 @@
 """Общие помощники пакета factory: латиница для id (slug), путь от корня дома, время файла, картинка в base/images,
-файл только в iCloud (in_cloud; им пользуется и tools/footage.py)."""
+файл только в iCloud (in_cloud; им пользуется и tools/footage.py), секреты из Связки ключей (secret)."""
 from __future__ import annotations
 
 import os
@@ -55,3 +55,19 @@ def copy_image(src: Path, dst_rel: str, max_side: int = 512) -> str | None:
             else:
                 im.save(dst)
     return f"images/{dst_rel}"
+
+
+# Ключи платных сервисов: сначала переменная окружения, иначе Связка ключей macOS (решение пользователя 4.11).
+# В файлы и git ключи не пишутся никогда. Положить ключ: security add-generic-password -U -a "$USER" -s content-factory-<имя> -w '<ключ>'
+KEYCHAIN = {"APIFY_TOKEN": "content-factory-apify"}
+
+
+def secret(name: str) -> str | None:
+    if os.environ.get(name):
+        return os.environ[name]
+    service = KEYCHAIN.get(name)
+    if not service:
+        return None
+    import subprocess
+    r = subprocess.run(["security", "find-generic-password", "-s", service, "-w"], capture_output=True, text=True)
+    return r.stdout.strip() or None if r.returncode == 0 else None

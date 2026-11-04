@@ -78,6 +78,35 @@ _VIDEOS_SQL = ("SELECT v.id, v.title, v.project, p.name AS project_name, v.last_
                "FROM videos v LEFT JOIN projects p ON p.id = v.project")
 
 
+def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
+    """Обложка (кадр 1,5 с из последнего файла, кэш в base/images/covers), «о чём» (первые слова речи из SCORE.md), статус (PASSPORT)."""
+    import re
+    import subprocess
+    from .paths import PROJECTS
+    from .util import slug
+    folder = PROJECTS / v["id"].removeprefix("video:").replace("/", "/videos/", 1)
+    about, status = "", ""
+    score = folder / "SCORE.md"
+    if score.exists():
+        speech = [c[2].strip() for c in (ln.split("|") for ln in score.read_text().splitlines() if re.match(r"^\| \d+:\d", ln)) if len(c) > 2 and c[2].strip()]
+        about = " ".join(x.replace(" / ", " ") for x in speech[:4])[:160]
+    passport = folder / "PASSPORT.md"
+    if passport.exists():
+        m = re.search(r"^\| Статус \| (.+?) \|", passport.read_text(), flags=re.M)
+        status = _plain(m.group(1)) if m else ""
+    cover = None
+    files = [Path(e["data"]["path"]) for e in E.find("video.version_rendered", v["id"]) if e["data"].get("path")]
+    src = next((f for f in reversed(files) if f.exists()), None)
+    if src:
+        dst = BASE / "images" / "covers" / f"{slug(v['id'].removeprefix('video:'), 80)}.jpg"
+        if not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
+                           capture_output=True, timeout=30)
+        cover = f"images/covers/{dst.name}" if dst.exists() else None
+    return {**v, "about": about, "status": status, "cover": cover}
+
+
 @app.get("/api/desk")
 def desk() -> dict[str, Any]:
     """Стол: ролики в работе, что ждёт решения пользователя, что делает завод — без служебных подробностей."""
@@ -93,7 +122,7 @@ def desk() -> dict[str, Any]:
                        "AND NOT EXISTS (SELECT 1 FROM shots s WHERE s.ref = r.id)")
     st = index.stats()
     return {
-        "videos": _rows(_VIDEOS_SQL + " ORDER BY changed DESC LIMIT 8"),
+        "videos": [_video_extra(v) for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC LIMIT 8")],
         "pending_rules": index.rules("proposed"),
         "failed": [{"id": j["id"], "step": j["data"].get("step"), "time": j["time"], "error": str(j["data"].get("error", ""))[-300:]}
                    for j in failed],
@@ -108,7 +137,7 @@ def desk() -> dict[str, Any]:
 def videos() -> list[dict[str, Any]]:
     """Ролики по проектам (проекты без роликов — в конце, одной группой)."""
     _fresh()
-    vids = _rows(_VIDEOS_SQL + " ORDER BY changed DESC")
+    vids = [_video_extra(v) for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC")]
     out = []
     for p in _rows("SELECT * FROM projects ORDER BY name"):
         p["style"] = _plain(p["style"])
@@ -177,14 +206,17 @@ def engine(engine_id: str) -> dict[str, Any]:
     return {"engine": _engine_card(e, styles), "styles": mine, "projects": projects}
 
 
-def _recipe(name: str) -> list[dict[str, str]]:
-    """Рецепт стиля из карточки в knowledge/styles/README.md: строки «- **Поле:** текст» под заголовком «### <стиль>»."""
+def _recipe(name: str, author: str = "") -> list[dict[str, str]]:
+    """Рецепт стиля из карточки в knowledge/styles/README.md: строки «- **Поле:** текст» под заголовком «### <стиль>».
+    Карточка ищется по названию, а для стилей авторов — по нику (@tenfoldmarc), потому что названия теперь русские."""
     import re
     text = (KNOWLEDGE / "styles" / "README.md").read_text()
     cards = re.split(r"^### ", text, flags=re.M)[1:]
     key = name.split(" (")[0].lower()
     first = key.split()[0]
+    handle = author.lower() if author.startswith("@") else "\0"
     card = next((c for c in cards if c.lower().startswith(key)), None) or next(
+        (c for c in cards if handle in c.split("\n")[0].lower()), None) or next(
         (c for c in cards if c.lower().split()[0] == first and first not in ("как", "ультра")), None)
     if not card:
         return []
@@ -244,13 +276,13 @@ def style(style_id: str) -> dict[str, Any]:
                "camera": {m["c"]: m["n"] for m in motion}}
     eng = ENG.get(st["engine"]) if st["engine"] else None
     return {"style": st, "engine": {"id": eng["id"], "name": eng["name"]} if eng else None,
-            "recipe": _recipe(st["name"]), "numbers": numbers, "refs": refs,
+            "recipe": _recipe(st["name"], st["author"] or ""), "numbers": numbers, "refs": refs,
             "patterns": _rows("SELECT p.*, sp.role FROM patterns p JOIN style_patterns sp ON sp.pattern = p.id WHERE sp.style = ?",
                               style_id),
             "rules": _rows("SELECT * FROM rules WHERE scope = ?", style_id),
             "factory_rules": _rows("SELECT id, text FROM rules WHERE scope = 'factory' AND status = 'approved' ORDER BY id"),
             "docs": _style_docs(style_id),
-            "videos": [{**v, "feedback_list": _feedback(v["id"])} for v in _style_videos(st["name"])]}
+            "videos": [{**_video_extra(v), "feedback_list": _feedback(v["id"])} for v in _style_videos(st["name"])]}
 
 
 @app.get("/api/projects")
@@ -405,6 +437,39 @@ def add_style_refs(style_id: str, body: RefsIn) -> Any:
                             status_code=402)
     tasks = [_queue("fetch", [u, "--style", style_id, "--analyze", *(["--approve-spend"] if u in paid else [])])["task"] for u in urls]
     return {"tasks": tasks, "count": len(tasks)}
+
+
+@app.get("/api/styles/{style_id}/downloads")
+def style_downloads(style_id: str) -> list[dict[str, Any]]:
+    """Загрузки рефов стиля по ссылкам: состояние каждой (в очереди, идёт, готово, ошибка) и что получилось — видно после ухода со страницы."""
+    from . import queue
+    _fresh()
+    out: dict[str, dict[str, Any]] = {}
+    for w in queue.waiting():
+        if w["step"] == "fetch" and style_id in w["args"]:
+            out[w["args"][0]] = {"url": w["args"][0], "state": "в очереди", "time": None}
+    for e in E.find(("job.started", "job.finished", "job.failed")):
+        d = e["data"]
+        if d.get("step") != "fetch":
+            continue
+        if e["type"] == "job.started":
+            if style_id not in d.get("args", []):
+                continue
+            url = d["args"][0]
+            out[url] = {"url": url, "state": "качается и разбирается", "time": e["time"], "job": e["subject"]}
+        else:
+            item = next((v for v in out.values() if v.get("job") == e["subject"]), None)
+            if item:
+                item["state"] = "готово" if e["type"] == "job.finished" else "ошибка"
+                item["error"] = str(d.get("error", ""))[-200:] if e["type"] == "job.failed" else None
+    refs = {e["data"].get("url"): e["subject"] for e in E.find("reference.added") if e["data"].get("url")}
+    for item in out.values():
+        ref = refs.get(item["url"])
+        if ref:
+            item["ref"] = ref
+            item["shots"] = _rows("SELECT count(*) AS n FROM shots WHERE ref = ?", ref)[0]["n"]
+            item["keyframe"] = (_keyframes([ref], 1) or [{}])[0].get("keyframe")
+    return sorted(out.values(), key=lambda v: v["time"] or "9", reverse=True)[:20]
 
 
 def _feedback(video_id: str) -> list[dict[str, Any]]:

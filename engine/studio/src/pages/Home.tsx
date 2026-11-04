@@ -1,7 +1,7 @@
 // Стол: ролики в работе (слева), что ждёт вас и что делает завод (справа). Всё в один экран, без служебных id.
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { api, type Desk } from "../api";
+import { api, img, type Desk } from "../api";
 import { Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 
@@ -75,6 +75,7 @@ export default function Home() {
             {data.videos.map((v) => (
               <li key={v.id} className="video-line">
                 <div className="video-title">
+                  {v.cover && <img className="thumb" src={img(v.cover)} alt="" />}
                   <Link to={`/studio/project/${encodeURIComponent(v.project)}`}><strong>{v.title}</strong></Link>
                   <span className="small muted">{v.last_version ?? "без версии"}{v.feedback ? `, правок ${v.feedback}` : ""}</span>
                 </div>

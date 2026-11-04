@@ -1,7 +1,7 @@
 // Этаж 3 — стиль: шапка (+ «Добавить рефы по ссылкам») и вкладки Обзор, Рефы, Паттерны, Правила, Мои ролики.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, SpendNeeded, type Comment, type StyleFull } from "../api";
+import { api, img, SpendNeeded, type Comment, type StyleFull } from "../api";
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
@@ -18,14 +18,47 @@ const TABS = [
 type Tab = (typeof TABS)[number]["id"];
 
 // Строка для ссылок на ролики автора: каждая ссылка — скачать, привязать к стилю, разобрать. Трата — отдельной кнопкой.
+// Загрузки стиля: состояние каждой ссылки, сохраняется между заходами; пока что-то идёт — обновляется каждые 5 с.
+function Downloads({ style, tick, retry }: { style: string; tick: number; retry: (url: string) => void }) {
+  const { data, reload } = useLoad(() => api.downloads(style), [style, tick]);
+  const busy = data?.some((d) => d.state !== "готово" && d.state !== "ошибка");
+  useEffect(() => {
+    if (!busy) return;
+    const t = setInterval(reload, 5000);
+    return () => clearInterval(t);
+  }, [busy, reload]);
+  if (!data || data.length === 0) return null;
+  return (
+    <div className="downloads">
+      <div className="title-row"><span className="small muted">Загрузки</span><Help k="style.downloads" /></div>
+      <ul>
+        {data.map((d) => (
+          <li key={d.url} className={`dl ${d.state === "ошибка" ? "fail" : d.state === "готово" ? "ok" : "busy"}`}>
+            <span className="frame mini">{d.keyframe && <img src={img(d.keyframe)} alt="" />}</span>
+            <span className="dl-body">
+              <a href={d.url} target="_blank" rel="noreferrer" className="small clip">{d.url.replace(/^https?:\/\/(www\.)?/, "")}</a>
+              <span className="small">{d.state}{d.state === "готово" && d.shots ? `: ${d.shots} склеек — во вкладке «Рефы»` : ""}</span>
+              {d.error && <span className="small muted clip" title={d.error}>{d.error.replace("не скачалось: ", "")}</span>}
+            </span>
+            {d.state === "ошибка" && <button className="small-btn" onClick={() => retry(d.url)}>Повторить</button>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function AddRefs({ style, onDone }: { style: string; onDone: () => void }) {
   const [text, setText] = useState("");
+  const [tick, setTick] = useState(0);
   const [msg, setMsg] = useState<{ kind: "ok" | "spend" | "error"; text: string } | null>(null);
+  const [pending, setPending] = useState<string[] | null>(null);
   const urls = text.split(/\s+/).filter((u) => u.startsWith("http"));
-  const send = (approve: boolean) => {
+  const send = (approve: boolean, list = pending ?? urls) => {
     setMsg(null);
-    api.addStyleRefs(style, urls, approve).then(
-      (r) => { setMsg({ kind: "ok", text: `Поставлено в очередь: ${r.count}. Каждый ролик скачается и разберётся, кадры появятся во вкладке «Рефы».` }); setText(""); onDone(); },
+    setPending(list);
+    api.addStyleRefs(style, list, approve).then(
+      (r) => { setMsg({ kind: "ok", text: `Поставлено в очередь: ${r.count}. Ход — в списке ниже.` }); setText(""); setPending(null); setTick(tick + 1); onDone(); },
       (e: Error) => setMsg(e instanceof SpendNeeded ? { kind: "spend", text: e.message } : { kind: "error", text: e.message }),
     );
   };
@@ -35,17 +68,18 @@ function AddRefs({ style, onDone }: { style: string; onDone: () => void }) {
       <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)}
         placeholder="https://www.instagram.com/reel/…   по одной ссылке в строке" aria-label="Ссылки на ролики автора" />
       <div className="row">
-        <button onClick={() => send(false)} disabled={urls.length === 0}>Скачать и разобрать{urls.length > 1 ? ` (${urls.length})` : ""}</button>
+        <button onClick={() => send(false, urls)} disabled={urls.length === 0}>Скачать и разобрать{urls.length > 1 ? ` (${urls.length})` : ""}</button>
         {msg?.kind === "spend" && (
           <>
             <span className="small"><Pencil>Нужно ваше «да»</Pencil> {msg.text}</span>
             <button className="pencil" onClick={() => send(true)}>Да, скачать</button>
-            <button onClick={() => setMsg(null)}>Отмена</button>
+            <button onClick={() => { setMsg(null); setPending(null); }}>Отмена</button>
           </>
         )}
         {msg?.kind === "ok" && <span className="small status-ok" role="status">{msg.text}</span>}
         {msg?.kind === "error" && <span className="small status-fail" role="alert">{msg.text}</span>}
       </div>
+      <Downloads style={style} tick={tick} retry={(u) => send(false, [u])} />
     </section>
   );
 }
@@ -160,11 +194,12 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
   return (
     <article className="card video-card">
       <div className="frame player">
-        {src ? <video ref={player} src={src} controls preload="metadata" playsInline />
-          : <span className="small">{full.data ? "файл ролика ещё не связан" : "…"}</span>}
+        {src ? <video ref={player} src={src} controls preload="none" playsInline poster={v.cover ? img(v.cover) : undefined} />
+          : v.cover ? <img src={img(v.cover)} alt="" /> : <span className="small">{full.data ? "файл ролика ещё не связан" : "…"}</span>}
       </div>
       <div className="video-body">
-        <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}</span></div>
+        <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
+        {v.about && <p className="small about">«{v.about}…»</p>}
         <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
         <ul className="comments">
           {list.map((c) => (

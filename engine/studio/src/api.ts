@@ -36,7 +36,8 @@ export type Font = { name: string; family: string; url: string };
 export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
-  changed: string | null; feedback: number; last_feedback: string | null };
+  changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null };
+export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
   running: { step: string; time: string }[]; waiting: { id: string; step: string; args: string[] }[];
@@ -85,6 +86,7 @@ export const api = {
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
     post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),
+  downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
   comment: (id: string, text: string, kind: "like" | "fix", timecode: string) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),

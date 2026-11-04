@@ -18,7 +18,7 @@ from typing import Any
 
 from . import events as E
 from .paths import ENGINE, LIBRARY, PROJECTS
-from .util import rel, slug
+from .util import rel, slug, secret
 
 YTDLP = ENGINE / ".venv" / "bin" / "yt-dlp"
 DENO_DIR = ENGINE / "tools" / "bin"
@@ -71,9 +71,9 @@ class ApifyInstagram:
         if dry_run:  # без трат: данные придут только при настоящем скачивании
             return {"extractor_key": "instagram", "uploader": "unknown", "id": url.rstrip("/").split("/")[-1],
                     "title": "(пробный запуск: данные придут от Apify)"}
-        token = os.environ.get("APIFY_TOKEN")
+        token = secret("APIFY_TOKEN")
         if not token:
-            raise FetchError("нет APIFY_TOKEN в окружении (ключ Apify: Settings → Integrations → API token)")
+            raise FetchError("нет ключа Apify: ни APIFY_TOKEN в окружении, ни записи content-factory-apify в Связке ключей")
         if not self.approve_spend:
             raise SpendRequired(f"Instagram через Apify стоит ≈ ${APIFY_COST_USD} за ролик — повторите с --approve-spend")
         spend = {"service": "apify", "amount": APIFY_COST_USD, "unit": "usd", "url": url}
