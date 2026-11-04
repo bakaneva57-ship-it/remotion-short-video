@@ -18,6 +18,7 @@
 | `engine/remotion/` | **код** Remotion: `src/` композиции, `scripts/` конвейер, `public/` ассеты. Команды: [`engine/remotion/CLAUDE.md`](engine/remotion/CLAUDE.md) | правки кода, рендер |
 | `engine/blender/` | 3D: скрипты Blender (диалог, лифт, вайб) | формат D |
 | `engine/hyperframes/` | HyperFrames (HTML → MP4) | моушен-графика HTML |
+| `engine/studio/` | **Студия** (интерфейс, React + Vite, вид «Лайтбокс»): `npm run build`, запуск `tools/factory studio` → http://127.0.0.1:8765 | работа с заводом мышкой |
 | `engine/factory/` | **команды завода `factory`** (Python, Click): База, позже весь конвейер. Запуск `tools/factory <группа> <команда>`. Список: `knowledge/architecture/cli-v1.md` | всегда |
 | `engine/video-engineer/` | Higgsfield Video Engineer (вне git, `git pull`): фильмы кодом, свой WebGPU-трассировщик; навык `code-based-films` | код-мульты (проба) |
 | `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы), `watch_higgsfield.py` (сторож обновлений Higgsfield) | всегда |

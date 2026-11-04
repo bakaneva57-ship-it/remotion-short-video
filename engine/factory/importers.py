@@ -269,7 +269,7 @@ def imp_refs() -> list[dict]:
             out.append(ev("source.added", f"asset:{rel(f)}", {"path": rel(f), "project": "unassigned",
                                                                "group": " / ".join(parts[:-1])}, refs, rel(f), t))
             continue
-        author = "anarbachoo" if "ната" in parts else "unknown"
+        author = "anarbachoo" if any("ната" in part for part in parts[:-1]) else "unknown"  # папка «ната монтаж»
         rid = f"ref:unknown:{author}:{slug(Path(parts[-1]).stem, 40)}"
         refs_list = ["style:kak-nata"] if author == "anarbachoo" else []
         out.append(ev("reference.added", rid, {"url": None, "platform": "unknown", "author": author, "path": rel(f),

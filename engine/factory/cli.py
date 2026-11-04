@@ -378,5 +378,15 @@ def jobs_worker() -> None:
     Q.worker()
 
 
+@main.command("studio", help="Студия (интерфейс) на http://127.0.0.1:8765 — только на этом Mac")
+@click.option("--port", default=8765, show_default=True)
+def studio_cmd(port: int) -> None:
+    from . import api
+    if not api.DIST.exists():
+        click.echo("интерфейс не собран: cd engine/studio && npm run build (API работает и без него)")
+    click.echo(f"Студия: http://127.0.0.1:{port}")
+    api.serve(port)
+
+
 if __name__ == "__main__":
     main()
