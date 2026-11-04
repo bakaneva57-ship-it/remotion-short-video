@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import secrets
@@ -77,12 +78,23 @@ def iter_events() -> Iterator[tuple[dict[str, Any], str, int]]:
 
 
 def import_fingerprint(ev: dict[str, Any]) -> str | None:
-    """Отпечаток события импорта: источник + тип + данные (без времени и номера). Одинаковый отпечаток = тот же факт,
-    даже если у документа сменилась дата коммита."""
+    """Личность факта импорта. Новые события несут постоянный `data.import_key` (источник + строка): повтор узнаётся по нему,
+    даже если сменились дата коммита или разбор. Старые (до 4.11 вечера, без ключа) — по содержимому: источник + тип + данные."""
     if not ev["actor"].startswith("import:") or ev.get("supersedes"):
         return None
+    if key := ev["data"].get("import_key"):
+        return f"key:{key}"
     raw = json.dumps([ev["actor"], ev.get("source"), ev["type"], ev["data"]], ensure_ascii=False, sort_keys=True)
-    return hashlib.sha1(raw.encode()).hexdigest()[:16]
+    return "fp:" + hashlib.sha1(raw.encode()).hexdigest()[:16]
+
+
+def _legacy_fingerprint(ev: dict[str, Any]) -> str | None:
+    """Отпечаток содержимого без ключа — чтобы новое событие с ключом узнало старое, записанное без ключа."""
+    if not ev["actor"].startswith("import:") or ev.get("supersedes"):
+        return None
+    data = {k: v for k, v in ev["data"].items() if k != "import_key"}
+    raw = json.dumps([ev["actor"], ev.get("source"), ev["type"], data], ensure_ascii=False, sort_keys=True)
+    return "fp:" + hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 
 def media_keys(data: dict[str, Any]) -> list[str]:
@@ -128,7 +140,7 @@ class _Journal:
         if ev["type"] in MEDIA_TYPES:
             for k in media_keys(ev["data"]):
                 self.media.setdefault(k, ev["subject"])
-        if fp := import_fingerprint(ev):
+        for fp in {import_fingerprint(ev), _legacy_fingerprint(ev)} - {None}:
             self.imported.setdefault(fp, ev["id"])
         if ev["type"] in DECISIONS:
             self.decided.setdefault(ev["subject"], ev["id"])
@@ -171,10 +183,11 @@ def _resolve(ev: dict[str, Any], j: _Journal) -> None:
 
 
 def _admit(ev: dict[str, Any], j: _Journal) -> None:
-    fp = import_fingerprint(ev)  # до подстановки номера: у повтора данные ещё с заглушкой rule:new
-    if fp and fp in j.imported:
-        j.alias[ev["id"]] = j.imported[fp]
-        raise DuplicateEvent(f"этот факт уже перенесён: {j.imported[fp]}")
+    # до подстановки номера: у повтора данные ещё с заглушкой rule:new
+    seen = next((j.imported[f] for f in (import_fingerprint(ev), _legacy_fingerprint(ev)) if f and f in j.imported), None)
+    if seen:
+        j.alias[ev["id"]] = seen
+        raise DuplicateEvent(f"этот факт уже перенесён: {seen}")
     _resolve(ev, j)
     check(ev)
     if ev["type"] in DECISIONS and ev["subject"] in j.decided and not ev.get("supersedes"):
@@ -192,11 +205,13 @@ def _admit(ev: dict[str, Any], j: _Journal) -> None:
 def append_many(evs: Iterable[dict[str, Any]], *, skip_duplicates: bool = False) -> tuple[list[dict], list[str]]:
     """Проверить и дописать события одним открытием файла. Возвращает (записанные, пропущенные id).
     skip_duplicates=False — первый же повтор останавливает запись (уже записанное остаётся)."""
-    j = journal()
     written: list[dict] = []
     skipped: list[str] = []
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
-    with (EVENTS_DIR / f"{datetime.now():%Y-%m}.jsonl").open("a", encoding="utf-8") as fh:
+    # блокировка: обработчик очереди и команда не должны писать одновременно (иначе одинаковые номера и пропущенные повторы)
+    with (EVENTS_DIR / ".lock").open("w") as lock, (EVENTS_DIR / f"{datetime.now():%Y-%m}.jsonl").open("a", encoding="utf-8") as fh:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        j = journal()  # перечитать под блокировкой, если файлы менял другой процесс
         for ev in evs:
             try:
                 _admit(ev, j)
@@ -208,7 +223,8 @@ def append_many(evs: Iterable[dict[str, Any]], *, skip_duplicates: bool = False)
             fh.write(dumps(ev))
             j.add(ev)
             written.append(ev)
-    j.sig = j.signature()
+        fh.flush()
+        j.sig = j.signature()  # под блокировкой: чужих записей между чтением и этим местом быть не могло
     return written, skipped
 
 
@@ -221,6 +237,8 @@ def build(type_: str, subject: str, data: dict[str, Any], *, actor: str, time: s
           supersedes: str | None = None, seed: str | None = None) -> dict[str, Any]:
     """Собрать событие (без записи). subject вида `rule:new` получит номер при записи."""
     time = time or now_iso()
+    if seed and actor.startswith("import:"):
+        data = {**data, "import_key": seed}  # постоянная личность факта импорта (источник + строка)
     ev: dict[str, Any] = {"specversion": SPEC, "id": make_id(time, seed), "type": type_, "time": time, "actor": actor,
                           "workspace": workspace, "subject": subject, "data": data}
     if refs:

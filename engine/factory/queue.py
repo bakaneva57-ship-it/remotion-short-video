@@ -24,8 +24,7 @@ def run_step(name: str, args: list[str], approve_spend: bool = False, task=None)
 
 
 def add(name: str, args: list[str], approve_spend: bool = False) -> str:
-    if name.split(":")[0] not in pipeline.STEPS:
-        raise pipeline.StepError(f"нет шага {name}")
+    pipeline.resolve(name, list(args), approve_spend)  # те же проверки, что у run: ошибка сразу, а не в обработчике
     return run_step(name, args, approve_spend).id
 
 
@@ -40,4 +39,9 @@ def waiting() -> list[dict[str, Any]]:
 
 
 def result(task_id: str) -> Any:
-    return huey.result(task_id, preserve=True)
+    """Результат задачи; если задача упала — {"error": причина}."""
+    from huey.exceptions import TaskException
+    try:
+        return huey.result(task_id, preserve=True)
+    except TaskException as e:
+        return {"error": str(e.metadata.get("error") or e)}

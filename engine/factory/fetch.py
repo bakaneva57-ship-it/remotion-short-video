@@ -122,6 +122,9 @@ def target_dir(info: dict[str, Any], as_: str, project: str | None) -> tuple[Pat
 
 def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str | None = None,
           cookies_from: str | None = None, dry_run: bool = False, approve_spend: bool = False) -> dict[str, Any]:
+    if (seen := E.media_subject({"url": url})) and not dry_run:  # до платного вызова: по ссылке уже есть
+        return {"url": url, "skipped": f"уже есть: {seen}", "platform": seen.split(":")[1], "author": seen.split(":")[2],
+                "folder": "", "subject": seen}
     prov = provider(url, cookies_from, approve_spend)
     info = prov.probe(url, dry_run)
     folder, platform, author = target_dir(info, as_, project)

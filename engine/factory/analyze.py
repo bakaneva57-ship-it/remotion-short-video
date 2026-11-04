@@ -60,10 +60,13 @@ def moodboard_events(mb_dir: Path, ref: str, tag: str, make: Make, camera: list[
 
 def footage_event(out: Path, project: str, make: Make, sheets_dir: str) -> dict:
     """footage.analyzed по папке разбора tools/footage.py + листы в base/images/<sheets_dir>/."""
+    import re
     d = json.loads((out / "footage.json").read_text())
     sheets = [x for sh in sorted(out.glob("sheet-*.jpg")) if (x := copy_image(sh, f"{sheets_dir}/{sh.name}"))]
+    cloud = re.search(r"только в iCloud: (\d+)", (out / "FOOTAGE.md").read_text())  # разбор неполный, если > 0
     return make("footage.analyzed", f"project:{project}",
-                {"path": d["src"], "clips": len(d["clips"]), "report": rel(out / "FOOTAGE.md"), "sheets": sheets}, "footage")
+                {"path": d["src"], "clips": len(d["clips"]), "report": rel(out / "FOOTAGE.md"), "sheets": sheets,
+                 "in_cloud": int(cloud.group(1)) if cloud else 0}, "footage")
 
 
 def _maker(actor: str) -> Make:
@@ -104,15 +107,15 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
                                                "classes": sorted({c["class"] for c in camera})}, "camera"))
     except AnalyzeError as e:
         evs.append(make("job.failed", f"job:camera-{tag}", {"step": "analyze camera", "error": str(e)}, "camera-failed"))
-    evs[:0] = moodboard_events(out, ref, tag, make, camera)
+    written, _ = E.append_many([*moodboard_events(out, ref, tag, make, camera), *evs])  # готовое — сразу в Базу
 
     lang = lang or _info_lang(ref_ev)
     transcript = None
-    if lang == "ru":  # GigaAM знает только русский
+    if lang == "ru":  # GigaAM знает только русский; её сбой не теряет мудборд и камеру
         _py([str(SCRIPTS / "gigaam_transcribe.py"), str(video), str(out / "words.json")])
         transcript = rel(out / "words.json")
-        evs.append(make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, "lang": "ru"}, "transcript"))
-    written, _ = E.append_many(evs)
+        tw, _ = E.append_many([make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, "lang": "ru"}, "transcript")])
+        written += tw
     return {"ref": ref, "folder": rel(out), "shots": mb["shots"], "avg_shot": mb.get("avg_shot"),
             "camera": dict(Counter(c["class"] for c in camera)),
             "transcript": transcript or f"нет (язык: {lang or 'не известен'}; GigaAM — только русский)",

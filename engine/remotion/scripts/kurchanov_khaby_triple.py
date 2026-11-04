@@ -1,5 +1,8 @@
 """Карточка «повторяемый формат»: три телефона с разными роликами Khaby Lame на бумаге в клетку (720x640, 2.1 с).
 Запуск: .venv/bin/python scripts/kurchanov_khaby_triple.py"""
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))  # соседний paths.py и при запуске с -I
 from paths import WORK  # noqa: E402
 KW = WORK / "kurchanov"; KW.mkdir(parents=True, exist_ok=True)
 import subprocess

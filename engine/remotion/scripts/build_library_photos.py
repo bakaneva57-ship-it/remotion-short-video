@@ -1,6 +1,9 @@
 """Фото из экспорта чата -> public/assets/library/фото-*/ + дописывает data/library.json.
 Индексы взяты из раскадровок (порядок: дата, номер в чате). Дубли по картинке отбрасываются."""
 from __future__ import annotations
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))  # соседний paths.py и при запуске с -I
 from paths import WORK  # noqa: E402
 import json
 from pathlib import Path

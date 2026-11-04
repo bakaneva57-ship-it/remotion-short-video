@@ -5,6 +5,9 @@
 Mixkit: страница mixkit.co/free-stock-video/<слово>/ (curl с User-Agent), лицензия бесплатная, в т.ч. для коммерции.
 """
 
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))  # соседний paths.py и при запуске с -I
 from paths import WORK  # noqa: E402
 import json
 import re

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from . import events as E
-from .analyze import footage_event, moodboard_events
+from .analyze import moodboard_events
 from .paths import FACTORY, KNOWLEDGE, LIBRARY, PROJECTS, STAGING_DIR
 from .util import rel, slug
 
@@ -296,10 +296,7 @@ def imp_media_analyses() -> list[dict]:
         out.append(make("reference.added", rid, {"url": None, "platform": "unknown", "author": "unknown",
                                                  "path": d.get("video", rel(mb.parent))}, "ref"))
         out += moodboard_events(mb.parent, rid, slug(mb.parent.name), make)
-    for fj in sorted(PROJECTS.glob("*/footage/footage.json")):
-        proj = fj.parent.parent.name
-        make = lambda t, s, data, key, refs=None, fj=fj: ev(t, s, data, fj, key, git_time(fj), refs=refs)  # noqa: E731
-        out.append(footage_event(fj.parent, proj, make, f"sheets/footage-{proj}"))
+    # разборы исходников (footage) с 4.11 пишет сама команда `tools/factory footage` — в импорт не берём, иначе повтор
     return out
 
 

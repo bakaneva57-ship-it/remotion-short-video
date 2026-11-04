@@ -1,6 +1,9 @@
 """Раскладывает вставки по папкам public/assets/library/<категория>/ и пишет data/library.json.
 Вход: work/library/lib.json (список файлов с путями) и scripts/library_seed.py (разметка). Запуск: .venv/bin/python scripts/build_library.py"""
 from __future__ import annotations
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))  # соседний paths.py и при запуске с -I
 from paths import WORK  # noqa: E402
 import json, re, subprocess, sys
 from pathlib import Path

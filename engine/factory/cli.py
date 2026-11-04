@@ -303,8 +303,10 @@ def run_cmd(step: str | None, args: tuple[str, ...], list_: bool, approve_spend:
         rep.done(0)
     try:
         res = P.run(step, list(args), approve_spend=approve_spend)
+    except P.SpendRequired as e:
+        rep.fail(str(e), 3)
     except P.StepError as e:
-        rep.fail(str(e), 3 if "платный" in str(e) else 1)
+        rep.fail(str(e))
     rep.data.update(res)
     rep.say(res["stdout_tail"] or "")
     if res["code"]:
@@ -330,6 +332,8 @@ def jobs_add(step: str, args: tuple[str, ...], approve_spend: bool, as_json: boo
     rep = Report("jobs add", as_json)
     try:
         task_id = Q.add(step, [P._abs(a) for a in args], approve_spend)
+    except P.SpendRequired as e:
+        rep.fail(str(e), 3)
     except P.StepError as e:
         rep.fail(str(e))
     rep.data["task"] = task_id
@@ -365,7 +369,7 @@ def jobs_result(task_id: str, as_json: bool) -> None:
     res = Q.result(task_id)
     rep.data["result"] = res
     rep.say(json.dumps(res, ensure_ascii=False, indent=1) if res is not None else "ещё не готово (или такой задачи нет)")
-    rep.done(0 if res is not None else 1)
+    rep.done(1 if res is None or (isinstance(res, dict) and res.get("error")) else 0)
 
 
 @jobs.command("worker", help="Обработчик очереди (одна задача за раз); держать запущенным")

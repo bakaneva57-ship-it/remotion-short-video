@@ -26,7 +26,7 @@ class Step:
 
     def argv(self, args: list[str]) -> list[str]:
         path = str(FACTORY / self.script[1:]) if self.script.startswith("/") else self.script
-        head = {"py": [str(PYTHON), "-I"], "zsh": ["zsh"], "node": ["node"]}[self.kind]
+        head = {"py": [str(PYTHON), "-s"], "zsh": ["zsh"], "node": ["node"]}[self.kind]  # -s, не -I: скрипту нужны соседние модули
         return [*head, path, *args]
 
 
@@ -90,6 +90,10 @@ class StepError(RuntimeError):
     pass
 
 
+class SpendRequired(StepError):
+    """Платный шаг без «да» на трату (код выхода 3)."""
+
+
 def _abs(arg: str) -> str:
     """Шаг запускается из папки движка: путь, существующий относительно места вызова, делаем абсолютным
     (выходной файл — если существует его папка). Имена (b1) и пути «от корня движка» из описаний скриптов не трогаем."""
@@ -101,18 +105,24 @@ def _abs(arg: str) -> str:
     return arg
 
 
-def run(name: str, args: list[str], *, approve_spend: bool = False, actor: str = "script:factory run") -> dict[str, Any]:
-    """Запустить шаг, записать события задачи. Возвращает {code, seconds, stdout_tail, stderr_tail, job}."""
+def resolve(name: str, args: list[str], approve_spend: bool = False) -> tuple[Step, list[str]]:
+    """Проверить шаг до запуска (и до постановки в очередь): есть ли, платный ли, указан ли план."""
     step = STEPS.get(name.split(":")[0])
     if not step:
         raise StepError(f"нет шага {name}; есть: {', '.join(sorted(STEPS))}")
     if step.paid and not approve_spend:
-        raise StepError(f"шаг {name} платный — нужен --approve-spend")
-    if "{name}" in step.script:  # plan:<имя плана>
+        raise SpendRequired(f"шаг {name} платный — нужен --approve-spend")
+    if "{name}" in step.script:  # plan <имя плана> или plan:<имя>
         plan = name.partition(":")[2] or (args.pop(0) if args else "")
         if not plan:
             raise StepError("укажите план: tools/factory run plan <имя>")
         step = Step(step.group, step.script.format(name=plan), step.help, step.kind)
+    return step, args
+
+
+def run(name: str, args: list[str], *, approve_spend: bool = False, actor: str = "script:factory run") -> dict[str, Any]:
+    """Запустить шаг, записать события задачи. Возвращает {code, seconds, stdout_tail, stderr_tail, job}."""
+    step, args = resolve(name, list(args), approve_spend)
     args = [_abs(a) for a in args]
     job = f"job:{time.strftime('%Y%m%d-%H%M%S')}-{name.replace(':', '-')}"
     E.emit("job.started", job, {"step": name, "args": args}, actor=actor)
