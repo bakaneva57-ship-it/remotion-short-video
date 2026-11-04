@@ -124,7 +124,7 @@ def search(query: str, limit: int = 20, type_: str | None = None) -> list[dict[s
         return []
     match = " ".join(f'"{w}"*' for w in words)
     sql = ("SELECT f.id, f.type, f.subject, snippet(fts, 3, '[', ']', '…', 12) AS snip, e.time FROM fts f "
-           "JOIN events e ON e.id = f.id WHERE fts MATCH ?")
+           "JOIN events e ON e.id = f.id WHERE fts MATCH ? AND e.superseded_by IS NULL")
     args: list[Any] = [match]
     if type_:
         sql += " AND f.type = ?"

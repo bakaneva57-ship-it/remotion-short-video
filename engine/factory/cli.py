@@ -215,15 +215,21 @@ def base_import(sources: tuple[str, ...], do_commit: bool, as_json: bool) -> Non
 @click.option("--as", "as_", type=click.Choice(["ref", "source"]), default="ref", show_default=True)
 @click.option("--style", help="к какому стилю относится реф, например style:kak-nata")
 @click.option("--project", help="проект для исходника (--as source)")
-@click.option("--cookies-from", help="взять вход из браузера (safari/chrome) — нужно для Instagram")
+@click.option("--cookies-from", help="взять вход из браузера (safari/chrome) для yt-dlp; без него Instagram идёт через Apify")
+@click.option("--approve-spend", is_flag=True, help="«да» на платный шаг (Instagram через Apify ≈ $0,005 за ролик)")
 @click.option("--dry-run", is_flag=True, help="только показать, куда ляжет")
 @json_opt
-def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookies_from: str | None, dry_run: bool,
-              as_json: bool) -> None:
+def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookies_from: str | None, approve_spend: bool,
+              dry_run: bool, as_json: bool) -> None:
     from . import fetch as F
     rep = Report("fetch", as_json)
     try:
-        res = F.fetch(url, as_=as_, style=style, project=project, cookies_from=cookies_from, dry_run=dry_run)
+        res = F.fetch(url, as_=as_, style=style, project=project, cookies_from=cookies_from, dry_run=dry_run,
+                      approve_spend=approve_spend)
+    except F.SpendRequired as e:
+        rep.data["warnings"].append(str(e))
+        rep.say(f"нужно «да» на трату: {e}")
+        rep.done(3)
     except F.FetchError as e:
         rep.data["warnings"].append(str(e))
         rep.say(f"не скачалось: {e}")

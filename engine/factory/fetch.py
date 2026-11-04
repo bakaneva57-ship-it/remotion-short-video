@@ -19,12 +19,49 @@ from .importers import slug
 from .paths import ENGINE, FACTORY, LIBRARY, PROJECTS
 
 YTDLP = ENGINE / ".venv" / "bin" / "yt-dlp"
+APIFY_ACTOR = "seemuapps~instagram-video-downloader"  # выбор: knowledge/research/2026-11-04-apify-instagram.md
+APIFY_COST_USD = 0.005  # ориентир за один ролик по карточке актора
 DENO_DIR = ENGINE / "tools" / "bin"
 FORMAT = "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
 
 
 class FetchError(RuntimeError):
     pass
+
+
+class SpendRequired(FetchError):
+    """Нужен «да» на трату: команда выходит с кодом 3 и ничего не тратит."""
+
+
+def is_instagram(url: str) -> bool:
+    return "instagram.com" in url
+
+
+def apify_probe(url: str, approve_spend: bool) -> dict[str, Any]:
+    """Instagram через Apify (платно): возвращает данные в виде, похожем на ответ yt-dlp, + прямую ссылку на видео."""
+    import urllib.request
+    token = os.environ.get("APIFY_TOKEN")
+    if not token:
+        raise FetchError("нет APIFY_TOKEN в окружении (ключ Apify: Settings → Integrations → API token)")
+    if not approve_spend:
+        raise SpendRequired(f"Instagram через Apify стоит ≈ ${APIFY_COST_USD} за ролик — повторите с --approve-spend")
+    E.emit("spend.approved", "job:fetch-instagram", {"service": "apify", "amount": APIFY_COST_USD, "unit": "usd", "url": url},
+           actor="user")
+    req = urllib.request.Request(
+        f"https://api.apify.com/v2/acts/{APIFY_ACTOR}/run-sync-get-dataset-items?token={token}",
+        data=json.dumps({"postUrls": [url], "saveFiles": False}).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:  # noqa: S310 — фиксированный адрес Apify
+        items = json.loads(r.read())
+    E.emit("spend.made", "job:fetch-instagram", {"service": "apify", "amount": APIFY_COST_USD, "unit": "usd",
+                                                 "items": len(items), "url": url}, actor="script:factory fetch")
+    if not items or not items[0].get("videoUrl"):
+        raise FetchError(f"Apify не вернул видео: {(items[0].get('error') if items else 'пустой ответ')}")
+    it = items[0]
+    owner = it.get("ownerUsername") or it.get("username") or (it.get("owner") or {}).get("username") or "unknown"
+    taken = str(it.get("takenAt") or "")[:10].replace("-", "")
+    return {"extractor_key": "instagram", "uploader": owner, "id": it.get("shortcode") or it.get("postId"),
+            "upload_date": taken if len(taken) == 8 else None, "title": (it.get("caption") or "")[:200],
+            "duration": it.get("videoDuration"), "_video_url": it["videoUrl"], "_thumb_url": it.get("thumbnailUrl"), "_raw": it}
 
 
 def _run(args: list[str], youtube: bool) -> subprocess.CompletedProcess:
@@ -69,8 +106,11 @@ def already(url: str, vid: str) -> str | None:
 
 
 def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str | None = None,
-          cookies_from: str | None = None, dry_run: bool = False) -> dict[str, Any]:
-    info = probe(url, cookies_from)
+          cookies_from: str | None = None, dry_run: bool = False, approve_spend: bool = False) -> dict[str, Any]:
+    via_apify = is_instagram(url) and not cookies_from
+    info = apify_probe(url, approve_spend) if via_apify and not dry_run else probe(url, cookies_from) if not via_apify else \
+        {"extractor_key": "instagram", "uploader": "?", "id": url.rstrip("/").split("/")[-1], "upload_date": None,
+         "title": "(пробный запуск: данные придут от Apify)", "duration": None}
     folder, platform, author, leaf = target_dir(info, as_, project)
     vid = str(info["id"])
     subject = f"ref:{platform}:{author}:{slug(vid, 40)}" if as_ == "ref" else f"asset:{folder.relative_to(FACTORY)}/video.mp4"
@@ -84,6 +124,13 @@ def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str 
         result["dry_run"] = True
         return result
     folder.mkdir(parents=True, exist_ok=True)
+    if via_apify:  # ссылка Instagram CDN живёт часы — качаем сразу
+        import urllib.request
+        urllib.request.urlretrieve(info["_video_url"], folder / "video.mp4")  # noqa: S310
+        if info.get("_thumb_url"):
+            urllib.request.urlretrieve(info["_thumb_url"], folder / "thumb.jpg")  # noqa: S310
+        (folder / "info.info.json").write_text(json.dumps(info["_raw"], ensure_ascii=False, indent=1))
+        return _record(url, info, folder, vid, subject, as_, style, project, platform, author, result)
     args = [str(YTDLP), "--no-playlist", "-f", FORMAT, "--merge-output-format", "mp4",
             "-o", str(folder / "video.%(ext)s"), "-o", f"infojson:{folder / 'info'}", "-o", f"thumbnail:{folder / 'thumb'}",
             "--write-info-json", "--write-thumbnail", "--convert-thumbnails", "jpg", url]
@@ -92,6 +139,12 @@ def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str 
     r = _run(args, bool(re.search(r"youtu\.?be", url)))
     if r.returncode != 0 or not (folder / "video.mp4").exists():
         raise FetchError((r.stderr.strip().splitlines() or ["yt-dlp: файл не появился"])[-1])
+    return _record(url, info, folder, vid, subject, as_, style, project, platform, author, result)
+
+
+def _record(url: str, info: dict[str, Any], folder: Path, vid: str, subject: str, as_: str, style: str | None,
+            project: str | None, platform: str, author: str, result: dict[str, Any]) -> dict[str, Any]:
+    """Событие о скачанном ролике в Базу."""
     rel = str((folder / "video.mp4").relative_to(FACTORY))
     common = {"path": rel, "url": url, "video_id": vid, "title": info.get("title"), "duration": info.get("duration"),
               "info": str((folder / "info.info.json").relative_to(FACTORY))}
