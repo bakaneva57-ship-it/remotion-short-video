@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 
-from .events import iter_events
+from . import events as E
 from .paths import BASE, CACHE
 
 MODELS = CACHE / "models"
@@ -52,10 +52,10 @@ def _text_model():
     return tok, ort.InferenceSession(str(TEXT_DIR / "model_quantized.onnx"), providers=["CPUExecutionProvider"])
 
 
-@lru_cache(maxsize=2)
-def _img_model(name: str = IMG_MODEL):
+@lru_cache(maxsize=1)
+def _img_model():
     import onnxruntime as ort
-    return ort.InferenceSession(str(IMG_DIR / name), providers=["CPUExecutionProvider"])
+    return ort.InferenceSession(str(IMG_DIR / IMG_MODEL), providers=["CPUExecutionProvider"])
 
 
 def _norm(x: np.ndarray) -> np.ndarray:
@@ -84,8 +84,8 @@ def _pixels(path: Path) -> np.ndarray:
     return ((arr - 0.5) / 0.5).transpose(2, 0, 1)
 
 
-def embed_images(paths: list[Path], batch: int = 8, model: str = IMG_MODEL) -> np.ndarray:
-    sess = _img_model(model)
+def embed_images(paths: list[Path], batch: int = 8) -> np.ndarray:
+    sess = _img_model()
     out_names = [o.name for o in sess.get_outputs()]
     pick = "pooler_output" if "pooler_output" in out_names else out_names[-1]
     out = []
@@ -99,7 +99,9 @@ def _blob(v: np.ndarray) -> bytes:
     return struct.pack(f"{len(v)}f", *v.tolist())
 
 
+@lru_cache(maxsize=1)
 def _connect() -> sqlite3.Connection:
+    """Одно подключение на процесс: sqlite-vec загружается один раз."""
     import sqlite_vec
     VEC_FILE.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(VEC_FILE)
@@ -109,82 +111,85 @@ def _connect() -> sqlite3.Connection:
     c.executescript(f"""
       CREATE TABLE IF NOT EXISTS items (rowid INTEGER PRIMARY KEY, kind TEXT, key TEXT UNIQUE, event TEXT, subject TEXT,
                                         label TEXT, hash TEXT);
+      CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
       CREATE VIRTUAL TABLE IF NOT EXISTS vec_text USING vec0(embedding float[{TEXT_DIM}] distance_metric=cosine);
       CREATE VIRTUAL TABLE IF NOT EXISTS vec_image USING vec0(embedding float[{IMG_DIM}] distance_metric=cosine);
     """)
     return c
 
 
-def _text_items() -> list[dict[str, Any]]:
-    items = []
-    for ev, _, _ in iter_events():
-        fields = TEXT_FIELDS.get(ev["type"])
-        if not fields:
-            continue
-        text = " — ".join(str(ev["data"].get(f, "")) for f in fields if ev["data"].get(f))
-        if text.strip():
-            items.append({"key": f"t:{ev['id']}", "event": ev["id"], "subject": ev["subject"], "label": text[:300], "text": text})
-    return items
-
-
-def _image_items() -> list[dict[str, Any]]:
-    items, seen = [], set()
-    for ev, _, _ in iter_events():
+def _items() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Тексты и картинки живых (не исправленных) событий — один проход по журналу."""
+    texts, images, seen = [], [], set()
+    for ev in E.iter_live():
         d = ev["data"]
+        fields = TEXT_FIELDS.get(ev["type"])
+        if fields:
+            text = " — ".join(str(d[f]) for f in fields if d.get(f))
+            if text.strip():
+                texts.append({"key": f"t:{ev['id']}", "event": ev["id"], "subject": ev["subject"], "label": text[:300],
+                              "text": text})
         for p in [d.get("keyframe"), d.get("sheet"), *(d.get("sheets") or [])]:
             if p and p not in seen and (BASE / p).exists():
                 seen.add(p)
-                items.append({"key": f"i:{p}", "event": ev["id"], "subject": ev["subject"], "label": p, "path": BASE / p})
-    return items
+                images.append({"key": f"i:{p}", "event": ev["id"], "subject": ev["subject"], "label": p, "path": BASE / p})
+    return texts, images
 
 
-def update() -> dict[str, int]:
-    """Досчитать векторы новых/изменённых записей (по хэшу содержимого). Возвращает сколько посчитано."""
+def update(force: bool = False) -> dict[str, int]:
+    """Досчитать векторы новых/изменённых записей (по хэшу). Если журнал не менялся с прошлого раза — ничего не делает."""
     c = _connect()
-    have = dict(c.execute("SELECT key, hash FROM items").fetchall())
+    sig = json.dumps(E.journal().signature())
+    if not force and (row := c.execute("SELECT v FROM meta WHERE k='journal'").fetchone()) and row[0] == sig:
+        return {"text": 0, "image": 0}
+    have = {k: (rid, h) for rid, k, h in c.execute("SELECT rowid, key, hash FROM items")}
+    texts, images = _items()
+    live = {it["key"] for it in texts + images}
+    for key, (rid, _) in have.items():  # исправленные события уходят из поиска (вектор — производный, база не трогается)
+        if key not in live:
+            c.execute(f"DELETE FROM {'vec_text' if key.startswith('t:') else 'vec_image'} WHERE rowid=?", (rid,))  # noqa: S608
+            c.execute("DELETE FROM items WHERE rowid=?", (rid,))
+    have = {k: v for k, v in have.items() if k in live}
     done = {"text": 0, "image": 0}
-    for kind, items, table in (("text", _text_items(), "vec_text"), ("image", _image_items(), "vec_image")):
+    for kind, items, table in (("text", texts, "vec_text"), ("image", images, "vec_image")):
         todo = []
         for it in items:
-            h = hashlib.sha1((it.get("text") or str(it["path"].stat().st_mtime)).encode()).hexdigest()[:16]
-            if have.get(it["key"]) != h:
-                it["hash"] = h
+            it["hash"] = hashlib.sha1((it.get("text") or str(it["path"].stat().st_mtime)).encode()).hexdigest()[:16]
+            if have.get(it["key"], (None, None))[1] != it["hash"]:
                 todo.append(it)
         if not todo:
             continue
         vecs = embed_texts([t["text"] for t in todo]) if kind == "text" else embed_images([t["path"] for t in todo])
         for it, v in zip(todo, vecs):
-            old = c.execute("SELECT rowid FROM items WHERE key=?", (it["key"],)).fetchone()
-            if old:
-                c.execute(f"DELETE FROM {table} WHERE rowid=?", (old[0],))  # noqa: S608 — производный индекс, не база
-                c.execute("UPDATE items SET hash=?, label=? WHERE rowid=?", (it["hash"], it["label"], old[0]))
-                rid = old[0]
+            if it["key"] in have:
+                rid = have[it["key"]][0]
+                c.execute(f"DELETE FROM {table} WHERE rowid=?", (rid,))  # noqa: S608 — производный индекс, не база
+                c.execute("UPDATE items SET hash=?, label=? WHERE rowid=?", (it["hash"], it["label"], rid))
             else:
                 rid = c.execute("INSERT INTO items (kind, key, event, subject, label, hash) VALUES (?,?,?,?,?,?)",
                                 (kind, it["key"], it["event"], it["subject"], it["label"], it["hash"])).lastrowid
             c.execute(f"INSERT INTO {table} (rowid, embedding) VALUES (?, ?)", (rid, _blob(v)))  # noqa: S608
         done[kind] = len(todo)
+    c.execute("INSERT OR REPLACE INTO meta VALUES ('journal', ?)", (sig,))
     c.commit()
     return done
 
 
-def search_text(query: str, k: int = 10) -> list[dict[str, Any]]:
-    c = _connect()
-    q = embed_texts([query])[0]
-    rows = c.execute("""SELECT i.subject, i.event, i.label, v.distance FROM vec_text v JOIN items i ON i.rowid = v.rowid
-                        WHERE v.embedding MATCH ? AND k = ? ORDER BY v.distance""", (_blob(q), k)).fetchall()
+def _search(table: str, vec: np.ndarray, k: int) -> list[dict[str, Any]]:
+    rows = _connect().execute(f"""SELECT i.subject, i.event, i.label, v.distance FROM {table} v JOIN items i ON i.rowid = v.rowid
+                                  WHERE v.embedding MATCH ? AND k = ? ORDER BY v.distance""", (_blob(vec), k)).fetchall()  # noqa: S608
     return [{"subject": s, "event": e, "label": lab, "score": round(1 - d, 3)} for s, e, lab, d in rows]
+
+
+def search_text(query: str, k: int = 10) -> list[dict[str, Any]]:
+    return _search("vec_text", embed_texts([query])[0], k)
 
 
 def search_image(path: Path, k: int = 10) -> list[dict[str, Any]]:
-    c = _connect()
-    q = embed_images([path])[0]
-    rows = c.execute("""SELECT i.subject, i.event, i.label, v.distance FROM vec_image v JOIN items i ON i.rowid = v.rowid
-                        WHERE v.embedding MATCH ? AND k = ? ORDER BY v.distance""", (_blob(q), k)).fetchall()
-    return [{"subject": s, "event": e, "label": lab, "score": round(1 - d, 3)} for s, e, lab, d in rows]
+    return _search("vec_image", embed_images([Path(path)])[0], k)
 
 
 def info() -> dict[str, Any]:
     c = _connect()
     return {"items": dict(c.execute("SELECT kind, count(*) FROM items GROUP BY kind").fetchall()),
-            "models": json.dumps({"text": str(TEXT_DIR.name), "image": f"{IMG_DIR.name}/{IMG_MODEL}"})}
+            "models": {"text": TEXT_DIR.name, "image": f"{IMG_DIR.name}/{IMG_MODEL}"}}

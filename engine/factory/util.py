@@ -1,0 +1,45 @@
+"""Общие помощники пакета factory: латиница для id (slug), путь от корня дома, время файла, картинка в base/images."""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+from pathlib import Path
+
+from .paths import FACTORY, IMAGES_DIR
+
+TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+              ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
+               "f", "h", "ts", "ch", "sh", "sch", "", "y", "", "e", "yu", "ya"]))
+
+
+def slug(text: str, limit: int = 48) -> str:
+    s = "".join(TR.get(ch, ch) for ch in text.lower())
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s[:limit].strip("-") or "x"
+
+
+def rel(p: Path) -> str:
+    """Путь от корня дома (так пути пишутся в событиях)."""
+    return str(Path(p).relative_to(FACTORY))
+
+
+def mtime_iso(p: Path) -> str:
+    return datetime.fromtimestamp(Path(p).stat().st_mtime).astimezone().isoformat(timespec="seconds")
+
+
+def copy_image(src: Path, dst_rel: str, max_side: int = 512) -> str | None:
+    """Скопировать картинку в base/images (длинная сторона ≤ max_side). Возвращает путь от base/ или None, если нет файла.
+    Уже скопированное не перезаписывается (база только пополняется)."""
+    if not src.exists():
+        return None
+    dst = IMAGES_DIR / dst_rel
+    if not dst.exists():
+        from PIL import Image
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im.thumbnail((max_side, max_side))
+            if dst.suffix.lower() in (".jpg", ".jpeg"):
+                im.convert("RGB").save(dst, quality=85)
+            else:
+                im.save(dst)
+    return f"images/{dst_rel}"

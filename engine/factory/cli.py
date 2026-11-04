@@ -27,6 +27,12 @@ class Report:
         if not self.as_json:
             click.echo(text)
 
+    def fail(self, message: str, code: int = 1) -> None:
+        """Вывести причину, записать её в отчёт и выйти с кодом code."""
+        self.data["warnings"].append(message)
+        self.say(message)
+        self.done(code)
+
     def done(self, code: int = 0) -> None:
         self.data["seconds"] = round(time.monotonic() - self.t0, 2)
         self.data["ok"] = code == 0
@@ -59,9 +65,7 @@ def base_add(src, as_json: bool) -> None:
         try:
             ev_mod.append(item)
         except ev_mod.EventError as e:
-            rep.data["warnings"].append(str(e))
-            rep.say(f"ОТКЛОНЕНО {item.get('id', '?')}: {e}")
-            rep.done(1)
+            rep.fail(f"ОТКЛОНЕНО {item.get('id', '?')}: {e}")
         rep.data["events"].append(item["id"])
         rep.say(f"записано {item['id']} {item['type']} {item['subject']}")
     rep.done(0)
@@ -88,22 +92,19 @@ def base_rebuild(as_json: bool) -> None:
 @click.option("--limit", default=20, show_default=True)
 @json_opt
 def base_search(query: str, type_: str | None, meaning: bool, image: str | None, limit: int, as_json: bool) -> None:
-    from pathlib import Path
-    from . import index
     rep = Report("base search", as_json)
     if meaning or image:
         from . import embed
-        embed.update()
-        hits = embed.search_image(Path(image), limit) if image else embed.search_text(query, limit)
-        rep.data["hits"] = hits
-        for h in hits:
-            rep.say(f"{h['score']:.2f}  {h['subject']:<44} {h['label'][:110]}")
-        rep.say(f"найдено: {len(hits)}")
-        rep.done(0)
-    hits = index.search(query, limit=limit, type_=type_)
+        embed.update()  # ничего не делает, если журнал не менялся
+        hits = embed.search_image(image, limit) if image else embed.search_text(query, limit)
+        line = lambda h: f"{h['score']:.2f}  {h['subject']:<44} {h['label'][:110]}"  # noqa: E731
+    else:
+        from . import index
+        hits = index.search(query, limit=limit, type_=type_)
+        line = lambda h: f"{h['time'][:10]}  {h['type']:<22} {h['subject']:<40} {h['snip']}"  # noqa: E731
     rep.data["hits"] = hits
     for h in hits:
-        rep.say(f"{h['time'][:10]}  {h['type']:<22} {h['subject']:<40} {h['snip']}")
+        rep.say(line(h))
     rep.say(f"найдено: {len(hits)}")
     rep.done(0)
 
@@ -116,9 +117,10 @@ def base_embed(download: bool, as_json: bool) -> None:
     rep = Report("base embed", as_json)
     if download:
         embed.download()
-    done = embed.update()
-    rep.data.update({"computed": done, "info": embed.info()})
-    rep.say(f"посчитано: текст {done['text']}, картинки {done['image']}; всего {embed.info()['items']}")
+    done = embed.update(force=True)
+    inf = embed.info()
+    rep.data.update({"computed": done, "info": inf})
+    rep.say(f"посчитано: текст {done['text']}, картинки {done['image']}; всего {inf['items']}")
     rep.done(0)
 
 
@@ -160,14 +162,11 @@ def base_rule(decision: str, rule_id: str, reason: str, actor: str, as_json: boo
     rep = Report("base rule", as_json)
     found = [r for r in index.rules() if r["id"] == rule_id]
     if not found:
-        rep.say(f"нет правила {rule_id}")
-        rep.done(1)
+        rep.fail(f"нет правила {rule_id}")
     if found[0]["status"] != "proposed":
-        rep.say(f"{rule_id} уже {found[0]['status']}")
-        rep.done(1)
+        rep.fail(f"{rule_id} уже {found[0]['status']}")
     if decision == "reject" and not reason:
-        rep.say("для отклонения нужна причина: --reason")
-        rep.done(1)
+        rep.fail("для отклонения нужна причина: --reason")
     data = {"rule": rule_id} if decision == "approve" else {"rule": rule_id, "reason": reason}
     e = ev_mod.emit(f"rule.{'approved' if decision == 'approve' else 'rejected'}", rule_id, data,
                     actor=actor, refs=[found[0]["proposed"]])
@@ -187,8 +186,7 @@ def base_import(sources: tuple[str, ...], do_commit: bool, as_json: bool) -> Non
     names = list(sources) or list(importers.SOURCES)
     unknown = [n for n in names if n not in importers.SOURCES]
     if unknown:
-        rep.say(f"нет таких источников: {unknown}; есть: {list(importers.SOURCES)}")
-        rep.done(1)
+        rep.fail(f"нет таких источников: {unknown}; есть: {list(importers.SOURCES)}")
     summary: dict[str, Any] = {}
     bad = 0
     for n in names:
@@ -227,13 +225,9 @@ def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookie
         res = F.fetch(url, as_=as_, style=style, project=project, cookies_from=cookies_from, dry_run=dry_run,
                       approve_spend=approve_spend)
     except F.SpendRequired as e:
-        rep.data["warnings"].append(str(e))
-        rep.say(f"нужно «да» на трату: {e}")
-        rep.done(3)
+        rep.fail(f"нужно «да» на трату: {e}", 3)
     except F.FetchError as e:
-        rep.data["warnings"].append(str(e))
-        rep.say(f"не скачалось: {e}")
-        rep.done(1)
+        rep.fail(f"не скачалось: {e}")
     rep.data.update(res)
     if res.get("event"):
         rep.data["events"].append(res["event"])
@@ -259,9 +253,7 @@ def analyze_ref_cmd(ref: str, lang: str | None, force: bool, as_json: bool) -> N
     try:
         res = A.analyze_ref(ref, lang=lang, force=force)
     except A.AnalyzeError as e:
-        rep.data["warnings"].append(str(e))
-        rep.say(f"разбор не удался: {e}")
-        rep.done(1)
+        rep.fail(f"разбор не удался: {e}")
     rep.data.update(res)
     rep.data["events"] = res.get("events", [])
     if res.get("skipped"):
@@ -277,25 +269,15 @@ def analyze_ref_cmd(ref: str, lang: str | None, force: bool, as_json: bool) -> N
 @click.option("--project", required=True, help="код проекта, например busan")
 @json_opt
 def footage_cmd(src: str, project: str, as_json: bool) -> None:
-    import subprocess
-    from .importers import _image
-    from .paths import FACTORY, PROJECTS, PYTHON
+    from . import analyze as A
     rep = Report("footage", as_json)
-    out = PROJECTS / project / "footage"
-    r = subprocess.run([str(PYTHON), str(FACTORY / "tools" / "footage.py"), src, str(out)], capture_output=True, text=True)
-    if r.returncode != 0:
-        rep.say(f"разбор не удался: {r.stderr.strip()[-300:]}")
-        rep.done(1)
-    rep.say(r.stdout.strip())
-    d = json.loads((out / "footage.json").read_text())
-    stamp = time.strftime("%Y%m%d-%H%M")
-    sheets = [x for sh in sorted(out.glob("sheet-*.jpg")) if (x := _image(sh, f"sheets/footage-{project}/{stamp}/{sh.name}"))]
-    cloud = sum(1 for line in (out / "FOOTAGE.md").read_text().splitlines() if "только в iCloud" in line)
-    e = ev_mod.emit("footage.analyzed", f"project:{project}",
-                    {"path": d["src"], "clips": len(d["clips"]), "report": str((out / "FOOTAGE.md").relative_to(FACTORY)),
-                     "sheets": sheets, "in_cloud_note": bool(cloud)}, actor="script:factory footage")
-    rep.data["events"].append(e["id"])
-    rep.data["outputs"] = [str(out.relative_to(FACTORY))] + sheets
+    try:
+        res = A.analyze_footage(src, project)
+    except A.AnalyzeError as e:
+        rep.fail(f"разбор не удался: {e}")
+    rep.say(res["report"])
+    rep.data["events"].append(res["event"])
+    rep.data["outputs"] = [res["folder"], *res["sheets"]]
     rep.done(0)
 
 

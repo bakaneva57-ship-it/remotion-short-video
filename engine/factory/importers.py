@@ -9,38 +9,37 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from collections import Counter
 from collections.abc import Callable
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from . import events as E
-from .paths import FACTORY, IMAGES_DIR, KNOWLEDGE, LIBRARY, PROJECTS, STAGING_DIR
+from .analyze import footage_event, moodboard_events
+from .paths import FACTORY, KNOWLEDGE, LIBRARY, PROJECTS, STAGING_DIR
+from .util import rel, slug
 
 TZ = datetime.now().astimezone().tzinfo
 YEAR = 2026
-TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
-              ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
-               "f", "h", "ts", "ch", "sh", "sch", "", "y", "", "e", "yu", "ya"]))
 STATUS = {"проверен": "proven", "проба": "trial", "не проверен": "untested", "отклонён": "rejected", "отклонен": "rejected",
           "частично": "trial", "разбор": "untested"}
 
 
 # ---------- помощники ----------
-def rel(p: Path) -> str:
-    return str(p.relative_to(FACTORY))
-
-
-def slug(text: str, limit: int = 48) -> str:
-    s = "".join(TR.get(ch, ch) for ch in text.lower())
-    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return s[:limit].strip("-") or "x"
-
-
+@lru_cache(maxsize=None)
 def git_time(p: Path) -> str:
-    out = subprocess.run(["git", "-C", str(FACTORY), "log", "-1", "--format=%cI", "--", rel(p)],
-                         capture_output=True, text=True).stdout.strip()
-    return out or datetime.fromtimestamp(p.stat().st_mtime, TZ).isoformat(timespec="seconds")
+    """Время ПОЯВЛЕНИЯ файла в git (первый коммит; не меняется при правках — иначе id импорта «плывут»),
+    иначе время создания файла. Один вызов git на файл за процесс."""
+    out = subprocess.run(["git", "-C", str(FACTORY), "log", "--follow", "--diff-filter=A", "--format=%cI", "--", rel(p)],
+                         capture_output=True, text=True).stdout.strip().splitlines()
+    return out[-1] if out else birth_iso(p)
+
+
+def birth_iso(p: Path) -> str:
+    st = Path(p).stat()
+    return datetime.fromtimestamp(getattr(st, "st_birthtime", st.st_mtime)).astimezone().isoformat(timespec="seconds")
 
 
 def find_date(text: str, fallback: str) -> str:
@@ -154,8 +153,8 @@ def imp_checklist() -> list[dict]:
         prop = ev("rule.proposed", "rule:new", {"text": text, "evidence": [], "scope": "factory", "check": check,
                                                 "section": section}, src, key, t)
         out.append(prop)
-        out.append(ev("rule.approved", "rule:new", {"rule": "<по proposed>", "historical": True}, src, key + ":ok", t,
-                      refs=[prop["id"]]))
+        out.append(ev("rule.approved", "rule:new", {"rule": "rule:new", "historical": True}, src, key + ":ok", t,
+                      refs=[prop["id"]]))  # номер правила подставит events.append по ссылке на предложение
     return out
 
 
@@ -260,14 +259,12 @@ def imp_passports() -> list[dict]:
 def imp_refs() -> list[dict]:
     out = []
     refs = LIBRARY / "refs"
-    # файлы, уже записанные в Базу не импортом (например, tools/factory fetch), повторно не заводим
-    known = {e["data"].get("path") for e, _, _ in E.iter_events()
-             if e["type"] in ("reference.added", "source.added") and not e["actor"].startswith("import:")}
+    # файлы, уже заведённые в Базе (например, tools/factory fetch), отсеет events.append по личности рефа (путь/ссылка)
     for f in sorted(refs.rglob("*")):
-        if f.suffix.lower() not in (".mp4", ".mov", ".webm") or not f.is_file() or rel(f) in known:
+        if f.suffix.lower() not in (".mp4", ".mov", ".webm") or not f.is_file():
             continue
         parts = f.relative_to(refs).parts
-        t = datetime.fromtimestamp(f.stat().st_mtime, TZ).isoformat(timespec="seconds")
+        t = birth_iso(f)
         if "исходник" in " ".join(parts[:-1]):
             out.append(ev("source.added", f"asset:{rel(f)}", {"path": rel(f), "project": "unassigned",
                                                                "group": " / ".join(parts[:-1])}, refs, rel(f), t))
@@ -295,42 +292,15 @@ def imp_media_analyses() -> list[dict]:
     for mb in sorted(PROJECTS.glob("*/moodboard/*/moodboard.json")):
         d = json.loads(mb.read_text())
         rid = f"ref:unknown:unknown:{slug(mb.parent.name)}"
-        out.append(ev("reference.added", rid, {"url": None, "platform": "unknown", "author": "unknown",
-                                               "path": d.get("video", rel(mb.parent))}, mb, "ref", git_time(mb)))
-        out.append(ev("analysis.done", rid, {"kind": "moodboard", "data_path": rel(mb), "shots": d["shots"],
-                                             "avg_shot": d.get("avg_shot"), "palette": d.get("palette"),
-                                             "sheet": _image(mb.parent / "sheet.jpg", f"sheets/{slug(mb.parent.name)}.jpg"),
-                                             "palette_image": _image(mb.parent / "palette.png", f"palettes/{slug(mb.parent.name)}.png")},
-                      mb, "moodboard", git_time(mb)))
-        bounds = [0.0, *d["cuts"], d["duration"]]
-        for n in range(1, len(bounds)):
-            key = _image(mb.parent / "frames" / f"shot{n:03d}.jpg", f"keyframes/{slug(mb.parent.name)}/shot{n:03d}.jpg")
-            if key:
-                out.append(ev("shot.detected", f"shot:{rid}#{n}", {"from": bounds[n - 1], "to": bounds[n], "keyframe": key},
-                              mb, f"shot{n}", git_time(mb), refs=[rid]))
+        make = lambda t, s, data, key, refs=None, mb=mb: ev(t, s, data, mb, key, git_time(mb), refs=refs)  # noqa: E731
+        out.append(make("reference.added", rid, {"url": None, "platform": "unknown", "author": "unknown",
+                                                 "path": d.get("video", rel(mb.parent))}, "ref"))
+        out += moodboard_events(mb.parent, rid, slug(mb.parent.name), make)
     for fj in sorted(PROJECTS.glob("*/footage/footage.json")):
-        d = json.loads(fj.read_text())
         proj = fj.parent.parent.name
-        sheets = [x for sh in sorted(fj.parent.glob("sheet-*.jpg")) if (x := _image(sh, f"sheets/footage-{proj}/{sh.name}"))]
-        out.append(ev("footage.analyzed", f"project:{proj}",
-                      {"path": d["src"], "clips": len(d["clips"]), "report": rel(fj.parent / "FOOTAGE.md"), "sheets": sheets},
-                      fj, "footage", git_time(fj)))
+        make = lambda t, s, data, key, refs=None, fj=fj: ev(t, s, data, fj, key, git_time(fj), refs=refs)  # noqa: E731
+        out.append(footage_event(fj.parent, proj, make, f"sheets/footage-{proj}"))
     return out
-
-
-def _image(src: Path, dst_rel: str, max_side: int = 512) -> str | None:
-    """Скопировать картинку в base/images (длинная сторона ≤ max_side). Возвращает путь от base/ или None, если нет файла.
-    Уже скопированное не перезаписывается (база только пополняется)."""
-    if not src.exists():
-        return None
-    dst = IMAGES_DIR / dst_rel
-    if not dst.exists():
-        from PIL import Image
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        with Image.open(src) as im:
-            im.thumbnail((max_side, max_side))
-            im.save(dst, quality=85) if dst.suffix.lower() in (".jpg", ".jpeg") else im.save(dst)
-    return f"images/{dst_rel}"
 
 
 def imp_credits() -> list[dict]:
@@ -353,17 +323,16 @@ def imp_memory() -> list[dict]:
         text = f.read_text()
         fm = re.search(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
         body = (fm.group(2) if fm else text).strip()
-        mtype = re.search(r"type:\s*(\w+)", fm.group(1)).group(1) if fm and re.search(r"type:\s*(\w+)", fm.group(1)) else "project"
-        desc = re.search(r"description:\s*(.+)", fm.group(1)).group(1).strip() if fm and "description:" in fm.group(1) else f.stem
-        t = datetime.fromtimestamp(f.stat().st_mtime, TZ).isoformat(timespec="seconds")
+        head = fm.group(1) if fm else ""
+        mtype = (m.group(1) if (m := re.search(r"type:\s*(\w+)", head)) else "project")
+        desc = (m.group(1).strip() if (m := re.search(r"description:\s*(.+)", head)) else f.stem)
         main = " ".join(body.split("**Why:**")[0].split())[:1500]
         if mtype == "feedback":
-            e = E.build("feedback.said", "ws:own", {"quote": main, "kind": "rule", "topic": desc, "paraphrase": True},
-                        actor="import:memory", time=find_date(body, t), source=f"memory/{f.name}", seed=f"memory/{f.name}")
+            type_, data = "feedback.said", {"quote": main, "kind": "rule", "topic": desc, "paraphrase": True}
         else:
-            e = E.build("decision.recorded", "ws:own", {"quote": main, "topic": desc, "memory_type": mtype, "paraphrase": True},
-                        actor="import:memory", time=find_date(body, t), source=f"memory/{f.name}", seed=f"memory/{f.name}")
-        out.append(e)
+            type_, data = "decision.recorded", {"quote": main, "topic": desc, "memory_type": mtype, "paraphrase": True}
+        out.append(E.build(type_, "ws:own", data, actor="import:memory", time=find_date(body, birth_iso(f)),
+                           source=f"memory/{f.name}", seed=f"memory/{f.name}"))
     return out
 
 
@@ -385,36 +354,13 @@ def stage(name: str) -> tuple[Path, dict[str, int], list[str]]:
             errors.append(f"{e['id']}: {x}")
     STAGING_DIR.mkdir(parents=True, exist_ok=True)
     out = STAGING_DIR / f"{name}.jsonl"
-    out.write_text("".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) + "\n" for e in events))
-    counts: dict[str, int] = {}
-    for e in events:
-        counts[e["type"]] = counts.get(e["type"], 0) + 1
-    return out, counts, errors
+    out.write_text("".join(E.dumps(e) for e in events))
+    return out, dict(Counter(e["type"] for e in events)), errors
 
 
 def commit(name: str) -> tuple[int, int]:
-    """Перенести отстойник источника в журнал: (записано, уже было). Номера rule:new/error:new выдаются по порядку;
-    rule.approved из импорта получает номер правила из своего rule.proposed."""
-    f = STAGING_DIR / f"{name}.jsonl"
-    written = skipped = 0
-    existing = {e["id"]: e["subject"] for e, _, _ in E.iter_events()}
-    proposed_subject: dict[str, str] = {}
-    for line in f.read_text().splitlines():
-        e = json.loads(line)
-        if e["type"] == "rule.approved" and e["data"].get("rule") == "<по proposed>":
-            rule = proposed_subject.get(e["refs"][0])
-            if not rule:
-                skipped += 1
-                continue
-            e["subject"] = rule
-            e["data"]["rule"] = rule
-        if e["id"] in existing:
-            skipped += 1
-            e["subject"] = existing[e["id"]]
-        else:
-            E.append(e)
-            written += 1
-            existing[e["id"]] = e["subject"]
-        if e["type"] == "rule.proposed":
-            proposed_subject[e["id"]] = e["subject"]
-    return written, skipped
+    """Перенести отстойник источника в журнал одной записью: (записано, пропущено как уже существующие).
+    Номера правил/ошибок и связь «решение → предложение» выдаёт events.append_many."""
+    staged = [json.loads(line) for line in (STAGING_DIR / f"{name}.jsonl").read_text().splitlines()]
+    written, skipped = E.append_many(staged, skip_duplicates=True)
+    return len(written), len(skipped)
