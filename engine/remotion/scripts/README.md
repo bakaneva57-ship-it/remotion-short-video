@@ -23,7 +23,9 @@
 ## Кандидаты в архив (ждут «да» пользователя; переносятся в `archive/`, не удаляются)
 | Файл | Почему |
 |---|---|
-| `make_dialog.py` | проба голоса macOS, нигде не используется |
-| `make_dialog3.py` | почти копия `make_dialog_edge.py` (другие реплики и имя выхода) |
-| `plan_inserts.py` | v1, заменён `plan_inserts2.py` |
-| `engine/blender/vibe/mixamo_test.py`, `engine/blender/vibe/get_polyhaven.py`, `engine/blender/lift/set_draft.py` | пробы, нигде не упомянуты |
+| `make_dialog.py` | тестовая озвучка диалога голосом macOS «Милена» → `public/mult/dialog.wav`; первая проба до Edge TTS и Fish, нигде не используется |
+| `make_dialog3.py` | озвучка Edge TTS, почти копия `make_dialog_edge.py` (другие реплики, выход `dialog3`) |
+| `plan_inserts.py` | первая версия плана вставок по смыслу, заменена `plan_inserts2.py` |
+| `engine/blender/vibe/mixamo_test.py` | проверка переноса движения Mixamo на скелет героини (3D «День/Год»), нигде не упомянут |
+| `engine/blender/vibe/get_polyhaven.py` | скачивание бесплатных (CC0) текстур и HDRI с Poly Haven для сцен Blender, нигде не упомянут |
+| `engine/blender/lift/set_draft.py` | черновое качество рендера лифта: 50 % размера, 8 сэмплов, каждый второй кадр; нигде не упомянут |
