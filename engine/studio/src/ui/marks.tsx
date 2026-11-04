@@ -1,6 +1,8 @@
-// Пометки «Лайтбокса»: обводка восковым карандашом и плёнка с кадрами 9:16.
-import type { ReactNode } from "react";
+// Пометки «Лайтбокса»: обводка восковым карандашом, плёнка с кадрами 9:16, подсказка «?», строка пути.
+import { useId, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { img, type Frame } from "../api";
+import { HELP } from "../help";
 
 // Рукописная обводка: чуть незамкнутый овал, как монтажёр обводит кадр карандашом.
 export function Pencil({ children }: { children: ReactNode }) {
@@ -31,5 +33,35 @@ export function Strip({ frames, big, emptyText, count = 6 }: { frames: Frame[]; 
         ))
       )}
     </div>
+  );
+}
+
+// Подсказка «?»: что это и зачем (тексты в help.ts). Открывается наведением, нажатием или с клавиатуры; Esc — закрыть.
+export function Help({ k }: { k: string }) {
+  const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const id = useId();
+  const text = HELP[k];
+  if (!text) return null;
+  const close = () => { setOpen(false); setPinned(false); };
+  return (
+    <span className="help" onMouseEnter={() => setOpen(true)} onMouseLeave={() => !pinned && setOpen(false)}>
+      <button type="button" className="help-btn" aria-label="Что это?" aria-describedby={open ? id : undefined}
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPinned(!pinned); setOpen(!pinned); }}
+        onFocus={() => setOpen(true)} onBlur={close} onKeyDown={(e) => e.key === "Escape" && close()}>?</button>
+      {open && <span role="tooltip" id={id} className="help-tip">{text}</span>}
+    </span>
+  );
+}
+
+// Строка пути: Студия › Motion › как Ната — назад на любой этаж одним нажатием.
+export function Crumbs({ path }: { path: { to?: string; label: string }[] }) {
+  return (
+    <nav aria-label="Где я" className="crumbs small">
+      {path.map((p, i) => (
+        <span key={p.label}>{i > 0 && <span className="sep" aria-hidden="true">›</span>}
+          {p.to ? <Link to={p.to}>{p.label}</Link> : <span aria-current="page">{p.label}</span>}</span>
+      ))}
+    </nav>
   );
 }

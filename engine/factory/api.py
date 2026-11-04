@@ -17,7 +17,8 @@ from pydantic import BaseModel
 
 from . import events as E
 from . import index
-from .paths import BASE, ENGINE, EXCHANGE, LIBRARY
+from . import engines as ENG
+from .paths import BASE, ENGINE, EXCHANGE, KNOWLEDGE, LIBRARY
 from .util import VIDEO_EXT, in_cloud, mtime_iso
 
 DIST = ENGINE.parent / "studio" / "dist"
@@ -27,8 +28,6 @@ FONTS = LIBRARY / "fonts"
 FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой формат брать, если есть несколько
 # адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
 SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS}
-ENGINES = {"engine:real": "Монтаж реальных видео", "engine:motion": "Моушен", "engine:mult": "Мультики",
-           "engine:3d": "3D", "engine:html": "HTML-моушен"}
 
 app = FastAPI(title="Студия контент-завода")
 
@@ -118,38 +117,106 @@ def videos() -> list[dict[str, Any]]:
     return sorted(out, key=lambda p: (not p["videos"], -(len(p["videos"]))))
 
 
+def _styles_rows() -> list[dict[str, Any]]:
+    """Стили с числом рефов и паттернов, движком Студии и до 6 кадров."""
+    rows = _rows("SELECT s.*, (SELECT count(*) FROM style_refs r WHERE r.style = s.id) AS refs, "
+                 "(SELECT count(*) FROM style_patterns p WHERE p.style = s.id) AS patterns FROM styles s ORDER BY s.name")
+    for st in rows:
+        st["params"] = json.loads(st["params"] or "{}")
+        st["engine"] = ENG.engine_of(st["engine"])
+        if "/" in (st["author"] or ""):  # источник записан папкой — показываем имя папки, не путь (rules/studio-ui.md п. 4)
+            st["author"] = f"папка «{st['author'].rstrip('/').split('/')[-1]}»"
+        st["frames"] = _keyframes([r["ref"] for r in _rows("SELECT ref FROM style_refs WHERE style = ?", st["id"])], 6)
+    return rows
+
+
+def _style_videos(name: str) -> list[dict[str, Any]]:
+    """Ролики проектов, у которых в паспорте указан этот стиль («как Ната» в поле «стиль/формат» проекта)."""
+    key = name.split(" (")[0].lower()
+    projects = [p["id"] for p in _rows("SELECT id, style FROM projects") if key in _plain(p["style"]).lower()]
+    return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC") if v["project"] in projects]
+
+
+def _engine_card(e: dict[str, Any], styles: list[dict[str, Any]]) -> dict[str, Any]:
+    mine = [s for s in styles if s["engine"] == e["id"]]
+    vids = _rows("SELECT count(*) AS n FROM videos WHERE project IN (%s)" % ",".join("?" * len(e["projects"])),  # noqa: S608
+                 *e["projects"])[0]["n"] if e["projects"] else 0
+    frames = [f for s in sorted(mine, key=lambda s: -len(s["frames"])) for f in s["frames"]][:6]
+    return {**{k: v for k, v in e.items() if k != "absorbs"}, "styles": len(mine), "videos": vids, "frames": frames}
+
+
+@app.get("/api/styles")
+def styles_list() -> list[dict[str, Any]]:
+    """Короткий список стилей (для выбора стиля при скачивании рефа)."""
+    _fresh()
+    return [{"id": s["id"], "name": s["name"], "engine": s["engine"]} for s in _styles_rows()]
+
+
 @app.get("/api/engines")
 def engines() -> list[dict[str, Any]]:
+    """Студия: карточки движков (движок = технология картинки) с числом стилей и роликов и кадрами лучших стилей."""
     _fresh()
-    styles = _rows("SELECT s.*, (SELECT count(*) FROM style_refs r WHERE r.style = s.id) AS refs, "
-                   "(SELECT count(*) FROM style_patterns p WHERE p.style = s.id) AS patterns, "
-                   "(SELECT count(*) FROM projects pr WHERE pr.style = s.name) AS projects FROM styles s ORDER BY s.name")
-    out = []
-    for eid, title in ENGINES.items():
-        group = [s for s in styles if s["engine"] == eid]
-        for s in group:
-            s["params"] = json.loads(s["params"] or "{}")
-            refs = [r["ref"] for r in _rows("SELECT ref FROM style_refs WHERE style = ?", s["id"])]
-            s["frames"] = _keyframes(refs, 6)
-        out.append({"id": eid, "title": title, "styles": group})
-    return out
+    styles = _styles_rows()
+    return [_engine_card(e, styles) for e in ENG.ENGINES]
+
+
+@app.get("/api/engines/{engine_id}")
+def engine(engine_id: str) -> dict[str, Any]:
+    """Движок: описание, карточки его стилей (с кадрами — первыми), проекты на движке."""
+    _fresh()
+    e = ENG.get(engine_id)
+    if not e:
+        raise HTTPException(404, f"нет движка {engine_id}")
+    styles = _styles_rows()
+    mine = [s for s in styles if s["engine"] == engine_id]
+    for s in mine:
+        s["videos"] = len(_style_videos(s["name"]))
+    mine.sort(key=lambda s: (-len(s["frames"]), -s["videos"], s["name"]))
+    projects = _rows("SELECT p.id, p.name, (SELECT count(*) FROM videos v WHERE v.project = p.id) AS videos FROM projects p "
+                     "WHERE p.id IN (%s) ORDER BY videos DESC, p.name" % ",".join("?" * len(e["projects"])), *e["projects"])  # noqa: S608
+    return {"engine": _engine_card(e, styles), "styles": mine, "projects": projects}
+
+
+def _recipe(name: str) -> list[dict[str, str]]:
+    """Рецепт стиля из карточки в knowledge/styles/README.md: строки «- **Поле:** текст» под заголовком «### <стиль>»."""
+    import re
+    text = (KNOWLEDGE / "styles" / "README.md").read_text()
+    cards = re.split(r"^### ", text, flags=re.M)[1:]
+    key = name.split(" (")[0].lower()
+    first = key.split()[0]
+    card = next((c for c in cards if c.lower().startswith(key)), None) or next(
+        (c for c in cards if c.lower().split()[0] == first and first not in ("как", "ультра")), None)
+    if not card:
+        return []
+    hidden = {"Источник", "Референс"}  # пути к файлам — не для глаз пользователя (rules/studio-ui.md п. 4); рефы — своя вкладка
+    return [{"label": m.group(1), "text": _plain(m.group(2))}
+            for m in re.finditer(r"^- \*\*([^*]+?):\*\*\s*(.+)$", card.split("\n## ")[0], flags=re.M) if m.group(1) not in hidden]
 
 
 @app.get("/api/styles/{style_id}")
 def style(style_id: str) -> dict[str, Any]:
+    """Стиль: рецепт, цифры разбора рефов, рефы с плёнкой, паттерны, правила, ролики в этом стиле."""
     _fresh()
-    found = _rows("SELECT * FROM styles WHERE id = ?", style_id)
-    if not found:
+    st = next((s for s in _styles_rows() if s["id"] == style_id), None)
+    if not st:
         raise HTTPException(404, f"нет стиля {style_id}")
-    st = found[0]
-    st["params"] = json.loads(st["params"] or "{}")
-    refs = _rows("SELECT r.* FROM refs r JOIN style_refs s ON s.ref = r.id WHERE s.style = ?", style_id)
+    refs = _rows("SELECT r.*, (SELECT count(*) FROM shots s WHERE s.ref = r.id) AS shots "
+                 "FROM refs r JOIN style_refs s ON s.ref = r.id WHERE s.style = ? ORDER BY shots DESC", style_id)
     for r in refs:
-        r["frames"] = _keyframes([r["id"]], 24)
-    return {"style": st, "refs": refs,
+        r["frames"] = _keyframes([r["id"]], 40)
+    moods = [e["data"] for r in refs for e in E.find("analysis.done", r["id"]) if e["data"].get("kind") == "moodboard"]
+    motion = _rows("SELECT json_extract(motion, '$.class') AS c, count(*) AS n FROM shots WHERE ref IN (%s) AND motion IS NOT NULL "
+                   "GROUP BY c ORDER BY n DESC" % ",".join("?" * len(refs)), *[r["id"] for r in refs]) if refs else []  # noqa: S608
+    numbers = {"refs_analyzed": len(moods), "shots": sum(m.get("shots") or 0 for m in moods),
+               "avg_shot": round(sum(m["avg_shot"] for m in moods if m.get("avg_shot")) / len(moods), 2) if moods else None,
+               "camera": {m["c"]: m["n"] for m in motion}}
+    eng = ENG.get(st["engine"]) if st["engine"] else None
+    return {"style": st, "engine": {"id": eng["id"], "name": eng["name"]} if eng else None,
+            "recipe": _recipe(st["name"]), "numbers": numbers, "refs": refs,
             "patterns": _rows("SELECT p.*, sp.role FROM patterns p JOIN style_patterns sp ON sp.pattern = p.id WHERE sp.style = ?",
                               style_id),
-            "rules": _rows("SELECT * FROM rules WHERE scope = ?", style_id)}
+            "rules": _rows("SELECT * FROM rules WHERE scope = ?", style_id),
+            "videos": _style_videos(st["name"])}
 
 
 @app.get("/api/projects")

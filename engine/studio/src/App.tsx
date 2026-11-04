@@ -1,12 +1,13 @@
 // Каркас Студии: меню слева — только рабочие разделы (rules/studio-ui.md), внизу состояние очереди и что появится позже.
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { api } from "./api";
-import { Pencil } from "./ui/marks";
+import { Help, Pencil } from "./ui/marks";
 import { useLoad } from "./ui/useLoad";
 import Home from "./pages/Home";
 import Videos from "./pages/Videos";
 import Studio from "./pages/Studio";
 import StylePage from "./pages/StylePage";
+import EnginePage from "./pages/EnginePage";
 import ProjectPage from "./pages/ProjectPage";
 import Base from "./pages/Base";
 import Queue from "./pages/Queue";
@@ -14,13 +15,13 @@ import Inbox from "./pages/Inbox";
 import Media from "./pages/Media";
 import Later from "./pages/Later";
 
-const DOORS: { to: string; label: string }[] = [
-  { to: "/", label: "Стол" },
-  { to: "/videos", label: "Ролики" },
-  { to: "/inbox", label: "Входящие" },
-  { to: "/studio", label: "Стили" },
-  { to: "/media", label: "Медиатека" },
-  { to: "/base", label: "База" },
+const DOORS: { to: string; label: string; help: string }[] = [
+  { to: "/", label: "Стол", help: "nav.desk" },
+  { to: "/videos", label: "Ролики", help: "nav.videos" },
+  { to: "/inbox", label: "Входящие", help: "nav.inbox" },
+  { to: "/studio", label: "Студия", help: "nav.studio" },
+  { to: "/media", label: "Медиатека", help: "nav.media" },
+  { to: "/base", label: "База", help: "nav.base" },
 ];
 const LATER = [
   { to: "/editor", label: "Редактор" }, { to: "/conveyor", label: "Конвейер" },
@@ -31,9 +32,10 @@ function QueueMark() {
   const { data } = useLoad(api.jobs);
   const waiting = data?.waiting.length ?? 0;
   return (
-    <Link to="/queue" className="queue-mark small">
-      Очередь: {data ? (waiting ? `ждут ${waiting}` : "пусто") : "…"}
-    </Link>
+    <span className="nav-item">
+      <Link to="/queue" className="queue-mark small">Очередь: {data ? (waiting ? `ждут ${waiting}` : "пусто") : "…"}</Link>
+      <Help k="nav.queue" />
+    </span>
   );
 }
 
@@ -44,16 +46,18 @@ export default function App() {
         <div className="nav-title">Студия завода</div>
         <ul>
           {DOORS.map((d) => (
-            <li key={d.to}>
+            <li key={d.to} className="nav-item">
               <NavLink to={d.to} end={d.to === "/"}>
                 {({ isActive }) => (isActive ? <Pencil>{d.label}</Pencil> : d.label)}
               </NavLink>
+              <Help k={d.help} />
             </li>
           ))}
         </ul>
         <div className="nav-foot">
           <QueueMark />
-          <p className="small muted">Скоро: {LATER.map((l, i) => <span key={l.to}>{i > 0 && ", "}<Link to={l.to}>{l.label}</Link></span>)}</p>
+          <div className="small muted"><span className="nav-item">Скоро<Help k="nav.later" /></span>
+            {LATER.map((l, i) => <span key={l.to}>{i > 0 && ", "}<Link to={l.to}>{l.label}</Link></span>)}</div>
         </div>
       </nav>
       <main className="main">
@@ -61,6 +65,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/studio" element={<Studio />} />
+          <Route path="/studio/engine/:id" element={<EnginePage />} />
           <Route path="/studio/style/:id" element={<StylePage />} />
           <Route path="/studio/project/:id" element={<ProjectPage />} />
           <Route path="/base" element={<Base />} />

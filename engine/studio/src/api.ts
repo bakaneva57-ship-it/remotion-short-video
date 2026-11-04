@@ -5,13 +5,20 @@ export type Style = {
   id: string; name: string; engine: string; author: string; version: number;
   params: Record<string, string>; refs: number; patterns: number; projects: number; frames: Frame[];
 };
-export type Engine = { id: string; title: string; styles: Style[] };
+export type EngineCard = { id: string; name: string; status: string; how: string; tools: string[]; projects: string[];
+  styles: number; videos: number; frames: Frame[] };
+export type StyleCard = Style & { videos: number };
+export type EngineFull = { engine: EngineCard; styles: StyleCard[]; projects: { id: string; name: string; videos: number }[] };
 export type Rule = { id: string; text: string; scope: string; check_spec: string; status: string; proposed: string };
 export type Ev = { id: string; type: string; subject: string; time: string; data: Record<string, unknown> };
 export type Overview = { stats: Record<string, number | Record<string, number>>; pending_rules: Rule[]; jobs: Ev[]; recent: Ev[] };
 export type Ref = { id: string; url: string | null; platform: string; author: string; path: string; frames: Frame[] };
 export type Pattern = { id: string; name: string; description: string; status: string; role: string };
-export type StyleFull = { style: Style; refs: Ref[]; patterns: Pattern[]; rules: Rule[] };
+export type StyleFull = {
+  style: Style; engine: { id: string; name: string } | null; recipe: { label: string; text: string }[];
+  numbers: { refs_analyzed: number; shots: number; avg_shot: number | null; camera: Record<string, number> };
+  refs: (Ref & { shots: number })[]; patterns: Pattern[]; rules: Rule[]; videos: VideoRow[];
+};
 export type Project = { id: string; name: string; style: string; videos: number };
 export type Video = { id: string; title: string; last_version: string | null; feedback: { quote: string; time: string }[] };
 export type ProjectFull = { project: Project; videos: Video[] };
@@ -51,7 +58,9 @@ const post = <T,>(url: string, body: unknown) =>
 
 export const api = {
   overview: () => req<Overview>("/api/overview"),
-  engines: () => req<Engine[]>("/api/engines"),
+  engines: () => req<EngineCard[]>("/api/engines"),
+  engine: (id: string) => req<EngineFull>(`/api/engines/${encodeURIComponent(id)}`),
+  styles: () => req<{ id: string; name: string; engine: string | null }[]>("/api/styles"),
   style: (id: string) => req<StyleFull>(`/api/styles/${encodeURIComponent(id)}`),
   projects: () => req<Project[]>("/api/projects"),
   project: (id: string) => req<ProjectFull>(`/api/projects/${encodeURIComponent(id)}`),

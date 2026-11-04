@@ -8,12 +8,12 @@ import { Problem, useLoad } from "../ui/useLoad";
 type Sent = { kind: "queued" | "error"; text: string } | { kind: "spend"; text: string } | null;
 
 function FetchForm({ onQueued }: { onQueued: () => void }) {
-  const engines = useLoad(api.engines);
+  const stylesList = useLoad(api.styles);
   const [url, setUrl] = useState("");
   const [style, setStyle] = useState("");
   const [analyze, setAnalyze] = useState(true);
   const [sent, setSent] = useState<Sent>(null);
-  const styles = engines.data?.flatMap((e) => e.styles) ?? [];
+  const styles = stylesList.data ?? [];
 
   const send = (approve: boolean) => {
     setSent(null);

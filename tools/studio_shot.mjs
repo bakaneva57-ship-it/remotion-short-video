@@ -21,12 +21,14 @@ mkdirSync(outDir, { recursive: true });
 const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${join(tmpdir(), "studio-shot-chrome")}`, "about:blank"], { stdio: "ignore" });
 try {
-  let list = null;
-  for (let i = 0; i < 20 && !list; i++) {
+  let page = null;  // ждём, пока Chrome поднимет вкладку (до 15 с): иначе обращение к пустому списку падает
+  for (let i = 0; i < 30 && !page; i++) {
     await sleep(500);
-    list = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json(), () => null);
+    const list = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json(), () => []);
+    page = list.find((t) => t.type === "page");
   }
-  const ws = new WebSocket(list.find((t) => t.type === "page").webSocketDebuggerUrl);
+  if (!page) throw new Error("Chrome не открыл вкладку за 15 с");
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((ok) => (ws.onopen = ok));
   let id = 0;
   const wait = {};
