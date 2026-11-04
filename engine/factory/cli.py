@@ -282,7 +282,7 @@ def footage_cmd(src: str, project: str, as_json: bool) -> None:
 
 
 @main.command("run", context_settings={"ignore_unknown_options": True, "allow_interspersed_args": False},
-              help="Шаг конвейера (существующий скрипт): tools/factory run <шаг> [аргументы скрипта]. Список: --list")
+              help="Шаг конвейера (существующий скрипт): tools/factory run [--json] <шаг> [аргументы скрипта]. Флаги factory — ДО шага, всё после шага уходит скрипту. Список: --list")
 @click.argument("step", required=False)
 @click.argument("args", nargs=-1, type=click.UNPROCESSED)
 @click.option("--list", "list_", is_flag=True, help="все шаги по группам")
@@ -311,6 +311,67 @@ def run_cmd(step: str | None, args: tuple[str, ...], list_: bool, approve_spend:
         rep.fail(f"шаг {step} завершился с кодом {res['code']}: {res['stderr_tail'][-500:]}")
     rep.say(f"готово за {res['seconds']} с ({res['job']})")
     rep.done(0)
+
+
+@main.group(help="Очередь задач: шаги в фоне по одному (обработчик: jobs worker)")
+def jobs() -> None:
+    pass
+
+
+@jobs.command("add", context_settings={"ignore_unknown_options": True, "allow_interspersed_args": False},
+              help="Поставить шаг в очередь: tools/factory jobs add [--json] <шаг> [аргументы скрипта] (флаги factory — до шага)")
+@click.argument("step")
+@click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@click.option("--approve-spend", is_flag=True)
+@json_opt
+def jobs_add(step: str, args: tuple[str, ...], approve_spend: bool, as_json: bool) -> None:
+    from . import pipeline as P
+    from . import queue as Q
+    rep = Report("jobs add", as_json)
+    try:
+        task_id = Q.add(step, [P._abs(a) for a in args], approve_spend)
+    except P.StepError as e:
+        rep.fail(str(e))
+    rep.data["task"] = task_id
+    rep.say(f"в очереди: {step} ({task_id}); обработчик — tools/factory jobs worker")
+    rep.done(0)
+
+
+@jobs.command("list", help="Что ждёт в очереди и последние задачи из Базы")
+@click.option("--last", default=10, show_default=True)
+@json_opt
+def jobs_list(last: int, as_json: bool) -> None:
+    from . import queue as Q
+    rep = Report("jobs list", as_json)
+    wait = Q.waiting()
+    done = [e for e in ev_mod.find(("job.started", "job.finished", "job.failed"))][-last:]
+    rep.data.update({"waiting": wait, "recent": done})
+    rep.say(f"ждут: {len(wait)}")
+    for w in wait:
+        rep.say(f"  {w['id'][:8]}  {w['step']} {' '.join(w['args'])}")
+    rep.say("последние:")
+    for e in done:
+        d = e["data"]
+        rep.say(f"  {e['time'][11:19]}  {e['type'][4:]:<9} {d['step']:<14} {d.get('seconds', '')}")
+    rep.done(0)
+
+
+@jobs.command("result", help="Результат задачи по id из jobs add")
+@click.argument("task_id")
+@json_opt
+def jobs_result(task_id: str, as_json: bool) -> None:
+    from . import queue as Q
+    rep = Report("jobs result", as_json)
+    res = Q.result(task_id)
+    rep.data["result"] = res
+    rep.say(json.dumps(res, ensure_ascii=False, indent=1) if res is not None else "ещё не готово (или такой задачи нет)")
+    rep.done(0 if res is not None else 1)
+
+
+@jobs.command("worker", help="Обработчик очереди (одна задача за раз); держать запущенным")
+def jobs_worker() -> None:
+    from . import queue as Q
+    Q.worker()
 
 
 if __name__ == "__main__":
