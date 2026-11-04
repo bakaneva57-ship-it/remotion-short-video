@@ -151,5 +151,38 @@ def base_rule(decision: str, rule_id: str, reason: str, actor: str, as_json: boo
     rep.done(0)
 
 
+@base.command("import", help="Перенос старого знания: без --commit — в отстойник base/staging/ и сводка; с --commit — в журнал")
+@click.argument("sources", nargs=-1)
+@click.option("--commit", "do_commit", is_flag=True, help="перенести подготовленное из отстойника в журнал")
+@json_opt
+def base_import(sources: tuple[str, ...], do_commit: bool, as_json: bool) -> None:
+    from . import importers, index
+    rep = Report("base import", as_json)
+    names = list(sources) or list(importers.SOURCES)
+    unknown = [n for n in names if n not in importers.SOURCES]
+    if unknown:
+        rep.say(f"нет таких источников: {unknown}; есть: {list(importers.SOURCES)}")
+        rep.done(1)
+    summary: dict[str, Any] = {}
+    bad = 0
+    for n in names:
+        if do_commit:
+            w, s = importers.commit(n)
+            summary[n] = {"written": w, "skipped": s}
+            rep.say(f"{n:<10} записано {w}, уже было {s}")
+        else:
+            path, counts, errors = importers.stage(n)
+            summary[n] = {"counts": counts, "errors": errors[:5], "file": str(path)}
+            bad += len(errors)
+            line = f"{n:<10} {sum(counts.values()):>4} событий  " + ", ".join(f"{t} {c}" for t, c in sorted(counts.items()))
+            rep.say(line + (f"  ОШИБОК СХЕМЫ: {len(errors)}" if errors else ""))
+            for e in errors[:3]:
+                rep.say(f"    {e}")
+    rep.data["summary"] = summary
+    if do_commit:
+        index.rebuild()
+    rep.done(1 if bad else 0)
+
+
 if __name__ == "__main__":
     main()
