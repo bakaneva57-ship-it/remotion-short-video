@@ -273,6 +273,7 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .comments .mark { font-weight: 700; }
 .comments .good .mark { color: var(--ok); }
 .comments .fix .mark { color: var(--pencil); }
+.comments .note .mark { color: var(--muted); }
 
 /* ---- загрузки стиля, обложки роликов ---- */
 .downloads { border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 4px; }
@@ -309,3 +310,14 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .rename-form { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rename-form input { font: inherit; font-size: var(--t-body); min-width: 0; flex: 1 1 200px; }
 .link-btn { border: 0; background: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: var(--t-small); }
+
+/* ---- лента читалки под плёнкой рефа ---- */
+.lanes { display: grid; gap: 3px; margin-top: var(--s2); min-width: 0; }
+.lane { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center; }
+.lane-track { position: relative; height: 12px; background: var(--table-edge); border-radius: 2px; overflow: hidden; }
+.lane .seg { position: absolute; top: 2px; bottom: 2px; background: var(--ink); opacity: 0.55; border-radius: 1px; }
+.lane .seg.typing { background: var(--pencil); opacity: 0.8; }
+.lane .seg.face { background: var(--ok); opacity: 0.7; }
+.lane .tick { position: absolute; top: 1px; bottom: 1px; width: 1px; background: var(--muted); }
+.lane .tick.cut { background: var(--ink); width: 2px; }
+.lane-note { margin: 2px 0 0; }

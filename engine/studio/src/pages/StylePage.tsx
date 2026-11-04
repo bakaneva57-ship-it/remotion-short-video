@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, img, SpendNeeded, type Comment, type StyleFull } from "../api";
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { StyleName } from "../ui/StyleName";
+import { ReadingLanes, readingSummary } from "../ui/Reading";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
 
@@ -125,6 +126,7 @@ function Overview({ d }: { d: StyleFull }) {
           {n.refs_analyzed === 0 ? <p className="muted small">Ни один реф ещё не разобран.</p> : (
             <>
               <p className="small">Разобрано рефов: {n.refs_analyzed}. Склеек: {n.shots}. Средний план: {n.avg_shot} с.</p>
+              {n.reading && <p className="small">По читалке ({n.refs_read} реф.): {readingSummary(n.reading)} <Help k="style.reading" /></p>}
               <ul className="bars">
                 {Object.entries(n.camera).map(([k, v]) => (
                   <li key={k}><span className="small">{CAMERA[k] ?? k}</span>
@@ -151,6 +153,7 @@ function Refs({ d }: { d: StyleFull }) {
             {r.url && <a className="small" href={r.url} target="_blank" rel="noreferrer">открыть оригинал</a>}
           </div>
           <Strip frames={r.frames} count={40} emptyText="ещё не разобран" />
+          {r.reading ? <ReadingLanes r={r.reading} /> : <p className="small muted">Лента читалки ещё не готова: реф в очереди на чтение.</p>}
         </section>
       ))}
     </div>
@@ -177,6 +180,12 @@ function Rules({ d }: { d: StyleFull }) {
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+// Вид комментария: «•» — ждёт разбора Claude (пользователь пишет одним предложением, Claude раскладывает на «+» и «−»).
+const KIND: Record<string, { cls: string; mark: string; label: string }> = {
+  like: { cls: "good", mark: "+", label: "хорошо" }, fix: { cls: "fix", mark: "−", label: "исправить" },
+  note: { cls: "note", mark: "•", label: "ждёт разбора" },
+};
+
 // Мой ролик: видео последней версии и комментарии (что хорошо / что исправить) с секундой из плеера.
 function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
   const full = useLoad(() => api.video(v.id), [v.id]);
@@ -185,10 +194,10 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
   const [err, setErr] = useState("");
   const player = useRef<HTMLVideoElement>(null);
   const src = full.data?.versions.find((x) => x.url)?.url;
-  const send = (kind: "like" | "fix") => {
+  const send = () => {
     const t = player.current && player.current.currentTime > 0 ? fmt(player.current.currentTime) : "";
-    api.comment(v.id, text, kind, t).then(() => {
-      setList([{ event: String(Date.now()), kind, quote: text, time: new Date().toISOString(), timecode: t || null, done: null }, ...list]);
+    api.comment(v.id, text, "note", t).then(() => {
+      setList([{ event: String(Date.now()), kind: "note", quote: text, time: new Date().toISOString(), timecode: t || null, done: null }, ...list]);
       setText(""); setErr("");
     }, (e: Error) => setErr(e.message));
   };
@@ -204,17 +213,17 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
         <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
         <ul className="comments">
           {list.map((c) => (
-            <li key={c.event} className={c.kind === "like" ? "good" : "fix"}>
-              <span className="mark" aria-label={c.kind === "like" ? "хорошо" : "исправить"}>{c.kind === "like" ? "+" : "−"}</span>
+            <li key={c.event} className={KIND[c.kind]?.cls ?? "note"}>
+              <span className="mark" aria-label={KIND[c.kind]?.label ?? "ждёт разбора"}>{KIND[c.kind]?.mark ?? "•"}</span>
               <span>{c.timecode && <b className="small">{c.timecode} </b>}{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}</span>
             </li>
           ))}
         </ul>
         <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label={`Комментарий к ролику ${v.title}`}
-          placeholder="Что получилось или что исправить (секунда возьмётся из плеера)" />
+          placeholder="Одним предложением: что хорошо и что исправить (секунда возьмётся из плеера)"
+          onKeyDown={(e) => e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim() && send()} />
         <div className="row">
-          <button onClick={() => send("like")} disabled={!text.trim()}>Хорошо</button>
-          <button className="pencil" onClick={() => send("fix")} disabled={!text.trim()}>Исправить</button>
+          <button onClick={send} disabled={!text.trim()}>Отправить</button>
           {err && <span className="small status-fail">{err}</span>}
         </div>
       </div>

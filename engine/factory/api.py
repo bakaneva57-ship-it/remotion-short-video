@@ -176,9 +176,11 @@ def _names(st: dict[str, Any]) -> list[str]:
 
 
 def _style_videos(st: dict[str, Any]) -> list[dict[str, Any]]:
-    """Ролики проектов, у которых в паспорте указан этот стиль («как Ната» в поле «стиль/формат» проекта)."""
+    """Ролики проектов этого стиля: проекты, явно привязанные к стилю в Базе (params.projects), и проекты, у которых в
+    паспорте указан этот стиль («как Ната» в поле «стиль/формат» проекта)."""
     keys = {n.split(" (")[0].lower() for n in _names(st)}
-    projects = [p["id"] for p in _rows("SELECT id, style FROM projects") if any(k in _plain(p["style"]).lower() for k in keys)]
+    projects = set(st["params"].get("projects", [])) | {
+        p["id"] for p in _rows("SELECT id, style FROM projects") if any(k in _plain(p["style"]).lower() for k in keys)}
     return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC") if v["project"] in projects]
 
 
@@ -273,6 +275,33 @@ def _style_docs(style_id: str) -> list[dict[str, Any]]:
     return docs
 
 
+def _reading(ref: str) -> dict[str, Any] | None:
+    """Лента читалки рефа для Студии: подписи, лица, удары, склейки (architecture/reader-v0.1.md). Текст интерфейсов не отдаём."""
+    from .paths import FACTORY
+    ev = next((e for e in E.find("analysis.done", ref) if e["data"]["kind"] == "reading"), None)
+    path = FACTORY / ev["data"]["data_path"] if ev else None
+    if not path or not path.exists():
+        return None
+    r = json.loads(path.read_text())
+    cuts_file = path.parent / "cuts.txt"
+    return {"duration": r["duration"], "numbers": r["numbers"], "beats": r["beats"], "faces": r["faces"],
+            "captions": [{k: t[k] for k in ("from", "to", "s", "typing")} for t in r["text"] if t["kind"] == "caption"],
+            "cuts": [float(x) for x in cuts_file.read_text().split()] if cuts_file.exists() else []}
+
+
+def _avg_numbers(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Цифры стиля по всем прочитанным рефам: средние для чисел, самая частая зона подписей."""
+    if not rows:
+        return None
+    out: dict[str, Any] = {}
+    for k in ("captions_per_10s", "caption_words_avg", "caption_hold_avg_s", "typing_share", "face_share", "cuts_on_beat_share"):
+        vals = [r[k] for r in rows if isinstance(r.get(k), (int, float))]
+        out[k] = round(sum(vals) / len(vals), 2) if vals else None
+    zones = [r["caption_zone"] for r in rows if r.get("caption_zone")]
+    out["caption_zone"] = max(set(zones), key=zones.count) if zones else None
+    return out
+
+
 @app.get("/api/styles/{style_id}")
 def style(style_id: str) -> dict[str, Any]:
     """Стиль: рецепт, цифры разбора рефов, рефы с плёнкой, паттерны, правила, ролики в этом стиле."""
@@ -284,10 +313,13 @@ def style(style_id: str) -> dict[str, Any]:
                  "FROM refs r JOIN style_refs s ON s.ref = r.id WHERE s.style = ? ORDER BY shots DESC", style_id)
     for r in refs:
         r["frames"] = _keyframes([r["id"]], 40)
+        r["reading"] = _reading(r["id"])
     moods = [e["data"] for r in refs for e in E.find("analysis.done", r["id"]) if e["data"].get("kind") == "moodboard"]
     motion = _rows("SELECT json_extract(motion, '$.class') AS c, count(*) AS n FROM shots WHERE ref IN (%s) AND motion IS NOT NULL "
                    "GROUP BY c ORDER BY n DESC" % ",".join("?" * len(refs)), *[r["id"] for r in refs]) if refs else []  # noqa: S608
-    numbers = {"refs_analyzed": len(moods), "shots": sum(m.get("shots") or 0 for m in moods),
+    read = [r["reading"]["numbers"] for r in refs if r["reading"]]
+    numbers = {"refs_read": len(read), "reading": _avg_numbers(read),
+               "refs_analyzed": len(moods), "shots": sum(m.get("shots") or 0 for m in moods),
                "avg_shot": round(sum(m["avg_shot"] for m in moods if m.get("avg_shot")) / len(moods), 2) if moods else None,
                "camera": {m["c"]: m["n"] for m in motion}}
     eng = ENG.get(st["engine"]) if st["engine"] else None
@@ -541,20 +573,44 @@ def video(video_id: str) -> dict[str, Any]:
 
 class CommentIn(BaseModel):
     text: str
-    kind: str  # like — что хорошо, fix — что исправить
+    kind: str = "note"  # note — одним предложением, Claude сам разложит на «хорошо» и «исправить»; like/fix — уже разложено
     timecode: str = ""
+
+
+def _passport_note(video_id: str, quote: str, timecode: str) -> None:
+    """Комментарий из Студии — строкой в таблицу «Правки пользователя» паспорта ролика (дословно, с датой): правило CLAUDE.md."""
+    from .paths import PROJECTS
+    project, _, name = video_id.removeprefix("video:").partition("/")
+    passport = PROJECTS / project / "videos" / name / "PASSPORT.md"
+    if not name or not passport.is_file():
+        return
+    lines = passport.read_text().split("\n")
+    head = next((i for i, ln in enumerate(lines) if ln.startswith("## Правки пользователя")), None)
+    row = f"| {datetime.now():%d.%m} | {timecode or 'весь'} | «{quote.replace('|', '/')}» (Студия; Claude разберёт: хорошо/исправить) |  |  |"
+    if head is None:
+        lines += ["", "## Правки пользователя", "| Дата | Таймкод | Правка | Что сделано | Версия |", "|---|---|---|---|---|", row]
+    else:
+        end = head + 1
+        while end < len(lines) and not lines[end].strip():  # пустые строки между заголовком и таблицей
+            end += 1
+        while end < len(lines) and lines[end].startswith("|"):  # до конца таблицы
+            end += 1
+        lines.insert(end, row)
+    passport.write_text("\n".join(lines))
 
 
 @app.post("/api/videos/{video_id:path}/comments")
 def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
-    """Комментарий пользователя к ролику → feedback.said в Базе (по нему Claude учится и ведёт журнал ошибок)."""
+    """Комментарий пользователя к ролику → feedback.said в Базе + строка в паспорте ролика. Ролик не переделывается:
+    комментарий идёт на заметку (журнал ошибок, правила); Claude раскладывает его на «хорошо» и «исправить»."""
     _fresh()
     if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
         raise HTTPException(404, f"нет ролика {video_id}")
-    if body.kind not in ("like", "fix") or not body.text.strip():
-        raise HTTPException(400, "нужен текст и вид: like (хорошо) или fix (исправить)")
+    if body.kind not in ("note", "like", "fix") or not body.text.strip():
+        raise HTTPException(400, "нужен текст комментария")
     data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": body.timecode.strip()} if body.timecode.strip() else {})}
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
+    _passport_note(video_id, data["quote"], body.timecode.strip())
     _fresh()
     return {"event": ev["id"]}
 

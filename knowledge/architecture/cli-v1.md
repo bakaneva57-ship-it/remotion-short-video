@@ -48,7 +48,8 @@
 | `analyze camera <видео>` | движение камеры по планам | `camera_motion.py` | обёртка |
 | `analyze faces <видео>` | где лицо по кадрам | `detect_faces.py`, `tools/faces_xy.py` | обёртка |
 | `analyze plane <видео>` | трекинг плоскости (стена/пол) для «слова в сцене» | `track_plane.py` | обёртка |
-| `analyze ref <ref-id> [--lang ru] [--force]` | всё сразу для рефа; результаты в `<папка видео>/analysis/<имя видео>/`; `--force` — новые события исправляют прежние (4.11) | все выше | ✅ 4.11 |
+| `analyze read <ref-id> [--force]` | **читалка**: подписи, текст в кадре, лица, удары звука по времени → `reading.json` + `analysis.done` kind `reading` с цифрами стиля ([reader-v0.1](reader-v0.1.md)); шаг очереди `read-ref` | `engine/factory/reading.py`, `vision.js` (Apple Vision через `osascript`) | ✅ 4.11 |
+| `analyze ref <ref-id> [--lang ru] [--force]` | всё сразу для рефа (с 4.11 вместе с читалкой); результаты в `<папка видео>/analysis/<имя видео>/`; `--force` — новые события исправляют прежние (4.11) | все выше | ✅ 4.11 |
 
 ### Нарезка
 | Команда | Что | Внутри | Статус |

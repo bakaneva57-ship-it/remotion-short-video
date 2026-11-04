@@ -12,11 +12,15 @@ export type EngineFull = { engine: EngineCard; styles: StyleCard[]; projects: { 
 export type Rule = { id: string; text: string; scope: string; check_spec: string; status: string; proposed: string };
 export type Ev = { id: string; type: string; subject: string; time: string; data: Record<string, unknown> };
 export type Overview = { stats: Record<string, number | Record<string, number>>; pending_rules: Rule[]; jobs: Ev[]; recent: Ev[] };
-export type Ref = { id: string; url: string | null; platform: string; author: string; path: string; frames: Frame[] };
+export type ReadingNumbers = { captions_per_10s: number | null; caption_words_avg: number | null; caption_hold_avg_s: number | null;
+  caption_zone: string | null; typing_share: number | null; face_share: number | null; cuts_on_beat_share: number | null };
+export type Reading = { duration: number; numbers: ReadingNumbers; beats: number[]; cuts: number[];
+  faces: { from: number; to: number }[]; captions: { from: number; to: number; s: string; typing: boolean }[] };
+export type Ref = { id: string; url: string | null; platform: string; author: string; path: string; frames: Frame[]; reading?: Reading | null };
 export type Pattern = { id: string; name: string; description: string; status: string; role: string };
 export type StyleFull = {
   style: Style; engine: { id: string; name: string } | null; recipe: { label: string; text: string }[];
-  numbers: { refs_analyzed: number; shots: number; avg_shot: number | null; camera: Record<string, number> };
+  numbers: { refs_analyzed: number; shots: number; avg_shot: number | null; camera: Record<string, number>; refs_read: number; reading: ReadingNumbers | null };
   refs: (Ref & { shots: number })[]; patterns: Pattern[]; rules: Rule[];
   factory_rules: { id: string; text: string }[];
   docs: { doc: string; topic: string; sections: { title: string; text: string }[] }[];
@@ -89,7 +93,7 @@ export const api = {
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
-  comment: (id: string, text: string, kind: "like" | "fix", timecode: string) =>
+  comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
 };
 

@@ -69,7 +69,13 @@ def loudness(video: Path) -> float | None:
 
 
 def grab(video: Path, t: float, dst: Path) -> None:
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=360:-2", str(dst)], check=True)
+    """Кадр на секунде t; если t позже конца картинки (видео бывает короче звука) — последний кадр видео."""
+    for seek in (["-ss", f"{t:.2f}"], ["-sseof", "-0.2"]):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", *seek, "-i", str(video), "-frames:v", "1", "-vf", "scale=360:-2", str(dst)],
+                           capture_output=True)
+        if r.returncode == 0 and dst.exists() and dst.stat().st_size:
+            return
+    raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
 
 
 def palette(images: list[Path], k: int = 5) -> list[str]:

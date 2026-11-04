@@ -96,17 +96,42 @@ def _info_lang(ref_ev: dict[str, Any]) -> str | None:
     return json.loads((FACTORY / info).read_text()).get("language")
 
 
-def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> dict[str, Any]:
+def _ref_video(ref: str) -> tuple[dict[str, Any], list[dict], Path, Path]:
+    """Событие рефа, его разборы, файл видео и папка разбора (своя у каждого видео)."""
     found = E.find(("reference.added", "analysis.done"), ref)
     ref_ev = next((e for e in found if e["type"] == "reference.added"), None)
     if not ref_ev:
         raise AnalyzeError(f"в Базе нет референса {ref} (сначала tools/factory fetch или импорт)")
-    if not force and any(e["type"] == "analysis.done" and e["data"]["kind"] == "moodboard" for e in found):
-        return {"ref": ref, "skipped": "разбор уже есть (--force — заново)"}
     video = FACTORY / ref_ev["data"]["path"]
     if not video.exists():
         raise AnalyzeError(f"нет файла {video}")
-    out = video.parent / "analysis" / video.stem
+    return ref_ev, found, video, video.parent / "analysis" / video.stem
+
+
+def read_ref(ref: str, *, force: bool = False) -> dict[str, Any]:
+    """Читалка (architecture/reader-v0.1.md): подписи, текст в кадре, лица, удары звука по времени → reading.json + Базу."""
+    from . import reading
+    _, found, video, out = _ref_video(ref)
+    if not force and any(e["type"] == "analysis.done" and e["data"]["kind"] == "reading" for e in found):
+        return {"ref": ref, "skipped": "чтение уже есть (--force — заново)"}
+    out.mkdir(parents=True, exist_ok=True)
+    cuts = [float(x) for x in (out / "cuts.txt").read_text().split()] if (out / "cuts.txt").exists() else []
+    try:
+        r = reading.read(video, cuts)
+    except reading.ReadError as e:
+        raise AnalyzeError(f"читалка: {e}") from e
+    (out / "reading.json").write_text(json.dumps(r, ensure_ascii=False))
+    make = _maker("script:factory analyze read")
+    ev = make("analysis.done", ref, {"kind": "reading", "data_path": rel(out / "reading.json"), "numbers": r["numbers"]}, "reading")
+    _replace_previous(ref, [ev], make)  # повтор исправляет прежнее чтение (supersedes)
+    written, _ = E.append_many([ev])
+    return {"ref": ref, "folder": rel(out), "numbers": r["numbers"], "events": [e["id"] for e in written]}
+
+
+def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> dict[str, Any]:
+    ref_ev, found, video, out = _ref_video(ref)
+    if not force and any(e["type"] == "analysis.done" and e["data"]["kind"] == "moodboard" for e in found):
+        return {"ref": ref, "skipped": "разбор уже есть (--force — заново)"}
     out.mkdir(parents=True, exist_ok=True)
     tag = slug(ref.split(":", 1)[1], 60)
     make = _maker("script:factory analyze ref")
@@ -137,7 +162,11 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
             _replace_previous(ref, [tev], make)
         tw, _ = E.append_many([tev])
         written += tw
-    return {"ref": ref, "folder": rel(out), "shots": mb["shots"], "avg_shot": mb.get("avg_shot"),
+    try:  # читалка после мудборда (ей нужны склейки); её сбой не теряет остальной разбор
+        reading_numbers = read_ref(ref, force=True)["numbers"]
+    except AnalyzeError as e:
+        reading_numbers = {"ошибка": str(e)}
+    return {"ref": ref, "folder": rel(out), "shots": mb["shots"], "avg_shot": mb.get("avg_shot"), "reading": reading_numbers,
             "camera": dict(Counter(c["class"] for c in camera)),
             "transcript": transcript or f"нет (язык: {lang or 'не известен'}; GigaAM — только русский)",
             "events": [e["id"] for e in written]}

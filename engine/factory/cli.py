@@ -271,6 +271,23 @@ def analyze_ref_cmd(ref: str, lang: str | None, force: bool, as_json: bool) -> N
     else:
         rep.say(f"{ref}: планов {res['shots']}, средний {res['avg_shot']} с, камера {res['camera']}")
         rep.say(f"расшифровка: {res['transcript']}; событий: {len(res['events'])}; разбор: {res['folder']}")
+        rep.say(f"читалка: {res.get('reading')}")
+    rep.done(0)
+
+
+@analyze.command("read", help="Читалка рефа: подписи, текст в кадре, лица, удары звука по времени → reading.json + База")
+@click.argument("ref")
+@click.option("--force", is_flag=True, help="прочитать заново: новое чтение исправляет прежнее")
+@json_opt
+def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
+    from . import analyze as A
+    rep = Report("analyze read", as_json)
+    try:
+        res = A.read_ref(ref, force=force)
+    except A.AnalyzeError as e:
+        rep.fail(f"чтение не удалось: {e}")
+    rep.data.update(res)
+    rep.say(f"{ref}: {res.get('skipped') or res['numbers']}")
     rep.done(0)
 
 
