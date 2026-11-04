@@ -184,5 +184,32 @@ def base_import(sources: tuple[str, ...], do_commit: bool, as_json: bool) -> Non
     rep.done(1 if bad else 0)
 
 
+@main.command("fetch", help="Скачать ролик по ссылке и разложить по дверям: референс → library/refs/<площадка>/<автор>/…")
+@click.argument("url")
+@click.option("--as", "as_", type=click.Choice(["ref", "source"]), default="ref", show_default=True)
+@click.option("--style", help="к какому стилю относится реф, например style:kak-nata")
+@click.option("--project", help="проект для исходника (--as source)")
+@click.option("--cookies-from", help="взять вход из браузера (safari/chrome) — нужно для Instagram")
+@click.option("--dry-run", is_flag=True, help="только показать, куда ляжет")
+@json_opt
+def fetch_cmd(url: str, as_: str, style: str | None, project: str | None, cookies_from: str | None, dry_run: bool,
+              as_json: bool) -> None:
+    from . import fetch as F
+    rep = Report("fetch", as_json)
+    try:
+        res = F.fetch(url, as_=as_, style=style, project=project, cookies_from=cookies_from, dry_run=dry_run)
+    except F.FetchError as e:
+        rep.data["warnings"].append(str(e))
+        rep.say(f"не скачалось: {e}")
+        rep.done(1)
+    rep.data.update(res)
+    if res.get("event"):
+        rep.data["events"].append(res["event"])
+        rep.data["outputs"].append(res["path"])
+    rep.say(f"{res['platform']} / {res['author']}: {res.get('title')} ({res.get('duration')} с)")
+    rep.say(res.get("skipped") or ("пробный запуск: " if dry_run else "скачано: ") + res["folder"])
+    rep.done(0)
+
+
 if __name__ == "__main__":
     main()
