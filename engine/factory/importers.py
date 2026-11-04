@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from . import events as E
-from .paths import FACTORY, KNOWLEDGE, LIBRARY, PROJECTS, STAGING_DIR
+from .paths import FACTORY, IMAGES_DIR, KNOWLEDGE, LIBRARY, PROJECTS, STAGING_DIR
 
 TZ = datetime.now().astimezone().tzinfo
 YEAR = 2026
@@ -293,12 +293,40 @@ def imp_media_analyses() -> list[dict]:
         rid = f"ref:unknown:unknown:{slug(mb.parent.name)}"
         out.append(ev("reference.added", rid, {"url": None, "platform": "unknown", "author": "unknown",
                                                "path": d.get("video", rel(mb.parent))}, mb, "ref", git_time(mb)))
-        out.append(ev("analysis.done", rid, {"kind": "moodboard", "data_path": rel(mb)}, mb, "moodboard", git_time(mb)))
+        out.append(ev("analysis.done", rid, {"kind": "moodboard", "data_path": rel(mb), "shots": d["shots"],
+                                             "avg_shot": d.get("avg_shot"), "palette": d.get("palette"),
+                                             "sheet": _image(mb.parent / "sheet.jpg", f"sheets/{slug(mb.parent.name)}.jpg"),
+                                             "palette_image": _image(mb.parent / "palette.png", f"palettes/{slug(mb.parent.name)}.png")},
+                      mb, "moodboard", git_time(mb)))
+        bounds = [0.0, *d["cuts"], d["duration"]]
+        for n in range(1, len(bounds)):
+            key = _image(mb.parent / "frames" / f"shot{n:03d}.jpg", f"keyframes/{slug(mb.parent.name)}/shot{n:03d}.jpg")
+            if key:
+                out.append(ev("shot.detected", f"shot:{rid}#{n}", {"from": bounds[n - 1], "to": bounds[n], "keyframe": key},
+                              mb, f"shot{n}", git_time(mb), refs=[rid]))
     for fj in sorted(PROJECTS.glob("*/footage/footage.json")):
         d = json.loads(fj.read_text())
-        out.append(ev("footage.analyzed", f"project:{fj.parent.parent.name}",
-                      {"path": d["src"], "clips": len(d["clips"]), "report": rel(fj.parent / "FOOTAGE.md")}, fj, "footage", git_time(fj)))
+        proj = fj.parent.parent.name
+        sheets = [x for sh in sorted(fj.parent.glob("sheet-*.jpg")) if (x := _image(sh, f"sheets/footage-{proj}/{sh.name}"))]
+        out.append(ev("footage.analyzed", f"project:{proj}",
+                      {"path": d["src"], "clips": len(d["clips"]), "report": rel(fj.parent / "FOOTAGE.md"), "sheets": sheets},
+                      fj, "footage", git_time(fj)))
     return out
+
+
+def _image(src: Path, dst_rel: str, max_side: int = 512) -> str | None:
+    """Скопировать картинку в base/images (длинная сторона ≤ max_side). Возвращает путь от base/ или None, если нет файла.
+    Уже скопированное не перезаписывается (база только пополняется)."""
+    if not src.exists():
+        return None
+    dst = IMAGES_DIR / dst_rel
+    if not dst.exists():
+        from PIL import Image
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im.thumbnail((max_side, max_side))
+            im.save(dst, quality=85) if dst.suffix.lower() in (".jpg", ".jpeg") else im.save(dst)
+    return f"images/{dst_rel}"
 
 
 def imp_credits() -> list[dict]:
