@@ -1,4 +1,5 @@
 // Каркас Студии: меню слева — только рабочие разделы (rules/studio-ui.md), внизу состояние очереди и что появится позже.
+import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { Help, Pencil } from "./ui/marks";
@@ -27,6 +28,26 @@ const LATER = [
   { to: "/editor", label: "Редактор" }, { to: "/conveyor", label: "Конвейер" },
   { to: "/voices", label: "Голоса" }, { to: "/rules", label: "Правила" },
 ];
+
+// Студия обновилась, а вкладка открыта давно: одностраничное приложение само не перезагружается — показываем плашку.
+function UpdateBar() {
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    const mine = [...document.scripts].map((s) => s.src.match(/assets\/(index-[\w-]+\.js)/)?.[1]).find(Boolean);
+    if (!mine) return;  // режим разработки (vite) — сборки нет
+    const check = () => fetch("/api/build").then((r) => r.json()).then((b) => setStale(!!b.build && b.build !== mine), () => {});
+    const t = setInterval(check, 30000);
+    window.addEventListener("focus", check);
+    return () => { clearInterval(t); window.removeEventListener("focus", check); };
+  }, []);
+  if (!stale) return null;
+  return (
+    <div className="update-bar" role="status">
+      Студия обновилась — обновите страницу, чтобы увидеть новое.
+      <button onClick={() => location.reload()}>Обновить</button>
+    </div>
+  );
+}
 
 function QueueMark() {
   const { data } = useLoad(api.jobs);
@@ -62,6 +83,7 @@ export default function App() {
         </div>
       </nav>
       <main className="main">
+        <UpdateBar />
         <PageGuard resetKey={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />

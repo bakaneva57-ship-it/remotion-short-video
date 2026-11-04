@@ -296,3 +296,8 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
   .nav-foot { margin-top: var(--s3); }
 }
 .about-line { display: block; max-width: 520px; }
+
+/* ---- плашка «Студия обновилась» ---- */
+.update-bar { position: sticky; top: 0; z-index: 20; display: flex; gap: var(--s3); align-items: center; justify-content: space-between;
+  margin: 0 0 var(--s3); padding: 8px 12px; background: var(--ink); color: var(--glow); border-radius: 6px; font-size: var(--t-small); }
+.update-bar button { padding: 2px 12px; }

@@ -107,6 +107,15 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     return {**v, "about": about, "status": status, "cover": cover}
 
 
+@app.get("/api/build")
+def build_id() -> dict[str, str]:
+    """Какая сборка интерфейса сейчас лежит в dist: открытая вкладка сравнивает со своей и предлагает обновиться."""
+    import re
+    html = (DIST / "index.html").read_text() if (DIST / "index.html").exists() else ""
+    m = re.search(r"/assets/(index-[\w-]+\.js)", html)
+    return {"build": m.group(1) if m else ""}
+
+
 @app.get("/api/desk")
 def desk() -> dict[str, Any]:
     """Стол: ролики в работе, что ждёт решения пользователя, что делает завод — без служебных подробностей."""
