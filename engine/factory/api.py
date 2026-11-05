@@ -105,7 +105,9 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
             subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
                            capture_output=True, timeout=30)
         cover = f"images/covers/{dst.name}" if dst.exists() else None
-    return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"])}
+    font = next((e["data"] for e in reversed(E.find("decision.recorded", v["id"])) if e["data"].get("kind") == "font"), None)
+    return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
+            "font": font["font"] if font else None}
 
 
 def _judges(video_id: str) -> dict[str, Any] | None:
@@ -117,7 +119,7 @@ def _judges(video_id: str) -> dict[str, Any] | None:
 def _questions(video_id: str) -> list[dict[str, Any]]:
     """Вопросы Claude по ролику и ответы пользователя (question.asked / question.answered)."""
     answers = {e["data"]["question"]: e for e in E.find("question.answered", video_id)}
-    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"],
+    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"], "at": q["data"].get("at"),
              "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
 
 
@@ -673,18 +675,62 @@ def media() -> dict[str, Any]:
     for it in cat:
         inserts.setdefault(it["category"], []).append(
             {**it, "url": f"/files/inserts/{Path(it['file']).relative_to('assets/library')}"})
-    # один шрифт лежит в нескольких форматах и копиях « 2» — показываем по одному, в лучшем формате
-    best: dict[str, Path] = {}
-    for f in sorted(FONTS.rglob("*"), key=lambda f: FONT_EXT.index(f.suffix.lower()) if f.suffix.lower() in FONT_EXT else 9):
-        if f.suffix.lower() in FONT_EXT:
-            best.setdefault(f.stem.removesuffix(" 2").lower(), f)
-    fonts = sorted(best.values(), key=lambda f: f.name.lower())
+    fonts = _our_font_files()
     refs = _rows("SELECT r.*, (SELECT count(*) FROM shots s WHERE s.ref = r.id) AS shots FROM refs r ORDER BY r.author")
     for r in refs:
         r["frames"] = _keyframes([r["id"]], 6)
     return {"inserts": [{"category": k, "items": v} for k, v in sorted(inserts.items())],
             "fonts": [{"name": f.stem.removesuffix(" 2"), "family": f"f{i}", "url": f"/files/fonts/{f.relative_to(FONTS)}"} for i, f in enumerate(fonts)],
             "refs": refs, "persona": sum(1 for _ in (LIBRARY / "persona").rglob("*") if _.is_file() and _.name != ".DS_Store")}
+
+
+def _our_font_files() -> list[Path]:
+    """Наши шрифты (library/fonts): один шрифт лежит в нескольких форматах и копиях « 2» — по одному, в лучшем формате."""
+    best: dict[str, Path] = {}
+    for f in sorted(FONTS.rglob("*"), key=lambda f: FONT_EXT.index(f.suffix.lower()) if f.suffix.lower() in FONT_EXT else 9):
+        if f.suffix.lower() in FONT_EXT:
+            best.setdefault(f.stem.removesuffix(" 2").lower(), f)
+    return sorted(best.values(), key=lambda f: f.name.lower())
+
+
+def _has_cyrillic(font: Path) -> bool:
+    try:
+        from PIL import ImageFont
+        f = ImageFont.truetype(str(font), 40)
+        return all(f.getmask(ch).getbbox() is not None for ch in "ЖЩЫЮя") and f.getmask("Ж").getbbox() != f.getmask("\uffff").getbbox()
+    except Exception:  # noqa: BLE001 — сломанный файл шрифта: не показываем как годный
+        return False
+
+
+# Google Fonts с кириллицей — кандидаты под жирные подписи (как SF/Inter у Тенфолда); утверждает пользователь (rules/README 5.11)
+GOOGLE_FONTS = ["Inter Tight", "Onest", "Golos Text", "Manrope", "Unbounded", "Montserrat", "Rubik", "Nunito Sans"]
+
+
+@app.get("/api/fonts")
+def fonts_for_pick() -> list[dict[str, Any]]:
+    """Шрифты для выбора к ролику: наши (с проверкой кириллицы) и кандидаты Google Fonts с кириллицей."""
+    ours = [{"name": f.stem.removesuffix(" 2"), "family": f"our{i}", "url": f"/files/fonts/{f.relative_to(FONTS)}", "source": "наш",
+             "cyrillic": _has_cyrillic(f)} for i, f in enumerate(_our_font_files()) if f.suffix.lower() in (".ttf", ".otf")]
+    google = [{"name": n, "family": n, "url": None, "source": "Google", "cyrillic": True} for n in GOOGLE_FONTS]
+    return [f for f in ours if f["cyrillic"]] + google
+
+
+class FontIn(BaseModel):
+    font: str
+    source: str = ""
+
+
+@app.post("/api/videos/{video_id:path}/font")
+def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
+    """Пользователь выбрал шрифт ролика → decision.recorded (kind font) в Базе + строка в паспорте; план ролика берёт его отсюда."""
+    _fresh()
+    if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
+        raise HTTPException(404, f"нет ролика {video_id}")
+    ev = E.emit("decision.recorded", video_id, {"topic": "шрифт ролика", "quote": f"шрифт: {body.font}", "kind": "font",
+                                                "font": body.font, "font_source": body.source}, actor="user", source="Студия: выбор шрифта")
+    _passport_note(video_id, f"шрифт ролика: {body.font} ({body.source})", "")
+    _fresh()
+    return {"event": ev["id"]}
 
 
 @app.get("/api/jobs")

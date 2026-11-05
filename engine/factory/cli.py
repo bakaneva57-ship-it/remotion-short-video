@@ -382,12 +382,14 @@ def _ref_numbers(ref_id: str) -> tuple[dict | None, dict | None]:
 @video_grp.command("ask", help="Вопрос Claude пользователю по ролику — появится под роликом в Студии, ответ придёт в Базу")
 @click.argument("video_id")
 @click.argument("text")
+@click.option("--at", type=float, help="секунда в ролике, о которой вопрос: в Студии будет кнопка «▶ N с» (перемотка и кусок)")
 @json_opt
-def video_ask_cmd(video_id: str, text: str, as_json: bool) -> None:
+def video_ask_cmd(video_id: str, text: str, at: float | None, as_json: bool) -> None:
     rep = Report("video ask", as_json)
     if not ev_mod.find("video.created", video_id):
         rep.fail(f"нет ролика {video_id}")
-    ev = ev_mod.emit("question.asked", video_id, {"text": text}, actor="claude", source="tools/factory video ask")
+    ev = ev_mod.emit("question.asked", video_id, {"text": text, **({"at": at} if at is not None else {})}, actor="claude",
+                     source="tools/factory video ask")
     rep.data["event"] = ev["id"]
     rep.say(f"вопрос записан: {text}")
     rep.done(0)

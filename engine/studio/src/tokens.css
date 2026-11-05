@@ -328,3 +328,13 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .questions ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .questions .row { display: flex; gap: 6px; margin-top: 3px; }
 .questions input { flex: 1 1 auto; min-width: 0; font: inherit; }
+.seek-btn { margin-left: 6px; }
+
+/* ---- выбор шрифта ролика ---- */
+.font-pick { border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 6px; }
+.font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.font-tile { position: relative; height: 96px; border: 2px solid transparent; border-radius: 8px; background: #3a4552 center/cover; color: white;
+  display: grid; place-items: center; padding: 6px; cursor: pointer; overflow: hidden; text-align: center; }
+.font-tile.on { border-color: var(--pencil); }
+.font-sample { font-size: 22px; line-height: 1.05; text-shadow: 0 2px 8px rgba(0,0,0,.5); letter-spacing: -0.02em; }
+.font-name { position: absolute; left: 6px; bottom: 4px; font-size: 10px; opacity: .85; }

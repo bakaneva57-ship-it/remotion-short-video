@@ -39,8 +39,8 @@ try {
     const [path, button] = spec.split(":");
     await call("Page.navigate", { url: BASE + path });
     await sleep(5000);
-    if (button) {
-      const js = `[...document.querySelectorAll('button')].find(b => b.textContent.trim().startsWith(${JSON.stringify(button)}))?.click()`;
+    for (const b of button ? button.split(">") : []) {  // цепочка кликов: «Мои ролики>Выбрать шрифт»
+      const js = `[...document.querySelectorAll('button')].find(x => x.textContent.trim().startsWith(${JSON.stringify(b)}))?.click()`;
       await call("Runtime.evaluate", { expression: js });
       await sleep(4000);
     }

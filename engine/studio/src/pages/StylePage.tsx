@@ -5,6 +5,7 @@ import { api, img, type Judges, type Question, SpendNeeded, type Comment, type S
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { StyleName } from "../ui/StyleName";
 import { ReadingLanes, readingSummary } from "../ui/Reading";
+import { FontPicker } from "../ui/FontPicker";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
 
@@ -194,7 +195,7 @@ function JudgesLine({ j }: { j: Judges }) {
 }
 
 // Вопросы Claude по ролику: отвечаете прямо здесь, ответ уходит в Базу и паспорт ролика.
-function Questions({ videoId, items }: { videoId: string; items: Question[] }) {
+function Questions({ videoId, items, seek }: { videoId: string; items: Question[]; seek: (at: number) => void }) {
   const [list, setList] = useState(items);
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [err, setErr] = useState("");
@@ -212,6 +213,8 @@ function Questions({ videoId, items }: { videoId: string; items: Question[] }) {
         {list.map((q) => (
           <li key={q.id}>
             <span>{q.text}</span>
+            {q.at != null && <button className="small-btn seek-btn" onClick={() => seek(q.at as number)} title="Перемотать к этому месту и проиграть кусок">
+              ▶ {String(q.at).replace(".", ",")} с</button>}
             {q.answer ? <div className="muted">Ваш ответ: {q.answer}</div> : (
               <div className="row">
                 <input value={draft[q.id] ?? ""} onChange={(e) => setDraft({ ...draft, [q.id]: e.target.value })}
@@ -241,6 +244,16 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
   const [err, setErr] = useState("");
   const player = useRef<HTMLVideoElement>(null);
   const src = full.data?.versions.find((x) => x.url)?.url;
+  // перемотка к месту вопроса: кусок с 1,5 с до до 2,5 с после, со звуком (вопрос «что ты говоришь на N с»)
+  const seek = (at: number) => {
+    const el = player.current;
+    if (!el) return;
+    const from = Math.max(0, at - 1.5);
+    el.currentTime = from;
+    el.play().catch(() => {});
+    const stop = () => { if (el.currentTime >= at + 2.5) { el.pause(); el.removeEventListener("timeupdate", stop); } };
+    el.addEventListener("timeupdate", stop);
+  };
   const send = () => {
     const t = player.current && player.current.currentTime > 0 ? fmt(player.current.currentTime) : "";
     api.comment(v.id, text, "note", t).then(() => {
@@ -258,7 +271,8 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
         <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
         {v.about && <p className="small about">«{v.about}…»</p>}
         {v.judges && <JudgesLine j={v.judges} />}
-        {(v.questions ?? []).length > 0 && <Questions videoId={v.id} items={v.questions ?? []} />}
+        <FontPicker videoId={v.id} current={v.font} cover={v.cover} phrase={(v.about || v.title).split(" ").slice(0, 3).join(" ").toLowerCase() || "как дома"} />
+        {(v.questions ?? []).length > 0 && <Questions videoId={v.id} items={v.questions ?? []} seek={seek} />}
         <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
         <ul className="comments">
           {list.map((c) => (
