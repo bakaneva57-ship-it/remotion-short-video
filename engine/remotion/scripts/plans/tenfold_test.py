@@ -12,7 +12,7 @@ VIDEO = "tenfold-test/IMG_9012-final.mp4"
 DURATION = 42.4
 
 # Ошибки распознавания → как сказано (индекс слова → текст; несколько слов делят время слова поровну).
-FIX = {54: "", 55: "", 4: "Пусана.", 20: "что всегда", 22: "Корее", 59: "Японии.", 63: "Китае.", 65: "во", 66: "многих азиатских мегаполисах.",
+FIX = {33: "", 54: "", 55: "", 76: "", 4: "Пусана.", 20: "что всегда", 22: "Корее", 59: "Японии.", 63: "Китае.", 65: "во", 66: "многих азиатских мегаполисах.",
        81: "Москву", 90: "так", 94: "", 99: "в глобале", 116: "Корею", 117: "точкой?"}
 DOUBT = {94: "«Пыла конечно, четыре часа» — первое слово не разобрать: в подписи пропущено, спросить пользователя"}
 # Слова-акценты (жёлтым, крупнее, отдельной строкой — как «how it / actually» у автора); ≈ 20 % фраз.
@@ -94,8 +94,8 @@ WINDOWS = [
 # Ник: справа на уровне глаз, на окнах — слева у плеча (как у автора, «переезжает»).
 NICK = [{"from": 0, "side": "right"}, {"from": 9.9, "side": "left"}, {"from": 18.7, "side": "right"}, {"from": 26.0, "side": "left"},
         {"from": 32.4, "side": "right"}]
-HOOK = {"text": "Пусан", "from": 0.0, "to": 2.6, "street_from": 35.42}  # карточка-видео улицы + посадочный «PUS» кодом (не селфи, не фото > 2 с)
-END = {"from": 42.45, "hold": 1.6, "account": "@DADARIA_AI"}  # после «но прикольно» (слово видно), под затемнением — живое видео
+HOOK = {"text": "Пусан", "from": 0.0, "to": 2.6, "cards": ["tenfold-test/card-street.jpg", "tenfold-test/card-street2.jpg"]}  # смена фото ≤ 2 с, без слоумо  # карточка-видео улицы + посадочный «PUS» кодом (не селфи, не фото > 2 с)
+END = {"from": 42.45, "hold": 2.5, "account": "@DADARIA_AI"}  # после «но прикольно» (слово видно), под затемнением — живое видео
 
 FACES = Path("public/tenfold-test/IMG_9012-faces.json")  # по секундам [cx, cy, размер] (scripts/tools/faces_xy.py)
 
@@ -110,10 +110,28 @@ def place(ph: list[dict]) -> None:
         p["y"] = round(min(0.80, max(0.705, chin + 0.06 + (0.05 if p["accent"] else 0))), 3)
 
 
+def snap_windows(ph: list[dict]) -> None:
+    """Окно открывается за 0,3 с до первого пункта (не пустая оболочка), соседнее окно тянется встык; окно уходит не посреди фразы
+    (иначе подпись, вставшая наверх под окно, остаётся на вывеске — Критик 5.11, 32,6 с)."""
+    for k, w in enumerate(WINDOWS):
+        first = (w.get("items") or w.get("rows") or [[None, None]])[0][1]
+        if first is not None and w["kind"] != "ticket":
+            new = round(first - 0.3, 2)
+            if k and abs(WINDOWS[k - 1]["to"] - w["from"]) < 0.05:
+                WINDOWS[k - 1]["to"] = new
+            w["from"] = new
+    for w in WINDOWS:
+        cut = next((p for p in ph if p["from"] < w["to"] < p["to"]), None)
+        nxt = next((x for x in WINDOWS if abs(x["from"] - w["to"]) < 0.05), None)
+        if cut and not nxt:
+            w["to"] = cut["from"]  # окно уходит ДО фразы: она встаёт на грудь, а не остаётся наверху на вывеске
+
+
 if __name__ == "__main__":
     ws = words()
     ph = phrases(ws)
     place(ph)
+    snap_windows(ph)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     plan = {"video": VIDEO, "duration": DURATION, "phrases": ph, "windows": WINDOWS, "nick": NICK, "hook": HOOK, "end": END,
             "doubts": list(DOUBT.values())}

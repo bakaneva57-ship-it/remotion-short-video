@@ -24,7 +24,7 @@ type Win = {
 };
 export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
-  hook: { text: string; from: number; to: number; street_from: number }; end: { from: number; hold: number; account: string };
+  hook: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
 };
 
 const sec = (f: number, fps: number) => f / fps;
@@ -48,7 +48,7 @@ const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade 
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily, opacity: fade,
       letterSpacing: "-0.045em", textAlign: "center",
-      textShadow: y < 0.4 ? "0 0 22px rgba(0,0,0,0.55), 0 3px 10px rgba(0,0,0,0.6)" : "0 3px 14px rgba(0,0,0,0.38)" }}>
+      textShadow: y < 0.4 ? "0 0 26px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.75)" : "0 3px 14px rgba(0,0,0,0.38)" }}>
       {white.length > 0 && <div style={{ ...line, fontWeight: 800 }}>{white.map((w, i) => <WordIn key={i} w={w} size={LINE} color={WHITE} />)}</div>}
       {yellow.length > 0 && <div style={{ ...line, fontWeight: 900, marginTop: white.length ? 4 : 0 }}>
         {yellow.map((w, i) => <WordIn key={i} w={w} size={ACCENT} color={YELLOW} />)}</div>}
@@ -110,12 +110,15 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
     );
   }
   if (w.kind === "versus") {
+    const show = w.items && frame >= (w.items[1][1] - 0.15) * fps;
     return (
-      <div style={{ padding: "6px 30px 16px" }}>
-        {(w.items ?? []).map(([label, at], i) => (
-          <Row key={i} at={at - 0.15}><Check at={at} ok={i > 0} /><span style={{ ...text, fontWeight: i > 0 ? 800 : 600 }}>{label}</span>
-            {i > 0 && w.photo && <Img src={staticFile(w.photo)} style={{ marginLeft: "auto", width: 150, height: 100, objectFit: "cover", borderRadius: 12 }} />}</Row>
-        ))}
+      <div style={{ padding: "6px 26px 16px", display: "grid", gridTemplateColumns: "1fr 330px", gap: 20, alignItems: "center" }}>
+        <div>
+          {(w.items ?? []).map(([label, at], i) => (
+            <Row key={i} at={at - 0.15}><Check at={at} ok={i > 0} /><span style={{ ...text, fontSize: 32, fontWeight: i > 0 ? 800 : 600 }}>{label}</span></Row>
+          ))}
+        </div>
+        {w.photo && <Img src={staticFile(w.photo)} style={{ width: 330, height: 220, objectFit: "cover", borderRadius: 16, opacity: show ? 1 : 0.0 }} />}
       </div>
     );
   }
@@ -191,17 +194,16 @@ const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp", easing: ease });
-  const card: React.CSSProperties = { position: "absolute", width: 230, height: 400, borderRadius: 22, overflow: "hidden", border: "6px solid white",
+  const card: React.CSSProperties = { position: "absolute", width: 260, height: 450, borderRadius: 22, overflow: "hidden", border: "6px solid white",
     boxShadow: "0 12px 30px rgba(0,0,0,0.4)" };
   return (
     <>
       <div style={{ position: "absolute", top: 110, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150,
         letterSpacing: "-0.05em", color: YELLOW, textShadow: "0 4px 18px rgba(0,0,0,0.4)" }}>{plan.hook.text}</div>
-      <div style={{ ...card, top: 380, left: 36, transform: `rotate(-8deg) scale(${p})` }}>
-        <OffthreadVideo src={staticFile(plan.video)} muted playbackRate={0.35} startFrom={Math.round(plan.hook.street_from * fps)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <div style={{ ...card, top: 380, left: 30, transform: `rotate(-8deg) scale(${p})` }}>
+        <Img src={staticFile(plan.hook.cards[frame < 1.3 * fps ? 0 : 1])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </div>
-      <div style={{ ...card, top: 420, right: 36, transform: `rotate(8deg) scale(${p})`, background: "#FAFAF8", fontFamily,
+      <div style={{ ...card, top: 420, right: 30, transform: `rotate(8deg) scale(${p})`, background: "#FAFAF8", fontFamily,
         display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 22 }}>
         <div style={{ fontSize: 22, fontWeight: 700, color: "#8A8A85" }}>посадочный</div>
         <div style={{ fontSize: 76, fontWeight: 900, color: "#1F1F1D", letterSpacing: "-0.04em" }}>✈<br />PUS</div>
