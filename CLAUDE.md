@@ -21,7 +21,7 @@
 | `engine/studio/` | **Студия** (интерфейс, React + Vite, вид «Лайтбокс»): `npm run build`, запуск `tools/factory studio` → http://127.0.0.1:8765 | работа с заводом мышкой |
 | `engine/factory/` | **команды завода `factory`** (Python, Click): База, позже весь конвейер. Запуск `tools/factory <группа> <команда>`. Список: `knowledge/architecture/cli-v1.md` | всегда |
 | `engine/video-engineer/` | Higgsfield Video Engineer (вне git, `git pull`): фильмы кодом, свой WebGPU-трассировщик; навык `code-based-films` | код-мульты (проба) |
-| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы), `watch_higgsfield.py` (сторож обновлений Higgsfield), `studio_shot.mjs` (снимки страниц Студии для самопроверки) | всегда |
+| `tools/` | инструменты завода: `check.py` (проверка дома), `moodboard.py` (мудборд рефа), `score.py` (партитура ролика), `stop_check.py` (хук конца ответа), `move_from_icloud.py` (перенос из iCloud без зависаний), `footage.py` (разбор исходников: метаданные, дубли, выходы, контактные листы), `watch_higgsfield.py` (сторож обновлений Higgsfield), `studio_shot.mjs` (снимки страниц Студии для самопроверки), `cutout.swift` (вырезка человека из фона встроенным зрением Mac → PNG/AVIF с прозрачностью) | всегда |
 | `.claude/` | навыки Remotion, агенты-сценаристы, `settings.json` (Stop-хук: не даёт закончить, если код/план изменён без записи в CHANGELOG/PASSPORT) | Claude Code |
 
 Вне дома: рендеры `~/Movies/Ролики` (ярлык `renders`), обмен с телефоном iCloud `Монтаж-обмен/входящие|готовые|для-телефона`,
