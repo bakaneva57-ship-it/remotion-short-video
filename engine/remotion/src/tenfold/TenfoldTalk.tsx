@@ -2,6 +2,7 @@
 // Спецификация (замеры читалки): knowledge/styles/tenfold.md. План: scripts/plans/tenfold_test.py → tenfold-test.json.
 import React from "react";
 import { loadFont } from "@remotion/google-fonts/InterTight";
+import { InsertView, type Insert } from "./inserts";
 import {
   AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
@@ -24,7 +25,8 @@ type Win = {
 };
 export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
-  hook: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
+  hook?: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
+  inserts?: Insert[]; top_y?: number;
 };
 
 const sec = (f: number, fps: number) => f / fps;
@@ -179,7 +181,7 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const { fps } = useVideoConfig();
   const t = sec(frame, fps);
   const cur = [...plan.nick].reverse().find((n) => t >= n.from) ?? plan.nick[0];
-  if (t >= plan.end.from || t < plan.hook.to) return null;  // на хуке справа и слева карточки — ник ждёт
+  if (t >= plan.end.from || t < (plan.hook?.to ?? 0)) return null;  // на хуке справа и слева карточки — ник ждёт
   const left = cur.side === "left";
   return (
     <div style={{ position: "absolute", top: 600, [left ? "left" : "right"]: 46, display: "flex", flexDirection: "column", alignItems: "center",
@@ -192,6 +194,7 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
 
 const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
+  if (!plan.hook) return null;
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp", easing: ease });
   const card: React.CSSProperties = { position: "absolute", width: 260, height: 450, borderRadius: 22, overflow: "hidden", border: "6px solid white",
@@ -241,21 +244,26 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const videoFrames = Math.floor(plan.duration * fps) - 1;
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
-  const winAtStart = phrase && plan.windows.some((w) => phrase.from >= w.from - 0.05 && phrase.from < w.to);
+  const ins = (plan.inserts ?? []).filter((i) => t >= i.from && t < i.to);
+  // низ кадра занят (окно или вставка, кроме цифры-хука наверху) в момент начала фразы → подпись над головой; место не меняется до конца фразы
+  const lowBusy = (at: number) => plan.windows.some((w) => at >= w.from - 0.05 && at < w.to)
+    || (plan.inserts ?? []).some((i) => i.kind !== "number" && at >= i.from - 0.05 && at < i.to);
+  const winAtStart = phrase && lowBusy(phrase.from);
   const fade = interpolate(t, [plan.end.from, plan.end.from + 0.3], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
-  const y = winAtStart ? 0.19 : (phrase?.y ?? 0.705);
+  const y = winAtStart ? (plan.top_y ?? 0.19) : (phrase?.y ?? 0.705);  // над головой — по лицу ролика (кепка, волосы)
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
       <Sequence from={videoFrames}><OffthreadVideo src={staticFile(plan.video)} muted startFrom={videoFrames - Math.round(plan.end.hold * fps)} /></Sequence>
-      {t < plan.hook.to && <Hook plan={plan} />}
+      {plan.hook && t < plan.hook.to && <Hook plan={plan} />}
+      {ins.map((i) => <InsertView key={`${i.kind}${i.from}`} ins={i} font={fontFamily} />)}
       {win && <MacWindow key={win.from} w={win} />}
       {t >= plan.end.from && <End plan={plan} />}
       {phrase && fade > 0 && <Caption key={phrase.from} p={phrase} y={y} fade={fade} />}
       <Nick plan={plan} />
-      {plan.windows.map((w) => (
-        <Sequence key={w.from} from={Math.round(w.from * fps)} durationInFrames={20}><Audio src={staticFile("assets/sfx/click.wav")} volume={0.22} /></Sequence>
+      {[...plan.windows.map((w) => w.from), ...(plan.inserts ?? []).map((i) => i.from)].map((f) => (
+        <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={20}><Audio src={staticFile("assets/sfx/click.wav")} volume={0.2} /></Sequence>
       ))}
       {plan.windows.flatMap((w) => [...(w.items ?? []).map(([, a]) => a), ...(w.verdict_at ? [w.verdict_at] : [])]).map((a) => (
         <Sequence key={`c${a}`} from={Math.round(a * fps)} durationInFrames={15}><Audio src={staticFile("assets/sfx/glass-pop.mp3")} volume={0.14} /></Sequence>
