@@ -105,7 +105,20 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
             subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
                            capture_output=True, timeout=30)
         cover = f"images/covers/{dst.name}" if dst.exists() else None
-    return {**v, "about": about, "status": status, "cover": cover}
+    return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"])}
+
+
+def _judges(video_id: str) -> dict[str, Any] | None:
+    """Последняя оценка судей (critic-v0.1): Проверяющий (код), Критик-вкус (агент), итог и вердикт, провалы словами."""
+    ev = next((e for e in reversed(E.find("analysis.done", video_id)) if e["data"].get("kind") == "critic"), None)
+    return {k: ev["data"].get(k) for k in ("version", "checker", "taste", "total", "verdict", "rounds", "notes")} if ev else None
+
+
+def _questions(video_id: str) -> list[dict[str, Any]]:
+    """Вопросы Claude по ролику и ответы пользователя (question.asked / question.answered)."""
+    answers = {e["data"]["question"]: e for e in E.find("question.answered", video_id)}
+    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"],
+             "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
 
 
 @app.get("/api/build")
@@ -181,7 +194,10 @@ def _style_videos(st: dict[str, Any]) -> list[dict[str, Any]]:
     keys = {n.split(" (")[0].lower() for n in _names(st)}
     projects = set(st["params"].get("projects", [])) | {
         p["id"] for p in _rows("SELECT id, style FROM projects") if any(k in _plain(p["style"]).lower() for k in keys)}
-    return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC") if v["project"] in projects]
+    # ролик со своим стилем (video.created data.style) — только у этого стиля, даже если проект «как Ната»
+    own = {e["subject"]: e["data"]["style"] for e in E.find("video.created") if e["data"].get("style")}
+    return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC")
+            if own.get(v["id"]) == st["id"] or (v["id"] not in own and v["project"] in projects)]
 
 
 def _engine_card(e: dict[str, Any], styles: list[dict[str, Any]]) -> dict[str, Any]:
@@ -611,6 +627,26 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
     data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": body.timecode.strip()} if body.timecode.strip() else {})}
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
     _passport_note(video_id, data["quote"], body.timecode.strip())
+    _fresh()
+    return {"event": ev["id"]}
+
+
+class AnswerIn(BaseModel):
+    question: str
+    text: str
+
+
+@app.post("/api/videos/{video_id:path}/answers")
+def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
+    """Ответ пользователя на вопрос Claude по ролику → question.answered в Базе + строка в паспорте ролика."""
+    _fresh()
+    if not any(q["id"] == body.question for q in E.find("question.asked", video_id)):
+        raise HTTPException(404, "нет такого вопроса")
+    if not body.text.strip():
+        raise HTTPException(400, "нужен текст ответа")
+    ev = E.emit("question.answered", video_id, {"question": body.question, "text": body.text.strip()}, actor="user",
+                source="Студия: ответ на вопрос Claude")
+    _passport_note(video_id, f"ответ на вопрос Claude: {body.text.strip()}", "")
     _fresh()
     return {"event": ev["id"]}
 

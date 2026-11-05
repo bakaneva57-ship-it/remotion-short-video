@@ -1,7 +1,7 @@
 // Этаж 3 — стиль: шапка (+ «Добавить рефы по ссылкам») и вкладки Обзор, Рефы, Паттерны, Правила, Мои ролики.
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, img, SpendNeeded, type Comment, type StyleFull } from "../api";
+import { api, img, type Judges, type Question, SpendNeeded, type Comment, type StyleFull } from "../api";
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { StyleName } from "../ui/StyleName";
 import { ReadingLanes, readingSummary } from "../ui/Reading";
@@ -180,6 +180,53 @@ function Rules({ d }: { d: StyleFull }) {
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+// Судьи (critic-v0.1): Проверяющий (код) + Критик-вкус (агент) → итог; порог 85.
+function JudgesLine({ j }: { j: Judges }) {
+  const ok = j.total !== null && j.total >= 85;
+  return (
+    <div className="judges small">
+      <span className={ok ? "status-ok" : "status-fail"}>Судьи: {j.total ?? "—"}/100</span>
+      <span className="muted"> (Проверяющий {j.checker ?? "—"}, Критик {j.taste ?? "—"}; {j.version}, кругов {j.rounds}) → {j.verdict}</span>
+      <Help k="video.judges" />
+      {j.notes && <div className="muted">Осталось: {j.notes}</div>}
+    </div>
+  );
+}
+
+// Вопросы Claude по ролику: отвечаете прямо здесь, ответ уходит в Базу и паспорт ролика.
+function Questions({ videoId, items }: { videoId: string; items: Question[] }) {
+  const [list, setList] = useState(items);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [err, setErr] = useState("");
+  const send = (q: Question) => {
+    const text = (draft[q.id] ?? "").trim();
+    if (!text) return;
+    api.answer(videoId, q.id, text).then(() => { setList(list.map((x) => (x.id === q.id ? { ...x, answer: text } : x))); setErr(""); },
+      (e: Error) => setErr(e.message));
+  };
+  const open = list.filter((q) => !q.answer).length;
+  return (
+    <div className="questions">
+      <div className="title-row"><span className="small"><strong>Вопросы Claude</strong> {open > 0 && <span className="pencil-text">ждут ответа: {open}</span>}</span><Help k="video.questions" /></div>
+      <ol className="small">
+        {list.map((q) => (
+          <li key={q.id}>
+            <span>{q.text}</span>
+            {q.answer ? <div className="muted">Ваш ответ: {q.answer}</div> : (
+              <div className="row">
+                <input value={draft[q.id] ?? ""} onChange={(e) => setDraft({ ...draft, [q.id]: e.target.value })}
+                  onKeyDown={(e) => e.key === "Enter" && send(q)} placeholder="Ваш ответ" aria-label={`Ответ: ${q.text}`} />
+                <button className="small-btn" onClick={() => send(q)} disabled={!(draft[q.id] ?? "").trim()}>Отправить</button>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      {err && <span className="small status-fail">{err}</span>}
+    </div>
+  );
+}
+
 // Вид комментария: «•» — ждёт разбора Claude (пользователь пишет одним предложением, Claude раскладывает на «+» и «−»).
 const KIND: Record<string, { cls: string; mark: string; label: string }> = {
   like: { cls: "good", mark: "+", label: "хорошо" }, fix: { cls: "fix", mark: "−", label: "исправить" },
@@ -210,6 +257,8 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
       <div className="video-body">
         <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
         {v.about && <p className="small about">«{v.about}…»</p>}
+        {v.judges && <JudgesLine j={v.judges} />}
+        {(v.questions ?? []).length > 0 && <Questions videoId={v.id} items={v.questions ?? []} />}
         <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
         <ul className="comments">
           {list.map((c) => (

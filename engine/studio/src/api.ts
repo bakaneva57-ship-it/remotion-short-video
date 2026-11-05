@@ -40,7 +40,10 @@ export type Font = { name: string; family: string; url: string };
 export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
-  changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null };
+  changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
+  judges?: Judges | null; questions?: Question[] };
+export type Judges = { version: string; checker: number | null; taste: number | null; total: number | null; verdict: string; rounds: number; notes: string };
+export type Question = { id: string; text: string; time: string; answer: string | null };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
@@ -93,6 +96,8 @@ export const api = {
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
+  answer: (id: string, question: string, text: string) =>
+    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text }),
   comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
 };

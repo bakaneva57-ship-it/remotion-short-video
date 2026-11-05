@@ -321,3 +321,10 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .lane .tick { position: absolute; top: 1px; bottom: 1px; width: 1px; background: var(--muted); }
 .lane .tick.cut { background: var(--ink); width: 2px; }
 .lane-note { margin: 2px 0 0; }
+
+/* ---- судьи и вопросы Claude на карточке ролика ---- */
+.judges { display: grid; gap: 2px; }
+.questions { border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 4px; }
+.questions ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.questions .row { display: flex; gap: 6px; margin-top: 3px; }
+.questions input { flex: 1 1 auto; min-width: 0; font: inherit; }

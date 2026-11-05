@@ -299,29 +299,97 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
 @json_opt
 def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, as_json: bool) -> None:
     from pathlib import Path as _P
-    from . import critic as C, layers as LY
-    from .paths import FACTORY
+    from . import critic as C
     rep = Report("critic", as_json)
-    style_numbers = style_layers = None
-    if ref_id:
-        ev = next((e for e in ev_mod.find("analysis.done", ref_id) if e["data"]["kind"] == "reading"), None)
-        if not ev:
-            rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
-        rd = json.loads((FACTORY / ev["data"]["data_path"]).read_text())
-        style_numbers = rd["numbers"]
-        lay_file = (FACTORY / ev["data"]["data_path"]).with_name("layers.json")
-        if lay_file.exists():
-            style_layers = json.loads(lay_file.read_text())["summary"]
-        else:
-            ref_video = next(e for e in ev_mod.find("reference.added", ref_id))["data"]["path"]
-            caps = LY.captions(FACTORY / ref_video, rd)
-            style_layers = LY.summary(caps, LY.windows(rd))
-            lay_file.write_text(json.dumps({"summary": style_layers, "captions": caps}, ensure_ascii=False))
+    style_numbers, style_layers = _ref_numbers(ref_id) if ref_id else (None, None)
+    if ref_id and style_numbers is None:
+        rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
     res = C.check(_P(video), style_numbers, style_layers, account, draft)
     out = _P(video).parent / "critic" / f"{_P(video).stem}.json"
     C.save(res, out)
     rep.data.update({"score": res["score"], "verdict": res["verdict"], "file": str(out)})
     rep.say(C.report(res))
+    rep.done(0)
+
+
+@main.group("video", help="Ролики в Студии: черновик → База + судьи (draft), вопрос Claude пользователю (ask)")
+def video_grp() -> None:
+    pass
+
+
+@video_grp.command("draft", help="Черновик в Студию: ролик и версия в Базу, Проверяющий, оценка судей → «Мои ролики» стиля")
+@click.argument("file", type=click.Path(exists=True, dir_okay=False))
+@click.option("--video", "video_id", required=True, help="video:<проект>/<ролик>, как папка projects/<проект>/videos/<ролик>")
+@click.option("--title", help="название (для нового ролика)")
+@click.option("--style", "style_id", help="style:… — ролик покажется в «Моих роликах» этого стиля")
+@click.option("--version", required=True, help="подпись версии, например «черновик 7»")
+@click.option("--ref", "ref_id", help="реф стиля для сверки Проверяющим")
+@click.option("--taste", type=int, help="балл Критика-вкус (агент critic), если уже есть")
+@click.option("--rounds", type=int, default=1, show_default=True, help="сколько кругов судей прошло")
+@click.option("--notes", default="", help="что осталось / главное из отчёта Критика, одной строкой")
+@click.option("--no-check", is_flag=True, help="не запускать Проверяющего (балл возьмётся последний)")
+@json_opt
+def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str | None, version: str, ref_id: str | None,
+                    taste: int | None, rounds: int, notes: str, no_check: bool, as_json: bool) -> None:
+    from pathlib import Path as _P
+    rep = Report("video draft", as_json)
+    path = str(_P(file).resolve())
+    if not ev_mod.find("video.created", video_id):
+        if not title:
+            rep.fail("новый ролик: нужен --title")
+        project = "project:" + video_id.removeprefix("video:").split("/")[0]
+        ev_mod.emit("video.created", video_id, {"title": title, "project": project, **({"style": style_id} if style_id else {})},
+                    actor="claude", source="tools/factory video draft")
+    ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": "", "note": notes},
+                actor="claude", source="tools/factory video draft")
+    checker = None
+    if not no_check:
+        from . import critic as C
+        res = C.check(_P(path), *(_ref_numbers(ref_id) if ref_id else (None, None)), draft=True)
+        C.save(res, _P(path).parent / "critic" / f"{_P(path).stem}.json")
+        checker = res["score"]
+        rep.say(C.report(res))
+    else:
+        last = next((e for e in reversed(ev_mod.find("analysis.done", video_id)) if e["data"].get("kind") == "critic"), None)
+        checker = last["data"].get("checker") if last else None
+    total = round(0.6 * checker + 0.4 * taste, 1) if checker is not None and taste is not None else None
+    verdict = ("пользователю" if total >= 85 else "на правки") if total is not None else "ждёт Критика-вкус"
+    if rounds >= 3 and total is not None and total < 85:
+        verdict = "пользователю после 3 кругов (порог не взят)"
+    ev_mod.emit("analysis.done", video_id, {"kind": "critic", "version": version, "checker": checker, "taste": taste, "total": total,
+                                           "verdict": verdict, "rounds": rounds, "notes": notes}, actor="claude", source="tools/factory video draft")
+    rep.data.update({"video": video_id, "checker": checker, "taste": taste, "total": total, "verdict": verdict})
+    rep.say(f"{video_id} {version}: Проверяющий {checker}, Критик {taste}, итог {total} → {verdict}. В Студии: стиль → «Мои ролики».")
+    rep.done(0)
+
+
+def _ref_numbers(ref_id: str) -> tuple[dict | None, dict | None]:
+    """Цифры читалки и слоёв рефа для сверки (кэш слоёв — layers.json рядом с reading.json)."""
+    from . import layers as LY
+    from .paths import FACTORY
+    ev = next((e for e in ev_mod.find("analysis.done", ref_id) if e["data"]["kind"] == "reading"), None)
+    if not ev:
+        return None, None
+    rd = json.loads((FACTORY / ev["data"]["data_path"]).read_text())
+    lay = (FACTORY / ev["data"]["data_path"]).with_name("layers.json")
+    if not lay.exists():
+        ref_video = next(e for e in ev_mod.find("reference.added", ref_id))["data"]["path"]
+        caps = LY.captions(FACTORY / ref_video, rd)
+        lay.write_text(json.dumps({"summary": LY.summary(caps, LY.windows(rd)), "captions": caps}, ensure_ascii=False))
+    return rd["numbers"], json.loads(lay.read_text())["summary"]
+
+
+@video_grp.command("ask", help="Вопрос Claude пользователю по ролику — появится под роликом в Студии, ответ придёт в Базу")
+@click.argument("video_id")
+@click.argument("text")
+@json_opt
+def video_ask_cmd(video_id: str, text: str, as_json: bool) -> None:
+    rep = Report("video ask", as_json)
+    if not ev_mod.find("video.created", video_id):
+        rep.fail(f"нет ролика {video_id}")
+    ev = ev_mod.emit("question.asked", video_id, {"text": text}, actor="claude", source="tools/factory video ask")
+    rep.data["event"] = ev["id"]
+    rep.say(f"вопрос записан: {text}")
     rep.done(0)
 
 
