@@ -77,6 +77,13 @@ def _panel_width_px(video: Path, t: float, box: list[float]) -> float:
     return max(best * 1080 / w, box[2] * 1080)
 
 
+def _freezes(video: Path, min_s: float = 0.8) -> list[float]:
+    """Стоп-кадры длиннее min_s (ffmpeg freezedetect): «ничего не зависает» (правило 28.10; Критик 5.11 нашёл стоп-кадр в финале)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vf", f"freezedetect=n=0.003:d={min_s}", "-map", "0:v", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return [round(float(m), 2) for m in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
+
+
 def _lufs(video: Path) -> float | None:
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
@@ -110,6 +117,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     add("in_frame", "Подпись целиком в кадре (поля 4 %)", 6, off, f"у края: {len(off)}", len(caps))
     on_win = [c["from"] for w in wins for c in caps if c["from"] < w["to"] and c["to"] > w["from"] and _overlap(c["box"], w["box"]) > 0.3]
     add("text_on_window", "Подпись не стоит на окне/плашке", 8, on_win, f"подписей на окне: {len(on_win)}", len(caps))
+    clash = sorted({round(max(a["from"], b["from"]), 2) for i, a in enumerate(caps) for b in caps[i + 1:]
+                    if min(a["to"], b["to"]) - max(a["from"], b["from"]) > 0.3 and a["s"] != b["s"]  # смена фраз на месте — не наложение and _overlap(a["box"], b["box"]) > 0.05
+                    and abs(a["box"][1] - b["box"][1]) < max(a["box"][3], b["box"][3]) * 1.2})
+    add("text_on_text", "Текст не стоит на тексте (заголовок, подпись, надпись в кадре)", 8, clash, f"наложений: {len(clash)}", len(caps))
+    frz = _freezes(video)
+    add("freeze", "Ничего не зависает (стоп-кадр > 0,8 с)", 8, frz, f"стоп-кадров: {len(frz)}")
     small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
     add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
     pauses = _pauses(video)

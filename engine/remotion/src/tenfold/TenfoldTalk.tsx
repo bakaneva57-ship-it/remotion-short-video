@@ -3,7 +3,7 @@
 import React from "react";
 import { loadFont } from "@remotion/google-fonts/InterTight";
 import {
-  AbsoluteFill, Audio, Easing, Freeze, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig,
+  AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "800", "900"], subsets: ["latin", "cyrillic"] });
@@ -19,7 +19,7 @@ const WIN_IN = 7;         // окно проявляется за 7 кадров
 type Word = { text: string; t: number; accent: boolean };
 type Phrase = { from: number; to: number; accent: boolean; words: Word[]; y?: number };
 type Win = {
-  kind: "ticket" | "checklist" | "compare" | "timer" | "note"; from: number; to: number; title: string;
+  kind: "ticket" | "checklist" | "compare" | "timer" | "note" | "versus"; from: number; to: number; title: string;
   items?: [string, number][]; rows?: [string, number][]; verdict_at?: number; winner?: string; value?: string;
 };
 export type TenfoldPlan = {
@@ -47,7 +47,8 @@ const Caption: React.FC<{ p: Phrase; y: number }> = ({ p, y }) => {
   const line: React.CSSProperties = { display: "flex", justifyContent: "center", flexWrap: "wrap", lineHeight: 1.0 };
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily,
-      letterSpacing: "-0.045em", textShadow: "0 3px 14px rgba(0,0,0,0.38)", textAlign: "center" }}>
+      letterSpacing: "-0.045em", textAlign: "center",
+      textShadow: y < 0.4 ? "0 0 22px rgba(0,0,0,0.55), 0 3px 10px rgba(0,0,0,0.6)" : "0 3px 14px rgba(0,0,0,0.38)" }}>
       {white.length > 0 && <div style={{ ...line, fontWeight: 800 }}>{white.map((w, i) => <WordIn key={i} w={w} size={LINE} color={WHITE} />)}</div>}
       {yellow.length > 0 && <div style={{ ...line, fontWeight: 900, marginTop: white.length ? 4 : 0 }}>
         {yellow.map((w, i) => <WordIn key={i} w={w} size={ACCENT} color={YELLOW} />)}</div>}
@@ -56,14 +57,14 @@ const Caption: React.FC<{ p: Phrase; y: number }> = ({ p, y }) => {
 };
 
 // ---------- окна в стиле macOS ----------
-const Check: React.FC<{ at: number; ok?: boolean }> = ({ at, ok = true }) => {
+const Check: React.FC<{ at: number; ok?: boolean; ask?: boolean }> = ({ at, ok = true, ask }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [at * fps, at * fps + 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   return (
     <span style={{ width: 40, height: 40, borderRadius: 20, display: "inline-flex", alignItems: "center", justifyContent: "center",
-      background: p > 0 ? (ok ? "#2FB463" : "#E5484D") : "transparent", border: p > 0 ? "none" : "3px solid #D3D3CF",
-      color: "white", fontSize: 26, fontWeight: 800, transform: `scale(${0.6 + 0.4 * p})`, flex: "none" }}>{p > 0 ? (ok ? "✓" : "✕") : ""}</span>
+      background: p > 0 ? (ask ? "#F2A93B" : ok ? "#2FB463" : "#E5484D") : "transparent", border: p > 0 ? "none" : "3px solid #C9C9C4",
+      color: "white", fontSize: 26, fontWeight: 800, transform: `scale(${0.6 + 0.4 * p})`, flex: "none" }}>{p > 0 ? (ask ? "?" : ok ? "✓" : "✕") : ""}</span>
   );
 };
 
@@ -71,6 +72,7 @@ const Row: React.FC<{ children: React.ReactNode; at?: number }> = ({ children, a
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = at === undefined ? 1 : interpolate(frame, [at * fps - 2, at * fps + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (at !== undefined && frame < at * fps - 2) return null;  // пункт «печатается» в момент слова, до этого места не занимает
   return <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "14px 4px", borderTop: "1px solid #ECECE8", opacity: p,
     transform: `translateY(${(1 - p) * 10}px)` }}>{children}</div>;
 };
@@ -83,13 +85,12 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
     return (
       <div style={{ padding: "22px 30px 28px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div><div style={{ fontSize: 26, color: "#8A8A85", fontWeight: 600 }}>Аэропорт Кимхэ</div><div style={{ ...text, fontSize: 46 }}>PUS</div></div>
+          <div style={{ ...text, fontSize: 44 }}>Аэропорт</div>
           <div style={{ fontSize: 40, color: "#8A8A85" }}>🚌 ⟶</div>
-          <div style={{ textAlign: "right" }}><div style={{ fontSize: 26, color: "#8A8A85", fontWeight: 600 }}>Пусан, центр</div><div style={{ ...text, fontSize: 46 }}>BUSAN</div></div>
+          <div style={{ ...text, fontSize: 44 }}>моё место</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 20, alignItems: "center" }}>
-          <span style={{ fontSize: 30, color: "#5B5B57", fontWeight: 600 }}>1 билет · 4 500 ₩</span>
-          <span style={{ background: "#E9F7EE", color: "#1C8C4A", fontSize: 28, fontWeight: 800, padding: "8px 18px", borderRadius: 14 }}>✓ Оплачено</span>
+        <div style={{ marginTop: 18 }}>
+          <span style={{ background: "#E9F7EE", color: "#1C8C4A", fontSize: 30, fontWeight: 800, padding: "8px 18px", borderRadius: 14 }}>✓ Билет куплен</span>
         </div>
       </div>
     );
@@ -98,21 +99,31 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
     return (
       <div style={{ padding: "6px 30px 16px" }}>
         {(w.items ?? []).map(([label, at], i) => (
-          <Row key={i} at={w.kind === "note" ? at - 0.3 : w.from + 0.15}><Check at={at} /><span style={text}>{label}</span></Row>
+          <Row key={i} at={at - 0.15}><Check at={at} ask={w.kind === "note"} /><span style={text}>{label}</span></Row>
+        ))}
+      </div>
+    );
+  }
+  if (w.kind === "versus") {
+    return (
+      <div style={{ padding: "6px 30px 16px" }}>
+        {(w.items ?? []).map(([label, at], i) => (
+          <Row key={i} at={at - 0.15}><Check at={at} ok={i > 0} /><span style={{ ...text, fontWeight: i > 0 ? 800 : 600 }}>{label}</span></Row>
         ))}
       </div>
     );
   }
   if (w.kind === "compare") {
     const v = w.verdict_at ?? w.to;
+    const after = frame >= v * fps;
     return (
       <div style={{ padding: "6px 30px 16px" }}>
         {(w.rows ?? []).map(([label, at], i) => (
           <Row key={i} at={at}><Check at={v} ok={false} /><span style={text}>{label}</span>
-            <span style={{ marginLeft: "auto", fontSize: 26, color: "#9A9A95", fontWeight: 600, opacity: frame >= v * fps ? 1 : 0 }}>не так</span></Row>
+            <span style={{ marginLeft: "auto", fontSize: 30, color: "#E5484D", fontWeight: 800, opacity: after ? 1 : 0 }}>не так</span></Row>
         ))}
-        <Row at={v + 0.2}><Check at={v + 0.25} /><span style={{ ...text, fontWeight: 800 }}>{w.winner}</span>
-          <span style={{ marginLeft: "auto", fontSize: 26, color: "#1C8C4A", fontWeight: 800 }}>как дома</span></Row>
+        <Row at={v}><Check at={v + 0.05} /><span style={{ ...text, fontSize: 44, fontWeight: 900 }}>{w.winner}</span>
+          <span style={{ marginLeft: "auto", fontSize: 34, color: "#1C8C4A", fontWeight: 900 }}>как дома</span></Row>
       </div>
     );
   }
@@ -195,7 +206,7 @@ const End: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const glyph = interpolate(frame, [f0 + 6, f0 + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   const color = interpolate(frame, [f0 + 22, f0 + 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ background: `rgba(0,0,0,${dark})`, alignItems: "center", justifyContent: "center", fontFamily }}>
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${dark})`, alignItems: "center", justifyContent: "flex-start", paddingTop: 1120, fontFamily }}>
       <div style={{ opacity: glyph, transform: `scale(${0.85 + 0.15 * glyph})`, position: "relative", width: 150, height: 150 }}>
         <div style={{ position: "absolute", opacity: 1 - color }}><InstaGlyph size={150} /></div>
         <div style={{ position: "absolute", opacity: color }}><InstaGlyph size={150} gradient /></div>
@@ -214,18 +225,18 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const t = sec(frame, fps);
   const videoFrames = Math.floor(plan.duration * fps) - 1;
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
-  const phrase = plan.phrases.find((p) => t >= p.from && t < p.to && t < plan.end.from + 0.2);
+  const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
   const y = win ? 0.16 : (phrase?.y ?? 0.705);
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
-      <Sequence from={videoFrames}><Freeze frame={videoFrames}><OffthreadVideo src={staticFile(plan.video)} muted /></Freeze></Sequence>
+      <Sequence from={videoFrames}><OffthreadVideo src={staticFile(plan.video)} muted startFrom={videoFrames - Math.round(plan.end.hold * fps)} /></Sequence>
       {t < plan.hook.to && <Hook plan={plan} />}
       {win && <MacWindow key={win.from} w={win} />}
+      {t >= plan.end.from && <End plan={plan} />}
       {phrase && <Caption key={phrase.from} p={phrase} y={y} />}
       <Nick plan={plan} />
-      {t >= plan.end.from && <End plan={plan} />}
       {plan.windows.map((w) => (
         <Sequence key={w.from} from={Math.round(w.from * fps)} durationInFrames={20}><Audio src={staticFile("assets/sfx/click.wav")} volume={0.22} /></Sequence>
       ))}

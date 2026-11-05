@@ -20,6 +20,13 @@ ACCENT = {3, 4, 31, 32, 36, 38, 81, 73, 74, 75, 83, 84, 89, 96, 97, 110, 111, 11
 NO_SPLIT_AFTER = {"в", "на", "до", "у", "с", "и", "я", "что", "не", "ни", "по", "как", "во", "это", "мой", "так", "куча", "очень"}
 
 
+NAMES = ("Пусан", "Коре", "Япони", "Кита", "Москв", "Азиат")  # имена с заглавной, остальное строчными (стиль §2)
+
+
+def lower(s: str) -> str:
+    return s if s.startswith(NAMES) else s[:1].lower() + s[1:]
+
+
 def words() -> list[dict]:
     raw = json.loads(WORDS.read_text())
     out = []
@@ -52,33 +59,43 @@ def phrases(ws: list[dict]) -> list[dict]:
         if stop:
             out.append(cur)
             cur = []
+    merged: list[list[dict]] = []  # фраза короче 0,35 с не успевает собраться из размытия — склеиваем с соседней (Критик 5.11)
+    for p in out:
+        if merged and (p[-1]["end"] - p[0]["t"] < 0.35 or merged[-1][-1]["end"] - merged[-1][0]["t"] < 0.35) \
+                and len(merged[-1]) + len(p) <= 4 and not (merged[-1][-1]["i"] in ACCENT) != (p[0]["i"] in ACCENT):
+            merged[-1] = merged[-1] + p
+        else:
+            merged.append(p)
+    out = merged
     res = []
     for n, p in enumerate(out):
         start = p[0]["t"]
         nxt_start = out[n + 1][0]["t"] if n + 1 < len(out) else DURATION
         end = min(nxt_start, p[-1]["end"] + 0.5)  # уход — мгновенно: до следующей фразы или через 0,5 с после последнего слова
         res.append({"from": round(start, 3), "to": round(end, 3), "accent": any(w["i"] in ACCENT for w in p),
-                    "words": [{"text": w["text"].rstrip(",") if w is p[-1] else w["text"], "t": w["t"], "accent": w["i"] in ACCENT}
+                    "words": [{"text": lower(w["text"].rstrip(",") if w is p[-1] else w["text"]), "t": w["t"], "accent": w["i"] in ACCENT}
                               for w in p]})
     return res
 
 
 # Окна по смыслу речи (секунды итоговой нарезки). Внизу, у груди: лицо вверху (вариант автора «когда сверху нельзя»).
 WINDOWS = [
-    {"kind": "ticket", "from": 1.5, "to": 4.4, "title": "Автобус · Кимхэ"},
+    {"kind": "ticket", "from": 2.65, "to": 6.7, "title": "Автобус"},  # после хука (заголовок до 2,6) и ≥ 4 с; без выдуманных цен
     {"kind": "checklist", "from": 9.9, "to": 18.6, "title": "Корея",
      "items": [["понятно", 10.72], ["просто", 11.48], ["эстетично", 12.2], ["удобно", 13.24], ["ни с кем не нужно общаться", 15.6]]},
     {"kind": "compare", "from": 18.7, "to": 25.95, "title": "Где так же удобно?",
      "rows": [["Япония", 19.52], ["Китай", 20.42], ["Азиатские мегаполисы", 21.42]], "verdict_at": 25.42, "winner": "Корея"},
-    {"kind": "timer", "from": 32.45, "to": 35.3, "title": "В пути", "value": "4 ч 00 мин"},
-    {"kind": "note", "from": 38.5, "to": 41.55, "title": "Заметки",
-     "items": [["Сделать Корею точкой?", 38.86], ["Узнать про визы", 41.0]]},
+    {"kind": "versus", "from": 26.6, "to": 32.4, "title": "Москва или Пусан",
+     "items": [["Москва — куча народу, куча того-сего", 27.0], ["Пусан — всё просто", 29.86]]},
+    # 32,45–35,3: окно «4 часа» снято — слово перед «конечно, четыре часа» не разобрано, смысл неясен (спросить пользователя)
+    {"kind": "note", "from": 38.0, "to": 42.0, "title": "Заметки",
+     "items": [["Сделать Корею точкой?", 38.86], ["Что тут по визам?", 40.6]]},
 ]
 # Ник: справа на уровне глаз, на окнах — слева у плеча (как у автора, «переезжает»).
 NICK = [{"from": 0, "side": "right"}, {"from": 9.9, "side": "left"}, {"from": 18.7, "side": "right"}, {"from": 26.0, "side": "left"},
-        {"from": 32.45, "side": "right"}]
+        {"from": 32.4, "side": "right"}]
 HOOK = {"text": "пусан", "from": 0.0, "to": 2.6, "cards": ["tenfold-test/card-street.jpg", "tenfold-test/card-walk.jpg"]}
-END = {"from": 41.7, "hold": 1.6, "account": "@DADARIA_AI"}
+END = {"from": 42.0, "hold": 1.6, "account": "@DADARIA_AI"}  # после «но прикольно» (слово видно), под затемнением — живое видео
 
 FACES = Path("public/tenfold-test/IMG_9012-faces.json")  # по секундам [cx, cy, размер] (scripts/tools/faces_xy.py)
 
@@ -90,7 +107,7 @@ def place(ph: list[dict]) -> None:
     for p in ph:
         secs = [faces[s] for s in range(int(p["from"]), int(p["to"]) + 1) if s < len(faces) and faces[s]]
         chin = max((f[1] + 0.47 * f[2] for f in secs), default=0.6)
-        p["y"] = round(min(0.80, max(0.705, chin + 0.05 + (0.03 if p["accent"] else 0))), 3)
+        p["y"] = round(min(0.80, max(0.705, chin + 0.06 + (0.05 if p["accent"] else 0))), 3)
 
 
 if __name__ == "__main__":

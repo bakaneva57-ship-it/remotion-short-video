@@ -4,22 +4,14 @@
  "phrases": [
   {
    "from": 0.002,
-   "to": 0.402,
-   "accent": false,
-   "words": [
-    {
-     "text": "Короче",
-     "t": 0.002,
-     "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 0.402,
    "to": 0.562,
    "accent": false,
    "words": [
+    {
+     "text": "короче,",
+     "t": 0.002,
+     "accent": false
+    },
     {
      "text": "я",
      "t": 0.402,
@@ -57,7 +49,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Купила",
+     "text": "купила",
      "t": 1.522,
      "accent": false
     },
@@ -85,7 +77,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Сейчас",
+     "text": "сейчас",
      "t": 2.642,
      "accent": false
     },
@@ -126,7 +118,7 @@
    "accent": false,
    "words": [
     {
-     "text": "На",
+     "text": "на",
      "t": 4.482,
      "accent": false
     },
@@ -282,7 +274,7 @@
      "accent": true
     }
    ],
-   "y": 0.705
+   "y": 0.715
   },
   {
    "from": 9.682,
@@ -290,7 +282,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Типа",
+     "text": "типа",
      "t": 9.682,
      "accent": false
     },
@@ -461,7 +453,7 @@
   },
   {
    "from": 17.962,
-   "to": 18.682,
+   "to": 18.882,
    "accent": false,
    "words": [
     {
@@ -473,17 +465,9 @@
      "text": "понятно.",
      "t": 18.242,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 18.682,
-   "to": 18.882,
-   "accent": false,
-   "words": [
+    },
     {
-     "text": "Вот",
+     "text": "вот",
      "t": 18.682,
      "accent": false
     }
@@ -537,7 +521,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Я",
+     "text": "я",
      "t": 19.982,
      "accent": false
     },
@@ -565,7 +549,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Была",
+     "text": "была",
      "t": 20.902,
      "accent": false
     },
@@ -606,7 +590,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Да",
+     "text": "да",
      "t": 23.182,
      "accent": false
     },
@@ -675,7 +659,7 @@
      "accent": true
     }
    ],
-   "y": 0.705
+   "y": 0.73
   },
   {
    "from": 25.982,
@@ -683,7 +667,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Вот",
+     "text": "вот",
      "t": 25.982,
      "accent": false
     },
@@ -729,7 +713,7 @@
      "accent": true
     }
    ],
-   "y": 0.709
+   "y": 0.739
   },
   {
    "from": 27.302,
@@ -786,7 +770,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Здесь",
+     "text": "здесь",
      "t": 29.422,
      "accent": false
     },
@@ -809,7 +793,7 @@
      "accent": true
     }
    ],
-   "y": 0.705
+   "y": 0.731
   },
   {
    "from": 30.622,
@@ -831,11 +815,11 @@
   },
   {
    "from": 31.902,
-   "to": 32.742,
+   "to": 33.062,
    "accent": false,
    "words": [
     {
-     "text": "Не",
+     "text": "не",
      "t": 31.902,
      "accent": false
     },
@@ -843,15 +827,7 @@
      "text": "знаю.",
      "t": 32.102,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 32.742,
-   "to": 33.062,
-   "accent": false,
-   "words": [
+    },
     {
      "text": "конечно",
      "t": 32.742,
@@ -933,7 +909,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Так",
+     "text": "так",
      "t": 35.422,
      "accent": false
     },
@@ -952,11 +928,11 @@
   },
   {
    "from": 36.342,
-   "to": 36.862,
+   "to": 37.182,
    "accent": false,
    "words": [
     {
-     "text": "На",
+     "text": "на",
      "t": 36.342,
      "accent": false
     },
@@ -966,25 +942,17 @@
      "accent": false
     },
     {
-     "text": "деле",
+     "text": "деле,",
      "t": 36.662,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 36.862,
-   "to": 37.182,
-   "accent": false,
-   "words": [
+    },
     {
      "text": "вообще",
      "t": 36.862,
      "accent": false
     }
    ],
-   "y": 0.714
+   "y": 0.724
   },
   {
    "from": 37.182,
@@ -1007,15 +975,15 @@
      "accent": true
     }
    ],
-   "y": 0.744
+   "y": 0.774
   },
   {
    "from": 38.142,
-   "to": 38.582,
+   "to": 38.862,
    "accent": false,
    "words": [
     {
-     "text": "Не",
+     "text": "не",
      "t": 38.142,
      "accent": false
     },
@@ -1023,17 +991,9 @@
      "text": "знаю.",
      "t": 38.302,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 38.582,
-   "to": 38.862,
-   "accent": false,
-   "words": [
+    },
     {
-     "text": "Может",
+     "text": "может",
      "t": 38.582,
      "accent": false
     }
@@ -1061,7 +1021,7 @@
      "accent": true
     }
    ],
-   "y": 0.709
+   "y": 0.739
   },
   {
    "from": 39.922,
@@ -1069,7 +1029,7 @@
    "accent": false,
    "words": [
     {
-     "text": "Я",
+     "text": "я",
      "t": 39.922,
      "accent": false
     },
@@ -1136,9 +1096,9 @@
  "windows": [
   {
    "kind": "ticket",
-   "from": 1.5,
-   "to": 4.4,
-   "title": "Автобус · Кимхэ"
+   "from": 2.65,
+   "to": 6.7,
+   "title": "Автобус"
   },
   {
    "kind": "checklist",
@@ -1191,16 +1151,25 @@
    "winner": "Корея"
   },
   {
-   "kind": "timer",
-   "from": 32.45,
-   "to": 35.3,
-   "title": "В пути",
-   "value": "4 ч 00 мин"
+   "kind": "versus",
+   "from": 26.6,
+   "to": 32.4,
+   "title": "Москва или Пусан",
+   "items": [
+    [
+     "Москва — куча народу, куча того-сего",
+     27.0
+    ],
+    [
+     "Пусан — всё просто",
+     29.86
+    ]
+   ]
   },
   {
    "kind": "note",
-   "from": 38.5,
-   "to": 41.55,
+   "from": 38.0,
+   "to": 42.0,
    "title": "Заметки",
    "items": [
     [
@@ -1208,8 +1177,8 @@
      38.86
     ],
     [
-     "Узнать про визы",
-     41.0
+     "Что тут по визам?",
+     40.6
     ]
    ]
   }
@@ -1232,7 +1201,7 @@
    "side": "left"
   },
   {
-   "from": 32.45,
+   "from": 32.4,
    "side": "right"
   }
  ],
@@ -1246,7 +1215,7 @@
   ]
  },
  "end": {
-  "from": 41.7,
+  "from": 42.0,
   "hold": 1.6,
   "account": "@DADARIA_AI"
  },
