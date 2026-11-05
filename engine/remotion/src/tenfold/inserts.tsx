@@ -63,13 +63,14 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const h = ins.height ?? 520;
   const w = Math.max(300, Math.round(h * 0.6));
   const mid = (items.length - 1) / 2;
+  const step = Math.min(w * 0.62, (1080 - 2 * 50 - w) / Math.max(items.length - 1, 1));  // веер целиком в кадре (поля 50 px)
   return (
     <>
       {items.map((m, i) => {
         const p = interpolate(frame, [ins.from * fps + i * 3, ins.from * fps + i * 3 + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
         const off = i - mid;
         return (
-          <div key={i} style={{ position: "absolute", left: 540 - w / 2 + off * w * 0.62 * p, top: (ins.top ?? 1120) + Math.abs(off) * 26, width: w, height: h,
+          <div key={i} style={{ position: "absolute", left: 540 - w / 2 + off * step * p, top: (ins.top ?? 1120) + Math.abs(off) * 26, width: w, height: h,
             ...frameStyle, borderWidth: 5, opacity: p, transform: `rotate(${off * 7 * p}deg) scale(${0.85 + 0.15 * p})`, zIndex: 10 - Math.abs(off) }}>
             <Pic m={m} />
             {m.label && <span style={{ position: "absolute", left: 8, right: 8, bottom: 8, fontFamily: font, fontWeight: 800, fontSize: 22, color: "white",
