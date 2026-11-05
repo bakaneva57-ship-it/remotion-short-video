@@ -9,13 +9,18 @@ import json
 from pathlib import Path
 
 NO_SPLIT_AFTER = {"в", "на", "до", "у", "с", "и", "я", "что", "не", "ни", "по", "как", "во", "это", "мой", "так", "куча", "очень",
-                  "за", "для", "все", "всё", "вот", "из", "от", "к", "о", "а", "но"}
+                  "за", "для", "все", "всё", "вот", "из", "от", "к", "о", "а", "но", "этот", "эта", "это", "свою", "свой"}
 NAMES = ("Пусан", "Коре", "Япони", "Кита", "Москв", "Азиат", "Opus", "Claude", "Instagram")  # с заглавной; остальное строчными (стиль §2)
 LOW_LIMIT = 0.78   # низ вставки не ниже 78 % (зона кнопок Reels)
 
 
 def lower(s: str) -> str:
     return s if s.startswith(NAMES) else s[:1].lower() + s[1:]
+
+
+def clean(s: str) -> str:
+    """Пунктуация в подписи — как у автора: почти нет; оставляем только «?» (вопрос слышен и виден)."""
+    return s.rstrip(".,—!;:…").replace("«", "").replace("»", "") if not s.endswith("?") else s.replace("«", "").replace("»", "")
 
 
 def words(path: Path, fix: dict[int, str]) -> list[dict]:
@@ -41,8 +46,14 @@ def phrases(ws: list[dict], accent: set[int], duration: float) -> list[dict]:
             stop = True
         if nxt and nxt["i"] in accent and w["i"] not in accent and len(cur) >= 2:
             stop = True
-        if stop and nxt and w["text"].lower() in NO_SPLIT_AFTER and len(cur) < 4:
-            stop = False
+        if stop and nxt and w["text"].lower().strip(",") in NO_SPLIT_AFTER and w["text"][-1] not in ".,?!—":
+            if len(cur) < 4:
+                stop = False
+            else:  # предлог/союз не висит в конце фразы — переносим его в следующую («делала | с разными»)
+                cur.pop()
+                out.append(cur)
+                cur = [w]
+                continue
         if stop and nxt and w["i"] in accent and nxt["i"] in accent and w["text"][-1] not in ".?!" and len(cur) < 5:
             stop = False
         if stop:
@@ -59,7 +70,7 @@ def phrases(ws: list[dict], accent: set[int], duration: float) -> list[dict]:
     for n, p in enumerate(merged):
         nxt_start = merged[n + 1][0]["t"] if n + 1 < len(merged) else duration
         res.append({"from": round(p[0]["t"], 3), "to": round(min(nxt_start, p[-1]["end"] + 0.5), 3), "accent": any(w["i"] in accent for w in p),
-                    "words": [{"text": lower(w["text"].rstrip(",—") if w is p[-1] else w["text"]), "t": w["t"], "accent": w["i"] in accent}
+                    "words": [{"text": lower(clean(w["text"])), "t": w["t"], "accent": w["i"] in accent}
                               for w in p]})
     return res
 
@@ -96,6 +107,8 @@ def fit_inserts(ins: list[dict], faces: list) -> None:
 def snap_end(items: list[dict], ph: list[dict]) -> None:
     """Вставка/окно уходит до начала фразы, на которую попадает её конец (подпись не остаётся наверху на пустом фоне)."""
     for w in items:
+        if w["kind"] == "number":  # цифра-хук наверху: подпись внизу, место не меняется — не стыкуем
+            continue
         cut = next((p for p in ph if p["from"] < w["to"] < p["to"]), None)
         nxt = next((x for x in items if abs(x["from"] - w["to"]) < 0.05), None)
         if cut and not nxt:
@@ -111,6 +124,7 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     place(ph, faces)
     fit_inserts(inserts, faces)
     snap_end(windows + inserts, ph)
+    end = {**end, "from": max(end["from"], round(ws[-1]["end"] + 0.1, 2))}  # финал — после последнего слова
     tops = [f[1] - 0.47 * f[2] for f in faces if f]  # верх лица по секундам; над ним кепка/волосы ≈ 0,11 кадра
     top_y = round(max(0.09, min(0.19, (min(tops) if tops else 0.3) - 0.11)), 3)
     plan = {"video": video, "duration": duration, "top_y": top_y, "phrases": ph, "windows": windows, "inserts": inserts, "nick": nick, "end": end,

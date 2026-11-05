@@ -33,7 +33,7 @@
   },
   {
    "from": 0.994,
-   "to": 1.874,
+   "to": 1.754,
    "accent": false,
    "words": [
     {
@@ -50,20 +50,20 @@
      "text": "блог",
      "t": 1.474,
      "accent": false
-    },
-    {
-     "text": "на",
-     "t": 1.754,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 1.874,
+   "from": 1.754,
    "to": 2.634,
    "accent": true,
    "words": [
+    {
+     "text": "на",
+     "t": 1.754,
+     "accent": false
+    },
     {
      "text": "15",
      "t": 1.874,
@@ -83,7 +83,7 @@
    "accent": false,
    "words": [
     {
-     "text": "человек.",
+     "text": "человек",
      "t": 2.634,
      "accent": false
     }
@@ -162,7 +162,7 @@
      "accent": false
     },
     {
-     "text": "месяц.",
+     "text": "месяц",
      "t": 6.234,
      "accent": false
     }
@@ -175,7 +175,7 @@
    "accent": false,
    "words": [
     {
-     "text": "ну,",
+     "text": "ну",
      "t": 6.834,
      "accent": false
     },
@@ -208,7 +208,7 @@
      "accent": false
     },
     {
-     "text": "себя.",
+     "text": "себя",
      "t": 8.514,
      "accent": false
     }
@@ -322,7 +322,7 @@
   },
   {
    "from": 14.034,
-   "to": 14.994,
+   "to": 14.834,
    "accent": false,
    "words": [
     {
@@ -339,25 +339,33 @@
      "text": "полгода",
      "t": 14.394,
      "accent": false
-    },
-    {
-     "text": "я",
-     "t": 14.834,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 14.994,
-   "to": 16.274,
+   "from": 14.834,
+   "to": 15.274,
    "accent": true,
    "words": [
+    {
+     "text": "я",
+     "t": 14.834,
+     "accent": false
+    },
     {
      "text": "пропала",
      "t": 14.994,
      "accent": true
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 15.274,
+   "to": 16.274,
+   "accent": false,
+   "words": [
     {
      "text": "из",
      "t": 15.274,
@@ -428,7 +436,7 @@
      "accent": false
     },
     {
-     "text": "делала,",
+     "text": "делала",
      "t": 17.394,
      "accent": false
     },
@@ -507,7 +515,7 @@
      "accent": false
     },
     {
-     "text": "заходили.",
+     "text": "заходили",
      "t": 20.914,
      "accent": true
     }
@@ -556,7 +564,7 @@
      "accent": false
     },
     {
-     "text": "это,",
+     "text": "это",
      "t": 22.594,
      "accent": false
     },
@@ -684,7 +692,7 @@
      "accent": false
     },
     {
-     "text": "минимум.",
+     "text": "минимум",
      "t": 27.434,
      "accent": false
     }
@@ -799,7 +807,7 @@
      "accent": false
     },
     {
-     "text": "такой:",
+     "text": "такой",
      "t": 32.578,
      "accent": false
     },
@@ -830,7 +838,7 @@
    "accent": false,
    "words": [
     {
-     "text": "почему,",
+     "text": "почему",
      "t": 33.818,
      "accent": false
     },
@@ -863,7 +871,7 @@
      "accent": false
     },
     {
-     "text": "же.",
+     "text": "же",
      "t": 35.338,
      "accent": false
     }
@@ -996,7 +1004,7 @@
      "accent": true
     },
     {
-     "text": "поменялись.",
+     "text": "поменялись",
      "t": 42.098,
      "accent": true
     }
@@ -1070,7 +1078,7 @@
      "accent": false
     },
     {
-     "text": "быстро.",
+     "text": "быстро",
      "t": 45.458,
      "accent": false
     }
@@ -1157,7 +1165,7 @@
      "accent": false
     },
     {
-     "text": "нету,",
+     "text": "нету",
      "t": 50.558,
      "accent": false
     },
@@ -1235,7 +1243,7 @@
   },
   {
    "from": 54.038,
-   "to": 55.118,
+   "to": 54.998,
    "accent": false,
    "words": [
     {
@@ -1252,20 +1260,20 @@
      "text": "по-новому",
      "t": 54.598,
      "accent": false
-    },
-    {
-     "text": "и",
-     "t": 54.998,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 55.118,
-   "to": 56.318,
+   "from": 54.998,
+   "to": 56.038,
    "accent": false,
    "words": [
+    {
+     "text": "и",
+     "t": 54.998,
+     "accent": false
+    },
     {
      "text": "построить",
      "t": 55.118,
@@ -1280,25 +1288,33 @@
      "text": "ещё",
      "t": 55.758,
      "accent": false
-    },
-    {
-     "text": "более",
-     "t": 56.038,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 56.318,
-   "to": 57.118,
+   "from": 56.038,
+   "to": 56.598,
    "accent": true,
    "words": [
+    {
+     "text": "более",
+     "t": 56.038,
+     "accent": false
+    },
     {
      "text": "крутое",
      "t": 56.318,
      "accent": true
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 56.598,
+   "to": 57.118,
+   "accent": false,
+   "words": [
     {
      "text": "и",
      "t": 56.598,
@@ -1333,7 +1349,7 @@
      "accent": false
     },
     {
-     "text": "время.",
+     "text": "время",
      "t": 57.878,
      "accent": false
     }
@@ -1389,7 +1405,7 @@
      "accent": false
     },
     {
-     "text": "себя.",
+     "text": "себя",
      "t": 61.278,
      "accent": false
     }
@@ -1398,22 +1414,14 @@
   },
   {
    "from": 62.958,
-   "to": 63.358,
+   "to": 64.318,
    "accent": false,
    "words": [
     {
      "text": "знаете",
      "t": 62.958,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 63.358,
-   "to": 64.438,
-   "accent": false,
-   "words": [
+    },
     {
      "text": "чтобы",
      "t": 63.358,
@@ -1428,20 +1436,20 @@
      "text": "вернуться",
      "t": 63.998,
      "accent": false
-    },
-    {
-     "text": "в",
-     "t": 64.318,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 64.438,
-   "to": 65.918,
+   "from": 64.318,
+   "to": 65.558,
    "accent": false,
    "words": [
+    {
+     "text": "в",
+     "t": 64.318,
+     "accent": false
+    },
     {
      "text": "колею",
      "t": 64.438,
@@ -1456,20 +1464,20 @@
      "text": "даже",
      "t": 65.198,
      "accent": false
-    },
-    {
-     "text": "наметить",
-     "t": 65.558,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 65.918,
+   "from": 65.558,
    "to": 66.878,
    "accent": true,
    "words": [
+    {
+     "text": "наметить",
+     "t": 65.558,
+     "accent": false
+    },
     {
      "text": "себе",
      "t": 65.918,
@@ -1586,7 +1594,7 @@
      "accent": false
     },
     {
-     "text": "что-то.",
+     "text": "что-то",
      "t": 70.258,
      "accent": false
     }
@@ -1669,7 +1677,7 @@
   },
   {
    "from": 75.538,
-   "to": 76.618,
+   "to": 76.538,
    "accent": false,
    "words": [
     {
@@ -1686,22 +1694,22 @@
      "text": "поддержку",
      "t": 75.938,
      "accent": false
-    },
-    {
-     "text": "в",
-     "t": 76.538,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 76.618,
+   "from": 76.538,
    "to": 77.378,
    "accent": false,
    "words": [
     {
-     "text": "комментариях.",
+     "text": "в",
+     "t": 76.538,
+     "accent": false
+    },
+    {
+     "text": "комментариях",
      "t": 76.618,
      "accent": false
     }
@@ -1877,7 +1885,7 @@
      "accent": false
     },
     {
-     "text": "этом.",
+     "text": "этом",
      "t": 83.858,
      "accent": false
     }
@@ -1890,50 +1898,44 @@
   {
    "kind": "number",
    "from": 0.0,
-   "to": 2.634,
+   "to": 3.1,
    "value": 15000,
    "caption": "человек в блоге",
    "top": 120
   },
   {
-   "kind": "card",
+   "kind": "fan",
    "from": 3.4,
-   "to": 6.114,
+   "to": 10.6,
    "media": [
     {
      "src": "assets/library/фото-деньги-оплаты/042.jpg",
      "label": "400 000 ₽ / мес"
-    }
-   ],
-   "top": 884,
-   "height": 613
-  },
-  {
-   "kind": "card",
-   "from": 8.8,
-   "to": 10.6,
-   "media": [
+    },
     {
      "src": "assets/library/жизнь-работа-за-ноутом/122-кафе-совместная-работа.mp4",
      "video": true,
      "label": "команда"
+    },
+    {
+     "src": "assets/library/фото-деньги-оплаты/174.jpg"
     }
    ],
-   "top": 836,
-   "height": 640
+   "height": 500,
+   "top": 884
   },
   {
    "kind": "banned",
    "from": 12.6,
-   "to": 16.274,
+   "to": 17.6,
    "text": "Аккаунт заблокирован",
    "caption": "и полгода тишины",
    "top": 855
   },
   {
    "kind": "fan",
-   "from": 17.7,
-   "to": 20.434,
+   "from": 17.6,
+   "to": 24.0,
    "media": [
     {
      "src": "assets/library/фото-просмотры-результаты/702.jpg"
@@ -1945,12 +1947,12 @@
      "src": "assets/library/фото-просмотры-результаты/455.jpg"
     }
    ],
-   "height": 460,
+   "height": 480,
    "top": 855
   },
   {
    "kind": "chart",
-   "from": 24.1,
+   "from": 24.0,
    "to": 29.378,
    "points": [
     [
@@ -1975,20 +1977,20 @@
   },
   {
    "kind": "card",
-   "from": 33.0,
-   "to": 34.618,
+   "from": 32.6,
+   "to": 35.658,
    "media": [
     {
      "src": "blog-15k/me-2.jpg",
      "label": "та же я"
     }
    ],
-   "top": 836,
-   "height": 640
+   "top": 884,
+   "height": 613
   },
   {
    "kind": "fan",
-   "from": 41.5,
+   "from": 41.0,
    "to": 45.178,
    "media": [
     {
@@ -2004,13 +2006,13 @@
      "src": "assets/library/фото-соцсети-ленты/737.jpg"
     }
    ],
-   "height": 470,
+   "height": 480,
    "top": 884
   },
   {
    "kind": "card",
-   "from": 52.9,
-   "to": 55.118,
+   "from": 51.0,
+   "to": 55.0,
    "media": [
     {
      "src": "blog-15k/me-3d.png",
@@ -2022,7 +2024,7 @@
   },
   {
    "kind": "chart",
-   "from": 55.1,
+   "from": 55.0,
    "to": 57.118,
    "points": [
     [
@@ -2047,27 +2049,28 @@
   },
   {
    "kind": "card",
-   "from": 64.0,
-   "to": 67.718,
+   "from": 63.4,
+   "to": 69.818,
    "media": [
     {
      "src": "assets/library/жизнь-работа-за-ноутом/131-девушка-с-ноутом-на-кровати.mp4",
-     "video": true
+     "video": true,
+     "label": "с нуля"
     }
    ],
-   "top": 845,
-   "height": 640
+   "top": 884,
+   "height": 613
   },
   {
    "kind": "comment",
-   "from": 74.1,
+   "from": 73.6,
    "to": 77.378,
    "text": "держись, мы с тобой ❤",
    "top": 1367
   },
   {
    "kind": "fan",
-   "from": 80.5,
+   "from": 79.1,
    "to": 83.458,
    "media": [
     {
@@ -2083,8 +2086,8 @@
      "src": "assets/library/фото-соцсети-ленты/707.jpg"
     }
    ],
-   "height": 470,
-   "top": 836
+   "height": 480,
+   "top": 845
   }
  ],
  "nick": [
@@ -2114,11 +2117,20 @@
   }
  ],
  "end": {
-  "from": 84.2,
+  "from": 84.45,
   "hold": 2.5,
   "account": "@DADARIA_AI"
  },
  "doubts": [
   "в подписях убраны «короче», «типа», «ну, там», «вот», «и-и-и» и повтор «но» — звук остаётся; так ок?"
- ]
+ ],
+ "hook": {
+  "text": "",
+  "from": 0.0,
+  "to": 3.1,
+  "cards": [
+   "blog-15k/hook-profile.png",
+   "blog-15k/me-2.jpg"
+  ]
+ }
 }

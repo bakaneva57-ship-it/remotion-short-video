@@ -55,7 +55,7 @@
      "accent": false
     },
     {
-     "text": "секунд.",
+     "text": "секунд",
      "t": 2.042,
      "accent": false
     }
@@ -68,12 +68,12 @@
    "accent": false,
    "words": [
     {
-     "text": "вы,",
+     "text": "вы",
      "t": 2.482,
      "accent": false
     },
     {
-     "text": "наверное,",
+     "text": "наверное",
      "t": 2.682,
      "accent": false
     },
@@ -183,7 +183,7 @@
      "accent": true
     },
     {
-     "text": "ролик.",
+     "text": "ролик",
      "t": 8.042,
      "accent": true
     }
@@ -192,7 +192,7 @@
   },
   {
    "from": 8.682,
-   "to": 9.682,
+   "to": 9.482,
    "accent": false,
    "words": [
     {
@@ -209,20 +209,20 @@
      "text": "вот",
      "t": 9.242,
      "accent": false
-    },
-    {
-     "text": "этот",
-     "t": 9.482,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 9.682,
+   "from": 9.482,
    "to": 10.122,
    "accent": false,
    "words": [
+    {
+     "text": "этот",
+     "t": 9.482,
+     "accent": false
+    },
     {
      "text": "ролик",
      "t": 9.682,
@@ -318,7 +318,7 @@
   },
   {
    "from": 13.602,
-   "to": 14.042,
+   "to": 14.522,
    "accent": false,
    "words": [
     {
@@ -330,25 +330,12 @@
    "y": 0.705
   },
   {
-   "from": 14.042,
-   "to": 14.522,
-   "accent": false,
-   "words": [
-    {
-     "text": "проходы",
-     "t": 14.042,
-     "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
    "from": 14.522,
    "to": 15.162,
    "accent": false,
    "words": [
     {
-     "text": "монтаж.",
+     "text": "монтаж",
      "t": 14.522,
      "accent": false
     }
@@ -412,7 +399,7 @@
      "accent": false
     },
     {
-     "text": "Claude,",
+     "text": "Claude",
      "t": 18.002,
      "accent": false
     },
@@ -491,7 +478,7 @@
      "accent": false
     },
     {
-     "text": "того.",
+     "text": "того",
      "t": 21.822,
      "accent": false
     }
@@ -500,7 +487,7 @@
   },
   {
    "from": 22.382,
-   "to": 23.742,
+   "to": 23.182,
    "accent": false,
    "words": [
     {
@@ -517,20 +504,20 @@
      "text": "делала",
      "t": 22.782,
      "accent": false
-    },
-    {
-     "text": "с",
-     "t": 23.182,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 23.742,
-   "to": 25.142,
+   "from": 23.182,
+   "to": 24.582,
    "accent": false,
    "words": [
+    {
+     "text": "с",
+     "t": 23.182,
+     "accent": false
+    },
     {
      "text": "разными",
      "t": 23.742,
@@ -540,9 +527,17 @@
      "text": "другими",
      "t": 24.142,
      "accent": false
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 24.582,
+   "to": 25.142,
+   "accent": false,
+   "words": [
     {
-     "text": "роликами.",
+     "text": "роликами",
      "t": 24.582,
      "accent": false
     }
@@ -593,7 +588,7 @@
      "accent": false
     },
     {
-     "text": "вас.",
+     "text": "вас",
      "t": 26.662,
      "accent": false
     }
@@ -681,7 +676,7 @@
   },
   {
    "from": 30.822,
-   "to": 31.902,
+   "to": 31.782,
    "accent": false,
    "words": [
     {
@@ -698,20 +693,20 @@
      "text": "нейронку",
      "t": 31.382,
      "accent": false
-    },
-    {
-     "text": "и",
-     "t": 31.782,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 31.902,
+   "from": 31.782,
    "to": 32.862,
    "accent": false,
    "words": [
+    {
+     "text": "и",
+     "t": 31.782,
+     "accent": false
+    },
     {
      "text": "получить",
      "t": 31.902,
@@ -867,7 +862,7 @@
      "accent": false
     },
     {
-     "text": "круто.",
+     "text": "круто",
      "t": 38.022,
      "accent": true
     }
@@ -875,33 +870,53 @@
    "y": 0.705
   }
  ],
- "windows": [],
+ "windows": [
+  {
+   "kind": "checklist",
+   "from": 11.3,
+   "to": 19.2,
+   "title": "Разбор ролика по слоям",
+   "items": [
+    [
+     "шрифты",
+     11.68
+    ],
+    [
+     "слои",
+     12.72
+    ],
+    [
+     "музыка",
+     13.12
+    ],
+    [
+     "переходы",
+     13.6
+    ],
+    [
+     "монтаж",
+     14.52
+    ],
+    [
+     "своя система Claude",
+     17.28
+    ]
+   ]
+  }
+ ],
  "inserts": [
   {
    "kind": "number",
    "from": 0.0,
-   "to": 1.602,
+   "to": 2.45,
    "value": 60,
    "caption": "секунд",
    "top": 150
   },
   {
-   "kind": "card",
-   "from": 3.6,
-   "to": 5.282,
-   "media": [
-    {
-     "src": "opus-lifehack/claude-logo.jpg",
-     "fit": "contain"
-    }
-   ],
-   "height": 360,
-   "top": 960
-  },
-  {
    "kind": "fan",
-   "from": 5.44,
-   "to": 7.362,
+   "from": 3.6,
+   "to": 8.0,
    "media": [
     {
      "src": "opus-lifehack/any-0.jpg"
@@ -910,63 +925,37 @@
      "src": "opus-lifehack/any-1.jpg"
     },
     {
+     "src": "opus-lifehack/claude-star.jpg"
+    },
+    {
      "src": "opus-lifehack/any-2.jpg"
     },
     {
      "src": "opus-lifehack/any-3.jpg"
-    },
-    {
-     "src": "opus-lifehack/any-4.jpg"
     }
    ],
-   "height": 460,
-   "top": 951
+   "height": 480,
+   "top": 960
   },
   {
    "kind": "card",
-   "from": 8.68,
-   "to": 12.2,
+   "from": 8.0,
+   "to": 11.3,
    "media": [
     {
      "src": "opus-lifehack/ref-tenfold.mp4",
      "video": true,
      "from": 4.0,
-     "label": "@tenfoldmarc"
+     "label": "@tenfoldmarc — оригинал"
     }
    ],
    "top": 951,
    "height": 546
   },
   {
-   "kind": "screen",
-   "from": 12.2,
-   "to": 15.1,
-   "media": [
-    {
-     "src": "opus-lifehack/layers-crop.png"
-    }
-   ],
-   "caption": "Студия завода — разбор по слоям",
-   "height": 300,
-   "top": 960
-  },
-  {
-   "kind": "screen",
-   "from": 15.1,
-   "to": 19.2,
-   "media": [
-    {
-     "src": "opus-lifehack/patterns-crop.png"
-    }
-   ],
-   "caption": "приёмы автора — в Базе",
-   "height": 420,
-   "top": 971
-  },
-  {
    "kind": "beforeafter",
    "from": 19.2,
-   "to": 22.382,
+   "to": 22.38,
    "media": [
     {
      "src": "opus-lifehack/ref-tenfold.mp4",
@@ -987,7 +976,7 @@
   {
    "kind": "fan",
    "from": 22.38,
-   "to": 25.142,
+   "to": 26.142,
    "media": [
     {
      "src": "opus-lifehack/fan-nata.jpg",
@@ -1010,39 +999,50 @@
      "label": "нейро"
     }
    ],
-   "top": 980,
-   "height": 517
+   "top": 989,
+   "height": 508
   },
   {
-   "kind": "card",
-   "from": 27.3,
-   "to": 30.45,
+   "kind": "fan",
+   "from": 27.9,
+   "to": 30.4,
    "media": [
     {
-     "src": "assets/library/экран-нейронки-процесс/064-миниатюры-в-программе.mp4",
-     "video": true
+     "src": "opus-lifehack/many-0.jpg"
+    },
+    {
+     "src": "opus-lifehack/many-1.jpg"
+    },
+    {
+     "src": "opus-lifehack/many-2.jpg"
+    },
+    {
+     "src": "opus-lifehack/many-3.jpg"
+    },
+    {
+     "src": "opus-lifehack/many-4.jpg"
     }
    ],
    "top": 989,
    "height": 508
   },
   {
-   "kind": "card",
-   "from": 30.45,
-   "to": 32.862,
+   "kind": "screen",
+   "from": 30.4,
+   "to": 32.9,
    "media": [
     {
-     "src": "assets/library/жизнь-работа-за-ноутом/056-ноут-в-кафе-нейронка.mp4",
-     "video": true
+     "src": "opus-lifehack/upload-crop.png"
     }
    ],
-   "top": 950,
-   "height": 547
+   "caption": "Студия завода — загрузить ролик",
+   "height": 380,
+   "top": 950
   },
   {
    "kind": "comment",
-   "from": 32.86,
-   "to": 34.502,
+   "from": 32.9,
+   "to": 36.982,
    "text": "читаю описание ↓",
    "top": 1367
   }
@@ -1053,7 +1053,7 @@
    "side": "right"
   },
   {
-   "from": 8.68,
+   "from": 8.0,
    "side": "left"
   },
   {
@@ -1061,16 +1061,25 @@
    "side": "right"
   },
   {
-   "from": 27.3,
+   "from": 27.9,
    "side": "left"
   }
  ],
  "end": {
-  "from": 38.5,
+  "from": 39.05,
   "hold": 2.5,
   "account": "@DADARIA_AI"
  },
  "doubts": [
-  "13,6 с: «музыка, перелёты, проходы» — в подписи «переходы, проходы»; так ли сказано?"
- ]
+  "13,6 с: «музыка, перелёты, проходы» — в подписи «переходы» (слово «проходы» убрано); так ли сказано?"
+ ],
+ "hook": {
+  "text": "",
+  "from": 0.0,
+  "to": 2.45,
+  "cards": [
+   "opus-lifehack/hook-his.jpg",
+   "opus-lifehack/hook-ours.jpg"
+  ]
+ }
 }

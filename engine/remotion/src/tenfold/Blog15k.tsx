@@ -3,5 +3,5 @@ import React from "react";
 import plan from "./blog-15k.json";
 import { TenfoldTalk, tenfoldFrames, type TenfoldPlan } from "./TenfoldTalk";
 
-export const BLOG_FRAMES = tenfoldFrames(plan as TenfoldPlan);
-export const Blog15k: React.FC = () => <TenfoldTalk plan={plan as TenfoldPlan} />;
+export const BLOG_FRAMES = tenfoldFrames(plan as unknown as TenfoldPlan);
+export const Blog15k: React.FC = () => <TenfoldTalk plan={plan as unknown as TenfoldPlan} />;

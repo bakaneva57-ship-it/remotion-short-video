@@ -30,18 +30,27 @@ const Pic: React.FC<{ m: Media; style?: React.CSSProperties }> = ({ m, style }) 
 const frameStyle: React.CSSProperties = { borderRadius: 28, overflow: "hidden", border: "6px solid white", boxShadow: "0 18px 50px rgba(0,0,0,0.4)",
   background: "#111" };
 
-// одна карточка (фото/видео) у груди: «phone mockup» — входит из прозрачности, растёт и чуть поворачивается
+// окно macOS с фото/видео (как окна автора, ≈ 84 % ширины): вертикальный ролик — по центру поверх размытой копии себя
 const Card: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const p = useIn(ins.from);
   const m = (ins.media ?? [])[0];
-  const h = ins.height ?? 640;
-  const w = Math.round(h * 0.62);
+  const h = ins.height ?? 560;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // фото в окне медленно наезжает — не «зависает» (фото ≤ 2 с без движения — правило 28.10)
+  const zoom = interpolate(frame, [ins.from * fps, ins.to * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: (1080 - w) / 2, top: ins.top ?? 1100, width: w, height: h, ...frameStyle, opacity: p,
-      transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + 0.1 * p}) rotate(${(1 - p) * -4}deg)` }}>
-      {m && <Pic m={m} />}
-      {m?.label && <span style={{ position: "absolute", left: 14, bottom: 12, fontFamily: font, fontWeight: 800, fontSize: 30, color: "white",
-        textShadow: "0 2px 8px rgba(0,0,0,.6)" }}>{m.label}</span>}
+    <div style={{ position: "absolute", left: 85, width: 910, top: ins.top ?? 1000, borderRadius: 22, overflow: "hidden", background: "#1B1B1A",
+      boxShadow: "0 18px 50px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 26}px) scale(${0.92 + 0.08 * p})`, fontFamily: font }}>
+      <div style={{ height: 44, display: "flex", alignItems: "center", gap: 10, padding: "0 18px", background: "#F2F2EF" }}>
+        {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />)}
+        <span style={{ marginLeft: 14, fontSize: 22, fontWeight: 600, color: "#55554F" }}>{m?.label ?? ins.caption ?? ""}</span>
+      </div>
+      <div style={{ position: "relative", height: h - 44, overflow: "hidden" }}>
+        {m && !m.fit && <Pic m={m} style={{ position: "absolute", inset: 0, filter: "blur(24px) brightness(0.55)", transform: "scale(1.2)" }} />}
+        {m && <Pic m={{ ...m, fit: "contain" }} style={{ position: "absolute", inset: 0, background: m.fit ? "white" : "transparent",
+          transform: m.video ? undefined : `scale(${1 + 0.08 * zoom})` }} />}
+      </div>
     </div>
   );
 };
@@ -52,7 +61,7 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const { fps } = useVideoConfig();
   const items = ins.media ?? [];
   const h = ins.height ?? 520;
-  const w = Math.round(h * 0.58);
+  const w = Math.max(300, Math.round(h * 0.6));
   const mid = (items.length - 1) / 2;
   return (
     <>
@@ -72,23 +81,22 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   );
 };
 
-// до / после: две карточки рядом, шторка-ползунок проходит слева направо (before + after автора)
+// до / после: одно широкое окно, слева «его», справа «мой»; шторка открывает правую половину слева направо (before + after автора)
 const BeforeAfter: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const p = useIn(ins.from);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const sweep = interpolate(frame, [(ins.from + 0.5) * fps, (ins.from + 1.6) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+  const sweep = interpolate(frame, [(ins.from + 0.4) * fps, (ins.from + 1.4) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   const [a, b] = ins.media ?? [];
-  const h = ins.height ?? 620;
-  const w = 430;
-  const lab: React.CSSProperties = { position: "absolute", top: 12, left: 12, fontFamily: font, fontWeight: 800, fontSize: 28, color: "#111",
-    background: YELLOW_INS, padding: "4px 12px", borderRadius: 10 };
+  const h = ins.height ?? 560;
+  const lab: React.CSSProperties = { position: "absolute", top: 12, left: 12, fontFamily: font, fontWeight: 800, fontSize: 30, color: "#111",
+    background: YELLOW_INS, padding: "4px 14px", borderRadius: 10 };
   return (
-    <div style={{ position: "absolute", left: (1080 - 2 * w - 20) / 2, top: ins.top ?? 1100, display: "flex", gap: 20, opacity: p,
-      transform: `translateY(${(1 - p) * 30}px)` }}>
+    <div style={{ position: "absolute", left: 85, width: 910, height: h, top: ins.top ?? 1000, display: "flex", borderRadius: 22, overflow: "hidden",
+      background: "#1B1B1A", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>
       {[a, b].map((m, i) => m && (
-        <div key={i} style={{ position: "relative", width: w, height: h, ...frameStyle,
-          clipPath: i === 1 ? `inset(0 ${(1 - sweep) * 100}% 0 0 round 28px)` : undefined }}>
+        <div key={i} style={{ position: "relative", flex: 1, borderLeft: i ? "4px solid white" : undefined,
+          clipPath: i === 1 ? `inset(0 ${(1 - sweep) * 100}% 0 0)` : undefined }}>
           <Pic m={m} />
           <span style={lab}>{m.label ?? (i ? "после" : "до")}</span>
         </div>

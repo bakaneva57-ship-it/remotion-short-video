@@ -50,7 +50,7 @@ const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade 
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily, opacity: fade,
       letterSpacing: "-0.045em", textAlign: "center",
-      textShadow: y < 0.4 ? "0 0 26px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.75)" : "0 3px 14px rgba(0,0,0,0.38)" }}>
+      textShadow: y < 0.4 ? "0 0 26px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.75)" : "0 0 20px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.55)" }}>
       {white.length > 0 && <div style={{ ...line, fontWeight: 800 }}>{white.map((w, i) => <WordIn key={i} w={w} size={LINE} color={WHITE} />)}</div>}
       {yellow.length > 0 && <div style={{ ...line, fontWeight: 900, marginTop: white.length ? 4 : 0 }}>
         {yellow.map((w, i) => <WordIn key={i} w={w} size={ACCENT} color={YELLOW} />)}</div>}
@@ -195,7 +195,6 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
 const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   if (!plan.hook) return null;
-  const { fps } = useVideoConfig();
   const p = interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp", easing: ease });
   const card: React.CSSProperties = { position: "absolute", width: 260, height: 450, borderRadius: 22, overflow: "hidden", border: "6px solid white",
     boxShadow: "0 12px 30px rgba(0,0,0,0.4)" };
@@ -203,15 +202,11 @@ const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
     <>
       <div style={{ position: "absolute", top: 110, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150,
         letterSpacing: "-0.05em", color: YELLOW, textShadow: "0 4px 18px rgba(0,0,0,0.4)" }}>{plan.hook.text}</div>
-      <div style={{ ...card, top: 380, left: 30, transform: `rotate(-8deg) scale(${p})` }}>
-        <Img src={staticFile(plan.hook.cards[frame < 1.3 * fps ? 0 : 1])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      </div>
-      <div style={{ ...card, top: 420, right: 30, transform: `rotate(8deg) scale(${p})`, background: "#FAFAF8", fontFamily,
-        display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 22 }}>
-        <div style={{ fontSize: 22, fontWeight: 700, color: "#8A8A85" }}>посадочный</div>
-        <div style={{ fontSize: 76, fontWeight: 900, color: "#1F1F1D", letterSpacing: "-0.04em" }}>✈<br />PUS</div>
-        <div style={{ fontSize: 26, fontWeight: 800, color: "#2F7DF6" }}>Пусан</div>
-      </div>
+      {plan.hook.cards.slice(0, 2).map((c, i) => (
+        <div key={c} style={{ ...card, top: 380 + i * 40, [i ? "right" : "left"]: 30, transform: `rotate(${i ? 8 : -8}deg) scale(${p})` }}>
+          <Img src={staticFile(c)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+      ))}
     </>
   );
 };
