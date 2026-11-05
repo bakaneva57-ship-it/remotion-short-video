@@ -121,6 +121,8 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
                     if min(a["to"], b["to"]) - max(a["from"], b["from"]) > 0.3 and a["s"] != b["s"]  # смена фраз на месте — не наложение and _overlap(a["box"], b["box"]) > 0.05
                     and abs(a["box"][1] - b["box"][1]) < max(a["box"][3], b["box"][3]) * 1.2})
     add("text_on_text", "Текст не стоит на тексте (заголовок, подпись, надпись в кадре)", 8, clash, f"наложений: {len(clash)}", len(caps))
+    low = [w["from"] for w in wins if w["box"][1] + w["box"][3] > 0.80]
+    add("window_safe", "Окно не заходит в нижнюю зону Reels (ниже 80 % — описание и кнопки)", 6, low, f"окон в зоне кнопок: {len(low)}", len(wins))
     frz = _freezes(video)
     add("freeze", "Ничего не зависает (стоп-кадр > 0,8 с)", 8, frz, f"стоп-кадров: {len(frz)}")
     small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]

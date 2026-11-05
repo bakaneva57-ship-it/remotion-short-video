@@ -20,11 +20,11 @@ type Word = { text: string; t: number; accent: boolean };
 type Phrase = { from: number; to: number; accent: boolean; words: Word[]; y?: number };
 type Win = {
   kind: "ticket" | "checklist" | "compare" | "timer" | "note" | "versus"; from: number; to: number; title: string;
-  items?: [string, number][]; rows?: [string, number][]; verdict_at?: number; winner?: string; value?: string;
+  items?: [string, number][]; rows?: [string, number][]; verdict_at?: number; winner?: string; value?: string; photo?: string;
 };
 export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
-  hook: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
+  hook: { text: string; from: number; to: number; street_from: number }; end: { from: number; hold: number; account: string };
 };
 
 const sec = (f: number, fps: number) => f / fps;
@@ -41,12 +41,12 @@ const WordIn: React.FC<{ w: Word; size: number; color: string }> = ({ w, size, c
   );
 };
 
-const Caption: React.FC<{ p: Phrase; y: number }> = ({ p, y }) => {
+const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade }) => {
   const white = p.words.filter((w) => !w.accent);
   const yellow = p.words.filter((w) => w.accent);
   const line: React.CSSProperties = { display: "flex", justifyContent: "center", flexWrap: "wrap", lineHeight: 1.0 };
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily,
+    <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily, opacity: fade,
       letterSpacing: "-0.045em", textAlign: "center",
       textShadow: y < 0.4 ? "0 0 22px rgba(0,0,0,0.55), 0 3px 10px rgba(0,0,0,0.6)" : "0 3px 14px rgba(0,0,0,0.38)" }}>
       {white.length > 0 && <div style={{ ...line, fontWeight: 800 }}>{white.map((w, i) => <WordIn key={i} w={w} size={LINE} color={WHITE} />)}</div>}
@@ -71,9 +71,9 @@ const Check: React.FC<{ at: number; ok?: boolean; ask?: boolean }> = ({ at, ok =
 const Row: React.FC<{ children: React.ReactNode; at?: number }> = ({ children, at }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = at === undefined ? 1 : interpolate(frame, [at * fps - 2, at * fps + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (at !== undefined && frame < at * fps - 2) return null;  // пункт «печатается» в момент слова, до этого места не занимает
-  return <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "14px 4px", borderTop: "1px solid #ECECE8", opacity: p,
+  const p = at === undefined ? 1 : interpolate(frame, [at * fps, at * fps + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (at !== undefined && frame < at * fps) return null;  // пункт «печатается» в момент слова, до этого места не занимает
+  return <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 4px", borderTop: "1px solid #ECECE8", opacity: p,
     transform: `translateY(${(1 - p) * 10}px)` }}>{children}</div>;
 };
 
@@ -82,22 +82,27 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
   const { fps } = useVideoConfig();
   const text: React.CSSProperties = { fontSize: 36, fontWeight: 600, color: "#1F1F1D" };
   if (w.kind === "ticket") {
+    const go = interpolate(frame, [(w.from + 0.3) * fps, (w.from + 1.6) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
     return (
-      <div style={{ padding: "22px 30px 28px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ ...text, fontSize: 44 }}>Аэропорт</div>
-          <div style={{ fontSize: 40, color: "#8A8A85" }}>🚌 ⟶</div>
-          <div style={{ ...text, fontSize: 44 }}>моё место</div>
-        </div>
-        <div style={{ marginTop: 18 }}>
-          <span style={{ background: "#E9F7EE", color: "#1C8C4A", fontSize: 30, fontWeight: 800, padding: "8px 18px", borderRadius: 14 }}>✓ Билет куплен</span>
+      <div style={{ padding: "16px 26px 22px", display: "grid", gridTemplateColumns: "300px 1fr", gap: 22, alignItems: "center" }}>
+        <svg width={300} height={170} viewBox="0 0 300 170" style={{ background: "#E8F0EA", borderRadius: 16 }}>
+          <path d="M0 120 C60 110 90 140 150 130 S260 150 300 135 L300 170 L0 170Z" fill="#BFD8F2" />
+          <path d="M40 60 C110 30 170 110 255 80" fill="none" stroke="#C9CCC4" strokeWidth={10} strokeLinecap="round" />
+          <path d="M40 60 C110 30 170 110 255 80" fill="none" stroke="#2F7DF6" strokeWidth={10} strokeLinecap="round" strokeDasharray={260} strokeDashoffset={260 * (1 - go)} />
+          <circle cx={40} cy={60} r={12} fill="#1F1F1D" /><circle cx={255} cy={80} r={12} fill="#E5484D" />
+          <text x={22} y={32} fontSize={20} fontWeight={700} fill="#1F1F1D">✈ аэропорт</text>
+          <text x={200} y={118} fontSize={20} fontWeight={700} fill="#1F1F1D">моё место</text>
+        </svg>
+        <div>
+          <div style={{ ...text, fontSize: 40, lineHeight: 1.1 }}>🚌 автобус</div>
+          <div style={{ marginTop: 16 }}><span style={{ background: "#E9F7EE", color: "#1C8C4A", fontSize: 28, fontWeight: 800, padding: "8px 16px", borderRadius: 14 }}>✓ билет куплен</span></div>
         </div>
       </div>
     );
   }
   if (w.kind === "checklist" || w.kind === "note") {
     return (
-      <div style={{ padding: "6px 30px 16px" }}>
+      <div style={{ padding: "6px 26px 14px", display: "grid", gridTemplateColumns: (w.items ?? []).length > 3 ? "1fr 1fr" : "1fr", columnGap: 24 }}>
         {(w.items ?? []).map(([label, at], i) => (
           <Row key={i} at={at - 0.15}><Check at={at} ask={w.kind === "note"} /><span style={text}>{label}</span></Row>
         ))}
@@ -108,7 +113,8 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
     return (
       <div style={{ padding: "6px 30px 16px" }}>
         {(w.items ?? []).map(([label, at], i) => (
-          <Row key={i} at={at - 0.15}><Check at={at} ok={i > 0} /><span style={{ ...text, fontWeight: i > 0 ? 800 : 600 }}>{label}</span></Row>
+          <Row key={i} at={at - 0.15}><Check at={at} ok={i > 0} /><span style={{ ...text, fontWeight: i > 0 ? 800 : 600 }}>{label}</span>
+            {i > 0 && w.photo && <Img src={staticFile(w.photo)} style={{ marginLeft: "auto", width: 150, height: 100, objectFit: "cover", borderRadius: 12 }} />}</Row>
         ))}
       </div>
     );
@@ -117,13 +123,13 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
     const v = w.verdict_at ?? w.to;
     const after = frame >= v * fps;
     return (
-      <div style={{ padding: "6px 30px 16px" }}>
+      <div style={{ padding: "6px 26px 14px", display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 24 }}>
         {(w.rows ?? []).map(([label, at], i) => (
-          <Row key={i} at={at}><Check at={v} ok={false} /><span style={text}>{label}</span>
-            <span style={{ marginLeft: "auto", fontSize: 30, color: "#E5484D", fontWeight: 800, opacity: after ? 1 : 0 }}>не так</span></Row>
+          <Row key={i} at={at}><Check at={v} ok={false} /><span style={{ ...text, fontSize: 32, whiteSpace: "nowrap" }}>{label}</span>
+            <span style={{ marginLeft: "auto", fontSize: 24, color: "#E5484D", fontWeight: 800, whiteSpace: "nowrap", opacity: after ? 1 : 0 }}>не так</span></Row>
         ))}
         <Row at={v}><Check at={v + 0.05} /><span style={{ ...text, fontSize: 44, fontWeight: 900 }}>{w.winner}</span>
-          <span style={{ marginLeft: "auto", fontSize: 34, color: "#1C8C4A", fontWeight: 900 }}>как дома</span></Row>
+          <span style={{ marginLeft: "auto", fontSize: 28, color: "#1C8C4A", fontWeight: 900, whiteSpace: "nowrap" }}>как дома</span></Row>
       </div>
     );
   }
@@ -142,7 +148,7 @@ const MacWindow: React.FC<{ w: Win }> = ({ w }) => {
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [w.from * fps, w.from * fps + WIN_IN], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   return (
-    <div style={{ position: "absolute", left: 97, width: 886, top: 1350, opacity: p, transform: `translateY(${(1 - p) * 26}px) scale(${0.92 + 0.08 * p})`,
+    <div style={{ position: "absolute", left: 97, width: 886, bottom: 420, opacity: p, transform: `translateY(${(1 - p) * 26}px) scale(${0.92 + 0.08 * p})`,
       transformOrigin: "50% 100%", background: "rgba(250,250,248,0.97)", borderRadius: 22, overflow: "hidden", fontFamily,
       boxShadow: "0 18px 50px rgba(0,0,0,0.35)" }}>
       <div style={{ height: 50, display: "flex", alignItems: "center", gap: 10, padding: "0 18px", borderBottom: "1px solid #E6E6E1", background: "#F2F2EF" }}>
@@ -183,17 +189,24 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
 
 const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: ease });
+  const { fps } = useVideoConfig();
+  const p = interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp", easing: ease });
+  const card: React.CSSProperties = { position: "absolute", width: 230, height: 400, borderRadius: 22, overflow: "hidden", border: "6px solid white",
+    boxShadow: "0 12px 30px rgba(0,0,0,0.4)" };
   return (
     <>
-      <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150,
-        letterSpacing: "-0.05em", color: YELLOW, textShadow: "0 4px 18px rgba(0,0,0,0.4)", opacity: p, filter: `blur(${(1 - p) * 8}px)` }}>
-        {plan.hook.text}</div>
-      {plan.hook.cards.map((c, i) => (
-        <Img key={c} src={staticFile(c)} style={{ position: "absolute", top: 380 + i * 40, [i ? "right" : "left"]: 40, width: 220, borderRadius: 22,
-          border: "6px solid white", boxShadow: "0 12px 30px rgba(0,0,0,0.4)", opacity: p,
-          transform: `rotate(${i ? 8 : -8}deg) translateY(${(1 - p) * 30}px)` }} />
-      ))}
+      <div style={{ position: "absolute", top: 110, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150,
+        letterSpacing: "-0.05em", color: YELLOW, textShadow: "0 4px 18px rgba(0,0,0,0.4)" }}>{plan.hook.text}</div>
+      <div style={{ ...card, top: 380, left: 36, transform: `rotate(-8deg) scale(${p})` }}>
+        <OffthreadVideo src={staticFile(plan.video)} muted playbackRate={0.35} startFrom={Math.round(plan.hook.street_from * fps)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </div>
+      <div style={{ ...card, top: 420, right: 36, transform: `rotate(8deg) scale(${p})`, background: "#FAFAF8", fontFamily,
+        display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 22 }}>
+        <div style={{ fontSize: 22, fontWeight: 700, color: "#8A8A85" }}>посадочный</div>
+        <div style={{ fontSize: 76, fontWeight: 900, color: "#1F1F1D", letterSpacing: "-0.04em" }}>✈<br />PUS</div>
+        <div style={{ fontSize: 26, fontWeight: 800, color: "#2F7DF6" }}>Пусан</div>
+      </div>
     </>
   );
 };
@@ -226,8 +239,10 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const videoFrames = Math.floor(plan.duration * fps) - 1;
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
+  const winAtStart = phrase && plan.windows.some((w) => phrase.from >= w.from - 0.05 && phrase.from < w.to);
+  const fade = interpolate(t, [plan.end.from, plan.end.from + 0.3], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
-  const y = win ? 0.16 : (phrase?.y ?? 0.705);
+  const y = winAtStart ? 0.19 : (phrase?.y ?? 0.705);
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
@@ -235,7 +250,7 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       {t < plan.hook.to && <Hook plan={plan} />}
       {win && <MacWindow key={win.from} w={win} />}
       {t >= plan.end.from && <End plan={plan} />}
-      {phrase && <Caption key={phrase.from} p={phrase} y={y} />}
+      {phrase && fade > 0 && <Caption key={phrase.from} p={phrase} y={y} fade={fade} />}
       <Nick plan={plan} />
       {plan.windows.map((w) => (
         <Sequence key={w.from} from={Math.round(w.from * fps)} durationInFrames={20}><Audio src={staticFile("assets/sfx/click.wav")} volume={0.22} /></Sequence>
