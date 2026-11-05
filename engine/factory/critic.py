@@ -1,0 +1,180 @@
+"""Проверяющий: машинная оценка черновика по правилам завода и сверка со стилем рефа → балл 0–100 и список провалов.
+
+Архитектура: knowledge/architecture/critic-v0.1.md. Порог «к пользователю» считается вместе с Критиком-вкусом (агент Claude).
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from . import layers, reading
+
+WINDOW_MIN_PX = 400
+MAX_WORDS = 4
+PAUSE_S = 0.7
+FACE_GAP_S = 5.0
+ACCOUNT = "dadaria"
+
+
+def _overlap(a: list[float], b: list[float]) -> float:
+    """Доля площади рамки a, закрытой рамкой b (рамки x, y, w, h в долях кадра)."""
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[0] + a[2], b[0] + b[2]), min(a[1] + a[3], b[1] + b[3])
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    return inter / (a[2] * a[3] + 1e-9)
+
+
+def _faces_at(faces: list[dict], t0: float, t1: float) -> list[list[float]]:
+    return [f["box"] for f in faces if f["from"] < t1 and f["to"] > t0]
+
+
+def _pauses(video: Path, sr: int = 16000) -> list[float]:
+    """Паузы в речи длиннее PAUSE_S (секунда начала каждой)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
+    pcm = np.frombuffer(r.stdout, dtype=np.float32)
+    hop = int(0.05 * sr)
+    n = pcm.size // hop
+    if n < 20:
+        return []
+    db = 20 * np.log10(np.sqrt((pcm[: n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9)
+    loud = db > np.percentile(db, 90) - 25
+    idx = np.nonzero(loud)[0]
+    if idx.size == 0:
+        return []
+    out, run = [], 0
+    for i in range(idx[0], idx[-1] + 1):
+        run = 0 if loud[i] else run + 1
+        if run == int(PAUSE_S / 0.05):
+            out.append(round((i - run + 1) * 0.05, 2))
+    return out
+
+
+def _panel_width_px(video: Path, t: float, box: list[float]) -> float:
+    """Ширина светлой панели окна (px из 1080) по кадру: самая длинная полоса светлых пикселей в строках внутри рамки текста
+    (пропуски ≤ 12 px — это буквы). Текст внутри окна уже окна, поэтому меряем панель, а не текст (5.11)."""
+    w, h = 360, 640
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", f"scale={w}:{h},format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    if len(r.stdout) < w * h:
+        return box[2] * 1080
+    g = np.frombuffer(r.stdout[: w * h], dtype=np.uint8).reshape(h, w)
+    best = 0
+    for y in np.linspace(box[1] * h, (box[1] + box[3]) * h, 7).astype(int).clip(0, h - 1):
+        run = gap = 0
+        for v in g[y]:
+            if v > 225:
+                run, gap = run + 1 + gap, 0
+            elif run and gap < 12:
+                gap += 1
+            else:
+                best, run, gap = max(best, run), 0, 0
+        best = max(best, run)
+    return max(best * 1080 / w, box[2] * 1080)
+
+
+def _lufs(video: Path) -> float | None:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(m[-1]) if m else None
+
+
+def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
+          account: str = ACCOUNT, draft: bool = False) -> dict[str, Any]:
+    rd = reading.read(video)
+    caps_layers = layers.captions(video, rd)
+    wins = layers.windows(rd)
+    lay = layers.summary(caps_layers, wins)
+    caps = [t for t in rd["text"] if t["kind"] == "caption"]
+    faces = rd["faces"]
+    dur = rd["duration"]
+    checks: list[dict[str, Any]] = []
+
+    def add(cid: str, rule: str, weight: int, bad: list, detail: str, total: int | None = None) -> None:
+        share_ok = 1.0 if not total else max(0.0, 1 - len(bad) / total)
+        ok = not bad
+        checks.append({"id": cid, "rule": rule, "weight": weight, "ok": ok, "earned": round(weight * (1.0 if ok else share_ok * 0.5), 1),
+                       "detail": detail, "seconds": [round(b, 2) for b in bad[:12]]})
+
+    on_face = [c["from"] for c in caps if any(_overlap(c["box"], f) > 0.15 for f in _faces_at(faces, c["from"], c["to"]))]
+    add("text_on_face", "Текст не заходит на лицо", 15, on_face, f"подписей на лице: {len(on_face)} из {len(caps)}", len(caps))
+    win_face = [w["from"] for w in wins if any(_overlap(f, w["box"]) > 0.2 for f in _faces_at(faces, w["from"], w["to"]))]
+    add("window_on_face", "Окна/вставки не закрывают лицо", 15, win_face, f"окон на лице: {len(win_face)} из {len(wins)}", len(wins))
+    long_caps = [c["from"] for c in caps if len(c["s"].split()) > MAX_WORDS]
+    add("words", f"Не больше {MAX_WORDS} слов в куске подписи", 8, long_caps, f"длинных подписей: {len(long_caps)}", len(caps))
+    off = [c["from"] for c in caps if c["box"][0] < 0.04 or c["box"][0] + c["box"][2] > 0.96 or c["box"][1] + c["box"][3] > 0.96]
+    add("in_frame", "Подпись целиком в кадре (поля 4 %)", 6, off, f"у края: {len(off)}", len(caps))
+    on_win = [c["from"] for w in wins for c in caps if c["from"] < w["to"] and c["to"] > w["from"] and _overlap(c["box"], w["box"]) > 0.3]
+    add("text_on_window", "Подпись не стоит на окне/плашке", 8, on_win, f"подписей на окне: {len(on_win)}", len(caps))
+    small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
+    add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
+    pauses = _pauses(video)
+    add("pauses", f"Нет пауз длиннее {PAUSE_S} с", 8, pauses, f"пауз: {len(pauses)}")
+    seen = sorted((f["from"], f["to"]) for f in faces)
+    gaps, last = [], 0.0
+    for a, b in seen:
+        if a - last > FACE_GAP_S:
+            gaps.append(last)
+        last = max(last, b)
+    if dur - last > FACE_GAP_S:
+        gaps.append(last)
+    add("face_gap", f"Человек в кадре не реже чем раз в {FACE_GAP_S:.0f} с", 6, gaps, f"разрывов: {len(gaps)}")
+    if draft:  # громкость выравнивает выпускной рендер (render_deliver.sh); на черновике не оцениваем, но показываем
+        checks.append({"id": "loudness", "rule": "Громкость −14 LUFS ± 1,5", "weight": 0, "ok": True, "earned": 0,
+                       "detail": f"черновик: {_lufs(video)} LUFS, выровняет выпускной рендер", "seconds": []})
+    else:
+        lufs = _lufs(video)
+        add("loudness", "Громкость −14 LUFS ± 1,5", 4, [] if lufs is not None and abs(lufs + 14) <= 1.5 else [0.0], f"{lufs} LUFS")
+    tail = " ".join(t["s"].lower() for t in rd["text"] if t["to"] > dur - 6) + " ".join(rd.get("watermark", [])).lower()
+    add("account", f"В конце аккаунт {account}", 4, [] if account in tail.replace(" ", "") else [round(dur - 6, 1)], "в последних 6 с")
+
+    match: dict[str, Any] = {}
+    if style_numbers:
+        mine = rd["numbers"]
+        def near(key: str, tol: float, rel: bool = False) -> tuple[bool, str]:
+            a, b = mine.get(key), style_numbers.get(key)
+            if a is None or b is None:
+                return True, "нет данных"
+            ok = abs(a - b) <= (tol * b if rel else tol)
+            return ok, f"у нас {a}, у рефа {b}"
+        for cid, rule, key, tol, rel in [("style_words", "Слов в подписи как у рефа (±0,7)", "caption_words_avg", 0.7, False),
+                                         ("style_hold", "Подпись держится как у рефа (±40 %)", "caption_hold_avg_s", 0.4, True),
+                                         ("style_accent", "Доля акцента как у рефа (±0,1)", None, 0.1, False)]:
+            if key is None:
+                a, b = lay.get("accent_share"), (style_layers or {}).get("accent_share")
+                ok = a is None or b is None or abs(a - b) <= tol
+                txt = f"у нас {a}, у рефа {b}"
+            else:
+                ok, txt = near(key, tol, rel)
+            add(cid, rule, 4, [] if ok else [0.0], txt)
+            match[cid] = txt
+        zone_ok = mine.get("caption_zone") == style_numbers.get("caption_zone") or not style_numbers.get("caption_zone")
+        add("style_zone", "Зона подписей как у рефа", 4, [] if zone_ok else [0.0],
+            f"у нас {mine.get('caption_zone')}, у рефа {style_numbers.get('caption_zone')}")
+        want = (style_layers or {}).get("caption_in")
+        got = lay.get("caption_in")
+        key_ok = not want or (got and any(k in got for k in want.split(" + ")))
+        add("style_entry", "Подпись появляется как у рефа", 4, [] if key_ok else [0.0], f"у нас «{got}», у рефа «{want}»")
+
+    total = sum(c["weight"] for c in checks)
+    score = round(100 * sum(c["earned"] for c in checks) / total) if total else 0
+    return {"video": str(video), "score": score, "verdict": "пользователю" if score >= 85 else "на правки",
+            "checks": checks, "layers": lay, "numbers": rd["numbers"]}
+
+
+def report(res: dict[str, Any]) -> str:
+    lines = [f"Проверяющий: {res['score']}/100 → {res['verdict']}"]
+    for c in res["checks"]:
+        mark = "✓" if c["ok"] else "✗"
+        sec = f" (с: {', '.join(map(str, c['seconds']))})" if c["seconds"] and not c["ok"] else ""
+        lines.append(f"  {mark} {c['rule']}: {c['detail']}{sec}")
+    return "\n".join(lines)
+
+
+def save(res: dict[str, Any], out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, ensure_ascii=False, indent=1))

@@ -1,4 +1,5 @@
 import { Composition, Folder, staticFile } from "remotion";
+import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import {
   CaptionedVideo,
   calculateCaptionedVideoMetadata,
@@ -242,6 +243,9 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ src: staticFile("crypto1.mp4") }}
         />
         <Composition id="Crypto-Hook" component={HookReel} width={720} height={1280} fps={HOOK_FPS} durationInFrames={HOOK_FRAMES} />
+      </Folder>
+      <Folder name="Tenfold">
+        <Composition id="Tenfold-Test" component={TenfoldTest} width={1080} height={1920} fps={30} durationInFrames={TENFOLD_TEST_FRAMES} />
       </Folder>
       <Folder name="Nata">
         <Composition id="Nata-Proba" component={NataProba} width={1080} height={1920} fps={NATA_FPS} durationInFrames={NATA_PROBA_FRAMES} defaultProps={{ draft: false }} />

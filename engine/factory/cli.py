@@ -291,6 +291,40 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
     rep.done(0)
 
 
+@main.command("critic", help="Проверяющий: балл 0–100 черновика по правилам завода и сверка со стилем рефа (critic-v0.1)")
+@click.argument("video", type=click.Path(exists=True, dir_okay=False))
+@click.option("--ref", "ref_id", help="реф-образец стиля (ref:…): с ним сверяются цифры подписей и появление")
+@click.option("--account", default="dadaria", show_default=True, help="аккаунт, который должен быть в конце ролика")
+@click.option("--draft", is_flag=True, help="черновик: громкость не оценивается (её выравнивает выпускной рендер)")
+@json_opt
+def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, as_json: bool) -> None:
+    from pathlib import Path as _P
+    from . import critic as C, layers as LY
+    from .paths import FACTORY
+    rep = Report("critic", as_json)
+    style_numbers = style_layers = None
+    if ref_id:
+        ev = next((e for e in ev_mod.find("analysis.done", ref_id) if e["data"]["kind"] == "reading"), None)
+        if not ev:
+            rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
+        rd = json.loads((FACTORY / ev["data"]["data_path"]).read_text())
+        style_numbers = rd["numbers"]
+        lay_file = (FACTORY / ev["data"]["data_path"]).with_name("layers.json")
+        if lay_file.exists():
+            style_layers = json.loads(lay_file.read_text())["summary"]
+        else:
+            ref_video = next(e for e in ev_mod.find("reference.added", ref_id))["data"]["path"]
+            caps = LY.captions(FACTORY / ref_video, rd)
+            style_layers = LY.summary(caps, LY.windows(rd))
+            lay_file.write_text(json.dumps({"summary": style_layers, "captions": caps}, ensure_ascii=False))
+    res = C.check(_P(video), style_numbers, style_layers, account, draft)
+    out = _P(video).parent / "critic" / f"{_P(video).stem}.json"
+    C.save(res, out)
+    rep.data.update({"score": res["score"], "verdict": res["verdict"], "file": str(out)})
+    rep.say(C.report(res))
+    rep.done(0)
+
+
 @main.command("footage", help="Разбор папки исходников (tools/footage.py) → projects/<проект>/footage/ + событие и листы в Базу")
 @click.argument("src")
 @click.option("--project", required=True, help="код проекта, например busan")
