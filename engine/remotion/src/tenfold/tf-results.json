@@ -1016,7 +1016,7 @@
   {
    "from": 40.876,
    "to": 41.756,
-   "accent": true,
+   "accent": false,
    "words": [
     {
      "text": "намного",
@@ -1026,7 +1026,7 @@
     {
      "text": "больше",
      "t": 41.276,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
@@ -1202,27 +1202,27 @@
   },
   {
    "from": 49.356,
-   "to": 50.556,
-   "accent": true,
+   "to": 49.956,
+   "accent": false,
    "words": [
     {
      "text": "просто",
      "t": 49.356,
      "accent": false
-    },
-    {
-     "text": "покемоны",
-     "t": 49.956,
-     "accent": true
     }
    ],
    "y": 0.705
   },
   {
-   "from": 50.556,
+   "from": 49.956,
    "to": 51.596,
    "accent": false,
    "words": [
+    {
+     "text": "покемоны",
+     "t": 49.956,
+     "accent": false
+    },
     {
      "text": "или",
      "t": 50.556,
@@ -1793,7 +1793,7 @@
   {
    "kind": "fan",
    "from": 15.96,
-   "to": 22.18,
+   "to": 19.82,
    "media": [
     {
      "src": "assets/library/жизнь-быт-путешествия/114-парень-в-душе-с-полотенцем.mp4",
@@ -1806,46 +1806,36 @@
      "from": 1.0
     },
     {
-     "src": "assets/library/жизнь-быт-путешествия/124-кухня-режет-банан.mp4",
-     "video": true,
-     "from": 2.0
-    },
-    {
-     "src": "assets/library/жизнь-быт-путешествия/134-девушка-скучает-крупно.mp4",
-     "video": true,
-     "from": 1.0
-    },
-    {
      "src": "assets/library/жизнь-быт-путешествия/078-парень-у-бассейна-бали.mp4",
      "video": true,
      "from": 2.0
     }
    ],
-   "height": 480,
+   "height": 526,
    "top": 971
   },
   {
    "kind": "card",
-   "from": 22.18,
-   "to": 25.22,
-   "text": "учу Claude",
+   "from": 19.82,
+   "to": 22.86,
+   "media": [
+    {
+     "src": "assets/library/жизнь-быт-путешествия/134-девушка-скучает-крупно.mp4",
+     "video": true,
+     "from": 1.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
    "top": 962,
    "height": 535
   },
   {
    "kind": "card",
-   "from": 25.22,
+   "from": 22.86,
    "to": 28.3,
-   "media": [
-    {
-     "src": "assets/library/жизнь-быт-путешествия/130-тренировка-красный-фон.mp4",
-     "video": true,
-     "from": 5.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 45%"
-    }
-   ],
+   "text": "учу Claude",
    "top": 971,
    "height": 526
   },
@@ -1853,16 +1843,7 @@
    "kind": "card",
    "from": 28.3,
    "to": 32.5,
-   "media": [
-    {
-     "src": "assets/library/стиль-аркейн/069-аркейн-страх-пуля.mp4",
-     "video": true,
-     "from": 0.3,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 50%"
-    }
-   ],
+   "text": "война ИИ",
    "top": 951,
    "height": 546
   },
@@ -1888,7 +1869,7 @@
      100
     ]
    ],
-   "caption": "сколько может выучить",
+   "caption": "",
    "top": 981
   },
   {
@@ -1900,28 +1881,19 @@
    "height": 537
   },
   {
-   "kind": "fan",
+   "kind": "card",
    "from": 47.0,
    "to": 51.6,
    "media": [
     {
-     "src": "assets/library/фото-ии-персонажи-3д/310.jpg"
-    },
-    {
-     "src": "assets/library/фото-ии-персонажи-3д/312.jpg"
-    },
-    {
-     "src": "assets/library/фото-ии-персонажи-3д/313.jpg"
-    },
-    {
-     "src": "assets/library/фото-ии-персонажи-3д/337.jpg"
-    },
-    {
-     "src": "assets/library/фото-ии-персонажи-3д/308.jpg"
+     "src": "assets/library/фото-ии-персонажи-3д/337.jpg",
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 12%"
     }
    ],
-   "height": 480,
-   "top": 962
+   "top": 962,
+   "height": 535
   },
   {
    "kind": "beforeafter",
@@ -2013,14 +1985,14 @@
      100
     ]
    ],
-   "caption": "ИИ в интернете",
+   "caption": "ИИ в сети",
    "top": 951
   },
   {
    "kind": "comment",
    "from": 69.22,
    "to": 73.096,
-   "text": "ваша версия? ↓",
+   "text": "ваша? ↓",
    "top": 1367
   }
  ],
@@ -2041,7 +2013,8 @@
   "from": 0.0,
   "to": 2.79,
   "cards": [
-   "blog-15k/me-2.jpg"
+   "blog-15k/me-2.jpg",
+   "assets/library/фото-ии-персонажи-3д/480.jpg"
   ]
  },
  "music": {

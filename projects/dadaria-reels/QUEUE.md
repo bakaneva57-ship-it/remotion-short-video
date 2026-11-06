@@ -10,7 +10,7 @@
 2. Взять **первый** ролик со статусом «ждёт плана», у которого есть `-grade.mp4` → агент general-purpose по памятке
    `knowledge/formats/talking-head/tenfold-batch.md` (образец задания — как для tf-skills: код, клип, тема, zone, порт 3192+).
    Можно два агента параллельно, но рендер — по одному.
-3. План готов → `cd engine/remotion && zsh scripts/tenfold_finish.sh <код> 1` → Проверяющий.
+3. План готов → строка «<код> <N>» в `engine/remotion/data/tenfold-queue.txt`; очередь `zsh scripts/tenfold_queue.sh data/tenfold-queue.txt` (одна, фоном; итоги — `data/tenfold-queue.log`). **Не делать цепочек с pgrep** (находят сами себя).
    ≥ 85 → Критик (агент `critic`, sonnet, один раз) → итог 0,6·П + 0,4·К ≥ 85 → сдать:
    `tools/factory video draft <черновик> --video video:dadaria-reels/<код> --title "<тема>" --style style:tenfoldmarc-v2-v3-v5
    --version "черновик N" --plan engine/remotion/src/tenfold/<код>.json --no-check --taste <К> --rounds <n>
@@ -25,7 +25,7 @@
 | tf-skills | IMG_9629 | Скиллы, Blender, Seedance | top | ✅ в Студии (черновик 2, П 99, К 80) |
 | tf-feed | IMG_9627 | Лента — одно полотно: все монтируют через Claude | top | черновик 2: П 93, К 78 (итог 87); надпись «монтаж че…» обрезана → черновик 3 в конце очереди → сдать с --taste 78 |
 | tf-trends | IMG_9639 | Тренды контента: блогерские объединения | auto | черновик 2: П 89, но почта на экране ноутбука 55,5 с → клип 131 → рендер черновика 3 после tf-results |
-| tf-results | IMG_9631 | Почему у одних получается, у других нет — чему научили модель | top | план готов → рендер после tf-feed 2 |
+| tf-results | IMG_9631 | Почему у одних получается, у других нет — чему научили модель | top | черновик 1: П 93, К 74 (85,4) → агент правит → «tf-results 2» в очередь, сдать с К≈80 после П |
 | tf-scripts | IMG_9634 | Все забывают про сценарии | top | план готов → рендер после tf-trends 3 |
 | tf-advice | IMG_9636 | Совет 25-летним (интервью Глеба Соломина с экс-фаундером Google) | top | план готов → рендер после tf-scripts |
 | tf-wife | IMG_9642 | Качества идеальной жены | auto | план готов (106 с) → рендер после tf-feed 3; проверить экран ноутбука в 061 (79 с) на почту |
