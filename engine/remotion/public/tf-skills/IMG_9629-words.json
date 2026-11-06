@@ -1,0 +1,146 @@
+[
+  {
+    "text": "Что",
+    "startMs": 74,
+    "endMs": 354,
+    "timestampMs": 214,
+    "confidence": 1.0,
+    "speechEndMs": 354
+  },
+  {
+    "text": " меняется",
+    "startMs": 354,
+    "endMs": 714,
+    "timestampMs": 534,
+    "confidence": 1.0,
+    "speechEndMs": 794
+  },
+  {
+    "text": " в",
+    "startMs": 714,
+    "endMs": 794,
+    "timestampMs": 754,
+    "confidence": 1.0,
+    "speechEndMs": 874
+  },
+  {
+    "text": " монтаже",
+    "startMs": 794,
+    "endMs": 1194,
+    "timestampMs": 994,
+    "confidence": 1.0,
+    "speechEndMs": 1194
+  },
+  {
+    "text": " в",
+    "startMs": 1194,
+    "endMs": 1274,
+    "timestampMs": 1234,
+    "confidence": 1.0,
+    "speechEndMs": 1354
+  },
+  {
+    "text": " клоде,",
+    "startMs": 1274,
+    "endMs": 1754,
+    "timestampMs": 1514,
+    "confidence": 1.0,
+    "speechEndMs": 1674
+  },
+  {
+    "text": " когда",
+    "startMs": 1754,
+    "endMs": 2074,
+    "timestampMs": 1914,
+    "confidence": 1.0,
+    "speechEndMs": 2074
+  },
+  {
+    "text": " ты",
+    "startMs": 2074,
+    "endMs": 2194,
+    "timestampMs": 2134,
+    "confidence": 1.0,
+    "speechEndMs": 2234
+  },
+  {
+    "text": " добавляешь",
+    "startMs": 2194,
+    "endMs": 2914,
+    "timestampMs": 2554,
+    "confidence": 1.0,
+    "speechEndMs": 2754
+  },
+  {
+    "text": " скиллы",
+    "startMs": 2914,
+    "endMs": 3634,
+    "timestampMs": 3274,
+    "confidence": 1.0,
+    "speechEndMs": 3434
+  },
+  {
+    "text": " Blnder,",
+    "startMs": 3634,
+    "endMs": 4274,
+    "timestampMs": 3954,
+    "confidence": 1.0,
+    "speechEndMs": 4154
+  },
+  {
+    "text": " сuденce?",
+    "startMs": 4274,
+    "endMs": 4954,
+    "timestampMs": 4614,
+    "confidence": 1.0,
+    "speechEndMs": 4954
+  },
+  {
+    "text": " Как",
+    "startMs": 4954,
+    "endMs": 5234,
+    "timestampMs": 5094,
+    "confidence": 1.0,
+    "speechEndMs": 5234
+  },
+  {
+    "text": " это",
+    "startMs": 5234,
+    "endMs": 5314,
+    "timestampMs": 5274,
+    "confidence": 1.0,
+    "speechEndMs": 5394
+  },
+  {
+    "text": " подключить,",
+    "startMs": 5314,
+    "endMs": 5834,
+    "timestampMs": 5574,
+    "confidence": 1.0,
+    "speechEndMs": 5794
+  },
+  {
+    "text": " рассказала",
+    "startMs": 5834,
+    "endMs": 6234,
+    "timestampMs": 6034,
+    "confidence": 1.0,
+    "speechEndMs": 6314
+  },
+  {
+    "text": " в",
+    "startMs": 6234,
+    "endMs": 6314,
+    "timestampMs": 6274,
+    "confidence": 1.0,
+    "speechEndMs": 6394
+  },
+  {
+    "text": " описании.",
+    "startMs": 6314,
+    "endMs": 6924,
+    "timestampMs": 6619,
+    "confidence": 1.0,
+    "speechEndMs": 6754
+  }
+]

@@ -23,6 +23,7 @@
 - **Почему:** находки агентов tf-scripts, tf-advice, tf-results (6.11).
 - **Затронуто:** `engine/remotion/scripts/plans/tenfold_lib.py`, `src/tenfold/tf-*.json`; tf-trends — клип 058 (почта на экране) → 131.
 - **Проверено:** длины 6 планов против ffprobe (расхождение ≤ 0,02 с).
+  Данные партии в git: расшифровки, лица, тайминги (`data/tf-*`, `public/tf-*/*.json`); видео, логи и `critic/` — вне git (.gitignore).
 - **Откат:** 88b0763
 
 ## 2026-11-06 (14) — Проверяющий: нижняя зона 90 % при low; чистый live-vibe (без ника); запрет live-* для агентов

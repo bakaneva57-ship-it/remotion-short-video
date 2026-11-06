@@ -59,3 +59,8 @@ renders
 
 # Higgsfield Video Engineer (чужой репозиторий, обновлять git pull)
 engine/video-engineer/
+
+# логи подготовки и рендера партии (6.11)
+engine/remotion/public/*/prep.log
+engine/remotion/public/*/render-*.log
+critic/
