@@ -2,6 +2,8 @@ import { Composition, Folder, staticFile } from "remotion";
 import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import { OpusLifehack, OPUS_FRAMES } from "./tenfold/OpusLifehack";
 import { Blog15k, BLOG_FRAMES } from "./tenfold/Blog15k";
+import { TENFOLD_BATCH } from "./tenfold/registry";
+import { TenfoldTalk, tenfoldFrames } from "./tenfold/TenfoldTalk";
 import {
   CaptionedVideo,
   calculateCaptionedVideoMetadata,
@@ -250,6 +252,9 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Tenfold-Test" component={TenfoldTest} width={1080} height={1920} fps={30} durationInFrames={TENFOLD_TEST_FRAMES} />
         <Composition id="Tenfold-Opus" component={OpusLifehack} width={1080} height={1920} fps={30} durationInFrames={OPUS_FRAMES} />
         <Composition id="Tenfold-Blog" component={Blog15k} width={1080} height={1920} fps={30} durationInFrames={BLOG_FRAMES} />
+        {TENFOLD_BATCH.map(({ id, plan }) => (
+          <Composition key={id} id={id} component={TenfoldTalk} width={1080} height={1920} fps={30} durationInFrames={tenfoldFrames(plan)} defaultProps={{ plan }} />
+        ))}
       </Folder>
       <Folder name="Nata">
         <Composition id="Nata-Proba" component={NataProba} width={1080} height={1920} fps={NATA_FPS} durationInFrames={NATA_PROBA_FRAMES} defaultProps={{ draft: false }} />

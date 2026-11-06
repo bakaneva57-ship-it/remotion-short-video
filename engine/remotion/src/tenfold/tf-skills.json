@@ -1,0 +1,212 @@
+{
+ "video": "tf-skills/IMG_9629-grade.mp4",
+ "duration": 6.7,
+ "top_y": 0.21,
+ "phrases": [
+  {
+   "from": 0.074,
+   "to": 0.714,
+   "accent": true,
+   "words": [
+    {
+     "text": "что",
+     "t": 0.074,
+     "accent": false
+    },
+    {
+     "text": "меняется",
+     "t": 0.354,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 0.714,
+   "to": 1.754,
+   "accent": false,
+   "words": [
+    {
+     "text": "в",
+     "t": 0.714,
+     "accent": false
+    },
+    {
+     "text": "монтаже",
+     "t": 0.794,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 1.194,
+     "accent": false
+    },
+    {
+     "text": "Claude",
+     "t": 1.274,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 1.754,
+   "to": 2.914,
+   "accent": false,
+   "words": [
+    {
+     "text": "когда",
+     "t": 1.754,
+     "accent": false
+    },
+    {
+     "text": "ты",
+     "t": 2.074,
+     "accent": false
+    },
+    {
+     "text": "добавляешь",
+     "t": 2.194,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 2.914,
+   "to": 4.274,
+   "accent": true,
+   "words": [
+    {
+     "text": "скиллы",
+     "t": 2.914,
+     "accent": true
+    },
+    {
+     "text": "blender",
+     "t": 3.634,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 4.274,
+   "to": 4.954,
+   "accent": false,
+   "words": [
+    {
+     "text": "seedance?",
+     "t": 4.274,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 4.954,
+   "to": 5.834,
+   "accent": false,
+   "words": [
+    {
+     "text": "как",
+     "t": 4.954,
+     "accent": false
+    },
+    {
+     "text": "это",
+     "t": 5.234,
+     "accent": false
+    },
+    {
+     "text": "подключить",
+     "t": 5.314,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 5.834,
+   "to": 6.7,
+   "accent": false,
+   "words": [
+    {
+     "text": "рассказала",
+     "t": 5.834,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 6.234,
+     "accent": false
+    },
+    {
+     "text": "описании",
+     "t": 6.314,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  }
+ ],
+ "windows": [],
+ "inserts": [
+  {
+   "kind": "fan",
+   "from": 1.75,
+   "to": 4.95,
+   "media": [
+    {
+     "src": "opus-lifehack/claude-star.jpg",
+     "label": "скиллы"
+    },
+    {
+     "src": "assets/library/мультики-3д/007-3д-девушки-на-заводе.mp4",
+     "video": true,
+     "from": 1.0,
+     "label": "Blender"
+    },
+    {
+     "src": "assets/library/ии-люди-аватары/091-ии-девушка-кот-рыбий-глаз.mp4",
+     "video": true,
+     "from": 0.5,
+     "label": "Seedance"
+    }
+   ],
+   "height": 480,
+   "top": 963
+  },
+  {
+   "kind": "comment",
+   "from": 4.95,
+   "to": 6.7,
+   "text": "читайте описание ↓",
+   "top": 1367
+  }
+ ],
+ "nick": [],
+ "end": {
+  "from": 7.02,
+  "hold": 0.4,
+  "account": ""
+ },
+ "doubts": [
+  "Клип 6,73 с, а слово «описании» по расшифровке кончается на 6,92 — длина взята по видео (6,70), финал «описании» может подрезаться."
+ ],
+ "hook": {
+  "text": "",
+  "from": 0.0,
+  "to": 1.75,
+  "cards": [
+   "opus-lifehack/fan-vibe.jpg",
+   "opus-lifehack/fan-whatif.jpg"
+  ]
+ },
+ "music": {
+  "src": "assets/music/mixkit-613.mp3",
+  "volume": 0.13
+ },
+ "zone": "top",
+ "low": true
+}

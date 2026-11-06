@@ -188,7 +188,23 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     apply_overrides(plan, Path(out))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(plan, ensure_ascii=False, indent=1))
+    if Path(out).name.startswith("tf-"):
+        registry(Path(out).parent)
     acc = sum(p["accent"] for p in ph)
     print(f"{out}: фраз {len(ph)}, акцентов {acc} ({acc / max(len(ph), 1):.0%}), слов в фразе {sum(len(p['words']) for p in ph) / max(len(ph), 1):.1f}, "
           f"вставок {len(inserts)}, окон {len(windows)}")
     return plan
+
+
+def registry(folder: Path) -> None:
+    """Реестр партии (6.11): каждый src/tenfold/tf-*.json — композиция Tenfold-<код> без ручной правки Root.tsx."""
+    plans = sorted(folder.glob("tf-*.json"))
+    plans = [q for q in plans if not q.name.endswith(".overrides.json")]
+    names = [q.stem.replace("-", "_") for q in plans]
+    lines = ["// Создаётся сам (scripts/plans/tenfold_lib.py → registry): планы партии tf-*.json → композиции Tenfold-<код>. Руками не править.",
+             'import type { TenfoldPlan } from "./TenfoldTalk";']
+    lines += [f'import {n} from "./{q.name}";' for n, q in zip(names, plans)]
+    lines.append("export const TENFOLD_BATCH: { id: string; plan: TenfoldPlan }[] = [")
+    lines += [f'  {{ id: "Tenfold-{q.stem}", plan: {n} as unknown as TenfoldPlan }},' for n, q in zip(names, plans)]
+    lines.append("];")
+    (folder / "registry.ts").write_text("\n".join(lines) + "\n")
