@@ -41,8 +41,18 @@ def main() -> int:
     ap.add_argument("--reserve-gb", type=float, default=8.0)
     a = ap.parse_args()
     pending = [(Path(s).expanduser(), Path(d).expanduser()) for s, d in json.loads(Path(a.plan).read_text())]
-    for src, _ in pending:
+    def ask_download(src: Path) -> None:
+        # brctl download на папку иногда ничего не качает (7.11: 2 ч без единого файла) — просим каждый облачный файл отдельно
         subprocess.run(["brctl", "download", str(src)], capture_output=True)
+        for f in ([src] if src.is_file() else [Path(r) / n for r, _, fs in os.walk(src) for n in fs]):
+            try:
+                if os.lstat(f).st_flags & SF_DATALESS:
+                    subprocess.run(["brctl", "download", str(f)], capture_output=True)
+            except OSError:
+                pass
+
+    for src, _ in pending:
+        ask_download(src)
     t0, last_report = time.time(), 0.0
     while pending and time.time() - t0 < a.hours * 3600:
         rest = []
@@ -55,6 +65,7 @@ def main() -> int:
                 continue
             size, dl = scan(src)
             if dl:
+                ask_download(src)
                 rest.append((src, dst))
                 continue
             if shutil.disk_usage(Path.home()).free - size < a.reserve_gb * 1e9:
