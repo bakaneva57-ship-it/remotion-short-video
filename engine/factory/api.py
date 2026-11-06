@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,7 @@ from . import events as E
 from . import index
 from . import engines as ENG
 from . import work as W
-from .paths import BASE, ENGINE, EXCHANGE, KNOWLEDGE, LIBRARY, RENDERS
+from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, RENDERS
 from .util import VIDEO_EXT, in_cloud, mtime_iso
 
 DIST = ENGINE.parent / "studio" / "dist"
@@ -584,8 +585,91 @@ def style_downloads(style_id: str) -> list[dict[str, Any]]:
 
 def _feedback(video_id: str) -> list[dict[str, Any]]:
     return _rows("SELECT f.event, f.kind, f.quote, f.time, json_extract(e.data, '$.timecode') AS timecode, "
-                 "json_extract(e.data, '$.done') AS done FROM feedback f JOIN events e ON e.id = f.event "
+                 "json_extract(e.data, '$.done') AS done, json_extract(e.data, '$.at') AS at, json_extract(e.data, '$.target') AS target FROM feedback f JOIN events e ON e.id = f.event "
                  "WHERE f.subject = ? ORDER BY f.time DESC", video_id)
+
+
+def _latest_render(video_id: str) -> tuple[Path | None, dict[str, Any] | None]:
+    """Последний существующий файл ролика и его событие версии."""
+    for e in reversed(E.find("video.version_rendered", video_id)):
+        f = Path(e["data"].get("path", "")).expanduser()
+        if f.is_file():
+            return f, e
+    return None, None
+
+
+def _secs(tc: str | None) -> float | None:
+    """«1:22» / «0:04» / «13,6» → секунды."""
+    if not tc:
+        return None
+    try:
+        if ":" in tc:
+            m, s = tc.split(":", 1)
+            return int(m) * 60 + float(s.replace(",", "."))
+        return float(tc.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _ins_label(i: dict[str, Any]) -> str:
+    m = (i.get("media") or [{}])[0]
+    return (m.get("label") or i.get("caption") or i.get("text") or (str(i["value"]) if i.get("value") else "")
+            or Path(m.get("src", "")).stem or i["kind"])
+
+
+INSERT_NAMES = {"card": "окно", "fan": "веер", "beforeafter": "до/после", "number": "цифра", "chart": "график", "banned": "блок",
+                "comment": "комментарий", "screen": "скрин", "full": "на весь экран"}
+
+
+@app.get("/api/videos/{video_id:path}/timeline")
+def timeline(video_id: str) -> dict[str, Any]:
+    """Таймлайн ролика для «Разбора»: дорожки из плана (подписи, вставки, окна, музыка), правки и вопросы на своих секундах."""
+    f, ev = _latest_render(video_id)
+    plan_rel = (ev or {}).get("data", {}).get("plan_path") or ""
+    plan_file = (FACTORY / plan_rel) if plan_rel and not Path(plan_rel).is_absolute() else Path(plan_rel) if plan_rel else None
+    plan = json.loads(plan_file.read_text()) if plan_file and plan_file.is_file() else None
+    out: dict[str, Any] = {"version": (ev or {}).get("data", {}).get("version"), "has_plan": bool(plan), "duration": None,
+                           "captions": [], "inserts": [], "windows": [], "music": None}
+    if f:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                           capture_output=True, text=True, timeout=20)
+        out["duration"] = float(r.stdout.strip() or 0) or None
+    if plan:
+        out["duration"] = out["duration"] or plan["duration"] + plan.get("end", {}).get("hold", 0)
+        out["captions"] = [{"from": p["from"], "to": p["to"], "accent": p["accent"], "text": " ".join(w["text"] for w in p["words"])}
+                           for p in plan.get("phrases", [])]
+        out["inserts"] = [{"n": n, "from": i["from"], "to": i["to"], "kind": i["kind"], "kind_name": INSERT_NAMES.get(i["kind"], i["kind"]),
+                           "label": _ins_label(i)} for n, i in enumerate(plan.get("inserts", []))]
+        out["windows"] = [{"from": w["from"], "to": w["to"], "kind": w["kind"], "label": w.get("title", "")} for w in plan.get("windows", [])]
+        if plan.get("music"):
+            out["music"] = {"name": Path(plan["music"]["src"]).stem, "volume": plan["music"]["volume"]}
+    out["comments"] = [{"event": c["event"], "at": c.get("at") if c.get("at") is not None else _secs(c.get("timecode")), "quote": c["quote"],
+                        "target": json.loads(c["target"]) if c.get("target") else None} for c in _feedback(video_id)]
+    out["questions"] = [{"id": q["id"], "at": q["at"], "to": q.get("to"), "text": q["text"], "kind": q["kind"], "answered": q["answer"] is not None}
+                        for q in _questions(video_id) if q["at"] is not None]
+    return out
+
+
+@app.get("/api/videos/{video_id:path}/strip")
+def strip(video_id: str, n: int = 48) -> FileResponse:
+    """Лента кадров ролика одной картинкой (n кадров по 90 px в высоту, равномерно), кэш .cache/strips/ по файлу и его времени."""
+    import hashlib
+    f, _ = _latest_render(video_id)
+    if not f:
+        raise HTTPException(404, "у ролика нет файла")
+    n = max(8, min(n, 120))
+    key = hashlib.sha1(f"{f}|{f.stat().st_mtime}|{n}".encode()).hexdigest()[:16]
+    dst = CACHE / "strips" / f"{key}.jpg"
+    if not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                           capture_output=True, text=True, timeout=20)
+        dur = float(r.stdout.strip() or 1)
+        subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vf", f"fps={n / dur},scale=-2:90,tile={n}x1", "-frames:v", "1", "-q:v", "5",
+                        "-y", str(dst)], capture_output=True, timeout=120)
+    if not dst.exists():
+        raise HTTPException(500, "не удалось собрать ленту кадров")
+    return FileResponse(dst)
 
 
 @app.get("/api/videos/{video_id:path}/work")
@@ -607,13 +691,15 @@ def video(video_id: str) -> dict[str, Any]:
         rel_path = path.relative_to(RENDERS) if path.is_absolute() and path.is_relative_to(RENDERS) else None
         versions.append({"version": e["data"]["version"], "kind": e["data"]["kind"], "time": e["time"],
                          "url": f"/files/renders/{rel_path}" if rel_path and path.exists() else None})
-    return {"video": found[0], "versions": versions[::-1], "feedback": _feedback(video_id)}
+    return {"video": _video_extra(found[0]), "versions": versions[::-1], "feedback": _feedback(video_id)}
 
 
 class CommentIn(BaseModel):
     text: str
     kind: str = "note"  # note — одним предложением, Claude сам разложит на «хорошо» и «исправить»; like/fix — уже разложено
     timecode: str = ""
+    at: float | None = None  # секунда с таймлайна «Разбора»
+    target: dict[str, Any] | None = None  # к чему правка: {kind: insert|caption|window, n?, from, to, label}
 
 
 def _passport_note(video_id: str, quote: str, timecode: str) -> None:
@@ -647,9 +733,12 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
         raise HTTPException(404, f"нет ролика {video_id}")
     if body.kind not in ("note", "like", "fix") or not body.text.strip():
         raise HTTPException(400, "нужен текст комментария")
-    data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": body.timecode.strip()} if body.timecode.strip() else {})}
+    tc = body.timecode.strip() or (f"{int(body.at // 60)}:{body.at % 60:04.1f}" if body.at is not None else "")
+    data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": tc} if tc else {}),
+            **({"at": round(body.at, 2)} if body.at is not None else {}), **({"target": body.target} if body.target else {})}
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
-    _passport_note(video_id, data["quote"], body.timecode.strip())
+    where = f"{tc} {body.target.get('label', '')}".strip() if body.target else tc
+    _passport_note(video_id, data["quote"], where)
     _fresh()
     return {"event": ev["id"]}
 

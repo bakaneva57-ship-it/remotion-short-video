@@ -117,7 +117,8 @@ def snap_end(items: list[dict], ph: list[dict]) -> None:
 
 
 def build(*, words_file: str, faces_file: str, out: str, video: str, duration: float, fix: dict[int, str], accent: set[int],
-          windows: list[dict], inserts: list[dict], nick: list[dict], end: dict, hook: dict | None = None, doubts: list[str] | None = None) -> dict:
+          windows: list[dict], inserts: list[dict], nick: list[dict], end: dict, hook: dict | None = None, doubts: list[str] | None = None,
+          music: dict | None = None) -> dict:
     ws = words(Path(words_file), fix)
     ph = phrases(ws, accent, duration)
     faces = json.loads(Path(faces_file).read_text())
@@ -128,7 +129,7 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     tops = [f[1] - 0.47 * f[2] for f in faces if f]  # верх лица по секундам; над ним кепка/волосы ≈ 0,11 кадра
     top_y = round(max(0.09, min(0.19, (min(tops) if tops else 0.3) - 0.11)), 3)
     plan = {"video": video, "duration": duration, "top_y": top_y, "phrases": ph, "windows": windows, "inserts": inserts, "nick": nick, "end": end,
-            "doubts": doubts or [], **({"hook": hook} if hook else {})}
+            "doubts": doubts or [], **({"hook": hook} if hook else {}), **({"music": music} if music else {})}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(plan, ensure_ascii=False, indent=1))
     acc = sum(p["accent"] for p in ph)

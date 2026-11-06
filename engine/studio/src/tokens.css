@@ -355,3 +355,54 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 }
 .workbar-give { justify-content: space-between; align-items: center; gap: var(--s2); }
 .workbar p { margin: 0; }
+
+/* ---- «Разбор ролика»: плеер слева, правки справа, во всю ширину таймлайн-плёнка с карандашом-бегунком ---- */
+.review { display: grid; gap: var(--s3); }
+.rv-head { display: grid; gap: 2px; }
+.rv-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.rv-player video { height: min(58vh, 540px); aspect-ratio: 9 / 16; background: var(--film); border-radius: 6px; display: block; }
+.rv-side { display: grid; gap: var(--s3); align-content: start; max-height: min(58vh, 540px); overflow: auto; padding-right: 4px; }
+.rv-compose { display: grid; gap: 6px; }
+.rv-compose textarea { width: 100%; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 10px; background: var(--table-edge);
+  font-variant-numeric: tabular-nums; }
+.chip-x { border: 0; background: none; padding: 0 2px; cursor: pointer; color: var(--muted); font-size: 14px; line-height: 1; }
+.rv-questions ol { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.choice { display: grid; gap: 6px; margin-top: 4px; }
+.choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.choice-opt { display: grid; gap: 2px; text-align: left; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--glow); cursor: pointer; }
+.choice-opt:disabled { cursor: default; opacity: 0.55; }
+.choice-opt.picked { opacity: 1; outline: 2px solid var(--pencil); outline-offset: -2px; }
+.choice-media { display: block; aspect-ratio: 9 / 16; max-height: 150px; overflow: hidden; border-radius: 4px; background: var(--film); }
+.choice-media img, .choice-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.tl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px; user-select: none; }
+.tl-names { display: grid; grid-template-rows: 16px 54px repeat(4, 22px); align-items: center; text-align: right; }
+.tl-body { position: relative; display: grid; grid-template-rows: 16px 54px; grid-auto-rows: 22px; cursor: col-resize;
+  background: var(--glow); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; }
+.tl-ruler { position: relative; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
+.tl-ruler span { position: absolute; top: 1px; transform: translateX(2px); }
+.tl-ruler span::before { content: ""; position: absolute; left: -2px; top: 0; height: 15px; border-left: 1px solid var(--line); }
+.tl-strip { background-color: var(--film); background-size: 100% 100%; background-repeat: no-repeat;
+  border-top: 3px dashed var(--film); border-bottom: 3px dashed var(--film); }  /* перфорация плёнки */
+.tl-lane { position: relative; border-top: 1px solid var(--table-edge); }
+.tl-cap, .tl-ins { position: absolute; top: 2px; bottom: 2px; padding: 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: inherit; font-size: 11px; line-height: 16px; text-align: left; border-radius: 3px; cursor: pointer; border: 1px solid transparent; }
+.tl-cap { background: var(--table-edge); color: var(--ink); }
+.tl-cap.accent { background: #f6e47e; }
+.tl-ins { background: var(--film); color: var(--film-text); }
+.tl-ins b { font-weight: 600; color: #fff; }
+.tl-ins.k-full { background: #4b3a5e; }
+.tl-ins.k-window { background: #3c5a73; }
+.tl-cap.sel, .tl-ins.sel { outline: 2px solid var(--pencil); outline-offset: -1px; }
+.tl-cap:hover, .tl-ins:hover { border-color: var(--pencil); }
+.tl-pin, .tl-q { position: absolute; top: 3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; border: 0; padding: 0; cursor: pointer;
+  font-size: 10px; font-weight: 700; line-height: 14px; }
+.tl-pin { background: var(--pencil); }
+.tl-q { background: var(--focus); color: #fff; }
+.tl-q.done { background: var(--muted); }
+.tl-head { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--pencil); pointer-events: none; }
+.tl-head span { position: absolute; top: 0; left: 3px; font-size: 10px; background: var(--pencil); color: #fff; padding: 0 3px; border-radius: 2px;
+  font-variant-numeric: tabular-nums; }
+.rv-comments .comments { max-height: none; }
+.rv-comments .comments li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }

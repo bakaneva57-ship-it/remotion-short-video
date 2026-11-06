@@ -144,8 +144,11 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     else:
         lufs = _lufs(video)
         add("loudness", "Громкость −14 LUFS ± 1,5", 4, [] if lufs is not None and abs(lufs + 14) <= 1.5 else [0.0], f"{lufs} LUFS")
-    tail = " ".join(t["s"].lower() for t in rd["text"] if t["to"] > dur - 6) + " ".join(rd.get("watermark", [])).lower()
-    add("account", f"В конце аккаунт {account}", 4, [] if account in tail.replace(" ", "") else [round(dur - 6, 1)], "в последних 6 с")
+    # 6.11: ник не показываем нигде («убрать ее со всех роликов») — проверка перевёрнута; account="" — не проверять
+    if account:
+        seen = sorted({round(t["from"], 1) for t in rd["text"] if account in t["s"].lower().replace(" ", "")}
+                      | ({0.0} if any(account in w.lower().replace(" ", "") for w in rd.get("watermark", [])) else set()))
+        add("account", f"Ника {account} нет нигде (правило 6.11)", 4, seen, f"ник в кадре: {len(seen)}")
 
     match: dict[str, Any] = {}
     if style_numbers:

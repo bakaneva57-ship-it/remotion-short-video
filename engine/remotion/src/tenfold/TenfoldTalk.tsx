@@ -12,8 +12,8 @@ const { fontFamily } = loadFont("normal", { weights: ["500", "600", "800", "900"
 export const TF_FPS = 30;
 const WHITE = "#FDFBFB";
 const YELLOW = "#F6E47E";
-const LINE = 84;          // кегль белой подписи (высота строки у рефа ≈ 81 px)
-const ACCENT = 122;       // кегль жёлтого акцента (≈ 120 px)
+const LINE = 66;          // кегль белой подписи: мельче рефа (≈ 81 px) — «сделай субтитры суть меньше размером» (6.11)
+const ACCENT = 96;        // кегль жёлтого акцента (у рефа ≈ 120 px)
 const WORD_IN = 4;        // слово выходит из размытия за 4 кадра (0,13 с)
 const WIN_IN = 7;         // окно проявляется за 7 кадров
 
@@ -27,7 +27,16 @@ export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
   hook?: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
   inserts?: Insert[]; top_y?: number;
+  music?: { src: string; volume: number };  // лёгкая музыка из медиатеки под речь (6.11)
 };
+
+// звук появления по типу вставки (6.11: «звучки на появления вставок и субтитров некоторых»); громкость слышная, но под речью
+const INSERT_SFX: Record<string, string> = {
+  card: "pop-whoosh.mp3", screen: "pop-whoosh.mp3", beforeafter: "slide.mp3", fan: "text-whoosh-1.mp3", number: "counter-ticks.mp3",
+  chart: "sweep.mp3", banned: "alert-pop.mp3", comment: "mouseclick.wav",
+};
+const SFX_VOL = 0.38;
+const ACCENT_SFX = "text-whoosh-2.mp3";
 
 const sec = (f: number, fps: number) => f / fps;
 const ease = Easing.out(Easing.cubic);
@@ -181,7 +190,7 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const { fps } = useVideoConfig();
   const t = sec(frame, fps);
   const cur = [...plan.nick].reverse().find((n) => t >= n.from) ?? plan.nick[0];
-  if (t >= plan.end.from || t < (plan.hook?.to ?? 0)) return null;  // на хуке справа и слева карточки — ник ждёт
+  if (!cur || !plan.end.account || t >= plan.end.from || t < (plan.hook?.to ?? 0)) return null;  // ник выключен (6.11): nick [] или account ""  // на хуке справа и слева карточки — ник ждёт
   const left = cur.side === "left";
   return (
     <div style={{ position: "absolute", top: 600, [left ? "left" : "right"]: 46, display: "flex", flexDirection: "column", alignItems: "center",
@@ -218,6 +227,7 @@ const End: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const dark = interpolate(frame, [f0, f0 + 15], [0, 0.7], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const glyph = interpolate(frame, [f0 + 6, f0 + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   const color = interpolate(frame, [f0 + 22, f0 + 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (!plan.end.account) return <AbsoluteFill style={{ background: `rgba(0,0,0,${dark})` }} />;  // без ника — просто затемнение (6.11)
   return (
     <AbsoluteFill style={{ background: `rgba(0,0,0,${dark})`, alignItems: "center", justifyContent: "flex-start", paddingTop: 1120, fontFamily }}>
       <div style={{ opacity: glyph, transform: `scale(${0.85 + 0.15 * glyph})`, position: "relative", width: 150, height: 150 }}>
@@ -227,6 +237,16 @@ const End: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       <div style={{ marginTop: 26, opacity: glyph, color: "white", fontSize: 40, fontWeight: 800, letterSpacing: "0.02em" }}>{plan.end.account}</div>
     </AbsoluteFill>
   );
+};
+
+// жёлтые фразы со звуком: не ближе 0,5 с к появлению вставки/окна (два звука разом — каша) и не чаще раза в 3 с
+const accentSfx = (plan: TenfoldPlan) => {
+  const busy = [...plan.windows.map((w) => w.from), ...(plan.inserts ?? []).map((i) => i.from)];
+  const out: number[] = [];
+  for (const p of plan.phrases) {
+    if (p.accent && busy.every((b) => Math.abs(b - p.from) > 0.5) && (out.length === 0 || p.from - out[out.length - 1] >= 3)) out.push(p.from);
+  }
+  return out;
 };
 
 // ---------- сборка ----------
@@ -240,10 +260,11 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
   const ins = (plan.inserts ?? []).filter((i) => t >= i.from && t < i.to);
-  // низ кадра занят (окно или вставка, кроме цифры-хука наверху) в момент начала фразы → подпись над головой; место не меняется до конца фразы
-  const lowBusy = (at: number) => plan.windows.some((w) => at >= w.from - 0.05 && at < w.to)
-    || (plan.inserts ?? []).some((i) => i.kind !== "number" && at >= i.from - 0.05 && at < i.to);
-  const winAtStart = phrase && lowBusy(phrase.from);
+  // низ кадра занят (окно или вставка, кроме цифры-хука наверху и вставки на весь экран) хоть в какой-то момент фразы → подпись над
+  // головой на всю фразу (6.11, «0:04 вставки закрывают субтитры»: веер выезжал посреди фразы, начатой внизу)
+  const lowBusy = (a: number, b: number) => plan.windows.some((w) => w.from < b && w.to > a + 0.05)
+    || (plan.inserts ?? []).some((i) => i.kind !== "number" && i.kind !== "full" && i.from < b && i.to > a + 0.05);
+  const winAtStart = phrase && lowBusy(phrase.from, phrase.to);
   const fade = interpolate(t, [plan.end.from, plan.end.from + 0.3], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
   const y = winAtStart ? (plan.top_y ?? 0.19) : (phrase?.y ?? 0.705);  // над головой — по лицу ролика (кепка, волосы)
@@ -257,13 +278,20 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       {t >= plan.end.from && <End plan={plan} />}
       {phrase && fade > 0 && <Caption key={phrase.from} p={phrase} y={y} fade={fade} />}
       <Nick plan={plan} />
-      {[...plan.windows.map((w) => w.from), ...(plan.inserts ?? []).map((i) => i.from)].map((f) => (
-        <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={20}><Audio src={staticFile("assets/sfx/click.wav")} volume={0.2} /></Sequence>
+      {plan.music && (
+        <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume
+          * interpolate(f, [0, 20, plan.end.from * fps, (plan.duration + plan.end.hold) * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />)}
+      {[...plan.windows.map((w) => ({ f: w.from, src: "pop-whoosh.mp3" })),
+        ...(plan.inserts ?? []).map((i) => ({ f: i.from, src: INSERT_SFX[i.kind] ?? "pop-whoosh.mp3" }))].map(({ f, src }) => (
+        <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={45}><Audio src={staticFile(`assets/sfx/${src}`)} volume={SFX_VOL} /></Sequence>
+      ))}
+      {accentSfx(plan).map((a) => (
+        <Sequence key={`a${a}`} from={Math.round(a * fps)} durationInFrames={30}><Audio src={staticFile(`assets/sfx/${ACCENT_SFX}`)} volume={SFX_VOL * 0.6} /></Sequence>
       ))}
       {plan.windows.flatMap((w) => [...(w.items ?? []).map(([, a]) => a), ...(w.verdict_at ? [w.verdict_at] : [])]).map((a) => (
         <Sequence key={`c${a}`} from={Math.round(a * fps)} durationInFrames={15}><Audio src={staticFile("assets/sfx/glass-pop.mp3")} volume={0.14} /></Sequence>
       ))}
-      <Sequence from={Math.round(plan.end.from * fps)} durationInFrames={30}><Audio src={staticFile("assets/sfx/swish.wav")} volume={0.2} /></Sequence>
+      {plan.end.account && <Sequence from={Math.round(plan.end.from * fps)} durationInFrames={30}><Audio src={staticFile("assets/sfx/swish.wav")} volume={0.2} /></Sequence>}
     </AbsoluteFill>
   );
 };

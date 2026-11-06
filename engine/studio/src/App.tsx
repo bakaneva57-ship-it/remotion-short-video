@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Videos from "./pages/Videos";
 import Studio from "./pages/Studio";
 import StylePage from "./pages/StylePage";
+import VideoReview from "./pages/VideoReview";
 import EnginePage from "./pages/EnginePage";
 import ProjectPage from "./pages/ProjectPage";
 import Base from "./pages/Base";
@@ -92,6 +93,7 @@ export default function App() {
           <Route path="/studio/engine/:id" element={<EnginePage />} />
           <Route path="/studio/style/:id" element={<StylePage />} />
           <Route path="/studio/project/:id" element={<ProjectPage />} />
+          <Route path="/video/:id" element={<VideoReview />} />
           <Route path="/base" element={<Base />} />
           <Route path="/queue" element={<Queue />} />
           <Route path="/inbox" element={<Inbox />} />

@@ -26,7 +26,15 @@ export type StyleFull = {
   docs: { doc: string; topic: string; sections: { title: string; text: string }[] }[];
   videos: (VideoRow & { feedback_list: Comment[] })[];
 };
-export type Comment = { event: string; kind: string; quote: string; time: string; timecode: string | null; done: string | null };
+export type Comment = { event: string; kind: string; quote: string; time: string; timecode: string | null; done: string | null;
+  at?: number | null; target?: string | Target | null };
+export type Target = { kind: "insert" | "caption" | "window"; n?: number; from: number; to: number; label: string };
+export type Timeline = { version: string | null; has_plan: boolean; duration: number | null;
+  captions: { from: number; to: number; accent: boolean; text: string }[];
+  inserts: { n: number; from: number; to: number; kind: string; kind_name: string; label: string }[];
+  windows: { from: number; to: number; kind: string; label: string }[]; music: { name: string; volume: number } | null;
+  comments: { event: string; at: number | null; quote: string; target: Target | null }[];
+  questions: { id: string; at: number; to: number | null; text: string; kind: string; answered: boolean }[] };
 export type VideoFull = { video: VideoRow; versions: { version: string; kind: string; time: string; url: string | null }[]; feedback: Comment[] };
 export type Project = { id: string; name: string; style: string; videos: number };
 export type Video = { id: string; title: string; last_version: string | null; feedback: { quote: string; time: string }[] };
@@ -103,6 +111,10 @@ export const api = {
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
+  timeline: (id: string) => req<Timeline>(`/api/videos/${encodeURIComponent(id)}/timeline`),
+  stripUrl: (id: string, version: string | null) => `/api/videos/${encodeURIComponent(id)}/strip?v=${encodeURIComponent(version ?? "")}`,
+  commentAt: (id: string, text: string, at: number | null, target: Target | null) =>
+    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind: "note", at, target }),
   fonts: () => req<FontPick[]>("/api/fonts"),
   chooseFont: (id: string, font: string, source: string) => post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
   answer: (id: string, question: string, text: string, pick?: number) =>

@@ -271,7 +271,8 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
           : v.cover ? <img src={img(v.cover)} alt="" /> : <span className="small">{full.data ? "файл ролика ещё не связан" : "…"}</span>}
       </div>
       <div className="video-body">
-        <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
+        <div className="card-head"><h3><Link to={`/video/${encodeURIComponent(v.id)}`}>{v.title}</Link></h3>
+          <Link className="small-btn" to={`/video/${encodeURIComponent(v.id)}`}>Открыть разбор</Link><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
         {v.about && <p className="small about">«{v.about}…»</p>}
         <WorkBar videoId={v.id} initial={{ work: v.work ?? null, unsent: v.unsent ?? [], claude_alive: v.work?.claude_alive ?? false }}
           bump={bump} onDone={full.reload} />

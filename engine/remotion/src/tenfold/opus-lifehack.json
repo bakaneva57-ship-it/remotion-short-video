@@ -1,5 +1,5 @@
 {
- "video": "opus-lifehack/IMG_9633-final.mp4",
+ "video": "opus-lifehack/IMG_9633-grade.mp4",
  "duration": 38.75,
  "top_y": 0.19,
  "phrases": [
@@ -1047,28 +1047,11 @@
    "top": 1367
   }
  ],
- "nick": [
-  {
-   "from": 0,
-   "side": "right"
-  },
-  {
-   "from": 8.0,
-   "side": "left"
-  },
-  {
-   "from": 19.2,
-   "side": "right"
-  },
-  {
-   "from": 27.9,
-   "side": "left"
-  }
- ],
+ "nick": [],
  "end": {
   "from": 39.05,
-  "hold": 2.5,
-  "account": "@DADARIA_AI"
+  "hold": 0.6,
+  "account": ""
  },
  "doubts": [
   "13,6 с: «музыка, перелёты, проходы» — в подписи «переходы» (слово «проходы» убрано); так ли сказано?"
@@ -1081,5 +1064,9 @@
    "opus-lifehack/hook-his.jpg",
    "opus-lifehack/hook-ours.jpg"
   ]
+ },
+ "music": {
+  "src": "assets/music/mixkit-613.mp3",
+  "volume": 0.07
  }
 }

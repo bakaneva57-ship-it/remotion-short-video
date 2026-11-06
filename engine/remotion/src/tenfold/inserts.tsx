@@ -1,14 +1,18 @@
 // Вставки «как Тенфолд» поверх окон-macOS: показывают, а не повторяют подпись (правило 5.11). Приёмы автора — knowledge/patterns/catalog.md
 // (phone mockup, веер телефонов, before + after, крупная цифра-хук, chart grow, comment bubble). Все картинки — наша медиатека и наши ролики.
 import React from "react";
-import { Easing, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+
+// секунда начала вставки: видео внутри вставки идёт с её начала (+ m.from), а не по общему времени ролика (ошибка до 6.11:
+// клип показывал «секунду ролика + from» — на 66 с вставки шла 74-я секунда клипа)
+const InsAt = React.createContext(0);
 
 const ease = Easing.out(Easing.cubic);
 export const YELLOW_INS = "#F6E47E";
 
 export type Media = { src: string; video?: boolean; from?: number; label?: string; fit?: "contain" };
 export type Insert = {
-  kind: "card" | "fan" | "beforeafter" | "number" | "chart" | "banned" | "comment" | "screen";
+  kind: "card" | "fan" | "beforeafter" | "number" | "chart" | "banned" | "comment" | "screen" | "full";
   from: number; to: number; top?: number; height?: number;
   media?: Media[]; value?: number; suffix?: string; caption?: string; points?: [string, number][]; text?: string;
 };
@@ -23,8 +27,12 @@ const Pic: React.FC<{ m: Media; style?: React.CSSProperties }> = ({ m, style }) 
   const { fps } = useVideoConfig();
   const s: React.CSSProperties = { width: "100%", height: "100%", objectFit: m.fit ?? "cover", display: "block",
     background: m.fit ? "white" : undefined, ...style };
-  return m.video ? <OffthreadVideo src={staticFile(m.src)} muted startFrom={Math.round((m.from ?? 0) * fps)} style={s} />
-    : <Img src={staticFile(m.src)} style={s} />;
+  const at = React.useContext(InsAt);
+  return m.video ? (
+    <Sequence from={Math.round(at * fps)} layout="none">
+      <OffthreadVideo src={staticFile(m.src)} muted startFrom={Math.round((m.from ?? 0) * fps)} style={s} />
+    </Sequence>
+  ) : <Img src={staticFile(m.src)} style={s} />;
 };
 
 const frameStyle: React.CSSProperties = { borderRadius: 28, overflow: "hidden", border: "6px solid white", boxShadow: "0 18px 50px rgba(0,0,0,0.4)",
@@ -205,7 +213,28 @@ const Screen: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   );
 };
 
-export const InsertView: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
+// на весь экран (6.11: «работу с ноутом на весь экран»): кадр перекрывает человека, входит из размытия за 6 кадров,
+// медленно наезжает; подпись остаётся на своём месте поверх
+const Full: React.FC<{ ins: Insert }> = ({ ins }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const m = (ins.media ?? [])[0];
+  const p = useIn(ins.from, 6);
+  const out = interpolate(frame, [ins.to * fps - 5, ins.to * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const zoom = interpolate(frame, [ins.from * fps, ins.to * fps], [1.04, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (!m) return null;
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", opacity: Math.min(p, out), filter: `blur(${(1 - p) * 14}px)` }}>
+      <Pic m={m} style={{ transform: `scale(${zoom})` }} />
+    </div>
+  );
+};
+
+export const InsertView: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => (
+  <InsAt.Provider value={ins.from}><InsertBody ins={ins} font={font} /></InsAt.Provider>
+);
+
+const InsertBody: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   switch (ins.kind) {
     case "card": return <Card ins={ins} font={font} />;
     case "fan": return <Fan ins={ins} font={font} />;
@@ -215,5 +244,6 @@ export const InsertView: React.FC<{ ins: Insert; font: string }> = ({ ins, font 
     case "banned": return <Banned ins={ins} font={font} />;
     case "comment": return <Comment ins={ins} font={font} />;
     case "screen": return <Screen ins={ins} font={font} />;
+    case "full": return <Full ins={ins} />;
   }
 };

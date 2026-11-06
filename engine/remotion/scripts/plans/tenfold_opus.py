@@ -28,10 +28,12 @@ INSERTS = [
     {"kind": "comment", "from": 32.9, "to": 37.4, "text": "читаю описание ↓"},
 ]
 HOOK = {"text": "", "from": 0.0, "to": 2.45, "cards": [f"{M}/hook-his.jpg", f"{M}/hook-ours.jpg"]}
-NICK = [{"from": 0, "side": "right"}, {"from": 8.0, "side": "left"}, {"from": 19.2, "side": "right"}, {"from": 27.9, "side": "left"}]
-END = {"from": 38.5, "hold": 2.5, "account": "@DADARIA_AI"}
+# 6.11: ник убрать со всех роликов (и плашку, и финал); лёгкая музыка; цветокор (-grade.mp4: контраст, резкость, вибранс)
+NICK: list = []
+END = {"from": 38.5, "hold": 0.6, "account": ""}
+MUSIC = {"src": "assets/music/mixkit-613.mp3", "volume": 0.07}
 
 if __name__ == "__main__":
     build(words_file=f"{D}/IMG_9633-words.json", faces_file=f"{D}/IMG_9633-faces.json", out="src/tenfold/opus-lifehack.json",
-          video=f"{M}/IMG_9633-final.mp4", duration=38.75, fix=FIX, accent=ACCENT, windows=WINDOWS, inserts=INSERTS, nick=NICK, end=END,
-          doubts=DOUBTS, hook=HOOK)
+          video=f"{M}/IMG_9633-grade.mp4", duration=38.75, fix=FIX, accent=ACCENT, windows=WINDOWS, inserts=INSERTS, nick=NICK, end=END,
+          doubts=DOUBTS, hook=HOOK, music=MUSIC)

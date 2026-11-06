@@ -294,7 +294,7 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
 @main.command("critic", help="Проверяющий: балл 0–100 черновика по правилам завода и сверка со стилем рефа (critic-v0.1)")
 @click.argument("video", type=click.Path(exists=True, dir_okay=False))
 @click.option("--ref", "ref_id", help="реф-образец стиля (ref:…): с ним сверяются цифры подписей и появление")
-@click.option("--account", default="dadaria", show_default=True, help="аккаунт, который должен быть в конце ролика")
+@click.option("--account", default="dadaria", show_default=True, help="ник, которого НЕ должно быть в ролике (правило 6.11); пусто — не проверять")
 @click.option("--draft", is_flag=True, help="черновик: громкость не оценивается (её выравнивает выпускной рендер)")
 @json_opt
 def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, as_json: bool) -> None:
@@ -328,9 +328,12 @@ def video_grp() -> None:
 @click.option("--rounds", type=int, default=1, show_default=True, help="сколько кругов судей прошло")
 @click.option("--notes", default="", help="что осталось / главное из отчёта Критика, одной строкой")
 @click.option("--no-check", is_flag=True, help="не запускать Проверяющего (балл возьмётся последний)")
+@click.option("--plan", "plan_path", type=click.Path(exists=True, dir_okay=False), help="план ролика (JSON) — из него таймлайн в Студии")
+@click.option("--work", "work_id", help="заказ из Студии (work.requested): после черновика он станет «готово»")
 @json_opt
 def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str | None, version: str, ref_id: str | None,
-                    taste: int | None, rounds: int, notes: str, no_check: bool, as_json: bool) -> None:
+                    taste: int | None, rounds: int, notes: str, no_check: bool, plan_path: str | None, work_id: str | None,
+                    as_json: bool) -> None:
     from pathlib import Path as _P
     rep = Report("video draft", as_json)
     path = str(_P(file).resolve())
@@ -340,7 +343,12 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
         project = "project:" + video_id.removeprefix("video:").split("/")[0]
         ev_mod.emit("video.created", video_id, {"title": title, "project": project, **({"style": style_id} if style_id else {})},
                     actor="claude", source="tools/factory video draft")
-    ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": "", "note": notes},
+    plan_rel = ""
+    if plan_path:
+        from .paths import FACTORY
+        p = _P(plan_path).resolve()
+        plan_rel = str(p.relative_to(FACTORY)) if p.is_relative_to(FACTORY) else str(p)
+    ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": plan_rel, "note": notes},
                 actor="claude", source="tools/factory video draft")
     checker = None
     if not no_check:
@@ -349,9 +357,10 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
         C.save(res, _P(path).parent / "critic" / f"{_P(path).stem}.json")
         checker = res["score"]
         rep.say(C.report(res))
-    else:
+    else:  # отчёт Проверяющего по этому же файлу (tools/factory critic), иначе последний балл ролика
+        saved = _P(path).parent / "critic" / f"{_P(path).stem}.json"
         last = next((e for e in reversed(ev_mod.find("analysis.done", video_id)) if e["data"].get("kind") == "critic"), None)
-        checker = last["data"].get("checker") if last else None
+        checker = json.loads(saved.read_text())["score"] if saved.exists() else last["data"].get("checker") if last else None
     total = round(0.6 * checker + 0.4 * taste, 1) if checker is not None and taste is not None else None
     verdict = ("пользователю" if total >= 85 else "на правки") if total is not None else "ждёт Критика-вкус"
     if rounds >= 3 and total is not None and total < 85:
@@ -359,6 +368,9 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     ev_mod.emit("analysis.done", video_id, {"kind": "critic", "version": version, "checker": checker, "taste": taste, "total": total,
                                            "verdict": verdict, "rounds": rounds, "notes": notes}, actor="claude", source="tools/factory video draft")
     rep.data.update({"video": video_id, "checker": checker, "taste": taste, "total": total, "verdict": verdict})
+    if work_id:
+        from . import work as W
+        W.update(work_id, "done", note=f"{version}: Проверяющий {checker}, Критик {taste}, итог {total} → {verdict}")
     rep.say(f"{video_id} {version}: Проверяющий {checker}, Критик {taste}, итог {total} → {verdict}. В Студии: стиль → «Мои ролики».")
     rep.done(0)
 

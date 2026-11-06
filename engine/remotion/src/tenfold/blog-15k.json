@@ -1,5 +1,5 @@
 {
- "video": "blog-15k/IMG_9641-final.mp4",
+ "video": "blog-15k/IMG_9641-grade.mp4",
  "duration": 84.15,
  "top_y": 0.114,
  "phrases": [
@@ -1913,7 +1913,7 @@
      "label": "400 000 ₽ / мес"
     },
     {
-     "src": "assets/library/жизнь-работа-за-ноутом/122-кафе-совместная-работа.mp4",
+     "src": "assets/library/экран-чаты-соцсети/043-телеграм-чат-ролики-выкладка.mp4",
      "video": true,
      "label": "команда"
     },
@@ -1977,84 +1977,70 @@
   },
   {
    "kind": "card",
-   "from": 32.6,
-   "to": 35.658,
+   "from": 33.3,
+   "to": 37.4,
    "media": [
     {
-     "src": "blog-15k/me-2.jpg",
-     "label": "та же я"
+     "src": "assets/library/жизнь-быт-путешествия/134-девушка-скучает-крупно.mp4",
+     "video": true,
+     "from": 1.0,
+     "label": "почему?"
     }
    ],
    "top": 884,
    "height": 613
   },
   {
-   "kind": "fan",
-   "from": 41.0,
-   "to": 45.178,
+   "kind": "card",
+   "from": 37.4,
+   "to": 41.538,
    "media": [
     {
-     "src": "assets/library/фото-соцсети-ленты/671.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/688.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/703.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/737.jpg"
+     "src": "assets/library/жизнь-быт-путешествия/135-девушка-на-кровати-смотрит-в-сторону.mp4",
+     "video": true,
+     "label": "демотивирует"
     }
    ],
-   "height": 480,
-   "top": 884
+   "top": 845,
+   "height": 640
   },
   {
    "kind": "card",
-   "from": 51.0,
-   "to": 55.0,
+   "from": 41.5,
+   "to": 46.098,
    "media": [
     {
-     "src": "blog-15k/me-3d.png",
-     "label": "новый образ"
+     "src": "assets/library/экран-чаты-соцсети/086-инстаграм-уведомления-лента.mp4",
+     "video": true,
+     "label": "правила поменялись"
     }
    ],
    "top": 884,
    "height": 613
   },
   {
-   "kind": "chart",
-   "from": 55.0,
-   "to": 57.118,
-   "points": [
-    [
-     "сейчас",
-     10
-    ],
-    [
-     "",
-     300
-    ],
-    [
-     "",
-     3000
-    ],
-    [
-     "цель",
-     30000
-    ]
+   "kind": "full",
+   "from": 51.4,
+   "to": 56.598,
+   "media": [
+    {
+     "src": "assets/library/жизнь-работа-за-ноутом/058-ноут-печатаю-клавиатура.mp4",
+     "video": true,
+     "from": 1.0
+    }
    ],
-   "caption": "строить заново — и больше",
-   "top": 855
+   "top": 884,
+   "height": 613
   },
   {
    "kind": "card",
-   "from": 63.4,
-   "to": 69.818,
+   "from": 62.9,
+   "to": 69.298,
    "media": [
     {
      "src": "assets/library/жизнь-работа-за-ноутом/131-девушка-с-ноутом-на-кровати.mp4",
      "video": true,
+     "from": 8.0,
      "label": "с нуля"
     }
    ],
@@ -2063,63 +2049,31 @@
   },
   {
    "kind": "comment",
-   "from": 73.6,
+   "from": 74.1,
    "to": 77.378,
    "text": "держись, мы с тобой ❤",
    "top": 1367
   },
   {
-   "kind": "fan",
+   "kind": "card",
    "from": 79.1,
    "to": 83.458,
    "media": [
     {
-     "src": "assets/library/фото-соцсети-ленты/672.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/687.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/692.jpg"
-    },
-    {
-     "src": "assets/library/фото-соцсети-ленты/707.jpg"
+     "src": "assets/library/жизнь-работа-за-ноутом/122-кафе-совместная-работа.mp4",
+     "video": true,
+     "label": "вместе"
     }
    ],
-   "height": 480,
-   "top": 845
+   "top": 845,
+   "height": 640
   }
  ],
- "nick": [
-  {
-   "from": 0,
-   "side": "right"
-  },
-  {
-   "from": 12.6,
-   "side": "left"
-  },
-  {
-   "from": 24.1,
-   "side": "right"
-  },
-  {
-   "from": 41.5,
-   "side": "left"
-  },
-  {
-   "from": 55.1,
-   "side": "right"
-  },
-  {
-   "from": 74.1,
-   "side": "left"
-  }
- ],
+ "nick": [],
  "end": {
   "from": 84.45,
-  "hold": 2.5,
-  "account": "@DADARIA_AI"
+  "hold": 0.6,
+  "account": ""
  },
  "doubts": [
   "в подписях убраны «короче», «типа», «ну, там», «вот», «и-и-и» и повтор «но» — звук остаётся; так ок?"
@@ -2132,5 +2086,9 @@
    "blog-15k/hook-profile.png",
    "blog-15k/me-2.jpg"
   ]
+ },
+ "music": {
+  "src": "assets/music/mixkit-644.mp3",
+  "volume": 0.07
  }
 }
