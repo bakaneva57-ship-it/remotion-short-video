@@ -17,6 +17,7 @@ export function FontPicker({ videoId, current, phrase, cover, onPicked }: { vide
   const [open, setOpen] = useState(false);
   const [fonts, setFonts] = useState<FontPick[] | null>(null);
   const [chosen, setChosen] = useState(current ?? null);
+  const [note, setNote] = useState("");
   const [err, setErr] = useState("");
   useEffect(() => {
     if (!open || fonts) return;
@@ -25,7 +26,7 @@ export function FontPicker({ videoId, current, phrase, cover, onPicked }: { vide
       loadGoogle(f.filter((x) => x.source === "Google").map((x) => x.family));
     }, (e: Error) => setErr(e.message));
   }, [open, fonts]);
-  const pick = (f: FontPick) => api.chooseFont(videoId, f.name, f.source).then(() => { setChosen(f.name); setOpen(false); onPicked?.(); }, (e: Error) => setErr(e.message));
+  const pick = (f: FontPick) => api.chooseFont(videoId, f.name, f.source).then((r) => { setChosen(f.name); setOpen(false); setNote(r.message ?? ""); onPicked?.(); }, (e: Error) => setErr(e.message));
   return (
     <div className="font-pick">
       <div className="title-row small">
@@ -49,6 +50,7 @@ export function FontPicker({ videoId, current, phrase, cover, onPicked }: { vide
         </div>
       )}
       {err && <span className="small status-fail">{err}</span>}
+      {note && <span className="small muted">{note}</span>}
     </div>
   );
 }

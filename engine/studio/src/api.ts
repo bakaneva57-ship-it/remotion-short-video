@@ -129,9 +129,9 @@ export const api = {
   commentAt: (id: string, text: string, at: number | null, target: Target | null) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind: "note", at, target }),
   fonts: () => req<FontPick[]>("/api/fonts"),
-  chooseFont: (id: string, font: string, source: string) => post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
+  chooseFont: (id: string, font: string, source: string) => post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
   answer: (id: string, question: string, text: string, pick?: number) =>
-    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }),
+    post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }),
   workState: (id: string) => req<WorkState>(`/api/videos/${encodeURIComponent(id)}/work`),
   giveWork: (id: string, note = "") => post<{ event: string; work: Work }>(`/api/videos/${encodeURIComponent(id)}/work`, { note }),
   comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>

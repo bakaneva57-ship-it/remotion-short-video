@@ -150,6 +150,20 @@ def _remap_plan(items: list[dict], cuts: list[tuple[float, float]]) -> None:
             it["items"] = [[lab, remap(at, cuts)] for lab, at in it["items"]]
 
 
+def apply_overrides(plan: dict, out: Path) -> None:
+    """Выборы пользователя из Студии поверх плана (6.11, применяются скриптом без Claude): <план>.overrides.json рядом с
+    планом — {"font": "Onest", "inserts": {"3": {"media": [...]}}} (номер вставки — по порядку в плане)."""
+    ov_file = out.with_suffix(".overrides.json")
+    if not ov_file.exists():
+        return
+    ov = json.loads(ov_file.read_text())
+    if ov.get("font"):
+        plan["font"] = ov["font"]
+    for k, patch in (ov.get("inserts") or {}).items():
+        if int(k) < len(plan["inserts"]):
+            plan["inserts"][int(k)].update(patch)
+
+
 def build(*, words_file: str, faces_file: str, out: str, video: str, duration: float, fix: dict[int, str], accent: set[int],
           windows: list[dict], inserts: list[dict], nick: list[dict], end: dict, hook: dict | None = None, doubts: list[str] | None = None,
           music: dict | None = None, zone: str = "auto", cuts: list[tuple[float, float]] | None = None) -> dict:
@@ -171,6 +185,7 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     top_y = round(max(0.16, min(0.21, (min(tops) if tops else 0.3) - 0.11)), 3)
     plan = {"video": video, "duration": duration, "top_y": top_y, "phrases": ph, "windows": windows, "inserts": inserts, "nick": nick, "end": end,
             "doubts": doubts or [], **({"hook": hook} if hook else {}), **({"music": music} if music else {}), "zone": zone}
+    apply_overrides(plan, Path(out))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(plan, ensure_ascii=False, indent=1))
     acc = sum(p["accent"] for p in ph)

@@ -91,6 +91,8 @@ STEPS: dict[str, Step] = {
                         "zsh", pre=("analyze", "ref")),
     "read-ref": Step("приём", "/tools/factory", "читалка рефа (подписи, текст, лица, удары звука по времени) → Базу: <ref:…> [--force]",
                      "zsh", pre=("analyze", "read")),
+    "rebuild": Step("рендер", "/tools/factory", "пересобрать ролик по выбору пользователя (без Claude): <video:…> [--work <заказ>]",
+                    "zsh", pre=("video", "rebuild")),
     "footage": Step("приём", "/tools/factory", "разбор исходников папки → projects/<п>/footage + Базу: <папка> --project <п>",
                     "zsh", pre=("footage",)),
 }

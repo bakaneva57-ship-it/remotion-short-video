@@ -118,6 +118,52 @@ def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     return {**rd, "text": text, "faces": [f for f in rd["faces"] if not inside(f)]}
 
 
+PRIVATE = [  # чужие данные в кадре вставки (Критик 6.11 нашёл в «Блоге» имена в чате, ники, почту)
+    (re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I), "почта"),
+    (re.compile(r"(?<![\w@])@[a-z0-9_.]{3,}", re.I), "@ник"),
+    (re.compile(r"\b[a-z0-9_.]*[a-z]\d{2,}[a-z0-9_.]*\b|\b[a-z]+[._][a-z0-9_.]{2,}\b", re.I), "ник"),
+    (re.compile(r"\b[А-ЯЁ][а-яё]{2,} [А-ЯЁ][а-яё]{3,}(?:ова|ева|ина|ова|ко|ук|ий|ов|ев|ин)\b"), "имя и фамилия"),
+]
+
+
+def privacy(rd: dict[str, Any], plan: dict[str, Any]) -> list[dict[str, Any]]:
+    """Надписи внутри наших вставок, похожие на чужие данные: почта, @ники, ники с цифрами/точками, «Имя Фамилия»."""
+    ins = [i for i in plan.get("inserts", []) if i["kind"] in INSERT_KINDS_WITH_PICTURE]
+    out = []
+    for t in rd["text"]:
+        cx, cy = t["box"][0] + t["box"][2] / 2, t["box"][1] + t["box"][3] / 2
+        if not any(i["from"] < t["to"] and i["to"] > t["from"] and (b := _insert_box(i))[0] <= cx <= b[0] + b[2]
+                   and b[1] <= cy <= b[1] + b[3] for i in ins):
+            continue
+        for rx, what in PRIVATE:
+            m = rx.search(t["s"])
+            if m:
+                out.append({"at": round(t["from"], 2), "what": what, "text": m.group(0)})
+                break
+    return out
+
+
+def insert_freezes(video: Path, plan: dict[str, Any], min_s: float = 2.0) -> list[float]:
+    """Вставка стоит стоп-кадром дольше min_s по своей области кадра (весь кадр при этом живой — freezedetect его не видит)."""
+    bad = []
+    for i in plan.get("inserts", []):
+        if i["kind"] not in INSERT_KINDS_WITH_PICTURE or i["to"] - i["from"] < min_s + 0.5:
+            continue
+        x, y, w, h = _insert_box(i)
+        if i["kind"] == "fan":  # только центральная карточка: между карточками видно живого человека
+            hp = i.get("height") or 520
+            wp = max(300, hp * 0.6)
+            x, w, h = (540 - wp / 2 + 20) / 1080, (wp - 40) / 1080, (hp - 40) / 1920
+            y = y + 20 / 1920
+        h = min(h, 1 - y)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{i['from'] + 0.4:.2f}", "-t", f"{i['to'] - i['from'] - 0.5:.2f}", "-i", str(video),
+                            "-vf", f"crop=iw*{w:.3f}:ih*{h:.3f}:iw*{x:.3f}:ih*{y:.3f},freezedetect=n=0.002:d={min_s}", "-an", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        if "freeze_start" in r.stderr:
+            bad.append(round(i["from"], 2))
+    return bad
+
+
 def _freezes(video: Path, min_s: float = 0.8) -> list[float]:
     """Стоп-кадры длиннее min_s (ffmpeg freezedetect): «ничего не зависает» (правило 28.10; Критик 5.11 нашёл стоп-кадр в финале)."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vf", f"freezedetect=n=0.003:d={min_s}", "-map", "0:v", "-f", "null", "-"],
@@ -134,6 +180,7 @@ def _lufs(video: Path) -> float | None:
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None) -> dict[str, Any]:
     rd = reading.read(video)
+    private = privacy(rd, plan) if plan else []  # по сырому чтению: apply_plan убирает текст со вставок во весь экран
     if plan:  # с планом ролика: содержимое наших вставок не считается подписями и лицом героя
         rd = apply_plan(rd, plan)
     caps_layers = layers.captions(video, rd)
@@ -168,6 +215,11 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     add("window_safe", "Окно не заходит в нижнюю зону Reels (ниже 80 % — описание и кнопки)", 6, low, f"окон в зоне кнопок: {len(low)}", len(wins))
     frz = _freezes(video)
     add("freeze", "Ничего не зависает (стоп-кадр > 0,8 с)", 8, frz, f"стоп-кадров: {len(frz)}")
+    if plan:  # проверки по плану (6.11, из находок Критика — чтобы дорогой Критик смотрел один раз)
+        ifrz = insert_freezes(video, plan)
+        add("insert_freeze", "Вставка не стоит стоп-кадром дольше 2 с (фото — с движением)", 6, ifrz, f"неподвижных вставок: {len(ifrz)}")
+        add("privacy", "Во вставках нет чужих данных (почта, @ники, имя и фамилия)", 10, [p["at"] for p in private],
+            "; ".join(f"{p['at']} с {p['what']} «{p['text']}»" for p in private[:6]) or "не найдено")
     small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
     add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
     pauses = _pauses(video)

@@ -332,10 +332,12 @@ def video_grp() -> None:
 @click.option("--no-check", is_flag=True, help="не запускать Проверяющего (балл возьмётся последний)")
 @click.option("--plan", "plan_path", type=click.Path(exists=True, dir_okay=False), help="план ролика (JSON) — из него таймлайн в Студии")
 @click.option("--work", "work_id", help="заказ из Студии (work.requested): после черновика он станет «готово»")
+@click.option("--composition", help="композиция Remotion (Tenfold-Blog) — чтобы выборы пользователя пересобирались скриптом")
+@click.option("--plan-script", help="скрипт плана от engine/remotion (scripts/plans/tenfold_blog.py)")
 @json_opt
 def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str | None, version: str, ref_id: str | None,
                     taste: int | None, rounds: int, notes: str, no_check: bool, plan_path: str | None, work_id: str | None,
-                    as_json: bool) -> None:
+                    composition: str | None, plan_script: str | None, as_json: bool) -> None:
     from pathlib import Path as _P
     rep = Report("video draft", as_json)
     path = str(_P(file).resolve())
@@ -350,7 +352,11 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
         from .paths import FACTORY
         p = _P(plan_path).resolve()
         plan_rel = str(p.relative_to(FACTORY)) if p.is_relative_to(FACTORY) else str(p)
-    ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": plan_rel, "note": notes},
+    prev = next(reversed(ev_mod.find("video.version_rendered", video_id)), None)  # чего не сказали — как у прошлой версии
+    keep = {k: v for k, v in ((prev or {}).get("data") or {}).items() if k in ("composition", "plan_script", "ref")}
+    extra = {**keep, **({"composition": composition} if composition else {}), **({"plan_script": plan_script} if plan_script else {}),
+             **({"ref": ref_id} if ref_id else {})}
+    ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": plan_rel, "note": notes, **extra},
                 actor="claude", source="tools/factory video draft")
     checker = None
     if not no_check:
@@ -394,16 +400,63 @@ def _ref_numbers(ref_id: str) -> tuple[dict | None, dict | None]:
     return rd["numbers"], json.loads(lay.read_text())["summary"]
 
 
+@video_grp.command("rebuild", help="Пересобрать ролик по выборам пользователя без Claude: план → черновик → Проверяющий → новая версия")
+@click.argument("video_id")
+@click.option("--work", "work_id", help="заказ, ход которого показывать в Студии")
+@json_opt
+def video_rebuild_cmd(video_id: str, work_id: str | None, as_json: bool) -> None:
+    import re
+    import subprocess
+    from pathlib import Path as _P
+    from . import critic as C
+    from . import work as W
+    from .paths import ENGINE, FACTORY, RENDERS
+    rep = Report("video rebuild", as_json)
+    last = next((e["data"] for e in reversed(ev_mod.find("video.version_rendered", video_id))
+                 if e["data"].get("composition") and e["data"].get("plan_script")), None)
+    if not last:
+        rep.fail("у ролика нет версии с композицией и скриптом плана — пересобрать может только Claude")
+    stage = lambda st, note="", eta=None: work_id and W.update(work_id, st, eta, note, actor="script:factory video rebuild")  # noqa: E731
+    try:
+        n = int((re.findall(r"\d+", last["version"]) or ["0"])[-1]) + 1
+        base = re.sub(r"(-\d+)?-черновик$", "", _P(last["path"]).stem)
+        plan = FACTORY / last["plan_path"]
+        dur = json.loads(plan.read_text()).get("duration", 60)
+        stage("plan", "применяю выбор к плану")
+        subprocess.run([sys.executable, last["plan_script"]], cwd=ENGINE, check=True, capture_output=True)
+        stage("render", f"черновик {n}", round(4 + dur * 0.06, 1))
+        subprocess.run(["zsh", "scripts/render_draft.sh", last["composition"], f"{base}-{n}"], cwd=ENGINE, check=True, capture_output=True)
+        out = RENDERS / "ЧЕРНОВИКИ" / f"{base}-{n}-черновик.mp4"
+        stage("checker", "Проверяющий", 3)
+        res = C.check(out, *(_ref_numbers(last["ref"]) if last.get("ref") else (None, None)), draft=True,
+                      plan=json.loads(plan.read_text()))
+        C.save(res, out.parent / "critic" / f"{out.stem}.json")
+    except subprocess.CalledProcessError as e:
+        stage("failed", f"шаг упал: {(e.stderr or b'').decode(errors='replace')[-300:]}")
+        rep.fail(f"пересборка не удалась: {e}")
+    subprocess.run([str(FACTORY / "tools" / "factory"), "video", "draft", str(out), "--video", video_id, "--version", f"черновик {n}",
+                    "--plan", str(plan), "--no-check", "--notes", "пересобрано скриптом по выбору в Студии",
+                    *(["--work", work_id] if work_id else [])], check=True, capture_output=True)
+    rep.say(f"{video_id}: черновик {n}, Проверяющий {res['score']}")
+    rep.done(0)
+
+
 @video_grp.command("ask", help="Вопрос Claude пользователю по ролику — появится под роликом в Студии, ответ придёт в Базу")
 @click.argument("video_id")
 @click.argument("text")
 @click.option("--at", type=float, help="секунда в ролике, о которой вопрос: в Студии будет кнопка «▶ N с» (перемотка и кусок)")
+@click.option("--options", "options_file", type=click.Path(exists=True, dir_okay=False),
+              help="выбор вставки: JSON-список вариантов [{src (от public/), video?, from?, label, why}] — 2–3 штуки")
+@click.option("--slot", type=int, help="номер вставки в плане, которую заменит выбранный вариант (тогда пересоберёт скрипт)")
 @json_opt
-def video_ask_cmd(video_id: str, text: str, at: float | None, as_json: bool) -> None:
+def video_ask_cmd(video_id: str, text: str, at: float | None, options_file: str | None, slot: int | None, as_json: bool) -> None:
     rep = Report("video ask", as_json)
     if not ev_mod.find("video.created", video_id):
         rep.fail(f"нет ролика {video_id}")
-    ev = ev_mod.emit("question.asked", video_id, {"text": text, **({"at": at} if at is not None else {})}, actor="claude",
+    opts = json.loads(open(options_file, encoding="utf-8").read()) if options_file else None
+    ev = ev_mod.emit("question.asked", video_id, {"text": text, **({"at": at} if at is not None else {}),
+                                                  **({"kind": "insert", "options": opts} if opts else {}),
+                                                  **({"slot": slot} if slot is not None else {})}, actor="claude",
                      source="tools/factory video ask")
     rep.data["event"] = ev["id"]
     rep.say(f"вопрос записан: {text}")
@@ -553,6 +606,27 @@ def work_list_cmd(all_: bool, as_json: bool) -> None:
         if all_ or last not in ("done", "failed"):
             ev = r["event"]
             rep.say(f"{ev['id']}  {ev['time'][5:16]}  {ev['subject']}  {ev['data']['kind']}  → {last}")
+    rep.done(0)
+
+
+@work_grp.command("show", help="Заказ одним ответом: ролик, последняя версия и план, все правки и ответы с секундами")
+@click.argument("request_id")
+@json_opt
+def work_show_cmd(request_id: str, as_json: bool) -> None:
+    from . import work as W
+    rep = Report("work show", as_json)
+    try:
+        b = W.brief(request_id)
+    except ev_mod.EventError as e:
+        rep.fail(str(e))
+    rep.data.update(b)
+    v = b["version"] or {}
+    rep.say(f"{b['subject']} ({b['kind']}) {b['note']}\nпоследняя версия: {v.get('version')} {v.get('path')}\nплан: {v.get('plan_path') or '—'}")
+    for it in b["items"]:
+        where = f"[{it.get('at')}]" if it.get("at") is not None else "[весь]"
+        tgt = f" → {it['target'].get('label')}" if it.get("target") else ""
+        q = f" (на вопрос: {it['question']})" if it.get("question") else ""
+        rep.say(f"- {it['kind']} {where}{tgt}: {it['text']}{q}")
     rep.done(0)
 
 

@@ -57,12 +57,15 @@ def request(subject: str, kind: str, items: list[str], note: str = "") -> dict[s
                   actor="user", source="Студия: отдать в работу")
 
 
-def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "claude") -> dict[str, Any]:
+def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "claude",
+           force: bool = False) -> dict[str, Any]:
     req = next((r["event"] for r in requests() if r["event"]["id"] == request_id), None)
     if not req:
         raise E.EventError(f"нет заказа {request_id}")
     if stage not in STAGES:
         raise E.EventError(f"нет этапа {stage}; есть: {', '.join(STAGES)}")
+    if stage == "taken" and any(r["updates"] for r in requests() if r["event"]["id"] == request_id) and not force:
+        raise E.EventError(f"заказ {request_id} уже взят (другим чатом или скриптом) — не берём второй раз")
     data: dict[str, Any] = {"request": request_id, "stage": stage}
     if eta_min is not None:
         data["eta"] = (datetime.now().astimezone() + timedelta(minutes=eta_min)).isoformat(timespec="seconds")
@@ -115,3 +118,26 @@ def wait(poll: float = 2.0, beat: float = 20.0) -> list[dict[str, Any]]:
             if found:
                 return found
         time.sleep(poll)
+
+
+def brief(request_id: str) -> dict[str, Any]:
+    """Всё, что нужно дежурному чату по заказу, одним ответом: ролик, его план, правки и ответы с секундами и привязкой."""
+    r = next((r for r in requests() if r["event"]["id"] == request_id), None)
+    if not r:
+        raise E.EventError(f"нет заказа {request_id}")
+    subj, items = r["event"]["subject"], set(r["event"]["data"].get("items", []))
+    evs = [e for e in E.find(("feedback.said", "question.answered", "decision.recorded"), subj) if e["id"] in items]
+    asked = {q["id"]: q["data"] for q in E.find("question.asked", subj)}
+    out = []
+    for e in evs:
+        d = e["data"]
+        if e["type"] == "question.answered":
+            q = asked.get(d["question"], {})
+            out.append({"kind": "ответ", "at": q.get("at"), "question": q.get("text"), "text": d["text"], "pick": d.get("pick")})
+        elif e["type"] == "decision.recorded":
+            out.append({"kind": "решение", "text": d.get("quote")})
+        else:
+            out.append({"kind": "правка", "at": d.get("at") or d.get("timecode"), "target": d.get("target"), "text": d["quote"]})
+    last = next((v for v in reversed(E.find("video.version_rendered", subj))), None)
+    return {"request": request_id, "subject": subj, "kind": r["event"]["data"]["kind"], "note": r["event"]["data"].get("note", ""),
+            "version": last["data"] if last else None, "items": out}

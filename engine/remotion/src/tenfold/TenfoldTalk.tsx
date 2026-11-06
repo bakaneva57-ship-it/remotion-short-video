@@ -1,13 +1,35 @@
 // «Как Тенфолд Марк», разговорный формат: подписи по словам из размытия, жёлтый акцент, окна-macOS по смыслу, ник, финал.
 // Спецификация (замеры читалки): knowledge/styles/tenfold.md. План: scripts/plans/tenfold_test.py → tenfold-test.json.
 import React from "react";
-import { loadFont } from "@remotion/google-fonts/InterTight";
+import { loadFont as interTight } from "@remotion/google-fonts/InterTight";
+import { loadFont as onest } from "@remotion/google-fonts/Onest";
+import { loadFont as golos } from "@remotion/google-fonts/GolosText";
+import { loadFont as manrope } from "@remotion/google-fonts/Manrope";
+import { loadFont as unbounded } from "@remotion/google-fonts/Unbounded";
+import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
+import { loadFont as rubik } from "@remotion/google-fonts/Rubik";
+import { loadFont as nunito } from "@remotion/google-fonts/NunitoSans";
 import { InsertView, type Insert } from "./inserts";
 import {
   AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
 
-const { fontFamily } = loadFont("normal", { weights: ["500", "600", "800", "900"], subsets: ["latin", "cyrillic"] });
+// шрифт ролика — выбор пользователя в Студии (plan.font, 6.11: применяется скриптом без Claude); грузится только выбранный
+type Loader = (style: "normal", o: { weights: string[]; subsets: string[] }) => { fontFamily: string };
+const FONTS: Record<string, Loader> = {
+  "Inter Tight": interTight as Loader, Onest: onest as Loader, "Golos Text": golos as Loader, Manrope: manrope as Loader,
+  Unbounded: unbounded as Loader, Montserrat: montserrat as Loader, Rubik: rubik as Loader, "Nunito Sans": nunito as Loader,
+};
+const loadFamily = (name?: string) => {
+  const load = FONTS[name ?? ""] ?? FONTS["Inter Tight"];
+  try {
+    return load("normal", { weights: ["500", "600", "800", "900"], subsets: ["latin", "cyrillic"] }).fontFamily;
+  } catch {  // у шрифта нет одного из весов — берём те, что есть
+    return load("normal", { weights: ["600", "800"], subsets: ["latin", "cyrillic"] }).fontFamily;
+  }
+};
+const FontCtx = React.createContext("sans-serif");
+const useFamily = () => React.useContext(FontCtx);
 
 export const TF_FPS = 30;
 const WHITE = "#FDFBFB";
@@ -26,7 +48,7 @@ type Win = {
 export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
   hook?: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
-  inserts?: Insert[]; top_y?: number;
+  inserts?: Insert[]; top_y?: number; font?: string;
   zone?: "auto" | "top";  // top — подписи всегда над головой (светлая одежда/фон на груди — белое не читается, Критик 6.11)
   music?: { src: string; volume: number };  // лёгкая музыка из медиатеки под речь (6.11)
 };
@@ -54,6 +76,7 @@ const WordIn: React.FC<{ w: Word; size: number; color: string }> = ({ w, size, c
 };
 
 const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade }) => {
+  const fontFamily = useFamily();
   const white = p.words.filter((w) => !w.accent);
   const yellow = p.words.filter((w) => w.accent);
   const line: React.CSSProperties = { display: "flex", justifyContent: "center", flexWrap: "wrap", lineHeight: 1.0 };
@@ -161,6 +184,7 @@ const WinBody: React.FC<{ w: Win }> = ({ w }) => {
 };
 
 const MacWindow: React.FC<{ w: Win }> = ({ w }) => {
+  const fontFamily = useFamily();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [w.from * fps, w.from * fps + WIN_IN], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -189,6 +213,7 @@ const InstaGlyph: React.FC<{ size: number; color?: string; gradient?: boolean }>
 );
 
 const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
+  const fontFamily = useFamily();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = sec(frame, fps);
@@ -205,6 +230,7 @@ const Nick: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
 };
 
 const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
+  const fontFamily = useFamily();
   const frame = useCurrentFrame();
   if (!plan.hook) return null;
   const p = interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp", easing: ease });
@@ -224,6 +250,7 @@ const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
 };
 
 const End: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
+  const fontFamily = useFamily();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f0 = plan.end.from * fps;
@@ -256,6 +283,7 @@ const accentSfx = (plan: TenfoldPlan) => {
 export const tenfoldFrames = (plan: TenfoldPlan) => Math.round((plan.duration + plan.end.hold) * TF_FPS);
 
 export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
+  const [fontFamily] = React.useState(() => loadFamily(plan.font));  // как useState(() => delayRender()) — один раз
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = sec(frame, fps);
@@ -280,6 +308,7 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
   const y = winAtStart || plan.zone === "top" ? (plan.top_y ?? 0.19) : (phrase?.y ?? 0.705);  // над головой — по лицу ролика (кепка, волосы)
   return (
+    <FontCtx.Provider value={fontFamily}>
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
       <Sequence from={videoFrames}><OffthreadVideo src={staticFile(plan.video)} muted startFrom={videoFrames - Math.round(plan.end.hold * fps)} /></Sequence>
@@ -305,5 +334,6 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       ))}
       {plan.end.account && <Sequence from={Math.round(plan.end.from * fps)} durationInFrames={30}><Audio src={staticFile("assets/sfx/swish.wav")} volume={0.2} /></Sequence>}
     </AbsoluteFill>
+    </FontCtx.Provider>
   );
 };

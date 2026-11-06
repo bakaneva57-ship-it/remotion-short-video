@@ -94,10 +94,12 @@ function TimelineView({ id, tl, t, onSeek, target, onTarget }: {
 
 // ---------- выбор вставки и вопросы ----------
 function Choice({ videoId, q, onAnswered }: { videoId: string; q: Question; onAnswered: (q: Question) => void }) {
-  const [note, setNote] = useState("");
+  const [note, setNoteText] = useState("");
+  const [msg, setNote] = useState("");
   const [err, setErr] = useState("");
   const answer = (pick: number) => api.answer(videoId, q.id, pick === -1 ? note : "", pick)
-    .then(() => onAnswered({ ...q, pick, answer: pick === -1 ? note : `выбрала: ${q.options?.[pick]?.label ?? pick + 1}` }), (e: Error) => setErr(e.message));
+    .then((r) => { setErr(""); setNote(r.message ?? ""); onAnswered({ ...q, pick, answer: pick === -1 ? note : `выбрала: ${q.options?.[pick]?.label ?? pick + 1}` }); },
+      (e: Error) => setErr(e.message));
   return (
     <div className="choice">
       <div className="choice-grid">
@@ -114,11 +116,12 @@ function Choice({ videoId, q, onAnswered }: { videoId: string; q: Question; onAn
       </div>
       {q.answer == null ? (
         <div className="row">
-          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ни одна не подходит: чего не хватает?" aria-label="Чего не хватает" />
+          <input value={note} onChange={(e) => setNoteText(e.target.value)} placeholder="Ни одна не подходит: чего не хватает?" aria-label="Чего не хватает" />
           <button className="small-btn" disabled={!note.trim()} onClick={() => answer(-1)}>Ни одна</button>
         </div>
       ) : q.pick === -1 && <p className="small muted">Ваш ответ: {q.answer}</p>}
       {err && <span className="small status-fail">{err}</span>}
+      {msg && <span className="small muted">{msg}</span>}
     </div>
   );
 }

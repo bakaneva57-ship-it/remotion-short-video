@@ -621,6 +621,29 @@ INSERT_NAMES = {"card": "окно", "fan": "веер", "beforeafter": "до/по
                 "comment": "комментарий", "screen": "скрин", "full": "на весь экран"}
 
 
+def _auto_rebuild(video_id: str, patch: dict[str, Any], event_id: str, what: str) -> str:
+    """Выбор пользователя (шрифт, вставка из вариантов) применяется скриптом без Claude (решение 6.11 «меньше токенов»):
+    <план>.overrides.json ← patch, заказ kind auto сразу взят скриптом (сторож чата не будит Claude), в очередь — rebuild."""
+    last = next((e["data"] for e in reversed(E.find("video.version_rendered", video_id))
+                 if e["data"].get("composition") and e["data"].get("plan_script") and e["data"].get("plan_path")), None)
+    if not last:
+        return "выбор записан; пересоберёт Claude (у ролика нет пересборки скриптом)"
+    ov_file = (FACTORY / last["plan_path"]).with_suffix(".overrides.json")
+    ov = json.loads(ov_file.read_text()) if ov_file.exists() else {}
+    if "font" in patch:
+        ov["font"] = patch["font"]
+    for k, v in (patch.get("inserts") or {}).items():
+        ov.setdefault("inserts", {})[str(k)] = v
+    ov_file.write_text(json.dumps(ov, ensure_ascii=False, indent=1))
+    cur = W.status(video_id)
+    if cur and cur["stage"] not in ("done", "failed"):
+        return "выбор записан; войдёт в текущую переделку"
+    req = W.request(video_id, "auto", [event_id], what)
+    W.update(req["id"], "taken", 6, "пересобирает скрипт, без Claude", actor="script:factory studio")
+    _queue("rebuild", [video_id, "--work", req["id"]])
+    return "пересобираю по вашему выбору — статус в карточке"
+
+
 @app.get("/api/videos/{video_id:path}/timeline")
 def timeline(video_id: str) -> dict[str, Any]:
     """Таймлайн ролика для «Разбора»: дорожки из плана (подписи, вставки, окна, музыка), правки и вопросы на своих секундах."""
@@ -767,6 +790,12 @@ def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
     ev = E.emit("question.answered", video_id, data, actor="user", source="Студия: ответ на вопрос Claude")
     at = q["data"].get("at")
     _passport_note(video_id, f"ответ на вопрос Claude: {text}", f"{int(at // 60)}:{int(at % 60):02d}" if at is not None else "")
+    slot = q["data"].get("slot")
+    if body.pick is not None and body.pick >= 0 and slot is not None:  # выбор вставки — пересборка скриптом
+        media = {k: v for k, v in opts[body.pick].items() if k not in ("why", "url")}
+        msg = _auto_rebuild(video_id, {"inserts": {slot: {"media": [media]}}}, ev["id"], f"вставка: {picked}")
+        _fresh()
+        return {"event": ev["id"], "message": msg}
     _fresh()
     return {"event": ev["id"]}
 
@@ -983,8 +1012,10 @@ def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
     ev = E.emit("decision.recorded", video_id, {"topic": "шрифт ролика", "quote": f"шрифт: {body.font}", "kind": "font",
                                                 "font": body.font, "font_source": body.source}, actor="user", source="Студия: выбор шрифта")
     _passport_note(video_id, f"шрифт ролика: {body.font} ({body.source})", "")
+    msg = _auto_rebuild(video_id, {"font": body.font}, ev["id"], f"шрифт {body.font}") if body.source == "Google" \
+        else "выбор записан; наш шрифт подключит Claude"
     _fresh()
-    return {"event": ev["id"]}
+    return {"event": ev["id"], "message": msg}
 
 
 @app.get("/api/jobs")

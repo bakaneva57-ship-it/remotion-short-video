@@ -1049,5 +1049,6 @@
   "src": "assets/music/mixkit-613.mp3",
   "volume": 0.13
  },
- "zone": "top"
+ "zone": "top",
+ "font": "Inter Tight"
 }
