@@ -10,7 +10,7 @@ const InsAt = React.createContext(0);
 const ease = Easing.out(Easing.cubic);
 export const YELLOW_INS = "#F6E47E";
 
-export type Media = { src: string; video?: boolean; from?: number; label?: string; fit?: "contain" };
+export type Media = { src: string; video?: boolean; from?: number; label?: string; fit?: "contain" | "cover"; pos?: string };
 export type Insert = {
   kind: "card" | "fan" | "beforeafter" | "number" | "chart" | "banned" | "comment" | "screen" | "full";
   from: number; to: number; top?: number; height?: number;
@@ -25,8 +25,8 @@ const useIn = (from: number, frames = 7) => {
 
 const Pic: React.FC<{ m: Media; style?: React.CSSProperties }> = ({ m, style }) => {
   const { fps } = useVideoConfig();
-  const s: React.CSSProperties = { width: "100%", height: "100%", objectFit: m.fit ?? "cover", display: "block",
-    background: m.fit ? "white" : undefined, ...style };
+  const s: React.CSSProperties = { width: "100%", height: "100%", objectFit: m.fit ?? "cover", objectPosition: m.pos, display: "block",
+    background: m.fit === "contain" ? "white" : undefined, ...style };
   const at = React.useContext(InsAt);
   return m.video ? (
     <Sequence from={Math.round(at * fps)} layout="none">
@@ -56,8 +56,9 @@ const Card: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
       </div>
       <div style={{ position: "relative", height: h - 44, overflow: "hidden" }}>
         {m && !m.fit && <Pic m={m} style={{ position: "absolute", inset: 0, filter: "blur(24px) brightness(0.55)", transform: "scale(1.2)" }} />}
-        {m && <Pic m={{ ...m, fit: "contain" }} style={{ position: "absolute", inset: 0, background: m.fit ? "white" : "transparent",
-          transform: m.video ? undefined : `scale(${1 + 0.08 * zoom})` }} />}
+        {/* fit "cover" — вертикальный клип заполняет окно своей главной полосой (pos), без размытых полей (Критик 6.11: «треть окна, дёшево») */}
+        {m && <Pic m={{ ...m, fit: m.fit === "cover" ? "cover" : "contain" }} style={{ position: "absolute", inset: 0,
+          background: m.fit === "contain" ? "white" : "transparent", transform: `scale(${1 + (m.video ? 0.04 : 0.08) * zoom})` }} />}
       </div>
     </div>
   );
@@ -71,14 +72,17 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const h = ins.height ?? 520;
   const w = Math.max(300, Math.round(h * 0.6));
   const mid = (items.length - 1) / 2;
-  const step = Math.min(w * 0.62, (1080 - 2 * 50 - w) / Math.max(items.length - 1, 1));  // веер целиком в кадре (поля 50 px)
+  const step = Math.min(w * 0.62, (1080 * 0.85 - w) / Math.max(items.length - 1, 1));  // веер не шире 85 % кадра: справа кнопки Reels (Критик 6.11)
+  // низ крайней (повёрнутой) карточки — выше зоны кнопок Reels (80 % = 1536 px) с запасом: угол при повороте опускается на ≈ w/2·sin
+  const tilt = (w / 2) * Math.sin((mid * 7 * Math.PI) / 180);
+  const top = Math.min(ins.top ?? 1120, 1500 - h - mid * 26 - tilt);
   return (
     <>
       {items.map((m, i) => {
         const p = interpolate(frame, [ins.from * fps + i * 3, ins.from * fps + i * 3 + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
         const off = i - mid;
         return (
-          <div key={i} style={{ position: "absolute", left: 540 - w / 2 + off * step * p, top: (ins.top ?? 1120) + Math.abs(off) * 26, width: w, height: h,
+          <div key={i} style={{ position: "absolute", left: 540 - w / 2 + off * step * p, top: top + Math.abs(off) * 26, width: w, height: h,
             ...frameStyle, borderWidth: 5, opacity: p, transform: `rotate(${off * 7 * p}deg) scale(${0.85 + 0.15 * p})`, zIndex: 10 - Math.abs(off) }}>
             <Pic m={m} />
             {m.label && <span style={{ position: "absolute", left: 8, right: 8, bottom: 8, fontFamily: font, fontWeight: 800, fontSize: 22, color: "white",
@@ -104,10 +108,10 @@ const BeforeAfter: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => 
     <div style={{ position: "absolute", left: 85, width: 910, height: h, top: ins.top ?? 1000, display: "flex", borderRadius: 22, overflow: "hidden",
       background: "#1B1B1A", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>
       {[a, b].map((m, i) => m && (
-        <div key={i} style={{ position: "relative", flex: 1, borderLeft: i ? "4px solid white" : undefined,
-          clipPath: i === 1 ? `inset(0 ${(1 - sweep) * 100}% 0 0)` : undefined }}>
+        // обе половины видны с первого кадра (Критик 6.11: правая 0,4 с была чёрной); «после» отмечается ярлыком по шторке
+        <div key={i} style={{ position: "relative", flex: 1, borderLeft: i ? "4px solid white" : undefined }}>
           <Pic m={m} />
-          <span style={lab}>{m.label ?? (i ? "после" : "до")}</span>
+          <span style={{ ...lab, opacity: i ? sweep : 1, transform: i ? `scale(${0.8 + 0.2 * sweep})` : undefined }}>{m.label ?? (i ? "после" : "до")}</span>
         </div>
       ))}
     </div>
@@ -139,7 +143,8 @@ const Chart: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const max = Math.max(...pts.map(([, v]) => v), 1);
   const W = 860, H = 380;
   const draw = interpolate(frame, [(ins.from + 0.2) * fps, (ins.from + 1.6) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const xy = pts.map(([, v], i) => [40 + (i * (W - 80)) / Math.max(pts.length - 1, 1), 40 + (1 - Math.log10(v + 1) / Math.log10(max + 1)) * (H - 100)]);
+  // поля: подпись точки (34 px над ней) не срезается верхом плашки (Критик 6.11: «100K» срезано)
+  const xy = pts.map(([, v], i) => [80 + (i * (W - 160)) / Math.max(pts.length - 1, 1), 76 + (1 - Math.log10(v + 1) / Math.log10(max + 1)) * (H - 140)]);
   const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
   return (
     <div style={{ position: "absolute", left: 110, top: ins.top ?? 1120, width: W, height: H, background: "rgba(18,18,18,0.92)", borderRadius: 24,

@@ -27,6 +27,7 @@ export type TenfoldPlan = {
   video: string; duration: number; phrases: Phrase[]; windows: Win[]; nick: { from: number; side: "left" | "right" }[];
   hook?: { text: string; from: number; to: number; cards: string[] }; end: { from: number; hold: number; account: string };
   inserts?: Insert[]; top_y?: number;
+  zone?: "auto" | "top";  // top — подписи всегда над головой (светлая одежда/фон на груди — белое не читается, Критик 6.11)
   music?: { src: string; volume: number };  // лёгкая музыка из медиатеки под речь (6.11)
 };
 
@@ -59,7 +60,8 @@ const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade 
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily, opacity: fade,
       letterSpacing: "-0.045em", textAlign: "center",
-      textShadow: y < 0.4 ? "0 0 26px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.75)" : "0 0 20px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.55)" }}>
+      // тень гуще (6.11: белое на светлой стене/футболке читалось плохо): ореол + плотная близкая тень
+      textShadow: "0 0 28px rgba(0,0,0,0.75), 0 0 10px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.85)" }}>
       {white.length > 0 && <div style={{ ...line, fontWeight: 800 }}>{white.map((w, i) => <WordIn key={i} w={w} size={LINE} color={WHITE} />)}</div>}
       {yellow.length > 0 && <div style={{ ...line, fontWeight: 900, marginTop: white.length ? 4 : 0 }}>
         {yellow.map((w, i) => <WordIn key={i} w={w} size={ACCENT} color={YELLOW} />)}</div>}
@@ -259,7 +261,9 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const videoFrames = Math.floor(plan.duration * fps) - 1;
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
-  const ins = (plan.inserts ?? []).filter((i) => t >= i.from && t < i.to);
+  // вставки встык: прежняя держится под новой, пока та проявляется (0,3 с) — без кадра «голого» фона (моргание, Критик 6.11)
+  const all = plan.inserts ?? [];
+  const ins = all.filter((i) => t >= i.from && t < i.to + (all.some((j) => j !== i && Math.abs(j.from - i.to) < 0.15) ? 0.3 : 0));
   // низ кадра занят (окно или вставка, кроме цифры-хука наверху и вставки на весь экран) хоть в какой-то момент фразы → подпись над
   // головой на всю фразу (6.11, «0:04 вставки закрывают субтитры»: веер выезжал посреди фразы, начатой внизу)
   const lowBusy = (a: number, b: number) => plan.windows.some((w) => w.from < b && w.to > a + 0.05)
@@ -267,7 +271,7 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const winAtStart = phrase && lowBusy(phrase.from, phrase.to);
   const fade = interpolate(t, [plan.end.from, plan.end.from + 0.3], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
-  const y = winAtStart ? (plan.top_y ?? 0.19) : (phrase?.y ?? 0.705);  // над головой — по лицу ролика (кепка, волосы)
+  const y = winAtStart || plan.zone === "top" ? (plan.top_y ?? 0.19) : (phrase?.y ?? 0.705);  // над головой — по лицу ролика (кепка, волосы)
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />

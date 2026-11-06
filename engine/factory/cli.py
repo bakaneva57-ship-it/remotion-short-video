@@ -296,15 +296,17 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
 @click.option("--ref", "ref_id", help="реф-образец стиля (ref:…): с ним сверяются цифры подписей и появление")
 @click.option("--account", default="dadaria", show_default=True, help="ник, которого НЕ должно быть в ролике (правило 6.11); пусто — не проверять")
 @click.option("--draft", is_flag=True, help="черновик: громкость не оценивается (её выравнивает выпускной рендер)")
+@click.option("--plan", "plan_path", type=click.Path(exists=True, dir_okay=False),
+              help="план ролика (JSON): надписи и лица внутри вставок не считаются подписями и лицом героя")
 @json_opt
-def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, as_json: bool) -> None:
+def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_path: str | None, as_json: bool) -> None:
     from pathlib import Path as _P
     from . import critic as C
     rep = Report("critic", as_json)
     style_numbers, style_layers = _ref_numbers(ref_id) if ref_id else (None, None)
     if ref_id and style_numbers is None:
         rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
-    res = C.check(_P(video), style_numbers, style_layers, account, draft)
+    res = C.check(_P(video), style_numbers, style_layers, account, draft, json.loads(_P(plan_path).read_text()) if plan_path else None)
     out = _P(video).parent / "critic" / f"{_P(video).stem}.json"
     C.save(res, out)
     rep.data.update({"score": res["score"], "verdict": res["verdict"], "file": str(out)})
@@ -353,7 +355,8 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     checker = None
     if not no_check:
         from . import critic as C
-        res = C.check(_P(path), *(_ref_numbers(ref_id) if ref_id else (None, None)), draft=True)
+        res = C.check(_P(path), *(_ref_numbers(ref_id) if ref_id else (None, None)), draft=True,
+                      plan=json.loads(_P(plan_path).read_text()) if plan_path else None)
         C.save(res, _P(path).parent / "critic" / f"{_P(path).stem}.json")
         checker = res["score"]
         rep.say(C.report(res))

@@ -77,6 +77,47 @@ def _panel_width_px(video: Path, t: float, box: list[float]) -> float:
     return max(best * 1080 / w, box[2] * 1080)
 
 
+def _words(s: str) -> set[str]:
+    return set(re.sub(r"[^\wё]+", " ", s.lower()).split())
+
+
+INSERT_KINDS_WITH_PICTURE = ("card", "fan", "screen", "beforeafter", "full")
+
+
+def _insert_box(i: dict[str, Any]) -> list[float]:
+    """Где на кадре вставка из плана (доли кадра 1080×1920): окно-карточка, веер, скрин, «до/после» или весь кадр."""
+    if i["kind"] == "full":
+        return [0.0, 0.0, 1.0, 1.0]
+    top = (i.get("top") or 1000) / 1920
+    h = (i.get("height") or 560) / 1920
+    return [0.04, top, 0.92, h + (0.04 if i["kind"] == "fan" else 0.0)]
+
+
+def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
+    """Отделить наше от содержимого вставок по плану ролика (6.11): подпись — только та, что совпадает со словами фразы плана
+    в это время; надписи и лица ВНУТРИ наших вставок (экран ноутбука, лица на фото) — не подписи и не «лицо героя»."""
+    phrases = plan.get("phrases", [])
+    ins = [i for i in plan.get("inserts", []) if i["kind"] in INSERT_KINDS_WITH_PICTURE]
+
+    def ours(c: dict[str, Any]) -> bool:
+        w = _words(c["s"])
+        near = set().union(*[_words(" ".join(x["text"] for x in p["words"])) for p in phrases
+                             if p["from"] - 0.5 < c["to"] and p["to"] + 0.5 > c["from"]] or [set()])
+        return bool(w) and len(w & near) >= 0.6 * len(w)
+
+    def inside(f: dict[str, Any]) -> bool:
+        cx, cy = f["box"][0] + f["box"][2] / 2, f["box"][1] + f["box"][3] / 2
+        span = max(f["to"] - f["from"], 1e-6)  # лицо — часть вставки, только если больше половины его времени внутри неё
+        return any(min(i["to"], f["to"]) - max(i["from"], f["from"]) >= 0.5 * span
+                   and (b := _insert_box(i))[0] <= cx <= b[0] + b[2] and b[1] <= cy <= b[1] + b[3] for i in ins)
+
+    full = [i for i in ins if i["kind"] == "full"]
+    in_full = lambda t: any(i["from"] < t["to"] and i["to"] > t["from"] for i in full)  # noqa: E731 — кадр вставки, не окно
+    text = [t if t["kind"] != "caption" or ours(t) else {**t, "kind": "inset"} for t in rd["text"]
+            if not (in_full(t) and not (t["kind"] == "caption" and ours(t)))]
+    return {**rd, "text": text, "faces": [f for f in rd["faces"] if not inside(f)]}
+
+
 def _freezes(video: Path, min_s: float = 0.8) -> list[float]:
     """Стоп-кадры длиннее min_s (ffmpeg freezedetect): «ничего не зависает» (правило 28.10; Критик 5.11 нашёл стоп-кадр в финале)."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vf", f"freezedetect=n=0.003:d={min_s}", "-map", "0:v", "-f", "null", "-"],
@@ -91,8 +132,10 @@ def _lufs(video: Path) -> float | None:
 
 
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
-          account: str = ACCOUNT, draft: bool = False) -> dict[str, Any]:
+          account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None) -> dict[str, Any]:
     rd = reading.read(video)
+    if plan:  # с планом ролика: содержимое наших вставок не считается подписями и лицом героя
+        rd = apply_plan(rd, plan)
     caps_layers = layers.captions(video, rd)
     wins = layers.windows(rd)
     lay = layers.summary(caps_layers, wins)
