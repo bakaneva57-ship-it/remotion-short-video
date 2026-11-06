@@ -4,52 +4,6 @@
  "top_y": 0.16,
  "phrases": [
   {
-   "from": 0.002,
-   "to": 1.482,
-   "accent": false,
-   "words": [
-    {
-     "text": "смотрела",
-     "t": 0.002,
-     "accent": false
-    },
-    {
-     "text": "интервью",
-     "t": 0.322,
-     "accent": false
-    },
-    {
-     "text": "глеба",
-     "t": 0.722,
-     "accent": false
-    },
-    {
-     "text": "соломина",
-     "t": 1.002,
-     "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 1.482,
-   "to": 2.782,
-   "accent": false,
-   "words": [
-    {
-     "text": "с",
-     "t": 1.482,
-     "accent": false
-    },
-    {
-     "text": "экс-фаундером",
-     "t": 1.802,
-     "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
    "from": 3.002,
    "to": 3.402,
    "accent": true,
@@ -92,7 +46,7 @@
   },
   {
    "from": 4.482,
-   "to": 7.338,
+   "to": 5.538,
    "accent": false,
    "words": [
     {
@@ -104,7 +58,15 @@
      "text": "сказал",
      "t": 4.802,
      "accent": false
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 5.538,
+   "to": 7.338,
+   "accent": false,
+   "words": [
     {
      "text": "дайте…",
      "t": 5.538,
@@ -166,14 +128,22 @@
   },
   {
    "from": 9.378,
-   "to": 10.698,
+   "to": 9.858,
    "accent": false,
    "words": [
     {
      "text": "современное",
      "t": 9.378,
      "accent": false
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 9.858,
+   "to": 10.698,
+   "accent": false,
+   "words": [
     {
      "text": "развивающееся",
      "t": 9.858,
@@ -286,7 +256,7 @@
   },
   {
    "from": 15.198,
-   "to": 16.638,
+   "to": 15.598,
    "accent": false,
    "words": [
     {
@@ -298,7 +268,15 @@
      "text": "вам",
      "t": 15.478,
      "accent": false
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 15.598,
+   "to": 16.638,
+   "accent": false,
+   "words": [
     {
      "text": "могут",
      "t": 15.598,
@@ -315,7 +293,7 @@
   {
    "from": 16.638,
    "to": 17.638,
-   "accent": true,
+   "accent": false,
    "words": [
     {
      "text": "если",
@@ -330,12 +308,12 @@
     {
      "text": "война",
      "t": 17.038,
-     "accent": true
+     "accent": false
     },
     {
      "text": "роботов",
      "t": 17.278,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
@@ -991,7 +969,7 @@
   {
    "from": 45.158,
    "to": 46.418,
-   "accent": true,
+   "accent": false,
    "words": [
     {
      "text": "когда",
@@ -1011,14 +989,14 @@
     {
      "text": "chatGPT",
      "t": 45.638,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
   },
   {
    "from": 46.438,
-   "to": 47.798,
+   "to": 46.958,
    "accent": false,
    "words": [
     {
@@ -1030,7 +1008,15 @@
      "text": "разбиралась",
      "t": 46.598,
      "accent": false
-    },
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 46.958,
+   "to": 47.798,
+   "accent": false,
+   "words": [
     {
      "text": "в",
      "t": 46.958,
@@ -1492,7 +1478,7 @@
   {
    "from": 64.498,
    "to": 65.378,
-   "accent": true,
+   "accent": false,
    "words": [
     {
      "text": "в",
@@ -1507,7 +1493,7 @@
     {
      "text": "будущего?",
      "t": 64.818,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
@@ -1515,7 +1501,7 @@
   {
    "from": 65.378,
    "to": 66.398,
-   "accent": true,
+   "accent": false,
    "words": [
     {
      "text": "прямо",
@@ -1525,7 +1511,7 @@
     {
      "text": "неочевидные",
      "t": 65.718,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
@@ -1626,33 +1612,33 @@
  ],
  "inserts": [
   {
+   "kind": "number",
+   "from": 0.0,
+   "to": 2.8,
+   "value": 25,
+   "suffix": " лет",
+   "caption": "совет от экс-Google",
+   "top": 250
+  },
+  {
    "kind": "card",
    "from": 2.8,
    "to": 5.9,
    "media": [],
-   "caption": "интервью",
-   "text": "экс-Google",
+   "caption": "подкаст",
+   "text": "интервью",
    "top": 1137,
    "height": 360
   },
   {
-   "kind": "number",
-   "from": 5.9,
-   "to": 8.9,
-   "value": 25,
-   "suffix": " лет",
-   "caption": "главный совет",
-   "top": 1080
-  },
-  {
    "kind": "card",
-   "from": 8.9,
-   "to": 12.34,
+   "from": 5.9,
+   "to": 12.1,
    "media": [
     {
      "src": "assets/library/жизнь-работа-за-ноутом/056-ноут-в-кафе-нейронка.mp4",
      "video": true,
-     "from": 0.5,
+     "from": 0.0,
      "label": "наше время",
      "fit": "cover",
      "pos": "50% 50%"
@@ -1663,7 +1649,7 @@
   },
   {
    "kind": "card",
-   "from": 12.34,
+   "from": 12.1,
    "to": 15.48,
    "media": [],
    "caption": "совет",
@@ -1704,7 +1690,7 @@
     {
      "src": "assets/library/мультики-3д/016-стройка-мультяшная.mp4",
      "video": true,
-     "from": 0.5,
+     "from": 3.0,
      "label": "мебель",
      "fit": "cover",
      "pos": "50% 50%"
@@ -1763,16 +1749,13 @@
    "to": 53.1,
    "media": [
     {
-     "src": "assets/library/экран-чаты-соцсети/104-телеграм-бот-фото-промпт.mp4",
-     "video": true,
-     "from": 1.0,
-     "label": "кидаю фотку",
-     "fit": "cover",
-     "pos": "50% 50%"
+     "src": "blog-15k/me-2.jpg",
+     "label": "кидаю фотку"
     }
    ],
-   "height": 406,
-   "top": 1091
+   "text": "→ ответ",
+   "top": 1091,
+   "height": 406
   },
   {
    "kind": "card",
@@ -1797,7 +1780,7 @@
    "to": 59.86,
    "media": [
     {
-     "src": "assets/library/ии-кино/024-прыжок-со-скалы-в-озеро.mp4",
+     "src": "assets/library/стиль-аркейн/070-аркейн-падение-с-высоты.mp4",
      "video": true,
      "from": 0.3,
      "label": "стрёмно",
@@ -1831,9 +1814,6 @@
    "to": 66.02,
    "media": [
     {
-     "src": "assets/library/фото-ии-кино-сцены/434.jpg"
-    },
-    {
      "src": "assets/library/фото-ии-персонажи-3д/480.jpg"
     },
     {
@@ -1842,12 +1822,9 @@
     },
     {
      "src": "assets/library/фото-ии-персонажи-3д/491.jpg"
-    },
-    {
-     "src": "assets/library/фото-ии-кино-сцены/428.jpg"
     }
    ],
-   "height": 454,
+   "height": 380,
    "top": 1043
   },
   {

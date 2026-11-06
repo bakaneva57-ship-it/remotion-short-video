@@ -60,7 +60,7 @@ const Card: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
           {m && <div style={{ width: 210, height: 210, borderRadius: 30, overflow: "hidden", flex: "none", transform: `scale(${1 + 0.06 * zoom})` }}>
             <Pic m={{ ...m, fit: "cover" }} /></div>}
           <span style={{ fontSize: 132, fontWeight: 900, letterSpacing: "-0.05em", color: "#1F1F1D", whiteSpace: "nowrap" }}>
-            {ins.text.slice(0, Math.max(0, Math.round(interpolate(frame, [(ins.from + 0.25) * fps, (ins.from + 1.4) * fps], [0, ins.text.length],
+            {ins.text.slice(0, Math.max(0, Math.round(interpolate(frame, [(ins.from + 0.1) * fps, (ins.from + 0.6) * fps], [0, ins.text.length],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))))}
             <span style={{ opacity: Math.floor(frame / 15) % 2 ? 0 : 1, fontWeight: 400 }}>|</span></span>
         </div>
@@ -200,7 +200,7 @@ const Comment: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const { fps } = useVideoConfig();
   const p = useIn(ins.from);
   const text = ins.text ?? "";
-  const n = Math.floor(interpolate(frame, [(ins.from + 0.3) * fps, (ins.from + 0.3) * fps + text.length * 2], [0, text.length],
+  const n = Math.floor(interpolate(frame, [(ins.from + 0.15) * fps, (ins.from + 0.15) * fps + text.length], [0, text.length],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   return (
     <div style={{ position: "absolute", left: 120, width: 840, top: ins.top ?? 1240, background: "rgba(24,24,24,0.95)", borderRadius: 60,
