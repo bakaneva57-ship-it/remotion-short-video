@@ -11,12 +11,18 @@ from pathlib import Path
 NO_SPLIT_AFTER = {"в", "на", "до", "у", "с", "и", "я", "что", "не", "ни", "по", "как", "во", "это", "мой", "так", "куча", "очень",
                   "за", "для", "все", "всё", "вот", "из", "от", "к", "о", "а", "но", "этот", "эта", "это", "свою", "свой",
                   "даже", "друг", "себе", "какую-то", "огромное", "огромный"}  # 6.11: «друг | другу», «и даже | наметить»
-NAMES = ("Пусан", "Коре", "Япони", "Кита", "Москв", "Азиат", "Opus", "Claude", "Instagram")  # с заглавной; остальное строчными (стиль §2)
+NAMES = ("Пусан", "Коре", "Япони", "Кита", "Москв", "Азиат", "Opus", "Claude", "Instagram", "ChatGPT", "Google", "Blender", "Seedance",
+         "YouTube", "CapCut", "Gemini", "TikTok", "Reels", "Хормози", "Глеб", "Соломин")  # с заглавной; остальное строчными (стиль §2)
 LOW_LIMIT = 0.78   # низ вставки не ниже 78 % (зона кнопок Reels)
 
 
 def lower(s: str) -> str:
-    return s if s.startswith(NAMES) else s[:1].lower() + s[1:]
+    if s.startswith(NAMES):
+        return s
+    for n in NAMES:  # латинский бренд с заглавной, даже если распознан строчными («chatGPT» → «ChatGPT», 6.11); русские — только как есть
+        if n.isascii() and s.lower().startswith(n.lower()):
+            return n + s[len(n):]
+    return s[:1].lower() + s[1:]
 
 
 def clean(s: str) -> str:

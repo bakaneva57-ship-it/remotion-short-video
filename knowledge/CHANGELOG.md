@@ -19,6 +19,7 @@
 - **Стало:** `src/tenfold/inserts.tsx` — окно: 0,1–0,6 с; комментарий: с 0,15 с, 1 кадр на букву. Памятка агентов: хук — крупная цифра.
 - **Почему:** Критик 6.11 (tf-advice, tf-results, tf-skills): окно без текста и обрывки слов на кадрах.
 - **Затронуто:** `engine/remotion/src/tenfold/inserts.tsx` (все ролики Тенфолда в очереди), `knowledge/formats/talking-head/tenfold-batch.md`.
+  + `tenfold_lib.lower`: латинские бренды с заглавной даже из строчной расшифровки (ChatGPT, Google, Blender, Seedance, YouTube, CapCut, Gemini, TikTok, Reels); имена Хормози, Глеб, Соломин. Планы tf-results/trends/scripts/advice пересобраны.
 - **Проверено:** `npx tsc --noEmit` 0 ошибок.
 - **Откат:** ba3f8a1
 
