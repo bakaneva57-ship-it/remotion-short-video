@@ -5,8 +5,8 @@
  "phrases": [
   {
    "from": 0.042,
-   "to": 0.842,
-   "accent": true,
+   "to": 1.322,
+   "accent": false,
    "words": [
     {
      "text": "глобальные",
@@ -16,16 +16,8 @@
     {
      "text": "тренды",
      "t": 0.522,
-     "accent": true
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 0.842,
-   "to": 1.322,
-   "accent": false,
-   "words": [
+     "accent": false
+    },
     {
      "text": "контента",
      "t": 0.842,
@@ -706,7 +698,7 @@
   },
   {
    "from": 33.566,
-   "to": 34.486,
+   "to": 35.006,
    "accent": false,
    "words": [
     {
@@ -723,19 +715,11 @@
      "text": "такой",
      "t": 34.166,
      "accent": false
-    }
-   ],
-   "y": 0.705
-  },
-  {
-   "from": 34.486,
-   "to": 35.006,
-   "accent": true,
-   "words": [
+    },
     {
      "text": "тренд",
      "t": 34.486,
-     "accent": true
+     "accent": false
     }
    ],
    "y": 0.705
@@ -1478,20 +1462,28 @@
    "items": [
     [
      "ИИ-элемент",
-     56.43
+     55.59
     ],
     [
      "артефакт",
-     58.39
+     55.59
     ],
     [
      "storytelling-история",
-     59.99
+     55.59
     ]
    ]
   }
  ],
  "inserts": [
+  {
+   "kind": "number",
+   "from": 0.0,
+   "to": 3.1,
+   "value": 2,
+   "suffix": " тренда",
+   "top": 250
+  },
   {
    "kind": "number",
    "from": 11.4,
@@ -1502,31 +1494,21 @@
    "top": 900
   },
   {
-   "kind": "card",
+   "kind": "comment",
    "from": 14.39,
    "to": 19.31,
-   "media": [
-    {
-     "src": "assets/library/коммерческие-съёмки/034-механик-и-визажистка.mp4",
-     "video": true,
-     "from": 1.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
-    }
-   ],
-   "top": 902,
-   "height": 595
+   "text": "ахаха, я плачу 😂",
+   "top": 1367
   },
   {
    "kind": "card",
    "from": 19.31,
-   "to": 23.51,
+   "to": 23.0,
    "media": [
     {
-     "src": "assets/library/коммерческие-съёмки/038-авто-мойка-красное-пальто.mp4",
+     "src": "assets/library/мультики-3д/045-каррикатура-ведущая-карта.mp4",
      "video": true,
-     "from": 1.0,
+     "from": 0.5,
      "label": "",
      "fit": "cover",
      "pos": "50% 40%"
@@ -1536,21 +1518,17 @@
    "height": 614
   },
   {
-   "kind": "beforeafter",
-   "from": 23.51,
-   "to": 28.35,
+   "kind": "card",
+   "from": 23.0,
+   "to": 26.27,
    "media": [
     {
-     "src": "assets/library/жизнь-работа-за-ноутом/120-кафе-говорит-за-столом-с-ноутом.mp4",
-     "video": true,
-     "from": 1.0,
-     "label": "комьюнити"
-    },
-    {
-     "src": "assets/library/ии-кино/026-парень-на-крыше-город.mp4",
+     "src": "assets/library/стиль-аркейн/068-аркейн-банда-строем.mp4",
      "video": true,
      "from": 0.5,
-     "label": "одиночество"
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 40%"
     }
    ],
    "top": 921,
@@ -1558,13 +1536,30 @@
   },
   {
    "kind": "card",
-   "from": 28.35,
-   "to": 35.0,
+   "from": 26.27,
+   "to": 29.3,
+   "media": [
+    {
+     "src": "assets/library/ии-кино/020-девушка-силуэт-море.mp4",
+     "video": true,
+     "from": 0.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
+   "top": 863,
+   "height": 634
+  },
+  {
+   "kind": "card",
+   "from": 29.3,
+   "to": 32.4,
    "media": [
     {
      "src": "assets/library/жизнь-быт-путешествия/113-съёмка-камера-на-ручной.mp4",
      "video": true,
-     "from": 1.0,
+     "from": 0.0,
      "label": "",
      "fit": "cover",
      "pos": "50% 50%"
@@ -1575,26 +1570,34 @@
   },
   {
    "kind": "card",
+   "from": 32.4,
+   "to": 35.0,
+   "text": "живое ↑",
+   "top": 873,
+   "height": 624
+  },
+  {
+   "kind": "card",
    "from": 42.29,
-   "to": 49.21,
-   "text": "ИИ + собака",
+   "to": 47.19,
+   "media": [
+    {
+     "src": "assets/library/ии-люди-аватары/091-ии-девушка-кот-рыбий-глаз.mp4",
+     "video": true,
+     "from": 0.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
    "top": 872,
    "height": 625
   },
   {
    "kind": "card",
-   "from": 49.21,
+   "from": 47.19,
    "to": 52.75,
-   "media": [
-    {
-     "src": "assets/library/жизнь-работа-за-ноутом/057-ноут-галерея-персонажей.mp4",
-     "video": true,
-     "from": 0.5,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 45%"
-    }
-   ],
+   "text": "живое + ИИ",
    "top": 873,
    "height": 624
   },
@@ -1635,14 +1638,6 @@
   "27,5 с: «одинокий, лонный мир» — в подписи «lonely»; так сказано?",
   "66,6 с: «очень хороший прикол-кейс» — оставлено как распознано; может, «юз-кейс»?"
  ],
- "hook": {
-  "text": "",
-  "from": 0.0,
-  "to": 3.1,
-  "cards": [
-   "blog-15k/me-1.jpg"
-  ]
- },
  "music": {
   "src": "assets/music/mixkit-613.mp3",
   "volume": 0.13
