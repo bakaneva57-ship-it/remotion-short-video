@@ -44,8 +44,8 @@
 
 ## Где медиа
 - Медиатека: `grep -i "<слово>" data/library-brief.txt` (строки `id|файл|когда|теги|длина|ориентация`; файл — путь от `public/`).
-- Её фото: `public/blog-15k/me-1.jpg`, `me-2.jpg`, `me-3d.png`. Наши ролики (живые): `public/opus-lifehack/live-{nata,kurchanov,mult,vibe,whatif}.mp4`,
-  `ours-tenfold.mp4`; реф автора `ref-tenfold.mp4`; скрины Студии `public/opus-lifehack/{upload-crop,layers-crop,patterns-crop}.png`;
+- ⚠️ **Наши живые ролики `public/opus-lifehack/live-*.mp4` не брать**: в них вшит ник @dadaria_ai (правый верх) — нарушение правила 6.11 (агент tf-feed, 6.11).
+- Её фото: `public/blog-15k/me-1.jpg`, `me-2.jpg`, `me-3d.png`. Наш ролик `ours-tenfold.mp4`; реф автора `ref-tenfold.mp4`; скрины Студии `{upload,layers,patterns}-crop.png` **не брать** (на них ник рефа и адрес Instagram, 6.11);
   знак Claude `claude-star.jpg`. Нужного нет — кодовая вставка, а не случайный сток; в отчёт — «чего не хватило».
 
 ## Отчёт агента (коротко)

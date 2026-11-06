@@ -34,7 +34,7 @@ INSERTS = [
         {"src": f"{M}/live-nata.mp4", "video": True, "from": 5.0, "label": "как Ната"},
         {"src": f"{M}/live-kurchanov.mp4", "video": True, "from": 12.0, "label": "как Курчанов"},
         {"src": f"{M}/live-mult.mp4", "video": True, "from": 30.0, "label": "мульт"},
-        {"src": f"{M}/live-vibe.mp4", "video": True, "from": 6.0, "label": "3D"},
+        {"src": f"{M}/live-vibe-clean.mp4", "video": True, "from": 6.0, "label": "3D"},  # 6.11: без верхней полосы — там вшит ник @dadaria_ai
         {"src": f"{M}/live-whatif.mp4", "video": True, "from": 10.0, "label": "нейро"}]},
     # «огромное количество контента… загрузить в нейронку и получить результат» — Студия завода
     {"kind": "screen", "from": 27.9, "to": 32.9, "media": [{"src": f"{M}/upload-crop.png"}], "caption": "Студия завода — загрузить ролик", "height": 330},  # без полстроки «Загрузки» снизу
