@@ -51,14 +51,21 @@ export type TenfoldPlan = {
   inserts?: Insert[]; top_y?: number; font?: string;
   zone?: "auto" | "top";  // top — подписи всегда над головой (светлая одежда/фон на груди — белое не читается, Критик 6.11)
   music?: { src: string; volume: number };  // лёгкая музыка из медиатеки под речь (6.11)
+  low?: boolean;  // окна и вставки меньше и внизу экрана — не на шею и грудь (6.11: «опустить в самый низ экрана», «чуть меньше»)
 };
 
 // звук появления по типу вставки (6.11: «звучки на появления вставок и субтитров некоторых»); громкость слышная, но под речью
+// 6.11, круг 4: «оч громкие и шаблонные звучки», «звучки менее яркими» — короткие мягкие щелчки вместо тиканья/тревоги/свиста,
+// громкость вдвое тише; «не нужно, чтобы звук длился дольше самой вставки» — звук обрезается по вставке с затуханием
 const INSERT_SFX: Record<string, string> = {
-  card: "pop-whoosh.mp3", screen: "pop-whoosh.mp3", beforeafter: "slide.mp3", fan: "text-whoosh-1.mp3", number: "counter-ticks.mp3",
-  chart: "sweep.mp3", banned: "alert-pop.mp3", comment: "mouseclick.wav",
+  card: "pop-whoosh.mp3", screen: "pop-whoosh.mp3", beforeafter: "swish.wav", fan: "swish.wav", number: "click.wav",
+  chart: "swish.wav", banned: "switch.wav", comment: "mouseclick.wav",
 };
-const SFX_VOL = 0.38;
+const SFX_VOL = 0.18;
+const SFX_MAX = 0.8;  // с — звук появления не длиннее (и не длиннее самой вставки)
+// «внизу и меньше»: масштаб вокруг низа прежней зоны окон (1500 px) и сдвиг вниз — низ окна ≈ 1670, верх ≈ 1240 (под грудью)
+const LOW_SCALE = 0.8;
+const LOW_SHIFT = 170;
 const ACCENT_SFX = "text-whoosh-2.mp3";
 
 const sec = (f: number, fps: number) => f / fps;
@@ -279,6 +286,14 @@ const accentSfx = (plan: TenfoldPlan) => {
   return out;
 };
 
+// на месте при plan.low: вставка на весь экран и цифра-хук наверху (она и так не на груди)
+const fixedIns = (i: Insert) => i.kind === "full" || (i.kind === "number" && (i.top ?? 120) < 600);
+
+// веер только опускаем: его карточки и так ≈ 300 px, мельче 400 px нельзя (правило 29.10, Проверяющий 6.11)
+const lowStyle = (plan: TenfoldPlan, keepSize: boolean): React.CSSProperties | undefined => !plan.low ? undefined
+  : keepSize ? { transform: `translateY(${LOW_SHIFT - 40}px)` }
+  : { transform: `translateY(${LOW_SHIFT}px) scale(${LOW_SCALE})`, transformOrigin: "50% 1500px" };
+
 // ---------- сборка ----------
 export const tenfoldFrames = (plan: TenfoldPlan) => Math.round((plan.duration + plan.end.hold) * TF_FPS);
 
@@ -313,8 +328,10 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       <OffthreadVideo src={staticFile(plan.video)} />
       <Sequence from={videoFrames}><OffthreadVideo src={staticFile(plan.video)} muted startFrom={videoFrames - Math.round(plan.end.hold * fps)} /></Sequence>
       {plan.hook && t < plan.hook.to && <Hook plan={plan} />}
-      {ins.map((i) => <InsertView key={`${i.kind}${i.from}`} ins={i} font={fontFamily} />)}
-      {win && <MacWindow key={win.from} w={win} />}
+      {ins.filter(fixedIns).map((i) => <InsertView key={`${i.kind}${i.from}`} ins={i} font={fontFamily} />)}
+      {ins.filter((i) => !fixedIns(i)).map((i) => (
+        <AbsoluteFill key={`${i.kind}${i.from}`} style={lowStyle(plan, i.kind === "fan")}><InsertView ins={i} font={fontFamily} /></AbsoluteFill>))}
+      {win && <AbsoluteFill style={lowStyle(plan, false)}><MacWindow key={win.from} w={win} /></AbsoluteFill>}
       {t >= plan.end.from && <End plan={plan} />}
       {phrase && fade > 0 && <Caption key={phrase.from} p={phrase} y={y} fade={fade} />}
       <Nick plan={plan} />
@@ -322,10 +339,12 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
         // затухание последние 0,6 с ролика (без финального хвоста конец = последнее слово, hold 0)
         <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume
           * interpolate(f, [0, 20, total - 18, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />)}
-      {[...plan.windows.map((w) => ({ f: w.from, src: "pop-whoosh.mp3" })),
-        ...(plan.inserts ?? []).map((i) => ({ f: i.from, src: INSERT_SFX[i.kind] ?? "pop-whoosh.mp3" }))].map(({ f, src }) => (
-        <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={45}><Audio src={staticFile(`assets/sfx/${src}`)} volume={SFX_VOL} /></Sequence>
-      ))}
+      {[...plan.windows.map((w) => ({ f: w.from, to: w.to, src: "pop-whoosh.mp3" })),
+        ...(plan.inserts ?? []).map((i) => ({ f: i.from, to: i.to, src: INSERT_SFX[i.kind] ?? "pop-whoosh.mp3" }))].map(({ f, to, src }) => {
+        const d = Math.max(4, Math.round(Math.min(SFX_MAX, to - f) * fps));
+        return <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={d}><Audio src={staticFile(`assets/sfx/${src}`)}
+          volume={(x) => SFX_VOL * interpolate(x, [d - 5, d], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /></Sequence>;
+      })}
       {accentSfx(plan).map((a) => (
         <Sequence key={`a${a}`} from={Math.round(a * fps)} durationInFrames={30}><Audio src={staticFile(`assets/sfx/${ACCENT_SFX}`)} volume={SFX_VOL * 0.6} /></Sequence>
       ))}

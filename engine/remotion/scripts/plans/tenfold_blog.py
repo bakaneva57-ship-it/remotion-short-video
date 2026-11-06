@@ -29,10 +29,12 @@ INSERTS = [
         "label": "", "fit": "cover", "pos": "50% 60%"}]},
     {"kind": "banned", "from": 12.6, "to": 17.6, "text": "Аккаунт заблокирован", "caption": "и полгода тишины"},
     # «ролики не заходили» — крупно «100 просмотров» (Критик, круг 3: в веере скринов чужие лица и подписи)
-    {"kind": "number", "from": 17.6, "to": 24.0, "value": 100, "caption": "просмотров у новых роликов", "top": 900},
+    # 6.11, круг 4: «0:22 оч долго цифра 100 держится» → 3 с (скрин реального ролика — спрошен в Студии)
+    {"kind": "number", "from": 17.6, "to": 20.6, "value": 100, "caption": "просмотров у новых роликов", "top": 900},
     {"kind": "chart", "from": 24.0, "to": 30.1, "points": [["100K", 100000], ["10K", 10000], ["5K", 5000], ["100", 100]], "caption": "просмотры: тогда → сейчас"},
     # «почему, ребята? я осталась той же… немножко демотивирует» — одна грустная вставка целиком (клип 9,6 с)
-    {"kind": "card", "from": 33.3, "to": 41.6, "media": [{"src": f"{B}/134-девушка-скучает-крупно.mp4", "video": True, "from": 0.5,
+    # 6.11, круг 4: «0:35 вставка медленная слишком и долго держится надо 3 сек макс»
+    {"kind": "card", "from": 33.3, "to": 36.3, "media": [{"src": f"{B}/134-девушка-скучает-крупно.mp4", "video": True, "from": 2.5,
         "label": "", "fit": "cover", "pos": "50% 28%"}]},
     # «но правила поменялись, рынок меняется очень быстро» — плашка кодом, без чужих ников
     {"kind": "banned", "from": 41.6, "to": 46.1, "text": "Правила рекомендаций изменились", "caption": "охваты упали"},
@@ -59,4 +61,4 @@ if __name__ == "__main__":
     recut(f"{M}/IMG_9641-grade.mp4", CUTS, f"{M}/IMG_9641-cut2.mp4")
     build(words_file=f"{D}/IMG_9641-words.json", faces_file=f"{D}/IMG_9641-faces.json", out="src/tenfold/blog-15k.json",
           video=f"{M}/IMG_9641-cut2.mp4", duration=84.15, fix=FIX, accent=ACCENT, windows=[], inserts=INSERTS, nick=NICK, end=END,
-          doubts=DOUBTS, hook=HOOK, music=MUSIC, cuts=CUTS)
+          doubts=DOUBTS, hook=HOOK, music=MUSIC, cuts=CUTS, low=True)  # 6.11: вставки меньше, внизу, не на груди

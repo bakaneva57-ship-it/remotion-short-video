@@ -19,9 +19,12 @@ INSERTS = [
     # «недавно появилась Opus 5.5, и теперь мы можем копировать абсолютно» — окно Claude
     {"kind": "card", "from": 2.45, "to": 7.36, "media": [{"src": f"{M}/claude-star.jpg", "label": "Claude"}], "text": "Opus 5.5", "height": 420},
     # «любой ролик… я взяла вот этот ролик» — веер роликов, в центре играет оригинал автора
-    {"kind": "fan", "from": 7.36, "to": 11.3, "media": [{"src": f"{M}/any-0.jpg"}, {"src": f"{M}/any-1.jpg"},
+    # 6.11, круг 4: «когда говорится "вот этот ролик" надо его и показывать всегда» — веер на «любой ролик», дальше сам ролик крупно
+    {"kind": "fan", "from": 7.36, "to": 9.42, "media": [{"src": f"{M}/any-0.jpg"}, {"src": f"{M}/any-1.jpg"},
         {"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 4.0, "label": "этот ролик"}, {"src": f"{M}/any-2.jpg"}, {"src": f"{M}/any-3.jpg"}],
      "height": 480},
+    {"kind": "card", "from": 9.42, "to": 11.3, "media": [{"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 5.5, "label": "вот этот ролик"}],
+     "height": 640},
     {"kind": "beforeafter", "from": 19.2, "to": 23.2, "media": [
         {"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 10.0, "label": "его"},
         {"src": f"{M}/ours-tenfold.mp4", "video": True, "from": 10.5, "label": "мой"}]},
@@ -46,4 +49,4 @@ MUSIC = {"src": "assets/music/mixkit-613.mp3", "volume": 0.13}  # 0,07 — на 
 if __name__ == "__main__":
     build(words_file=f"{D}/IMG_9633-words.json", faces_file=f"{D}/IMG_9633-faces.json", out="src/tenfold/opus-lifehack.json",
           video=f"{M}/IMG_9633-grade.mp4", duration=38.75, fix=FIX, accent=ACCENT, windows=WINDOWS, inserts=INSERTS, nick=NICK, end=END,
-          doubts=DOUBTS, hook=HOOK, music=MUSIC, zone="top")  # белая футболка и чашка: подписи всегда над головой
+          doubts=DOUBTS, hook=HOOK, music=MUSIC, zone="top", low=True)  # белая футболка и чашка: подписи всегда над головой

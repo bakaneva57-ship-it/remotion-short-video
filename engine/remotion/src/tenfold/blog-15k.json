@@ -1869,7 +1869,7 @@
   {
    "kind": "number",
    "from": 17.6,
-   "to": 24.0,
+   "to": 20.6,
    "value": 100,
    "caption": "просмотров у новых роликов",
    "top": 900
@@ -1902,19 +1902,19 @@
   {
    "kind": "card",
    "from": 32.54,
-   "to": 40.84,
+   "to": 34.898,
    "media": [
     {
      "src": "assets/library/жизнь-быт-путешествия/134-девушка-скучает-крупно.mp4",
      "video": true,
-     "from": 0.5,
+     "from": 2.5,
      "label": "",
      "fit": "cover",
      "pos": "50% 28%"
     }
    ],
-   "top": 884,
-   "height": 613
+   "top": 836,
+   "height": 640
   },
   {
    "kind": "banned",
@@ -2010,5 +2010,6 @@
   "src": "assets/music/mixkit-644.mp3",
   "volume": 0.13
  },
- "zone": "auto"
+ "zone": "auto",
+ "low": true
 }

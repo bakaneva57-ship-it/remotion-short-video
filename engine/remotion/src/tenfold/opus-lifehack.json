@@ -922,7 +922,7 @@
   {
    "kind": "fan",
    "from": 7.36,
-   "to": 11.3,
+   "to": 9.42,
    "media": [
     {
      "src": "opus-lifehack/any-0.jpg"
@@ -944,6 +944,21 @@
     }
    ],
    "height": 480,
+   "top": 951
+  },
+  {
+   "kind": "card",
+   "from": 9.42,
+   "to": 11.3,
+   "media": [
+    {
+     "src": "opus-lifehack/ref-tenfold.mp4",
+     "video": true,
+     "from": 5.5,
+     "label": "вот этот ролик"
+    }
+   ],
+   "height": 546,
    "top": 951
   },
   {
@@ -1050,5 +1065,6 @@
   "volume": 0.13
  },
  "zone": "top",
+ "low": true,
  "font": "Inter Tight"
 }

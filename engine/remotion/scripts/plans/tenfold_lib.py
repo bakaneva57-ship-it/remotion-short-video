@@ -166,7 +166,7 @@ def apply_overrides(plan: dict, out: Path) -> None:
 
 def build(*, words_file: str, faces_file: str, out: str, video: str, duration: float, fix: dict[int, str], accent: set[int],
           windows: list[dict], inserts: list[dict], nick: list[dict], end: dict, hook: dict | None = None, doubts: list[str] | None = None,
-          music: dict | None = None, zone: str = "auto", cuts: list[tuple[float, float]] | None = None) -> dict:
+          music: dict | None = None, zone: str = "auto", cuts: list[tuple[float, float]] | None = None, low: bool = False) -> dict:
     ws = words(Path(words_file), fix)
     if cuts:  # повторы вырезаны из видео (recut): слова в вырезах убираем, остальные и все времена плана сдвигаем
         ws = [{**w, "t": remap(w["t"], cuts), "end": remap(w["end"], cuts)} for w in ws
@@ -184,7 +184,7 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     # не выше 0,16: две строки (66 + 96 px) по центру y должны быть ниже верхней зоны Reels 220 px (Критик 6.11)
     top_y = round(max(0.16, min(0.21, (min(tops) if tops else 0.3) - 0.11)), 3)
     plan = {"video": video, "duration": duration, "top_y": top_y, "phrases": ph, "windows": windows, "inserts": inserts, "nick": nick, "end": end,
-            "doubts": doubts or [], **({"hook": hook} if hook else {}), **({"music": music} if music else {}), "zone": zone}
+            "doubts": doubts or [], **({"hook": hook} if hook else {}), **({"music": music} if music else {}), "zone": zone, "low": low}
     apply_overrides(plan, Path(out))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(plan, ensure_ascii=False, indent=1))
