@@ -19,6 +19,7 @@ from pydantic import BaseModel
 from . import events as E
 from . import index
 from . import engines as ENG
+from . import work as W
 from .paths import BASE, ENGINE, EXCHANGE, KNOWLEDGE, LIBRARY, RENDERS
 from .util import VIDEO_EXT, in_cloud, mtime_iso
 
@@ -28,7 +29,7 @@ INSERTS = ENGINE / "public" / "assets" / "library"  # библиотека вс�
 FONTS = LIBRARY / "fonts"
 FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой формат брать, если есть несколько
 # адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
-SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS}
+SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS, "public": ENGINE / "public"}
 
 app = FastAPI(title="Студия контент-завода")
 
@@ -107,7 +108,14 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
         cover = f"images/covers/{dst.name}" if dst.exists() else None
     font = next((e["data"] for e in reversed(E.find("decision.recorded", v["id"])) if e["data"].get("kind") == "font"), None)
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
-            "font": font["font"] if font else None}
+            "font": font["font"] if font else None, "work": W.status(v["id"]), "unsent": _unsent(v["id"])}
+
+
+def _unsent(video_id: str) -> list[str]:
+    """Правки и ответы пользователя после последнего заказа — их заберёт следующее «Отдать в работу»."""
+    last = max((e["time"] for e in E.find("work.requested", video_id)), default="")
+    return [e["id"] for e in E.find(("feedback.said", "question.answered", "decision.recorded"), video_id)
+            if e["actor"] == "user" and e["time"] > last]
 
 
 def _judges(video_id: str) -> dict[str, Any] | None:
@@ -119,8 +127,15 @@ def _judges(video_id: str) -> dict[str, Any] | None:
 def _questions(video_id: str) -> list[dict[str, Any]]:
     """Вопросы Claude по ролику и ответы пользователя (question.asked / question.answered)."""
     answers = {e["data"]["question"]: e for e in E.find("question.answered", video_id)}
-    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"], "at": q["data"].get("at"),
-             "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
+    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"], "at": q["data"].get("at"), "to": q["data"].get("to"),
+             "kind": q["data"].get("kind", "text"), "options": [{**o, "url": _public_url(o.get("src", ""))} for o in q["data"].get("options", [])],
+             "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None,
+             "pick": answers[q["id"]]["data"].get("pick") if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
+
+
+def _public_url(src: str) -> str | None:
+    """Файл варианта вставки (путь от engine/remotion/public) → адрес для Студии."""
+    return f"/files/public/{src}" if src and (ENGINE / "public" / src).is_file() else None
 
 
 @app.get("/api/build")
@@ -573,6 +588,12 @@ def _feedback(video_id: str) -> list[dict[str, Any]]:
                  "WHERE f.subject = ? ORDER BY f.time DESC", video_id)
 
 
+@app.get("/api/videos/{video_id:path}/work")
+def work_status(video_id: str) -> dict[str, Any]:
+    """Статус заказа ролика для опроса Студией (раз в 15 с, пока ролик в работе)."""
+    return {"work": W.status(video_id), "unsent": _unsent(video_id), "claude_alive": W.alive()}
+
+
 @app.get("/api/videos/{video_id:path}")
 def video(video_id: str) -> dict[str, Any]:
     """Ролик: версии с файлами (только из папки «Ролики»), комментарии и правки."""
@@ -635,22 +656,50 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
 
 class AnswerIn(BaseModel):
     question: str
-    text: str
+    text: str = ""
+    pick: int | None = None  # выбор вставки: номер варианта, -1 — «ни одна» (тогда в text — чего не хватает)
 
 
 @app.post("/api/videos/{video_id:path}/answers")
 def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ пользователя на вопрос Claude по ролику → question.answered в Базе + строка в паспорте ролика."""
     _fresh()
-    if not any(q["id"] == body.question for q in E.find("question.asked", video_id)):
+    q = next((q for q in E.find("question.asked", video_id) if q["id"] == body.question), None)
+    if not q:
         raise HTTPException(404, "нет такого вопроса")
-    if not body.text.strip():
+    opts = q["data"].get("options", [])
+    if body.pick is not None and not (body.pick == -1 or 0 <= body.pick < len(opts)):
+        raise HTTPException(400, "нет такого варианта")
+    picked = opts[body.pick].get("label", f"вариант {body.pick + 1}") if body.pick is not None and body.pick >= 0 else None
+    text = body.text.strip() or (f"выбрала: {picked}" if picked else "")
+    if not text:
         raise HTTPException(400, "нужен текст ответа")
-    ev = E.emit("question.answered", video_id, {"question": body.question, "text": body.text.strip()}, actor="user",
-                source="Студия: ответ на вопрос Claude")
-    _passport_note(video_id, f"ответ на вопрос Claude: {body.text.strip()}", "")
+    data = {"question": body.question, "text": text, **({"pick": body.pick} if body.pick is not None else {})}
+    ev = E.emit("question.answered", video_id, data, actor="user", source="Студия: ответ на вопрос Claude")
+    at = q["data"].get("at")
+    _passport_note(video_id, f"ответ на вопрос Claude: {text}", f"{int(at // 60)}:{int(at % 60):02d}" if at is not None else "")
     _fresh()
     return {"event": ev["id"]}
+
+
+class WorkIn(BaseModel):
+    note: str = ""
+
+
+@app.post("/api/videos/{video_id:path}/work")
+def give_work(video_id: str, body: WorkIn) -> dict[str, Any]:
+    """«Отдать в работу»: все новые правки и ответы по ролику одним заказом → work.requested; сторож чата будит Claude."""
+    _fresh()
+    if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
+        raise HTTPException(404, f"нет ролика {video_id}")
+    items = _unsent(video_id)
+    if not items and not body.note.strip():
+        raise HTTPException(400, "нет новых правок: напишите правку или ответьте на вопрос")
+    cur = W.status(video_id)
+    if cur and cur["stage"] not in ("done", "failed"):
+        raise HTTPException(409, "ролик уже в работе — новые правки уйдут следующим заказом")
+    ev = W.request(video_id, "rework", items, body.note.strip())
+    return {"event": ev["id"], "work": W.status(video_id)}
 
 
 class FootageIn(BaseModel):

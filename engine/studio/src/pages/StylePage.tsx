@@ -6,6 +6,7 @@ import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { StyleName } from "../ui/StyleName";
 import { ReadingLanes, readingSummary } from "../ui/Reading";
 import { FontPicker } from "../ui/FontPicker";
+import { WorkBar } from "../ui/WorkBar";
 import { Problem, useLoad } from "../ui/useLoad";
 import { engineLink } from "./Studio";
 
@@ -195,14 +196,14 @@ function JudgesLine({ j }: { j: Judges }) {
 }
 
 // Вопросы Claude по ролику: отвечаете прямо здесь, ответ уходит в Базу и паспорт ролика.
-function Questions({ videoId, items, seek }: { videoId: string; items: Question[]; seek: (at: number) => void }) {
+function Questions({ videoId, items, seek, onAnswered }: { videoId: string; items: Question[]; seek: (at: number) => void; onAnswered?: () => void }) {
   const [list, setList] = useState(items);
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [err, setErr] = useState("");
   const send = (q: Question) => {
     const text = (draft[q.id] ?? "").trim();
     if (!text) return;
-    api.answer(videoId, q.id, text).then(() => { setList(list.map((x) => (x.id === q.id ? { ...x, answer: text } : x))); setErr(""); },
+    api.answer(videoId, q.id, text).then(() => { setList(list.map((x) => (x.id === q.id ? { ...x, answer: text } : x))); setErr(""); onAnswered?.(); },
       (e: Error) => setErr(e.message));
   };
   const open = list.filter((q) => !q.answer).length;
@@ -243,6 +244,8 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
   const [text, setText] = useState("");
   const [err, setErr] = useState("");
   const player = useRef<HTMLVideoElement>(null);
+  const [bump, setBump] = useState(0);
+  const more = () => setBump((b) => b + 1);
   const src = full.data?.versions.find((x) => x.url)?.url;
   // перемотка к месту вопроса: кусок с 1,5 с до до 2,5 с после, со звуком (вопрос «что ты говоришь на N с»)
   const seek = (at: number) => {
@@ -258,7 +261,7 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
     const t = player.current && player.current.currentTime > 0 ? fmt(player.current.currentTime) : "";
     api.comment(v.id, text, "note", t).then(() => {
       setList([{ event: String(Date.now()), kind: "note", quote: text, time: new Date().toISOString(), timecode: t || null, done: null }, ...list]);
-      setText(""); setErr("");
+      setText(""); setErr(""); more();
     }, (e: Error) => setErr(e.message));
   };
   return (
@@ -270,9 +273,12 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
       <div className="video-body">
         <div className="card-head"><h3>{v.title}</h3><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
         {v.about && <p className="small about">«{v.about}…»</p>}
+        <WorkBar videoId={v.id} initial={{ work: v.work ?? null, unsent: v.unsent ?? [], claude_alive: v.work?.claude_alive ?? false }}
+          bump={bump} onDone={full.reload} />
         {v.judges && <JudgesLine j={v.judges} />}
-        <FontPicker videoId={v.id} current={v.font} cover={v.cover} phrase={(v.about || v.title).split(" ").slice(0, 3).join(" ").toLowerCase() || "как дома"} />
-        {(v.questions ?? []).length > 0 && <Questions videoId={v.id} items={v.questions ?? []} seek={seek} />}
+        <FontPicker videoId={v.id} current={v.font} cover={v.cover} onPicked={more}
+          phrase={(v.about || v.title).split(" ").slice(0, 3).join(" ").toLowerCase() || "как дома"} />
+        {(v.questions ?? []).length > 0 && <Questions videoId={v.id} items={v.questions ?? []} seek={seek} onAnswered={more} />}
         <div className="title-row"><span className="small muted">Комментарии {list.length}</span><Help k="video.comments" /></div>
         <ul className="comments">
           {list.map((c) => (

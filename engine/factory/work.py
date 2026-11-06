@@ -1,0 +1,117 @@
+"""Заказы работы из Студии (studio-work-v0.1): «Отдать в работу» → Claude берёт → этапы с прогнозом → готово.
+
+Заказ — событие work.requested, ход — work.updated (этап, к какому времени готово). Сторож `wait` держит открытый чат
+наготове: отмечается в .cache/claude.alive и выходит, когда появился заказ, который ещё никто не взял, — Claude
+просыпается (выход фоновой задачи) и берёт заказ командой take. Закрытый чат Студия видит по старой отметке.
+"""
+from __future__ import annotations
+
+import time
+from datetime import datetime, timedelta
+from typing import Any
+
+from . import events as E
+from .paths import CACHE, EVENTS_DIR
+
+ALIVE = CACHE / "claude.alive"
+ALIVE_SEC = 90  # отметка сторожа свежее — «Claude на связи»
+STAGES = {"taken": "Claude взял", "plan": "план и вставки", "render": "рендер черновика", "checker": "Проверяющий",
+          "critic": "Критик", "done": "готово", "failed": "не вышло", "waiting": "в очереди"}
+WORK_STAGES = ["plan", "render", "checker", "critic"]  # этапы, которые проходит каждая переделка
+DEFAULT_MIN = 45  # прогноз, пока нет истории готовых заказов
+
+
+def _t(iso: str) -> datetime:
+    return datetime.fromisoformat(iso)
+
+
+def alive() -> bool:
+    try:
+        return time.time() - ALIVE.stat().st_mtime < ALIVE_SEC
+    except FileNotFoundError:
+        return False
+
+
+def requests() -> list[dict[str, Any]]:
+    """Заказы с их ходом: [{event, updates[]}], старые первыми."""
+    reqs = {ev["id"]: {"event": ev, "updates": []} for ev in E.find("work.requested")}
+    for up in E.find("work.updated"):
+        if up["data"]["request"] in reqs:
+            reqs[up["data"]["request"]]["updates"].append(up)
+    return list(reqs.values())
+
+
+def untaken() -> list[dict[str, Any]]:
+    return [r["event"] for r in requests() if not r["updates"]]
+
+
+def typical_minutes() -> float:
+    """Сколько обычно идёт заказ от «Отдать в работу» до «готово» (среднее прошлых), иначе DEFAULT_MIN."""
+    spans = [(_t(d["time"]) - _t(r["event"]["time"])).total_seconds() / 60
+             for r in requests() for d in r["updates"] if d["data"]["stage"] == "done"]
+    return round(sum(spans) / len(spans), 1) if spans else DEFAULT_MIN
+
+
+def request(subject: str, kind: str, items: list[str], note: str = "") -> dict[str, Any]:
+    return E.emit("work.requested", subject, {"kind": kind, "items": items, **({"note": note} if note else {})},
+                  actor="user", source="Студия: отдать в работу")
+
+
+def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "claude") -> dict[str, Any]:
+    req = next((r["event"] for r in requests() if r["event"]["id"] == request_id), None)
+    if not req:
+        raise E.EventError(f"нет заказа {request_id}")
+    if stage not in STAGES:
+        raise E.EventError(f"нет этапа {stage}; есть: {', '.join(STAGES)}")
+    data: dict[str, Any] = {"request": request_id, "stage": stage}
+    if eta_min is not None:
+        data["eta"] = (datetime.now().astimezone() + timedelta(minutes=eta_min)).isoformat(timespec="seconds")
+    if note:
+        data["note"] = note
+    return E.emit("work.updated", req["subject"], data, actor=actor, source="tools/factory work")
+
+
+def status(subject: str) -> dict[str, Any] | None:
+    """Для Студии: последний заказ по ролику — этап, этапы по порядку, к какому времени готово, просрочка, Claude на связи."""
+    mine = [r for r in requests() if r["event"]["subject"] == subject]
+    if not mine:
+        return None
+    r = mine[-1]
+    ups = r["updates"]
+    stage = ups[-1]["data"]["stage"] if ups else "requested"
+    eta = next((u["data"]["eta"] for u in reversed(ups) if u["data"].get("eta")), None)
+    if not eta and stage not in ("done", "failed"):
+        eta = (_t(r["event"]["time"]) + timedelta(minutes=typical_minutes())).isoformat(timespec="seconds")
+    seen = {u["data"]["stage"] for u in ups}
+    steps = [{"stage": s, "name": STAGES[s], "state": "done" if s in seen and s != stage else "now" if s == stage else "next"}
+             for s in WORK_STAGES]
+    if stage == "done":
+        steps = [{**s, "state": "done"} for s in steps]
+    now = datetime.now().astimezone()
+    return {"request": r["event"]["id"], "requested": r["event"]["time"], "kind": r["event"]["data"]["kind"],
+            "items": len(r["event"]["data"].get("items", [])), "stage": stage,
+            "stage_name": "ждёт Claude" if stage == "requested" else STAGES[stage],
+            "note": ups[-1]["data"].get("note", "") if ups else "", "updated": ups[-1]["time"] if ups else None,
+            "eta": eta, "overdue": bool(eta and stage not in ("done", "failed") and _t(eta) < now),
+            "steps": steps, "claude_alive": alive()}
+
+
+def _journal_mtime() -> float:
+    return max((f.stat().st_mtime for f in EVENTS_DIR.glob("*.jsonl")), default=0.0)
+
+
+def wait(poll: float = 2.0, beat: float = 20.0) -> list[dict[str, Any]]:
+    """Сторож: отмечаться каждые beat с, вернуть невзятые заказы, как только они есть (журнал перечитывается при изменении)."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    last_beat, seen_mtime = 0.0, -1.0
+    while True:
+        if time.time() - last_beat >= beat:
+            ALIVE.touch()
+            last_beat = time.time()
+        m = _journal_mtime()
+        if m != seen_mtime:
+            seen_mtime = m
+            found = untaken()
+            if found:
+                return found
+        time.sleep(poll)

@@ -510,6 +510,55 @@ def jobs_worker() -> None:
         click.echo("обработчик уже запущен (например, вместе со Студией) — второй не нужен")
 
 
+@main.group("work", help="Заказы из Студии («Отдать в работу»): сторож, взять, этап, готово (studio-work-v0.1)")
+def work_grp() -> None:
+    pass
+
+
+@work_grp.command("wait", help="Сторож для открытого чата: отмечается «Claude на связи», выходит, когда есть невзятый заказ")
+@json_opt
+def work_wait_cmd(as_json: bool) -> None:
+    from . import work as W
+    rep = Report("work wait", as_json)
+    found = W.wait()
+    rep.data["requests"] = [{"id": r["id"], "subject": r["subject"], **r["data"]} for r in found]
+    for r in found:
+        rep.say(f"новый заказ {r['id']}: {r['subject']} ({r['data']['kind']}, правок {len(r['data'].get('items', []))})")
+    rep.done(0)
+
+
+@work_grp.command("list", help="Заказы и их этапы")
+@click.option("--all", "all_", is_flag=True, help="и готовые")
+@json_opt
+def work_list_cmd(all_: bool, as_json: bool) -> None:
+    from . import work as W
+    rep = Report("work list", as_json)
+    for r in W.requests():
+        last = r["updates"][-1]["data"]["stage"] if r["updates"] else "requested"
+        if all_ or last not in ("done", "failed"):
+            ev = r["event"]
+            rep.say(f"{ev['id']}  {ev['time'][5:16]}  {ev['subject']}  {ev['data']['kind']}  → {last}")
+    rep.done(0)
+
+
+@work_grp.command("stage", help="Этап заказа (taken plan render checker critic done failed waiting) и к какому времени готово")
+@click.argument("request_id")
+@click.argument("stage")
+@click.option("--eta-min", type=float, help="через сколько минут будет готово (весь заказ)")
+@click.option("--note", default="", help="что сейчас делается — видно в Студии")
+@json_opt
+def work_stage_cmd(request_id: str, stage: str, eta_min: float | None, note: str, as_json: bool) -> None:
+    from . import work as W
+    rep = Report("work stage", as_json)
+    try:
+        ev = W.update(request_id, stage, eta_min, note)
+    except ev_mod.EventError as e:
+        rep.fail(str(e))
+    rep.data["events"].append(ev["id"])
+    rep.say(f"{ev['subject']}: {W.STAGES[stage]}" + (f", готово к {ev['data']['eta'][11:16]}" if ev["data"].get("eta") else ""))
+    rep.done(0)
+
+
 @main.command("studio", help="Студия (интерфейс) на http://127.0.0.1:8765 — только на этом Mac")
 @click.option("--port", default=8765, show_default=True)
 def studio_cmd(port: int) -> None:

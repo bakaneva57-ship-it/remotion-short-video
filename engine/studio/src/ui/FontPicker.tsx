@@ -13,7 +13,7 @@ const loadGoogle = (names: string[]) => {
   document.head.appendChild(link);
 };
 
-export function FontPicker({ videoId, current, phrase, cover }: { videoId: string; current: string | null | undefined; phrase: string; cover?: string | null }) {
+export function FontPicker({ videoId, current, phrase, cover, onPicked }: { videoId: string; current: string | null | undefined; phrase: string; cover?: string | null; onPicked?: () => void }) {
   const [open, setOpen] = useState(false);
   const [fonts, setFonts] = useState<FontPick[] | null>(null);
   const [chosen, setChosen] = useState(current ?? null);
@@ -25,7 +25,7 @@ export function FontPicker({ videoId, current, phrase, cover }: { videoId: strin
       loadGoogle(f.filter((x) => x.source === "Google").map((x) => x.family));
     }, (e: Error) => setErr(e.message));
   }, [open, fonts]);
-  const pick = (f: FontPick) => api.chooseFont(videoId, f.name, f.source).then(() => { setChosen(f.name); setOpen(false); }, (e: Error) => setErr(e.message));
+  const pick = (f: FontPick) => api.chooseFont(videoId, f.name, f.source).then(() => { setChosen(f.name); setOpen(false); onPicked?.(); }, (e: Error) => setErr(e.message));
   return (
     <div className="font-pick">
       <div className="title-row small">

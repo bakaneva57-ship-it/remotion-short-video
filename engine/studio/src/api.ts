@@ -41,10 +41,16 @@ export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: F
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
-  judges?: Judges | null; questions?: Question[]; font?: string | null };
+  judges?: Judges | null; questions?: Question[]; font?: string | null; work?: Work | null; unsent?: string[] };
+export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
+export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;
+  updated: string | null; eta: string | null; overdue: boolean; steps: WorkStep[]; claude_alive: boolean };
+export type WorkState = { work: Work | null; unsent: string[]; claude_alive: boolean };
+export type InsertOption = { src: string; label?: string; why?: string; url: string | null };
 export type FontPick = { name: string; family: string; url: string | null; source: string; cyrillic: boolean };
 export type Judges = { version: string; checker: number | null; taste: number | null; total: number | null; verdict: string; rounds: number; notes: string };
-export type Question = { id: string; text: string; time: string; answer: string | null; at?: number | null };
+export type Question = { id: string; text: string; time: string; answer: string | null; at?: number | null; to?: number | null;
+  kind?: string; options?: InsertOption[]; pick?: number | null };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
@@ -99,8 +105,10 @@ export const api = {
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
   fonts: () => req<FontPick[]>("/api/fonts"),
   chooseFont: (id: string, font: string, source: string) => post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
-  answer: (id: string, question: string, text: string) =>
-    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text }),
+  answer: (id: string, question: string, text: string, pick?: number) =>
+    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }),
+  workState: (id: string) => req<WorkState>(`/api/videos/${encodeURIComponent(id)}/work`),
+  giveWork: (id: string, note = "") => post<{ event: string; work: Work }>(`/api/videos/${encodeURIComponent(id)}/work`, { note }),
   comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
 };
