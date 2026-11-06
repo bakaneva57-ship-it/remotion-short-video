@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, img, SpendNeeded } from "../api";
 import { Pencil } from "../ui/marks";
+import { Uploader } from "../ui/Uploader";
 import { Problem, useLoad } from "../ui/useLoad";
 
 type Sent = { kind: "queued" | "error"; text: string } | { kind: "spend"; text: string } | null;
@@ -85,6 +86,11 @@ export default function Inbox() {
         <p>Новый материал для завода: ролики других авторов по ссылке и клипы с телефона. Скачанное ложится в медиатеку
           по площадке и автору, разбор записывается в Базу.</p>
       </header>
+
+      <section className="section">
+        <h2>Загрузить исходники</h2>
+        <Uploader />
+      </section>
 
       <section className="section">
         <h2>Скачать по ссылке</h2>

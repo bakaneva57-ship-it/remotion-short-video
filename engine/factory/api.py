@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -789,6 +789,122 @@ def give_work(video_id: str, body: WorkIn) -> dict[str, Any]:
         raise HTTPException(409, "ролик уже в работе — новые правки уйдут следующим заказом")
     ev = W.request(video_id, "rework", items, body.note.strip())
     return {"event": ev["id"], "work": W.status(video_id)}
+
+
+# ---------- загрузка исходников из Студии (studio-work-v0.1, шаг 6) ----------
+UPLOAD_EXT = {".mov", ".mp4", ".m4v", ".heic", ".jpg", ".jpeg", ".png", ".m4a", ".wav", ".mp3"}
+VIDEO_UP = {".mov", ".mp4", ".m4v"}
+
+
+def _batch_dir(project: str, batch: str) -> Path:
+    from .paths import PROJECTS
+    p = project.removeprefix("project:")
+    if not p or "/" in p or not (PROJECTS / p).is_dir():
+        raise HTTPException(404, f"нет проекта {project}")
+    if not batch or "/" in batch or batch.startswith("."):
+        raise HTTPException(400, "плохое имя партии")
+    return PROJECTS / p / "media" / batch
+
+
+@app.post("/api/upload")
+async def upload(request: Request, project: str, name: str, batch: str = "") -> dict[str, Any]:
+    """Файл исходника потоком (тело запроса = файл) → projects/<п>/media/<партия>/<имя>; партия по умолчанию «ГГГГ-ММ-ДД-исходники».
+    Оригиналы в проекте — правило 5.11 («ты можешь перемещать сам оригиналы»); вне git."""
+    batch = batch or f"{datetime.now():%Y-%m-%d}-исходники"
+    folder = _batch_dir(project, batch)
+    safe = Path(name).name
+    if Path(safe).suffix.lower() not in UPLOAD_EXT:
+        raise HTTPException(400, f"этот тип файла не принимаю: {safe}")
+    folder.mkdir(parents=True, exist_ok=True)
+    dst = folder / safe
+    tmp = dst.with_suffix(dst.suffix + ".part")
+    size = 0
+    with tmp.open("wb") as f:
+        async for chunk in request.stream():
+            f.write(chunk)
+            size += len(chunk)
+    tmp.rename(dst)
+    return {"batch": batch, "file": safe, "size": size}
+
+
+def _probe_seconds(f: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                       capture_output=True, text=True, timeout=20)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def _avg_job(step: str) -> float | None:
+    done = [e["data"]["seconds"] for e in E.find("job.finished") if e["data"].get("step") == step and e["data"].get("seconds")]
+    return sum(done) / len(done) if len(done) >= 3 else None
+
+
+@app.get("/api/uploads")
+def uploads(project: str) -> dict[str, Any]:
+    """Партии исходников проекта: файлы, длительность, шаги разбора (очередь/идёт/готово) и к какому времени всё будет готово."""
+    from datetime import timedelta
+    from .paths import PROJECTS
+    root = PROJECTS / project.removeprefix("project:") / "media"
+    jobs = E.find(("job.started", "job.finished", "job.failed"))
+    state: dict[str, dict[str, Any]] = {}
+    for e in jobs:  # последнее состояние задачи по её первому аргументу (файл или папка)
+        args = e["data"].get("args") or []
+        key = args[0] if args else ""
+        if e["type"] == "job.started":
+            state[e["subject"]] = {"step": e["data"]["step"], "key": key, "state": "идёт", "time": e["time"]}
+        elif e["subject"] in state:
+            state[e["subject"]].update(state="готово" if e["type"] == "job.finished" else "ошибка", seconds=e["data"].get("seconds"))
+    from . import queue
+    waiting = queue.waiting()
+    batches = []
+    for d in sorted((p for p in root.glob("*") if p.is_dir()), key=lambda p: p.stat().st_mtime, reverse=True)[:6] if root.is_dir() else []:
+        files = sorted(f for f in d.iterdir() if f.suffix.lower() in UPLOAD_EXT)
+        rows, left = [], 0.0
+        for f in files:
+            sec = _probe_seconds(f) if f.suffix.lower() in VIDEO_UP else 0.0
+            words = f.with_name(f.stem + "-words.json")
+            run = next((j for j in reversed(list(state.values())) if j["key"] == str(f) and j["step"] == "transcribe"), None)
+            queued = any(w["step"] == "transcribe" and w["args"] and w["args"][0] == str(f) for w in waiting)
+            st = "готово" if words.exists() else run["state"] if run else "в очереди" if queued else "не начат"
+            if st in ("в очереди", "идёт") and sec:
+                left += _avg_job("transcribe") or max(10.0, 0.6 * sec)  # GigaAM на CPU ≈ 0,6 длины клипа, пока нет истории
+            text = ""
+            if words.exists():
+                text = " ".join(w.get("text", "") for w in json.loads(words.read_text())[:18]).strip()
+            rows.append({"name": f.name, "size": f.stat().st_size, "seconds": round(sec, 1), "state": st, "text": text,
+                         "url": None})
+        foot = next((j for j in reversed(list(state.values())) if j["key"] == str(d) and j["step"] == "footage"), None)
+        foot_queued = any(w["step"] == "footage" and w["args"] and w["args"][0] == str(d) for w in waiting)
+        if foot_queued or (foot and foot["state"] == "идёт"):
+            left += _avg_job("footage") or 10 + 3 * len(files)
+        eta = (datetime.now().astimezone() + timedelta(seconds=left)).isoformat(timespec="seconds") if left else None
+        batches.append({"batch": d.name, "files": rows, "footage": foot["state"] if foot else ("в очереди" if foot_queued else "не начат"),
+                        "eta": eta, "left_min": round(left / 60, 1)})
+    return {"project": project, "batches": batches}
+
+
+class ProcessIn(BaseModel):
+    project: str
+    batch: str
+
+
+@app.post("/api/uploads/process")
+def process_batch(body: ProcessIn) -> dict[str, Any]:
+    """«Разобрать»: разбор файлов (метаданные, дубли, листы) + расшифровка каждого видео в очередь; заказ Claude (work.requested
+    kind sources) — предложить, какие ролики и в каком формате/стиле из этих исходников (решает пользователь)."""
+    folder = _batch_dir(body.project, body.batch)
+    if not folder.is_dir():
+        raise HTTPException(404, "нет такой партии")
+    p = body.project.removeprefix("project:")
+    tasks = [_queue("footage", [str(folder), "--project", p])["task"]]
+    vids = sorted(f for f in folder.iterdir() if f.suffix.lower() in VIDEO_UP)
+    for f in vids:
+        if not f.with_name(f.stem + "-words.json").exists():
+            tasks.append(_queue("transcribe", [str(f), str(f.with_name(f.stem + "-words.json"))])["task"])
+    ev = W.request(f"project:{p}", "sources", [f.name for f in vids], f"партия {body.batch}")
+    return {"tasks": len(tasks), "work": ev["id"]}
 
 
 class FootageIn(BaseModel):

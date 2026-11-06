@@ -406,3 +406,18 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
   font-variant-numeric: tabular-nums; }
 .rv-comments .comments { max-height: none; }
 .rv-comments .comments li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }
+
+/* ---- загрузка исходников ---- */
+.uploader { display: grid; gap: var(--s2); }
+.dropzone { display: grid; place-items: center; min-height: 84px; padding: var(--s3); border: 2px dashed var(--line); border-radius: 8px;
+  background: var(--glow); color: var(--muted); text-align: center; cursor: pointer; position: relative; }
+.dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dropzone.over { border-color: var(--pencil); color: var(--ink); }
+.up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.up-list li { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--s2); align-items: center; }
+.up-bar { height: 6px; border-radius: 3px; background: var(--table-edge); overflow: hidden; }
+.up-bar i { display: block; height: 100%; background: var(--film); }
+.batch { border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 4px; }
+.batch-files { border-collapse: collapse; width: 100%; }
+.batch-files td { padding: 2px 8px 2px 0; vertical-align: top; }
+.batch-files td:first-child { white-space: nowrap; }

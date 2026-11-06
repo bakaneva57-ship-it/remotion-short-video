@@ -59,7 +59,7 @@ def copy_image(src: Path, dst_rel: str, max_side: int = 512) -> str | None:
 
 # Ключи платных сервисов: сначала переменная окружения, иначе Связка ключей macOS (решение пользователя 4.11).
 # В файлы и git ключи не пишутся никогда. Положить ключ: security add-generic-password -U -a "$USER" -s content-factory-<имя> -w '<ключ>'
-KEYCHAIN = {"APIFY_TOKEN": "content-factory-apify"}
+KEYCHAIN = {"APIFY_TOKEN": "content-factory-apify", "INSTAGRAM_TOKEN": "content-factory-instagram"}
 
 
 def secret(name: str) -> str | None:

@@ -574,6 +574,51 @@ def work_stage_cmd(request_id: str, stage: str, eta_min: float | None, note: str
     rep.done(0)
 
 
+@main.group("insta", help="Статистика своих Reels (официальный Instagram API, только чтение): check, pull, refresh")
+def insta_grp() -> None:
+    pass
+
+
+def _insta(rep: Report, fn):  # общая обработка ошибок API
+    from . import insta as I
+    try:
+        return fn(I)
+    except I.InstaError as e:
+        rep.fail(str(e))
+
+
+@insta_grp.command("check", help="Проверить подключение: какой аккаунт, тип, сколько публикаций")
+@json_opt
+def insta_check_cmd(as_json: bool) -> None:
+    rep = Report("insta check", as_json)
+    m = _insta(rep, lambda I: I.me())
+    rep.data["account"] = m
+    rep.say(f"подключено: @{m.get('username')} ({m.get('account_type')}), публикаций {m.get('media_count')}")
+    rep.done(0)
+
+
+@insta_grp.command("pull", help="Цифры последних Reels → База (analysis.done kind insights)")
+@click.option("--limit", default=30, show_default=True, help="сколько последних публикаций смотреть")
+@json_opt
+def insta_pull_cmd(limit: int, as_json: bool) -> None:
+    rep = Report("insta pull", as_json)
+    rows = _insta(rep, lambda I: I.pull(limit))
+    rep.data["reels"] = rows
+    for r in rows:
+        rep.say(f"{(r.get('posted') or '')[:10]}  просмотры {r.get('views', '—')}  охват {r.get('reach', '—')}  "
+                f"ср. время {r.get('ig_reels_avg_watch_time', '—')}  пролистали за 3 с {r.get('reels_skip_rate', '—')}  {r.get('permalink')}")
+    rep.say(f"роликов: {len(rows)}")
+    rep.done(0)
+
+
+@insta_grp.command("refresh", help="Продлить токен ещё на 60 дней (раз в месяц)")
+@json_opt
+def insta_refresh_cmd(as_json: bool) -> None:
+    rep = Report("insta refresh", as_json)
+    rep.say(_insta(rep, lambda I: I.refresh()))
+    rep.done(0)
+
+
 @main.command("studio", help="Студия (интерфейс) на http://127.0.0.1:8765 — только на этом Mac")
 @click.option("--port", default=8765, show_default=True)
 def studio_cmd(port: int) -> None:

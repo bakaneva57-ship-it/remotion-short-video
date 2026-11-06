@@ -101,7 +101,8 @@ def _apply(c: sqlite3.Connection, ev: dict[str, Any]) -> None:
 def rebuild() -> dict[str, int]:
     """Собрать индекс с нуля. Возвращает число событий по типам."""
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = INDEX_FILE.with_suffix(".tmp")
+    import os  # своё временное имя у каждого процесса: Студия и команды пересобирали в один файл одновременно (disk I/O error, 6.11)
+    tmp = INDEX_FILE.with_suffix(f".{os.getpid()}.tmp")
     tmp.unlink(missing_ok=True)
     c = sqlite3.connect(tmp)
     c.executescript(SCHEMA)

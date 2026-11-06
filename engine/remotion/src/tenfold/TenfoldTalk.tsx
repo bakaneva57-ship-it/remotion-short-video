@@ -214,7 +214,7 @@ const Hook: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       <div style={{ position: "absolute", top: 110, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150,
         letterSpacing: "-0.05em", color: YELLOW, textShadow: "0 4px 18px rgba(0,0,0,0.4)" }}>{plan.hook.text}</div>
       {plan.hook.cards.slice(0, 2).map((c, i) => (
-        <div key={c} style={{ ...card, top: 380 + i * 40, [i ? "right" : "left"]: 30, transform: `rotate(${i ? 8 : -8}deg) scale(${p})` }}>
+        <div key={c} style={{ ...card, top: 480 + i * 40,  /* ниже цифры-хука (top 270, 190 px) — не наезжает (6.11) */ [i ? "right" : "left"]: 30, transform: `rotate(${i ? 8 : -8}deg) scale(${p})` }}>
           <Img src={staticFile(c)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
       ))}
@@ -259,6 +259,7 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const { fps } = useVideoConfig();
   const t = sec(frame, fps);
   const videoFrames = Math.floor(plan.duration * fps) - 1;
+  const total = Math.max(40, Math.round((plan.duration + plan.end.hold) * fps));
   const win = plan.windows.find((w) => t >= w.from && t < w.to);
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
   // вставки встык: прежняя держится под новой, пока та проявляется (0,3 с) — без кадра «голого» фона (моргание, Критик 6.11)
@@ -267,7 +268,7 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   // низ кадра занят (окно или вставка, кроме цифры-хука наверху и вставки на весь экран) хоть в какой-то момент фразы → подпись над
   // головой на всю фразу (6.11, «0:04 вставки закрывают субтитры»: веер выезжал посреди фразы, начатой внизу)
   const lowBusy = (a: number, b: number) => plan.windows.some((w) => w.from < b && w.to > a + 0.05)
-    || (plan.inserts ?? []).some((i) => i.kind !== "number" && i.kind !== "full" && i.from < b && i.to > a + 0.05);
+    || (plan.inserts ?? []).some((i) => !(i.kind === "number" && (i.top ?? 120) < 600) && i.kind !== "full" && i.from < b && i.to > a + 0.05);
   const winAtStart = phrase && lowBusy(phrase.from, phrase.to);
   const fade = interpolate(t, [plan.end.from, plan.end.from + 0.3], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // подпись: ниже подбородка (70 %); когда окно внизу — наверх над головой (16 %), как у автора («questions.», «thousands»)
@@ -283,8 +284,9 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
       {phrase && fade > 0 && <Caption key={phrase.from} p={phrase} y={y} fade={fade} />}
       <Nick plan={plan} />
       {plan.music && (
+        // затухание последние 0,6 с ролика (без финального хвоста конец = последнее слово, hold 0)
         <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume
-          * interpolate(f, [0, 20, plan.end.from * fps, (plan.duration + plan.end.hold) * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />)}
+          * interpolate(f, [0, 20, total - 18, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />)}
       {[...plan.windows.map((w) => ({ f: w.from, src: "pop-whoosh.mp3" })),
         ...(plan.inserts ?? []).map((i) => ({ f: i.from, src: INSERT_SFX[i.kind] ?? "pop-whoosh.mp3" }))].map(({ f, src }) => (
         <Sequence key={`s${f}`} from={Math.round(f * fps)} durationInFrames={45}><Audio src={staticFile(`assets/sfx/${src}`)} volume={SFX_VOL} /></Sequence>

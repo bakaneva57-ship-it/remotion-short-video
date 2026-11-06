@@ -37,6 +37,8 @@ export type Timeline = { version: string | null; has_plan: boolean; duration: nu
   questions: { id: string; at: number; to: number | null; text: string; kind: string; answered: boolean }[] };
 export type VideoFull = { video: VideoRow; versions: { version: string; kind: string; time: string; url: string | null }[]; feedback: Comment[] };
 export type Project = { id: string; name: string; style: string; videos: number };
+export type UploadFile = { name: string; size: number; seconds: number; state: string; text: string };
+export type UploadBatch = { batch: string; files: UploadFile[]; footage: string; eta: string | null; left_min: number };
 export type Video = { id: string; title: string; last_version: string | null; feedback: { quote: string; time: string }[] };
 export type ProjectFull = { project: Project; videos: Video[] };
 export type Folder = { name: string; path: string; videos: number; in_cloud: number; changed: string };
@@ -91,6 +93,17 @@ export const api = {
   styles: () => req<{ id: string; name: string; engine: string | null }[]>("/api/styles"),
   style: (id: string) => req<StyleFull>(`/api/styles/${encodeURIComponent(id)}`),
   projects: () => req<Project[]>("/api/projects"),
+  uploads: (project: string) => req<{ project: string; batches: UploadBatch[] }>(`/api/uploads?project=${encodeURIComponent(project)}`),
+  processBatch: (project: string, batch: string) => post<{ tasks: number; work: string }>("/api/uploads/process", { project, batch }),
+  // файл потоком с ходом загрузки (fetch не даёт прогресс отправки — XHR)
+  uploadFile: (project: string, file: File, onProgress: (share: number) => void) => new Promise<{ batch: string; file: string }>((ok, fail) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `/api/upload?project=${encodeURIComponent(project)}&name=${encodeURIComponent(file.name)}`);
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    x.onload = () => (x.status < 300 ? ok(JSON.parse(x.responseText)) : fail(new Error(JSON.parse(x.responseText || "{}").detail ?? `ошибка ${x.status}`)));
+    x.onerror = () => fail(new Error("связь со Студией прервалась"));
+    x.send(file);
+  }),
   project: (id: string) => req<ProjectFull>(`/api/projects/${encodeURIComponent(id)}`),
   search: (q: string, mode: "words" | "meaning") =>
     req<Hit[]>(`/api/search?${new URLSearchParams({ q, mode })}`),
