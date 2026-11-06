@@ -1,0 +1,1986 @@
+{
+ "video": "tf-scripts/IMG_9634-cut2.mp4",
+ "duration": 70.84,
+ "top_y": 0.161,
+ "phrases": [
+  {
+   "from": 0.034,
+   "to": 0.674,
+   "accent": false,
+   "words": [
+    {
+     "text": "меня",
+     "t": 0.034,
+     "accent": false
+    },
+    {
+     "text": "безумно",
+     "t": 0.314,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 0.674,
+   "to": 1.114,
+   "accent": true,
+   "words": [
+    {
+     "text": "бесит",
+     "t": 0.674,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 1.114,
+   "to": 2.594,
+   "accent": false,
+   "words": [
+    {
+     "text": "что",
+     "t": 1.114,
+     "accent": false
+    },
+    {
+     "text": "на",
+     "t": 1.434,
+     "accent": false
+    },
+    {
+     "text": "рынке",
+     "t": 1.594,
+     "accent": false
+    },
+    {
+     "text": "роликов",
+     "t": 2.114,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 2.594,
+   "to": 3.994,
+   "accent": false,
+   "words": [
+    {
+     "text": "про",
+     "t": 2.594,
+     "accent": false
+    },
+    {
+     "text": "монтаж",
+     "t": 2.714,
+     "accent": false
+    },
+    {
+     "text": "Claude",
+     "t": 3.434,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 3.994,
+   "to": 5.154,
+   "accent": false,
+   "words": [
+    {
+     "text": "все",
+     "t": 3.994,
+     "accent": false
+    },
+    {
+     "text": "как",
+     "t": 4.234,
+     "accent": false
+    },
+    {
+     "text": "будто",
+     "t": 4.394,
+     "accent": false
+    },
+    {
+     "text": "забывают",
+     "t": 4.674,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 5.154,
+   "to": 6.634,
+   "accent": false,
+   "words": [
+    {
+     "text": "про",
+     "t": 5.154,
+     "accent": false
+    },
+    {
+     "text": "сценарии",
+     "t": 5.274,
+     "accent": false
+    },
+    {
+     "text": "и",
+     "t": 5.954,
+     "accent": false
+    },
+    {
+     "text": "делают",
+     "t": 6.154,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 6.634,
+   "to": 7.754,
+   "accent": true,
+   "words": [
+    {
+     "text": "абсолютно",
+     "t": 6.634,
+     "accent": false
+    },
+    {
+     "text": "идентичный",
+     "t": 7.154,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 7.754,
+   "to": 8.474,
+   "accent": false,
+   "words": [
+    {
+     "text": "визуальный",
+     "t": 7.754,
+     "accent": false
+    },
+    {
+     "text": "ряд",
+     "t": 8.194,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 8.474,
+   "to": 9.274,
+   "accent": false,
+   "words": [
+    {
+     "text": "какие-то",
+     "t": 8.474,
+     "accent": false
+    },
+    {
+     "text": "переходы",
+     "t": 8.874,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 9.274,
+   "to": 9.794,
+   "accent": false,
+   "words": [
+    {
+     "text": "эффекты",
+     "t": 9.274,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 9.794,
+   "to": 10.874,
+   "accent": false,
+   "words": [
+    {
+     "text": "когда",
+     "t": 9.794,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 10.034,
+     "accent": false
+    },
+    {
+     "text": "все",
+     "t": 10.114,
+     "accent": false
+    },
+    {
+     "text": "наиграемся",
+     "t": 10.314,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 10.874,
+   "to": 11.354,
+   "accent": false,
+   "words": [
+    {
+     "text": "с",
+     "t": 10.874,
+     "accent": false
+    },
+    {
+     "text": "тем",
+     "t": 10.994,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 11.354,
+   "to": 12.514,
+   "accent": false,
+   "words": [
+    {
+     "text": "какой",
+     "t": 11.354,
+     "accent": false
+    },
+    {
+     "text": "бывает",
+     "t": 11.634,
+     "accent": false
+    },
+    {
+     "text": "моушн",
+     "t": 12.034,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 12.514,
+   "to": 13.554,
+   "accent": false,
+   "words": [
+    {
+     "text": "какие",
+     "t": 12.514,
+     "accent": false
+    },
+    {
+     "text": "бывают",
+     "t": 12.794,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 13.554,
+   "to": 14.314,
+   "accent": false,
+   "words": [
+    {
+     "text": "вставки",
+     "t": 13.554,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 14.314,
+   "to": 15.074,
+   "accent": false,
+   "words": [
+    {
+     "text": "перелёты",
+     "t": 14.314,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 15.074,
+   "to": 15.994,
+   "accent": false,
+   "words": [
+    {
+     "text": "субтитры",
+     "t": 15.074,
+     "accent": false
+    },
+    {
+     "text": "разные",
+     "t": 15.674,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 15.994,
+   "to": 16.994,
+   "accent": false,
+   "words": [
+    {
+     "text": "улетающие",
+     "t": 15.994,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 16.994,
+   "to": 18.034,
+   "accent": false,
+   "words": [
+    {
+     "text": "то",
+     "t": 16.994,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 17.434,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 17.674,
+     "accent": false
+    },
+    {
+     "text": "конце",
+     "t": 17.754,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 18.034,
+   "to": 19.298,
+   "accent": false,
+   "words": [
+    {
+     "text": "концов",
+     "t": 18.034,
+     "accent": false
+    },
+    {
+     "text": "придём",
+     "t": 18.394,
+     "accent": false
+    },
+    {
+     "text": "к",
+     "t": 18.714,
+     "accent": false
+    },
+    {
+     "text": "вопросу",
+     "t": 18.794,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 19.298,
+   "to": 20.418,
+   "accent": false,
+   "words": [
+    {
+     "text": "а",
+     "t": 19.298,
+     "accent": false
+    },
+    {
+     "text": "где",
+     "t": 19.538,
+     "accent": false
+    },
+    {
+     "text": "сценарии?",
+     "t": 19.818,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 20.418,
+   "to": 21.138,
+   "accent": false,
+   "words": [
+    {
+     "text": "о",
+     "t": 20.418,
+     "accent": false
+    },
+    {
+     "text": "чём",
+     "t": 20.538,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 20.738,
+     "accent": false
+    },
+    {
+     "text": "вообще",
+     "t": 20.858,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 21.138,
+   "to": 21.658,
+   "accent": true,
+   "words": [
+    {
+     "text": "болтаем?",
+     "t": 21.138,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 21.658,
+   "to": 22.898,
+   "accent": false,
+   "words": [
+    {
+     "text": "или",
+     "t": 21.658,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 21.858,
+     "accent": false
+    },
+    {
+     "text": "болтаем",
+     "t": 22.018,
+     "accent": false
+    },
+    {
+     "text": "просто",
+     "t": 22.578,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 22.898,
+   "to": 23.698,
+   "accent": false,
+   "words": [
+    {
+     "text": "чтобы",
+     "t": 22.898,
+     "accent": false
+    },
+    {
+     "text": "болтать",
+     "t": 23.178,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 23.698,
+   "to": 24.458,
+   "accent": false,
+   "words": [
+    {
+     "text": "чтобы",
+     "t": 23.698,
+     "accent": false
+    },
+    {
+     "text": "посмотреть",
+     "t": 23.938,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 24.458,
+   "to": 25.858,
+   "accent": false,
+   "words": [
+    {
+     "text": "что",
+     "t": 24.458,
+     "accent": false
+    },
+    {
+     "text": "за",
+     "t": 24.898,
+     "accent": false
+    },
+    {
+     "text": "визуал?",
+     "t": 25.098,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 25.858,
+   "to": 26.698,
+   "accent": false,
+   "words": [
+    {
+     "text": "но",
+     "t": 25.858,
+     "accent": false
+    },
+    {
+     "text": "как",
+     "t": 26.058,
+     "accent": false
+    },
+    {
+     "text": "и",
+     "t": 26.218,
+     "accent": false
+    },
+    {
+     "text": "раньше",
+     "t": 26.338,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 26.698,
+   "to": 27.978,
+   "accent": false,
+   "words": [
+    {
+     "text": "это",
+     "t": 26.698,
+     "accent": false
+    },
+    {
+     "text": "не",
+     "t": 26.818,
+     "accent": false
+    },
+    {
+     "text": "работало",
+     "t": 26.938,
+     "accent": false
+    },
+    {
+     "text": "да?",
+     "t": 27.378,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 27.978,
+   "to": 28.938,
+   "accent": false,
+   "words": [
+    {
+     "text": "можно",
+     "t": 27.978,
+     "accent": false
+    },
+    {
+     "text": "снимать",
+     "t": 28.178,
+     "accent": false
+    },
+    {
+     "text": "на",
+     "t": 28.498,
+     "accent": false
+    },
+    {
+     "text": "крутую",
+     "t": 28.618,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 28.938,
+   "to": 30.018,
+   "accent": true,
+   "words": [
+    {
+     "text": "камеру",
+     "t": 28.938,
+     "accent": true
+    },
+    {
+     "text": "но",
+     "t": 29.298,
+     "accent": false
+    },
+    {
+     "text": "снять",
+     "t": 29.378,
+     "accent": false
+    },
+    {
+     "text": "полную",
+     "t": 29.658,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 30.018,
+   "to": 31.098,
+   "accent": true,
+   "words": [
+    {
+     "text": "дичь",
+     "t": 30.018,
+     "accent": true
+    },
+    {
+     "text": "которая",
+     "t": 30.298,
+     "accent": false
+    },
+    {
+     "text": "не",
+     "t": 30.578,
+     "accent": false
+    },
+    {
+     "text": "окупится",
+     "t": 30.658,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 31.098,
+   "to": 32.218,
+   "accent": false,
+   "words": [
+    {
+     "text": "в",
+     "t": 31.098,
+     "accent": false
+    },
+    {
+     "text": "прокате",
+     "t": 31.218,
+     "accent": false
+    },
+    {
+     "text": "никак",
+     "t": 31.658,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 32.218,
+   "to": 33.138,
+   "accent": false,
+   "words": [
+    {
+     "text": "так",
+     "t": 32.218,
+     "accent": false
+    },
+    {
+     "text": "и",
+     "t": 32.418,
+     "accent": false
+    },
+    {
+     "text": "сейчас",
+     "t": 32.578,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 33.138,
+   "to": 33.578,
+   "accent": false,
+   "words": [
+    {
+     "text": "окей",
+     "t": 33.138,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 33.578,
+   "to": 34.578,
+   "accent": false,
+   "words": [
+    {
+     "text": "производство",
+     "t": 33.578,
+     "accent": false
+    },
+    {
+     "text": "становится",
+     "t": 34.138,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 34.578,
+   "to": 35.258,
+   "accent": true,
+   "words": [
+    {
+     "text": "дешевле",
+     "t": 34.578,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 35.258,
+   "to": 36.298,
+   "accent": false,
+   "words": [
+    {
+     "text": "но",
+     "t": 35.258,
+     "accent": false
+    },
+    {
+     "text": "что",
+     "t": 35.498,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 35.698,
+     "accent": false
+    },
+    {
+     "text": "говорим?",
+     "t": 35.858,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 36.298,
+   "to": 36.658,
+   "accent": false,
+   "words": [
+    {
+     "text": "а",
+     "t": 36.298,
+     "accent": false
+    },
+    {
+     "text": "у",
+     "t": 36.418,
+     "accent": false
+    },
+    {
+     "text": "нас",
+     "t": 36.498,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 36.658,
+   "to": 37.618,
+   "accent": false,
+   "words": [
+    {
+     "text": "как",
+     "t": 36.658,
+     "accent": false
+    },
+    {
+     "text": "будто",
+     "t": 36.818,
+     "accent": false
+    },
+    {
+     "text": "настолько",
+     "t": 37.178,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 37.618,
+   "to": 38.338,
+   "accent": true,
+   "words": [
+    {
+     "text": "гиперфокус",
+     "t": 37.618,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 38.338,
+   "to": 39.08,
+   "accent": false,
+   "words": [
+    {
+     "text": "на",
+     "t": 38.338,
+     "accent": false
+    },
+    {
+     "text": "том",
+     "t": 38.778,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 39.08,
+   "to": 40.102,
+   "accent": false,
+   "words": [
+    {
+     "text": "как",
+     "t": 39.08,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 39.4,
+     "accent": false
+    },
+    {
+     "text": "это",
+     "t": 39.56,
+     "accent": false
+    },
+    {
+     "text": "делаем",
+     "t": 39.68,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 40.102,
+   "to": 41.022,
+   "accent": false,
+   "words": [
+    {
+     "text": "что",
+     "t": 40.102,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 40.302,
+     "accent": false
+    },
+    {
+     "text": "говорим?",
+     "t": 40.502,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 41.022,
+   "to": 41.702,
+   "accent": false,
+   "words": [
+    {
+     "text": "о",
+     "t": 41.022,
+     "accent": false
+    },
+    {
+     "text": "чём?",
+     "t": 41.182,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 41.702,
+   "to": 42.782,
+   "accent": false,
+   "words": [
+    {
+     "text": "куда",
+     "t": 41.702,
+     "accent": false
+    },
+    {
+     "text": "мы",
+     "t": 42.022,
+     "accent": false
+    },
+    {
+     "text": "ведём?",
+     "t": 42.182,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 42.782,
+   "to": 43.306,
+   "accent": false,
+   "words": [
+    {
+     "text": "что-то",
+     "t": 42.782,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 43.306,
+   "to": 44.026,
+   "accent": false,
+   "words": [
+    {
+     "text": "мы",
+     "t": 43.306,
+     "accent": false
+    },
+    {
+     "text": "даже",
+     "t": 43.466,
+     "accent": false
+    },
+    {
+     "text": "не",
+     "t": 43.586,
+     "accent": false
+    },
+    {
+     "text": "уделяем",
+     "t": 43.666,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 44.026,
+   "to": 44.746,
+   "accent": false,
+   "words": [
+    {
+     "text": "этому",
+     "t": 44.026,
+     "accent": false
+    },
+    {
+     "text": "времени",
+     "t": 44.226,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 44.746,
+   "to": 45.386,
+   "accent": false,
+   "words": [
+    {
+     "text": "даже",
+     "t": 44.746,
+     "accent": false
+    },
+    {
+     "text": "я",
+     "t": 44.986,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 45.106,
+     "accent": false
+    },
+    {
+     "text": "один",
+     "t": 45.186,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 45.386,
+   "to": 46.426,
+   "accent": true,
+   "words": [
+    {
+     "text": "момент",
+     "t": 45.386,
+     "accent": false
+    },
+    {
+     "text": "очень",
+     "t": 45.666,
+     "accent": false
+    },
+    {
+     "text": "зависла",
+     "t": 45.946,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 46.426,
+   "to": 47.706,
+   "accent": false,
+   "words": [
+    {
+     "text": "именно",
+     "t": 46.426,
+     "accent": false
+    },
+    {
+     "text": "на",
+     "t": 46.746,
+     "accent": false
+    },
+    {
+     "text": "технологии",
+     "t": 46.906,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 47.706,
+   "to": 48.346,
+   "accent": false,
+   "words": [
+    {
+     "text": "чтобы",
+     "t": 47.706,
+     "accent": false
+    },
+    {
+     "text": "показать",
+     "t": 47.946,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 48.346,
+   "to": 49.026,
+   "accent": true,
+   "words": [
+    {
+     "text": "технологию",
+     "t": 48.346,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 49.026,
+   "to": 50.066,
+   "accent": true,
+   "words": [
+    {
+     "text": "а",
+     "t": 49.026,
+     "accent": false
+    },
+    {
+     "text": "не",
+     "t": 49.146,
+     "accent": false
+    },
+    {
+     "text": "рассказать",
+     "t": 49.346,
+     "accent": false
+    },
+    {
+     "text": "суть",
+     "t": 49.826,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 50.066,
+   "to": 51.266,
+   "accent": false,
+   "words": [
+    {
+     "text": "и",
+     "t": 50.066,
+     "accent": false
+    },
+    {
+     "text": "поделиться",
+     "t": 50.186,
+     "accent": false
+    },
+    {
+     "text": "реально",
+     "t": 50.586,
+     "accent": false
+    },
+    {
+     "text": "чем-то",
+     "t": 50.946,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 51.266,
+   "to": 52.066,
+   "accent": false,
+   "words": [
+    {
+     "text": "важным",
+     "t": 51.266,
+     "accent": false
+    },
+    {
+     "text": "и",
+     "t": 51.586,
+     "accent": false
+    },
+    {
+     "text": "полезным",
+     "t": 51.706,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 52.066,
+   "to": 52.586,
+   "accent": false,
+   "words": [
+    {
+     "text": "для",
+     "t": 52.066,
+     "accent": false
+    },
+    {
+     "text": "зрителя",
+     "t": 52.186,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 52.586,
+   "to": 53.066,
+   "accent": false,
+   "words": [
+    {
+     "text": "то",
+     "t": 52.586,
+     "accent": false
+    },
+    {
+     "text": "есть",
+     "t": 52.626,
+     "accent": false
+    },
+    {
+     "text": "как",
+     "t": 52.706,
+     "accent": false
+    },
+    {
+     "text": "будто",
+     "t": 52.826,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 53.066,
+   "to": 53.546,
+   "accent": true,
+   "words": [
+    {
+     "text": "мы",
+     "t": 53.066,
+     "accent": false
+    },
+    {
+     "text": "заигрались",
+     "t": 53.146,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 53.546,
+   "to": 54.186,
+   "accent": false,
+   "words": [
+    {
+     "text": "уже",
+     "t": 53.546,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 53.666,
+     "accent": false
+    },
+    {
+     "text": "эту",
+     "t": 53.746,
+     "accent": false
+    },
+    {
+     "text": "игру",
+     "t": 53.906,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 54.186,
+   "to": 54.826,
+   "accent": false,
+   "words": [
+    {
+     "text": "вам",
+     "t": 54.186,
+     "accent": false
+    },
+    {
+     "text": "не",
+     "t": 54.346,
+     "accent": false
+    },
+    {
+     "text": "кажется",
+     "t": 54.466,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 54.826,
+   "to": 56.146,
+   "accent": false,
+   "words": [
+    {
+     "text": "и",
+     "t": 54.826,
+     "accent": false
+    },
+    {
+     "text": "пора",
+     "t": 55.026,
+     "accent": false
+    },
+    {
+     "text": "уже",
+     "t": 55.546,
+     "accent": false
+    },
+    {
+     "text": "всем",
+     "t": 55.786,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 56.146,
+   "to": 57.906,
+   "accent": true,
+   "words": [
+    {
+     "text": "сосредоточиться",
+     "t": 56.146,
+     "accent": false
+    },
+    {
+     "text": "именно",
+     "t": 56.866,
+     "accent": false
+    },
+    {
+     "text": "на",
+     "t": 57.226,
+     "accent": false
+    },
+    {
+     "text": "качественном",
+     "t": 57.386,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 57.906,
+   "to": 58.386,
+   "accent": false,
+   "words": [
+    {
+     "text": "контенте",
+     "t": 57.906,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 58.386,
+   "to": 59.266,
+   "accent": false,
+   "words": [
+    {
+     "text": "который",
+     "t": 58.386,
+     "accent": false
+    },
+    {
+     "text": "будет",
+     "t": 58.666,
+     "accent": false
+    },
+    {
+     "text": "вести",
+     "t": 58.906,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 59.266,
+   "to": 59.786,
+   "accent": false,
+   "words": [
+    {
+     "text": "к",
+     "t": 59.266,
+     "accent": false
+    },
+    {
+     "text": "ним",
+     "t": 59.346,
+     "accent": false
+    },
+    {
+     "text": "как",
+     "t": 59.586,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 59.786,
+   "to": 60.666,
+   "accent": true,
+   "words": [
+    {
+     "text": "к",
+     "t": 59.786,
+     "accent": false
+    },
+    {
+     "text": "личности",
+     "t": 59.906,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 60.666,
+   "to": 62.146,
+   "accent": false,
+   "words": [
+    {
+     "text": "вести",
+     "t": 60.666,
+     "accent": false
+    },
+    {
+     "text": "в",
+     "t": 61.226,
+     "accent": false
+    },
+    {
+     "text": "их",
+     "t": 61.346,
+     "accent": false
+    },
+    {
+     "text": "экосреду",
+     "t": 61.546,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 62.146,
+   "to": 63.294,
+   "accent": false,
+   "words": [
+    {
+     "text": "какую-то",
+     "t": 62.146,
+     "accent": false
+    },
+    {
+     "text": "и",
+     "t": 62.654,
+     "accent": false
+    },
+    {
+     "text": "это",
+     "t": 63.134,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 63.294,
+   "to": 64.414,
+   "accent": false,
+   "words": [
+    {
+     "text": "как",
+     "t": 63.294,
+     "accent": false
+    },
+    {
+     "text": "будто",
+     "t": 63.454,
+     "accent": false
+    },
+    {
+     "text": "будет",
+     "t": 63.774,
+     "accent": false
+    },
+    {
+     "text": "работать",
+     "t": 64.014,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 64.414,
+   "to": 65.094,
+   "accent": false,
+   "words": [
+    {
+     "text": "и",
+     "t": 64.414,
+     "accent": false
+    },
+    {
+     "text": "как",
+     "t": 64.574,
+     "accent": false
+    },
+    {
+     "text": "будто",
+     "t": 64.694,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 65.094,
+   "to": 65.814,
+   "accent": false,
+   "words": [
+    {
+     "text": "это",
+     "t": 65.094,
+     "accent": false
+    },
+    {
+     "text": "намного",
+     "t": 65.294,
+     "accent": false
+    },
+    {
+     "text": "более",
+     "t": 65.574,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 65.814,
+   "to": 66.374,
+   "accent": true,
+   "words": [
+    {
+     "text": "человечно",
+     "t": 65.814,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 66.374,
+   "to": 67.574,
+   "accent": false,
+   "words": [
+    {
+     "text": "чем",
+     "t": 66.374,
+     "accent": false
+    },
+    {
+     "text": "просто",
+     "t": 66.574,
+     "accent": false
+    },
+    {
+     "text": "монтаж",
+     "t": 66.894,
+     "accent": false
+    },
+    {
+     "text": "ради",
+     "t": 67.334,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 67.574,
+   "to": 68.494,
+   "accent": true,
+   "words": [
+    {
+     "text": "монтажа",
+     "t": 67.574,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 68.494,
+   "to": 69.334,
+   "accent": false,
+   "words": [
+    {
+     "text": "пишите",
+     "t": 68.494,
+     "accent": false
+    },
+    {
+     "text": "своё",
+     "t": 68.854,
+     "accent": false
+    },
+    {
+     "text": "мнение",
+     "t": 69.134,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 69.334,
+   "to": 69.934,
+   "accent": true,
+   "words": [
+    {
+     "text": "в",
+     "t": 69.334,
+     "accent": false
+    },
+    {
+     "text": "комментариях",
+     "t": 69.414,
+     "accent": true
+    }
+   ],
+   "y": 0.705
+  },
+  {
+   "from": 69.934,
+   "to": 70.022,
+   "accent": false,
+   "words": [
+    {
+     "text": "и",
+     "t": 69.934,
+     "accent": false
+    },
+    {
+     "text": "читайте",
+     "t": 70.094,
+     "accent": false
+    },
+    {
+     "text": "описание",
+     "t": 70.374,
+     "accent": false
+    }
+   ],
+   "y": 0.705
+  }
+ ],
+ "windows": [
+  {
+   "kind": "checklist",
+   "from": 9.79,
+   "to": 16.99,
+   "title": "Во что играем",
+   "items": [
+    [
+     "моушн",
+     12.03
+    ],
+    [
+     "вставки",
+     13.55
+    ],
+    [
+     "перелёты",
+     14.31
+    ],
+    [
+     "улетающие субтитры",
+     15.07
+    ]
+   ]
+  }
+ ],
+ "inserts": [
+  {
+   "kind": "card",
+   "from": 3.1,
+   "to": 6.15,
+   "text": "сценарий: —",
+   "top": 979,
+   "height": 518
+  },
+  {
+   "kind": "fan",
+   "from": 6.15,
+   "to": 9.75,
+   "media": [
+    {
+     "src": "assets/library/фото-ии-кино-сцены/005.jpg",
+     "label": ""
+    },
+    {
+     "src": "assets/library/фото-ии-кино-сцены/006.jpg",
+     "label": ""
+    },
+    {
+     "src": "assets/library/фото-ии-кино-сцены/024.jpg",
+     "label": ""
+    }
+   ],
+   "top": 1025,
+   "height": 472
+  },
+  {
+   "kind": "banned",
+   "from": 17.0,
+   "to": 20.0,
+   "text": "Сценарий не найден",
+   "caption": "а он вообще был?",
+   "top": 997
+  },
+  {
+   "kind": "card",
+   "from": 20.0,
+   "to": 24.458,
+   "media": [
+    {
+     "src": "assets/library/жизнь-быт-путешествия/102-девушка-в-телефоне.mp4",
+     "video": true,
+     "from": 0.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
+   "top": 1035,
+   "height": 462
+  },
+  {
+   "kind": "card",
+   "from": 27.3,
+   "to": 30.3,
+   "media": [
+    {
+     "src": "assets/library/ии-кино/013-тёмные-сцены-гориз.mp4",
+     "video": true,
+     "from": 2.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "top": 1007,
+   "height": 490
+  },
+  {
+   "kind": "chart",
+   "from": 30.3,
+   "to": 33.1,
+   "points": [
+    [
+     "бюджет",
+     100
+    ],
+    [
+     "сборы",
+     12
+    ]
+   ],
+   "caption": "красиво ≠ окупилось",
+   "top": 1045
+  },
+  {
+   "kind": "card",
+   "from": 33.1,
+   "to": 36.298,
+   "media": [
+    {
+     "src": "assets/library/экран-монтаж-звук/044-капкат-ИИ-качество-кадра.mp4",
+     "video": true,
+     "from": 1.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "top": 1026,
+   "height": 471
+  },
+  {
+   "kind": "card",
+   "from": 36.9,
+   "to": 40.064,
+   "media": [
+    {
+     "src": "assets/library/экран-монтаж-звук/006-капкат-таймлайн-широкий.mp4",
+     "video": true,
+     "from": 0.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "top": 1082,
+   "height": 415
+  },
+  {
+   "kind": "comment",
+   "from": 40.064,
+   "to": 43.306,
+   "text": "а о чём ролик-то? 🤔",
+   "top": 1367
+  },
+  {
+   "kind": "beforeafter",
+   "from": 46.424,
+   "to": 52.584,
+   "media": [
+    {
+     "src": "assets/library/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4",
+     "video": true,
+     "from": 0.5,
+     "label": "технология"
+    },
+    {
+     "src": "assets/library/экран-чаты-соцсети/042-джемини-сценарий-текст.mp4",
+     "video": true,
+     "from": 2.0,
+     "label": "суть"
+    }
+   ],
+   "top": 1034,
+   "height": 463
+  },
+  {
+   "kind": "card",
+   "from": 52.584,
+   "to": 55.764,
+   "media": [
+    {
+     "src": "assets/library/экран-приложения-сериалы/096-игра-доставщик-реклама.mp4",
+     "video": true,
+     "from": 1.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "top": 1026,
+   "height": 471
+  },
+  {
+   "kind": "card",
+   "from": 55.764,
+   "to": 60.564,
+   "media": [
+    {
+     "src": "assets/library/жизнь-быт-путешествия/112-девушка-пьёт-воду-селфи.mp4",
+     "video": true,
+     "from": 0.0,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
+   "top": 1035,
+   "height": 462
+  },
+  {
+   "kind": "comment",
+   "from": 60.564,
+   "to": 64.692,
+   "text": "смотрю всё, что ты выкладываешь ❤",
+   "top": 1367
+  },
+  {
+   "kind": "card",
+   "from": 64.692,
+   "to": 67.574,
+   "media": [
+    {
+     "src": "assets/library/ии-кино/027-пара-смеётся-у-окна.mp4",
+     "video": true,
+     "from": 0.5,
+     "label": "",
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "top": 1054,
+   "height": 443
+  }
+ ],
+ "nick": [],
+ "end": {
+  "from": 70.79,
+  "hold": 0.0,
+  "account": ""
+ },
+ "doubts": [
+  "3,4 с: распознано «монтаж лоде» — в подписи «монтаж в Claude»; так?",
+  "62,1 с: «вести в их эко-среду какую-то» — в подписи «экосреду»; может, «экосистему»?",
+  "71,7 с: клип кончается на «читайте описание» (видео 71,67 с, слово до 71,87) — последний слог может срезаться",
+  "37 и 47 с: в окне CapCut (006, 040) в превью человек с подписью — мелко; если чужой — заменить"
+ ],
+ "hook": {
+  "text": "",
+  "from": 0.0,
+  "to": 3.1,
+  "cards": [
+   "blog-15k/me-2.jpg"
+  ]
+ },
+ "music": {
+  "src": "assets/music/mixkit-613.mp3",
+  "volume": 0.13
+ },
+ "zone": "top",
+ "low": true
+}

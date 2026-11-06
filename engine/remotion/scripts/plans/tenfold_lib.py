@@ -179,7 +179,13 @@ def build(*, words_file: str, faces_file: str, out: str, video: str, duration: f
     place(ph, faces)
     fit_inserts(inserts, faces)
     snap_end(windows + inserts, ph)
-    end = {**end, "from": max(end["from"], round(ws[-1]["end"] + 0.1, 2))}  # финал — после последнего слова
+    # длина — по видео и последнему слову (6.11: агенты передавали длину то исходника, то уже после вырезов — вырезы вычитались
+    # дважды, хвост «описание» терялся; расшифровка бывает длиннее видео на 0,2 с — финал вставал после конца ролика)
+    import subprocess
+    vlen = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                          str(Path("public") / video)]))
+    duration = round(min(vlen - 0.02, max(duration, ws[-1]["end"] + 0.15)), 2)
+    end = {**end, "from": min(max(end["from"], round(ws[-1]["end"] + 0.1, 2)), round(duration - 0.05, 2))}  # финал — после последнего слова, не позже конца
     tops = [f[1] - 0.47 * f[2] for f in faces if f]  # верх лица по секундам; над ним кепка/волосы ≈ 0,11 кадра
     # не выше 0,16: две строки (66 + 96 px) по центру y должны быть ниже верхней зоны Reels 220 px (Критик 6.11)
     top_y = round(max(0.16, min(0.21, (min(tops) if tops else 0.3) - 0.11)), 3)
