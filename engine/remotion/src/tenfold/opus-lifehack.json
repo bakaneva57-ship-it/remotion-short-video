@@ -597,7 +597,7 @@
   },
   {
    "from": 26.942,
-   "to": 27.902,
+   "to": 27.542,
    "accent": false,
    "words": [
     {
@@ -614,20 +614,20 @@
      "text": "нужно",
      "t": 27.342,
      "accent": false
-    },
-    {
-     "text": "огромное",
-     "t": 27.542,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 27.902,
-   "to": 29.542,
+   "from": 27.542,
+   "to": 29.062,
    "accent": false,
    "words": [
+    {
+     "text": "огромное",
+     "t": 27.542,
+     "accent": false
+    },
     {
      "text": "количество",
      "t": 27.902,
@@ -637,20 +637,20 @@
      "text": "контента",
      "t": 28.342,
      "accent": false
-    },
-    {
-     "text": "сейчас",
-     "t": 29.062,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 29.542,
-   "to": 30.822,
+   "from": 29.062,
+   "to": 30.502,
    "accent": false,
    "words": [
+    {
+     "text": "сейчас",
+     "t": 29.062,
+     "accent": false
+    },
     {
      "text": "и",
      "t": 29.542,
@@ -665,20 +665,20 @@
      "text": "готовы",
      "t": 29.942,
      "accent": false
-    },
-    {
-     "text": "просто",
-     "t": 30.502,
-     "accent": false
     }
    ],
    "y": 0.705
   },
   {
-   "from": 30.822,
+   "from": 30.502,
    "to": 31.782,
    "accent": false,
    "words": [
+    {
+     "text": "просто",
+     "t": 30.502,
+     "accent": false
+    },
     {
      "text": "загрузить",
      "t": 30.822,
@@ -912,11 +912,12 @@
    "media": [
     {
      "src": "opus-lifehack/claude-star.jpg",
-     "label": "Claude Opus 5.5"
+     "label": "Claude"
     }
    ],
-   "top": 960,
-   "height": 537
+   "text": "Opus 5.5",
+   "height": 420,
+   "top": 960
   },
   {
    "kind": "fan",
@@ -972,23 +973,33 @@
    "to": 27.9,
    "media": [
     {
-     "src": "opus-lifehack/fan-nata.jpg",
+     "src": "opus-lifehack/live-nata.mp4",
+     "video": true,
+     "from": 5.0,
      "label": "как Ната"
     },
     {
-     "src": "opus-lifehack/fan-kurchanov.jpg",
+     "src": "opus-lifehack/live-kurchanov.mp4",
+     "video": true,
+     "from": 12.0,
      "label": "как Курчанов"
     },
     {
-     "src": "opus-lifehack/fan-mult.jpg",
+     "src": "opus-lifehack/live-mult.mp4",
+     "video": true,
+     "from": 30.0,
      "label": "мульт"
     },
     {
-     "src": "opus-lifehack/fan-vibe.jpg",
+     "src": "opus-lifehack/live-vibe.mp4",
+     "video": true,
+     "from": 6.0,
      "label": "3D"
     },
     {
-     "src": "opus-lifehack/fan-whatif.jpg",
+     "src": "opus-lifehack/live-whatif.mp4",
+     "video": true,
+     "from": 10.0,
      "label": "нейро"
     }
    ],
@@ -1005,14 +1016,14 @@
     }
    ],
    "caption": "Студия завода — загрузить ролик",
-   "height": 380,
+   "height": 330,
    "top": 989
   },
   {
    "kind": "comment",
    "from": 32.9,
    "to": 36.982,
-   "text": "читаю описание ↓",
+   "text": "читайте описание ↓",
    "top": 1367
   }
  ],

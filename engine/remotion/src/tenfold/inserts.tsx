@@ -54,12 +54,24 @@ const Card: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
         {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />)}
         <span style={{ marginLeft: 14, fontSize: 22, fontWeight: 600, color: "#55554F" }}>{m?.label ?? ins.caption ?? ""}</span>
       </div>
+      {ins.text ? (
+        // окно-интерфейс: знак слева, крупная надпись печатается по буквам (Критик 6.11: «Opus 5.5 никто не видит»)
+        <div style={{ height: h - 44, background: "#F0EEE6", display: "flex", alignItems: "center", gap: 36, padding: "0 56px" }}>
+          {m && <div style={{ width: 210, height: 210, borderRadius: 30, overflow: "hidden", flex: "none", transform: `scale(${1 + 0.06 * zoom})` }}>
+            <Pic m={{ ...m, fit: "cover" }} /></div>}
+          <span style={{ fontSize: 132, fontWeight: 900, letterSpacing: "-0.05em", color: "#1F1F1D", whiteSpace: "nowrap" }}>
+            {ins.text.slice(0, Math.max(0, Math.round(interpolate(frame, [(ins.from + 0.25) * fps, (ins.from + 1.4) * fps], [0, ins.text.length],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))))}
+            <span style={{ opacity: Math.floor(frame / 15) % 2 ? 0 : 1, fontWeight: 400 }}>|</span></span>
+        </div>
+      ) : (
       <div style={{ position: "relative", height: h - 44, overflow: "hidden" }}>
         {m && !m.fit && <Pic m={m} style={{ position: "absolute", inset: 0, filter: "blur(24px) brightness(0.55)", transform: "scale(1.2)" }} />}
         {/* fit "cover" — вертикальный клип заполняет окно своей главной полосой (pos), без размытых полей (Критик 6.11: «треть окна, дёшево») */}
         {m && <Pic m={{ ...m, fit: m.fit === "cover" ? "cover" : "contain" }} style={{ position: "absolute", inset: 0,
           background: m.fit === "contain" ? "white" : "transparent", transform: `scale(${1 + (m.video ? 0.04 : 0.08) * zoom})` }} />}
       </div>
+      )}
     </div>
   );
 };
@@ -75,6 +87,7 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
   const step = Math.min(w * 0.62, (1080 * 0.85 - w) / Math.max(items.length - 1, 1));  // веер не шире 85 % кадра: справа кнопки Reels (Критик 6.11)
   // низ крайней (повёрнутой) карточки — выше зоны кнопок Reels (80 % = 1536 px) с запасом: угол при повороте опускается на ≈ w/2·sin
   const tilt = (w / 2) * Math.sin((mid * 7 * Math.PI) / 180);
+  const drift = interpolate(frame, [ins.from * fps, ins.to * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const top = Math.min(ins.top ?? 1120, 1500 - h - mid * 26 - tilt);
   return (
     <>
@@ -83,7 +96,10 @@ const Fan: React.FC<{ ins: Insert; font: string }> = ({ ins, font }) => {
         const off = i - mid;
         return (
           <div key={i} style={{ position: "absolute", left: 540 - w / 2 + off * step * p, top: top + Math.abs(off) * 26, width: w, height: h,
-            ...frameStyle, borderWidth: 5, opacity: p, transform: `rotate(${off * 7 * p}deg) scale(${0.85 + 0.15 * p})`, zIndex: 10 - Math.abs(off) }}>
+            ...frameStyle, borderWidth: 5, opacity: p,
+            // после входа карточки медленно «дышат» (наезд + покачивание) — веер из фото не стоит стоп-кадром (Критик 6.11)
+            transform: `rotate(${off * 7 * p + Math.sin((frame - ins.from * fps) / 22 + i) * 1.2 * p}deg) scale(${(0.85 + 0.15 * p) * (1 + 0.035 * drift)})`,
+            zIndex: 10 - Math.abs(off) }}>
             <Pic m={m} />
             {m.label && <span style={{ position: "absolute", left: 8, right: 8, bottom: 8, fontFamily: font, fontWeight: 800, fontSize: 22, color: "white",
               textShadow: "0 2px 6px rgba(0,0,0,.7)" }}>{m.label}</span>}

@@ -58,7 +58,8 @@ const Caption: React.FC<{ p: Phrase; y: number; fade: number }> = ({ p, y, fade 
   const yellow = p.words.filter((w) => w.accent);
   const line: React.CSSProperties = { display: "flex", justifyContent: "center", flexWrap: "wrap", lineHeight: 1.0 };
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: y * 1920, transform: "translateY(-50%)", fontFamily, opacity: fade,
+    // сверху блок растёт вниз от y (две строки не уходят в верхнюю зону Reels, Критик 6.11); снизу — по центру, как было
+    <div style={{ position: "absolute", left: 60, right: 60, top: y < 0.4 ? y * 1920 - LINE / 2 : y * 1920, transform: y < 0.4 ? undefined : "translateY(-50%)", fontFamily, opacity: fade,
       letterSpacing: "-0.045em", textAlign: "center",
       // тень гуще (6.11: белое на светлой стене/футболке читалось плохо): ореол + плотная близкая тень
       textShadow: "0 0 28px rgba(0,0,0,0.75), 0 0 10px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.85)" }}>
@@ -260,11 +261,16 @@ export const TenfoldTalk: React.FC<{ plan: TenfoldPlan }> = ({ plan }) => {
   const t = sec(frame, fps);
   const videoFrames = Math.floor(plan.duration * fps) - 1;
   const total = Math.max(40, Math.round((plan.duration + plan.end.hold) * fps));
-  const win = plan.windows.find((w) => t >= w.from && t < w.to);
+  const win = plan.windows.find((w) => t >= w.from && t < w.to)
+    ?? plan.windows.find((w) => t >= w.to && t < w.to + ((plan.inserts ?? []).some((i) => Math.abs(i.from - w.to) < 0.15) ? 0.3 : 0));
   const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
   // вставки встык: прежняя держится под новой, пока та проявляется (0,3 с) — без кадра «голого» фона (моргание, Критик 6.11)
+  // то же для окон-чек-листов: стык «окно → вставка» и «вставка → окно» (Критик 6.11: моргание на 11,3 и 19,2)
   const all = plan.inserts ?? [];
-  const ins = all.filter((i) => t >= i.from && t < i.to + (all.some((j) => j !== i && Math.abs(j.from - i.to) < 0.15) ? 0.3 : 0));
+  const starts = [...all.map((i) => i.from), ...plan.windows.map((w) => w.from)];
+  const hold = (end: number) => (starts.some((s) => Math.abs(s - end) < 0.15) ? 0.3 : 0);
+  // крупное число не держим под новой вставкой: текст на тексте (Критик 6.11, 8,35 «Блога»)
+  const ins = all.filter((i) => t >= i.from && t < i.to + (i.kind === "number" ? 0 : hold(i.to)));
   // низ кадра занят (окно или вставка, кроме цифры-хука наверху и вставки на весь экран) хоть в какой-то момент фразы → подпись над
   // головой на всю фразу (6.11, «0:04 вставки закрывают субтитры»: веер выезжал посреди фразы, начатой внизу)
   const lowBusy = (a: number, b: number) => plan.windows.some((w) => w.from < b && w.to > a + 0.05)

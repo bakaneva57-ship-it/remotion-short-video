@@ -15,9 +15,9 @@ WINDOWS = [{"kind": "checklist", "from": 11.3, "to": 19.2, "title": "Разбо�
 # Критик, круг 2 (6.11, 64/100): вставки по словам и ≥ 4 с встык; веер живой (в центре играет оригинал); последний веер и
 # короткий скрин слиты в одно окно Студии; хук-цифра ниже верхней зоны Reels
 INSERTS = [
-    {"kind": "number", "from": 0.0, "to": 2.45, "value": 60, "caption": "секунд", "top": 270},
+    # цифры «60 секунд» нет: подписи сверху (zone top) встали бы на неё, а она повторяет подпись «за 60 секунд» (6.11)
     # «недавно появилась Opus 5.5, и теперь мы можем копировать абсолютно» — окно Claude
-    {"kind": "card", "from": 2.45, "to": 7.36, "media": [{"src": f"{M}/claude-star.jpg", "label": "Claude Opus 5.5"}]},
+    {"kind": "card", "from": 2.45, "to": 7.36, "media": [{"src": f"{M}/claude-star.jpg", "label": "Claude"}], "text": "Opus 5.5", "height": 420},
     # «любой ролик… я взяла вот этот ролик» — веер роликов, в центре играет оригинал автора
     {"kind": "fan", "from": 7.36, "to": 11.3, "media": [{"src": f"{M}/any-0.jpg"}, {"src": f"{M}/any-1.jpg"},
         {"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 4.0, "label": "этот ролик"}, {"src": f"{M}/any-2.jpg"}, {"src": f"{M}/any-3.jpg"}],
@@ -26,12 +26,16 @@ INSERTS = [
         {"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 10.0, "label": "его"},
         {"src": f"{M}/ours-tenfold.mp4", "video": True, "from": 10.5, "label": "мой"}]},
     # «с разными другими роликами… могу сделать для вас»
+    # Критик, круг 3: веер живой — играют наши готовые ролики (копии из «Ролики»), без кадра с чужим вшитым текстом
     {"kind": "fan", "from": 23.2, "to": 27.9, "media": [
-        {"src": f"{M}/fan-nata.jpg", "label": "как Ната"}, {"src": f"{M}/fan-kurchanov.jpg", "label": "как Курчанов"},
-        {"src": f"{M}/fan-mult.jpg", "label": "мульт"}, {"src": f"{M}/fan-vibe.jpg", "label": "3D"}, {"src": f"{M}/fan-whatif.jpg", "label": "нейро"}]},
+        {"src": f"{M}/live-nata.mp4", "video": True, "from": 5.0, "label": "как Ната"},
+        {"src": f"{M}/live-kurchanov.mp4", "video": True, "from": 12.0, "label": "как Курчанов"},
+        {"src": f"{M}/live-mult.mp4", "video": True, "from": 30.0, "label": "мульт"},
+        {"src": f"{M}/live-vibe.mp4", "video": True, "from": 6.0, "label": "3D"},
+        {"src": f"{M}/live-whatif.mp4", "video": True, "from": 10.0, "label": "нейро"}]},
     # «огромное количество контента… загрузить в нейронку и получить результат» — Студия завода
-    {"kind": "screen", "from": 27.9, "to": 32.9, "media": [{"src": f"{M}/upload-crop.png"}], "caption": "Студия завода — загрузить ролик", "height": 380},
-    {"kind": "comment", "from": 32.9, "to": 37.4, "text": "читаю описание ↓"},
+    {"kind": "screen", "from": 27.9, "to": 32.9, "media": [{"src": f"{M}/upload-crop.png"}], "caption": "Студия завода — загрузить ролик", "height": 330},  # без полстроки «Загрузки» снизу
+    {"kind": "comment", "from": 32.9, "to": 37.4, "text": "читайте описание ↓"},  # как она говорит (Критик, круг 3)
 ]
 HOOK = {"text": "", "from": 0.0, "to": 2.45, "cards": [f"{M}/hook-his.jpg", f"{M}/hook-ours.jpg"]}
 # 6.11: ник убрать со всех роликов (и плашку, и финал); лёгкая музыка; цветокор (-grade.mp4: контраст, резкость, вибранс)

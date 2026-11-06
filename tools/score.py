@@ -80,7 +80,9 @@ def free_tracks(p: dict):
 def build(plan: dict, title: str, intent: str) -> str:
     is_free = "captions" in plan or "items" in plan
     speech, visuals, texts, sounds, tricks = (free_tracks if is_free else nata_tracks)(plan)
-    end = float(plan.get("end") or max([s[1] for s in speech] + [v[1] for v in visuals] + [0]))
+    end_raw = plan.get("end")  # число или {"from", "hold"} (план «как Тенфолд»)
+    end = float(plan["duration"] if isinstance(end_raw, dict) and plan.get("duration") else end_raw
+                or max([s[1] for s in speech] + [v[1] for v in visuals] + [0]))
     starts = sorted({round(s[0], 2) for s in speech} | {round(v[0], 2) for v in visuals} | {round(t[0], 2) for t in texts} | {0.0})
     rows = []
     for i, a in enumerate(starts):
