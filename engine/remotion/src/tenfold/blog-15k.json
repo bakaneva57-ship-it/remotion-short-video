@@ -1867,22 +1867,12 @@
    "top": 855
   },
   {
-   "kind": "fan",
+   "kind": "number",
    "from": 17.6,
    "to": 24.0,
-   "media": [
-    {
-     "src": "assets/library/фото-просмотры-результаты/702.jpg"
-    },
-    {
-     "src": "assets/library/фото-просмотры-результаты/211.jpg"
-    },
-    {
-     "src": "assets/library/фото-просмотры-результаты/455.jpg"
-    }
-   ],
-   "height": 540,
-   "top": 855
+   "value": 100,
+   "caption": "просмотров у новых роликов",
+   "top": 900
   },
   {
    "kind": "chart",
@@ -1954,12 +1944,12 @@
    "to": 65.418,
    "media": [
     {
-     "src": "assets/library/жизнь-работа-за-ноутом/061-бали-бассейн-ноут.mp4",
+     "src": "assets/library/жизнь-работа-за-ноутом/126-бассейн-ноут-крупно.mp4",
      "video": true,
-     "from": 1.0,
+     "from": 0.5,
      "label": "",
      "fit": "cover",
-     "pos": "50% 55%"
+     "pos": "70% 92%"
     }
    ],
    "top": 864,
@@ -2012,7 +2002,7 @@
   "from": 0.0,
   "to": 3.1,
   "cards": [
-   "blog-15k/hook-profile.png",
+   "blog-15k/me-3d.png",
    "blog-15k/me-2.jpg"
   ]
  },
