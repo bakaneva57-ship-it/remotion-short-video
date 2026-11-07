@@ -129,6 +129,8 @@ export const api = {
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
     post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),
+  createStyle: (name: string, format: string, urls: string[], engine: string, approve_spend = false) =>
+    post<{ id: string; count: number }>("/api/styles", { name, format, urls, engine, approve_spend }),
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   youtube: () => req<YtShelf>("/api/youtube"),
   addYoutube: (urls: string[]) => post<{ tasks: string[]; count: number }>("/api/youtube/refs", { urls }),

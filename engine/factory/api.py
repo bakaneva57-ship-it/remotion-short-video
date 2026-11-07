@@ -538,6 +538,38 @@ def _clean_urls(urls: list[str]) -> list[str]:
     return urls
 
 
+class NewStyleIn(BaseModel):
+    name: str
+    format: str  # разговорный динамичный / перечисление / …
+    engine: str = "engine:real"
+    urls: list[str] = []
+    approve_spend: bool = False
+
+
+@app.post("/api/styles")
+def create_style(body: NewStyleIn) -> Any:
+    """«Добавить стиль»: название + формат (+ ссылки на рефы) → style.created в Базе, ссылки — задачи очереди «скачать + разобрать».
+    Стиль выбирается по формату ролика (правила 7.11). Файлы рефов — Входящие → «Скачать»/iCloud; ссылки Instagram платные — 402 без «да»."""
+    from . import fetch as F
+    _fresh()
+    name, fmt = " ".join(body.name.split()), " ".join(body.format.split())
+    if not name or len(name) > 80 or not fmt:
+        raise HTTPException(400, "нужны название (до 80 знаков) и формат")
+    sid = f"style:{slug(name)}"
+    if _rows("SELECT id FROM styles WHERE id = ? OR lower(name) = lower(?)", sid, name):
+        raise HTTPException(409, f"стиль «{name}» уже есть")
+    urls = _clean_urls(body.urls) if any(u.strip() for u in body.urls) else []
+    paid = [u for u in urls if isinstance(F.provider(u, None, False), F.ApifyInstagram)]
+    if paid and not body.approve_spend:
+        total = f"{len(paid) * 0.005:.3f}".replace(".", ",")
+        return JSONResponse({"spend": f"Instagram скачивается через Apify: {len(paid)} шт. × около $0,005 = около ${total}."}, status_code=402)
+    E.emit("style.created", sid, {"name": name, "engine": body.engine, "author": "пользователь", "version": 1,
+                                  "params": {"format": fmt, "status": "новый"}}, actor="user", source="Студия: добавить стиль")
+    _fresh()
+    tasks = [_queue("fetch", [u, "--style", sid, "--analyze", *(["--approve-spend"] if u in paid else [])])["task"] for u in urls]
+    return {"id": sid, "tasks": tasks, "count": len(tasks)}
+
+
 @app.post("/api/styles/{style_id}/refs")
 def add_style_refs(style_id: str, body: RefsIn) -> Any:
     """Добавить рефы к стилю списком ссылок: каждая — задача очереди «скачать + разобрать» с привязкой к стилю.

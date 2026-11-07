@@ -1,6 +1,7 @@
 // Этаж 2 — движок: описание и сетка карточек стилей (с кадрами — первыми); внизу проекты на движке одной строкой.
-import { Link, useParams } from "react-router-dom";
-import { api, type StyleCard } from "../api";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api, SpendNeeded, type StyleCard } from "../api";
 import { Crumbs, Help, Strip } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 import { StyleName } from "../ui/StyleName";
@@ -19,6 +20,40 @@ function Card({ st, reload }: { st: StyleCard; reload: () => void }) {
         {st.params.status && <span>{st.params.status}</span>}
       </div>
     </article>
+  );
+}
+
+const FORMATS = ["разговорный динамичный", "перечисление / список", "объяснялка", "другое"];
+
+// «Добавить стиль»: название + формат (+ ссылки на рефы). Ссылки качаются и разбираются очередью; файлы — «Входящие».
+function AddStyle({ engine }: { engine: string }) {
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [format, setFormat] = useState(FORMATS[0]);
+  const [urls, setUrls] = useState("");
+  const [msg, setMsg] = useState("");
+  const [spend, setSpend] = useState("");
+  const go = async (ok = false) => {
+    setMsg("");
+    try {
+      const r = await api.createStyle(name, format, urls.split(/\s+/).filter(Boolean), engine, ok);
+      nav(styleLink(r.id));
+    } catch (e) {
+      if (e instanceof SpendNeeded) setSpend(e.message); else setMsg((e as Error).message);
+    }
+  };
+  if (!open) return <button className="btn" onClick={() => setOpen(true)}>+ Добавить стиль</button>;
+  return (
+    <div className="card" style={{ display: "grid", gap: 8, maxWidth: 520 }}>
+      <input placeholder="Название стиля" value={name} onChange={(e) => setName(e.target.value)} />
+      <select value={format} onChange={(e) => setFormat(e.target.value)}>{FORMATS.map((f) => <option key={f}>{f}</option>)}</select>
+      <textarea rows={3} placeholder="Ссылки на рефы — по одной в строке (необязательно). Файлы: «Входящие» или iCloud" value={urls} onChange={(e) => setUrls(e.target.value)} />
+      {spend && <p className="small">{spend} <button className="btn" onClick={() => go(true)}>Да, потратить</button></p>}
+      {msg && <p className="small" style={{ color: "crimson" }}>{msg}</p>}
+      <div><button className="btn" disabled={!name.trim()} onClick={() => go()}>Создать</button>{" "}
+        <button className="btn" onClick={() => setOpen(false)}>Отмена</button></div>
+    </div>
   );
 }
 
@@ -43,6 +78,7 @@ export default function EnginePage() {
 
       <section className="section-tight">
         <div className="title-row"><h2>Стили</h2><Help k="engine.styles" /><span className="muted small">{styles.length}</span></div>
+        <AddStyle engine={e.id} />
         {styles.length === 0 ? (
           <p className="muted small">Стилей пока нет. Стиль появится, когда скачаем рефы автора во «Входящих» и разберём их.</p>
         ) : (
