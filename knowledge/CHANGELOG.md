@@ -14,6 +14,21 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-07 (4) — Студия в автозапуске Mac; разбор падения Mac
+- **Было:** Студию запускал чат (`tools/factory studio`); после перезагрузки или закрытия чата она умирала, автозапуска не было.
+- **Стало:** агент автозапуска macOS `~/Library/LaunchAgents/com.dasha.factory-studio.plist` (вне дома, как `com.dasha.journal`):
+  запускает `tools/factory studio` при входе в систему и через ≈10 с после любого падения (`KeepAlive`); обработчик очереди стартует
+  вместе со Студией. Журнал: `~/Library/Logs/factory-studio.log`. Перезапуск: `launchctl kickstart -k gui/$(id -u)/com.dasha.factory-studio`;
+  выключить совсем: `launchctl bootout gui/$(id -u)/com.dasha.factory-studio` и удалить plist. Чатам Студию больше не запускать
+  (порт занят — это нормально, она уже работает).
+- **Почему:** «почему она отлетела вместе с перезагрузкой компьютера?» → «давай добавим в автозапуск мак… делаем». Mac 7.11 в 11:37
+  перезагрузился сам: паника ядра `watchdog timeout` (система зависла 94 с) — 8 ГБ памяти, мало свопа, одновременно 5 агентов
+  транша 2 (10 `chrome-headless-shell`, 10 `node`), Яндекс ≈ 4 ГБ, Antigravity ≈ 4 ГБ (`pitfalls.md`).
+- **Затронуто:** `~/Library/LaunchAgents/com.dasha.factory-studio.plist`, `knowledge/pitfalls.md`, `knowledge/PRODUCT.md` §7.
+- **Проверено:** `plutil -lint` OK; Студия отвечает 200; процесс убит вручную → поднялся сам через 12 с; обработчик очереди —
+  дочерний процесс Студии (замок `.cache/worker.lock`).
+- **Откат:** удалить plist (см. выше); код не менялся.
+
 ## 2026-11-07 (3) — Транш 2: подготовка пяти исходников (данные, не код)
 - **Было:** исходники транша 2 собраны склейкой.
 - **Стало:** `tenfold_prep.sh data/tenfold-batch-2.txt` — вырезы, расшифровка, лица, цветокор → `engine/remotion/public/tf-{boardgames,week,tinder,tokens,future}/`

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Автозапуск Студии контент-завода (http://127.0.0.1:8765): при входе в систему и после падения. Описание: knowledge/CHANGELOG.md 2026-11-07 -->
+<plist version="1.0"><dict>
+<key>Label</key><string>com.dasha.factory-studio</string>
+<key>ProgramArguments</key><array><string>/bin/zsh</string><string>/Users/darabakaneva/content-factory/tools/factory</string><string>studio</string></array>
+<key>WorkingDirectory</key><string>/Users/darabakaneva/content-factory</string>
+<key>RunAtLoad</key><true/>
+<key>KeepAlive</key><true/>
+<key>ThrottleInterval</key><integer>10</integer>
+<key>ProcessType</key><string>Background</string>
+<key>StandardOutPath</key><string>/Users/darabakaneva/Library/Logs/factory-studio.log</string>
+<key>StandardErrorPath</key><string>/Users/darabakaneva/Library/Logs/factory-studio.log</string>
+<key>EnvironmentVariables</key><dict><key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string><key>PYTHONUNBUFFERED</key><string>1</string></dict>
+</dict></plist>
