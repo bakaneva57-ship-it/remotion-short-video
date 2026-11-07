@@ -1,6 +1,6 @@
 {
  "video": "opus-lifehack/IMG_9633-grade.mp4",
- "duration": 38.75,
+ "duration": 38.73,
  "top_y": 0.19,
  "phrases": [
   {
@@ -973,7 +973,7 @@
      "label": "его"
     },
     {
-     "src": "opus-lifehack/ours-tenfold.mp4",
+     "src": "opus-lifehack/ours-tenfold-clean.mp4",
      "video": true,
      "from": 10.5,
      "label": "мой"
@@ -1044,7 +1044,7 @@
  ],
  "nick": [],
  "end": {
-  "from": 39.05,
+  "from": 38.68,
   "hold": 0.0,
   "account": ""
  },

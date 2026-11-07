@@ -30,11 +30,11 @@ INSERTS = [
     {"kind": "number", "from": 6.99, "to": 9.63, "value": 2, "suffix": " недели", "caption": "и так делают все", "top": 900},
     # «и лента становится похожа на одно полотно» — веер из одинаковых роликов (один и тот же наш ролик в разных местах)
     {"kind": "fan", "from": 9.63, "to": 14.78, "media": [
-        {"src": f"{O}/ours-tenfold.mp4", "video": True, "from": 3.0},
-        {"src": f"{O}/ours-tenfold.mp4", "video": True, "from": 12.0},
-        {"src": f"{O}/ours-tenfold.mp4", "video": True, "from": 20.0},
-        {"src": f"{O}/ours-tenfold.mp4", "video": True, "from": 28.0},
-        {"src": f"{O}/ours-tenfold.mp4", "video": True, "from": 36.0}], "height": 480},
+        {"src": f"{O}/ours-tenfold-clean.mp4", "video": True, "from": 3.0},
+        {"src": f"{O}/ours-tenfold-clean.mp4", "video": True, "from": 12.0},
+        {"src": f"{O}/ours-tenfold-clean.mp4", "video": True, "from": 20.0},
+        {"src": f"{O}/ours-tenfold-clean.mp4", "video": True, "from": 28.0},
+        {"src": f"{O}/ours-tenfold-clean.mp4", "video": True, "from": 36.0}], "height": 480},
     # «раньше… могла быть уникальность, сейчас люди делают всё одно и то же» — необычный образ против бесконечного листания (live-vibe нельзя: ник в углу)
     {"kind": "beforeafter", "from": 14.78, "to": 19.6,  # клипы 4,9 с — не дольше (иначе хвост чёрный)
      "media": [

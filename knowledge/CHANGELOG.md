@@ -14,6 +14,17 @@
 - **Откат:** коммит до изменения
 ```
 
+## 2026-11-07 (5) — Транш 2 до перезагрузки: ник убран из «Лайфхака» и «Ленты», три новых ролика в реестре
+- **Было:** вставка «наш ролик» `opus-lifehack/ours-tenfold.mp4` с вшитым ником @dadaria_ai в «Лайфхаке» (до/после) и «Ленте» (веер).
+- **Стало:** планы `scripts/plans/tenfold_opus.py`, `tf-feed.py` (+ их JSON) берут `ours-tenfold-clean.mp4`; правило в
+  `formats/talking-head/tenfold-batch.md`; в `src/tenfold/registry.ts` добавлены `Tenfold-tf-{boardgames,tokens,week}`. Новые планы
+  `scripts/plans/tf-{tokens,week,tinder,boardgames,future}.py`, JSON пока у tokens, week, boardgames. Работа агентов транша 2,
+  оборвана перезагрузкой Mac 11:37 (запись сделана по `git diff` после неё).
+- **Почему:** ник — запрет пользователя (6.11, `rules/checklist.md`); транш 2 — её «делаем».
+- **Затронуто:** см. выше; PASSPORT `opus-lifehack`, `tf-feed`.
+- **Проверено:** только `git diff`; черновиков нет ни у одного из пяти, «Лайфхак» и «Лента» не пересобраны — доделать в новом чате.
+- **Откат:** 312aaf1
+
 ## 2026-11-07 (4) — Студия в автозапуске Mac; разбор падения Mac
 - **Было:** Студию запускал чат (`tools/factory studio`); после перезагрузки или закрытия чата она умирала, автозапуска не было.
 - **Стало:** агент автозапуска macOS `~/Library/LaunchAgents/com.dasha.factory-studio.plist` (вне дома, как `com.dasha.journal`):

@@ -27,7 +27,7 @@ INSERTS = [
      "height": 640},
     {"kind": "beforeafter", "from": 19.2, "to": 23.2, "media": [
         {"src": f"{M}/ref-tenfold.mp4", "video": True, "from": 10.0, "label": "его"},
-        {"src": f"{M}/ours-tenfold.mp4", "video": True, "from": 10.5, "label": "мой"}]},
+        {"src": f"{M}/ours-tenfold-clean.mp4", "video": True, "from": 10.5, "label": "мой"}]},
     # «с разными другими роликами… могу сделать для вас»
     # Критик, круг 3: веер живой — играют наши готовые ролики (копии из «Ролики»), без кадра с чужим вшитым текстом
     {"kind": "fan", "from": 23.2, "to": 27.9, "media": [
