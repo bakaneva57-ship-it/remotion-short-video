@@ -15,3 +15,4 @@
 | [2026-10-27-obsion-motion-skill.md](2026-10-27-obsion-motion-skill.md) | Навык OBSION Motion: разбор, что берём, почему не ставим целиком, Codex для картинок |
 | [2026-11-03-higgsfield-skills-and-ai-video-cost.md](2026-11-03-higgsfield-skills-and-ai-video-cost.md) | Навыки Higgsfield (MIT): как устроен faceless-video, цены 20 с у Higgsfield и Magnific, вывод |
 | [2026-11-07-лимиты-и-сервер.md](2026-11-07-лимиты-и-сервер.md) | Лимиты Claude: куда уходят (журналы), Pro/Max/Ultra, цены API, Agent SDK для «Студии без чата», сервер (Hetzner, Mac mini, Lambda), рекомендация |
+| [2026-11-07-цифровая-копия.md](2026-11-07-цифровая-копия.md) | Метод «Цифровая копия» (Брехов): что совпадает с домом, что берём для личного пульта (Д7), чего не берём (пароли в чат, копия в git); оригинал в `digital-copy/` |
