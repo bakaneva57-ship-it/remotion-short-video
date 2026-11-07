@@ -17,6 +17,7 @@
 | Общие правила монтажа для всех роликов | [`rules/README.md`](rules/README.md) | новое общее правило пользователя |
 | Правила интерфейса Студии (слова пользователя) | [`rules/studio-ui.md`](rules/studio-ui.md) | новое замечание по интерфейсу |
 | Чек-лист перед показом черновика | [`rules/checklist.md`](rules/checklist.md) | правило, которое можно проверить |
+| Какая модель что делает (Opus / Sonnet / Haiku), контроль качества | [`rules/models.md`](rules/models.md) | смена модели у задачи |
 | Как мы работаем вместе; роль «главный по монтажу» | [`rules/rules-of-work.md`](rules/rules-of-work.md), [`rules/manager-role.md`](rules/manager-role.md) | редко |
 | Форматы (A ультра, B обычный, C код, D Blender, разговорный) | [`formats/README.md`](formats/README.md), [`formats/talking-head/PLAYBOOK.md`](formats/talking-head/PLAYBOOK.md) | новое правило формата |
 | Стили «как X» (Ната, Курчанов…) | [`styles/README.md`](styles/README.md), [`styles/nata.md`](styles/nata.md) | разбор нового стиля |
@@ -25,6 +26,7 @@
 | Источники музыки/звуков/стоков и лицензии | [`credits.md`](credits.md) | новый источник |
 | Хроника сессий (что делали, к чему пришли) | [`sessions/`](sessions/) | конец крупной сессии |
 | Исследования (рефы, навыки, инструменты) | [`research/`](research/) | новое исследование |
+| Расход Claude и прогресс по неделям (`tools/usage_report.py`) | [`usage/`](usage/) | раз в неделю, в начале сессии |
 | Архитектура модулей (студия, база, конвейер) | [`architecture/`](architecture/) | перед кодом нового модуля |
 | Шаблоны: проект, паспорт ролика, партитура, запись изменений | [`templates/`](templates/) | меняется формат документов |
 | История структуры (старые карты, переносы) | [`history/`](history/) | только при реорганизации |
