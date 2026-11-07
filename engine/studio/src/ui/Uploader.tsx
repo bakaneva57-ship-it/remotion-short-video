@@ -3,9 +3,9 @@
 import { useEffect, useState, type DragEvent } from "react";
 import { api, type UploadBatch } from "../api";
 import { Help } from "./marks";
+import { hm } from "./format";
 import { useLoad } from "./useLoad";
 
-const hm = (iso: string) => new Date(iso).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 const mb = (n: number) => `${(n / 1048576).toFixed(n > 1048576 * 10 ? 0 : 1)} МБ`;
 const sec = (s: number) => (s >= 60 ? `${Math.floor(s / 60)} мин ${Math.round(s % 60)} с` : `${Math.round(s)} с`);
 const BUSY = new Set(["в очереди", "идёт"]);

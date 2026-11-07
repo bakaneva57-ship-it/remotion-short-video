@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,7 @@ from . import index
 from . import engines as ENG
 from . import work as W
 from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, RENDERS
-from .util import VIDEO_EXT, in_cloud, mtime_iso
+from .util import VIDEO_EXT, copy_image, in_cloud, mtime_iso, slug
 
 DIST = ENGINE.parent / "studio" / "dist"
 INCOMING = EXCHANGE / "входящие"  # клипы с телефона (iCloud «Монтаж-обмен»)
@@ -86,7 +87,6 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     import re
     import subprocess
     from .paths import PROJECTS
-    from .util import slug
     folder = PROJECTS / v["id"].removeprefix("video:").replace("/", "/videos/", 1)
     about, status = "", ""
     score = folder / "SCORE.md"
@@ -529,6 +529,15 @@ class RefsIn(BaseModel):
     approve_spend: bool = False
 
 
+def _clean_urls(urls: list[str]) -> list[str]:
+    """Ссылки без повторов; не ссылка или пусто — 400."""
+    urls = list(dict.fromkeys(u.strip() for u in urls if u.strip()))
+    bad = [u for u in urls if not u.startswith(("https://", "http://"))]
+    if bad or not urls:
+        raise HTTPException(400, f"нужны ссылки вида https://… ({', '.join(bad[:3]) or 'пусто'})")
+    return urls
+
+
 @app.post("/api/styles/{style_id}/refs")
 def add_style_refs(style_id: str, body: RefsIn) -> Any:
     """Добавить рефы к стилю списком ссылок: каждая — задача очереди «скачать + разобрать» с привязкой к стилю.
@@ -537,10 +546,7 @@ def add_style_refs(style_id: str, body: RefsIn) -> Any:
     _fresh()
     if not _rows("SELECT id FROM styles WHERE id = ?", style_id):
         raise HTTPException(404, f"нет стиля {style_id}")
-    urls = list(dict.fromkeys(u.strip() for u in body.urls if u.strip()))
-    bad = [u for u in urls if not u.startswith(("https://", "http://"))]
-    if bad or not urls:
-        raise HTTPException(400, f"нужны ссылки вида https://… ({', '.join(bad[:3]) or 'пусто'})")
+    urls = _clean_urls(body.urls)
     paid = [u for u in urls if isinstance(F.provider(u, None, False), F.ApifyInstagram)]
     if paid and not body.approve_spend:
         total = f"{len(paid) * 0.005:.3f}".replace(".", ",")
@@ -553,6 +559,11 @@ def add_style_refs(style_id: str, body: RefsIn) -> Any:
 @app.get("/api/styles/{style_id}/downloads")
 def style_downloads(style_id: str) -> list[dict[str, Any]]:
     """Загрузки рефов стиля по ссылкам: состояние каждой (в очереди, идёт, готово, ошибка) и что получилось — видно после ухода со страницы."""
+    return _downloads(style_id)
+
+
+def _downloads(style_id: str) -> list[dict[str, Any]]:
+    """Загрузки по ссылкам, где среди аргументов задачи есть style_id (id стиля или имя полки, например youtube)."""
     from . import queue
     _fresh()
     out: dict[str, dict[str, Any]] = {}
@@ -581,6 +592,95 @@ def style_downloads(style_id: str) -> list[dict[str, Any]]:
             item["shots"] = _rows("SELECT count(*) AS n FROM shots WHERE ref = ?", ref)[0]["n"]
             item["keyframe"] = (_keyframes([ref], 1) or [{}])[0].get("keyframe")
     return sorted(out.values(), key=lambda v: v["time"] or "9", reverse=True)[:20]
+
+
+YT = "youtube"  # полка вкладки YouTube (fetch.SHELVES), в Базе — предмет shelf:youtube
+SHELF_YT = f"shelf:{YT}"
+
+
+class LinksIn(BaseModel):
+    urls: list[str]
+
+
+@app.post("/api/youtube/refs")
+def add_youtube_refs(body: LinksIn) -> Any:
+    """Вкладка YouTube (architecture/youtube-tab-v0.1.md): ссылки на длинные ролики — в очередь по одной: скачать ≤ 720p, разобрать."""
+    from . import fetch as F
+    urls = _clean_urls(body.urls)
+    if any(isinstance(F.provider(u, None, False), F.ApifyInstagram) for u in urls):
+        raise HTTPException(400, "сюда — ссылки на YouTube; ролики Instagram добавляйте в стиль")
+    tasks = [_queue("fetch", [u, "--shelf", YT, "--analyze"])["task"] for u in urls]
+    return {"tasks": tasks, "count": len(tasks)}
+
+
+_JSON: dict[str, tuple[float, Any]] = {}
+
+
+def _json(path: str | None) -> Any:
+    """JSON разбора с кэшем по времени изменения: полку опрашивают каждые 5 с, файлы меняются редко."""
+    f = FACTORY / path if path else None
+    if not f or not f.exists():
+        return None
+    m = f.stat().st_mtime
+    if (hit := _JSON.get(path)) and hit[0] == m:
+        return hit[1]
+    _JSON[path] = (m, json.loads(f.read_text()))
+    return _JSON[path][1]
+
+
+def _shelf() -> list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]]:
+    """Рефы полки: (строка refs, событие reference.added, разборы по виду) — одним проходом по журналу."""
+    rows = _rows("SELECT r.id, r.url, r.author, r.path FROM shelf_refs s JOIN refs r ON r.id = s.ref WHERE s.shelf = ?", SHELF_YT)
+    ids = {r["id"] for r in rows}
+    added: dict[str, dict[str, Any]] = {}
+    an: dict[str, dict[str, Any]] = {i: {} for i in ids}
+    for e in E.find(("reference.added", "analysis.done")):
+        if e["subject"] in ids:
+            if e["type"] == "reference.added":
+                added[e["subject"]] = e
+            else:
+                an[e["subject"]][e["data"]["kind"]] = e["data"]  # позднее перекрывает раннее
+    return [(r, added[r["id"]], an[r["id"]]) for r in rows if r["id"] in added]
+
+
+@app.get("/api/youtube")
+def youtube_shelf() -> dict[str, Any]:
+    """Полка YouTube: ролики с цифрами монтажа (склейки, средний план, лицо, камера, текст в кадре) и загрузки в работе."""
+    _fresh()
+    items = []
+    for r, added, an in _shelf():
+        mb, rd = an.get("moodboard", {}), (an.get("reading") or {}).get("numbers", {})
+        m = _json(mb.get("data_path")) or {}  # «штрихкод монтажа»: склейки долями длительности
+        cuts = [round(c / m["duration"], 4) for c in m.get("cuts", [])] if m.get("duration") else []
+        cam = dict(Counter(c["class"] for c in _json(an.get("camera", {}).get("data_path")) or []))
+        thumb = copy_image(FACTORY / Path(r["path"]).parent / "thumb.jpg", f"thumbs/youtube/{slug(r['id'], 80)}.jpg") if r["path"] else None
+        items.append({"ref": r["id"], "url": r["url"], "author": r["author"], "title": added["data"].get("title"),
+                      "duration": added["data"].get("duration"), "added": added["time"], "thumb": thumb,
+                      "analyzed": bool(mb), "shots": mb.get("shots"), "avg_shot": mb.get("avg_shot"),
+                      "median_shot": mb.get("median_shot"), "face_share": mb.get("face_share"),
+                      "camera": cam, "reading": rd or None, "cuts": cuts,
+                      "frames": _keyframes([r["id"]], 48),
+                      "subtitles": (an.get("transcript") or {}).get("source") == "youtube-subs"})
+    items.sort(key=lambda i: i["added"], reverse=True)
+    return {"items": items, "downloads": [d for d in _downloads(YT) if d["state"] != "готово"],
+            "work": W.status(SHELF_YT)}
+
+
+class NoteIn(BaseModel):
+    text: str = ""
+
+
+@app.post("/api/youtube/patterns")
+def youtube_patterns(body: NoteIn) -> dict[str, Any]:
+    """«Вывести приёмы»: заказ дежурному — агент на Sonnet читает выжимки разобранных роликов полки и предлагает паттерны."""
+    _fresh()
+    refs = [r["id"] for r, _, an in _shelf() if "moodboard" in an]
+    if not refs:
+        raise HTTPException(400, "на полке ещё нет разобранных роликов")
+    cur = W.status(SHELF_YT)
+    if cur and cur["stage"] not in ("done", "failed"):
+        raise HTTPException(409, "приёмы уже выводятся — ход в карточке заказа")
+    return {"work": W.request(SHELF_YT, "patterns", refs, body.text.strip())}
 
 
 def _feedback(video_id: str) -> list[dict[str, Any]]:

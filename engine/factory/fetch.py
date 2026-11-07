@@ -18,11 +18,15 @@ from typing import Any
 
 from . import events as E
 from .paths import ENGINE, LIBRARY, PROJECTS
-from .util import rel, slug, secret
+from .util import LONG_VIDEO_S, rel, slug, secret
 
 YTDLP = ENGINE / ".venv" / "bin" / "yt-dlp"
 DENO_DIR = ENGINE / "tools" / "bin"
 FORMAT = "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
+# длинное горизонтальное (вкладка YouTube): нужны приёмы монтажа, а не качество — ≤ 720p
+FORMAT_LONG = "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b[height<=720]/b"
+SUB_LANGS = "ru,ru-orig,en,en-orig"  # свои или автосубтитры YouTube вместо GigaAM: бесплатно и без памяти Mac
+SHELVES = ("youtube",)  # полки Студии (не стили): куда складываются рефы
 APIFY_ACTOR = "seemuapps~instagram-video-downloader"
 APIFY_COST_USD = 0.005  # ориентир за один ролик по карточке актора
 
@@ -56,9 +60,16 @@ class YtDlp:
         return json.loads(self._run(["--dump-json", "--no-download"], url).stdout.splitlines()[0])
 
     def download(self, url: str, info: dict[str, Any], folder: Path) -> None:
-        self._run(["-f", FORMAT, "--merge-output-format", "mp4", "-o", str(folder / "video.%(ext)s"),
+        long = (info.get("duration") or 0) > LONG_VIDEO_S
+        self._run(["-f", FORMAT_LONG if long else FORMAT, "--merge-output-format", "mp4", "-o", str(folder / "video.%(ext)s"),
                    "-o", f"infojson:{folder / 'info'}", "-o", f"thumbnail:{folder / 'thumb'}",
                    "--write-info-json", "--write-thumbnail", "--convert-thumbnails", "jpg"], url)
+        if long and re.search(r"youtu\.?be", url):
+            try:  # отдельным вызовом: YouTube часто отвечает 429 на субтитры — видео от этого не должно пропасть
+                self._run(["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", SUB_LANGS,
+                           "--sub-format", "vtt", "-o", f"subtitle:{folder / 'subs'}"], url)
+            except FetchError:
+                pass
 
 
 class ApifyInstagram:
@@ -120,11 +131,26 @@ def target_dir(info: dict[str, Any], as_: str, project: str | None) -> tuple[Pat
     return LIBRARY / "refs" / platform / author / leaf, platform, author
 
 
-def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str | None = None,
+def _link(subject: str, want: list[str]) -> str:
+    """Уже скачанный реф привязать к новому стилю или полке: новая запись reference.added поверх прежней (База не
+    переписывается). Иначе ролик, добавленный раньше в стиль, молча не попал бы на полку YouTube (code-review 7.11)."""
+    old = next((e for e in reversed(E.find("reference.added", subject))), None)
+    missing = [r for r in want if r not in (old or {}).get("refs", [])]
+    if not old or not missing:
+        return ""
+    E.emit("reference.added", subject, old["data"], actor="script:factory fetch", refs=[*old.get("refs", []), *missing],
+           source=old.get("source"), supersedes=old["id"])
+    return f"; добавлен в {', '.join(missing)}"
+
+
+def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str | None = None, shelf: str | None = None,
           cookies_from: str | None = None, dry_run: bool = False, approve_spend: bool = False) -> dict[str, Any]:
+    if shelf and shelf not in SHELVES:
+        raise FetchError(f"нет полки {shelf}; есть: {', '.join(SHELVES)}")
+    want = [*([style] if style else []), *([f"shelf:{shelf}"] if shelf else [])]
     if (seen := E.media_subject({"url": url})) and not dry_run:  # до платного вызова: по ссылке уже есть
-        return {"url": url, "skipped": f"уже есть: {seen}", "platform": seen.split(":")[1], "author": seen.split(":")[2],
-                "folder": "", "subject": seen}
+        return {"url": url, "skipped": f"уже есть: {seen}{_link(seen, want)}", "platform": seen.split(":")[1],
+                "author": seen.split(":")[2], "folder": "", "subject": seen}
     prov = provider(url, cookies_from, approve_spend)
     info = prov.probe(url, dry_run)
     folder, platform, author = target_dir(info, as_, project)
@@ -135,7 +161,7 @@ def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str 
                               "duration": info.get("duration"), "folder": rel(folder), "subject": subject}
     seen = E.media_subject({"path": rel(video), "url": url, "video_id": vid})
     if seen or video.exists():
-        return {**result, "skipped": f"уже есть: {seen or folder}"}
+        return {**result, "skipped": f"уже есть: {seen or folder}{_link(seen or subject, want)}"}
     if dry_run:
         return {**result, "dry_run": True}
     folder.mkdir(parents=True, exist_ok=True)
@@ -146,7 +172,7 @@ def fetch(url: str, *, as_: str = "ref", style: str | None = None, project: str 
             "info": rel(folder / "info.info.json")}
     if as_ == "ref":
         e = E.emit("reference.added", subject, {**data, "platform": platform, "author": author},
-                   actor="script:factory fetch", refs=[style] if style else None, source=url)
+                   actor="script:factory fetch", refs=want or None, source=url)
     else:
         e = E.emit("source.added", subject, {**data, "project": f"project:{project}"}, actor="script:factory fetch", source=url)
     return {**result, "event": e["id"], "path": data["path"]}

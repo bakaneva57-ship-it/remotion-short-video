@@ -1,7 +1,7 @@
 """Мудборд ролика-референса: склейки, кадр каждого плана, ритм, палитра, громкость, доля кадров с лицом.
 
 Запуск (нужны numpy, Pillow, opencv из venv движка):
-  engine/remotion/.venv/bin/python tools/moodboard.py <видео> <папка_мудборда> [--mode events|scene] [--cols 6]
+  engine/remotion/.venv/bin/python tools/moodboard.py <видео> <папка_мудборда> [--mode events|scene] [--cols 6] [--fps 15] [--max-frames N]
   обычно папка: projects/<проект>/moodboard/<имя_рефа>/
 Результат в папке:
   sheet.jpg        лист кадров (по кадру из середины каждого плана, подпись: номер и время)
@@ -11,6 +11,9 @@
   frames/          кадры планов (в git не идут)
 Планы режутся по событиям: --mode events (по умолчанию) ловит склейки, джамп-каты и появление вставок;
 --mode scene только смены сцены фильтром ffmpeg (порог --scene: меньше = больше склеек).
+Длинное видео (> LONG_S, вкладка YouTube, architecture/youtube-tab-v0.1.md) режим выбирает сам: события 8 к/с и не больше
+48 кадров на лист и в Базу (равномерно по планам; склейки считаются все; доля лица и палитра — по этим планам).
+--fps/--max-frames задают это вручную.
 Точность events (--sens 3) проверена 2026-11-03 на «Делегируй» против его плана: найдено 76% появлений/уходов
 окон-вставок (±0,3 с), 72% найденного совпадает с окнами; остальное в основном смены плашек и джамп-каты.
 """
@@ -48,8 +51,11 @@ def visual_events(video: Path, sens: float = 3.0, fps: int = 15, min_gap: float 
     w, h = 72, 128
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps={fps},scale={w}:{h},format=gray",
                           "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.float32)
-    diff = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, w)
+    diff = np.empty(max(len(frames) - 1, 0), np.float32)  # по кускам: 30 мин целиком во float32 — ≈ 1 ГБ на 8 ГБ Mac
+    for i in range(0, len(diff), 2000):
+        part = frames[i:i + 2001].astype(np.int16)
+        diff[i:i + len(part) - 1] = np.abs(np.diff(part, axis=0)).mean(axis=(1, 2))
     med = float(np.median(diff))
     mad = float(np.median(np.abs(diff - med))) or 1.0
     peaks, last = [], -1.0
@@ -85,6 +91,7 @@ def palette(images: list[Path], k: int = 5) -> list[str]:
     return ["#%02x%02x%02x" % tuple(int(c) for c in centers[i]) for i in order]
 
 
+LONG_S = 180  # = engine/factory/util.py LONG_VIDEO_S (скрипт запускается отдельно, без пакета factory)
 YUNET = Path(__file__).resolve().parent.parent / "engine/remotion/models/yunet.onnx"  # тот же детектор, что в detect_faces.py
 
 
@@ -124,23 +131,33 @@ def main() -> None:
     ap.add_argument("--scene", type=float, default=0.3)
     ap.add_argument("--sens", type=float, default=3.0, help="чувствительность events: 3 мелкие вставки, 6 только крупные события")
     ap.add_argument("--cols", type=int, default=6)
+    ap.add_argument("--fps", type=int, help="кадров в секунду для поиска событий (по умолчанию 15, длинное видео — 8)")
+    ap.add_argument("--max-frames", type=int, help="не больше N кадров планов на лист и в Базу (0 — все; длинное видео — 48)")
     a = ap.parse_args()
     video, out = Path(a.video).expanduser(), Path(a.out).expanduser()
     (out / "frames").mkdir(parents=True, exist_ok=True)
 
     info = probe(video)
-    found = scene_cuts(video, a.scene) if a.mode == "scene" else visual_events(video, a.sens)
+    long = info["duration"] > LONG_S
+    a.fps = a.fps or (8 if long else 15)
+    a.max_frames = (48 if long else 0) if a.max_frames is None else a.max_frames
+    found = scene_cuts(video, a.scene) if a.mode == "scene" else visual_events(video, a.sens, a.fps)
     bounds = [0.0] + [t for t in found if 0.05 < t < info["duration"] - 0.05] + [info["duration"]]
     shots = [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)]
+    picked = range(len(shots))
+    if 0 < a.max_frames < len(shots):
+        picked = sorted({round(x) for x in np.linspace(0, len(shots) - 1, a.max_frames)})
     frames = []
-    for n, (s, e) in enumerate(shots, 1):
-        p = out / "frames" / f"shot{n:03d}.jpg"
+    for i in picked:
+        s, e = shots[i]
+        p = out / "frames" / f"shot{i + 1:03d}.jpg"
         grab(video, (s + e) / 2, p)
-        frames.append((p, s, n))
+        frames.append((p, s, i + 1))
     detector = cv2.FaceDetectorYN.create(str(YUNET), "", (360, 640), 0.6, 0.3, 5000)
     faces = [has_face(p, detector) for p, _, _ in frames]
     lens = [round(e - s, 2) for s, e in shots]
-    face_time = sum(l for l, f in zip(lens, faces) if f)
+    seen = [lens[i] for i in picked]  # доля лица — по планам с кадром (при --max-frames это выборка)
+    face_time = sum(l for l, f in zip(seen, faces) if f) / (sum(seen) or 1) * info["duration"]
     colors = palette([p for p, _, _ in frames])
 
     contact_sheet(frames, a.cols, out / "sheet.jpg")
@@ -156,6 +173,7 @@ def main() -> None:
         "shortest": min(lens), "longest": max(lens),
         "palette": colors, "loudness_lufs": loudness(video),
         "face_share": round(face_time / info["duration"], 2), "mode": a.mode, "scene_threshold": a.scene,
+        "frames_on_sheet": len(frames), "events_fps": a.fps,
     }
     (out / "moodboard.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     md = out / "MOODBOARD.md"

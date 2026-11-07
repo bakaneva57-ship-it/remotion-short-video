@@ -29,6 +29,7 @@ CREATE TABLE rules (id TEXT PRIMARY KEY, text TEXT, scope TEXT, check_spec TEXT,
 CREATE TABLE errors (id TEXT PRIMARY KEY, symptom TEXT, cause TEXT, fix TEXT, time TEXT);
 CREATE TABLE feedback (event TEXT PRIMARY KEY, subject TEXT, kind TEXT, quote TEXT, time TEXT);
 CREATE TABLE style_refs (style TEXT, ref TEXT, PRIMARY KEY (style, ref));
+CREATE TABLE shelf_refs (shelf TEXT, ref TEXT, PRIMARY KEY (shelf, ref));
 CREATE TABLE shots (id TEXT PRIMARY KEY, ref TEXT, n INTEGER, t_from REAL, t_to REAL, keyframe TEXT, motion TEXT);
 CREATE TABLE edits (event TEXT PRIMARY KEY, element TEXT, element_type TEXT, prop TEXT, before TEXT, after TEXT, style TEXT, platform TEXT, t REAL, time TEXT);
 """
@@ -70,6 +71,8 @@ def _apply(c: sqlite3.Connection, ev: dict[str, Any]) -> None:
         for r in ev.get("refs", []):
             if r.startswith("style:"):
                 c.execute("INSERT OR IGNORE INTO style_refs VALUES (?,?)", (r, s))
+            elif r.startswith("shelf:"):  # полка Студии (вкладка YouTube), не стиль
+                c.execute("INSERT OR IGNORE INTO shelf_refs VALUES (?,?)", (r, s))
     elif t == "shot.detected":
         ref, _, n = s.removeprefix("shot:").rpartition("#")
         c.execute("INSERT OR REPLACE INTO shots VALUES (?,?,?,?,?,?,?)",

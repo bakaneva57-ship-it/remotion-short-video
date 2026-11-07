@@ -85,7 +85,7 @@ STEPS: dict[str, Step] = {
     "inbox-sync": Step("приём", "scripts/sync_transcribe.sh", "клипы из iCloud «входящие» → inbox + расшифровка", "zsh"),
     "album": Step("приём", "scripts/icloud_shared_album.py", "общий альбом iCloud по ссылке"),
     # команды завода в очереди (кнопки Студии): у fetch свой шлагбаум трат — Instagram только с --approve-spend
-    "fetch": Step("приём", "/tools/factory", "скачать по ссылке в library/refs + реф в Базу: <ссылка> [--style style:…] [--approve-spend]",
+    "fetch": Step("приём", "/tools/factory", "скачать по ссылке в library/refs + реф в Базу: <ссылка> [--style style:…] [--shelf youtube] [--approve-spend]",
                   "zsh", pre=("fetch",)),
     "analyze-ref": Step("приём", "/tools/factory", "разбор рефа (мудборд, планы, камера, речь) → Базу: <ref:…> [--lang ru] [--force]",
                         "zsh", pre=("analyze", "ref")),

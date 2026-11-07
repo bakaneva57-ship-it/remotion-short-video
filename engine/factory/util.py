@@ -15,6 +15,9 @@ TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэю�
 
 
 VIDEO_EXT = {".mov", ".mp4", ".m4v"}
+# Длинное видео (вкладка YouTube, architecture/youtube-tab-v0.1.md): ≤ 720p, субтитры площадки вместо GigaAM, читалка 1 к/с.
+# Тот же порог у tools/moodboard.py (LONG_S): он сам выбирает режим по длительности.
+LONG_VIDEO_S = 180
 SF_DATALESS = 0x40000000
 
 

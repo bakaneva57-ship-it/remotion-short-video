@@ -19,7 +19,7 @@ from typing import Any
 
 from . import events as E
 from .paths import ENGINE, FACTORY, PROJECTS, PYTHON
-from .util import copy_image, rel, slug
+from .util import LONG_VIDEO_S, copy_image, rel, slug
 
 SCRIPTS = ENGINE / "scripts"
 # make(type, subject, data, key, refs=None) → событие; команды и импорт передают свой (время, автор, постоянный id)
@@ -137,6 +137,8 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
     make = _maker("script:factory analyze ref")
     evs: list[dict] = []
 
+    from .reading import duration_of
+    long = duration_of(video) > LONG_VIDEO_S  # по файлу, как мудборд и читалка (они выбирают режим сами); здесь — расшифровка
     _py([str(FACTORY / "tools" / "moodboard.py"), str(video), str(out)], cwd=FACTORY)
     mb = json.loads((out / "moodboard.json").read_text())
     (out / "cuts.txt").write_text("".join(f"{c}\n" for c in mb["cuts"]))
@@ -153,11 +155,17 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
     written, _ = E.append_many([*evs, *retracts])  # готовое — сразу в Базу
 
     lang = lang or _info_lang(ref_ev)
-    transcript = None
-    if lang == "ru":  # GigaAM знает только русский; её сбой не теряет мудборд и камеру
+    transcript, tdata = None, {}
+    # свои/авто субтитры YouTube: русские раньше английских, оригинальные раньше переведённых
+    subs = sorted(video.parent.glob("subs.*.vtt"), key=lambda f: (not f.name.split(".")[1].startswith("ru"), "-orig" not in f.name))
+    if long and subs:  # длинное: GigaAM на 8 ГБ не тянет, субтитры площадки бесплатны
+        transcript = rel(subs[0])
+        tdata = {"source": "youtube-subs", "lang": subs[0].name.split(".")[1].removesuffix("-orig")}
+    elif lang == "ru" and not long:  # GigaAM знает только русский; её сбой не теряет мудборд и камеру
         _py([str(SCRIPTS / "gigaam_transcribe.py"), str(video), str(out / "words.json")])
-        transcript = rel(out / "words.json")
-        tev = make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, "lang": "ru"}, "transcript")
+        transcript, tdata = rel(out / "words.json"), {"lang": "ru"}
+    if transcript:
+        tev = make("analysis.done", ref, {"kind": "transcript", "data_path": transcript, **tdata}, "transcript")
         if force:
             _replace_previous(ref, [tev], make)
         tw, _ = E.append_many([tev])
@@ -168,7 +176,8 @@ def analyze_ref(ref: str, *, lang: str | None = None, force: bool = False) -> di
         reading_numbers = {"ошибка": str(e)}
     return {"ref": ref, "folder": rel(out), "shots": mb["shots"], "avg_shot": mb.get("avg_shot"), "reading": reading_numbers,
             "camera": dict(Counter(c["class"] for c in camera)),
-            "transcript": transcript or f"нет (язык: {lang or 'не известен'}; GigaAM — только русский)",
+            "transcript": transcript or ("нет (длинное видео без субтитров YouTube)" if long else
+                                         f"нет (язык: {lang or 'не известен'}; GigaAM — только русский)"),
             "events": [e["id"] for e in written]}
 
 

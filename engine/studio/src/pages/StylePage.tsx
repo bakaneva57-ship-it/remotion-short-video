@@ -8,13 +8,11 @@ import { ReadingLanes, readingSummary } from "../ui/Reading";
 import { FontPicker } from "../ui/FontPicker";
 import { WorkBar } from "../ui/WorkBar";
 import { Problem, useLoad } from "../ui/useLoad";
+import { CAMERA } from "../ui/format";
+import { DownloadList } from "../ui/Downloads";
 import { engineLink } from "./Studio";
 
 const STATUS: Record<string, string> = { proven: "проверен", trial: "проба", untested: "не проверен", rejected: "отклонён" };
-const CAMERA: Record<string, string> = {
-  static: "статично", short: "короткий план", zoom_in: "наезд", zoom_out: "отъезд", pan_up: "панорама вверх",
-  pan_down: "панорама вниз", pan_left: "панорама влево", pan_right: "панорама вправо", unknown: "не определено",
-};
 const TABS = [
   { id: "overview", label: "Обзор" }, { id: "refs", label: "Рефы" }, { id: "patterns", label: "Паттерны" },
   { id: "rules", label: "Правила" }, { id: "videos", label: "Мои ролики" },
@@ -31,25 +29,7 @@ function Downloads({ style, tick, retry }: { style: string; tick: number; retry:
     const t = setInterval(reload, 5000);
     return () => clearInterval(t);
   }, [busy, reload]);
-  if (!data || data.length === 0) return null;
-  return (
-    <div className="downloads">
-      <div className="title-row"><span className="small muted">Загрузки</span><Help k="style.downloads" /></div>
-      <ul>
-        {data.map((d) => (
-          <li key={d.url} className={`dl ${d.state === "ошибка" ? "fail" : d.state === "готово" ? "ok" : "busy"}`}>
-            <span className="frame mini">{d.keyframe && <img src={img(d.keyframe)} alt="" />}</span>
-            <span className="dl-body">
-              <a href={d.url} target="_blank" rel="noreferrer" className="small clip">{d.url.replace(/^https?:\/\/(www\.)?/, "")}</a>
-              <span className="small">{d.state}{d.state === "готово" && d.shots ? `: ${d.shots} склеек — во вкладке «Рефы»` : ""}</span>
-              {d.error && <span className="small muted clip" title={d.error}>{d.error.replace("не скачалось: ", "")}</span>}
-            </span>
-            {d.state === "ошибка" && <button className="small-btn" onClick={() => retry(d.url)}>Повторить</button>}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <DownloadList items={data ?? []} retry={retry} done="во вкладке «Рефы»" />;
 }
 
 function AddRefs({ style, onDone }: { style: string; onDone: () => void }) {

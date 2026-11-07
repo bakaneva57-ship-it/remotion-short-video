@@ -26,16 +26,22 @@ for i in range(len(bounds) - 1):
     if b - a < 0.6:
         result.append({"shot": i, "start": round(bounds[i], 2), "dur": round(bounds[i + 1] - bounds[i], 2), "class": "short"})
         continue
-    frames = []
+    # Сравниваются только первый и последний кадр плана, поэтому читаем только их (раньше — все 6 к/с: 10 мин видео ≈ 6 мин счёта).
+    stamps = []
     t = a
     while t < b:
+        stamps.append(t)
+        t += STEP
+    def grab(t):
         cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
         ok, f = cap.read()
-        if not ok:
+        return cv2.cvtColor(cv2.resize(f, (320, 180)), cv2.COLOR_BGR2GRAY) if ok else None
+
+    frames = [g for g in [grab(stamps[0])] if g is not None] if stamps else []
+    for t in reversed(stamps[1:]):  # последний кадр, который читается (как раньше: чтение шло до первого сбоя)
+        if frames and (g := grab(t)) is not None:
+            frames.append(g)
             break
-        g = cv2.cvtColor(cv2.resize(f, (320, 180)), cv2.COLOR_BGR2GRAY)
-        frames.append(g)
-        t += STEP
     # Сравниваем начало и конец плана напрямую (ORB + RANSAC): накопление по кадрам на длинных планах копит ошибку.
     orb = cv2.ORB_create(800)
     bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
@@ -56,7 +62,7 @@ for i in range(len(bounds) - 1):
         return math.hypot(mat[0, 0], mat[1, 0]), mat[0, 2] / 320, mat[1, 2] / 180, int(inl.sum())
 
     est = estimate(frames[0], frames[-1]) if len(frames) >= 2 else None
-    dur = len(frames) * STEP
+    dur = len(stamps) * STEP
     if est is None:
         result.append({"shot": i, "start": round(bounds[i], 2), "dur": round(bounds[i + 1] - bounds[i], 2), "class": "unknown"})
         continue

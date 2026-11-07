@@ -16,12 +16,14 @@ import Queue from "./pages/Queue";
 import Inbox from "./pages/Inbox";
 import Media from "./pages/Media";
 import Later from "./pages/Later";
+import YouTube from "./pages/YouTube";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Стол", help: "nav.desk" },
   { to: "/videos", label: "Ролики", help: "nav.videos" },
   { to: "/inbox", label: "Входящие", help: "nav.inbox" },
   { to: "/studio", label: "Студия", help: "nav.studio" },
+  { to: "/youtube", label: "YouTube", help: "nav.youtube" },
   { to: "/media", label: "Медиатека", help: "nav.media" },
   { to: "/base", label: "База", help: "nav.base" },
 ];
@@ -98,6 +100,7 @@ export default function App() {
           <Route path="/queue" element={<Queue />} />
           <Route path="/inbox" element={<Inbox />} />
           <Route path="/media" element={<Media />} />
+          <Route path="/youtube" element={<YouTube />} />
           {LATER.map((d) => <Route key={d.to} path={d.to} element={<Later door={d.label} />} />)}
         </Routes>
         </PageGuard>

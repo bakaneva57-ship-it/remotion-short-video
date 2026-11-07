@@ -61,6 +61,14 @@ export type FontPick = { name: string; family: string; url: string | null; sourc
 export type Judges = { version: string; checker: number | null; taste: number | null; total: number | null; verdict: string; rounds: number; notes: string };
 export type Question = { id: string; text: string; time: string; answer: string | null; at?: number | null; to?: number | null;
   kind?: string; options?: InsertOption[]; pick?: number | null };
+export type YtItem = {
+  ref: string; url: string; author: string; title: string | null; duration: number | null; added: string; thumb: string | null;
+  analyzed: boolean; shots: number | null; avg_shot: number | null; median_shot: number | null; face_share: number | null;
+  camera: Record<string, number>; reading: ReadingNumbers | null; cuts: number[];
+  frames: Frame[];
+  subtitles: boolean;
+};
+export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
@@ -122,6 +130,9 @@ export const api = {
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
     post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
+  youtube: () => req<YtShelf>("/api/youtube"),
+  addYoutube: (urls: string[]) => post<{ tasks: string[]; count: number }>("/api/youtube/refs", { urls }),
+  youtubePatterns: (text = "") => post<{ work: Ev }>("/api/youtube/patterns", { text }),
   renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
   video: (id: string) => req<VideoFull>(`/api/videos/${encodeURIComponent(id)}`),
   timeline: (id: string) => req<Timeline>(`/api/videos/${encodeURIComponent(id)}/timeline`),

@@ -16,9 +16,12 @@ from typing import Any
 import numpy as np
 from scipy.signal import find_peaks
 
+from .util import LONG_VIDEO_S
+
 FPS = 4               # кадров в секунду для чтения: печать по словам видна (≈0,5 с чтения на кадр)
 FPS_LONG = 2          # для роликов длиннее LONG_S — вдвое быстрее, плашки всё равно видны
 LONG_S = 90
+FPS_YT = 1            # длинное видео (длиннее util.LONG_VIDEO_S, вкладка YouTube): 30 мин = 1 800 кадров, JPG вместо PNG (диск)
 WATERMARK = 0.35      # строка (с поправкой на ошибки распознавания) в ≥35 % кадров — значок/ник, не подпись
 CAPTION_H = 0.028     # высота строки ≥ 2,8 % кадра — подпись (у рефов 4–6 %); пункты в окнах-интерфейсах 1–2,5 % (5.11: 2,2 % путало их)
 GAP = 2               # сколько кадров строка может «пропасть» (ошибка распознавания) и остаться той же
@@ -37,17 +40,17 @@ def duration_of(video: Path) -> float:
         raise ReadError(f"ffprobe не прочитал {video.name}") from e
 
 
-def frames(video: Path, out: Path, fps: int) -> list[Path]:
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", f"fps={fps},scale=720:-2", str(out / "%05d.png")],
-                       capture_output=True, text=True)
+def frames(video: Path, out: Path, fps: int, ext: str = "png") -> list[Path]:
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", f"fps={fps},scale=720:-2",
+                        *(["-q:v", "3"] if ext == "jpg" else []), str(out / f"%05d.{ext}")], capture_output=True, text=True)
     if r.returncode:
         raise ReadError(f"ffmpeg: {r.stderr[-300:]}")
-    return sorted(out.glob("*.png"))
+    return sorted(out.glob(f"*.{ext}"))
 
 
-def vision(frames_dir: Path) -> list[dict[str, Any]]:
+def vision(frames_dir: Path, n: int = 0) -> list[dict[str, Any]]:
     r = subprocess.run(["osascript", "-l", "JavaScript", str(Path(__file__).with_name("vision.js")), str(frames_dir)],
-                       capture_output=True, text=True, timeout=1800)
+                       capture_output=True, text=True, timeout=max(1800, n * 2))
     if r.returncode:
         raise ReadError(f"Apple Vision: {r.stderr[-300:]}")
     return json.loads(r.stdout)
@@ -112,10 +115,12 @@ def _track(rows: list[dict[str, Any]], key: str, same) -> list[dict[str, Any]]:
 
 
 def read(video: Path, cuts: list[float] | None = None) -> dict[str, Any]:
-    fps = FPS if duration_of(video) <= LONG_S else FPS_LONG
+    dur = duration_of(video)
+    fps = FPS if dur <= LONG_S else FPS_LONG if dur <= LONG_VIDEO_S else FPS_YT
     tmp = Path(tempfile.mkdtemp(prefix="reading-"))
     try:
-        rows = vision(tmp) if frames(video, tmp, fps) else []
+        shots = frames(video, tmp, fps, "png" if dur <= LONG_VIDEO_S else "jpg")
+        rows = vision(tmp, len(shots)) if shots else []
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if not rows:

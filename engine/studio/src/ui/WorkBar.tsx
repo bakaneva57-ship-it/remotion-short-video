@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api, type WorkState } from "../api";
 import { Help } from "./marks";
+import { hm } from "./format";
 
-const hm = (iso: string) => new Date(iso).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 const minutesTo = (iso: string) => Math.round((new Date(iso).getTime() - Date.now()) / 60000);
 
 // bump — счётчик: карточка увеличивает его после новой правки/ответа, полоска перечитывает статус

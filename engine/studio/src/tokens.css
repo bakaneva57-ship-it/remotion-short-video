@@ -421,3 +421,26 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .batch-files { border-collapse: collapse; width: 100%; }
 .batch-files td { padding: 2px 8px 2px 0; vertical-align: top; }
 .batch-files td:first-child { white-space: nowrap; }
+
+/* Вкладка YouTube: полка длинных роликов, штрихкод монтажа (architecture/youtube-tab-v0.1.md) */
+.yt-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s3); margin-bottom: var(--s3); }
+.yt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.yt-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s3); padding: var(--s3); }
+.yt-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--film); border-radius: 2px;
+  overflow: hidden; color: var(--film-text); }
+.yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.yt-len { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; background: var(--film); color: var(--film-text);
+  font-size: var(--t-small); font-variant-numeric: tabular-nums; border-radius: 2px; }
+.yt-body { display: grid; gap: var(--s1); align-content: start; min-width: 0; }
+.yt-title { font-size: var(--t-h2); font-weight: 600; color: var(--ink); text-decoration: none; }
+.yt-title:hover { text-decoration: underline; }
+.yt-barcode { width: 100%; height: 24px; display: block; background: var(--film); border-radius: 2px; }
+.yt-barcode line { stroke: var(--film-text); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.yt-more { justify-self: start; }
+.yt-frames { grid-column: 1 / -1; list-style: none; margin: 0; padding: var(--s1); display: grid; gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); background: var(--film); border-radius: 2px; }
+.yt-frames li { position: relative; }
+.yt-frames img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.yt-frames .no { position: absolute; left: 4px; bottom: 3px; color: var(--film-text); font-size: 11px;
+  font-variant-numeric: tabular-nums; text-shadow: 0 0 3px #000; }
+@media (max-width: 900px) { .yt-top, .yt-card { grid-template-columns: 1fr; } }
