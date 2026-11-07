@@ -222,6 +222,18 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("insert_freeze", "Вставка не стоит стоп-кадром дольше 2 с (фото — с движением)", 6, ifrz, f"неподвижных вставок: {len(ifrz)}")
         add("privacy", "Во вставках нет чужих данных (почта, @ники, имя и фамилия)", 10, [p["at"] for p in private],
             "; ".join(f"{p['at']} с {p['what']} «{p['text']}»" for p in private[:6]) or "не найдено")
+        # правила 7.11 (её правки → проверки): вставки на весь экран, образ а не слово/цифра, музыка тихо или нет
+        ins = [i for i in plan.get("inserts", []) if i.get("kind") in INSERT_KINDS_WITH_PICTURE]
+        if len(ins) >= 4:
+            nfull = sum(1 for i in ins if i["kind"] == "full")
+            add("full_share", "Вставки периодически на весь экран (≥ 1 из 4, правило 7.11)", 6,
+                [] if nfull >= max(1, len(ins) // 4) else [0.0], f"на весь экран {nfull} из {len(ins)}")
+        wordy = [i.get("from", i.get("cut_t", 0.0)) for i in plan.get("inserts", [])
+                 if i.get("kind") in ("word", "number", "text") or (i.get("text") and not (i.get("file") or i.get("src")))]
+        add("insert_is_image", "Вставка — образ, не слово и не цифра (правило 7.11)", 6, wordy, f"слов/цифр вместо образа: {len(wordy)}")
+        mdb = plan.get("music_db")
+        add("music_quiet", "Музыки нет или она очень тихая, ≤ −28 дБ (правило 7.11)", 4,
+            [0.0] if mdb is not None and mdb > -28 else [], f"музыка: {mdb if mdb is not None else 'нет'}")
     small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
     add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
     pauses = _pauses(video)
@@ -248,7 +260,9 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("account", f"Ника {account} нет нигде (правило 6.11)", 4, seen, f"ник в кадре: {len(seen)}")
 
     match: dict[str, Any] = {}
-    if style_numbers:
+    # 7.11: сверка со стилем — только если формат ролика совпадает с форматом стиля («отходить не от стиля, а от формата»)
+    fmt_ok = not plan or not plan.get("format") or not (style_layers or {}).get("format") or plan["format"] == style_layers["format"]
+    if style_numbers and fmt_ok:
         mine = rd["numbers"]
         def near(key: str, tol: float, rel: bool = False) -> tuple[bool, str]:
             a, b = mine.get(key), style_numbers.get(key)
