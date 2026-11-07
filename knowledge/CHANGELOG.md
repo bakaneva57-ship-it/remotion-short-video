@@ -24,7 +24,7 @@
 - **Почему:** «почему она отлетела вместе с перезагрузкой компьютера?» → «давай добавим в автозапуск мак… делаем». Mac 7.11 в 11:37
   перезагрузился сам: паника ядра `watchdog timeout` (система зависла 94 с) — 8 ГБ памяти, мало свопа, одновременно 5 агентов
   транша 2 (10 `chrome-headless-shell`, 10 `node`), Яндекс ≈ 4 ГБ, Antigravity ≈ 4 ГБ (`pitfalls.md`).
-- **Затронуто:** `~/Library/LaunchAgents/com.dasha.factory-studio.plist`, `knowledge/pitfalls.md`, `knowledge/PRODUCT.md` §7.
+- **Затронуто:** `~/Library/LaunchAgents/com.dasha.factory-studio.plist` (копия в git: `tools/launchd-factory-studio.plist`; восстановить — `cp` обратно и `launchctl bootstrap gui/$(id -u) <plist>`), `knowledge/pitfalls.md`, `knowledge/PRODUCT.md` §7.
 - **Проверено:** `plutil -lint` OK; Студия отвечает 200; процесс убит вручную → поднялся сам через 12 с; обработчик очереди —
   дочерний процесс Студии (замок `.cache/worker.lock`).
 - **Откат:** удалить plist (см. выше); код не менялся.
