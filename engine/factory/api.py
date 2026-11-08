@@ -189,7 +189,8 @@ def ready_videos() -> list[dict[str, Any]]:
         vid = f"video:{passport.parents[2].name}/{passport.parent.name}"
         versions = [e["data"] for e in E.find("video.version_rendered", vid)]
         want = re.search(r"(черновик\s*\d+)", m.group(1))
-        pick = next((v for v in versions if want and v["version"] == want.group(1)), versions[-1] if versions else None)
+        finals = [v for v in versions if v.get("kind") == "final" and Path(v["path"]).expanduser().is_file()]
+        pick = finals[-1] if finals else next((v for v in versions if want and v["version"] == want.group(1)), versions[-1] if versions else None)
         if not pick:
             continue
         path = Path(pick["path"]).expanduser()
