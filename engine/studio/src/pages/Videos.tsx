@@ -7,6 +7,7 @@ const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", {
 
 export default function Videos() {
   const { data, error } = useLoad(api.videos);
+  const ready = useLoad(api.ready);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const withVideos = data.filter((p) => p.videos.length > 0);
@@ -17,6 +18,20 @@ export default function Videos() {
         <h1>Ролики</h1>
         <p>{withVideos.reduce((n, p) => n + p.videos.length, 0)} роликов в {withVideos.length} проектах. Ролик открывается в своём проекте.</p>
       </header>
+      {ready.data && ready.data.length > 0 && (
+        <section className="card section-tight">
+          <div className="card-head"><h2>Готово к выкладке</h2><span className="small muted">одобрены тобой; файл как есть, без пережатия</span></div>
+          <table className="grid-table"><tbody>
+            {ready.data.map((r) => (
+              <tr key={r.id}>
+                <td><strong>{r.title}</strong></td><td className="small">{r.version}</td>
+                <td className="small muted">{r.size_mb} МБ{r.size_mb < 12 ? " — похоже на черновик-превью" : ""}</td>
+                <td><a className="btn" href={r.url} download>Скачать</a></td>
+              </tr>
+            ))}
+          </tbody></table>
+        </section>
+      )}
       {withVideos.map((p) => (
         <section className="card section-tight" key={p.id}>
           <div className="card-head">

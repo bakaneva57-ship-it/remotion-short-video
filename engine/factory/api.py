@@ -174,6 +174,41 @@ def desk() -> dict[str, Any]:
     }
 
 
+@app.get("/api/ready")
+def ready_videos() -> list[dict[str, Any]]:
+    """«Готово к выкладке» (решение 7.11 вечер: скачивать ролики из Студии, а не искать по папкам): ролики, у которых в PASSPORT.md
+    статус «одобрен»; файл — версия, названная в статусе («черновик N»), иначе последняя. Ссылка — /api/download (файл как есть)."""
+    import re
+    from .paths import PROJECTS
+    _fresh()
+    out = []
+    for passport in sorted(PROJECTS.glob("*/videos/*/PASSPORT.md")):
+        m = re.search(r"\|\s*Статус\s*\|([^|]*)\|", passport.read_text())
+        if not m or "одобрен" not in m.group(1).lower() or "не одобрен" in m.group(1).lower():
+            continue
+        vid = f"video:{passport.parents[2].name}/{passport.parent.name}"
+        versions = [e["data"] for e in E.find("video.version_rendered", vid)]
+        want = re.search(r"(черновик\s*\d+)", m.group(1))
+        pick = next((v for v in versions if want and v["version"] == want.group(1)), versions[-1] if versions else None)
+        if not pick:
+            continue
+        path = Path(pick["path"]).expanduser()
+        if not (path.is_file() and path.is_relative_to(RENDERS)):
+            continue
+        out.append({"id": vid, "title": passport.parent.name, "version": pick["version"], "status": m.group(1).strip().replace("*", ""),
+                    "size_mb": round(path.stat().st_size / 1e6, 1), "url": f"/api/download/{path.relative_to(RENDERS)}"})
+    return out
+
+
+@app.get("/api/download/{path:path}")
+def download(path: str) -> FileResponse:
+    """Файл из папки «Ролики» с заголовком «скачать» (исходное качество, без пережатия)."""
+    target = (RENDERS / path).resolve()
+    if not target.is_relative_to(RENDERS.resolve()) or not target.is_file() or target.suffix.lower() not in VIDEO_EXT:
+        raise HTTPException(404)
+    return FileResponse(target, filename=target.name)
+
+
 @app.get("/api/videos")
 def videos() -> list[dict[str, Any]]:
     """Ролики по проектам (проекты без роликов — в конце, одной группой)."""

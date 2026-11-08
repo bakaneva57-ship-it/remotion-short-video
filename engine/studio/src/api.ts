@@ -125,6 +125,7 @@ export const api = {
   footage: (folder: string, project: string) => post<Queued>("/api/footage", { folder, project }),
   media: () => req<Media>("/api/media"),
   desk: () => req<Desk>("/api/desk"),
+  ready: () => req<{ id: string; title: string; version: string; status: string; size_mb: number; url: string }[]>("/api/ready"),
   videos: () => req<ProjectVideos[]>("/api/videos"),
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
