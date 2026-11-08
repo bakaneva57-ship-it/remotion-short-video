@@ -2,6 +2,8 @@ import { Composition, Folder, staticFile } from "remotion";
 import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import { OpusLifehack, OPUS_FRAMES } from "./tenfold/OpusLifehack";
 import { Blog15k, BLOG_FRAMES } from "./tenfold/Blog15k";
+import { RusuTalk, rusuFrames, type RusuPlan } from "./rusu/RusuTalk";
+import rusuOpus from "./rusu/rusu-opus.json";
 import { TENFOLD_BATCH } from "./tenfold/registry";
 import { TenfoldTalk, tenfoldFrames } from "./tenfold/TenfoldTalk";
 import {
@@ -247,6 +249,9 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ src: staticFile("crypto1.mp4") }}
         />
         <Composition id="Crypto-Hook" component={HookReel} width={720} height={1280} fps={HOOK_FPS} durationInFrames={HOOK_FRAMES} />
+      </Folder>
+      <Folder name="Rusu">
+        <Composition id="Rusu-Opus" component={RusuTalk} width={1080} height={1920} fps={30} durationInFrames={rusuFrames(rusuOpus as unknown as RusuPlan)} defaultProps={{ plan: rusuOpus as unknown as RusuPlan }} />
       </Folder>
       <Folder name="Tenfold">
         <Composition id="Tenfold-Test" component={TenfoldTest} width={1080} height={1920} fps={30} durationInFrames={TENFOLD_TEST_FRAMES} />

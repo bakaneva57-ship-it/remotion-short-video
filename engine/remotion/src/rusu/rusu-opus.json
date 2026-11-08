@@ -1,0 +1,859 @@
+{
+ "video": "opus-lifehack/IMG_9633-grade.mp4",
+ "duration": 38.7,
+ "anchor": [
+  0.49,
+  0.39
+ ],
+ "shots": [
+  {
+   "from": 0.0,
+   "to": 2.482,
+   "zoom": 1.0
+  },
+  {
+   "from": 2.482,
+   "to": 3.562,
+   "zoom": 1.4
+  },
+  {
+   "from": 3.562,
+   "to": 4.682,
+   "zoom": 1.15
+  },
+  {
+   "from": 4.682,
+   "to": 5.842,
+   "zoom": 1.55
+  },
+  {
+   "from": 5.842,
+   "to": 8.682,
+   "zoom": 1.25
+  },
+  {
+   "from": 8.682,
+   "to": 10.122,
+   "zoom": 1.0
+  },
+  {
+   "from": 10.122,
+   "to": 11.682,
+   "zoom": 1.15
+  },
+  {
+   "from": 11.682,
+   "to": 12.722,
+   "zoom": 1.12
+  },
+  {
+   "from": 12.722,
+   "to": 13.602,
+   "zoom": 1.15
+  },
+  {
+   "from": 13.602,
+   "to": 14.522,
+   "zoom": 1.2
+  },
+  {
+   "from": 14.522,
+   "to": 16.122,
+   "zoom": 1.0
+  },
+  {
+   "from": 16.122,
+   "to": 18.402,
+   "zoom": 1.15
+  },
+  {
+   "from": 18.402,
+   "to": 19.442,
+   "zoom": 1.15
+  },
+  {
+   "from": 19.442,
+   "to": 20.622,
+   "zoom": 1.15
+  },
+  {
+   "from": 20.622,
+   "to": 22.382,
+   "zoom": 1.25
+  },
+  {
+   "from": 22.382,
+   "to": 24.142,
+   "zoom": 1.0
+  },
+  {
+   "from": 24.142,
+   "to": 25.142,
+   "zoom": 1.15
+  },
+  {
+   "from": 25.142,
+   "to": 27.542,
+   "zoom": 1.12
+  },
+  {
+   "from": 27.542,
+   "to": 29.542,
+   "zoom": 1.5
+  },
+  {
+   "from": 29.542,
+   "to": 30.502,
+   "zoom": 1.2
+  },
+  {
+   "from": 30.502,
+   "to": 31.782,
+   "zoom": 1.0
+  },
+  {
+   "from": 31.782,
+   "to": 32.862,
+   "zoom": 1.15
+  },
+  {
+   "from": 32.862,
+   "to": 34.502,
+   "zoom": 1.15
+  },
+  {
+   "from": 34.502,
+   "to": 35.702,
+   "zoom": 1.55
+  },
+  {
+   "from": 35.702,
+   "to": 37.422,
+   "zoom": 1.25
+  },
+  {
+   "from": 37.422,
+   "to": 38.7,
+   "zoom": 1.0
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.002,
+   "to": 0.562,
+   "words": [
+    {
+     "text": "САМЫЙ",
+     "accent": false
+    },
+    {
+     "text": "БОЛЬШОЙ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 0.562,
+   "to": 1.602,
+   "words": [
+    {
+     "text": "ЛАЙФХАК",
+     "accent": false
+    },
+    {
+     "text": "ТЫСЯЧЕЛЕТИЯ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 2.482,
+   "to": 3.002,
+   "words": [
+    {
+     "text": "ВЫ",
+     "accent": false
+    },
+    {
+     "text": "НАВЕРНОЕ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 3.002,
+   "to": 3.562,
+   "words": [
+    {
+     "text": "ЗНАЕТЕ",
+     "accent": false
+    },
+    {
+     "text": "ЧТО",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 3.562,
+   "to": 4.662,
+   "words": [
+    {
+     "text": "НЕДАВНО",
+     "accent": false
+    },
+    {
+     "text": "ПОЯВИЛАСЬ",
+     "accent": false
+    },
+    {
+     "text": "OPUS",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 4.682,
+   "to": 5.442,
+   "words": [
+    {
+     "text": "5.5",
+     "accent": false
+    },
+    {
+     "text": "И",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 5.442,
+   "to": 5.892,
+   "words": [
+    {
+     "text": "ТЕПЕРЬ",
+     "accent": false
+    },
+    {
+     "text": "МЫ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 5.842,
+   "to": 6.942,
+   "words": [
+    {
+     "text": "МОЖЕМ",
+     "accent": false
+    },
+    {
+     "text": "КОПИРОВАТЬ",
+     "accent": false
+    },
+    {
+     "text": "АБСОЛЮТНО",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 8.682,
+   "to": 9.242,
+   "words": [
+    {
+     "text": "Я",
+     "accent": false
+    },
+    {
+     "text": "ВЗЯЛА",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 9.242,
+   "to": 10.122,
+   "words": [
+    {
+     "text": "ВОТ",
+     "accent": false
+    },
+    {
+     "text": "ЭТОТ",
+     "accent": false
+    },
+    {
+     "text": "РОЛИК",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 10.122,
+   "to": 10.802,
+   "words": [
+    {
+     "text": "ВСЕ",
+     "accent": false
+    },
+    {
+     "text": "ПРИЁМЫ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 10.802,
+   "to": 11.682,
+   "words": [
+    {
+     "text": "ОТТУДА",
+     "accent": false
+    },
+    {
+     "text": "ВСЕ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 11.682,
+   "to": 12.722,
+   "words": [
+    {
+     "text": "ШРИФТЫ",
+     "accent": false
+    },
+    {
+     "text": "ВСЕ",
+     "accent": false
+    },
+    {
+     "text": "ТАМ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 12.722,
+   "to": 13.602,
+   "words": [
+    {
+     "text": "СЛОИ",
+     "accent": true
+    },
+    {
+     "text": "МУЗЫКА",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 13.602,
+   "to": 14.522,
+   "words": [
+    {
+     "text": "ПЕРЕХОДЫ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 14.522,
+   "to": 15.622,
+   "words": [
+    {
+     "text": "МОНТАЖ",
+     "accent": false
+    },
+    {
+     "text": "И",
+     "accent": false
+    },
+    {
+     "text": "ПРОСТО",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 16.122,
+   "to": 17.002,
+   "words": [
+    {
+     "text": "НАСТРОИЛА",
+     "accent": false
+    },
+    {
+     "text": "ТАК",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 18.402,
+   "to": 18.852,
+   "words": [
+    {
+     "text": "ЧТОБЫ",
+     "accent": false
+    },
+    {
+     "text": "ОН",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 18.762,
+   "to": 19.442,
+   "words": [
+    {
+     "text": "ПОВТОРИЛ",
+     "accent": false
+    },
+    {
+     "text": "И",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 19.442,
+   "to": 20.542,
+   "words": [
+    {
+     "text": "ЭТОТ",
+     "accent": false
+    },
+    {
+     "text": "РОЛИК",
+     "accent": false
+    },
+    {
+     "text": "ПОЛУЧИЛСЯ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 20.622,
+   "to": 21.342,
+   "words": [
+    {
+     "text": "ТАКИМ",
+     "accent": false
+    },
+    {
+     "text": "ПО",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 21.342,
+   "to": 22.382,
+   "words": [
+    {
+     "text": "ТИПАЖУ",
+     "accent": false
+    },
+    {
+     "text": "ТОГО",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 22.382,
+   "to": 23.182,
+   "words": [
+    {
+     "text": "Я",
+     "accent": false
+    },
+    {
+     "text": "ТАКЖЕ",
+     "accent": false
+    },
+    {
+     "text": "ДЕЛАЛА",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 23.182,
+   "to": 24.142,
+   "words": [
+    {
+     "text": "С",
+     "accent": false
+    },
+    {
+     "text": "РАЗНЫМИ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 24.142,
+   "to": 25.142,
+   "words": [
+    {
+     "text": "ДРУГИМИ",
+     "accent": false
+    },
+    {
+     "text": "РОЛИКАМИ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 25.142,
+   "to": 25.942,
+   "words": [
+    {
+     "text": "И",
+     "accent": false
+    },
+    {
+     "text": "Я",
+     "accent": false
+    },
+    {
+     "text": "ТАКЖЕ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 25.942,
+   "to": 26.502,
+   "words": [
+    {
+     "text": "МОГУ",
+     "accent": false
+    },
+    {
+     "text": "СДЕЛАТЬ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 27.542,
+   "to": 28.342,
+   "words": [
+    {
+     "text": "ОГРОМНОЕ",
+     "accent": false
+    },
+    {
+     "text": "КОЛИЧЕСТВО",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 28.342,
+   "to": 29.442,
+   "words": [
+    {
+     "text": "КОНТЕНТА",
+     "accent": false
+    },
+    {
+     "text": "СЕЙЧАС",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 29.542,
+   "to": 30.502,
+   "words": [
+    {
+     "text": "И",
+     "accent": false
+    },
+    {
+     "text": "ВЫ",
+     "accent": false
+    },
+    {
+     "text": "ГОТОВЫ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 30.502,
+   "to": 31.302,
+   "words": [
+    {
+     "text": "ПРОСТО",
+     "accent": false
+    },
+    {
+     "text": "ЗАГРУЗИТЬ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 31.302,
+   "to": 31.782,
+   "words": [
+    {
+     "text": "В",
+     "accent": false
+    },
+    {
+     "text": "НЕЙРОНКУ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 31.782,
+   "to": 32.862,
+   "words": [
+    {
+     "text": "И",
+     "accent": false
+    },
+    {
+     "text": "ПОЛУЧИТЬ",
+     "accent": false
+    },
+    {
+     "text": "РЕЗУЛЬТАТ",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 32.862,
+   "to": 33.502,
+   "words": [
+    {
+     "text": "ТО",
+     "accent": false
+    },
+    {
+     "text": "ЧИТАЙТЕ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 34.502,
+   "to": 35.342,
+   "words": [
+    {
+     "text": "КАК",
+     "accent": false
+    },
+    {
+     "text": "ЭТО",
+     "accent": false
+    },
+    {
+     "text": "СДЕЛАТЬ",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 35.342,
+   "to": 35.792,
+   "words": [
+    {
+     "text": "ПОТОМУ",
+     "accent": false
+    },
+    {
+     "text": "ЧТО",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 35.702,
+   "to": 36.222,
+   "words": [
+    {
+     "text": "ЭТО",
+     "accent": false
+    },
+    {
+     "text": "СЕЙЧАС",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 36.222,
+   "to": 37.322,
+   "words": [
+    {
+     "text": "ПРОСТО",
+     "accent": false
+    },
+    {
+     "text": "НЕВЕРОЯТНО",
+     "accent": true
+    },
+    {
+     "text": "ЛЕГКО",
+     "accent": true
+    }
+   ]
+  },
+  {
+   "from": 37.422,
+   "to": 38.022,
+   "words": [
+    {
+     "text": "ПРОСТО",
+     "accent": false
+    },
+    {
+     "text": "И",
+     "accent": false
+    }
+   ]
+  },
+  {
+   "from": 38.022,
+   "to": 39.122,
+   "words": [
+    {
+     "text": "КРУТО",
+     "accent": false
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "from": 1.6,
+   "to": 2.6,
+   "text": "ЗА 60 СЕКУНД"
+  },
+  {
+   "from": 7.5,
+   "to": 8.6,
+   "text": "ЛЮБОЙ РОЛИК"
+  },
+  {
+   "from": 17.0,
+   "to": 18.1,
+   "text": "СВОЯ СИСТЕМА"
+  },
+  {
+   "from": 26.4,
+   "to": 27.4,
+   "text": "ДЛЯ ВАС"
+  },
+  {
+   "from": 33.3,
+   "to": 34.5,
+   "text": "ЧИТАЙТЕ ОПИСАНИЕ"
+  }
+ ],
+ "fulls": [
+  {
+   "from": 6.3,
+   "to": 7.5,
+   "src": "assets/library/экран-чаты-соцсети/099-рилс-собака-и-картина.mp4",
+   "at": 2.0,
+   "why": "копировать любой ролик: чужие рилсы"
+  },
+  {
+   "from": 9.4,
+   "to": 10.9,
+   "src": "opus-lifehack/ref-tenfold.mp4",
+   "at": 5.5,
+   "why": "«вот этот ролик» — сам ролик"
+  },
+  {
+   "from": 14.4,
+   "to": 15.6,
+   "src": "assets/library/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4",
+   "at": 2.0,
+   "why": "монтаж"
+  },
+  {
+   "from": 32.2,
+   "to": 33.3,
+   "src": "assets/library/экран-нейронки-процесс/105-ноут-генерация-портрета-крупно.mp4",
+   "at": 1.0,
+   "why": "получить результат"
+  },
+  {
+   "from": 36.4,
+   "to": 37.6,
+   "src": "assets/library/жизнь-работа-за-ноутом/061-бали-бассейн-ноут.mp4",
+   "at": 3.0,
+   "why": "просто, легко"
+  }
+ ],
+ "windows": [
+  {
+   "from": 11.4,
+   "to": 12.9,
+   "src": "opus-lifehack/patterns-crop.png",
+   "w": 700,
+   "h": 387,
+   "why": "шрифты, слои"
+  },
+  {
+   "from": 18.2,
+   "to": 19.6,
+   "src": "opus-lifehack/studio-layers.png",
+   "w": 700,
+   "h": 440,
+   "why": "своя система"
+  },
+  {
+   "from": 23.7,
+   "to": 24.9,
+   "src": "opus-lifehack/live-kurchanov.mp4",
+   "video": true,
+   "at": 12.0,
+   "w": 440,
+   "h": 440,
+   "why": "другие ролики"
+  },
+  {
+   "from": 24.9,
+   "to": 26.1,
+   "src": "opus-lifehack/live-mult.mp4",
+   "video": true,
+   "at": 20.0,
+   "w": 440,
+   "h": 440,
+   "why": "другие ролики"
+  },
+  {
+   "from": 30.8,
+   "to": 32.1,
+   "src": "opus-lifehack/upload-crop.png",
+   "w": 600,
+   "h": 410,
+   "why": "загрузить в нейронку"
+  }
+ ],
+ "music": {
+  "src": "assets/music/mixkit-613.mp3",
+  "volume": 0.13
+ },
+ "end": {
+  "from": 38.4
+ }
+}
