@@ -77,9 +77,21 @@ def free_tracks(p: dict):
     return speech, visuals, texts, sounds, tricks
 
 
+def rusu_tracks(p: dict):
+    """План «Русу + Тимочко» (captions — список, shots/cards/fulls/windows): подписи, вставки, карточки, смены крупности."""
+    speech = [(c["from"], c["to"], " ".join(w["text"] for w in c["words"]), "") for c in p["captions"]]
+    visuals = [(c["from"], c["to"], f"весь экран: {media_name(c['src'])}", c.get("why", "")) for c in p.get("fulls", [])]
+    visuals += [(w["from"], w["to"], f"окно: {media_name(w['src'])}", w.get("why", "")) for w in p.get("windows", [])]
+    texts = [(c["from"], c["to"], f"карточка «{c['text']}»") for c in p.get("cards", [])]
+    sounds = [(c["from"], "pop-whoosh") for c in p.get("cards", [])] + [(c["from"], "swish") for c in p.get("fulls", [])]
+    tricks = [(s["from"], s["to"], f"план ×{s['zoom']}") for s in p.get("shots", [])]
+    return speech, visuals, texts, sounds, tricks
+
+
 def build(plan: dict, title: str, intent: str) -> str:
-    is_free = "captions" in plan or "items" in plan
-    speech, visuals, texts, sounds, tricks = (free_tracks if is_free else nata_tracks)(plan)
+    is_free = ("captions" in plan and isinstance(plan["captions"], dict)) or "items" in plan
+    track = rusu_tracks if isinstance(plan.get("captions"), list) else free_tracks if is_free else nata_tracks
+    speech, visuals, texts, sounds, tricks = track(plan)
     end_raw = plan.get("end")  # число или {"from", "hold"} (план «как Тенфолд»)
     end = float(plan["duration"] if isinstance(end_raw, dict) and plan.get("duration") else end_raw
                 or max([s[1] for s in speech] + [v[1] for v in visuals] + [0]))

@@ -15,25 +15,29 @@ FIX = {13: "Opus", 14: "5.5,", 37: "переходы,", 38: "", 46: "своег�
 ACCENT = {5, 6, 21, 22, 27, 35, 47, 92, 102}  # слова-акценты (жёлтые)
 
 # чёрные карточки: слово/фраза между кадрами с человеком
-CARDS = [(1.6, 2.6, "ЗА 60 СЕКУНД"), (7.5, 8.6, "ЛЮБОЙ РОЛИК"), (17.0, 18.1, "СВОЯ СИСТЕМА"),
-         (26.4, 27.4, "ДЛЯ ВАС"), (33.3, 34.5, "ЧИТАЙТЕ ОПИСАНИЕ")]
+S = "assets/stock"
+CARDS = [  # слово крупно на стоковом кадре по смыслу (не чёрные карточки: «чёрный шаблонно», 08.11)
+    (1.6, 2.6, "ЗА 60 СЕКУНД", f"{S}/video/time-spiral.mp4"), (7.5, 8.6, "ЛЮБОЙ РОЛИК", f"{S}/video/singer.mp4"),
+    (17.0, 18.1, "СВОЯ СИСТЕМА", f"{S}/coding.jpg"), (26.4, 27.4, "ДЛЯ ВАС", f"{S}/woman.jpg"),
+    (33.3, 34.5, "ЧИТАЙТЕ ОПИСАНИЕ", f"{S}/video/learning.mp4"), (36.4, 37.6, "НЕВЕРОЯТНО ЛЕГКО", f"{S}/hope.jpg")]
 # вставки из жизни / экранов на весь экран (смысл слова)
 FULLS = [
-    {"from": 6.3, "to": 7.5, "src": f"{L}/экран-чаты-соцсети/099-рилс-собака-и-картина.mp4", "at": 2.0, "why": "копировать любой ролик: чужие рилсы"},
-    {"from": 9.4, "to": 10.9, "src": f"{M}/ref-tenfold.mp4", "at": 5.5, "why": "«вот этот ролик» — сам ролик"},
-    {"from": 14.4, "to": 15.6, "src": f"{L}/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4", "at": 2.0, "why": "монтаж"},
-    {"from": 32.2, "to": 33.3, "src": f"{L}/экран-нейронки-процесс/105-ноут-генерация-портрета-крупно.mp4", "at": 1.0, "why": "получить результат"},
-    {"from": 36.4, "to": 37.6, "src": f"{L}/жизнь-работа-за-ноутом/061-бали-бассейн-ноут.mp4", "at": 3.0, "why": "просто, легко"},
+    {"from": 6.3, "to": 7.5, "src": f"{L}/экран-чаты-соцсети/099-рилс-собака-и-картина.mp4", "at": 2.0, "zoom": 1.3, "why": "копировать любой ролик: чужие рилсы"},
+    {"from": 9.4, "to": 10.9, "src": f"{M}/ref-tenfold.mp4", "at": 5.5, "crop": True, "why": "«вот этот ролик» — сам ролик"},
+    {"from": 14.4, "to": 15.6, "src": f"{L}/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4", "at": 2.0, "zoom": 1.3, "why": "монтаж"},
+    {"from": 27.6, "to": 28.8, "src": f"{L}/жизнь-быт-путешествия/113-съёмка-камера-на-ручной.mp4", "at": 2.0, "why": "огромное количество контента: съёмка"},
+    {"from": 32.2, "to": 33.3, "src": f"{L}/жизнь-работа-за-ноутом/057-ноут-галерея-персонажей.mp4", "at": 1.0, "why": "получить результат: варианты на ноуте"},
 ]
 # окна-скриншоты со скруглёнными углами (низ кадра, не на лицо)
 WINDOWS = [
-    {"from": 11.4, "to": 12.9, "src": f"{M}/patterns-crop.png", "w": 700, "h": 387, "why": "шрифты, слои"},
+    {"from": 11.4, "to": 12.9, "src": f"{M}/patterns-crop.png", "w": 700, "h": 400, "why": "шрифты, слои"},
     {"from": 18.2, "to": 19.6, "src": f"{M}/studio-layers.png", "w": 700, "h": 440, "why": "своя система"},
-    {"from": 23.7, "to": 24.9, "src": f"{M}/live-kurchanov.mp4", "video": True, "at": 12.0, "w": 440, "h": 440, "why": "другие ролики"},
-    {"from": 24.9, "to": 26.1, "src": f"{M}/live-mult.mp4", "video": True, "at": 20.0, "w": 440, "h": 440, "why": "другие ролики"},
+    {"from": 23.7, "to": 24.9, "src": f"{M}/live-kurchanov.mp4", "video": True, "at": 12.0, "zoom": 1.35, "w": 560, "h": 440, "why": "другие ролики"},
+    {"from": 24.9, "to": 26.1, "src": f"{L}/жизнь-работа-за-ноутом/058-ноут-печатаю-клавиатура.mp4", "video": True, "at": 3.0, "w": 560, "h": 440, "why": "могу сделать для вас: работа за ноутом"},
     {"from": 30.8, "to": 32.1, "src": f"{M}/upload-crop.png", "w": 600, "h": 410, "why": "загрузить в нейронку"},
 ]
-ZOOMS = [1.0, 1.4, 1.15, 1.55, 1.25, 1.0, 1.35, 1.12, 1.5, 1.2]
+ZOOMS = [1.0, 1.4, 1.15, 1.6, 1.25, 1.75, 1.08, 1.35, 1.9, 1.2, 1.5, 1.0]
+DX = [0, -0.06, 0.05, 0.0, 0.07, -0.05, 0.0, 0.06, -0.07, 0.0]  # сдвиг точки зума: ракурс «слева/справа»
 
 
 def groups(ws):
@@ -58,7 +62,7 @@ def main():
         a = g[0]["t"]
         nxt = gs[n + 1][0]["t"] if n + 1 < len(gs) else g[-1]["end"] + 0.4
         b = min(nxt, a + 1.1)
-        if any(c0 <= (a + b) / 2 < c1 for c0, c1, _ in CARDS):  # на карточке — её слово, подписи нет
+        if any(c[0] <= (a + b) / 2 < c[1] for c in CARDS):  # на карточке — её слово, подписи нет
             continue
         caps.append({"from": round(a, 3), "to": round(max(b, a + 0.45), 3),
                      "words": [{"text": clean(w["text"]).upper(), "accent": (w["i"] in ACCENT) or (n % 2 == 0 and w is g[-1] and len(g) > 1)} for w in g]})
@@ -67,7 +71,7 @@ def main():
     starts = sorted({c["from"] for c in caps})
     cuts, last = [0.0], 0.0
     for s in starts:
-        if s - last >= 0.85:
+        if s - last >= 0.72:
             cuts.append(s); last = s
     shots = []
     for k, a in enumerate(cuts):
@@ -75,10 +79,10 @@ def main():
         z = ZOOMS[k % len(ZOOMS)]
         if any(w["from"] < b and w["to"] > a for w in WINDOWS):
             z = min(z, 1.15)
-        shots.append({"from": a, "to": round(b, 3), "zoom": z})
+        shots.append({"from": a, "to": round(b, 3), "zoom": z, "dx": DX[k % len(DX)]})
     plan = {"video": f"{M}/IMG_9633-grade.mp4", "duration": duration, "anchor": [0.49, 0.39], "shots": shots, "captions": caps,
-            "cards": [{"from": a, "to": b, "text": t} for a, b, t in CARDS], "fulls": FULLS, "windows": WINDOWS,
-            "music": {"src": "assets/music/mixkit-613.mp3", "volume": 0.13}, "end": {"from": round(duration - 0.3, 2)}}
+            "cards": [{"from": a, "to": b, "text": t, "src": src, "video": src.endswith(".mp4")} for a, b, t, src in CARDS], "fulls": FULLS, "windows": WINDOWS,
+            "music": {"src": "assets/music/hip-hop-02.mp3", "volume": 0.08}, "end": {"from": round(duration - 0.3, 2)}}
     out = Path("src/rusu/rusu-opus.json")
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=1))
     n_planes = len(shots) + len(CARDS) + len(FULLS)  # смены плана: кадры человека + карточки + вставки

@@ -11,11 +11,11 @@ const ease = Easing.out(Easing.cubic);
 const SFX_VOL = 0.12;
 
 type Cap = { from: number; to: number; words: { text: string; accent: boolean }[] };
-type Full = { from: number; to: number; src: string; at: number };
-type Win = { from: number; to: number; src: string; video?: boolean; at?: number; w: number; h: number };
+type Full = { from: number; to: number; src: string; at: number; crop?: boolean; zoom?: number };
+type Win = { from: number; to: number; src: string; video?: boolean; at?: number; w: number; h: number; zoom?: number };
 export type RusuPlan = {
-  video: string; duration: number; anchor: [number, number]; shots: { from: number; to: number; zoom: number }[]; captions: Cap[];
-  cards: { from: number; to: number; text: string }[]; fulls: Full[]; windows: Win[]; music: { src: string; volume: number }; end: { from: number };
+  video: string; duration: number; anchor: [number, number]; shots: { from: number; to: number; zoom: number; dx?: number }[]; captions: Cap[];
+  cards: { from: number; to: number; text: string; src: string; video: boolean }[]; fulls: Full[]; windows: Win[]; music: { src: string; volume: number }; end: { from: number };
 };
 export const rusuFrames = (p: RusuPlan) => Math.round(p.duration * 30);
 
@@ -46,29 +46,33 @@ export const RusuTalk: React.FC<{ plan: RusuPlan }> = ({ plan }) => {
   const total = rusuFrames(plan);
   return (
     <AbsoluteFill style={{ background: "black", fontFamily: family }}>
-      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${plan.anchor[0] * 100}% ${plan.anchor[1] * 100}%` }}>
+      <style>{`@font-face{font-family:'RusuDruk';src:url('${staticFile("fonts/DrukCyr-Bold.woff2")}') format('woff2');}`}</style>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${(plan.anchor[0] + (shot.dx ?? 0)) * 100}% ${plan.anchor[1] * 100}%` }}>
         <OffthreadVideo src={staticFile(plan.video)} />
       </AbsoluteFill>
       {full && <AbsoluteFill style={{ opacity: pop(full.from) }}>
-        <Media src={full.src} video from={full.from} at={full.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1 + 0.05 * (t - full.from)})` }} />
+        <Media src={full.src} video from={full.from} at={full.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${(full.crop ? 1.32 : full.zoom ?? 1) + 0.05 * (t - full.from)})`, transformOrigin: full.crop ? "0% 100%" : undefined }} />
       </AbsoluteFill>}
       {win && (
         <div style={{ position: "absolute", left: (1080 - win.w) / 2, top: 1090, width: win.w, height: win.h, borderRadius: 34, overflow: "hidden",
           border: "5px solid white", boxShadow: "0 16px 44px rgba(0,0,0,0.5)", background: "#111", opacity: pop(win.from),
           transform: `scale(${0.9 + 0.1 * pop(win.from)})` }}>
-          <Media src={win.src} video={win.video} from={win.from} at={win.at} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <Media src={win.src} video={win.video} from={win.from} at={win.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${win.zoom ?? 1})` }} />
         </div>)}
       {card && (
-        <AbsoluteFill style={{ background: "black", alignItems: "center", justifyContent: "center", padding: "0 70px" }}>
-          <div style={{ color: WHITE, fontWeight: 900, fontSize: 150, lineHeight: 1.0, letterSpacing: "-0.04em", textAlign: "center",
-            transform: `scale(${0.85 + 0.15 * pop(card.from) + 0.06 * (t - card.from)})`, opacity: pop(card.from) }}>
-            {card.text.split(" ").map((w, i, a) => <div key={i} style={{ color: i === a.length - 1 ? YELLOW : WHITE }}>{w}</div>)}
-          </div>
+        <AbsoluteFill style={{ background: "black" }}>
+          <Media src={card.src} video={card.video} from={card.from} at={0} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.04 + 0.06 * (t - card.from)})` }} />
+          <AbsoluteFill style={{ background: "rgba(0,0,0,0.38)", alignItems: "center", justifyContent: "center", padding: "0 60px" }}>
+            <div style={{ fontFamily: "RusuDruk, Impact, sans-serif", color: WHITE, fontSize: 190, lineHeight: 0.95, textAlign: "center", textTransform: "uppercase",
+              textShadow: "0 6px 26px rgba(0,0,0,0.55)", transform: `scale(${0.85 + 0.15 * pop(card.from)})`, opacity: pop(card.from) }}>
+              {card.text.split(" ").map((w, i, a) => <div key={i} style={{ color: i === a.length - 1 ? YELLOW : WHITE }}>{w}</div>)}
+            </div>
+          </AbsoluteFill>
         </AbsoluteFill>)}
-      {cap && !card && (
+      {cap && !card && !(full?.crop) && (
         <div style={{ position: "absolute", left: 50, right: 50, top: capY * 1920, transform: "translateY(-50%)", textAlign: "center", fontWeight: 900, fontSize: CAP,
-          letterSpacing: "-0.03em", lineHeight: 1.02, textShadow: "0 0 24px rgba(0,0,0,0.8), 0 3px 8px rgba(0,0,0,0.9)",
-          opacity: pop(cap.from) * fade } as React.CSSProperties}>
+          letterSpacing: "-0.03em", lineHeight: 1.02, textShadow: "0 2px 4px rgba(0,0,0,0.55), 0 4px 18px rgba(0,0,0,0.6), 0 0 36px rgba(0,0,0,0.45)",
+          opacity: fade } as React.CSSProperties}>
           {cap.words.map((w, i) => <span key={i} style={{ color: w.accent ? YELLOW : WHITE, marginRight: 18, display: "inline-block" }}>{w.text}</span>)}
         </div>)}
       <AbsoluteFill style={{ background: `rgba(0,0,0,${1 - fade})` }} />
