@@ -797,6 +797,7 @@ def clips() -> dict[str, Any]:
             j = json.loads(ins.read_text(encoding="utf-8")) if ins.is_file() else {}
             c["inserts"] = [i for i in j.get("inserts", []) if i["n"] == c["n"]]
             c["stages"] = _clip_stages(c["id"])
+            c["mark"] = _clip_mark(c["id"])
             c["styles"] = j.get("styles", {}) if c["inserts"] else {}
         s["thumb"] = copy_image(FACTORY / s["dir"] / "thumb.jpg", f"thumbs/clips/{slug(s['id'], 40)}.jpg")
         s["work"] = W.status(f"clip:{s['id'].lower()}")
@@ -812,6 +813,31 @@ def _clip_stages(clip: str) -> dict[str, bool]:
     for e in E.find("clip.stage", clip):
         last[e["data"]["stage"]] = bool(e["data"]["done"])
     return {k: last.get(k, False) for k in CLIP_STAGES}
+
+
+MARKS = ("new", "wip", "ready", "problem")  # цвет блока вручную: серый / жёлтый / зелёный / красный
+
+
+def _clip_mark(clip: str) -> str | None:
+    """Её ручная отметка (последнее clip.mark); если нет, цвет считается по этапам."""
+    ev = E.find("clip.mark", clip)
+    return ev[-1]["data"]["mark"] if ev else None
+
+
+class MarkIn(BaseModel):
+    mark: str
+
+
+@app.post("/api/clips/{source_id}/{n}/mark")
+def clip_mark(source_id: str, n: int, body: MarkIn) -> dict[str, Any]:
+    """Цвет блока ролика вручную (Студия → кружки): new / wip / ready / problem. Читается и Claude, и страницей."""
+    clip = f"clip:{source_id.lower()}-{n:02d}"
+    if body.mark not in MARKS:
+        raise HTTPException(400, "отметка: new / wip / ready / problem")
+    if not any(c["id"] == clip for c in _clips()):
+        raise HTTPException(404, "нет такого момента")
+    E.emit("clip.mark", clip, {"mark": body.mark}, actor="user", source="Студия: Нарезка")
+    return {"mark": body.mark}
 
 
 class StageIn(BaseModel):

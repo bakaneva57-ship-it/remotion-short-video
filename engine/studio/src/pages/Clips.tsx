@@ -90,8 +90,19 @@ function Stages({ c, src, onSaved }: { c: Clip; src: string; onSaved: () => void
   );
 }
 
-type Phase = "ready" | "wip" | "new";
-const phaseOf = (c: Clip): Phase => (c.stages.build ? "ready" : c.stages.text || c.stages.inserts ? "wip" : "new");
+type Phase = "ready" | "wip" | "new" | "problem";
+// её ручная отметка важнее; без неё цвет считается по этапам
+const phaseOf = (c: Clip): Phase => c.mark ?? (c.stages.build ? "ready" : c.stages.text || c.stages.inserts ? "wip" : "new");
+const MARKS: [Phase, string][] = [["new", "Не начат"], ["wip", "В работе"], ["ready", "Готово"], ["problem", "Проблема"]];
+function Marks({ c, src, onSaved }: { c: Clip; src: string; onSaved: () => void }) {
+  const cur = phaseOf(c);
+  return (
+    <span className="cl-marks" role="group" aria-label={`Статус ролика ${c.n}`}>
+      {MARKS.map(([m, label]) => <button key={m} className={`mk mk-${m}`} aria-pressed={cur === m} title={label} aria-label={label}
+        onClick={() => api.clipMark(src, c.n, m).then(onSaved, () => undefined)} />)}
+    </span>
+  );
+}
 const FOLD_KEY = "clips-open";  // какие ролики развёрнуты вручную (только удобство, в браузере)
 const readOpen = (): Record<string, boolean> => { try { return JSON.parse(localStorage.getItem(FOLD_KEY) ?? "{}"); } catch { return {}; } };
 
@@ -113,6 +124,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         <span className="cl-hook"><q>{c.hook}</q></span>
         <span className="small">{phase === "ready" ? <b className="status-ok">✓ готов</b> : <span className="muted">{dots}</span>}</span>
         <span className="row">
+          <Marks c={c} src={src.id} onSaved={onSaved} />
           {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
           <button onClick={toggle} aria-expanded={false}>Развернуть</button>
         </span>
@@ -122,6 +134,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
   return (
     <li className={`cl-row ${c.verdict ?? "none"} ph-${phase}`}>
       <span className="cl-fold-bar">
+        <Marks c={c} src={src.id} onSaved={onSaved} />
         <span className="small muted">этапы {dots}</span>
         {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
         <button onClick={toggle} aria-expanded={true}>Свернуть</button>

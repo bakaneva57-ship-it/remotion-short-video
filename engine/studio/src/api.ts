@@ -71,7 +71,7 @@ export type YtItem = {
 export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
 export type Clip = {
   id: string; n: number; t_from: number; t_to: number; length: number; hook: string; end: string; scores: Record<string, number>;
-  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
+  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; mark: "new" | "wip" | "ready" | "problem" | null; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
 };
 export type MontageParams = { small_size: number; big_scale: number; red_share: number; inserts: Record<string, { from?: number; len?: number; trim_in?: number }> };
 export type Montage = { params: MontageParams; inserts: { file: string; from: number; to: number; len: number; trim_in: number; score: number }[]; status: { state: string; text: string; pct: number } };
@@ -153,6 +153,7 @@ export const api = {
     .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? `Ошибка ${r.status}`); }),
   clipNotes: (src: string, n: number) => req<{ notes: { text: string; time: string }[]; work: Work | null }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`),
   clipStage: (src: string, n: number, stage: string, done: boolean) => post<{ stages: Clip["stages"] }>(`/api/clips/${encodeURIComponent(src)}/${n}/stage`, { stage, done }),
+  clipMark: (src: string, n: number, mark: string) => post<{ mark: string }>(`/api/clips/${encodeURIComponent(src)}/${n}/mark`, { mark }),
   addClipNote: (src: string, n: number, text: string) => post<{ event: string }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`, { text }),
   addClipNoteAll: (src: string, text: string) => post<{ event: string }>(`/api/clips/${encodeURIComponent(src)}/notes-all`, { text }),
   clipsWork: (source: string) => post<{ work: Work }>(`/api/clips/${encodeURIComponent(source)}/work`, {}),

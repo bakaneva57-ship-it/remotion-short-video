@@ -516,3 +516,12 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .cl-fold-bar { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
 .btn { padding: 3px 8px; border: 1px solid var(--ink); border-radius: 6px; text-decoration: none; color: var(--ink); font-size: var(--t-small); }
 .cl-fold-bar { grid-column: 1 / -1; }
+
+.cl-row.ph-problem { border-left: 6px solid #c0392b; background: color-mix(in srgb, #c0392b 9%, transparent); }
+.cl-marks { display: inline-flex; gap: 6px; align-items: center; }
+.cl-marks .mk { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 2px solid transparent; opacity: 0.45; }
+.cl-marks .mk[aria-pressed="true"] { opacity: 1; border-color: var(--ink); }
+.cl-marks .mk-new { background: #9aa3ad; }
+.cl-marks .mk-wip { background: #e0b400; }
+.cl-marks .mk-ready { background: var(--ok); }
+.cl-marks .mk-problem { background: #c0392b; }
