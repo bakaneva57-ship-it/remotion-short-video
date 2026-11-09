@@ -1,68 +1,444 @@
 {
-  "source": "dmqlbk4awmg",
-  "note": "v4 (9.11): один первый кадр + подробный промпт движения по секундам (последний кадр не нужен — её решение). Правила: knowledge/rules/prompts-video-inserts.md.",
-  "styles": {
-    "isle": {
-      "name": "Остров собак",
-      "look": "Wes Anderson 'Isle of Dogs' stop-motion look: handmade felt and fur puppets, visible fingerprints on clay, symmetrical framing, muted palette of rust, mustard and dusty teal, shallow depth of field",
-      "motion": "Animated as real stop-motion at about 12 frames per second: slightly jerky puppet movement, tiny frame-to-frame jitter in fur and fabric, every movement ends with a small physical settle, no smooth CGI motion."
-    },
-    "park": {
-      "name": "Южный парк",
-      "look": "South Park paper cut-out look: flat construction-paper characters built from simple geometric shapes, round heads with black dot eyes, mitten hands, bold flat primary colours, flat 2D backdrop with no perspective",
-      "motion": "Animated exactly like South Park cut-out animation: characters are rigid flat paper puppets, limbs and heads move as whole stiff pieces without bending, walking is a stiff side-to-side rocking slide, arms swing from the shoulder as one piece, head tilts as one piece, the mouth opens and closes like a flap, jerky low frame rate, no smooth in-betweens, no 3D rotation or depth, camera is a flat 2D pan or zoom."
-    },
-    "ghibli": {
-      "name": "Унесённые призраками",
-      "look": "Studio Ghibli 'Spirited Away' hand-painted look: watercolour painted backgrounds, soft glowing light, gentle line work, detailed natural scenery",
-      "motion": "Animated like hand-drawn Ghibli cel animation: soft fluid movement with eased start and stop, hair and clothing and grass sway in a gentle wind, small secondary motion in every layer, painted background drifts slightly with parallax."
-    },
-    "toy": {
-      "name": "История игрушек",
-      "look": "Toy Story style 3D animation: glossy plastic toy characters, warm cinematic lighting, shallow depth of field (в её правилах бан на Pixar/3D для её роликов; она сама предложила для пробы)",
-      "motion": "Animated like Pixar 3D: weighty, squash-and-stretch on plastic bodies, clear anticipation before each action, smooth overlapping motion."
-    }
+ "source": "dmqlbk4awmg",
+ "note": "v4 (9.11): один первый кадр + подробный промпт движения по секундам (последний кадр не нужен — её решение). Правила: knowledge/rules/prompts-video-inserts.md. 9.11: промпты №2–15 (стиль Южный парк) написаны агентами Opus; цитаты phrase дословно из распознавания, после её правки текста поправить.",
+ "styles": {
+  "isle": {
+   "name": "Остров собак",
+   "look": "Wes Anderson 'Isle of Dogs' stop-motion look: handmade felt and fur puppets, visible fingerprints on clay, symmetrical framing, muted palette of rust, mustard and dusty teal, shallow depth of field",
+   "motion": "Animated as real stop-motion at about 12 frames per second: slightly jerky puppet movement, tiny frame-to-frame jitter in fur and fabric, every movement ends with a small physical settle, no smooth CGI motion."
   },
-  "inserts": [
-    {
-      "n": 4,
-      "at": "0:04–0:08",
-      "phrase": "Иисус не растил прихожан, он растил сыновей.",
-      "idea": "наставник вместе с мальчиком бьёт по гвоздю, потом отпускает руку: учит, а не командует",
-      "image": "Medium shot in a small wooden carpentry workshop, morning light from a side window. A bearded master carpenter in a linen apron stands behind a teenage boy at a workbench. The boy holds a hammer in his right hand and a nail already set upright in a plank with his left; the master's hand rests over the boy's hand on the hammer, guiding it. Wood shavings on the floor, a half-built chair behind them. Both look down at the nail. Eye-level, 35mm lens, neutral daylight white balance, no orange tint. Vertical 9:16.",
-      "prompt": "0-1 s: the master and the boy stand behind the workbench; the master's hand rests over the boy's hand on the hammer; both look at the nail set in the plank. 1-2.5 s: together they lift the hammer and strike the nail, the nail sinks a little, the boy's shoulders move with the swing, wood shavings tremble on the bench. 2.5-3.5 s: they strike again, the nail sinks flush into the plank. 3.5-5 s: the master slowly lifts his hand from the boy's hand and steps one pace back, folding his arms and nodding; the boy keeps the hammer, glances at the master, then strikes the nail once more by himself and looks at it proudly. Both characters are in continuous natural motion (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady push-in toward the boy, no other camera moves. 5 seconds."
-    },
-    {
-      "n": 4,
-      "at": "0:08–0:13",
-      "phrase": "Следуйте за мной, я сделаю вас ловцами человеков.",
-      "idea": "рыбак бросает сеть и идёт к зовущему, не мимо него",
-      "image": "Wide shot of a calm lake shore at dawn. A small wooden boat sits in knee-deep water three metres from the pebble shore; a fisherman in a wet tunic stands in it holding a net. On the shore a man in a plain long robe stands with his back to the camera, one arm raised, waving him over. Empty lake and bare hills in the background, no buildings, no other people, no other boats. Grey-blue morning haze, eye-level, 35mm lens, neutral colour balance. Vertical 9:16.",
-      "prompt": "0-1 s: the man in the robe on the shore, back to camera, lifts his arm and waves the fisherman over; the fisherman in the boat looks up from the net and turns toward him. 1-2.5 s: the fisherman lowers the net into the bottom of the boat, grips the side and steps over it into the knee-deep water, ripples spreading around his legs. 2.5-4 s: he wades straight toward the man on the shore, directly toward him, not past him, the water splashing softly; the man in the robe turns his head toward him and holds out his hand. 4-5 s: the fisherman reaches the pebbles, takes the hand, and the two stand side by side facing the lake. The background stays empty: bare hills, water, mist; no buildings, no people, no boats appear. Camera: one slow steady dolly backwards that keeps both in frame. 5 seconds."
-    },
-    {
-      "n": 4,
-      "at": "0:28–0:32",
-      "phrase": "Через какое-то время должно быть 15 горниц.",
-      "idea": "свет передаётся от дома к дому по цепочке, как зажигают лампу от лампы",
-      "image": "High angle over a hillside village at dusk. Many small stone houses, all windows dark except two warm lit windows in the central house; a woman stands in its doorway with a lit oil lamp in her hand, looking at the next house. Smoke from one chimney, deep blue sky, first stars. Wide cinematic shot, 28mm lens, blue hour, no orange haze. Vertical 9:16.",
-      "prompt": "0-1 s: the woman in the doorway of the central house looks at the neighbouring house and starts walking toward its door with the lit lamp, her light moving across the street. 1-2 s: she reaches the neighbour's door, a man opens it, she lights his lamp from hers and his window glows warm. 2-4 s: the neighbour goes on to the next house with his lamp, then the next, light passing house to house outward in a chain, each house lit by the one before it, small figures with lamps appearing only from doors of houses that already exist, window after window lighting in order. 4-5 s: about fifteen houses glow across the hillside. Only windows light up; no new buildings appear. Smoke drifts from the chimney. Camera: one slow steady rise upward (crane up), no rotation. 5 seconds."
-    },
-    {
-      "n": 4,
-      "at": "0:42–0:48",
-      "phrase": "Кому я свисну — ко мне придут на помощь?",
-      "idea": "герой трубит в бараний рог (шофар): сигнал виден и слышен всем, на него идут",
-      "image": "Wide shot at the edge of a village in neutral daylight. A young man in a work shirt stands on a small rise at the left, holding a curved ram's horn (shofar) in his right hand, raised toward his mouth. Below him a dirt road and three houses; in the yards villagers are mid-task: a woman with a basket, two men beside a cart. Eye-level, 35mm lens, natural colours. Vertical 9:16.",
-      "prompt": "0-1 s: the young man on the rise takes a breath and lifts the ram's horn to his mouth. 1-2.5 s: he blows one long call, his chest and shoulders rise, his other hand rests on his hip; below, the villagers freeze and turn their heads toward the sound. 2.5-4 s: the woman puts down her basket, the two men leave the cart, and they all walk up the dirt road toward the rise, walking toward him, not past him, at a steady walking pace. 4-5 s: the two men reach him first and stand beside him, one claps him on the shoulder, the young man lowers the horn and smiles. Everyone moves continuously. The scene contains only what is in the first frame. Camera: one slow steady lateral track to the right. 5 seconds."
-    },
-    {
-      "n": 4,
-      "at": "0:50–0:57",
-      "phrase": "У тебя нет проблем, если Христос тебя избрал.",
-      "idea": "путник идёт к скале, на него ложится луч, он выпрямляется и идёт дальше",
-      "image": "Wide shot from behind: a lone traveller with a small pack walks on a narrow path toward an enormous dark rock cliff under a heavy grey storm sky, head bowed, mid-stride. A single gap in the clouds far ahead; no light on him yet. Muted cool palette, 28mm lens, low camera behind him. Vertical 9:16.",
-      "prompt": "0-1.5 s: the traveller keeps walking along the path toward the cliff, head bowed, coat and pack swaying with each step; far ahead a single gap opens in the storm clouds. 1.5-3 s: a beam of warm sunlight breaks through and slides along the path toward him. 3-4 s: the beam reaches him, he lifts his head and straightens his shoulders. 4-5 s: he keeps walking forward with a firmer stride, lit by the light. The cliff stays unchanged and still; nothing else appears. Camera: one slow steady push-in following him from behind. 5 seconds."
-    }
-  ]
+  "park": {
+   "name": "Южный парк",
+   "look": "South Park paper cut-out look: flat construction-paper characters built from simple geometric shapes, round heads with black dot eyes, mitten hands, bold flat primary colours, flat 2D backdrop with no perspective",
+   "motion": "Animated exactly like South Park cut-out animation: characters are rigid flat paper puppets, limbs and heads move as whole stiff pieces without bending, walking is a stiff side-to-side rocking slide, arms swing from the shoulder as one piece, head tilts as one piece, the mouth opens and closes like a flap, jerky low frame rate, no smooth in-betweens, no 3D rotation or depth, camera is a flat 2D pan or zoom."
+  },
+  "ghibli": {
+   "name": "Унесённые призраками",
+   "look": "Studio Ghibli 'Spirited Away' hand-painted look: watercolour painted backgrounds, soft glowing light, gentle line work, detailed natural scenery",
+   "motion": "Animated like hand-drawn Ghibli cel animation: soft fluid movement with eased start and stop, hair and clothing and grass sway in a gentle wind, small secondary motion in every layer, painted background drifts slightly with parallax."
+  },
+  "toy": {
+   "name": "История игрушек",
+   "look": "Toy Story style 3D animation: glossy plastic toy characters, warm cinematic lighting, shallow depth of field (в её правилах бан на Pixar/3D для её роликов; она сама предложила для пробы)",
+   "motion": "Animated like Pixar 3D: weighty, squash-and-stretch on plastic bodies, clear anticipation before each action, smooth overlapping motion."
+  }
+ },
+ "inserts": [
+  {
+   "n": 2,
+   "at": "0:00–0:04",
+   "phrase": "По-мо, мы приняли бой.",
+   "idea": "маленький парень сжимает кулаки и шагает навстречу громиле на пустыре: принять бой",
+   "image": "Wide flat side view of an empty schoolyard lot with a chain-link fence behind. On the left a short boy in a green jacket stands with fists clenched at his sides; on the right a much bigger boy in a red hoodie stands with arms crossed, looking down at him. A school bag lies on the ground at the short boy's feet. Overcast neutral daylight, plain grey sky. Vertical 9:16.",
+   "prompt": "0-1 s: the short boy looks at the big boy, takes a breath, his shoulders rise. 1-2.5 s: he drops his school bag off his shoulder strap onto the ground and raises both fists in front of his face. 2.5-4 s: he takes two determined steps toward the big boy, closing the gap; the big boy uncrosses his arms in surprise and leans back a little. 4-5 s: they stand face to face, fists up, the short boy not backing down. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the two boys, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 2,
+   "at": "0:10–0:15",
+   "phrase": "У меня тоже, говорит, церковь разделили на 70%. Но я как бы так простил их.",
+   "idea": "из маленькой церкви уходит бо́льшая часть людей, пастор пожимает плечами и машет им вслед",
+   "image": "Wide flat front view of a small white wooden chapel with an open double door on a green lawn. In front of the door a pastor in a grey suit stands; beside him ten small parishioners in different coloured coats stand in a row. A dirt road leads off to the right edge of the frame. Clear neutral daylight, light blue sky. Vertical 9:16.",
+   "prompt": "0-1 s: the pastor looks along the row of parishioners and smiles. 1-3 s: seven of the parishioners turn to the right one after another and walk away along the dirt road toward the right edge, three stay beside the pastor. 3-4 s: the pastor watches them go, his smile fades, he shrugs both shoulders. 4-5 s: he lifts one hand and waves after them, then puts his hands in his pockets; the three remaining people look at him. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right following the people who leave, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 2,
+   "at": "0:17–0:22",
+   "phrase": "ты просто принял, что тебе дали дюлей, и ушёл, и всё",
+   "idea": "получил по голове, отряхнулся и молча ушёл, делая вид, что всё нормально",
+   "image": "Flat side view of a narrow city sidewalk with a brick wall behind. A man in a blue jacket stands in the middle holding a takeaway coffee cup; next to him a burly man in a black tank top stands with a fist raised at shoulder height. A street lamp and a trash bin at the right edge. Neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the burly man swings his fist and bonks the man in the blue jacket on top of the head. 1-2 s: the man's head jolts down, his knees dip, coffee splashes out of his cup; the burly man folds his arms. 2-3.5 s: the man straightens up, brushes his jacket with his free hand and forces a wide smile. 3.5-5 s: he turns away and walks off to the right past the street lamp, still smiling, rubbing the top of his head; the burly man watches him go. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right following the man who walks away, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 2,
+   "at": "0:25–0:29",
+   "phrase": "Нет, ты терпила, ты не простил их.",
+   "idea": "человек сидит под дождём из тучки, стиснув зубы, и делает вид, что ему хорошо",
+   "image": "Flat front view of a park bench in an empty park. A man in a brown coat sits on the bench with his hands on his knees and a tight forced smile, teeth clenched. A small dark rain cloud hangs right above his head, already raining on him; his coat is wet and a puddle is around his shoes. The rest of the sky is clear, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1.5 s: rain keeps falling from the little cloud onto the man; he blinks and keeps the tight smile. 1.5-3 s: a drop hits his nose, he twitches, his clenched jaw trembles, he wipes his face with his sleeve. 3-4 s: he nods to himself as if everything is fine and gives a stiff thumbs up. 4-5 s: the cloud rains harder, his smile collapses into a grimace, but he stays sitting with his hands back on his knees. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the man's face, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 3,
+   "at": "0:12–0:17",
+   "phrase": "ты когда ты приходишь, они вот так вот сидят",
+   "idea": "проповедник выходит, а ряды слушателей откидываются, скрестив руки: «ну, удиви нас»",
+   "image": "Flat view from the back of a small church hall: three wooden pews with five listeners seen from behind and slightly from the side, all sitting upright. At the front a young preacher in a plain shirt stands behind a simple lectern holding a Bible. White walls, one tall window, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the preacher puts his Bible on the lectern and looks at the audience, ready to speak. 1-3 s: one after another the listeners lean back on the pews, cross their arms and tilt their heads to the side. 3-4 s: one man in the middle pew yawns and slumps lower; a woman rolls her eyes. 4-5 s: the preacher pauses, looks along the rows and raises his eyebrows; everyone keeps sitting with arms crossed. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the preacher over the heads of the listeners, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 3,
+   "at": "0:23–0:28",
+   "phrase": "Ну чё ты нас удивишь, это говорящая голова? Никто не записывает ничего.",
+   "idea": "у всех на коленях закрытые блокноты, ручки лежат; один демонстративно отодвигает блокнот",
+   "image": "Flat close-medium view along one church pew: three listeners sitting side by side, each with a closed notebook on their knees and a pen lying on top. A man in a striped sweater, a woman with a bun, an older man with glasses; they look forward toward the unseen speaker. Wooden pew, white wall, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the three listeners look forward with bored faces, notebooks closed on their knees. 1-2.5 s: the man in the striped sweater picks up his pen, glances at it and puts it back on the notebook without opening it. 2.5-4 s: the older man with glasses pushes his notebook off his knees onto the pew beside him and crosses his arms; the woman checks her nails. 4-5 s: all three sit back, notebooks untouched, one of them yawns. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right along the pew, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 3,
+   "at": "0:31–0:36",
+   "phrase": "скажи, где твой голиаф? Кого ты завалил вообще, ну, в жизни?",
+   "idea": "мальчик с пращой раскручивает её, камень попадает в огромного великана, тот падает",
+   "image": "Wide flat side view of a dry valley with low hills. On the left a small shepherd boy in a short brown tunic holds a leather sling with a stone in its pouch. On the right a giant soldier three times taller than him in a bronze helmet and armour stands holding a long spear. A few stones on the ground, pale neutral sky. Vertical 9:16.",
+   "prompt": "0-1 s: the boy plants his feet and starts swinging the sling over his head; the giant laughs, his head tilting back. 1-2.5 s: the boy releases the sling and the stone flies straight across the valley toward the giant's forehead. 2.5-3.5 s: the stone hits the giant's helmet with a bonk, the giant freezes, his spear drops. 3.5-5 s: the giant tips over backwards like a stiff plank and lands flat on the ground, raising dust; the boy lowers the sling and stands looking at him. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right from the boy toward the giant, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 3,
+   "at": "0:39–0:44",
+   "phrase": "Ну, что ты построил? Ты горницу построил? Нет.",
+   "idea": "человек с важным видом стоит у пустого участка с нетронутой кучей кирпичей и разводит руками",
+   "image": "Flat front view of an empty plot of land with a neat untouched stack of bricks, a bag of cement and a shovel stuck in the ground. A man in a suit and tie stands next to the stack with his chin up and arms crossed, looking proud. Next to the plot on the right stands a finished small two-storey house with an upper room and a lit window. Neutral daylight, plain sky. Vertical 9:16.",
+   "prompt": "0-1 s: the man stands proudly with arms crossed beside the untouched bricks. 1-2.5 s: he glances to the right at the finished two-storey house, then down at his own empty plot. 2.5-4 s: his proud face drops, he uncrosses his arms and spreads his hands helplessly, shrugging. 4-5 s: he slowly reaches for the shovel stuck in the ground and grips its handle. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-out revealing the finished house next to the empty plot, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 4,
+   "at": "0:04–0:08",
+   "phrase": "Иисус не растил прихожан, он растил сыновей.",
+   "idea": "наставник вместе с мальчиком бьёт по гвоздю, потом отпускает руку: учит, а не командует",
+   "image": "Medium shot in a small wooden carpentry workshop, morning light from a side window. A bearded master carpenter in a linen apron stands behind a teenage boy at a workbench. The boy holds a hammer in his right hand and a nail already set upright in a plank with his left; the master's hand rests over the boy's hand on the hammer, guiding it. Wood shavings on the floor, a half-built chair behind them. Both look down at the nail. Eye-level, 35mm lens, neutral daylight white balance, no orange tint. Vertical 9:16.",
+   "prompt": "0-1 s: the master and the boy stand behind the workbench; the master's hand rests over the boy's hand on the hammer; both look at the nail set in the plank. 1-2.5 s: together they lift the hammer and strike the nail, the nail sinks a little, the boy's shoulders move with the swing, wood shavings tremble on the bench. 2.5-3.5 s: they strike again, the nail sinks flush into the plank. 3.5-5 s: the master slowly lifts his hand from the boy's hand and steps one pace back, folding his arms and nodding; the boy keeps the hammer, glances at the master, then strikes the nail once more by himself and looks at it proudly. Both characters are in continuous natural motion (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady push-in toward the boy, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 4,
+   "at": "0:08–0:13",
+   "phrase": "Следуйте за мной, я сделаю вас ловцами человеков.",
+   "idea": "рыбак бросает сеть и идёт к зовущему, не мимо него",
+   "image": "Wide shot of a calm lake shore at dawn. A small wooden boat sits in knee-deep water three metres from the pebble shore; a fisherman in a wet tunic stands in it holding a net. On the shore a man in a plain long robe stands with his back to the camera, one arm raised, waving him over. Empty lake and bare hills in the background, no buildings, no other people, no other boats. Grey-blue morning haze, eye-level, 35mm lens, neutral colour balance. Vertical 9:16.",
+   "prompt": "0-1 s: the man in the robe on the shore, back to camera, lifts his arm and waves the fisherman over; the fisherman in the boat looks up from the net and turns toward him. 1-2.5 s: the fisherman lowers the net into the bottom of the boat, grips the side and steps over it into the knee-deep water, ripples spreading around his legs. 2.5-4 s: he wades straight toward the man on the shore, directly toward him, not past him, the water splashing softly; the man in the robe turns his head toward him and holds out his hand. 4-5 s: the fisherman reaches the pebbles, takes the hand, and the two stand side by side facing the lake. The background stays empty: bare hills, water, mist; no buildings, no people, no boats appear. Camera: one slow steady dolly backwards that keeps both in frame. 5 seconds."
+  },
+  {
+   "n": 4,
+   "at": "0:28–0:32",
+   "phrase": "Через какое-то время должно быть 15 горниц.",
+   "idea": "свет передаётся от дома к дому по цепочке, как зажигают лампу от лампы",
+   "image": "High angle over a hillside village at dusk. Many small stone houses, all windows dark except two warm lit windows in the central house; a woman stands in its doorway with a lit oil lamp in her hand, looking at the next house. Smoke from one chimney, deep blue sky, first stars. Wide cinematic shot, 28mm lens, blue hour, no orange haze. Vertical 9:16.",
+   "prompt": "0-1 s: the woman in the doorway of the central house looks at the neighbouring house and starts walking toward its door with the lit lamp, her light moving across the street. 1-2 s: she reaches the neighbour's door, a man opens it, she lights his lamp from hers and his window glows warm. 2-4 s: the neighbour goes on to the next house with his lamp, then the next, light passing house to house outward in a chain, each house lit by the one before it, small figures with lamps appearing only from doors of houses that already exist, window after window lighting in order. 4-5 s: about fifteen houses glow across the hillside. Only windows light up; no new buildings appear. Smoke drifts from the chimney. Camera: one slow steady rise upward (crane up), no rotation. 5 seconds."
+  },
+  {
+   "n": 4,
+   "at": "0:42–0:48",
+   "phrase": "Кому я свисну — ко мне придут на помощь?",
+   "idea": "герой трубит в бараний рог (шофар): сигнал виден и слышен всем, на него идут",
+   "image": "Wide shot at the edge of a village in neutral daylight. A young man in a work shirt stands on a small rise at the left, holding a curved ram's horn (shofar) in his right hand, raised toward his mouth. Below him a dirt road and three houses; in the yards villagers are mid-task: a woman with a basket, two men beside a cart. Eye-level, 35mm lens, natural colours. Vertical 9:16.",
+   "prompt": "0-1 s: the young man on the rise takes a breath and lifts the ram's horn to his mouth. 1-2.5 s: he blows one long call, his chest and shoulders rise, his other hand rests on his hip; below, the villagers freeze and turn their heads toward the sound. 2.5-4 s: the woman puts down her basket, the two men leave the cart, and they all walk up the dirt road toward the rise, walking toward him, not past him, at a steady walking pace. 4-5 s: the two men reach him first and stand beside him, one claps him on the shoulder, the young man lowers the horn and smiles. Everyone moves continuously. The scene contains only what is in the first frame. Camera: one slow steady lateral track to the right. 5 seconds."
+  },
+  {
+   "n": 4,
+   "at": "0:50–0:57",
+   "phrase": "У тебя нет проблем, если Христос тебя избрал.",
+   "idea": "путник идёт к скале, на него ложится луч, он выпрямляется и идёт дальше",
+   "image": "Wide shot from behind: a lone traveller with a small pack walks on a narrow path toward an enormous dark rock cliff under a heavy grey storm sky, head bowed, mid-stride. A single gap in the clouds far ahead; no light on him yet. Muted cool palette, 28mm lens, low camera behind him. Vertical 9:16.",
+   "prompt": "0-1.5 s: the traveller keeps walking along the path toward the cliff, head bowed, coat and pack swaying with each step; far ahead a single gap opens in the storm clouds. 1.5-3 s: a beam of warm sunlight breaks through and slides along the path toward him. 3-4 s: the beam reaches him, he lifts his head and straightens his shoulders. 4-5 s: he keeps walking forward with a firmer stride, lit by the light. The cliff stays unchanged and still; nothing else appears. Camera: one slow steady push-in following him from behind. 5 seconds."
+  },
+  {
+   "n": 5,
+   "at": "0:00–0:04",
+   "phrase": "там начинает стоять и что-то смеяться, ха-ха, поносить боожий народ.",
+   "idea": "великан в доспехах хохочет и тычет пальцем через долину в маленьких людей",
+   "image": "Wide flat side view of a valley. On the right hill a giant soldier in bronze armour and a crested helmet stands holding a spear, facing left. On the left hill a small group of five ordinary soldiers with small shields huddle together, looking at him. Dry grass, a few rocks, pale neutral sky. Vertical 9:16.",
+   "prompt": "0-1 s: the giant plants his spear in the ground and points his other arm across the valley at the small soldiers. 1-2.5 s: he throws his head back and laughs, his mouth opening and closing, his whole body shaking. 2.5-4 s: he slaps his knee and points again; on the left the small soldiers shrink together and lower their heads behind their shields. 4-5 s: the giant puts his hands on his hips and keeps laughing. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the left from the giant toward the small soldiers, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 5,
+   "at": "0:06–0:10",
+   "phrase": "Я ему голову снесу, — говорит, — и птицам наскормление дам.",
+   "idea": "мальчик выходит вперёд, грозит пращой великану, над головой кружат птицы",
+   "image": "Flat side view of a hillside. A small shepherd boy in a brown tunic stands in front of a group of five soldiers, holding a leather sling in his raised right hand, facing right. In the sky above the valley three black crows are already circling. The soldiers behind him look surprised. Pale neutral sky. Vertical 9:16.",
+   "prompt": "0-1 s: the boy steps forward out of the group of soldiers, the soldiers lean back in surprise. 1-2.5 s: he raises the sling and shakes it toward the right side of the frame, his mouth opening and closing as he shouts. 2.5-4 s: he points up at the circling crows and then back toward the right, nodding firmly; the crows keep circling overhead. 4-5 s: he lowers the sling to his side and stands firm with his chest out; the soldiers behind him look at each other. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the boy, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 5,
+   "at": "0:13–0:18",
+   "phrase": "Представляете, вот как человек смотрит на обстоятельства, которые выше его",
+   "idea": "мальчик стоит у ног великана и медленно поднимает голову всё выше и выше",
+   "image": "Flat low view of a small shepherd boy standing at the feet of an enormous armoured giant whose body fills the right side of the frame and goes out of the top of the frame; only the giant's huge bronze-greaved legs and the bottom of his shield are visible at first. The boy holds a sling and looks at the giant's knees. Dusty ground, pale neutral sky. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy looks at the giant's knees, then slowly tilts his head up. 1.5-3.5 s: he keeps tilting his head back further and further, leaning back to see higher, his sling hanging at his side. 3.5-4.5 s: he almost falls backwards, steadies himself with one step back. 4.5-5 s: he straightens up, grips the sling and looks up with a determined face. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan upward along the giant's body to reveal his helmeted head high above, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 5,
+   "at": "0:23–0:27",
+   "phrase": "Влад и в доспехах, а он спрощой.",
+   "idea": "великан в полных доспехах против мальчика с одной пращой: тот спокойно кладёт камень",
+   "image": "Wide flat side view of the valley floor. On the right a giant in full bronze armour, helmet, round shield and long spear stands ready. On the left a small shepherd boy with no armour, only a brown tunic, a leather sling in one hand and a smooth stone in the other. A shallow stream with pebbles between them. Pale neutral sky. Vertical 9:16.",
+   "prompt": "0-1 s: the giant bangs his spear against his shield and leans forward. 1-2.5 s: the boy calmly looks at the stone in his hand, then places it into the pouch of the sling. 2.5-4 s: the giant takes a heavy step forward, the ground shakes slightly; the boy does not step back and lifts the sling. 4-5 s: they stand facing each other across the stream, the boy calm, the giant towering. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-out showing both of them, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 6,
+   "at": "0:02–0:07",
+   "phrase": "\"Я с этого сражения только трофеи заберу\".",
+   "idea": "после боя воин собирает трофеи: шлем, щит и меч противника, и уносит их с поля",
+   "image": "Flat side view of a quiet empty field after a battle: a dented enemy helmet, a round shield and a sword lie on the grass. A young warrior in a simple tunic and leather belt stands beside them, looking down at them, an empty cloth sack in his hand. Low hills, neutral daylight, no other people. Vertical 9:16.",
+   "prompt": "0-1 s: the warrior looks at the items on the grass and nods to himself. 1-2.5 s: he bends and puts the helmet on his own head, then picks up the shield and slings it on his back. 2.5-4 s: he picks up the sword and slides it through his belt, then picks up the sack. 4-5 s: he straightens up, adjusts the helmet with a proud smile and walks to the left out of the field. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the left following the warrior, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 6,
+   "at": "0:09–0:14",
+   "phrase": "Если восстанет против меня враг, я только-я обязательно ээтуеду одержу победу и стану ещё сильнее",
+   "idea": "враг толкает героя, тот устоял, отталкивает и поднимает над головой тяжёлый сундук",
+   "image": "Flat side view of a dusty road. A man in a blue tunic stands on the left; on the right a bandit in black with a mask stands with both hands raised to push him. On the road between them sits a small heavy wooden chest with iron bands. Neutral daylight, plain hills. Vertical 9:16.",
+   "prompt": "0-1 s: the bandit lunges and shoves the man in the chest with both hands. 1-2 s: the man rocks back on his heels but does not fall, then steps forward again. 2-3 s: he pushes the bandit back with one firm shove; the bandit stumbles away to the right and runs off out of frame. 3-5 s: the man bends, grabs the heavy chest and lifts it above his head with both arms, standing taller and smiling. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the man, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 6,
+   "at": "0:16–0:21",
+   "phrase": "если ты уже выходишь на ринг уже с позиции победить у тебя 50% победы есть",
+   "idea": "боксёр уверенно пролезает между канатами на ринг и поднимает перчатку",
+   "image": "Flat side view of a boxing ring under bright white ring lights. A boxer in red shorts and red gloves stands outside the ring at the left corner, one foot on the apron, hands on the ropes. Inside, the empty ring canvas; in the opposite corner a boxer in blue shorts is warming up. Dark arena background, neutral white light. Vertical 9:16.",
+   "prompt": "0-1 s: the boxer in red grips the ropes and steps up onto the apron. 1-2.5 s: he ducks between the ropes into the ring and straightens up. 2.5-4 s: he walks to the centre with a calm confident stride, looking straight at the opponent; the boxer in blue stops warming up and looks back. 4-5 s: he raises one gloved fist and nods once. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right following the boxer in red, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 6,
+   "at": "0:25–0:29",
+   "phrase": "Сначала дух. Второе подготовка.",
+   "idea": "боксёр сначала стоит на колене с закрытыми глазами, потом встаёт и бьёт по груше",
+   "image": "Flat side view of a small boxing gym: a boxer in red shorts kneels on one knee on a mat with his gloves resting on his knee and eyes closed. A heavy punching bag hangs from a chain beside him, a jump rope lies coiled on the floor. Brick wall, one window, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boxer kneels with eyes closed, breathing slowly, his head lowered. 1.5-2.5 s: he opens his eyes, lifts his head and stands up. 2.5-4 s: he turns to the heavy bag and hits it with a left and a right, the bag swinging on its chain. 4-5 s: he steadies the bag with his gloves and hits it again, breathing hard. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the boxer, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 7,
+   "at": "0:07–0:11",
+   "phrase": "дьявол по-другому ничего, дьявол ничего не созидает, он всё рушит.",
+   "idea": "порыв тёмного ветра валит забор, срывает крышу сарая и разбрасывает доски",
+   "image": "Flat side view of a small farmyard: a wooden picket fence, a little red shed with a plank roof, a wheelbarrow. Dark grey storm sky over the left side, leaves already blowing in the wind. No people. Muted cool light. Vertical 9:16.",
+   "prompt": "0-1 s: strong wind blows from the left, leaves fly across the yard, the fence wobbles. 1-2.5 s: fence boards snap off one by one and tumble to the right. 2.5-4 s: the plank roof of the shed lifts at one corner and the planks fly off and scatter on the ground; the wheelbarrow tips over. 4-5 s: the wind dies down, the yard is left broken and scattered, leaves still drifting. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right following the flying boards, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 7,
+   "at": "0:13–0:18",
+   "phrase": "Ну, разруха, которая происходит в мире, не касается меня. Куда я прихожу, там приходит созидание.",
+   "idea": "человек идёт по разрушенной улице, и за ним люди начинают поднимать и чинить дома",
+   "image": "Flat side view of a ruined village street: broken fences, a house with a hole in the roof, a pile of fallen planks and a ladder leaning on a wall. A calm man in a white shirt with a toolbox walks from the left. Two villagers sit sadly on the steps of the houses. Neutral daylight. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man with the toolbox walks along the street calmly, looking at the damage. 1.5-2.5 s: he stops at the pile of planks, puts down the toolbox and lifts a plank onto the fence, nailing it. 2.5-4 s: the two villagers on the steps look up, stand and come over to him; one climbs the ladder to the roof hole with a plank, the other picks up planks from the pile. 4-5 s: all three work side by side, the fence and roof starting to look whole. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right along the street, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 7,
+   "at": "0:20–0:25",
+   "phrase": "У нас 17 браков здесь произошло",
+   "idea": "на тропическом пляже под цветочной аркой пара целуется, гости бросают лепестки",
+   "image": "Flat side view of a tropical beach: a white flower arch on the sand, a bride in a white dress and a groom in a light suit stand under it holding hands. Four guests stand on both sides holding small handfuls of flower petals. Palm trees, turquoise sea behind, clear neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the bride and groom look at each other and smile. 1-2.5 s: they lean toward each other and kiss. 2.5-4 s: the guests throw their petals over the couple, the petals flutter down, the guests clap. 4-5 s: the couple turn to the guests hand in hand and wave. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the couple under the arch, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 7,
+   "at": "0:27–0:32",
+   "phrase": "Все говорят, что бали — это место, где люди это а расстаются.",
+   "idea": "пара на пляже отворачивается друг от друга и расходится, но оглядывается и снова берётся за руки",
+   "image": "Flat side view of a tropical beach at daytime: a man and a woman stand back to back in the middle with arms crossed and frowns; two sets of footprints in the sand. Palm trees and turquoise sea behind, clear neutral daylight. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man and the woman, back to back, each take a step away in opposite directions. 1.5-2.5 s: they both stop, hesitate and glance back over their shoulders. 2.5-4 s: they turn around and walk back toward each other. 4-5 s: they meet in the middle, take each other's hands and stand together facing the sea. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-out showing the whole beach, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 8,
+   "at": "0:08–0:13",
+   "phrase": "Но если ты дальше тренировать не будешь, у тебя однажды этот титул у тебя заберут.",
+   "idea": "чемпион с поясом лениво жуёт чипсы на диване, приходит тренированный соперник и забирает пояс",
+   "image": "Flat side view of a living room: a boxer in a robe lies on a sofa with a golden champion belt around his waist, eating chips from a bag, a TV on the left. A fit young boxer in shorts and gloves stands at the open door on the right, looking at the belt. Neutral indoor light. Vertical 9:16.",
+   "prompt": "0-1 s: the champion on the sofa munches chips, looking at the TV. 1-2.5 s: the fit boxer walks in from the door to the sofa. 2.5-4 s: he unbuckles the golden belt from the champion's waist and lifts it; the champion freezes with a chip in his mouth. 4-5 s: the fit boxer puts the belt over his own shoulder and walks back out the door; the champion stares after him. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the right following the fit boxer, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 8,
+   "at": "0:21–0:26",
+   "phrase": "удалось тебе однажды построить церковь или горницу какую-то? И ты такой: «Ну всё, классно».",
+   "idea": "человек достроил домик, отряхнул руки и сел отдыхать, а на горизонте уже собирается гроза",
+   "image": "Flat side view: a freshly built small wooden house with an upper room on a hill, a hammer and a saw lying on the grass beside it. A man in work overalls stands next to it with his hands on his hips. On the far left horizon a dark storm cloud already sits low. The rest of the sky is light. Neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the man looks at his finished house and smiles. 1-2.5 s: he dusts off his hands, gives a thumbs up and sits down on the grass, leaning on his elbows. 2.5-4 s: the storm cloud on the left horizon slowly drifts toward the house and grows darker, wind bends the grass. 4-5 s: the man notices the wind, turns his head toward the cloud and his smile fades. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat pan to the left toward the storm cloud, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 8,
+   "at": "0:46–0:51",
+   "phrase": "Ты можешь много об этом говорить, но ты можешь только научить тому, чем сам обладаешь.",
+   "idea": "учитель наклоняет пустой кувшин над чашкой ученика — ничего не льётся",
+   "image": "Flat side view of a simple table. A man in a teacher's sweater stands holding a clay jug; across the table a young student holds out an empty cup. A second clay jug filled with water stands at the right edge of the table. Plain wall, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1 s: the teacher confidently lifts the jug over the student's cup. 1-2.5 s: he tips it, but nothing pours out; he tips it further. 2.5-3.5 s: he peers into the jug, turns it upside down and shakes it, still empty; the student looks at the empty cup. 3.5-5 s: the teacher puts the empty jug down, looks at the full jug at the edge of the table, picks it up and fills the student's cup. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-in toward the cup, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 8,
+   "at": "0:55–0:59",
+   "phrase": "Если у тебя и был и был однажды навык, не теряй этот навык.",
+   "idea": "дровосек каждый день точит топор и рубит полено за поленом, не останавливаясь",
+   "image": "Flat side view of a woodyard: a woodcutter in a checked shirt stands at a chopping block with an axe; a sharpening stone on a small stump beside him, a stack of uncut logs on the left and a small pile of split wood on the right. Trees in the background, neutral daylight. Vertical 9:16.",
+   "prompt": "0-1.5 s: the woodcutter runs the sharpening stone along the axe blade twice and puts the stone down. 1.5-2.5 s: he lifts a log from the stack onto the chopping block. 2.5-3.5 s: he swings the axe and splits the log in two, the halves falling to the sides. 3.5-5 s: he tosses the halves onto the pile on the right and reaches for the next log. All characters keep moving continuously (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady flat zoom-out showing the whole woodyard, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 9,
+   "at": "0:01–0:05",
+   "phrase": "Никого не интересует, в каких ты сейчас обстоятельствах.",
+   "idea": "работник показывает начальнику длинный список оправданий, тот даже не смотрит и кивает на работу",
+   "image": "A small grey office seen front-on. On the left a worried young man in a blue shirt holds a long paper list that hangs down to the floor. On the right a bald boss in a brown suit sits at a desk, reading a newspaper. Between them a stack of unfinished boxes waits by the door. A wall clock above the desk. Nothing else in the room. Vertical 9:16.",
+   "prompt": "0-1 s: the young man steps toward the desk and lifts the long paper list, his mouth flapping as he explains. 1-2.5 s: he unrolls the list further, it slides across the floor; the boss does not lower his newspaper. 2.5-4 s: the boss, still reading, lifts one arm and points at the stack of boxes by the door. 4-5 s: the young man lowers the list, sighs, drops it on the floor, walks to the boxes and picks one up. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the desk, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 9,
+   "at": "0:08–0:12",
+   "phrase": "и настоящие мужчины, настоящие, не пытаются вылезти из обстоятельств.",
+   "idea": "в болоте двое: один судорожно лезет на берег и сползает, второй спокойно стоит и смотрит вверх",
+   "image": "A muddy brown swamp seen front-on, with a steep slippery bank at the back. Two men stand waist-deep in the mud side by side: on the left a man in a red jacket with both hands clawing at the bank; on the right a calm man in a green sweater with his arms at his sides, looking up at a clear blue sky. A few reeds, one dead tree on the bank. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man in the red jacket scrambles up the slippery bank, kicking and grabbing at the mud. 1.5-2.5 s: he slides back down into the swamp with a splash, mud spraying on his face. 2.5-4 s: he tries again and slides back again; next to him the calm man in the green sweater does not climb, he straightens his back, takes a deep breath and keeps looking up at the sky, nodding. 4-5 s: the red jacket man stops, turns his head toward the calm man and looks up at the sky too. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 9,
+   "at": "0:14–0:18",
+   "phrase": "то постоянно будешь всю жизнь работать над тем, чтобы вылезти из этого болота.",
+   "idea": "старик с седой бородой всё ещё карабкается из того же болота и снова сползает: так проходит жизнь",
+   "image": "A muddy swamp seen front-on with a steep slippery bank. An old man with a long white beard and a bald head, in a torn red jacket, stands waist-deep in the mud with both hands gripping the bank. On the bank lies an old wooden sign post with many scratch marks counting attempts. Grey sky, one dead tree. Vertical 9:16.",
+   "prompt": "0-1.5 s: the old man pulls himself up the bank slowly, shaking with effort, his beard dragging in the mud. 1.5-2.5 s: he almost reaches the top, reaches one hand toward the post. 2.5-3.5 s: the mud gives way and he slides all the way back down into the swamp with a slow splash. 3.5-5 s: he wipes the mud off his face, sighs, and grips the bank again to start another attempt. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 9,
+   "at": "0:20–0:24",
+   "phrase": "Как мюнхгаузен вытяни се из этих обстоятельств. Взлетай.",
+   "idea": "человек сам вытягивает себя за волосы из болота и взлетает вверх, как Мюнхгаузен",
+   "image": "A muddy swamp seen front-on under a bright blue sky. A man with a big tall tuft of hair on top of his head, in a green sweater, stands chest-deep in the mud. His right hand already grips the tuft of his own hair. A few reeds, a dead tree, clouds above. Vertical 9:16.",
+   "prompt": "0-1 s: the man takes a deep breath and grips his own hair tighter, his face determined. 1-2.5 s: he pulls upward on his hair and his body rises out of the mud, mud dripping from his sweater and legs. 2.5-4 s: his feet leave the swamp and he lifts off into the air, still holding his hair, rising above the reeds. 4-5 s: he lets go of his hair, spreads his arms wide and keeps floating upward toward the clouds, smiling. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan upward following him, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 10,
+   "at": "0:04–0:08",
+   "phrase": "Господь приготовил трапезу в виде врагов моих.",
+   "idea": "герой спокойно обедает за накрытым столом посреди поля, а враги с мечами стоят рядом и опускают оружие",
+   "image": "A wooden dining table with a white tablecloth stands in the middle of a dusty battlefield, seen front-on. A small hero in a blue tunic sits at the table with a fork in his hand; in front of him a plate with a roast chicken, bread and a cup. Behind the table three grumpy soldiers in grey armour stand with raised swords, glaring at him. Grey hills in the background. Vertical 9:16.",
+   "prompt": "0-1 s: the hero tucks a napkin into his collar, ignoring the soldiers. 1-2.5 s: he cuts the chicken and takes a calm bite, chewing happily; the soldiers lean forward with their swords raised, scowling. 2.5-4 s: the soldiers look at each other, confused, and slowly lower their swords to the ground. 4-5 s: the hero lifts his cup toward them as a toast; the soldiers stand still with drooping shoulders. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the hero, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 10,
+   "at": "0:10–0:14",
+   "phrase": "Ты есть решил со мной сразиться? Ха-ха! Аллилуйя!",
+   "idea": "огромный задира вызывает маленького героя на бой, а тот смеётся и радостно вскидывает руки",
+   "image": "A schoolyard seen front-on. On the right a huge bully in a black hoodie, twice as tall, stands with his fists up, glaring down. On the left a small hero in a blue tunic stands facing him. A low brick wall and a basketball hoop behind them, nobody else. Vertical 9:16.",
+   "prompt": "0-1 s: the bully cracks his knuckles and leans down toward the small hero, his mouth flapping with a threat. 1-2.5 s: the small hero looks up at him, then throws back his head and laughs, his mouth wide open, his body shaking with laughter. 2.5-4 s: he raises both arms high in joy and hops on the spot. 4-5 s: the bully steps back, lowers his fists and scratches his head, confused. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 10,
+   "at": "0:16–0:20",
+   "phrase": "мы, короче отожмём у тебя подписчиков",
+   "idea": "двое громил пытаются вырвать телефон у парня, он держит крепко, и они отступают",
+   "image": "A narrow city alley seen front-on, brick walls and a trash bin. A young man in a yellow jacket holds a large smartphone to his chest with both hands. Two thugs in striped shirts and caps stand on either side of him, both reaching for the phone. Nobody else. Vertical 9:16.",
+   "prompt": "0-1 s: the two thugs grab the phone and start pulling it away from the young man. 1-2.5 s: a tug-of-war: the young man leans back and holds the phone firmly, his feet planted, the thugs pull with gritted teeth. 2.5-4 s: the young man does not let go; the thugs lose their grip and stumble backward. 4-5 s: they look at each other, shrug and walk away out of the alley; the young man holds the phone tight and nods. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the left, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 12,
+   "at": "0:03–0:07",
+   "phrase": "Никто за тебя сражаться не будет.",
+   "idea": "боксёр на ринге оглядывается на свой угол — там пусто, он сам поднимает перчатки и идёт в бой",
+   "image": "A boxing ring seen front-on under bright lights. A young boxer in red shorts and red gloves stands in his corner, looking back at an empty stool and an empty corner, no coach. Across the ring a big opponent in black shorts waits with his gloves up. Empty dark hall around the ring. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boxer looks over his shoulder at the empty stool, then the other way, searching for his coach; nobody is there. 1.5-3 s: he turns back, takes a deep breath and bangs his gloves together. 3-4 s: he raises his gloves to his face. 4-5 s: he steps out of his corner toward the opponent with a firm stride. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the boxer, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 12,
+   "at": "0:11–0:15",
+   "phrase": "Я вон, когда вышел из похоронного бизнеса, они его практически весь потеряли.",
+   "idea": "человек отдаёт ключи двум партнёрам и уходит; без него у них всё валится из рук",
+   "image": "A small office seen front-on: a desk with neat stacks of folders, a tall shelf of binders behind it, a door on the right. A man in a dark suit stands by the door holding a ring of keys out toward two partners in grey suits standing at the desk. Vertical 9:16.",
+   "prompt": "0-1 s: the two partners take the keys from the man in the dark suit. 1-2 s: he nods, turns and walks out through the door on the right. 2-3.5 s: the partners turn to the desk, both grab the same stack of folders, pull in opposite directions and papers fly over the floor. 3.5-5 s: one of them bumps the shelf, binders slide off one by one, and the two stand among the scattered papers holding their heads. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 12,
+   "at": "0:17–0:21",
+   "phrase": "Потому что я для них проработал, поднял.",
+   "idea": "один человек толкает тяжёлую тележку в гору, а двое едут на ней и машут руками",
+   "image": "A dirt road going up a green hill, seen from the side. A man in a dark suit with rolled-up sleeves pushes a heavy wooden cart up the slope with both hands. Two men in grey suits sit on top of the cart among sacks of coins, waving their hands. A small town at the top of the hill. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man leans into the cart and pushes, his legs straining, the cart creaks forward up the hill. 1.5-3 s: he pushes harder, step by step; the two men on the cart wave and point ahead, giving orders. 3-4 s: the cart reaches the top of the hill near the town. 4-5 s: the man lets go, straightens up and wipes his forehead; the two men stay sitting on the sacks. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right following the cart, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 12,
+   "at": "0:23–0:27",
+   "phrase": "Я ушёл. И началось там там компромиссик, там",
+   "idea": "партнёр колеблется и берёт конверт под столом: начались компромиссы",
+   "image": "A small office seen front-on, papers scattered on the floor. At the desk a partner in a grey suit sits facing a sly man in a purple coat who holds a thick brown envelope under the edge of the desk. A wall clock behind them. Vertical 9:16.",
+   "prompt": "0-1 s: the sly man slides the envelope under the desk toward the partner and winks. 1-2.5 s: the partner looks left and right, hesitates, shakes his head a little. 2.5-4 s: he glances around again, then quickly takes the envelope and hides it inside his jacket. 4-5 s: the sly man grins and shakes his hand across the desk; the partner smiles nervously. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the desk, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 13,
+   "at": "0:01–0:05",
+   "phrase": "Если вы сейчас сидите, думаете, как мне переждать вот все эти сложные ситуации, ребята.",
+   "idea": "человек прячется под навесом от ливня и ждёт, поглядывая на часы",
+   "image": "A small doorway with a narrow awning on a grey street, seen front-on, heavy rain falling. A man in a brown coat stands pressed against the door under the awning, holding a closed umbrella and a briefcase. A big puddle in front of him. Dark storm clouds. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man looks up at the rain and pulls his coat tighter. 1.5-3 s: he checks his wristwatch, taps his foot, sighs. 3-4 s: he peeks out from under the awning, a drop hits his nose and he jerks back. 4-5 s: he leans against the door again, waiting, looking at the sky. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the man, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 13,
+   "at": "0:07–0:11",
+   "phrase": "Представьте, что война никогда не закончится.",
+   "idea": "он понимает, что ливень не кончится, раскрывает зонт и шагает под дождь по делам",
+   "image": "The same grey street in heavy rain, seen front-on. The man in a brown coat stands under the narrow awning holding a closed umbrella in one hand and a briefcase in the other. A big puddle in front of him, storm clouds above. Vertical 9:16.",
+   "prompt": "0-1 s: the man looks up at the endless rain and slowly nods to himself. 1-2.5 s: he opens the umbrella with a click and holds it over his head. 2.5-4 s: he steps out from under the awning and walks through the puddle, splashing. 4-5 s: he keeps walking along the street with a firm stride, briefcase swinging, rain falling on the umbrella. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right following him, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 13,
+   "at": "0:13–0:17",
+   "phrase": "И представьтее, что если бог предназначил вас постоянно быть мигрантами и миссионерами по этой жизни.",
+   "idea": "путник с чемоданом приходит в новую деревню и отдаёт хлеб первому встречному",
+   "image": "A dirt road leading into a small village of three houses, seen front-on. A traveller in a long coat carries a suitcase in one hand and a loaf of bread under his arm, walking toward the village. In front of the first house a villager in overalls stands holding a rake, watching him. Vertical 9:16.",
+   "prompt": "0-1.5 s: the traveller walks along the road toward the villager, the suitcase swinging. 1.5-3 s: he reaches the villager, sets the suitcase down and waves hello. 3-4 s: he breaks the loaf in two and hands half to the villager. 4-5 s: the villager takes the bread and smiles; they stand side by side and both take a bite. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the two, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 13,
+   "at": "0:43–0:48",
+   "phrase": "Думает: «Ну сейчас всё, я румынский гражданин, всё, я вообще. Ха, иди сюда, родной.",
+   "idea": "парень гордо машет купленным паспортом, полицейский кладёт руку ему на плечо и уводит",
+   "image": "A city square seen front-on. A young man in a flashy gold jacket stands in the middle, proudly holding up a small red passport in his raised hand, chin up. Behind him, two steps away, a stern police officer in a blue uniform stands with arms crossed. A fountain in the background. Vertical 9:16.",
+   "prompt": "0-1.5 s: the young man waves the passport high and puffs out his chest, grinning. 1.5-2.5 s: he spins it between his fingers and kisses it. 2.5-3.5 s: the police officer steps forward and puts his hand on the young man's shoulder. 3.5-5 s: the young man freezes, his grin drops, the officer takes the passport from his hand and leads him away by the arm, both walking off to the right. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 14,
+   "at": "0:04–0:08",
+   "phrase": "У давидачё, шикарная жизнь всегда была?",
+   "idea": "юный пастух в пещере с одной коркой хлеба и овцой: у Давида не было шикарной жизни",
+   "image": "Inside a rough stone cave seen front-on, a small fire on the floor. A young shepherd boy in a plain brown tunic sits on a rock holding a dry crust of bread; a sling and a wooden staff lean on the wall beside him. One sheep lies next to him. Rain falling outside the cave mouth. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy looks at the small crust of bread, then breaks it in half. 1.5-3 s: he gives one half to the sheep, which nibbles it. 3-4 s: he eats his half and pulls his tunic closer against the cold. 4-5 s: he looks out at the rain at the cave mouth and keeps chewing calmly. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the boy, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 14,
+   "at": "0:10–0:14",
+   "phrase": "Если бог ведёт меня по этой жизни, значит, я уже ни в чём не нуждаюсь.",
+   "idea": "пастух с овцами выходит на зелёный луг к ручью, ложится на траву довольный",
+   "image": "A green meadow with a small clear stream, seen from the side. A young shepherd boy with a wooden staff walks along a path at the left, three sheep following him. Sunny sky, one tree by the stream. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy walks along the path toward the stream, the sheep following him in a line. 1.5-3 s: he reaches the stream, kneels and drinks water from his cupped palm; the sheep start grazing. 3-4 s: he lies down on his back in the grass under the tree, the staff beside him. 4-5 s: he puts his hands behind his head and smiles at the sky while the sheep graze around him. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 14,
+   "at": "0:16–0:20",
+   "phrase": "Если бог в своём сердце и ты в чём-то нуждаешься, значит, ты так ещё и это не понял.",
+   "idea": "человек с полной корзиной хлеба в руках судорожно ищет мелочь по карманам, потом замечает корзину и смеётся",
+   "image": "A small street in front of a bakery, seen front-on. A man in a green coat holds a big wicker basket full of bread loaves in his left arm; his right hand is deep in his coat pocket. The bakery window behind him. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man frantically digs through one pocket, then the other, pulling out only lint, his face worried. 1.5-2.5 s: he turns his pockets inside out, shaking his head. 2.5-3.5 s: he finally looks down at the full basket in his arm and freezes. 3.5-5 s: he slaps his forehead and laughs, hugging the basket of bread to his chest. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the man, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 14,
+   "at": "0:23–0:27",
+   "phrase": "Если бога не будет в сердце. И будет всё. Ты всё потерял?",
+   "idea": "богач один за огромным столом среди золота, свеча гаснет, он сидит пустой",
+   "image": "A huge dark dining hall seen front-on. A rich man in a purple robe sits alone at the end of a very long empty table. Piles of gold coins and a golden crown lie around him on the table. One tall candle burns in front of him. Nobody else. Vertical 9:16.",
+   "prompt": "0-1.5 s: the rich man picks up a gold coin and turns it in his fingers, with an empty face. 1.5-2.5 s: he drops it onto the pile and looks along the long empty table. 2.5-4 s: the candle flame flickers and goes out, leaving thin smoke. 4-5 s: he slumps in his chair and lowers his head, alone among the gold. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 15,
+   "at": "0:02–0:06",
+   "phrase": "Нужно просто име понимать, с кем, кого что тебе надо разрушить.",
+   "idea": "человек простукивает стену молотом, находит нужный кирпич и одним ударом пробивает её — за ней свет",
+   "image": "A long grey brick wall seen front-on, with one brick in the middle slightly cracked. A man in a work shirt stands before the wall holding a sledgehammer. A thin line of light shines through the crack. Nothing else. Vertical 9:16.",
+   "prompt": "0-1.5 s: the man walks along the wall, tapping the bricks lightly with the hammer, listening. 1.5-2.5 s: he stops at the cracked brick, taps it again and nods. 2.5-4 s: he swings the sledgehammer back and strikes the cracked brick; the bricks around it fall away and bright light pours through the hole. 4-5 s: he lowers the hammer and steps toward the light. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 15,
+   "at": "0:17–0:21",
+   "phrase": "Потому что богатство нечастивых переведёт куда? Руки правидных.",
+   "idea": "мешок монет со стола жадного богача сам скользит в раскрытые ладони честного работника",
+   "image": "A long wooden table seen front-on. At the left end a fat greedy man in a top hat sits clutching a big sack of gold coins. At the right end a humble worker in dirty overalls stands with his palms open. The sack sits on the table between them. Vertical 9:16.",
+   "prompt": "0-1 s: the greedy man pats the sack and grins. 1-2.5 s: the sack slips out of his hands and slides along the table toward the worker, coins clinking. 2.5-4 s: the greedy man grabs after it but misses and falls off his chair. 4-5 s: the sack stops in the worker's open palms; he lifts it and looks at it, surprised. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat pan to the right following the sack, no other camera moves. 4 seconds."
+  },
+  {
+   "n": 15,
+   "at": "0:37–0:42",
+   "phrase": "ты знаешь, что тебе четверых там или пятерых надо просто укатать на ринге.",
+   "idea": "боксёр укладывает последнего соперника, и судья надевает ему чемпионский пояс",
+   "image": "A boxing ring seen front-on under bright lights. A boxer in red shorts faces a last opponent in black shorts; three other opponents already sit dazed on the mat at the edge of the ring. A referee in a striped shirt stands at the side holding a golden championship belt. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boxer in red dodges a slow punch from the opponent. 1.5-2.5 s: he throws one big punch and the opponent wobbles and sits down on the mat beside the others. 2.5-4 s: the referee walks over to the boxer and wraps the golden belt around his waist. 4-5 s: the boxer raises both gloves high in victory. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-in toward the boxer, no other camera moves. 5 seconds."
+  },
+  {
+   "n": 15,
+   "at": "1:02–1:06",
+   "phrase": "Ну, как еврей говорит: «Всё, что люди делают, — делай».",
+   "idea": "человек на острове смотрит, как рыбак чинит сеть, садится рядом и начинает делать так же",
+   "image": "A sandy island shore seen front-on, palm tree, blue sea. A fisherman in a straw hat sits on an upturned boat mending a big net. A curious man in a white shirt stands next to him, watching, hands on knees. A second piece of net and a needle lie on the boat beside the fisherman. Vertical 9:16.",
+   "prompt": "0-1.5 s: the curious man watches the fisherman pass the needle through the net, tilting his head. 1.5-2.5 s: he sits down on the boat beside him and picks up the second piece of net and the needle. 2.5-4 s: he copies the fisherman, pushing the needle through the net the same way. 4-5 s: the fisherman glances at his work and nods; both keep mending side by side. All characters and objects are already in the first frame, nothing new appears; the background stays the same. Camera: one slow flat zoom-out, no other camera moves. 4 seconds."
+  }
+ ]
 }
