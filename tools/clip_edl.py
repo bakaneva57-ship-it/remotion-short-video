@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Перекройка нарезки по её правкам: монтажный список слов (edl.json) → новая база без пауз + words.json с новыми таймкодами.
+Использование: python3 tools/clip_edl.py <источник> <№>   (список: projects/dadaria-reels/media/clip-inserts/<источник>/<№>/edl.json)
+edl.json: {"segments": [{"from": i0, "to": i1, "drop": [idx…], "end": секунды(необяз.)}, …], "text": {"idx": "новый текст"}}
+Сегменты идут в том порядке, как их надо склеить (хук можно поставить первым). Оригиналы базы и слов сохраняются в v1/ один раз.
+После перекройки запустить сборку: curl -X POST 127.0.0.1:8765/api/clips/<источник>/<№>/render (или tools/etot_build.py)."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parent.parent
+OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
+PAD_IN, PAD_OUT = 0.08, 0.12
+
+
+def main() -> None:
+    src, n = sys.argv[1], int(sys.argv[2])
+    d = HOME / "projects/dadaria-reels/media/clip-inserts" / src / f"{n:02d}"
+    base = OUT / f"нарезка-{n:02d}-вариант-Б-без-пауз.mp4"
+    v1 = d / "v1"
+    if not v1.exists():  # оригиналы один раз, чтобы можно было вернуться
+        v1.mkdir()
+        shutil.copy2(d / "words.json", v1 / "words.json")
+        shutil.copy2(base, v1 / base.name)
+    words = json.loads((v1 / "words.json").read_text(encoding="utf-8"))  # всегда от оригинала
+    edl = json.loads((d / "edl.json").read_text(encoding="utf-8"))
+    s = lambda i: words[i]["startMs"] / 1000
+    e = lambda i: words[i]["endMs"] / 1000
+    cuts, new_words, t_out = [], [], 0.0
+    for seg in edl["segments"]:
+        drop = set(seg.get("drop", []))
+        run = [i for i in range(seg["from"], seg["to"] + 1)]
+        parts, cur = [], []
+        for i in run:
+            if i in drop:
+                if cur:
+                    parts.append(cur)
+                cur = []
+            else:
+                cur.append(i)
+        if cur:
+            parts.append(cur)
+        for k, p in enumerate(parts):
+            a = s(p[0]) - PAD_IN
+            if p[0] > 0:
+                a = max(a, (e(p[0] - 1) + s(p[0])) / 2)
+            end = seg["end"] if (seg.get("end") and k == len(parts) - 1) else e(p[-1]) + PAD_OUT
+            if p[-1] + 1 < len(words) and not (seg.get("end") and k == len(parts) - 1):
+                end = min(end, (e(p[-1]) + s(p[-1] + 1)) / 2 + 0.05)
+            a = max(a, 0.0)
+            for i in p:
+                new_words.append({**words[i], "startMs": round((s(i) - a + t_out) * 1000), "endMs": round((min(e(i), end) - a + t_out) * 1000),
+                                  "text": edl.get("text", {}).get(str(i), words[i]["text"])})
+            cuts.append((a, end))
+            t_out += end - a
+    fc, ins = [], []
+    for k, (a, b) in enumerate(cuts):
+        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,"
+                  f"afade=t=in:d=0.02,afade=t=out:st={max(0.0, b - a - 0.02):.3f}:d=0.02[a{k}]")
+        ins.append(f"[v{k}][a{k}]")
+    fc.append("".join(ins) + f"concat=n={len(cuts)}:v=1:a=1[v][a]")
+    tmp = base.with_suffix(".new.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v1 / base.name), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(base)
+    (d / "words.json").write_text(json.dumps(new_words, ensure_ascii=False), encoding="utf-8")
+    ed = d / "words.edited.json"
+    if ed.is_file():  # её старая правка текста относилась к старому порядку слов
+        ed.rename(d / "v1" / "words.edited.json")
+    print(f"перекроено: {len(cuts)} кусков, {t_out:.1f} с, слов {len(new_words)}")
+
+
+main()
