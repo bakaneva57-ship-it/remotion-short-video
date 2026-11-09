@@ -769,7 +769,7 @@
   {
    "from": 1.6,
    "to": 2.6,
-   "text": "ЗА 60 СЕКУНД",
+   "text": "ЗА МИНУТУ",
    "src": "assets/stock/video/time-spiral.mp4",
    "video": true
   },
@@ -798,8 +798,8 @@
    "from": 33.3,
    "to": 34.5,
    "text": "ЧИТАЙТЕ ОПИСАНИЕ",
-   "src": "assets/stock/video/learning.mp4",
-   "video": true
+   "src": "assets/stock/algorithm.jpg",
+   "video": false
   },
   {
    "from": 36.4,
@@ -813,10 +813,9 @@
   {
    "from": 6.3,
    "to": 7.5,
-   "src": "assets/library/экран-чаты-соцсети/099-рилс-собака-и-картина.mp4",
-   "at": 2.0,
-   "zoom": 1.3,
-   "why": "копировать любой ролик: чужие рилсы"
+   "src": "assets/library/жизнь-быт-путешествия/039-девушка-в-кафе-говорит.mp4",
+   "at": 1.0,
+   "why": "копировать любой ролик: блогер снимает себя"
   },
   {
    "from": 9.4,
@@ -832,6 +831,7 @@
    "src": "assets/library/экран-монтаж-звук/040-капкат-таймлайн-крупно.mp4",
    "at": 2.0,
    "zoom": 1.3,
+   "nocap": true,
    "why": "монтаж"
   },
   {

@@ -11,7 +11,7 @@ const ease = Easing.out(Easing.cubic);
 const SFX_VOL = 0.12;
 
 type Cap = { from: number; to: number; words: { text: string; accent: boolean }[] };
-type Full = { from: number; to: number; src: string; at: number; crop?: boolean; zoom?: number };
+type Full = { from: number; to: number; src: string; at: number; crop?: boolean; nocap?: boolean; zoom?: number };
 type Win = { from: number; to: number; src: string; video?: boolean; at?: number; w: number; h: number; zoom?: number };
 export type RusuPlan = {
   video: string; duration: number; anchor: [number, number]; shots: { from: number; to: number; zoom: number; dx?: number }[]; captions: Cap[];
@@ -69,7 +69,7 @@ export const RusuTalk: React.FC<{ plan: RusuPlan }> = ({ plan }) => {
             </div>
           </AbsoluteFill>
         </AbsoluteFill>)}
-      {cap && !card && !(full?.crop) && (
+      {cap && !card && !(full?.crop || full?.nocap) && (
         <div style={{ position: "absolute", left: 50, right: 50, top: capY * 1920, transform: "translateY(-50%)", textAlign: "center", fontWeight: 900, fontSize: CAP,
           letterSpacing: "-0.03em", lineHeight: 1.02, textShadow: "0 2px 4px rgba(0,0,0,0.55), 0 4px 18px rgba(0,0,0,0.6), 0 0 36px rgba(0,0,0,0.45)",
           opacity: fade } as React.CSSProperties}>
