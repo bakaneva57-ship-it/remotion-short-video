@@ -16,7 +16,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "inserts": {}}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 4, "red_one": False, "inserts": {}}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -100,6 +100,24 @@ def list_label(words: list, s: int, e: int, n: int = 4) -> str:
     return re.sub(r"[.,?!:;]$", "", " ".join(ws[:n]))
 
 
+def snap_inserts(ins: list, caps: list) -> list:
+    """Границы вставки не режут подпись (её правка 9.11 к №1): подпись на стыке вставки целиком уходит на вставку или целиком с неё."""
+    for x in ins:
+        for c in caps:
+            if c["from"] < x["to"] < c["to"]:
+                if c["to"] - x["to"] <= 0.9 and c["to"] - x["from"] <= x["max"]:
+                    x["to"] = round(c["to"], 2)
+                else:
+                    x["to"] = round(c["from"], 2)
+                break
+        for c in caps:
+            if c["from"] < x["from"] < c["to"]:
+                x["from"] = round(c["from"], 2) if x["from"] - c["from"] <= 0.6 else round(c["to"], 2)
+                break
+        x["len"] = round(x["to"] - x["from"], 2)
+    return ins
+
+
 def schedule_inserts(ins: list, dur: float, min_gap: float = 1.5, min_base: float = 2.0, first: float = 2.0) -> list:
     """Раскладка вставок без «мигания» базы: [{from, len, max}] → + to.
     Первая не раньше first; базы между вставками меньше min_gap — стыкуем встык (общая граница); от min_gap до min_base —
@@ -176,7 +194,7 @@ def main() -> None:
             t = edited[i] if edited and i < len(edited) else FIX.get(t, t)
             words.append((t, x["startMs"] / 1000, x["endMs"] / 1000))
         # перечисления: пункт → номер; на границах пунктов фразы рвутся принудительно
-        lists_w = detect_lists(words)
+        lists_w = [] if par.get("no_lists") else detect_lists(words)
         item_of, cut = {}, set()  # индекс слова → (№ списка, № пункта)
         for li, lst in enumerate(lists_w):
             for n, (s, e) in enumerate(lst, 1):
@@ -193,7 +211,8 @@ def main() -> None:
                 cidx.append(i)
             cur.append(w)
             gap = (words[i + 1][1] - w[2]) if i + 1 < len(words) else 9
-            if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or len(cur) >= 4 or gap > 0.5:
+            tiny = len(re.sub(r"\W", "", w[0])) <= 2 and not re.search(r"[.,?!]$", w[0])  # слово из 1–2 букв не заканчивает подпись (её правка 9.11: «слова по одной букве не стоят»)
+            if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or (len(cur) >= par["max_words"] and not tiny) or gap > 0.5:
                 chunks.append(cur)
                 cur = []
         if cur:
@@ -218,7 +237,7 @@ def main() -> None:
                 lab = list_label(words, s, s + len(c) - 1, 6) if s == lists_w[li][n - 1][0] else re.sub(r"[.,?!:;]$", "", " ".join(txt))
                 row |= {"key": False, "small": "", "big": lab, "mode": "list", "list": li, "item": n}
             elif i in keys and len(txt) >= 2:
-                sm = 1 if len(txt) <= 3 else 2
+                sm = len(txt) - 1 if par["red_one"] else (1 if len(txt) <= 3 else 2)  # red_one: красным одно слово (её правка к №12)
                 row |= {"key": True, "small": re.sub(r"[.,]$", "", " ".join(txt[:sm])), "big": re.sub(r"[.,]$", "", " ".join(txt[sm:]))}
             else:
                 row |= {"key": False, "small": "", "big": re.sub(r"[.,]$", "", " ".join(txt))}
@@ -254,7 +273,7 @@ def main() -> None:
                                         capture_output=True, text=True, check=True).stdout)
             mx = round(max(1.0, clip - trim - 0.1), 2)  # дальше исходника вставки не тянем (иначе стоп-кадр/чёрное)
             ins.append({"file": f.name, "from": start, "len": min(ov.get("len", 4.0), mx), "max": mx, "trim_in": trim, "score": round(best, 2)})
-        ins = schedule_inserts(ins, dur, par["min_gap"], par["min_base"])
+        ins = snap_inserts(schedule_inserts(ins, dur, par["min_gap"], par["min_base"]), caps)
         pub = REM / "public/etot" / f"{a.src}-{nn}"
         pub.mkdir(parents=True, exist_ok=True)
         shutil.copy(base, pub / "base.mp4")

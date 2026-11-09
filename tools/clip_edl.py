@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Перекройка нарезки по её правкам: монтажный список слов (edl.json) → новая база без пауз + words.json с новыми таймкодами.
 Использование: python3 tools/clip_edl.py <источник> <№>   (список: projects/dadaria-reels/media/clip-inserts/<источник>/<№>/edl.json)
-edl.json: {"segments": [{"from": i0, "to": i1, "drop": [idx…], "end": секунды(необяз.), "join": "fade"(плавная склейка с прошлым куском, 0,3 с)}, …], "text": {"idx": "новый текст"}}
+edl.json: {"segments": [{"from": i0, "to": i1, "drop": [idx…], "end": секунды(необяз.), "join": "fade"(плавная склейка с прошлым куском, 0,3 с)}, …], "text": {"idx": "новый текст"}, "max_gap": 0.8(необяз.: резать паузы длиннее, с)}
 Сегменты идут в том порядке, как их надо склеить (хук можно поставить первым). Оригиналы базы и слов сохраняются в v1/ один раз.
 После перекройки запустить сборку: curl -X POST 127.0.0.1:8765/api/clips/<источник>/<№>/render (или tools/etot_build.py)."""
 import json
@@ -43,6 +43,18 @@ def main() -> None:
                 cur.append(i)
         if cur:
             parts.append(cur)
+        mg = edl.get("max_gap")  # паузы длиннее max_gap секунд режем: пауза между словами остаётся ≈ 0,2 с
+        if mg:
+            split = []
+            for p in parts:
+                c = [p[0]]
+                for i in p[1:]:
+                    if s(i) - e(c[-1]) > mg:
+                        split.append(c)
+                        c = []
+                    c.append(i)
+                split.append(c)
+            parts = split
         for k, p in enumerate(parts):
             a = s(p[0]) - PAD_IN
             if p[0] > 0:
@@ -62,7 +74,7 @@ def main() -> None:
             t_out += end - a
     fc = []
     for k, (a, b) in enumerate(cuts):
-        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,fps=30[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,"
+        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,fps=30,settb=1/30[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,"
                   f"afade=t=in:d=0.02,afade=t=out:st={max(0.0, b - a - 0.02):.3f}:d=0.02[a{k}]")
     cv, ca, clen = "[v0]", "[a0]", cuts[0][1] - cuts[0][0]
     for k in range(1, len(cuts)):
@@ -71,7 +83,7 @@ def main() -> None:
             fc.append(f"{cv}[v{k}]xfade=transition=fade:duration={FADE}:offset={clen - FADE:.3f}[vx{k}];{ca}[a{k}]acrossfade=d={FADE}[ax{k}]")
             clen += ln - FADE
         else:
-            fc.append(f"{cv}{ca}[v{k}][a{k}]concat=n=2:v=1:a=1[vx{k}][ax{k}]")
+            fc.append(f"{cv}{ca}[v{k}][a{k}]concat=n=2:v=1:a=1[vc{k}][ax{k}];[vc{k}]settb=1/30[vx{k}]")
             clen += ln
         cv, ca = f"[vx{k}]", f"[ax{k}]"
     fc.append(f"{cv}null[v];{ca}anull[a]")
