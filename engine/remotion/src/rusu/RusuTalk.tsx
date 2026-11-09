@@ -55,8 +55,9 @@ export const RusuTalk: React.FC<{ plan: RusuPlan }> = ({ plan }) => {
         <Media src={full.src} video from={full.from} at={full.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${(full.crop ? 1.32 : full.zoom ?? 1) + 0.05 * (t - full.from)})`, transformOrigin: full.crop ? "0% 100%" : undefined }} />
       </AbsoluteFill>}
       {full?.crop && (  // у мужчины в кофте вшиты чужие английские субтитры: блюрим, а не режем (решение 8.11)
-        <div style={{ position: "absolute", left: 180, top: 730, width: 900, height: 340, borderRadius: 70, opacity: pop(full.from),
-          backdropFilter: "blur(38px)", WebkitBackdropFilter: "blur(38px)" } as React.CSSProperties} />)}
+        <div style={{ position: "absolute", left: 120, top: 690, width: 1240, height: 430, borderRadius: 120, opacity: pop(full.from),
+          backdropFilter: "blur(64px)", WebkitBackdropFilter: "blur(64px)", background: "rgba(150,148,142,0.62)",  // подложка в тон свитера: текст под ней не читается
+          WebkitMaskImage: "radial-gradient(ellipse at center, black 62%, transparent 100%)", maskImage: "radial-gradient(ellipse at center, black 62%, transparent 100%)" } as React.CSSProperties} />)}
       {win && (
         <div style={{ position: "absolute", left: (1080 - win.w) / 2, top: 1090, width: win.w, height: win.h, borderRadius: 34, overflow: "hidden",
           border: `5px solid ${OUTLINE}`, boxShadow: "0 16px 44px rgba(0,0,0,0.5)", background: "#111", opacity: pop(win.from),
