@@ -7,8 +7,8 @@ import { Help, Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 
 const VERDICTS = [["take", "Берём"], ["skip", "Не берём"], ["later", "Позже"]] as const;
-type Filter = "all" | "none" | "take" | "skip" | "later";
-const FILTERS: [Filter, string][] = [["all", "Все"], ["none", "Без решения"], ["take", "Берём"], ["later", "Позже"], ["skip", "Не берём"]];
+type Filter = "all" | "none" | "take" | "skip" | "later" | "wip" | "ready";
+const FILTERS: [Filter, string][] = [["all", "Все"], ["none", "Без решения"], ["take", "Берём"], ["later", "Позже"], ["skip", "Не берём"], ["wip", "В работе"], ["ready", "Готово"]];
 const num = (x: number) => String(x).replace(".", ",");
 
 function Prompt({ label, text }: { label: string; text: string }) {
@@ -90,6 +90,11 @@ function Stages({ c, src, onSaved }: { c: Clip; src: string; onSaved: () => void
   );
 }
 
+type Phase = "ready" | "wip" | "new";
+const phaseOf = (c: Clip): Phase => (c.stages.build ? "ready" : c.stages.text || c.stages.inserts ? "wip" : "new");
+const FOLD_KEY = "clips-open";  // какие ролики развёрнуты вручную (только удобство, в браузере)
+const readOpen = (): Record<string, boolean> => { try { return JSON.parse(localStorage.getItem(FOLD_KEY) ?? "{}"); } catch { return {}; } };
+
 function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => void }) {
   const [comment, setComment] = useState(c.comment);
   const [err, setErr] = useState<string | null>(null);
@@ -97,8 +102,30 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
   const save = (verdict: string, text = comment) =>
     api.clipDecision(c.id, verdict, text).then(() => { setErr(null); onSaved(); }, (e: Error) => setErr(e.message));
   const link = `${src.url}&t=${c.t_from}s`;
+  const phase = phaseOf(c);
+  const [open, setOpen] = useState<boolean>(() => readOpen()[c.id] ?? phase !== "ready");  // готовый ролик свёрнут сам
+  const toggle = () => { const v = !open; setOpen(v); try { localStorage.setItem(FOLD_KEY, JSON.stringify({ ...readOpen(), [c.id]: v })); } catch { /* без памяти браузера работает */ } };
+  const dots = (["text", "inserts", "build"] as const).map((k) => (c.stages[k] ? "●" : "○")).join("");
+  if (!open) {
+    return (
+      <li className={`cl-row cl-fold ${c.verdict ?? "none"} ph-${phase}`}>
+        <span className="cl-no">{c.n}</span>
+        <span className="cl-hook"><q>{c.hook}</q></span>
+        <span className="small">{phase === "ready" ? <b className="status-ok">✓ готов</b> : <span className="muted">{dots}</span>}</span>
+        <span className="row">
+          {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
+          <button onClick={toggle} aria-expanded={false}>Развернуть</button>
+        </span>
+      </li>
+    );
+  }
   return (
-    <li className={`cl-row ${c.verdict ?? "none"}`}>
+    <li className={`cl-row ${c.verdict ?? "none"} ph-${phase}`}>
+      <span className="cl-fold-bar">
+        <span className="small muted">этапы {dots}</span>
+        {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
+        <button onClick={toggle} aria-expanded={true}>Свернуть</button>
+      </span>
       <span className="cl-no">{c.n}</span>
       <span className="cl-time">
         <a href={link} target="_blank" rel="noreferrer" aria-label={`Открыть ролик на ${mmss(c.t_from)}`}>{mmss(c.t_from)}–{mmss(c.t_to)}</a>
@@ -194,8 +221,9 @@ function Source({ src, onSaved }: { src: ClipSource; onSaved: () => void }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [msg, setMsg] = useState<string | null>(null);
   const taken = src.clips.filter((c) => c.verdict === "take").length;
-  const count = (f: Filter) => src.clips.filter((c) => (f === "all" ? true : f === "none" ? !c.verdict : c.verdict === f)).length;
-  const shown = src.clips.filter((c) => (filter === "all" ? true : filter === "none" ? !c.verdict : c.verdict === filter));
+  const pass = (c: Clip, f: Filter) => (f === "all" ? true : f === "none" ? !c.verdict : f === "wip" ? phaseOf(c) === "wip" : f === "ready" ? phaseOf(c) === "ready" : c.verdict === f);
+  const count = (f: Filter) => src.clips.filter((c) => pass(c, f)).length;
+  const shown = src.clips.filter((c) => pass(c, filter));
   const w = src.work;
   const busy = w && w.stage !== "done" && w.stage !== "failed";
   return (

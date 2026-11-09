@@ -793,7 +793,7 @@ def clips() -> dict[str, Any]:
             c["variants"] = []
             ins = KNOWLEDGE / "clips" / f"inserts-{s['id']}.json"
             idir = _insert_dir(s["id"], c["n"])
-            c["uploads"] = sorted(x.name for x in idir.iterdir()) if idir.is_dir() else []
+            c["uploads"] = sorted(x.name for x in idir.iterdir() if x.suffix.lower() in VIDEO_EXT | {".png", ".jpg", ".jpeg", ".webp"}) if idir.is_dir() else []
             j = json.loads(ins.read_text(encoding="utf-8")) if ins.is_file() else {}
             c["inserts"] = [i for i in j.get("inserts", []) if i["n"] == c["n"]]
             c["stages"] = _clip_stages(c["id"])

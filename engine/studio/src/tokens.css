@@ -506,3 +506,13 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .cl-stages { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .cl-stages button { padding: 3px 8px; font-size: var(--t-small); }
 .cl-stages button[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--glow); }
+
+/* цвет блока ролика по этапам: серый — не начат, жёлтый — в работе, зелёный — готов */
+.cl-row.ph-new { border-left: 6px solid var(--line, #bbb); }
+.cl-row.ph-wip { border-left: 6px solid #e0b400; background: color-mix(in srgb, #e0b400 9%, transparent); }
+.cl-row.ph-ready { border-left: 6px solid var(--ok); background: color-mix(in srgb, var(--ok) 11%, transparent); }
+.cl-row.cl-fold { display: flex; gap: 12px; align-items: center; padding-block: 6px; }
+.cl-row.cl-fold .cl-hook { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-fold-bar { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.btn { padding: 3px 8px; border: 1px solid var(--ink); border-radius: 6px; text-decoration: none; color: var(--ink); font-size: var(--t-small); }
+.cl-fold-bar { grid-column: 1 / -1; }
