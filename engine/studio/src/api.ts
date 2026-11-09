@@ -148,6 +148,12 @@ export const api = {
   montage: (src: string, n: number) => req<Montage>(`/api/clips/${encodeURIComponent(src)}/${n}/montage`),
   saveMontage: (src: string, n: number, p: MontageParams) => fetch(`/api/clips/${encodeURIComponent(src)}/${n}/montage`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }),
   renderClip: (src: string, n: number) => post<{ started: boolean }>(`/api/clips/${encodeURIComponent(src)}/${n}/render`, {}),
+  transcript: (src: string, n: number) => req<{ words: { t: string; from: number; orig: string }[]; edited: boolean }>(`/api/clips/${encodeURIComponent(src)}/${n}/transcript`),
+  saveTranscript: (src: string, n: number, words: string[]) => fetch(`/api/clips/${encodeURIComponent(src)}/${n}/transcript`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ words }) })
+    .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? `Ошибка ${r.status}`); }),
+  clipNotes: (src: string, n: number) => req<{ notes: { text: string; time: string }[]; work: Work | null }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`),
+  addClipNote: (src: string, n: number, text: string) => post<{ event: string }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`, { text }),
+  addClipNoteAll: (src: string, text: string) => post<{ event: string }>(`/api/clips/${encodeURIComponent(src)}/notes-all`, { text }),
   clipsWork: (source: string) => post<{ work: Work }>(`/api/clips/${encodeURIComponent(source)}/work`, {}),
   youtube: () => req<YtShelf>("/api/youtube"),
   addYoutube: (urls: string[]) => post<{ tasks: string[]; count: number }>("/api/youtube/refs", { urls }),

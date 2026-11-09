@@ -169,9 +169,12 @@ def main() -> None:
                                    capture_output=True, text=True, check=True).stdout)
         par = {**DEFAULTS, **(json.loads((d / "montage.json").read_text(encoding="utf-8")) if (d / "montage.json").is_file() else {})}
         words = []
-        for x in json.loads(words_f.read_text(encoding="utf-8")):
+        edited_f = d / "words.edited.json"  # её правки текста распознавания из Студии (таймкоды те же)
+        edited = json.loads(edited_f.read_text(encoding="utf-8")) if edited_f.is_file() else None
+        for i, x in enumerate(json.loads(words_f.read_text(encoding="utf-8"))):
             t = x["text"].strip()
-            words.append((FIX.get(t, t), x["startMs"] / 1000, x["endMs"] / 1000))
+            t = edited[i] if edited and i < len(edited) else FIX.get(t, t)
+            words.append((t, x["startMs"] / 1000, x["endMs"] / 1000))
         # перечисления: пункт → номер; на границах пунктов фразы рвутся принудительно
         lists_w = detect_lists(words)
         item_of, cut = {}, set()  # индекс слова → (№ списка, № пункта)

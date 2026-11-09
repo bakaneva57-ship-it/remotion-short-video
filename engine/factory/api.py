@@ -787,10 +787,10 @@ def clips() -> dict[str, Any]:
     for s in by.values():
         s["clips"].sort(key=lambda c: c["n"])  # № = место по итогу, как в таблице исследования
         for c in s["clips"]:  # готовая нарезка (tools/cut_clips.sh) показывается прямо в Студии
-            f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{c['n']:02d}.mp4"
+            # её решение 9.11: показываем одну версию, «ЭТОТ»; старые варианты остаются в папке, но не показываются
+            f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{c['n']:02d}-ЭТОТ.mp4"
             c["draft"] = f"/files/renders/ЧЕРНОВИКИ/нарезка/{f.name}" if f.is_file() else None
-            c["variants"] = [{"name": v.stem.split("-", 2)[-1].replace("-", " ") if v.stem.count("-") > 1 else "", "url": f"/files/renders/ЧЕРНОВИКИ/нарезка/{v.name}"}
-                             for v in sorted(f.parent.glob(f"нарезка-{c['n']:02d}-*.mp4"))]
+            c["variants"] = []
             ins = KNOWLEDGE / "clips" / f"inserts-{s['id']}.json"
             idir = _insert_dir(s["id"], c["n"])
             c["uploads"] = sorted(x.name for x in idir.iterdir()) if idir.is_dir() else []
@@ -871,6 +871,95 @@ def clip_render(source_id: str, n: int) -> dict[str, Any]:
     subprocess.Popen(["python3", str(FACTORY / "tools" / "etot_build.py"), source_id, str(n), str(c["t_from"]), str(c["t_to"])],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     return {"started": True}
+
+
+def _etot_fix() -> dict[str, str]:
+    """Автоподмены слов из tools/etot_build.py (FIX), чтобы редактор показывал то же, что видит сборка."""
+    import re
+    m = re.search(r"^FIX = (\{.*\})$", (FACTORY / "tools" / "etot_build.py").read_text(encoding="utf-8"), re.M)
+    return __import__("ast").literal_eval(m.group(1)) if m else {}
+
+
+class TranscriptIn(BaseModel):
+    words: list[str]
+
+
+class NoteIn(BaseModel):
+    text: str
+
+
+@app.get("/api/clips/{source_id}/{n}/transcript")
+def clip_transcript(source_id: str, n: int) -> dict[str, Any]:
+    """Слова, которые услышала нейронка (words.json), с её правками (words.edited.json) поверх; таймкоды не меняются."""
+    d = _insert_dir(source_id, n)
+    src, ed = d / "words.json", d / "words.edited.json"
+    if not src.is_file():
+        return {"words": [], "edited": False}
+    raw = json.loads(src.read_text(encoding="utf-8"))
+    fix = _etot_fix()
+    texts = json.loads(ed.read_text(encoding="utf-8")) if ed.is_file() else [fix.get(w["text"].strip(), w["text"].strip()) for w in raw]
+    return {"words": [{"t": t, "from": round(w["startMs"] / 1000, 2), "orig": w["text"].strip()} for t, w in zip(texts, raw)], "edited": ed.is_file()}
+
+
+@app.put("/api/clips/{source_id}/{n}/transcript")
+def clip_transcript_save(source_id: str, n: int, body: TranscriptIn) -> dict[str, Any]:
+    """Сохранить правку текста (по слову на позицию) → База clip.transcript_edit → пересборка субтитров."""
+    d = _insert_dir(source_id, n)
+    src = d / "words.json"
+    if not src.is_file():
+        raise HTTPException(404, "расшифровки этого момента ещё нет")
+    raw = json.loads(src.read_text(encoding="utf-8"))
+    if len(body.words) != len(raw):
+        raise HTTPException(400, "число слов должно совпадать; склеивать и делить слова нельзя, только править текст")
+    words = [t.strip() for t in body.words]
+    changed = [{"i": i, "was": w["text"].strip(), "now": t} for i, (w, t) in enumerate(zip(raw, words)) if w["text"].strip() != t]
+    (d / "words.edited.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+    ev = E.emit("clip.transcript_edit", f"clip:{source_id.lower()}-{n:02d}", {"changed": changed[:200], "count": len(changed)},
+                actor="user", source="Студия: Нарезка")
+    return {"event": ev["id"], "changed": len(changed)}
+
+
+@app.post("/api/clips/{source_id}/{n}/notes")
+def clip_note(source_id: str, n: int, body: NoteIn) -> dict[str, Any]:
+    """«Правки к ролику»: дословно в Базу (clip.note) и заказом дежурному (kind clip, note)."""
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустая правка")
+    clip = f"clip:{source_id.lower()}-{n:02d}"
+    if not any(c["id"] == clip for c in _clips()):
+        raise HTTPException(404, "нет такого момента")
+    ev = E.emit("clip.note", clip, {"text": text}, actor="user", source="Студия: Нарезка")
+    subj = f"clip:{source_id.lower()}-{n:02d}-note"
+    cur = W.status(subj)
+    if not cur or cur["stage"] in ("done", "failed"):
+        W.request(subj, "clip", [clip], note=text)
+    return {"event": ev["id"], "work": W.status(subj)}
+
+
+@app.get("/api/clips/{source_id}/{n}/notes")
+def clip_notes(source_id: str, n: int) -> dict[str, Any]:
+    clip = f"clip:{source_id.lower()}-{n:02d}"
+    return {"notes": [{"text": e["data"]["text"], "time": e["time"]} for e in reversed(E.find("clip.note", clip))],
+            "work": W.status(f"{clip}-note")}
+
+
+@app.post("/api/clips/{source_id}/notes-all")
+def clips_note_all(source_id: str, body: NoteIn) -> dict[str, Any]:
+    """«Общие правки» на все нарезки источника: База (clip.note, scope all), правило в knowledge/rules/clips-general.md, заказ дежурному."""
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустая правка")
+    subj = f"clip:{source_id.lower()}"
+    ev = E.emit("clip.note", subj, {"text": text, "scope": "all"}, actor="user", source="Студия: Нарезка")
+    rules = KNOWLEDGE / "rules" / "clips-general.md"
+    if not rules.is_file():
+        rules.write_text("# Общие правки к нарезкам (её слова из Студии, применяются ко всем роликам)\n\nДобавляется сверху вниз, старое не стирается.\n\n", encoding="utf-8")
+    with rules.open("a", encoding="utf-8") as f:
+        f.write(f"- {datetime.now():%d.%m.%Y} ({source_id}): {text}\n")
+    cur = W.status(f"{subj}-all")
+    if not cur or cur["stage"] in ("done", "failed"):
+        W.request(f"{subj}-all", "clip", [subj], note=text)
+    return {"event": ev["id"]}
 
 
 @app.post("/api/clips/{source_id}/work")

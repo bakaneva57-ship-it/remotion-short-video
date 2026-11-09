@@ -1,7 +1,7 @@
 // Страница «Нарезка» (architecture/clipper-v0.1.md): моменты длинного YouTube-ролика, которые завод предлагает вырезать в шортсы.
 // Она решает по каждому: берём / не берём / позже (+ комментарий); одобренные уходят дежурному кнопкой «Отдать в работу».
-import { useState } from "react";
-import { api, img, type Clip, type ClipSource } from "../api";
+import { useEffect, useState } from "react";
+import { api, img, type Clip, type ClipSource, type Work } from "../api";
 import { hm, mmss } from "../ui/format";
 import { Help, Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -17,6 +17,57 @@ function Prompt({ label, text }: { label: string; text: string }) {
       <b className="small">{label}</b>
       <textarea readOnly value={text} rows={5} onFocus={(e) => e.currentTarget.select()} />
       <button onClick={() => navigator.clipboard.writeText(text)}>Скопировать</button>
+    </div>
+  );
+}
+
+// Текст, который услышала нейронка: правится слово за словом (таймкоды те же), после сохранения субтитры пересобираются.
+function Transcript({ src, n }: { src: string; n: number }) {
+  const [words, setWords] = useState<{ t: string; from: number; orig: string }[] | null>(null);
+  const [edited, setEdited] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const load = () => api.transcript(src, n).then((d) => { setWords(d.words); setEdited(d.edited); }, (e: Error) => setMsg(e.message));
+  const text = words ? words.map((w) => w.t).join(" ") : "";
+  const [draft, setDraft] = useState("");
+  const save = async () => {
+    if (!words) return;
+    const parts = draft.split(/\s+/).filter(Boolean);
+    if (parts.length !== words.length) { setMsg(`Слов должно остаться ${words.length}, сейчас ${parts.length}: править можно, склеивать и делить нельзя.`); return; }
+    try { await api.saveTranscript(src, n, parts); setMsg("Сохранено, субтитры пересобираются…"); await load(); api.renderClip(src, n).catch(() => undefined); }
+    catch (e) { setMsg((e as Error).message); }
+  };
+  return (
+    <details className="cl-video" onToggle={(e) => { if (e.currentTarget.open && !words) load().then(() => undefined); }}>
+      <summary>✎ Что услышала нейронка{edited ? " (поправлено)" : ""}</summary>
+      {words && (
+        <div className="cl-edit">
+          <textarea rows={6} value={draft || text} onChange={(e) => setDraft(e.target.value)} aria-label={`Текст распознавания момента ${n}`} />
+          <span className="small muted">Правьте слова на месте, число слов не меняйте. Пустой ход: оригинал остаётся в файле.</span>
+          <span className="row"><button onClick={save}>Сохранить и пересобрать субтитры</button>
+            {edited && <button onClick={() => { setDraft(words.map((w) => w.orig).join(" ")); }}>Вернуть как услышала</button>}</span>
+        </div>
+      )}
+      {msg && <span className="small" role="status">{msg}</span>}
+    </details>
+  );
+}
+
+// «Правки к ролику»: пишет она, уходит в Базу и заказом дежурному — вместо чата.
+function Notes({ src, n }: { src: string; n: number }) {
+  const [text, setText] = useState("");
+  const [d, setD] = useState<{ notes: { text: string; time: string }[]; work: Work | null } | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const load = () => api.clipNotes(src, n).then(setD, () => undefined);
+  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const send = () => api.addClipNote(src, n, text).then(() => { setText(""); setMsg("Отдано в работу."); load(); }, (e: Error) => setMsg(e.message));
+  return (
+    <div className="cl-video cl-notes">
+      <b className="small">Правки к ролику {n}</b>
+      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Что поправить в этом ролике: субтитры, вставки, склейки, звук…" aria-label={`Правки к ролику ${n}`} />
+      <span className="row"><button disabled={!text.trim()} onClick={send}>Отдать в работу</button>
+        {d?.work && d.work.stage !== "done" && d.work.stage !== "failed" && <span className="small"><Pencil>{d.work.stage_name}</Pencil></span>}
+        {msg && <span className="small" role="status">{msg}</span>}</span>
+      {d && d.notes.length > 0 && <ul className="small muted">{d.notes.slice(0, 5).map((x) => <li key={x.time}>{hm(x.time)}: {x.text}</li>)}</ul>}
     </div>
   );
 }
@@ -68,8 +119,8 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         </details>
       )}
       {c.inserts.length > 0 && (
-        <details className="cl-video" open>
-          <summary>✦ Вставки для Kling ({c.inserts.length})</summary>
+        <details className="cl-video">
+          <summary>✦ Промпты вставок ({c.inserts.length})</summary>
           <div className="cl-btns" role="group" aria-label="Стиль вставок">
             {Object.entries(c.styles).map(([k, v]) => <button key={k} aria-pressed={style === k} onClick={() => setStyle(k)}>{v.name}</button>)}
           </div>
@@ -93,6 +144,8 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         </label>
         {c.uploads.length > 0 && <span className="small muted"> загружено: {c.uploads.join(", ")}</span>}
       </div>
+      <Transcript src={src.id} n={c.n} />
+      <Notes src={src.id} n={c.n} />
       {c.draft && (
         <details className="cl-video">
           <summary>▶ Смотреть нарезку · {c.length} с</summary>
@@ -100,6 +153,21 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         </details>
       )}
     </li>
+  );
+}
+
+// «Общие правки»: применимы ко всем роликам источника; пишутся в Базу и в правила (rules/clips-general.md).
+function GeneralNotes({ src }: { src: string }) {
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  return (
+    <section className="card cl-notes">
+      <b>Общие правки ко всем нарезкам</b>
+      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} aria-label="Общие правки ко всем нарезкам"
+        placeholder="То, что верно для всех роликов: например, «слайд всегда сверху, человек внизу». Станет правилом." />
+      <span className="row"><button disabled={!text.trim()} onClick={() => api.addClipNoteAll(src, text).then(() => { setText(""); setMsg("Записано как правило для всех роликов."); }, (e: Error) => setMsg(e.message))}>Записать для всех</button>
+        {msg && <span className="small" role="status">{msg}</span>}</span>
+    </section>
   );
 }
 
@@ -140,6 +208,7 @@ function Source({ src, onSaved }: { src: ClipSource; onSaved: () => void }) {
           {msg && <span className="small status-fail" role="alert">{msg}</span>}
         </div>
       </section>
+      <GeneralNotes src={src.id} />
       <div className="cl-tools">
         <div className="chips" role="group" aria-label="Фильтр по решению">
           {FILTERS.map(([f, label]) => (
