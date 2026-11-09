@@ -16,7 +16,119 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "inserts": {}}
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "inserts": {}}
+
+# перечисления: порядковые слова → номер пункта
+ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
+       3: ("в-третьих", "третье", "третий", "третья", "третьим"), 4: ("в-четвёртых", "в-четвертых", "четвёртое", "четвертое", "четвёртый", "четвертый"),
+       5: ("в-пятых", "пятое", "пятый"), 6: ("в-шестых", "шестое", "шестой"), 7: ("в-седьмых", "седьмое", "седьмой")}
+ORD_ANY = {w.replace("ё", "е"): n for n, ws in ORD.items() for w in ws}  # «во-первых» и т. п. — всегда маркер; прилагательные — только в начале фразы
+ORD_ALWAYS = {w for w in ORD_ANY if w.startswith("в")}
+STOP = {"когда", "что", "чтобы", "если", "где", "кто", "как", "потому", "который", "которая", "которое", "которые", "но", "а", "значит",
+        "ну", "вот", "да", "нет", "то", "это", "или", "и", "так", "тогда", "хотя", "пока", "ведь", "же"}
+
+
+def norm(t: str) -> str:
+    return re.sub(r"[^\w\-]", "", t.lower()).replace("ё", "е") if t else ""
+
+
+def detect_lists(words: list) -> list:
+    """Ищет перечисления в словах [(текст, начало, конец)]. Возвращает списки пунктов: [[(i_первого, i_последнего), ...], ...]."""
+    nw = len(words)
+    starts_phrase = lambda i: i == 0 or bool(re.search(r"[.,?!:;]$", words[i - 1][0])) or words[i][1] - words[i - 1][2] > 0.3
+    sent_end = lambda i: bool(re.search(r"[.?!]$", words[i][0]))
+    out = []
+    # 1) порядковые: во-первых / первое / 1 … подряд 1, 2, 3 (не дальше 25 с друг от друга)
+    marks = []
+    for i, (t, _, _) in enumerate(words):
+        w = norm(t)
+        n = ORD_ANY.get(w)
+        if n is None and re.fullmatch(r"\d", w) and starts_phrase(i) and re.search(r"[.):]$", t.strip()):
+            n = int(w)  # «1. …», «2) …»
+        if n and (w in ORD_ALWAYS or starts_phrase(i)):
+            marks.append((i, n))
+    chain = []
+    for i, n in marks + [(nw, -1)]:
+        if chain and n == chain[-1][1] + 1 and words[i][1] - words[chain[-1][0]][1] <= 25:
+            chain.append((i, n))
+            continue
+        if len(chain) >= 2:
+            items = [(s, chain[k + 1][0] - 1) for k, (s, _) in enumerate(chain[:-1])]
+            last = chain[-1][0]
+            e = last
+            while e + 1 < nw and (e == last or not sent_end(e)) and words[e + 1][1] - words[last][1] <= 8:
+                e += 1
+            out.append(items + [(last, e)])
+        chain = [(i, n)] if n == 1 else []
+    # 2) серия через запятую с «и/или» в конце: «молиться, поститься, служить и читать»
+    used = {k for lst in out for s, e in lst for k in range(s, e + 1)}
+    sent_starts = [0] + [i + 1 for i in range(nw - 1) if sent_end(i)]
+    for si, s0 in enumerate(sent_starts):
+        s1 = (sent_starts[si + 1] if si + 1 < len(sent_starts) else nw) - 1
+        parts, cur = [], []
+        for i in range(s0, s1 + 1):
+            cur.append(i)
+            if re.search(r"[,;:]$", words[i][0]) or i == s1:
+                parts.append(cur)
+                cur = []
+        for p, part in enumerate(parts):
+            conj = [k for k, i in enumerate(part) if k > 0 and norm(words[i][0]) in ("и", "или")]
+            if not conj:
+                continue
+            a, b = part[:conj[0]], part[conj[0]:]
+            if not (1 <= len(a) <= 3 and 2 <= len(b) <= 4):
+                continue
+            prev = []
+            for q in range(p - 1, -1, -1):
+                pq = parts[q]
+                if len(pq) > 3 or norm(words[pq[0]][0]) in STOP:
+                    break
+                prev.insert(0, pq)
+            if not prev or norm(words[a[0]][0]) in STOP:
+                continue
+            items = [(x[0], x[-1]) for x in prev + [a, b]]
+            if not any(k in used for s, e in items for k in range(s, e + 1)):
+                out.append(items)
+    return sorted(out, key=lambda lst: lst[0][0])
+
+
+def list_label(words: list, s: int, e: int, n: int = 4) -> str:
+    """Подпись пункта: слова без маркера «во-первых»/«и», до n слов, без знаков в конце."""
+    ws = [words[k][0] for k in range(s, e + 1)]
+    while ws and (norm(ws[0]) in ORD_ANY or norm(ws[0]) in ("и", "или") or re.fullmatch(r"\d[.):]?", ws[0].strip())):
+        ws = ws[1:]
+    return re.sub(r"[.,?!:;]$", "", " ".join(ws[:n]))
+
+
+def schedule_inserts(ins: list, dur: float, min_gap: float = 1.5, min_base: float = 2.0, first: float = 2.0) -> list:
+    """Раскладка вставок без «мигания» базы: [{from, len, max}] → + to.
+    Первая не раньше first; базы между вставками меньше min_gap — стыкуем встык (общая граница); от min_gap до min_base —
+    сдвигаем следующую так, чтобы база шла min_base; хвост базы в конце меньше min_gap — тянем последнюю до конца."""
+    out = []
+    for x in sorted(ins, key=lambda x: x["from"]):
+        x = dict(x)
+        x["from"] = round(max(x["from"], first), 2)
+        x["to"] = round(min(x["from"] + x["len"], dur), 2)
+        if out:
+            p = out[-1]
+            gap = x["from"] - p["to"]
+            if gap < min_gap:  # встык
+                if gap < 0:  # перекрытие: режем предыдущую, но не короче 1,5 с
+                    x["from"] = round(max(x["from"], p["from"] + 1.5), 2)
+                    p["to"] = x["from"]
+                else:  # дырка: тянем предыдущую, сколько даёт её исходник, остаток — следующая начинается раньше
+                    p["to"] = round(min(x["from"], p["from"] + p["max"]), 2)
+                    x["from"] = p["to"]
+                x["to"] = round(min(max(x["to"], x["from"] + 1.5), x["from"] + x["max"], dur), 2)
+            elif gap < min_base:  # база слишком короткая — сдвигаем вставку позже
+                x["from"] = round(p["to"] + min_base, 2)
+                x["to"] = round(min(x["from"] + x["len"], dur), 2)
+        if dur - x["from"] < 1.0:  # места нет — вставку не ставим
+            continue
+        out.append(x)
+    if out and 0 < dur - out[-1]["to"] < min_gap:
+        out[-1]["to"] = round(min(dur, out[-1]["from"] + out[-1]["max"]), 2)
+    return out
 
 
 def run(cmd, **kw):
@@ -60,9 +172,22 @@ def main() -> None:
         for x in json.loads(words_f.read_text(encoding="utf-8")):
             t = x["text"].strip()
             words.append((FIX.get(t, t), x["startMs"] / 1000, x["endMs"] / 1000))
-        # фразы: до 5 слов, рвём по знакам и паузам
-        chunks, cur = [], []
+        # перечисления: пункт → номер; на границах пунктов фразы рвутся принудительно
+        lists_w = detect_lists(words)
+        item_of, cut = {}, set()  # индекс слова → (№ списка, № пункта)
+        for li, lst in enumerate(lists_w):
+            for n, (s, e) in enumerate(lst, 1):
+                cut |= {s, e + 1}
+                for k in range(s, e + 1):
+                    item_of[k] = (li, n)
+        # фразы: до 4 слов, рвём по знакам и паузам
+        chunks, cur, cidx = [], [], []
         for i, w in enumerate(words):
+            if i in cut and cur:
+                chunks.append(cur)
+                cur = []
+            if not cur:
+                cidx.append(i)
             cur.append(w)
             gap = (words[i + 1][1] - w[2]) if i + 1 < len(words) else 9
             if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or len(cur) >= 4 or gap > 0.5:
@@ -70,25 +195,37 @@ def main() -> None:
                 cur = []
         if cur:
             chunks.append(cur)
+        in_list = [item_of.get(cidx[i]) for i in range(len(chunks))]
         score = [max(len(re.sub(r"\W", "", t)) for t, _, _ in c) + (6 if any(re.search(r"\d", t) for t, _, _ in c) else 0) + (2 if len(c) >= 2 else 0)
                  for c in chunks]
         keys, k = set(), max(1, round(par["red_share"] * len(chunks)))
         for i in sorted(range(len(chunks)), key=lambda i: -score[i]):
             if len(keys) >= k:
                 break
-            if i - 1 not in keys and i + 1 not in keys:
+            if i - 1 not in keys and i + 1 not in keys and not in_list[i]:
                 keys.add(i)
         caps = []
         for i, c in enumerate(chunks):
             txt = [t for t, _, _ in c]
             nxt = chunks[i + 1][0][1] if i + 1 < len(chunks) else c[-1][2] + 0.3
             row = {"from": round(c[0][1], 2), "to": round(min(nxt, c[-1][2] + 0.45), 2)}
-            if i in keys and len(txt) >= 2:
+            if in_list[i]:
+                li, n = in_list[i]
+                s = cidx[i]
+                lab = list_label(words, s, s + len(c) - 1, 6) if s == lists_w[li][n - 1][0] else re.sub(r"[.,?!:;]$", "", " ".join(txt))
+                row |= {"key": False, "small": "", "big": lab, "mode": "list", "list": li, "item": n}
+            elif i in keys and len(txt) >= 2:
                 sm = 1 if len(txt) <= 3 else 2
                 row |= {"key": True, "small": re.sub(r"[.,]$", "", " ".join(txt[:sm])), "big": re.sub(r"[.,]$", "", " ".join(txt[sm:]))}
             else:
                 row |= {"key": False, "small": "", "big": re.sub(r"[.,]$", "", " ".join(txt))}
             caps.append(row)
+        lists = []
+        for lst in lists_w:
+            e = lst[-1][1]
+            nxt = words[e + 1][1] if e + 1 < len(words) else words[e][2] + 0.45
+            lists.append({"from": round(words[lst[0][0]][1], 2), "to": round(max(words[e][2], min(nxt, words[e][2] + 0.45)), 2),
+                          "items": [{"n": n, "from": round(words[s][1], 2), "label": list_label(words, s, ee)} for n, (s, ee) in enumerate(lst, 1)]})
         # вставки: загруженные файлы -> фразы по имени файла (имя Magnific = начало промпта)
         ins_json = HOME / "knowledge/clips" / f"inserts-{a.src}.json"
         cand = [i for i in json.loads(ins_json.read_text(encoding="utf-8")).get("inserts", []) if i["n"] == a.n] if ins_json.is_file() else []
@@ -108,21 +245,19 @@ def main() -> None:
                     best, bi = r, i
             ov = par["inserts"].get(f.name, {})
             start = ov.get("from", max(0.0, round(words[bi][1] - 0.2, 2)))
-            length = ov.get("len", 4.0)
-            ins.append({"file": f.name, "from": start, "len": length, "trim_in": ov.get("trim_in", 0.0), "score": round(best, 2)})
-        ins.sort(key=lambda x: x["from"])
-        for i, x in enumerate(ins):  # без «мигания»: если между вставками меньше min_gap — стыкуем; первая не раньше 2 с
-            x["from"] = max(x["from"], 2.0)
-            x["to"] = min(round(x["from"] + x["len"], 2), dur)
-            if i > 0 and x["from"] - ins[i - 1]["to"] < par["min_gap"]:
-                ins[i - 1]["to"] = x["from"]
+            trim = ov.get("trim_in", 0.0)
+            clip = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                                        capture_output=True, text=True, check=True).stdout)
+            mx = round(max(1.0, clip - trim - 0.1), 2)  # дальше исходника вставки не тянем (иначе стоп-кадр/чёрное)
+            ins.append({"file": f.name, "from": start, "len": min(ov.get("len", 4.0), mx), "max": mx, "trim_in": trim, "score": round(best, 2)})
+        ins = schedule_inserts(ins, dur, par["min_gap"], par["min_base"])
         pub = REM / "public/etot" / f"{a.src}-{nn}"
         pub.mkdir(parents=True, exist_ok=True)
         shutil.copy(base, pub / "base.mp4")
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": 0.40, "capYIns": 0.11, "smallSize": par["small_size"], "bigScale": par["big_scale"],
-                "captions": caps, "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"]} for x in ins]}
+                "captions": caps, "lists": lists, "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"]} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")

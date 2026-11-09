@@ -1,7 +1,7 @@
 // Страница «Нарезка» (architecture/clipper-v0.1.md): моменты длинного YouTube-ролика, которые завод предлагает вырезать в шортсы.
 // Она решает по каждому: берём / не берём / позже (+ комментарий); одобренные уходят дежурному кнопкой «Отдать в работу».
-import { useEffect, useState } from "react";
-import { api, img, type Clip, type ClipSource, type Montage } from "../api";
+import { useState } from "react";
+import { api, img, type Clip, type ClipSource } from "../api";
 import { hm, mmss } from "../ui/format";
 import { Help, Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -17,49 +17,6 @@ function Prompt({ label, text }: { label: string; text: string }) {
       <b className="small">{label}</b>
       <textarea readOnly value={text} rows={5} onFocus={(e) => e.currentTarget.select()} />
       <button onClick={() => navigator.clipboard.writeText(text)}>Скопировать</button>
-    </div>
-  );
-}
-
-function MontagePanel({ src, c, onDone }: { src: ClipSource; c: Clip; onDone: () => void }) {
-  const [m, setM] = useState<Montage | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
-  const load = () => api.montage(src.id, c.n).then(setM, () => undefined);
-  useEffect(() => { load(); }, [c.uploads.length]);
-  useEffect(() => {
-    if (m?.status.state !== "run") return;
-    const t = setInterval(() => load().then(() => undefined), 3000);
-    return () => clearInterval(t);
-  }, [m?.status.state]);
-  useEffect(() => { if (m?.status.state === "done") onDone(); }, [m?.status.state]);
-  if (!m) return null;
-  const set = (k: "small_size" | "big_scale" | "red_share", v: number) => setM({ ...m, params: { ...m.params, [k]: v } });
-  const setIns = (f: string, k: "from" | "len" | "trim_in", v: number) =>
-    setM({ ...m, params: { ...m.params, inserts: { ...m.params.inserts, [f]: { ...m.params.inserts[f], [k]: v } } } });
-  const go = () => api.saveMontage(src.id, c.n, m.params).then(() => api.renderClip(src.id, c.n)).then(() => { setMsg(null); load(); }, (e: Error) => setMsg(e.message));
-  const run = m.status.state === "run";
-  return (
-    <div className="cl-video cl-montage">
-      <b>Монтаж «ЭТОТ»: настройки</b>
-      <label>Мелкие субтитры (тонкие), размер: {m.params.small_size}
-        <input type="range" min={24} max={70} value={m.params.small_size} onChange={(e) => set("small_size", +e.target.value)} /></label>
-      <label>Крупные красные, размер: {Math.round(m.params.big_scale * 100)} %
-        <input type="range" min={0.4} max={1.2} step={0.05} value={m.params.big_scale} onChange={(e) => set("big_scale", +e.target.value)} /></label>
-      <label>Доля красных фраз: {Math.round(m.params.red_share * 100)} %
-        <input type="range" min={0} max={0.6} step={0.05} value={m.params.red_share} onChange={(e) => set("red_share", +e.target.value)} /></label>
-      {m.inserts.map((i) => {
-        const o = m.params.inserts[i.file] ?? {};
-        return (
-          <div key={i.file} className="cl-insrow"><span className="small" title={i.file}>{i.file.replace(/^magnific-/, "").slice(0, 28)}…</span>
-            <label>с, сек <input type="number" step={0.1} value={o.from ?? i.from} onChange={(e) => setIns(i.file, "from", +e.target.value)} /></label>
-            <label>длина <input type="number" step={0.1} value={o.len ?? i.len} onChange={(e) => setIns(i.file, "len", +e.target.value)} /></label>
-            <label>обрезать начало <input type="number" step={0.1} value={o.trim_in ?? i.trim_in} onChange={(e) => setIns(i.file, "trim_in", +e.target.value)} /></label>
-          </div>
-        );
-      })}
-      <button disabled={run} onClick={go}>{run ? `Собираю… ${m.status.pct}% (${m.status.text})` : "Пересобрать"}</button>
-      {m.status.state === "failed" && <span className="status-fail small"> ошибка: {m.status.text}</span>}
-      {msg && <span className="status-fail small"> {msg}</span>}
     </div>
   );
 }
@@ -136,7 +93,6 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         </label>
         {c.uploads.length > 0 && <span className="small muted"> загружено: {c.uploads.join(", ")}</span>}
       </div>
-      {c.uploads.length > 0 && <MontagePanel src={src} c={c} onDone={onSaved} />}
       {c.draft && (
         <details className="cl-video">
           <summary>▶ Смотреть нарезку · {c.length} с</summary>

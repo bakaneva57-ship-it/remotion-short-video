@@ -1,54 +1,121 @@
 // Нарезка в стиле «ЭТОТ» (knowledge/styles/etot-panfil.md): база (слайд сверху, спикер снизу), вставки на весь экран,
-// субтитры в две строки: мелкая сверху, крупная узкая тёмно-красная под ней. План: src/etot/plan04.json.
+// субтитры в две строки: мелкая сверху, крупная узкая тёмно-красная под ней; перечисления — списком с цифрами 1-2-3.
+// План собирает tools/etot_build.py (plan.json).
 import React from "react";
 import { loadFont as sofia } from "@remotion/google-fonts/SofiaSansExtraCondensed";
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
 import { AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 
 const RED = "#8B1A1F";
+const CREAM = "#F3EBDD";
 const FPS = 30;
-type Cap = { from: number; to: number; small: string; big: string; key?: boolean };
+const FADE = 4; // кадров: переход база ↔ вставка; между встык стоящими вставками — чистая склейка без фейда
+const SEAM = 3; // кадров: щель между вставками меньше этого считается стыком (защита от округления)
+const SHADOW = "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)";
+type Cap = { from: number; to: number; small: string; big: string; key?: boolean; mode?: "list"; list?: number; item?: number };
 type Ins = { from: number; to: number; src: string; trimIn?: number };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number };
+type ListItem = { n: number; from: number; label: string };
+type List = { from: number; to: number; items: ListItem[] };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
-const Insert: React.FC<{ src: string; d: number; trimIn: number }> = ({ src, d, trimIn }) => {
-  const f = useCurrentFrame();  // кадр внутри вставки (внутри Sequence), поэтому отдельный компонент
+type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
+// Кадровые границы вставок: соседние встык (щель ≤ SEAM) получают общую границу и не фейдятся друг в друга,
+// иначе у каждой своё затухание, и база просвечивает между ними («мигание» 9.11).
+const slots = (ins: Ins[], total: number): Slot[] => {
+  const a = [...ins].sort((x, y) => x.from - y.from).map((i) => ({ ...i, s: Math.round(i.from * FPS), e: Math.round(i.to * FPS), fadeIn: true, fadeOut: true }));
+  a.forEach((x, k) => {
+    const n = a[k + 1];
+    if (n && n.s - x.e <= SEAM) {
+      x.e = n.s;
+      x.fadeOut = false;
+      n.fadeIn = false;
+    }
+    if (total - x.e <= SEAM) {
+      x.e = total;
+      x.fadeOut = false;
+    }
+  });
+  return a.filter((x) => x.e > x.s);
+};
+
+const Insert: React.FC<{ src: string; d: number; trimIn: number; fadeIn: boolean; fadeOut: boolean }> = ({ src, d, trimIn, fadeIn, fadeOut }) => {
+  const f = useCurrentFrame(); // кадр внутри вставки (внутри Sequence), поэтому отдельный компонент
+  const op = Math.min(fadeIn ? interpolate(f, [0, FADE], [0, 1], { extrapolateRight: "clamp" }) : 1, fadeOut ? interpolate(f, [d - FADE, d], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1);
   return (
-    <AbsoluteFill style={{ opacity: interpolate(f, [0, 5, d - 5, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+    <AbsoluteFill style={{ opacity: op }}>
       <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(trimIn * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </AbsoluteFill>
+  );
+};
+
+const Num: React.FC<{ n: number; size: number; font: string }> = ({ n, size, font }) => (
+  <div style={{ width: size, height: size, borderRadius: size, background: RED, border: `${Math.round(size * 0.07)}px solid ${CREAM}`, boxShadow: "0 2px 10px rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: font, fontWeight: 800, fontSize: size * 0.72, lineHeight: 1, color: CREAM }}>{n}</div>
+);
+
+// Перечисление: пункты сверху вниз, каждый появляется на своём слове и держится до конца списка; текущий — крупно красным.
+const ListBlock: React.FC<{ list: List; cap?: Cap; t: number; big: string; small: string; sm: number; scale: number }> = ({ list, cap, t, big, small, sm, scale }) => {
+  const shown = list.items.filter((i) => t >= i.from).slice(-5);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {shown.map((it, k) => {
+        const cur = k === shown.length - 1;
+        const pop = interpolate(t, [it.from, it.from + 0.14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+        const txt = cur && cap?.mode === "list" && cap.item === it.n ? cap.big : it.label;
+        const bigSize = Math.min(120, 900 / Math.max(6, txt.length * 0.42)) * scale;
+        return (
+          <div key={it.n} style={{ display: "flex", alignItems: "center", gap: 18, opacity: pop, transform: `translateX(${(1 - pop) * -24}px)` }}>
+            <Num n={it.n} size={cur ? 74 : 54} font={big} />
+            {cur ? (
+              <div style={{ fontFamily: big, fontWeight: 800, fontSize: bigSize, lineHeight: 1, color: RED, whiteSpace: "nowrap", WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{txt}</div>
+            ) : (
+              <div style={{ fontFamily: small, fontWeight: 600, fontSize: sm, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW }}>{txt}</div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
 export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const [big] = React.useState(() => sofia("normal", { weights: ["800"], subsets: ["latin", "cyrillic"] }).fontFamily);
   const [small] = React.useState(() => montserrat("normal", { weights: ["500", "600"], subsets: ["latin", "cyrillic"] }).fontFamily);
-  const t = useCurrentFrame() / FPS;
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const ins = React.useMemo(() => slots(plan.inserts, etotFrames(plan)), [plan]);
   const cap = plan.captions.find((c) => t >= c.from && t < c.to);
+  const list = plan.lists?.find((l) => t >= l.from && t < l.to);
   const pop = cap ? interpolate(t, [cap.from, cap.from + 0.14], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
-  const onIns = plan.inserts.some((i) => t >= i.from && t < i.to);
+  const onIns = ins.some((i) => frame >= i.s && frame < i.e);
   const sm = plan.smallSize ?? 40;
+  const top = `${(onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`;
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
-      {plan.inserts.map((i) => (
-        <Sequence key={i.src} from={Math.round(i.from * FPS)} durationInFrames={Math.round((i.to - i.from) * FPS)}>
-          <Insert src={i.src} d={Math.round((i.to - i.from) * FPS)} trimIn={i.trimIn ?? 0} />
+      {ins.map((i) => (
+        <Sequence key={i.src + i.s} from={i.s} durationInFrames={i.e - i.s}>
+          <Insert src={i.src} d={i.e - i.s} trimIn={i.trimIn ?? 0} fadeIn={i.fadeIn} fadeOut={i.fadeOut} />
         </Sequence>
       ))}
-      {cap && (
-        <div style={{ position: "absolute", left: 40, right: 64, top: `${(onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
-          {cap.key === false ? (
-            <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)" }}>{cap.big}</div>
-          ) : (
-            <>
-              {cap.small && <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm, color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)", marginBottom: 4 }}>{cap.small}</div>}
-              <div style={{ fontFamily: big, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, whiteSpace: "nowrap", WebkitTextStroke: "7px #F3EBDD", paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{cap.big}</div>
-            </>
-          )}
+      {list ? (
+        <div style={{ position: "absolute", left: 56, right: 56, top }}>
+          <ListBlock list={list} cap={cap} t={t} big={big} small={small} sm={sm} scale={plan.bigScale ?? 1} />
         </div>
+      ) : (
+        cap && (
+          <div style={{ position: "absolute", left: 40, right: 64, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
+            {cap.key === false ? (
+              <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW }}>{cap.big}</div>
+            ) : (
+              <>
+                {cap.small && <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm, color: "#FFFFFF", textShadow: SHADOW, marginBottom: 4 }}>{cap.small}</div>}
+                <div style={{ fontFamily: big, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, whiteSpace: "nowrap", WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{cap.big}</div>
+              </>
+            )}
+          </div>
+        )
       )}
     </AbsoluteFill>
   );
