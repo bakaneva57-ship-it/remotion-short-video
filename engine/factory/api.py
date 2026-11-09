@@ -751,6 +751,72 @@ def youtube_patterns(body: NoteIn) -> dict[str, Any]:
     return {"work": W.request(SHELF_YT, "patterns", refs, body.text.strip())}
 
 
+# ---------- Нарезка (architecture/clipper-v0.1.md): кандидаты-моменты длинных роликов и её решения ----------
+VERDICTS = ("take", "skip", "later")
+
+
+class ClipDecisionIn(BaseModel):
+    clip: str
+    verdict: str
+    comment: str = ""
+
+
+def _clips() -> list[dict[str, Any]]:
+    """Кандидаты (clip.candidate) с последним решением (clip.decision): новое решение перекрывает старое, старые остаются в Базе."""
+    last: dict[str, dict[str, Any]] = {}
+    for d in E.find("clip.decision"):
+        last[d["data"]["clip"]] = d
+    out = []
+    for c in E.find("clip.candidate"):
+        d = last.get(c["subject"])
+        out.append({"id": c["subject"], **c["data"], "length": c["data"]["t_to"] - c["data"]["t_from"],
+                    "verdict": d["data"]["verdict"] if d else None, "comment": d["data"].get("comment", "") if d else "",
+                    "decided": d["time"] if d else None})
+    return out
+
+
+@app.get("/api/clips")
+def clips() -> dict[str, Any]:
+    """Страница «Нарезка»: источники и их кандидаты с последним решением; заказ «Отдать в работу» по источнику."""
+    _fresh()
+    by: dict[str, dict[str, Any]] = {}
+    for c in _clips():
+        s = c.pop("source")
+        src = by.setdefault(s["id"], {**s, "clips": []})
+        src["clips"].append(c)
+    for s in by.values():
+        s["clips"].sort(key=lambda c: c["n"])  # № = место по итогу, как в таблице исследования
+        s["thumb"] = copy_image(FACTORY / s["dir"] / "thumb.jpg", f"thumbs/clips/{slug(s['id'], 40)}.jpg")
+        s["work"] = W.status(f"clip:{s['id'].lower()}")
+    return {"sources": list(by.values())}
+
+
+@app.post("/api/clips/decision")
+def clip_decision(body: ClipDecisionIn) -> dict[str, Any]:
+    if body.verdict not in VERDICTS:
+        raise HTTPException(400, "решение: take / skip / later")
+    if not any(c["id"] == body.clip for c in _clips()):
+        raise HTTPException(404, f"нет момента {body.clip}")
+    ev = E.emit("clip.decision", body.clip, {"clip": body.clip, "verdict": body.verdict, **({"comment": body.comment.strip()} if body.comment.strip() else {})},
+                actor="user", source="Студия: Нарезка")
+    return {"event": ev["id"]}
+
+
+@app.post("/api/clips/{source_id}/work")
+def clips_work(source_id: str) -> dict[str, Any]:
+    """«Отдать в работу»: одобренные моменты источника одним заказом (kind clip) → work.requested. Ничего тяжёлого не запускает."""
+    _fresh()
+    sid = f"clip:{source_id.lower()}"
+    items = [c["id"] for c in _clips() if c["id"].startswith(sid + "-") and c["verdict"] == "take"]
+    if not items:
+        raise HTTPException(400, "нет одобренных моментов: нажмите «Берём» хотя бы у одного")
+    cur = W.status(sid)
+    if cur and cur["stage"] not in ("done", "failed"):
+        raise HTTPException(409, "заказ уже в работе — ход виден на странице")
+    W.request(sid, "clip", items)
+    return {"work": W.status(sid)}
+
+
 def _feedback(video_id: str) -> list[dict[str, Any]]:
     return _rows("SELECT f.event, f.kind, f.quote, f.time, json_extract(e.data, '$.timecode') AS timecode, "
                  "json_extract(e.data, '$.done') AS done, json_extract(e.data, '$.at') AS at, json_extract(e.data, '$.target') AS target FROM feedback f JOIN events e ON e.id = f.event "

@@ -69,6 +69,11 @@ export type YtItem = {
   subtitles: boolean;
 };
 export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
+export type Clip = {
+  id: string; n: number; t_from: number; t_to: number; length: number; hook: string; end: string; scores: Record<string, number>;
+  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null;
+};
+export type ClipSource = { id: string; title: string; channel: string; url: string; duration: number; thumb: string | null; clips: Clip[]; work: Work | null };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];
@@ -133,6 +138,9 @@ export const api = {
   createStyle: (name: string, format: string, urls: string[], engine: string, approve_spend = false) =>
     post<{ id: string; count: number }>("/api/styles", { name, format, urls, engine, approve_spend }),
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
+  clips: () => req<{ sources: ClipSource[] }>("/api/clips"),
+  clipDecision: (clip: string, verdict: string, comment: string) => post<{ event: string }>("/api/clips/decision", { clip, verdict, comment }),
+  clipsWork: (source: string) => post<{ work: Work }>(`/api/clips/${encodeURIComponent(source)}/work`, {}),
   youtube: () => req<YtShelf>("/api/youtube"),
   addYoutube: (urls: string[]) => post<{ tasks: string[]; count: number }>("/api/youtube/refs", { urls }),
   youtubePatterns: (text = "") => post<{ work: Ev }>("/api/youtube/patterns", { text }),
