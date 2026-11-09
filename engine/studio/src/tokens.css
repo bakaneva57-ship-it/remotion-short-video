@@ -502,3 +502,7 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .cl-edit { display: grid; gap: var(--s2); margin-top: var(--s2); max-width: 760px; }
 .cl-edit textarea, .cl-notes textarea { width: 100%; font: inherit; }
 .cl-notes { display: grid; gap: var(--s2); max-width: 760px; }
+
+.cl-stages { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cl-stages button { padding: 3px 8px; font-size: var(--t-small); }
+.cl-stages button[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--glow); }

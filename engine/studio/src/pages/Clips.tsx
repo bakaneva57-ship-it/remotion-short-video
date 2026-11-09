@@ -72,6 +72,24 @@ function Notes({ src, n }: { src: string; n: number }) {
   );
 }
 
+// Этапы ролика: текст → вставки → сборка. Каждый подтверждает она; следующий открывается после предыдущего.
+const STAGES = [["text", "1. Текст верен"], ["inserts", "2. Вставки готовы"], ["build", "3. Сборка принята"]] as const;
+function Stages({ c, src, onSaved }: { c: Clip; src: string; onSaved: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div className="cl-video cl-stages" role="group" aria-label={`Этапы ролика ${c.n}`}>
+      {STAGES.map(([k, label], i) => {
+        const done = c.stages[k];
+        const open = i === 0 || c.stages[STAGES[i - 1][0]];
+        return <button key={k} aria-pressed={done} disabled={!open && !done}
+          onClick={() => api.clipStage(src, c.n, k, !done).then(() => { setErr(null); onSaved(); }, (e: Error) => setErr(e.message))}>
+          {done ? "✓ " : ""}{label}</button>;
+      })}
+      {err && <span className="small status-fail" role="alert">{err}</span>}
+    </div>
+  );
+}
+
 function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => void }) {
   const [comment, setComment] = useState(c.comment);
   const [err, setErr] = useState<string | null>(null);
@@ -144,6 +162,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         </label>
         {c.uploads.length > 0 && <span className="small muted"> загружено: {c.uploads.join(", ")}</span>}
       </div>
+      <Stages c={c} src={src.id} onSaved={onSaved} />
       <Transcript src={src.id} n={c.n} />
       <Notes src={src.id} n={c.n} />
       {c.draft && (

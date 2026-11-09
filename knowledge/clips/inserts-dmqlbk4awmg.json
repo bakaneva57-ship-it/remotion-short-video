@@ -1,6 +1,6 @@
 {
  "source": "dmqlbk4awmg",
- "note": "v4 (9.11): один первый кадр + подробный промпт движения по секундам (последний кадр не нужен — её решение). Правила: knowledge/rules/prompts-video-inserts.md. 9.11: промпты №2–15 (стиль Южный парк) написаны агентами Opus; цитаты phrase дословно из распознавания, после её правки текста поправить.",
+ "note": "v4 (9.11): один первый кадр + подробный промпт движения по секундам (последний кадр не нужен — её решение). Правила: knowledge/rules/prompts-video-inserts.md. 9.11: промпты №2–15 (стиль Южный парк) написаны агентами Opus; цитаты phrase дословно из распознавания, после её правки текста поправить. 9.11: добавлены 4 вставки для №1.",
  "styles": {
   "isle": {
    "name": "Остров собак",
@@ -24,6 +24,38 @@
   }
  },
  "inserts": [
+  {
+   "n": 1,
+   "at": "0:03–0:06",
+   "phrase": "У меня детство плохое, я был отверженным ребёнком.",
+   "idea": "мальчик сидит один на лавке, остальные дети играют вдали: отверженный",
+   "image": "Flat side view of a school playground. In the foreground a small boy in a blue jacket sits alone on a bench, shoulders hunched, hands between his knees, looking at the ground. Far in the background on the right three other kids in red, yellow and green play with a ball near a fence. A school bag lies beside the boy. Flat pale-grey sky, nothing else in the scene. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy sits still on the bench, his head sinks slightly as one piece; in the background the three kids pass the ball to each other. 1.5-3 s: the ball rolls toward the boy, he lifts his head and looks at it; one of the kids in the background turns and looks at him, then turns away and the group moves further right. 3-5 s: the boy's head sinks again, he stays alone on the bench, the kids run out of the frame edge. Ends: the boy alone on the bench. Camera: one slow flat zoom-in toward the boy, no other camera moves. The characters are in continuous motion. All objects are already in the first frame, nothing new appears. 5 seconds."
+  },
+  {
+   "n": 1,
+   "at": "0:08–0:11",
+   "phrase": "Бог принял тебя? Принял. Значит, ты уже не отверженный.",
+   "idea": "мальчик стоит у ворот большого дома, дверь открывается, рука зовёт его внутрь: принят",
+   "image": "Flat front view of a big wooden house door with a round yellow lamp above it, steps in front. A small boy in a blue jacket stands on the bottom step with his back half turned to us, looking up at the closed door, his hands at his sides. Flat plain evening-blue background, nothing else. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy stands in front of the closed door, shifts his weight from one foot to the other. 1.5-3 s: the door swings open as one flat piece, warm light fills the doorway, an adult's arm in a white sleeve reaches out from inside (no face visible) with an open palm. 3-4.5 s: the boy looks at the hand, takes it, and climbs the steps one by one. 4.5-5 s: the boy stands in the doorway holding the hand, his head lifted. Ends: the boy inside the doorway, the door open. Camera: one slow flat zoom-in toward the door, no other camera moves. The characters are in continuous motion. All objects are already in the first frame, nothing new appears. 5 seconds."
+  },
+  {
+   "n": 1,
+   "at": "0:13–0:15",
+   "phrase": "Убери это из своего мозга. Я не отверженный.",
+   "idea": "мальчик достаёт над головой серое облако мыслей, сминает и выбрасывает в урну",
+   "image": "Flat side view of a plain room corner. A boy in a blue jacket stands in the centre; above his head floats a small flat grey paper thought cloud with a sad face on it. To the right of the boy stands a small waste bin. Flat light background, nothing else. Vertical 9:16.",
+   "prompt": "0-1 s: the boy looks up at the grey cloud above his head, the cloud hangs still. 1-2 s: he raises one arm from the shoulder as one piece and grabs the cloud. 2-3.5 s: he crumples the cloud in both hands into a ball, shakes his head. 3.5-5 s: he throws the ball into the bin on the right, the lid flaps once, he dusts his hands and stands up straight with his chin lifted. Ends: boy standing straight, bin beside him, no cloud above his head. Camera: one slow flat zoom-in toward the boy, no other camera moves. The character is in continuous motion. All objects are already in the first frame, nothing new appears. 5 seconds."
+  },
+  {
+   "n": 1,
+   "at": "0:17–0:21",
+   "phrase": "Я не одолею, я не смогу. Всё могу в укрепляющем меня Иисусе Христе.",
+   "idea": "мальчик не может поднять тяжёлый мешок; рука взрослого ложится на плечо, он выпрямляется и поднимает мешок над головой",
+   "image": "Flat side view of a bare floor. A boy in a blue jacket crouches over a big heavy sack tied with rope, both hands gripping it, face strained. Behind him at the edge of the frame stands an adult in a white robe, cropped at the shoulders so no face is visible, one arm lowered. Flat plain beige background, nothing else. Vertical 9:16.",
+   "prompt": "0-1.5 s: the boy pulls at the sack, it does not move, his body shakes side to side as one piece. 1.5-2.5 s: the adult's hand in a white sleeve reaches over and rests on the boy's shoulder. 2.5-4 s: the boy straightens up, grips the sack and lifts it to his chest. 4-5 s: he raises the sack above his head with both arms and stands firm, the sack no longer shakes. Ends: boy holding the sack overhead, the hand still on his shoulder. Camera: one slow flat zoom-out, no other camera moves. The characters are in continuous motion. All objects are already in the first frame, nothing new appears. 5 seconds."
+  },
   {
    "n": 2,
    "at": "0:00–0:04",

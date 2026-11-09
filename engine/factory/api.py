@@ -796,10 +796,43 @@ def clips() -> dict[str, Any]:
             c["uploads"] = sorted(x.name for x in idir.iterdir()) if idir.is_dir() else []
             j = json.loads(ins.read_text(encoding="utf-8")) if ins.is_file() else {}
             c["inserts"] = [i for i in j.get("inserts", []) if i["n"] == c["n"]]
+            c["stages"] = _clip_stages(c["id"])
             c["styles"] = j.get("styles", {}) if c["inserts"] else {}
         s["thumb"] = copy_image(FACTORY / s["dir"] / "thumb.jpg", f"thumbs/clips/{slug(s['id'], 40)}.jpg")
         s["work"] = W.status(f"clip:{s['id'].lower()}")
     return {"sources": list(by.values())}
+
+
+CLIP_STAGES = ("text", "inserts", "build")  # этапы ролика: каждый подтверждает она, следующий открывается после предыдущего
+
+
+def _clip_stages(clip: str) -> dict[str, bool]:
+    """Последнее событие clip.stage по каждому этапу (старые остаются в Базе)."""
+    last: dict[str, bool] = {}
+    for e in E.find("clip.stage", clip):
+        last[e["data"]["stage"]] = bool(e["data"]["done"])
+    return {k: last.get(k, False) for k in CLIP_STAGES}
+
+
+class StageIn(BaseModel):
+    stage: str
+    done: bool = True
+
+
+@app.post("/api/clips/{source_id}/{n}/stage")
+def clip_stage(source_id: str, n: int, body: StageIn) -> dict[str, Any]:
+    """Подтвердить (или снять подтверждение) этапа ролика: текст → вставки → сборка. Этап открыт, только если подтверждён предыдущий."""
+    clip = f"clip:{source_id.lower()}-{n:02d}"
+    if body.stage not in CLIP_STAGES:
+        raise HTTPException(400, "этап: text / inserts / build")
+    if not any(c["id"] == clip for c in _clips()):
+        raise HTTPException(404, "нет такого момента")
+    cur = _clip_stages(clip)
+    i = CLIP_STAGES.index(body.stage)
+    if body.done and i > 0 and not cur[CLIP_STAGES[i - 1]]:
+        raise HTTPException(400, "сначала подтвердите предыдущий этап")
+    E.emit("clip.stage", clip, {"stage": body.stage, "done": body.done}, actor="user", source="Студия: Нарезка")
+    return {"stages": _clip_stages(clip)}
 
 
 @app.post("/api/clips/decision")
