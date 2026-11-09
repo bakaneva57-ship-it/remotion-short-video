@@ -250,7 +250,10 @@ def main() -> None:
                           "items": [{"n": n, "from": round(words[s][1], 2), "label": list_label(words, s, ee)} for n, (s, ee) in enumerate(lst, 1)]})
         # вставки: загруженные файлы -> фразы по имени файла (имя Magnific = начало промпта)
         ins_json = HOME / "knowledge/clips" / f"inserts-{a.src}.json"
-        cand = [i for i in json.loads(ins_json.read_text(encoding="utf-8")).get("inserts", []) if i["n"] == a.n] if ins_json.is_file() else []
+        cand = []
+        for jf in (ins_json, HOME / "knowledge/clips" / f"inserts-v5-{a.src}.json"):  # v5: промпты 10.11 (необычные ракурсы)
+            if jf.is_file():
+                cand += [i for i in json.loads(jf.read_text(encoding="utf-8")).get("inserts", []) if i["n"] == a.n]
         letters = lambda s: re.sub(r"[^a-z]", "", s.lower())
         ins = []
         for f in sorted(p for p in d.iterdir() if p.suffix.lower() in (".mp4", ".mov", ".webm")):

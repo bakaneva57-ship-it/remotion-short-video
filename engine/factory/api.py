@@ -795,7 +795,9 @@ def clips() -> dict[str, Any]:
             idir = _insert_dir(s["id"], c["n"])
             c["uploads"] = sorted(x.name for x in idir.iterdir() if x.suffix.lower() in VIDEO_EXT | {".png", ".jpg", ".jpeg", ".webp"}) if idir.is_dir() else []
             j = json.loads(ins.read_text(encoding="utf-8")) if ins.is_file() else {}
-            c["inserts"] = [i for i in j.get("inserts", []) if i["n"] == c["n"]]
+            v5f = KNOWLEDGE / "clips" / f"inserts-v5-{s['id']}.json"  # новые промпты 10.11 идут первыми
+            j5 = json.loads(v5f.read_text(encoding="utf-8")) if v5f.is_file() else {}
+            c["inserts"] = [{**i, "v": 5} for i in j5.get("inserts", []) if i["n"] == c["n"]] + [i for i in j.get("inserts", []) if i["n"] == c["n"]]
             c["stages"] = _clip_stages(c["id"])
             c["mark"] = _clip_mark(c["id"])
             c["styles"] = j.get("styles", {}) if c["inserts"] else {}

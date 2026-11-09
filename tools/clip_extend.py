@@ -26,6 +26,7 @@ def main() -> None:
             shutil.copy2(base, ext0 / base.name)
         if (d / "v1").exists():
             shutil.move(str(d / "v1"), str(ext0 / "v1"))
+    shutil.rmtree(d / "v1", ignore_errors=True)  # снимок для clip_edl делается заново от новой базы
     for p in [OUT / f"нарезка-{n:02d}-вариант-Б-без-пауз.mp4", OUT / f"нарезка-{n:02d}-вариант-Б-слайд-сверху.mp4", d / "words.json", d / "words.edited.json"]:
         p.unlink(missing_ok=True)
     (d / "range.json").write_text(json.dumps({"t_from": t0, "t_to": t1}), encoding="utf-8")
