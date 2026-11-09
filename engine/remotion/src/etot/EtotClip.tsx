@@ -9,7 +9,7 @@ const RED = "#8B1A1F";
 const FPS = 30;
 type Cap = { from: number; to: number; small: string; big: string; key?: boolean };
 type Ins = { from: number; to: number; src: string; trimIn?: number };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; capY: number; smallSize?: number; bigScale?: number };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 const Insert: React.FC<{ src: string; d: number; trimIn: number }> = ({ src, d, trimIn }) => {
@@ -39,12 +39,12 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </Sequence>
       ))}
       {cap && (
-        <div style={{ position: "absolute", left: 40, right: 40, top: `${(onIns ? 0.065 : plan.capY) * 100}%`, textAlign: "center", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
+        <div style={{ position: "absolute", left: 40, right: 64, top: `${(onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
           {cap.key === false ? (
-            <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: onIns ? "#F3EBDD" : "#151515", textShadow: onIns ? "0 0 10px rgba(0,0,0,0.8)" : "0 0 10px rgba(243,235,221,0.95)" }}>{cap.big}</div>
+            <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)" }}>{cap.big}</div>
           ) : (
             <>
-              {cap.small && <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm, color: onIns ? "#F3EBDD" : "#151515", textShadow: onIns ? "0 0 10px rgba(0,0,0,0.8)" : "0 0 10px rgba(243,235,221,0.95)", marginBottom: 4 }}>{cap.small}</div>}
+              {cap.small && <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm, color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)", marginBottom: 4 }}>{cap.small}</div>}
               <div style={{ fontFamily: big, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, whiteSpace: "nowrap", WebkitTextStroke: "7px #F3EBDD", paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{cap.big}</div>
             </>
           )}

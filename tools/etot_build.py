@@ -65,7 +65,7 @@ def main() -> None:
         for i, w in enumerate(words):
             cur.append(w)
             gap = (words[i + 1][1] - w[2]) if i + 1 < len(words) else 9
-            if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or len(cur) >= 5 or gap > 0.5:
+            if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or len(cur) >= 4 or gap > 0.5:
                 chunks.append(cur)
                 cur = []
         if cur:
@@ -121,7 +121,7 @@ def main() -> None:
         shutil.copy(base, pub / "base.mp4")
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
-        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": 0.345, "smallSize": par["small_size"], "bigScale": par["big_scale"],
+        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": 0.40, "capYIns": 0.11, "smallSize": par["small_size"], "bigScale": par["big_scale"],
                 "captions": caps, "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"]} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
