@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Перекройка нарезки по её правкам: монтажный список слов (edl.json) → новая база без пауз + words.json с новыми таймкодами.
 Использование: python3 tools/clip_edl.py <источник> <№>   (список: projects/dadaria-reels/media/clip-inserts/<источник>/<№>/edl.json)
-edl.json: {"segments": [{"from": i0, "to": i1, "drop": [idx…], "end": секунды(необяз.)}, …], "text": {"idx": "новый текст"}}
+edl.json: {"segments": [{"from": i0, "to": i1, "drop": [idx…], "end": секунды(необяз.), "join": "fade"(плавная склейка с прошлым куском, 0,3 с)}, …], "text": {"idx": "новый текст"}}
 Сегменты идут в том порядке, как их надо склеить (хук можно поставить первым). Оригиналы базы и слов сохраняются в v1/ один раз.
 После перекройки запустить сборку: curl -X POST 127.0.0.1:8765/api/clips/<источник>/<№>/render (или tools/etot_build.py)."""
 import json
@@ -28,7 +28,8 @@ def main() -> None:
     edl = json.loads((d / "edl.json").read_text(encoding="utf-8"))
     s = lambda i: words[i]["startMs"] / 1000
     e = lambda i: words[i]["endMs"] / 1000
-    cuts, new_words, t_out = [], [], 0.0
+    FADE = 0.3
+    cuts, joins, new_words, t_out = [], [], [], 0.0
     for seg in edl["segments"]:
         drop = set(seg.get("drop", []))
         run = [i for i in range(seg["from"], seg["to"] + 1)]
@@ -50,20 +51,33 @@ def main() -> None:
             if p[-1] + 1 < len(words) and not (seg.get("end") and k == len(parts) - 1):
                 end = min(end, (e(p[-1]) + s(p[-1] + 1)) / 2 + 0.05)
             a = max(a, 0.0)
+            fade = bool(cuts) and k == 0 and seg.get("join") == "fade"
+            if fade:
+                t_out -= FADE  # кусок начинается на 0,3 с раньше: перекрытие с прошлым
             for i in p:
                 new_words.append({**words[i], "startMs": round((s(i) - a + t_out) * 1000), "endMs": round((min(e(i), end) - a + t_out) * 1000),
                                   "text": edl.get("text", {}).get(str(i), words[i]["text"])})
             cuts.append((a, end))
+            joins.append(fade)
             t_out += end - a
-    fc, ins = [], []
+    fc = []
     for k, (a, b) in enumerate(cuts):
-        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,"
+        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,fps=30[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,"
                   f"afade=t=in:d=0.02,afade=t=out:st={max(0.0, b - a - 0.02):.3f}:d=0.02[a{k}]")
-        ins.append(f"[v{k}][a{k}]")
-    fc.append("".join(ins) + f"concat=n={len(cuts)}:v=1:a=1[v][a]")
+    cv, ca, clen = "[v0]", "[a0]", cuts[0][1] - cuts[0][0]
+    for k in range(1, len(cuts)):
+        ln = cuts[k][1] - cuts[k][0]
+        if joins[k]:
+            fc.append(f"{cv}[v{k}]xfade=transition=fade:duration={FADE}:offset={clen - FADE:.3f}[vx{k}];{ca}[a{k}]acrossfade=d={FADE}[ax{k}]")
+            clen += ln - FADE
+        else:
+            fc.append(f"{cv}{ca}[v{k}][a{k}]concat=n=2:v=1:a=1[vx{k}][ax{k}]")
+            clen += ln
+        cv, ca = f"[vx{k}]", f"[ax{k}]"
+    fc.append(f"{cv}null[v];{ca}anull[a]")
     tmp = base.with_suffix(".new.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v1 / base.name), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
-                    "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)], check=True)
+                    "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(base)
     (d / "words.json").write_text(json.dumps(new_words, ensure_ascii=False), encoding="utf-8")
     ed = d / "words.edited.json"

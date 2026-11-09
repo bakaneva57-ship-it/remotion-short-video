@@ -4,7 +4,7 @@
 import React from "react";
 import { loadFont as sofia } from "@remotion/google-fonts/SofiaSansExtraCondensed";
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
-import { AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 
 const RED = "#8B1A1F";
 const CREAM = "#F3EBDD";
@@ -16,7 +16,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -94,6 +94,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   return (
     <AbsoluteFill style={{ background: "black" }}>
       <OffthreadVideo src={staticFile(plan.video)} />
+      {plan.music && <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume * interpolate(f, [0, 20, etotFrames(plan) - 20, etotFrames(plan)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />}
       {ins.map((i) => (
         <Sequence key={i.src + i.s} from={i.s} durationInFrames={i.e - i.s}>
           <Insert src={i.src} d={i.e - i.s} trimIn={i.trimIn ?? 0} fadeIn={i.fadeIn} fadeOut={i.fadeOut} />
