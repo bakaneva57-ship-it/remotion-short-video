@@ -236,7 +236,8 @@ def main() -> None:
         ins = []
         for f in sorted(p for p in d.iterdir() if p.suffix.lower() in (".mp4", ".mov", ".webm")):
             fl = letters(f.stem).removeprefix("magnific")
-            m = next((c for c in cand if letters(c["prompt"]).startswith(fl[:30])), None)
+            keys = {fl[:28], fl.removeprefix("s")[:28]}  # имя файла может идти с «01-s-» или без
+            m = next((c for c in cand if any(k in letters(c["prompt"]) for k in keys)), None)
             if not m:
                 continue
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—\-]", " ", m["phrase"]).split()]
