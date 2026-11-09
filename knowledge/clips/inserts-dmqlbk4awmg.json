@@ -1,0 +1,68 @@
+{
+  "source": "dmqlbk4awmg",
+  "note": "v4 (9.11): один первый кадр + подробный промпт движения по секундам (последний кадр не нужен — её решение). Правила: knowledge/rules/prompts-video-inserts.md.",
+  "styles": {
+    "isle": {
+      "name": "Остров собак",
+      "look": "Wes Anderson 'Isle of Dogs' stop-motion look: handmade felt and fur puppets, visible fingerprints on clay, symmetrical framing, muted palette of rust, mustard and dusty teal, shallow depth of field",
+      "motion": "Animated as real stop-motion at about 12 frames per second: slightly jerky puppet movement, tiny frame-to-frame jitter in fur and fabric, every movement ends with a small physical settle, no smooth CGI motion."
+    },
+    "park": {
+      "name": "Южный парк",
+      "look": "South Park paper cut-out look: flat construction-paper characters built from simple geometric shapes, round heads with black dot eyes, mitten hands, bold flat primary colours, flat 2D backdrop with no perspective",
+      "motion": "Animated exactly like South Park cut-out animation: characters are rigid flat paper puppets, limbs and heads move as whole stiff pieces without bending, walking is a stiff side-to-side rocking slide, arms swing from the shoulder as one piece, head tilts as one piece, the mouth opens and closes like a flap, jerky low frame rate, no smooth in-betweens, no 3D rotation or depth, camera is a flat 2D pan or zoom."
+    },
+    "ghibli": {
+      "name": "Унесённые призраками",
+      "look": "Studio Ghibli 'Spirited Away' hand-painted look: watercolour painted backgrounds, soft glowing light, gentle line work, detailed natural scenery",
+      "motion": "Animated like hand-drawn Ghibli cel animation: soft fluid movement with eased start and stop, hair and clothing and grass sway in a gentle wind, small secondary motion in every layer, painted background drifts slightly with parallax."
+    },
+    "toy": {
+      "name": "История игрушек",
+      "look": "Toy Story style 3D animation: glossy plastic toy characters, warm cinematic lighting, shallow depth of field (в её правилах бан на Pixar/3D для её роликов; она сама предложила для пробы)",
+      "motion": "Animated like Pixar 3D: weighty, squash-and-stretch on plastic bodies, clear anticipation before each action, smooth overlapping motion."
+    }
+  },
+  "inserts": [
+    {
+      "n": 4,
+      "at": "0:04–0:08",
+      "phrase": "Иисус не растил прихожан, он растил сыновей.",
+      "idea": "наставник вместе с мальчиком бьёт по гвоздю, потом отпускает руку: учит, а не командует",
+      "image": "Medium shot in a small wooden carpentry workshop, morning light from a side window. A bearded master carpenter in a linen apron stands behind a teenage boy at a workbench. The boy holds a hammer in his right hand and a nail already set upright in a plank with his left; the master's hand rests over the boy's hand on the hammer, guiding it. Wood shavings on the floor, a half-built chair behind them. Both look down at the nail. Eye-level, 35mm lens, neutral daylight white balance, no orange tint. Vertical 9:16.",
+      "prompt": "0-1 s: the master and the boy stand behind the workbench; the master's hand rests over the boy's hand on the hammer; both look at the nail set in the plank. 1-2.5 s: together they lift the hammer and strike the nail, the nail sinks a little, the boy's shoulders move with the swing, wood shavings tremble on the bench. 2.5-3.5 s: they strike again, the nail sinks flush into the plank. 3.5-5 s: the master slowly lifts his hand from the boy's hand and steps one pace back, folding his arms and nodding; the boy keeps the hammer, glances at the master, then strikes the nail once more by himself and looks at it proudly. Both characters are in continuous natural motion (breathing, small head turns, weight shifts). All objects are already in the first frame, nothing new appears. Camera: one slow steady push-in toward the boy, no other camera moves. 5 seconds."
+    },
+    {
+      "n": 4,
+      "at": "0:08–0:13",
+      "phrase": "Следуйте за мной, я сделаю вас ловцами человеков.",
+      "idea": "рыбак бросает сеть и идёт к зовущему, не мимо него",
+      "image": "Wide shot of a calm lake shore at dawn. A small wooden boat sits in knee-deep water three metres from the pebble shore; a fisherman in a wet tunic stands in it holding a net. On the shore a man in a plain long robe stands with his back to the camera, one arm raised, waving him over. Empty lake and bare hills in the background, no buildings, no other people, no other boats. Grey-blue morning haze, eye-level, 35mm lens, neutral colour balance. Vertical 9:16.",
+      "prompt": "0-1 s: the man in the robe on the shore, back to camera, lifts his arm and waves the fisherman over; the fisherman in the boat looks up from the net and turns toward him. 1-2.5 s: the fisherman lowers the net into the bottom of the boat, grips the side and steps over it into the knee-deep water, ripples spreading around his legs. 2.5-4 s: he wades straight toward the man on the shore, directly toward him, not past him, the water splashing softly; the man in the robe turns his head toward him and holds out his hand. 4-5 s: the fisherman reaches the pebbles, takes the hand, and the two stand side by side facing the lake. The background stays empty: bare hills, water, mist; no buildings, no people, no boats appear. Camera: one slow steady dolly backwards that keeps both in frame. 5 seconds."
+    },
+    {
+      "n": 4,
+      "at": "0:28–0:32",
+      "phrase": "Через какое-то время должно быть 15 горниц.",
+      "idea": "свет передаётся от дома к дому по цепочке, как зажигают лампу от лампы",
+      "image": "High angle over a hillside village at dusk. Many small stone houses, all windows dark except two warm lit windows in the central house; a woman stands in its doorway with a lit oil lamp in her hand, looking at the next house. Smoke from one chimney, deep blue sky, first stars. Wide cinematic shot, 28mm lens, blue hour, no orange haze. Vertical 9:16.",
+      "prompt": "0-1 s: the woman in the doorway of the central house looks at the neighbouring house and starts walking toward its door with the lit lamp, her light moving across the street. 1-2 s: she reaches the neighbour's door, a man opens it, she lights his lamp from hers and his window glows warm. 2-4 s: the neighbour goes on to the next house with his lamp, then the next, light passing house to house outward in a chain, each house lit by the one before it, small figures with lamps appearing only from doors of houses that already exist, window after window lighting in order. 4-5 s: about fifteen houses glow across the hillside. Only windows light up; no new buildings appear. Smoke drifts from the chimney. Camera: one slow steady rise upward (crane up), no rotation. 5 seconds."
+    },
+    {
+      "n": 4,
+      "at": "0:42–0:48",
+      "phrase": "Кому я свисну — ко мне придут на помощь?",
+      "idea": "герой трубит в бараний рог (шофар): сигнал виден и слышен всем, на него идут",
+      "image": "Wide shot at the edge of a village in neutral daylight. A young man in a work shirt stands on a small rise at the left, holding a curved ram's horn (shofar) in his right hand, raised toward his mouth. Below him a dirt road and three houses; in the yards villagers are mid-task: a woman with a basket, two men beside a cart. Eye-level, 35mm lens, natural colours. Vertical 9:16.",
+      "prompt": "0-1 s: the young man on the rise takes a breath and lifts the ram's horn to his mouth. 1-2.5 s: he blows one long call, his chest and shoulders rise, his other hand rests on his hip; below, the villagers freeze and turn their heads toward the sound. 2.5-4 s: the woman puts down her basket, the two men leave the cart, and they all walk up the dirt road toward the rise, walking toward him, not past him, at a steady walking pace. 4-5 s: the two men reach him first and stand beside him, one claps him on the shoulder, the young man lowers the horn and smiles. Everyone moves continuously. The scene contains only what is in the first frame. Camera: one slow steady lateral track to the right. 5 seconds."
+    },
+    {
+      "n": 4,
+      "at": "0:50–0:57",
+      "phrase": "У тебя нет проблем, если Христос тебя избрал.",
+      "idea": "путник идёт к скале, на него ложится луч, он выпрямляется и идёт дальше",
+      "image": "Wide shot from behind: a lone traveller with a small pack walks on a narrow path toward an enormous dark rock cliff under a heavy grey storm sky, head bowed, mid-stride. A single gap in the clouds far ahead; no light on him yet. Muted cool palette, 28mm lens, low camera behind him. Vertical 9:16.",
+      "prompt": "0-1.5 s: the traveller keeps walking along the path toward the cliff, head bowed, coat and pack swaying with each step; far ahead a single gap opens in the storm clouds. 1.5-3 s: a beam of warm sunlight breaks through and slides along the path toward him. 3-4 s: the beam reaches him, he lifts his head and straightens his shoulders. 4-5 s: he keeps walking forward with a firmer stride, lit by the light. The cliff stays unchanged and still; nothing else appears. Camera: one slow steady push-in following him from behind. 5 seconds."
+    }
+  ]
+}

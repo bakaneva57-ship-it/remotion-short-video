@@ -71,8 +71,10 @@ export type YtItem = {
 export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
 export type Clip = {
   id: string; n: number; t_from: number; t_to: number; length: number; hook: string; end: string; scores: Record<string, number>;
-  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null;
+  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; variants: { name: string; url: string }[]; uploads: string[]; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
 };
+export type MontageParams = { small_size: number; big_scale: number; red_share: number; inserts: Record<string, { from?: number; len?: number; trim_in?: number }> };
+export type Montage = { params: MontageParams; inserts: { file: string; from: number; to: number; len: number; trim_in: number; score: number }[]; status: { state: string; text: string; pct: number } };
 export type ClipSource = { id: string; title: string; channel: string; url: string; duration: number; thumb: string | null; clips: Clip[]; work: Work | null };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
@@ -123,7 +125,7 @@ export const api = {
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
-  jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[] }>("/api/jobs"),
+  jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[]; orders: { id: string; time: string; subject: string; kind: string; items: number; stage: string; note: string; eta: string | null }[]; journal: { id: string; time: string; type: string; subject: string; text: string }[] }>("/api/jobs"),
   inbox: () => req<Inbox>("/api/inbox"),
   fetchUrl: (url: string, style: string, analyze: boolean, approve_spend = false) =>
     post<Queued>("/api/fetch", { url, style: style || null, analyze, approve_spend }),
@@ -140,6 +142,12 @@ export const api = {
   downloads: (style: string) => req<Download[]>(`/api/styles/${encodeURIComponent(style)}/downloads`),
   clips: () => req<{ sources: ClipSource[] }>("/api/clips"),
   clipDecision: (clip: string, verdict: string, comment: string) => post<{ event: string }>("/api/clips/decision", { clip, verdict, comment }),
+  uploadInsert: (source: string, n: number, f: File) =>
+    fetch(`/api/clips/${encodeURIComponent(source)}/${n}/insert?name=${encodeURIComponent(f.name)}`, { method: "POST", body: f })
+      .then((r) => (r.ok ? r.json() : r.json().then((e) => Promise.reject(new Error(e.detail ?? "ошибка загрузки"))))),
+  montage: (src: string, n: number) => req<Montage>(`/api/clips/${encodeURIComponent(src)}/${n}/montage`),
+  saveMontage: (src: string, n: number, p: MontageParams) => fetch(`/api/clips/${encodeURIComponent(src)}/${n}/montage`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }),
+  renderClip: (src: string, n: number) => post<{ started: boolean }>(`/api/clips/${encodeURIComponent(src)}/${n}/render`, {}),
   clipsWork: (source: string) => post<{ work: Work }>(`/api/clips/${encodeURIComponent(source)}/work`, {}),
   youtube: () => req<YtShelf>("/api/youtube"),
   addYoutube: (urls: string[]) => post<{ tasks: string[]; count: number }>("/api/youtube/refs", { urls }),

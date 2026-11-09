@@ -486,3 +486,16 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
   .cl-src { grid-template-columns: 1fr; }
   .cl-side { justify-items: start; text-align: left; }
 }
+.cl-row > .cl-video { grid-column: 1 / -1; }
+.cl-video summary { cursor: pointer; display: inline-block; list-style: none; padding: 8px 16px; border-radius: 6px; background: var(--ok); color: #fff; font-weight: 600; font-size: 15px; }
+.cl-video summary::-webkit-details-marker { display: none; }
+.cl-video[open] summary { background: var(--muted); }
+.cl-video video { display: block; margin-top: var(--s2); height: 480px; width: 270px; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 6px; background: #000; }
+.cl-variants { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s2); }
+.cl-variants figure { margin: 0; } .cl-variants video { height: 480px; width: 270px; } .cl-variants figcaption { font-size: 13px; color: var(--muted); }
+.cl-inserts { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: var(--s3); }
+.cl-inserts textarea { width: 100%; display: block; margin: 6px 0; font: inherit; font-size: 13px; }
+.btn-upload { display: inline-block; cursor: pointer; padding: 8px 16px; border-radius: 6px; border: 2px dashed var(--pencil); color: var(--pencil); font-weight: 600; }
+.cl-montage { display: grid; gap: var(--s2); border: 1px solid var(--line); border-radius: 6px; padding: var(--s3); }
+.cl-montage label { display: grid; gap: 2px; font-size: 13px; }
+.cl-insrow { display: flex; gap: var(--s3); align-items: end; flex-wrap: wrap; } .cl-insrow input { width: 70px; }

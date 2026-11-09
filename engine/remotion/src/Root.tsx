@@ -2,6 +2,8 @@ import { Composition, Folder, staticFile } from "remotion";
 import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import { OpusLifehack, OPUS_FRAMES } from "./tenfold/OpusLifehack";
 import { Blog15k, BLOG_FRAMES } from "./tenfold/Blog15k";
+import { EtotClip, etotFrames, type EtotPlan } from "./etot/EtotClip";
+import etot04 from "./etot/plan04.json";
 import { RusuTalk, rusuFrames, type RusuPlan } from "./rusu/RusuTalk";
 import rusuOpus from "./rusu/rusu-opus.json";
 import { TENFOLD_BATCH } from "./tenfold/registry";
@@ -249,6 +251,10 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ src: staticFile("crypto1.mp4") }}
         />
         <Composition id="Crypto-Hook" component={HookReel} width={720} height={1280} fps={HOOK_FPS} durationInFrames={HOOK_FRAMES} />
+      </Folder>
+      <Folder name="Etot">
+        <Composition id="Etot-Clip" component={EtotClip} width={1080} height={1920} fps={30} durationInFrames={etotFrames(etot04 as unknown as EtotPlan)} defaultProps={{ plan: etot04 as unknown as EtotPlan }} calculateMetadata={({ props }) => ({ durationInFrames: etotFrames(props.plan as EtotPlan) })} />
+        <Composition id="Etot-Clip04" component={EtotClip} width={1080} height={1920} fps={30} durationInFrames={etotFrames(etot04 as unknown as EtotPlan)} defaultProps={{ plan: etot04 as unknown as EtotPlan }} />
       </Folder>
       <Folder name="Rusu">
         <Composition id="Rusu-Opus" component={RusuTalk} width={1080} height={1920} fps={30} durationInFrames={rusuFrames(rusuOpus as unknown as RusuPlan)} defaultProps={{ plan: rusuOpus as unknown as RusuPlan }} />

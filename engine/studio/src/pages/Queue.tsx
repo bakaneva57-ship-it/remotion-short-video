@@ -25,6 +25,31 @@ export default function Queue() {
         )}
       </section>
       <section className="section">
+        <h2>Заказы из Студии</h2>
+        <ul className="list">
+          {data.orders.map((o) => (
+            <li key={o.id} className="row">
+              <span className="muted small">{o.time.slice(5, 16).replace("T", " ")}</span>
+              <span>{o.subject} <span className="muted small">({o.kind}, {o.items})</span></span>
+              <span className={o.stage === "готово" ? "status-ok small" : "small"}>{o.stage}{o.note ? `: ${o.note}` : ""}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="section">
+        <h2>Бортовой журнал</h2>
+        <ul className="list">
+          {data.journal.map((j) => (
+            <li key={j.id} className="row">
+              <span className="muted small">{j.time.slice(5, 16).replace("T", " ")}</span>
+              <span className="small">{j.type}</span>
+              <span className="muted small">{j.subject}</span>
+              <span className="small">{j.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="section">
         <h2>Последние задачи</h2>
         <ul className="list">
           {data.recent.map((e) => (

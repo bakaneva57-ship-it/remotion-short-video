@@ -786,6 +786,17 @@ def clips() -> dict[str, Any]:
         src["clips"].append(c)
     for s in by.values():
         s["clips"].sort(key=lambda c: c["n"])  # № = место по итогу, как в таблице исследования
+        for c in s["clips"]:  # готовая нарезка (tools/cut_clips.sh) показывается прямо в Студии
+            f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{c['n']:02d}.mp4"
+            c["draft"] = f"/files/renders/ЧЕРНОВИКИ/нарезка/{f.name}" if f.is_file() else None
+            c["variants"] = [{"name": v.stem.split("-", 2)[-1].replace("-", " ") if v.stem.count("-") > 1 else "", "url": f"/files/renders/ЧЕРНОВИКИ/нарезка/{v.name}"}
+                             for v in sorted(f.parent.glob(f"нарезка-{c['n']:02d}-*.mp4"))]
+            ins = KNOWLEDGE / "clips" / f"inserts-{s['id']}.json"
+            idir = _insert_dir(s["id"], c["n"])
+            c["uploads"] = sorted(x.name for x in idir.iterdir()) if idir.is_dir() else []
+            j = json.loads(ins.read_text(encoding="utf-8")) if ins.is_file() else {}
+            c["inserts"] = [i for i in j.get("inserts", []) if i["n"] == c["n"]]
+            c["styles"] = j.get("styles", {}) if c["inserts"] else {}
         s["thumb"] = copy_image(FACTORY / s["dir"] / "thumb.jpg", f"thumbs/clips/{slug(s['id'], 40)}.jpg")
         s["work"] = W.status(f"clip:{s['id'].lower()}")
     return {"sources": list(by.values())}
@@ -800,6 +811,66 @@ def clip_decision(body: ClipDecisionIn) -> dict[str, Any]:
     ev = E.emit("clip.decision", body.clip, {"clip": body.clip, "verdict": body.verdict, **({"comment": body.comment.strip()} if body.comment.strip() else {})},
                 actor="user", source="Студия: Нарезка")
     return {"event": ev["id"]}
+
+
+def _insert_dir(source_id: str, n: int) -> Path:
+    return FACTORY / "projects" / "dadaria-reels" / "media" / "clip-inserts" / source_id / f"{n:02d}"
+
+
+@app.post("/api/clips/{source_id}/{n}/insert")
+async def clip_insert_upload(source_id: str, n: int, request: Request, name: str = "insert.mp4") -> dict[str, Any]:
+    """Загрузка вставки (сгенерированного видео/картинки) к моменту: тело запроса — файл. Кладёт в media/clip-inserts/<источник>/<№>/."""
+    safe = slug(Path(name).stem, 60) + Path(name).suffix.lower()
+    if Path(safe).suffix not in VIDEO_EXT | {".png", ".jpg", ".jpeg", ".webp"}:
+        raise HTTPException(400, "нужен видеофайл или картинка")
+    d = _insert_dir(source_id, n)
+    d.mkdir(parents=True, exist_ok=True)
+    data = await request.body()
+    if not data:
+        raise HTTPException(400, "пустой файл")
+    (d / safe).write_bytes(data)
+    return {"file": safe}
+
+
+class MontageIn(BaseModel):
+    small_size: float = 40
+    big_scale: float = 0.8
+    red_share: float = 0.25
+    inserts: dict[str, dict[str, float]] = {}
+
+
+@app.get("/api/clips/{source_id}/{n}/montage")
+def clip_montage(source_id: str, n: int) -> dict[str, Any]:
+    """Параметры монтажа «ЭТОТ» момента, вставки (с их временем) и ход сборки."""
+    d = _insert_dir(source_id, n)
+    rd = lambda name, default: json.loads((d / name).read_text(encoding="utf-8")) if (d / name).is_file() else default  # noqa: E731
+    return {"params": {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "inserts": {}, **rd("montage.json", {})},
+            "inserts": rd("inserts.json", []), "status": rd("status.json", {"state": "idle", "text": "", "pct": 0})}
+
+
+@app.put("/api/clips/{source_id}/{n}/montage")
+def clip_montage_save(source_id: str, n: int, body: MontageIn) -> dict[str, Any]:
+    d = _insert_dir(source_id, n)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "montage.json").write_text(json.dumps(body.model_dump(), ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"ok": True}
+
+
+@app.post("/api/clips/{source_id}/{n}/render")
+def clip_render(source_id: str, n: int) -> dict[str, Any]:
+    """Пересобрать нарезку «ЭТОТ» (фоном: tools/etot_build.py). Один рендер за раз."""
+    d = _insert_dir(source_id, n)
+    stf = d / "status.json"
+    if stf.is_file() and json.loads(stf.read_text(encoding="utf-8")).get("state") == "run" and subprocess.run(["pgrep", "-f", "etot_build.py"], capture_output=True).stdout:
+        raise HTTPException(409, "сборка уже идёт")
+    c = next((c for c in _clips() if c["id"] == f"clip:{source_id.lower()}-{n:02d}"), None)
+    if not c:
+        raise HTTPException(404, "нет такого момента")
+    d.mkdir(parents=True, exist_ok=True)
+    stf.write_text(json.dumps({"state": "run", "text": "запуск", "pct": 1}), encoding="utf-8")
+    subprocess.Popen(["python3", str(FACTORY / "tools" / "etot_build.py"), source_id, str(n), str(c["t_from"]), str(c["t_to"])],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return {"started": True}
 
 
 @app.post("/api/clips/{source_id}/work")
@@ -1255,7 +1326,19 @@ def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
 @app.get("/api/jobs")
 def jobs() -> dict[str, Any]:
     from . import queue
-    return {"waiting": queue.waiting(), "recent": E.find(("job.started", "job.finished", "job.failed"))[-30:][::-1]}
+    orders = []
+    for r in W.requests()[::-1][:15]:
+        subj = r["event"]["subject"]
+        st = W.status(subj) or {}
+        orders.append({"id": r["event"]["id"], "time": r["event"]["time"], "subject": subj, "kind": r["event"]["data"]["kind"],
+                       "items": len(r["event"]["data"].get("items", [])), "stage": st.get("stage_name", ""),
+                       "note": st.get("note", ""), "eta": st.get("eta")})
+    types = ("work.requested", "work.updated", "job.started", "job.finished", "job.failed", "clip.decision", "video.draft")
+    journal = [{"id": e["id"], "time": e["time"], "type": e["type"], "subject": e.get("subject", ""),
+                "text": str(e["data"].get("note") or e["data"].get("stage") or e["data"].get("verdict") or e["data"].get("step") or "")[:140]}
+               for e in E.find(types)[-40:][::-1]]
+    return {"waiting": queue.waiting(), "recent": E.find(("job.started", "job.finished", "job.failed"))[-30:][::-1],
+            "orders": orders, "journal": journal}
 
 
 def _served(root: Path, path: str) -> FileResponse:
