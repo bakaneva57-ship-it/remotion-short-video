@@ -6,6 +6,7 @@ import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence
 
 const WHITE = "#FFFFFF";
 const YELLOW = "#F6E47E";
+const OUTLINE = "#D2693E";  // обводка окон: терракота (решение 8.11; запасной #C2418B)
 const CAP = 84;
 const ease = Easing.out(Easing.cubic);
 const SFX_VOL = 0.12;
@@ -53,9 +54,12 @@ export const RusuTalk: React.FC<{ plan: RusuPlan }> = ({ plan }) => {
       {full && <AbsoluteFill style={{ opacity: pop(full.from) }}>
         <Media src={full.src} video from={full.from} at={full.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${(full.crop ? 1.32 : full.zoom ?? 1) + 0.05 * (t - full.from)})`, transformOrigin: full.crop ? "0% 100%" : undefined }} />
       </AbsoluteFill>}
+      {full?.crop && (  // у мужчины в кофте вшиты чужие английские субтитры: блюрим, а не режем (решение 8.11)
+        <div style={{ position: "absolute", left: 180, top: 730, width: 900, height: 340, borderRadius: 70, opacity: pop(full.from),
+          backdropFilter: "blur(38px)", WebkitBackdropFilter: "blur(38px)" } as React.CSSProperties} />)}
       {win && (
         <div style={{ position: "absolute", left: (1080 - win.w) / 2, top: 1090, width: win.w, height: win.h, borderRadius: 34, overflow: "hidden",
-          border: "5px solid white", boxShadow: "0 16px 44px rgba(0,0,0,0.5)", background: "#111", opacity: pop(win.from),
+          border: `5px solid ${OUTLINE}`, boxShadow: "0 16px 44px rgba(0,0,0,0.5)", background: "#111", opacity: pop(win.from),
           transform: `scale(${0.9 + 0.1 * pop(win.from)})` }}>
           <Media src={win.src} video={win.video} from={win.from} at={win.at} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${win.zoom ?? 1})` }} />
         </div>)}
