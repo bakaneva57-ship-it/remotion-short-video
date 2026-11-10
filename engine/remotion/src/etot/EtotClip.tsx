@@ -16,7 +16,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -107,6 +107,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       ) : (
         cap && (
           <div style={{ position: "absolute", left: 40, right: 64, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
+            <div style={plan.capBack ? { display: "inline-block", padding: "14px 30px 18px", borderRadius: 28, background: plan.capBack === "dark" ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.5)", backdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined, WebkitBackdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined } : undefined}>
             {cap.key === false ? (
               <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW }}>{cap.big}</div>
             ) : (
@@ -115,6 +116,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
                 <div style={{ fontFamily: big, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, whiteSpace: "nowrap", WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{cap.big}</div>
               </>
             )}
+            </div>
           </div>
         )
       )}
