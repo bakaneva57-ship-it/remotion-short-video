@@ -992,7 +992,7 @@ def clip_note(source_id: str, n: int, body: NoteIn) -> dict[str, Any]:
     ev = E.emit("clip.note", clip, {"text": text}, actor="user", source="Студия: Нарезка")
     subj = f"clip:{source_id.lower()}-{n:02d}-note"
     cur = W.status(subj)
-    if not cur or cur["stage"] in ("done", "failed"):
+    if not cur or cur["stage"] != "requested":  # новая правка = новый заказ, если прежний уже взят: иначе она терялась (10.11)
         W.request(subj, "clip", [clip], note=text)
     return {"event": ev["id"], "work": W.status(subj)}
 
@@ -1018,7 +1018,7 @@ def clips_note_all(source_id: str, body: NoteIn) -> dict[str, Any]:
     with rules.open("a", encoding="utf-8") as f:
         f.write(f"- {datetime.now():%d.%m.%Y} ({source_id}): {text}\n")
     cur = W.status(f"{subj}-all")
-    if not cur or cur["stage"] in ("done", "failed"):
+    if not cur or cur["stage"] != "requested":
         W.request(f"{subj}-all", "clip", [subj], note=text)
     return {"event": ev["id"]}
 
