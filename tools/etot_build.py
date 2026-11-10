@@ -15,8 +15,8 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
-FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 4, "red_one": False, "inserts": {}}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -204,7 +204,7 @@ def main() -> None:
         # фразы: до 4 слов, рвём по знакам и паузам
         chunks, cur, cidx = [], [], []
         for i, w in enumerate(words):
-            if i in cut and cur:
+            if cur and (i in cut or re.match(r"^[«\"(\[]", w[0])):  # цитата/скобки — всегда с новой строки (её правка 10.11)
                 chunks.append(cur)
                 cur = []
             if not cur:
