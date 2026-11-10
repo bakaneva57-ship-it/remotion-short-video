@@ -6,6 +6,7 @@
 import argparse
 import difflib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -16,7 +17,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -280,12 +281,15 @@ def main() -> None:
                 cand += [i for i in json.loads(jf.read_text(encoding="utf-8")).get("inserts", []) if i["n"] == a.n]
         letters = lambda s: re.sub(r"[^a-z]", "", s.lower())
         ins = []
+        pairs = []
         for f in sorted(p for p in d.iterdir() if p.suffix.lower() in (".mp4", ".mov", ".webm")):
             fl = letters(f.stem).removeprefix("magnific")
             keys = {fl[:28], fl.removeprefix("s")[:28]}  # имя файла может идти с «01-s-» или без
             m = next((c for c in cand if any(k in letters(c["prompt"]) for k in keys)), None)
-            if not m:
-                continue
+            if m:
+                pairs.append((f, m))
+        pairs += [(d / e["file"], {"phrase": e["phrase"]}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file()]  # вставки из библиотеки (10.11): файл + фраза, к которой он
+        for f, m in pairs:
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—\-]", " ", m["phrase"]).split()]
             ww = [re.sub(r"\W", "", t).lower() for t, _, _ in words]
             best, bi = 0.0, 0
@@ -318,7 +322,7 @@ def main() -> None:
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
-        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=2", "--crf=20", "--port=3175"],
+        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=2", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
                              cwd=REM, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             m = re.search(r"Rendered (\d+)/(\d+)", line)
