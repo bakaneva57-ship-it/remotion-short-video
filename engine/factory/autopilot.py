@@ -10,6 +10,7 @@ import re
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any
 
 from . import events as E, work as W
@@ -135,18 +136,16 @@ def for_you() -> list[dict[str, Any]]:
     for vid, e in last.items():
         if e["time"] >= cutoff and e["time"] > seen.get(vid, ""):
             tasks.append({"kind": "watch", "key": vid, "title": f"Посмотреть: {vid.split('/')[-1]} · {e['data'].get('version', '')}",
-                          "link": f"/video/{vid}", "time": e["time"]})
+                          "link": f"/video/{quote(vid, safe='')}", "time": e["time"]})
     for subj in {q["subject"] for q in E.find("question.asked")}:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):
             if q["id"] not in answered and q["time"] >= cutoff:
                 tasks.append({"kind": "answer", "key": q["id"], "title": f"Вопрос: {str(q['data'].get('text', ''))[:90]}",
-                              "link": f"/video/{subj}", "time": q["time"]})
+                              "link": f"/video/{quote(subj, safe='')}", "time": q["time"]})
     for p in _load(FILES).get("unmatched", []):
         tasks.append({"kind": "place", "key": p, "title": f"Куда отнести файл: {Path(p).name}", "link": "/videos", "time": "", "path": p})
-    for s in stuck():
-        tasks.append({"kind": "stuck", "key": s["id"], "title": f"Застряло: {s['subject'].split('/')[-1]} ({s['stage']})",
-                      "link": "/queue", "time": s["since"]})
+    # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)
     return sorted(tasks, key=lambda t: t["time"], reverse=True)
 
 
