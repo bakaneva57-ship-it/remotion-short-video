@@ -18,7 +18,8 @@ PAD_IN, PAD_OUT = 0.08, 0.12
 def main() -> None:
     src, n = sys.argv[1], int(sys.argv[2])
     d = HOME / "projects/dadaria-reels/media/clip-inserts" / src / f"{n:02d}"
-    base = OUT / f"нарезка-{n:02d}-вариант-Б-без-пауз.mp4"
+    tag = "" if src.lower() == "dmqlbk4awmg" else src.lower() + "-"  # как в etot_build: у пастора имена без источника
+    base = OUT / f"нарезка-{tag}{n:02d}-вариант-Б-без-пауз.mp4"
     v1 = d / "v1"
     if not v1.exists():  # оригиналы один раз, чтобы можно было вернуться
         v1.mkdir()

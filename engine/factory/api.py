@@ -800,6 +800,9 @@ def clips() -> dict[str, Any]:
             v5f = KNOWLEDGE / "clips" / f"inserts-v5-{s['id']}.json"  # новые промпты 10.11 идут первыми
             j5 = json.loads(v5f.read_text(encoding="utf-8")) if v5f.is_file() else {}
             c["inserts"] = [{**i, "v": 5} for i in j5.get("inserts", []) if i["n"] == c["n"]] + [i for i in j.get("inserts", []) if i["n"] == c["n"]]
+            tf = KNOWLEDGE / "clips" / f"thesis-{s['id']}.json"  # её правило 27: ключевая мысль и 3 варианта заголовка рядом с роликом
+            th = json.loads(tf.read_text(encoding="utf-8")).get(str(c["n"]), {}) if tf.is_file() else {}
+            c["thesis"], c["titles"] = th.get("thesis", ""), th.get("titles", [])
             c["stages"] = _clip_stages(c["id"])
             c["mark"] = _clip_mark(c["id"])
             c["styles"] = j.get("styles", {}) if c["inserts"] else {}

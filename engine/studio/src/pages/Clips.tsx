@@ -147,6 +147,8 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
       <span className="cl-hook">
         <q>{c.hook}</q>
         <span className="end">кончается: {c.end}</span>
+        {c.thesis && <span className="end"><b>Ключевая мысль:</b> {c.thesis}</span>}
+        {c.titles && c.titles.length > 0 && <span className="end"><b>Заголовки:</b> {c.titles.join(" · ")}</span>}
       </span>
       <span className="cl-score" title="Х хук, З закрытость, У универсальность, Э эмоция, С спорность">
         <span className="cl-total">{num(c.total)}</span>

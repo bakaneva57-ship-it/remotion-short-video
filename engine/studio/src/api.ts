@@ -70,7 +70,7 @@ export type YtItem = {
 };
 export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
 export type Clip = {
-  id: string; n: number; t_from: number; t_to: number; length: number; hook: string; end: string; scores: Record<string, number>;
+  id: string; n: number; t_from: number; t_to: number; length: number; hook: string; thesis?: string; titles?: string[]; end: string; scores: Record<string, number>;
   total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; mark: "new" | "wip" | "ready" | "problem" | null; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
 };
 export type MontageParams = { small_size: number; big_scale: number; red_share: number; inserts: Record<string, { from?: number; len?: number; trim_in?: number }> };
