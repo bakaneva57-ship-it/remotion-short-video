@@ -788,9 +788,11 @@ def clips() -> dict[str, Any]:
         s["clips"].sort(key=lambda c: c["n"])  # № = место по итогу, как в таблице исследования
         for c in s["clips"]:  # готовая нарезка (tools/cut_clips.sh) показывается прямо в Студии
             # её решение 9.11: показываем одну версию, «ЭТОТ»; старые варианты остаются в папке, но не показываются
-            f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{c['n']:02d}-ЭТОТ.mp4"
+            tag = "" if s["id"].lower() == "dmqlbk4awmg" else s["id"].lower() + "-"  # имена файлов нарезки: у пастора без источника, у остальных с ним
+            f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{tag}{c['n']:02d}-ЭТОТ.mp4"
             c["draft"] = f"/files/renders/ЧЕРНОВИКИ/нарезка/{f.name}" if f.is_file() else None
-            c["variants"] = []
+            c["variants"] = [{"name": v.stem.split("раскладка-")[-1], "url": f"/files/renders/ЧЕРНОВИКИ/нарезка/{v.name}"}
+                             for v in sorted((RENDERS / "ЧЕРНОВИКИ" / "нарезка").glob(f"нарезка-{tag}{c['n']:02d}-раскладка-*.mp4"))]  # варианты раскладки кадра (10.11, два говорящих)
             ins = KNOWLEDGE / "clips" / f"inserts-{s['id']}.json"
             idir = _insert_dir(s["id"], c["n"])
             c["uploads"] = sorted(x.name for x in idir.iterdir() if x.suffix.lower() in VIDEO_EXT | {".png", ".jpg", ".jpeg", ".webp"}) if idir.is_dir() else []

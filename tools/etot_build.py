@@ -16,7 +16,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -149,6 +149,22 @@ def schedule_inserts(ins: list, dur: float, min_gap: float = 1.5, min_base: floa
     return out
 
 
+def layout_filter(layout, sx, split_x):
+    """Раскладка базы 9:16 (1080×1920) из горизонтального кадра 1280×720. None — как у пастора (слайд сверху, спикер снизу);
+    solo — крупно один говорящий (центр sx); split — двое друг над другом (центры split_x); full — весь кадр по центру на размытом фоне."""
+    clamp = lambda v, lo, hi: int(max(lo, min(hi, v)))
+    if layout == "solo":
+        return f"[0:v]crop=405:720:{clamp(sx - 202, 0, 875)}:0,scale=1080:1920:flags=lanczos"
+    if layout == "split":
+        a, b = (clamp(x - 405, 0, 470) for x in split_x)
+        return f"[0:v]split[a][b];[a]crop=810:720:{a}:0,scale=1080:960:flags=lanczos[t];[b]crop=810:720:{b}:0,scale=1080:960:flags=lanczos[u];[t][u]vstack"
+    if layout == "wide":
+        return "[0:v]null"
+    if layout == "full":
+        return "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2"
+    return "[0:v]split[a][b];[a]crop=665:377:590:53,scale=1080:608:flags=lanczos[top];[b]crop=590:720:0:0,scale=1080:1312:flags=lanczos[bot];[top][bot]vstack"
+
+
 def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
@@ -172,14 +188,22 @@ def main() -> None:
         st("run", "база и слова", 5)
         OUT.mkdir(parents=True, exist_ok=True)
         nn = f"{a.n:02d}"
-        base = OUT / f"нарезка-{nn}-вариант-Б-без-пауз.mp4"
+        tag = "" if a.src.lower() == "dmqlbk4awmg" else a.src.lower() + "-"  # у пастора имена без источника (так было), у остальных с ним, чтобы № не путались
+        mf = d / "montage.json"
+        par0 = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
+        base = OUT / f"нарезка-{tag}{nn}-вариант-Б-без-пауз.mp4"
         if not base.is_file():
             video = next((HOME / "library/refs/youtube").glob(f"*/*{a.src.lower()}*/video.mp4"))
-            raw = OUT / f"нарезка-{nn}-вариант-Б-слайд-сверху.mp4"
+            raw = OUT / f"нарезка-{tag}{nn}-вариант-Б-слайд-сверху.mp4"
             run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.t_from), "-t", str(a.t_to - a.t_from), "-i", str(video), "-filter_complex",
-                 "[0:v]split[a][b];[a]crop=665:377:590:53,scale=1080:608:flags=lanczos[top];[b]crop=590:720:0:0,scale=1080:1312:flags=lanczos[bot];[top][bot]vstack",
+                 layout_filter("wide" if par0.get("layout") == "mix" else par0.get("layout"), par0.get("speaker_x", 880), par0.get("split_x", [293, 880])),
                  "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(raw)])
-            run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(base)])
+            if par0.get("layout") == "mix":  # широкий кадр без пауз → микс планов (tools/mix_layout.py)
+                wide = OUT / f"нарезка-{tag}{nn}-широкий-без-пауз.mp4"
+                run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(wide)])
+                run([str(REM / ".venv/bin/python"), str(HOME / "tools/mix_layout.py"), str(wide), str(base), "--json", str(d / "mix.json")])
+            else:
+                run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(base)])
         words_f = d / "words.json"
         if not words_f.is_file():
             run([str(REM / ".venv/bin/python"), str(REM / "scripts/gigaam_transcribe.py"), str(base), str(words_f)], cwd=REM)
@@ -282,7 +306,7 @@ def main() -> None:
         shutil.copy(base, pub / "base.mp4")
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
-        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": 0.40, "capYIns": 0.11, "smallSize": par["small_size"], "bigScale": par["big_scale"],
+        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": 0.11, "smallSize": par["small_size"], "bigScale": par["big_scale"],
                 "captions": caps, "lists": lists, **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"]} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -291,7 +315,7 @@ def main() -> None:
             st("done", "план обновлён", 100)
             return
         st("run", "рендер", 15)
-        outf = OUT / f"нарезка-{nn}-ЭТОТ.mp4"
+        outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
         p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=2", "--crf=20", "--port=3175"],
