@@ -125,6 +125,9 @@ export const api = {
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
+  me: () => req<{ count: number; tasks: { kind: string; key: string; title: string; link: string; time: string; path?: string }[] }>("/api/me"),
+  meSeen: (key: string) => post<{ ok: boolean }>("/api/me/seen", { key }),
+  mePlace: (path: string, video: string) => post<{ ok: boolean }>("/api/me/place", { path, video }),
   jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[]; orders: { id: string; time: string; subject: string; kind: string; items: number; stage: string; note: string; eta: string | null }[]; journal: { id: string; time: string; type: string; subject: string; text: string }[] }>("/api/jobs"),
   inbox: () => req<Inbox>("/api/inbox"),
   fetchUrl: (url: string, style: string, analyze: boolean, approve_spend = false) =>

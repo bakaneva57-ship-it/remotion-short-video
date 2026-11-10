@@ -85,6 +85,19 @@ def main() -> int:
                 if HARDCODED.search(line) and not skip and not is_comment(line):
                     problems.append(f"жёсткий путь в коде: {f.relative_to(FACTORY)}:{n} (бери из scripts/paths.py)")
 
+    try:  # предупреждения целостности Студии (не нарушения): рендер без записи, заказ без движения, правка без заказа
+        import subprocess
+        py = FACTORY / "engine" / "remotion" / ".venv" / "bin" / "python"
+        w = subprocess.run([str(py), "-c", "from factory import autopilot as A; print('\\n'.join(A.integrity()))"],
+                           env={"PYTHONPATH": str(FACTORY / "engine"), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True, timeout=60)
+        warns = [x for x in w.stdout.splitlines() if x]
+        if warns and "--quiet" not in sys.argv:
+            print(f"Целостность Студии: {len(warns)} предупреждений (не нарушения)")
+            for x in warns[:15]:
+                print(" ~", x)
+    except Exception:
+        pass
+
     if problems:
         print(f"Проверка дома: {len(problems)} нарушений")
         for p in problems:

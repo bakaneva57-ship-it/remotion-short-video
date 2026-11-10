@@ -1473,6 +1473,45 @@ def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
     return {"event": ev["id"], "message": msg}
 
 
+@app.on_event("startup")
+def _autopilot_start() -> None:
+    import threading
+    from . import autopilot
+    threading.Thread(target=autopilot.run_forever, daemon=True, name="autopilot").start()
+
+
+@app.get("/api/me")
+def me_tasks() -> dict[str, Any]:
+    """Очередь «Тебе»: что ждёт её (черновики на просмотр, вопросы, неузнанные файлы, застрявшие заказы)."""
+    from . import autopilot
+    tasks = autopilot.for_you()
+    return {"count": len(tasks), "tasks": tasks}
+
+
+class SeenIn(BaseModel):
+    key: str
+
+
+@app.post("/api/me/seen")
+def me_seen(body: SeenIn) -> dict[str, Any]:
+    from . import autopilot
+    autopilot.mark_seen(body.key)
+    return {"ok": True}
+
+
+class PlaceIn(BaseModel):
+    path: str
+    video: str
+
+
+@app.post("/api/me/place")
+def me_place(body: PlaceIn) -> dict[str, Any]:
+    from . import autopilot
+    autopilot.resolve_unmatched(body.path, body.video)
+    _fresh()
+    return {"ok": True}
+
+
 @app.get("/api/jobs")
 def jobs() -> dict[str, Any]:
     from . import queue

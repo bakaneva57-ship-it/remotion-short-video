@@ -22,7 +22,22 @@ def pending(source: str = "") -> dict[str, list[dict]]:
     return out
 
 
+def close(clip: str, note: str) -> int:
+    """Автозакрытие: правки к нарезке применены → все её незавершённые заказы получают «готово» (python3 tools/clip_notes.py --close <клип> "что сделано")."""
+    n = 0
+    for r in W.requests():
+        if r["event"]["subject"].removesuffix("-note").removesuffix("-all") != clip:
+            continue
+        if not r["updates"] or r["updates"][-1]["data"]["stage"] not in ("done", "failed"):
+            W.update(r["event"]["id"], "done", note=note, force=True)
+            n += 1
+    return n
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[1] == "--close":
+        print(f"закрыто заказов: {close(sys.argv[2], sys.argv[3])}")
+        sys.exit(0)
     res = pending(sys.argv[1] if len(sys.argv) > 1 else "")
     for clip, notes in sorted(res.items()):
         print(f"\n## {clip}")

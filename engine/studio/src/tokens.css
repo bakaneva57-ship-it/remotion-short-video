@@ -525,3 +525,5 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .cl-marks .mk-wip { background: #e0b400; }
 .cl-marks .mk-ready { background: var(--ok); }
 .cl-marks .mk-problem { background: #c0392b; }
+
+.you-badge { background: var(--accent, #d33); color: #fff; border-radius: 10px; padding: 0 7px; }

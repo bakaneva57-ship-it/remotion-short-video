@@ -18,6 +18,7 @@ import Media from "./pages/Media";
 import Later from "./pages/Later";
 import YouTube from "./pages/YouTube";
 import Clips from "./pages/Clips";
+import ForYou from "./pages/ForYou";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Стол", help: "nav.desk" },
@@ -65,6 +66,12 @@ function QueueMark() {
   );
 }
 
+function ForYouMark() {
+  const { data } = useLoad(api.me);
+  const n = data?.count ?? 0;
+  return <Link to="/me" className="queue-mark small">Тебе: {data ? (n ? <b className="you-badge">{n}</b> : "пусто") : "…"}</Link>;
+}
+
 export default function App() {
   const { pathname } = useLocation();
   return (
@@ -82,6 +89,7 @@ export default function App() {
           ))}
         </ul>
         <div className="nav-foot">
+          <ForYouMark />
           <QueueMark />
           <div className="small muted"><span className="nav-item">Скоро<Help k="nav.later" /></span>
             {LATER.map((l, i) => <span key={l.to}>{i > 0 && ", "}<Link to={l.to}>{l.label}</Link></span>)}</div>
@@ -99,6 +107,7 @@ export default function App() {
           <Route path="/studio/project/:id" element={<ProjectPage />} />
           <Route path="/video/:id" element={<VideoReview />} />
           <Route path="/base" element={<Base />} />
+          <Route path="/me" element={<ForYou />} />
           <Route path="/queue" element={<Queue />} />
           <Route path="/inbox" element={<Inbox />} />
           <Route path="/media" element={<Media />} />

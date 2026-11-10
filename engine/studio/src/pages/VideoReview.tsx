@@ -165,6 +165,7 @@ export default function VideoReview() {
   const { id: raw = "" } = useParams();
   const id = decodeURIComponent(raw);
   const full = useLoad(() => api.video(id), [id]);
+  useEffect(() => { if (id) api.meSeen(id).catch(() => {}); }, [id]);  // открыла ролик — задача «Посмотреть» закрыта
   const tl = useLoad(() => api.timeline(id), [id]);
   const player = useRef<HTMLVideoElement>(null);
   const [t, setT] = useState(0);
