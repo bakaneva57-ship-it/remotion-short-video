@@ -16,7 +16,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; outro?: { text: string; from: number }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -100,6 +100,13 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           <Insert src={i.src} d={i.e - i.s} trimIn={i.trimIn ?? 0} fadeIn={i.fadeIn} fadeOut={i.fadeOut} />
         </Sequence>
       ))}
+      {plan.outro && t >= plan.outro.from && (
+        <AbsoluteFill style={{ opacity: interpolate(t, [plan.outro.from, plan.outro.from + 0.4], [0, 1], { extrapolateRight: "clamp" }) }}>
+          <AbsoluteFill style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(26px)", WebkitBackdropFilter: "blur(26px)" }} />
+          <div style={{ position: "absolute", left: 60, right: 60, top: "30%", textAlign: "center", fontFamily: small, fontWeight: 600, fontSize: 52, lineHeight: 1.2, color: "#FFFFFF", textShadow: SHADOW }}>{plan.outro.text}</div>
+        </AbsoluteFill>
+      )}
+      {plan.title && t < plan.title.to && <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />}
       {list ? (
         <div style={{ position: "absolute", left: 56, right: 56, top }}>
           <ListBlock list={list} cap={cap} t={t} big={big} small={small} sm={sm} scale={plan.bigScale ?? 1} />
@@ -121,5 +128,25 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         )
       )}
     </AbsoluteFill>
+  );
+};
+
+// Заголовок первые секунды: одно предложение, красный с кремовой обводкой (как ключевые слова), вверху кадра; длинный делится на две строки
+const Title: React.FC<{ text: string; to: number; t: number; font: string }> = ({ text, to, t, font }) => {
+  const words = text.split(" ");
+  let lines = [text];
+  if (text.length > 20 && words.length > 1) {
+    let best = 1;
+    for (let i = 1; i < words.length; i++) if (Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length) < Math.abs(words.slice(0, best).join(" ").length - words.slice(best).join(" ").length)) best = i;
+    lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+  }
+  const size = Math.min(130, 900 / (Math.max(...lines.map((l) => l.length)) * 0.42));
+  const o = interpolate(t, [0, 0.25, to - 0.35, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 50, right: 50, top: "5%", textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * -12}px)` }}>
+      {lines.map((l) => (
+        <div key={l} style={{ fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{l}</div>
+      ))}
+    </div>
   );
 };

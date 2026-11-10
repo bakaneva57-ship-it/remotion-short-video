@@ -21,6 +21,8 @@ for b in json.loads((HOME / f"knowledge/clips/batch-{src}.json").read_text(encod
     dst = HOME / "engine/remotion/public/assets/music" / f"{track}.mp3"
     if not dst.is_file():
         shutil.copy(HOME / "library/music" / tag / f"{track}.mp3", dst)
-    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, "cap_back": "blur", "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
+    tf = HOME / f"knowledge/clips/thesis-{src}.json"  # заголовок = первый из трёх вариантов (правило 30), конец «полное интервью» (правило 28)
+    ti = (json.loads(tf.read_text(encoding="utf-8")).get(str(n), {}).get("titles") or [None])[0] if tf.is_file() else None
+    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, "cap_back": "blur", "title": ti, "outro": "Полное интервью уже на канале", "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
     r = subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), src, str(n), str(b["t_from"]), str(b["t_to"])], capture_output=True, text=True)
     print(f"№{n}: {'готово' if r.returncode == 0 else 'ОШИБКА ' + r.stderr[-200:]}", flush=True)
