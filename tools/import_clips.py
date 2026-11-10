@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Импорт кандидатов-моментов автонарезки из таблицы research/*кандидаты-v2.md в Базу (события clip.candidate). Идемпотентно.
-Запуск: tools/import_clips.py [файл.md] [--dry]  (по умолчанию — v2 от 9.11). Повторный запуск ничего не дублирует."""
+Запуск: tools/import_clips.py [файл.md] [--src <папка источника от дома>] [--dry]  (по умолчанию — v2 от 9.11). Повторный запуск ничего не дублирует."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ from factory import events as E  # noqa: E402
 DEFAULT = HOME / "knowledge/research/2026-11-09-автонарезка-кандидаты-v2.md"
 SRC_DIR = "library/refs/youtube/loveofchristos/2026-11-01_dmqlbk4awmg"
 ACTOR = "import:clips-v2"
-STAMP = "2026-11-09T12:00:00+07:00"  # время события фиксировано: id стабилен, повтор узнаётся
+STAMP = "2026-11-09T12:00:00+07:00" if "--src" not in sys.argv else "2026-11-10T18:30:00+07:00"  # время события фиксировано: id стабилен, повтор узнаётся
 
 
 def secs(t: str) -> int:
@@ -24,6 +24,10 @@ def secs(t: str) -> int:
 
 
 def source() -> dict:
+    global SRC_DIR
+    for i, a in enumerate(sys.argv):
+        if a == "--src":
+            SRC_DIR = sys.argv[i + 1]
     info = json.loads((HOME / SRC_DIR / "info.info.json").read_text())
     return {"id": info["id"], "title": info["title"], "channel": info["channel"], "url": info["webpage_url"],
             "duration": info["duration"], "dir": SRC_DIR}
@@ -36,9 +40,12 @@ def rows(md: str):
             yield c
 
 
+SRC_ARG = sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else ""
+
+
 def main() -> None:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    path = Path(args[0]) if args else DEFAULT
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != SRC_ARG]
+    path = Path(args[0]).resolve() if args else DEFAULT
     src = source()
     evs = []
     for n, span, hook, end, length, scores, total, quote in rows(path.read_text()):
