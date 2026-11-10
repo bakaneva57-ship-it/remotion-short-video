@@ -16,7 +16,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; outro?: { text: string; from: number }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -89,7 +89,8 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const pop = cap ? interpolate(t, [cap.from, cap.from + 0.14], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const onIns = ins.some((i) => frame >= i.s && frame < i.e);
   const sm = plan.smallSize ?? 40;
-  const top = `${(onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`;
+  const outroCover = !!plan.outro?.cover && t >= plan.outro.from;
+  const top = `${(outroCover ? 0.72 : onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`;  // в концовке с обложкой подпись уходит под карточку
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
@@ -103,7 +104,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {plan.outro && t >= plan.outro.from && (
         <AbsoluteFill style={{ opacity: interpolate(t, [plan.outro.from, plan.outro.from + 0.4], [0, 1], { extrapolateRight: "clamp" }) }}>
           <AbsoluteFill style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(26px)", WebkitBackdropFilter: "blur(26px)" }} />
-          <div style={{ position: "absolute", left: 60, right: 60, top: "30%", textAlign: "center", fontFamily: small, fontWeight: 600, fontSize: 52, lineHeight: 1.2, color: "#FFFFFF", textShadow: SHADOW }}>{plan.outro.text}</div>
+          {plan.outro.cover ? <OutroCover cover={plan.outro.cover} text={plan.outro.text} t={t - plan.outro.from} font={small} /> : <div style={{ position: "absolute", left: 60, right: 60, top: "30%", textAlign: "center", fontFamily: small, fontWeight: 600, fontSize: 52, lineHeight: 1.2, color: "#FFFFFF", textShadow: SHADOW }}>{plan.outro.text}</div>}
         </AbsoluteFill>
       )}
       {plan.title && t < plan.title.to && <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />}
@@ -148,5 +149,25 @@ const Title: React.FC<{ text: string; to: number; t: number; font: string }> = (
         <div key={l} style={{ fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{l}</div>
       ))}
     </div>
+  );
+};
+
+// Концовка с обложкой полного интервью: карточка выезжает с лёгким наклоном и «отскоком», значок ▶ пульсирует, сверху призыв
+const OutroCover: React.FC<{ cover: string; text: string; t: number; font: string }> = ({ cover, text, t, font }) => {
+  const k = interpolate(t, [0.15, 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.6)) });
+  const pulse = 1 + 0.07 * Math.sin(t * 7);
+  const txt = interpolate(t, [0.05, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <>
+      <div style={{ position: "absolute", left: 50, right: 50, top: "11%", textAlign: "center", fontFamily: font, fontWeight: 700, fontSize: 56, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW, opacity: txt, transform: `translateY(${(1 - txt) * -20}px)` }}>{text} ↓</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: "24%", opacity: k, transform: `translateY(${(1 - k) * 160}px) rotate(${(1 - k) * -4 + Math.sin(t * 2) * 0.6}deg) scale(${0.82 + 0.18 * k})` }}>
+        <div style={{ position: "relative", borderRadius: 28, overflow: "hidden", boxShadow: "0 24px 70px rgba(0,0,0,0.65)", border: "4px solid rgba(255,255,255,0.9)" }}>
+          <img src={staticFile(cover)} style={{ width: "100%", display: "block" }} />
+          <div style={{ position: "absolute", left: "50%", top: "50%", width: 150, height: 150, marginLeft: -75, marginTop: -75, borderRadius: 75, background: "rgba(220,30,30,0.92)", transform: `scale(${pulse})`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 40px rgba(0,0,0,0.5)" }}>
+            <div style={{ width: 0, height: 0, marginLeft: 12, borderTop: "34px solid transparent", borderBottom: "34px solid transparent", borderLeft: "56px solid #fff" }} />
+          </div>
+        </div>
+      </div>
+    </>
   );
 };

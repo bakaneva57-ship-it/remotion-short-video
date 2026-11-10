@@ -20,6 +20,9 @@ jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 
 env = {**os.environ, **({"ETOT_DRAFT": "1"} if "--draft" in sys.argv else {})}
 
 
+COVERLESS = {4, 6, 11}  # её слова 10.11: у этих концовка «как есть» (блюр с текстом), обложка у остальных
+
+
 def prepare(b: dict) -> None:
     n = b["n"]
     d = HOME / "projects/dadaria-reels/media/clip-inserts" / src / f"{n:02d}"
@@ -36,7 +39,7 @@ def prepare(b: dict) -> None:
         if f.is_file():
             shutil.copy(f, d / f.name)
             extra.append({"file": f.name, "phrase": e["phrase"]})
-    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, "cap_back": "blur", "title": ti, "outro": "Полное интервью уже на канале", "ins_extra": extra, "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
+    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, "cap_back": "blur", "title": ti, "outro": "Полное интервью уже на канале", **({"outro_cover": f"etot/cover-{src.lower()}.png"} if (HOME / f"engine/remotion/public/etot/cover-{src.lower()}.png").is_file() and n not in COVERLESS else {}), "ins_extra": extra, "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
 
 
 def build(b: dict) -> str:
