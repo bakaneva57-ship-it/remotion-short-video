@@ -1,5 +1,14 @@
 {
  "changelog": [
+  "Fable 5.2",
+  "Seedream 5.5",
+  "Ads Studio now creates video ads",
+  "Inkling 2 Small",
+  "Gemini Omni Flash 1.2",
+  "GPT Image 2.6",
+  "Kling 4.0 Flash",
+  "Shorts Studio",
+  "Kling generation failures resolved",
   "Higgsfield Mangaka",
   "Higgsfield Global Film Festival winners announced",
   "Higgsfield Intone",
@@ -50,18 +59,17 @@
   "GPT Image 2.5",
   "GPT-6 Sol and GPT-6 Luna",
   "Grok 4.7",
-  "Higgsfield API",
-  "Presets for After Effects",
-  "AI Motion Designer",
-  "Effects 2.0 in the Higgsfield plugin for ChatGPT",
-  "Seedance 2.0 generation failures resolved",
-  "GPT Image 2 generation failures resolved",
-  "GPT-6 Astra in Higgsfield MCP",
-  "3D Jutsu",
-  "GPT-6 Astra",
-  "Claude Fable 5.1"
+  "Higgsfield API"
  ],
  "repos": {
+  "terraform-aws-alternat": {
+   "pushed": "2026-11-08T20:55:03Z",
+   "desc": "High availability implementation of AWS NAT instances."
+  },
+  "skills": {
+   "pushed": "2026-11-05T01:43:26Z",
+   "desc": ""
+  },
   "higgsfield-video-engineer": {
    "pushed": "2026-11-03T01:55:02Z",
    "desc": "Code-based films: every frame drawn by code, rendered by our own WebGPU path tracer on your local GPU. Agent skill inclu"
@@ -70,17 +78,9 @@
    "pushed": "2026-10-29T16:01:17Z",
    "desc": "Official Higgsfield SDK for Node.js and TypeScript"
   },
-  "skills": {
-   "pushed": "2026-10-27T17:54:03Z",
-   "desc": ""
-  },
   "higgsfield": {
    "pushed": "2026-10-26T23:17:51Z",
    "desc": "Fault-tolerant, highly scalable GPU orchestration, and a machine learning framework designed for training models with bi"
-  },
-  "terraform-aws-alternat": {
-   "pushed": "2026-10-24T21:33:24Z",
-   "desc": "High availability implementation of AWS NAT instances."
   },
   "cli": {
    "pushed": "2026-10-22T12:48:32Z",
@@ -108,6 +108,16 @@
   }
  },
  "commits:skills": [
+  {
+   "sha": "2700040",
+   "date": "2026-11-05",
+   "msg": "Merge pull request #17 from higgsfield-ai/feat/misteralen/gpt-image-26"
+  },
+  {
+   "sha": "526f4cc",
+   "date": "2026-11-05",
+   "msg": "feat(generate): default to GPT Image 2.6 with native GIF and SVG"
+  },
   {
    "sha": "4d07574",
    "date": "2026-10-27",
@@ -172,16 +182,6 @@
    "sha": "f83af0b",
    "date": "2026-09-26",
    "msg": "Merge pull request #11 from higgsfield-ai/chore/misteralen/release-0-13-0"
-  },
-  {
-   "sha": "07c145e",
-   "date": "2026-09-26",
-   "msg": "chore: release 0.13.0; fix Claude Code slash command names"
-  },
-  {
-   "sha": "1a93c0b",
-   "date": "2026-09-26",
-   "msg": "Merge pull request #10 from higgsfield-ai/fix/misteralen/claude-plugin-install"
   }
  ],
  "commits:cli": [
@@ -284,5 +284,5 @@
   }
  ],
  "npm_cli": "1.2.2",
- "checked": "2026-11-03T17:10"
+ "checked": "2026-11-10T17:49"
 }
