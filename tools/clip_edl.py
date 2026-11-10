@@ -89,8 +89,20 @@ def main() -> None:
         cv, ca = f"[vx{k}]", f"[ax{k}]"
     fc.append(f"{cv}null[v];{ca}anull[a]")
     tmp = base.with_suffix(".new.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v1 / base.name), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
-                    "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)], check=True)
+    cut = lambda src_f, dst_f: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src_f), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+                                              "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(dst_f)], check=True)
+    wide = OUT / f"нарезка-{tag}{n:02d}-широкий-без-пауз.mp4"
+    mf = d / "montage.json"
+    if wide.is_file() and mf.is_file() and json.loads(mf.read_text(encoding="utf-8")).get("layout") == "mix":
+        # подкаст с миксом планов: режем ШИРОКИЙ кадр и считаем микс заново, чтобы хук в начале был крупно (solo), а не в раскладке исходного места
+        if not (v1 / wide.name).exists():
+            shutil.copy2(wide, v1 / wide.name)
+        tmpw = wide.with_suffix(".new.mp4")
+        cut(v1 / wide.name, tmpw)
+        subprocess.run([str(HOME / "engine/remotion/.venv/bin/python"), str(HOME / "tools/mix_layout.py"), str(tmpw), str(tmp), "--json", str(d / "mix.json")], check=True)
+        tmpw.unlink()
+    else:
+        cut(v1 / base.name, tmp)
     tmp.replace(base)
     (d / "words.json").write_text(json.dumps(new_words, ensure_ascii=False), encoding="utf-8")
     ed = d / "words.edited.json"
