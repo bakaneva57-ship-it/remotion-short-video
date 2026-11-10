@@ -153,12 +153,16 @@ def journal() -> _Journal:
     return _J.fresh()
 
 
+_LIVE: dict[str, Any] = {}
+
+
 def iter_live() -> Iterator[dict[str, Any]]:
     """События, которые никто не исправил (их и показывают поиск, векторы, таблицы сущностей)."""
     j = journal()
-    for ev, _, _ in iter_events():
-        if ev["id"] not in j.superseded:
-            yield ev
+    if _LIVE.get("sig") != j.sig:  # читать журнал с диска заново только когда он изменился (find звали 340 раз за запрос: 20 с, 10.11)
+        _LIVE["evs"] = [ev for ev, _, _ in iter_events() if ev["id"] not in j.superseded]
+        _LIVE["sig"] = j.sig
+    yield from _LIVE["evs"]
 
 
 def media_subject(data: dict[str, Any]) -> str | None:

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import re
 import sqlite3
 from typing import Any
@@ -101,8 +102,16 @@ def _apply(c: sqlite3.Connection, ev: dict[str, Any]) -> None:
                    ctx.get("style"), ctx.get("platform"), ctx.get("t"), ev["time"]))
 
 
+_REBUILD_LOCK = threading.Lock()  # Студия обрабатывает запросы в потоках: два rebuild в одном процессе писали в один tmp (10.11)
+
+
 def rebuild() -> dict[str, int]:
     """Собрать индекс с нуля. Возвращает число событий по типам."""
+    with _REBUILD_LOCK:
+        return _rebuild()
+
+
+def _rebuild() -> dict[str, int]:
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
     import os  # своё временное имя у каждого процесса: Студия и команды пересобирали в один файл одновременно (disk I/O error, 6.11)
     tmp = INDEX_FILE.with_suffix(f".{os.getpid()}.tmp")
