@@ -237,7 +237,8 @@ def main() -> None:
             cur.append(w)
             gap = (words[i + 1][1] - w[2]) if i + 1 < len(words) else 9
             tiny = len(re.sub(r"\W", "", w[0])) <= 2 and not re.search(r"[.,?!]$", w[0])  # слово из 1–2 букв не заканчивает подпись (её правка 9.11: «слова по одной букве не стоят»)
-            if (re.search(r"[.,?!]$", w[0]) and len(cur) >= 2) or (len(cur) >= par["max_words"] and not tiny) or gap > 0.5:
+            end_sent = re.search(r"[.?!…][»\"”)]*$", w[0])  # конец предложения закрывает подпись всегда, даже из одного слова (её правка 9.11: «придут обстоятельства» не склеивать с прошлой фразой)
+            if end_sent or (re.search(r"[,][»\"”)]*$", w[0]) and len(cur) >= 2) or (len(cur) >= par["max_words"] and not tiny) or gap > 0.5:
                 chunks.append(cur)
                 cur = []
         if cur:
@@ -310,7 +311,8 @@ def main() -> None:
         shutil.copy(base, pub / "base.mp4")
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
-        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": 0.11, **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
+        # capYIns: подпись по центру (подкаст) не прыгает на вставках (её правка 11.11: «0:03 субтитры заходят на заголовок, 0:07 текст скачет»)
+        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.11, **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
                 "captions": caps, "lists": lists, **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"]} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
