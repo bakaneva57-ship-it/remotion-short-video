@@ -26,7 +26,6 @@ def full(a, b, src, video=False, start=0.0):
     return {"kind": "full", "from": a, "to": b, "media": [{"src": f"{I}/{src}", "video": video, "from": start}]}
 INSERTS = [
     {"kind": "number", "from": 0.0, "to": 2.9, "value": 2, "suffix": " тренда", "top": 250},  # её правка: показываем цифру
-    full(3.0, 6.5, "comics.png"),                     # «блогерские объединения»
     full(14.8, 18.6, "comics.png"),                   # «эти невероятные комики… мёд на душу»
     full(19.4, 23.4, "egorik.mp4", True, 2.5),       # «объединения в YouTube, всякие шоу» — Платный дом
     full(36.0, 40.0, "maz-dog-transform.png"),        # «ИИ-шные добавки к видео»
