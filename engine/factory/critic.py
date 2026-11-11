@@ -225,10 +225,18 @@ def privacy(rd: dict[str, Any], plan: dict[str, Any]) -> list[dict[str, Any]]:
             continue
         for rx, what in PRIVATE:
             m = rx.search(t["s"])
-            if m:
+            if m and not (what == "ник" and _code_not_nick(m.group(0))):
                 out.append({"at": round(t["from"], 2), "what": what, "text": m.group(0)})
                 break
     return out
+
+
+def _code_not_nick(s: str) -> bool:
+    """Серийник или код, а не ник человека (11.11, tf-scripts: «KZ.0049422», «004N17» на камере ARRI, «BTCH01» на таймлайне Avid):
+    ники в Instagram строчные, и букв в них больше, чем цифр. Заглавные или почти одни цифры — не ник."""
+    letters = sum(ch.isalpha() for ch in s)
+    digits = sum(ch.isdigit() for ch in s)
+    return not any(ch.islower() for ch in s) or letters < 3 or digits > letters
 
 
 def insert_freezes(video: Path, plan: dict[str, Any], min_s: float = 2.0) -> list[float]:
