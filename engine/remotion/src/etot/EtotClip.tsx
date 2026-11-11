@@ -13,7 +13,7 @@ const FADE = 4; // кадров: переход база ↔ вставка; м�
 const SEAM = 3; // кадров: щель между вставками меньше этого считается стыком (защита от округления)
 const SHADOW = "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)";
 type Cap = { from: number; to: number; small: string; big: string; key?: boolean; mode?: "list"; list?: number; item?: number };
-type Ins = { from: number; to: number; src: string; trimIn?: number };
+type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
 export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
@@ -84,7 +84,8 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const ins = React.useMemo(() => slots(plan.inserts, etotFrames(plan)), [plan]);
-  const cap = plan.captions.find((c) => t >= c.from && t < c.to);
+  const quiet = plan.inserts.some((i) => i.noCap && t >= i.from && t < i.to);
+  const cap = quiet ? undefined : plan.captions.find((c) => t >= c.from && t < c.to);
   const list = plan.lists?.find((l) => t >= l.from && t < l.to);
   const pop = cap ? interpolate(t, [cap.from, cap.from + 0.14], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const onIns = ins.some((i) => frame >= i.s && frame < i.e);
