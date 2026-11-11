@@ -116,7 +116,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </div>
       ) : (
         cap && (
-          <div style={{ position: "absolute", left: 60, right: 120, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
+          <div style={{ position: "absolute", left: 60, right: 136, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
             <div style={plan.capBack ? { display: "inline-block", padding: "14px 30px 18px", borderRadius: 28, background: plan.capBack === "dark" ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.5)", backdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined, WebkitBackdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined } : undefined}>
             {cap.key === false ? (
               <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW }}>{cap.big}</div>
@@ -146,7 +146,7 @@ const Title: React.FC<{ text: string; to: number; t: number; font: string }> = (
   const size = Math.min(130, 900 / (Math.max(...lines.map((l) => l.length)) * 0.42));
   const o = interpolate(t, [0, 0.25, to - 0.35, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 60, right: 120, top: SAFE_TOP, textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * -12}px)` }}>
+    <div style={{ position: "absolute", left: 60, right: 120, top: SAFE_TOP, textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * 12}px)` }}>
       {lines.map((l) => (
         <div key={l} style={{ fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{l}</div>
       ))}
@@ -154,7 +154,7 @@ const Title: React.FC<{ text: string; to: number; t: number; font: string }> = (
   );
 };
 
-// Безопасная зона Reels (её правка 11.11: «"где сценарии?" слишком высоко… учитывай рамки инсты»): текст не выше 270 px сверху
+// Безопасная зона Reels; подписи справа 136 px — запас 16 px на тень и подложку (Проверяющий 11.11) (её правка 11.11: «"где сценарии?" слишком высоко… учитывай рамки инсты»): текст не выше 270 px сверху
 // и не ниже 420 px снизу (подпись и кнопки Reels) — как у Проверяющего (critic.py, in_frame, rule:0157)
 const SAFE_TOP = 270;
 const SAFE_BOTTOM = 440;  // «читай описание» — внизу, над подписью Reels (Критик 11.11: на 670 px надпись висела на лице)
