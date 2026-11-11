@@ -1417,213 +1417,99 @@
    "y": 0.705
   }
  ],
- "windows": [
-  {
-   "kind": "checklist",
-   "from": 3.1,
-   "to": 11.162,
-   "title": "Тренды контента",
-   "items": [
-    [
-     "блогерские объединения",
-     3.1
-    ],
-    [
-     "живой контент",
-     7.0
-    ],
-    [
-     "конфликт героев",
-     10.72
-    ]
-   ]
-  },
-  {
-   "kind": "checklist",
-   "from": 35.0,
-   "to": 42.29,
-   "title": "Тренды контента",
-   "items": [
-    [
-     "блогерские объединения",
-     35.0
-    ],
-    [
-     "ИИ-добавки к видео",
-     36.0
-    ]
-   ]
-  },
-  {
-   "kind": "checklist",
-   "from": 55.59,
-   "to": 61.47,
-   "title": "Что добавить в ролик",
-   "items": [
-    [
-     "ИИ-элемент",
-     55.59
-    ],
-    [
-     "артефакт",
-     55.59
-    ],
-    [
-     "storytelling-история",
-     55.59
-    ]
-   ]
-  }
- ],
+ "windows": [],
  "inserts": [
   {
    "kind": "number",
    "from": 0.0,
-   "to": 3.1,
+   "to": 2.9,
    "value": 2,
    "suffix": " тренда",
    "top": 250
   },
   {
-   "kind": "number",
-   "from": 11.4,
-   "to": 14.39,
-   "value": 3,
-   "suffix": "–5",
-   "caption": "героев с конфликтом",
-   "top": 900
-  },
-  {
-   "kind": "comment",
-   "from": 14.39,
-   "to": 19.31,
-   "text": "ахаха, я плачу 😂",
-   "top": 1367
-  },
-  {
-   "kind": "card",
-   "from": 19.31,
-   "to": 23.0,
+   "kind": "full",
+   "from": 3.0,
+   "to": 5.162,
    "media": [
     {
-     "src": "assets/library/мультики-3д/045-каррикатура-ведущая-карта.mp4",
-     "video": true,
-     "from": 0.5,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
-    }
-   ],
-   "top": 883,
-   "height": 614
-  },
-  {
-   "kind": "card",
-   "from": 23.0,
-   "to": 26.27,
-   "media": [
-    {
-     "src": "assets/library/стиль-аркейн/068-аркейн-банда-строем.mp4",
-     "video": true,
-     "from": 0.5,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
-    }
-   ],
-   "top": 921,
-   "height": 576
-  },
-  {
-   "kind": "card",
-   "from": 26.27,
-   "to": 29.3,
-   "media": [
-    {
-     "src": "assets/library/ии-кино/020-девушка-силуэт-море.mp4",
-     "video": true,
-     "from": 0.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
+     "src": "tf-trends/ins/comics.png",
+     "video": false,
+     "from": 0.0
     }
    ],
    "top": 863,
    "height": 634
   },
   {
-   "kind": "card",
-   "from": 29.3,
-   "to": 32.4,
+   "kind": "full",
+   "from": 14.8,
+   "to": 18.586,
    "media": [
     {
-     "src": "assets/library/жизнь-быт-путешествия/113-съёмка-камера-на-ручной.mp4",
-     "video": true,
-     "from": 0.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 50%"
+     "src": "tf-trends/ins/comics.png",
+     "video": false,
+     "from": 0.0
     }
    ],
-   "top": 873,
-   "height": 624
+   "top": 902,
+   "height": 595
   },
   {
-   "kind": "card",
-   "from": 32.4,
-   "to": 35.0,
-   "text": "живое ↑",
-   "top": 873,
-   "height": 624
-  },
-  {
-   "kind": "card",
-   "from": 42.29,
-   "to": 47.19,
+   "kind": "full",
+   "from": 19.4,
+   "to": 23.026,
    "media": [
     {
-     "src": "assets/library/ии-люди-аватары/091-ии-девушка-кот-рыбий-глаз.mp4",
+     "src": "tf-trends/ins/egorik.mp4",
      "video": true,
-     "from": 0.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 50%"
+     "from": 2.5
+    }
+   ],
+   "top": 883,
+   "height": 614
+  },
+  {
+   "kind": "full",
+   "from": 36.0,
+   "to": 39.966,
+   "media": [
+    {
+     "src": "tf-trends/ins/maz-dog-transform.png",
+     "video": false,
+     "from": 0.0
+    }
+   ],
+   "top": 834,
+   "height": 640
+  },
+  {
+   "kind": "full",
+   "from": 42.8,
+   "to": 46.686,
+   "media": [
+    {
+     "src": "tf-trends/ins/maz-sauna-dog.png",
+     "video": false,
+     "from": 0.0
     }
    ],
    "top": 872,
    "height": 625
   },
   {
-   "kind": "card",
-   "from": 47.19,
-   "to": 52.75,
-   "text": "живое + ИИ",
-   "top": 873,
-   "height": 624
-  },
-  {
-   "kind": "card",
-   "from": 52.75,
-   "to": 55.59,
+   "kind": "full",
+   "from": 56.1,
+   "to": 59.306,
    "media": [
     {
-     "src": "assets/library/жизнь-работа-за-ноутом/131-девушка-с-ноутом-на-кровати.mp4",
-     "video": true,
-     "from": 2.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 50%"
+     "src": "tf-trends/ins/maz-dog-jump.png",
+     "video": false,
+     "from": 0.0
     }
    ],
    "top": 873,
    "height": 624
-  },
-  {
-   "kind": "comment",
-   "from": 61.47,
-   "to": 65.106,
-   "text": "стоп, как это сделано?! 😍",
-   "top": 1367
   }
  ],
  "nick": [],
@@ -1638,10 +1524,6 @@
   "27,5 с: «одинокий, лонный мир» — в подписи «lonely»; так сказано?",
   "66,6 с: «очень хороший прикол-кейс» — оставлено как распознано; может, «юз-кейс»?"
  ],
- "music": {
-  "src": "assets/music/mixkit-613.mp3",
-  "volume": 0.13
- },
  "zone": "auto",
  "low": true
 }
