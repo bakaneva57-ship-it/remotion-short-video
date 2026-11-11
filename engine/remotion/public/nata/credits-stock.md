@@ -1,6 +1,0 @@
-- `public/nata/stock-bars-fall.mp4`: Pixabay https://pixabay.com/videos/id-166289/ (автор Dimitri_K), 2560x1440
-- `public/nata/stock-phone-trade.mp4`: Pixabay https://pixabay.com/videos/id-221356/ (автор HamzaJawaid), 2560x1440
-- `public/nata/stock-crypto-chart.mp4`: Pixabay https://pixabay.com/videos/id-308080/ (автор gofurxp), 2560x1440
-- `public/nata/stock-candles.mp4`: Pixabay https://pixabay.com/videos/id-307615/ (автор gofurxp), 2560x1440
-- `public/nata/stock-money-count.mp4`: Pixabay https://pixabay.com/videos/id-50622/ (автор Hassas_Arts), 1280x720
-- `public/nata/stock-money-machine.mp4`: Pixabay https://pixabay.com/videos/id-59138/ (автор Hassas_Arts), 1280x720
