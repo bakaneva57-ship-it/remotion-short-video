@@ -48,7 +48,7 @@ function Calendar({ days, pick, onPick }: { days: PlanData["days"]; pick: string
           const d = iso(new Date(base.getFullYear(), base.getMonth(), i + 1));
           return (
             <button key={d} className={`${have.has(d) ? "has" : ""} ${d === today ? "today" : ""} ${d === pick ? "on" : ""}`}
-              disabled={!have.has(d)} onClick={() => onPick(d)}>{i + 1}</button>
+              onClick={() => onPick(d)}>{i + 1}</button>
           );
         })}
       </div>
@@ -59,7 +59,7 @@ function Calendar({ days, pick, onPick }: { days: PlanData["days"]; pick: string
 export default function Plan() {
   const plan = useLoad<PlanData>(api.plan);
   const vids = useLoad(api.videos);
-  const last = plan.data?.days[plan.data.days.length - 1]?.date ?? iso(new Date());
+  const last = iso(new Date());
   const [pick, setPick] = useState<string | null>(null);
   if (plan.error) return <Problem error={plan.error} />;
   if (!plan.data) return <p className="muted">Загружаю…</p>;
@@ -109,8 +109,8 @@ export default function Plan() {
           <h2>{new Date(pick ?? last).toLocaleDateString("ru-RU", { day: "numeric", month: "long", weekday: "long" })}</h2>
           {day ? (
             <div className="pm-day-cols">
-              <div><h3>План утром</h3>{day.plan?.length ? <ul>{day.plan.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">не записан</p>}</div>
-              <div><h3>Итог вечером</h3>{day.done.length ? <ul>{day.done.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
+              <div><h3>{(pick ?? last) > last ? "План на день" : "План утром"}</h3>{day.plan?.length ? <ul>{day.plan.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">не записан</p>}</div>
+              <div><h3>Итог вечером</h3>{day.done?.length ? <ul>{day.done.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
             </div>
           ) : <p className="muted">В этот день записей нет.</p>}
           {day?.tomorrow && <p><b>Завтра главное:</b> {day.tomorrow}</p>}

@@ -1,7 +1,8 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: "key" | "important" | "later" | "idea"; done_when?: string; stage?: string };
-export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done: string[]; tomorrow: string }[];
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean };
+export type PlanColumn = { id: string; name: string; sub?: string; color: string };
+export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done?: string[]; tomorrow?: string }[]; columns?: PlanColumn[];
   stages?: { k: string; t: string; done_when: string; s: "done" | "now" | "next" }[];
   tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
 export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string;
@@ -136,6 +137,7 @@ export const api = {
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
+  planColumns: (columns: PlanColumn[]) => post<{ ok: boolean }>("/api/plan/columns", { columns }),
   planIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/plan/idea", { text }),
   planTask: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   meUnseen: (key: string) => post<{ ok: boolean }>("/api/me/unseen", { key }),

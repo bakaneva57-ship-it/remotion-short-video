@@ -1,24 +1,21 @@
-// Доска задач и идей (studio-ui п. 59–60; research/2026-11-11-доска-задач-smart.md): колонки по важности, карточки
-// перетаскиваются (HTML5) или переносятся меню «→»; заголовок коротко по SMART, «готово, когда…», этап пути, её слова свёрнуты.
-// Статус и цвет ставит Claude. Данные knowledge/plan.json.
-import { useState } from "react";
-import { api, type PlanData, type PlanTask } from "../api";
+// Доска задач и идей (studio-ui п. 59–60; research/2026-11-11-доска-задач-smart.md): общее пространство её и Claude.
+// Колонки её: создать, переименовать, перекрасить, переставить (перетащить заголовок), удалить пустую (её решение 11.11).
+// Карточки перетаскиваются или переносятся «→»; служебные задачи Claude свёрнуты внизу. Идея из пузыря появляется сразу
+// (событие «plan-changed»). Данные knowledge/plan.json (columns, tasks).
+import { useEffect, useState } from "react";
+import { api, type PlanColumn, type PlanData, type PlanTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
 import "./board.css";
 
-export const COLS = [
-  { id: "key", name: "Ключевое", sub: "без этого Студия не работает сама" },
-  { id: "important", name: "Важное", sub: "следом за ключевым" },
-  { id: "later", name: "Потом", sub: "когда дойдём" },
-  { id: "idea", name: "Идеи и гипотезы", sub: "попробовать" },
-] as const;
+const PALETTE = ["#141414", "#f4f9e6", "#e3f0ff", "#efeaff", "#fff1e6", "#ffe8ef", "#e6f7f1", "#fff7c2"];
+const dark = (c: string) => c === "#141414";
 
 const kind = (t: PlanTask) =>
   t.status === "done" ? "done" : t.status === "wait" ? "you" : t.status === "work" ? "work" : t.kind === "hypothesis" || t.kind === "idea" ? "hyp" : "task";
 const KIND_NAME: Record<string, string> = { work: "делаю", you: "ждёт тебя", task: "в очереди", hyp: "идея", done: "сделано" };
 
-function Card({ t, onMove }: { t: PlanTask; onMove: (id: string, board: string) => void }) {
+function Card({ t, cols, onMove }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void }) {
   const k = kind(t);
   return (
     <article className={`bd-card k-${k}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
@@ -27,7 +24,7 @@ function Card({ t, onMove }: { t: PlanTask; onMove: (id: string, board: string) 
         {t.stage && <span className="bd-stage" title="этап пути">этап {t.stage}</span>}
         <select className="bd-move" value="" aria-label="Перенести в колонку" onChange={(e) => e.target.value && onMove(t.id, e.target.value)}>
           <option value="">→</option>
-          {COLS.filter((c) => c.id !== (t.board ?? "later")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          {cols.filter((c) => c.id !== (t.board ?? "later")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </div>
       <b>{t.title}</b>
@@ -40,10 +37,40 @@ function Card({ t, onMove }: { t: PlanTask; onMove: (id: string, board: string) 
 export default function Board() {
   const { data, error, reload } = useLoad<PlanData>(api.plan);
   const [over, setOver] = useState<string | null>(null);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    window.addEventListener("plan-changed", reload);
+    return () => window.removeEventListener("plan-changed", reload);
+  }, [reload]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  const move = (id: string, board: string) => api.planBoard(id, board).then(reload, () => undefined);
+  const cols = data.columns ?? [];
+  const fail = (e: Error) => { setMsg(e.message); setTimeout(() => setMsg(""), 4000); };
+  const move = (id: string, board: string) => api.planBoard(id, board).then(reload, fail);
+  const saveCols = (next: PlanColumn[]) => api.planColumns(next).then(reload, fail);
+  const addCol = () => {
+    const name = window.prompt("Название новой колонки");
+    if (name?.trim()) saveCols([...cols, { id: `c-${Date.now()}`, name: name.trim(), color: PALETTE[cols.length % PALETTE.length] }]);
+  };
+  const rename = (c: PlanColumn) => {
+    const name = window.prompt("Новое название колонки", c.name);
+    if (name?.trim()) saveCols(cols.map((x) => (x.id === c.id ? { ...x, name: name.trim() } : x)));
+  };
+  const recolor = (c: PlanColumn) =>
+    saveCols(cols.map((x) => (x.id === c.id ? { ...x, color: PALETTE[(PALETTE.indexOf(x.color) + 1) % PALETTE.length] } : x)));
+  const remove = (c: PlanColumn) => window.confirm(`Удалить колонку «${c.name}»?`) && saveCols(cols.filter((x) => x.id !== c.id));
+  const reorder = (from: string, to: string) => {
+    const next = cols.filter((x) => x.id !== from);
+    next.splice(next.findIndex((x) => x.id === to), 0, cols.find((x) => x.id === from)!);
+    saveCols(next);
+  };
+  const drop = (e: React.DragEvent, colId: string) => {
+    e.preventDefault(); setOver(null);
+    const v = e.dataTransfer.getData("text/plain");
+    if (v.startsWith("col:")) { if (v.slice(4) !== colId) reorder(v.slice(4), colId); } else if (v) move(v, colId);
+  };
   const live = data.tasks.filter((t) => t.status !== "dropped");
+  const mine = live.filter((t) => t.internal);
   const order = (t: PlanTask) => ["work", "wait", "queue", "todo", "later", "done"].indexOf(t.status);
   return (
     <div className="bd">
@@ -52,22 +79,37 @@ export default function Board() {
         <div className="bd-legend">
           {Object.entries(KIND_NAME).map(([k, n]) => <span key={k} className={`bd-dot k-${k}`}>{n}</span>)}
         </div>
+        <button className="bd-add" onClick={addCol}>+ колонка</button>
       </header>
-      <p className="bd-note">Цвет и статус ставит Claude. Карточку можно перетащить мышкой или нажать «→» и выбрать колонку.</p>
+      <p className="bd-note">Карточку перетащи мышкой или нажми «→». Колонку можно переставить за заголовок; ✎ — название, ● — цвет.</p>
+      {msg && <p className="bd-msg" role="alert">{msg}</p>}
       <div className="bd-cols">
-        {COLS.map((c) => {
-          const items = live.filter((t) => (t.board ?? "later") === c.id).sort((a, b) => order(a) - order(b));
+        {cols.map((c) => {
+          const items = live.filter((t) => !t.internal && (t.board ?? "later") === c.id).sort((a, b) => order(a) - order(b));
           const open = items.filter((t) => t.status !== "done").length;
           return (
-            <section key={c.id} className={`bd-col c-${c.id} ${over === c.id ? "over" : ""}`}
-              onDragOver={(e) => { e.preventDefault(); setOver(c.id); }} onDragLeave={() => setOver(null)}
-              onDrop={(e) => { e.preventDefault(); setOver(null); const id = e.dataTransfer.getData("text/plain"); if (id) move(id, c.id); }}>
-              <header><h2>{c.name} <i>{open}</i></h2><p>{c.sub}</p></header>
-              {items.map((t) => <Card key={t.id} t={t} onMove={move} />)}
+            <section key={c.id} className={`bd-col ${dark(c.color) ? "dark" : ""} ${over === c.id ? "over" : ""}`} style={{ background: c.color }}
+              onDragOver={(e) => { e.preventDefault(); setOver(c.id); }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(e, c.id)}>
+              <header draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", `col:${c.id}`)} title="Перетащи, чтобы переставить колонку">
+                <h2>{c.name} <i>{open}</i></h2>
+                <span className="bd-tools">
+                  <button onClick={() => rename(c)} aria-label="Переименовать">✎</button>
+                  <button onClick={() => recolor(c)} aria-label="Сменить цвет">●</button>
+                  {items.length === 0 && <button onClick={() => remove(c)} aria-label="Удалить колонку">✕</button>}
+                </span>
+                {c.sub && <p>{c.sub}</p>}
+              </header>
+              {items.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} />)}
             </section>
           );
         })}
       </div>
+      {mine.length > 0 && (
+        <details className="bd-internal">
+          <summary>Внутреннее Claude — служебные шаги, тебе не нужно разбираться ({mine.length})</summary>
+          <ul>{mine.map((t) => <li key={t.id} className={t.status === "done" ? "done" : ""}>{t.title}</li>)}</ul>
+        </details>
+      )}
     </div>
   );
 }

@@ -14,7 +14,7 @@ export function IdeaBubble() {
   useEffect(() => { load(); }, []);
   const save = () => {
     if (!text.trim()) return;
-    api.planIdea(text).then(() => { setText(""); setSaved(true); load(); setTimeout(() => setSaved(false), 2500); }, () => undefined);
+    api.planIdea(text).then(() => { setText(""); setSaved(true); load(); window.dispatchEvent(new Event("plan-changed")); setTimeout(() => setSaved(false), 2500); }, () => undefined);
   };
   return (
     <div className="ib">

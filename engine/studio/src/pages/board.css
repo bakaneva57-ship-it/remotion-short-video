@@ -8,13 +8,20 @@
 .bd-dot::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: #ddd; }
 .bd-dot.k-hyp::before { background: var(--hyp); } .bd-dot.k-you::before { background: var(--you); }
 .bd-dot.k-work::before { background: var(--lime); } .bd-dot.k-done::before { background: var(--ready); }
-.bd-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.bd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; align-items: start; }
 .bd-col { border-radius: 22px; padding: 12px; min-height: 240px; transition: box-shadow .15s; }
 .bd-col.over { box-shadow: 0 0 0 3px var(--you); }
 .bd-col header h2 { margin: 0; font-size: 18px; } .bd-col header p { margin: 2px 0 10px; font-size: 12px; opacity: .65; }
 .bd-col h2 i { font-style: normal; font-size: 13px; background: rgba(0,0,0,.12); border-radius: 99px; padding: 0 8px; margin-left: 4px; }
-.c-key { background: var(--ink); color: #fff; } .c-key h2 i { background: var(--lime); color: var(--ink); }
-.c-important { background: #f4f9e6; } .c-later { background: #eef0f3; } .c-idea { background: var(--hyp-bg); }
+.bd-col.dark { color: #fff; } .bd-col.dark h2 i { background: var(--lime); color: var(--ink); }
+.bd-col > header { cursor: grab; position: relative; }
+.bd-tools { position: absolute; top: 0; right: 0; display: flex; gap: 2px; }
+.bd-tools button { border: 0; background: rgba(0,0,0,.08); color: inherit; border-radius: 99px; width: 24px; height: 24px; cursor: pointer; font-size: 12px; }
+.bd-col.dark .bd-tools button { background: rgba(255,255,255,.18); }
+.bd-add { margin-left: auto; border: 0; background: var(--ink); color: #fff; border-radius: 99px; padding: 6px 14px; font: inherit; cursor: pointer; }
+.bd-msg { color: #b3261e; font-size: 13px; }
+.bd-internal { margin-top: 14px; font-size: 13px; opacity: .75; } .bd-internal summary { cursor: pointer; }
+.bd-internal li.done { text-decoration: line-through; }
 .bd-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px;
   border-left: 6px solid #ccc; font-size: 14px; cursor: grab; }
 .bd-card:active { cursor: grabbing; }

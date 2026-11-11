@@ -1581,7 +1581,9 @@ PLAN_STATUSES = ("queue", "work", "wait", "done", "later", "dropped")
 @app.get("/api/plan")
 def plan() -> dict[str, Any]:
     """Страница «План» (её решение 11.11): ключевая задача, итоги дней, её задачи со статусами, цели. Источник knowledge/plan.json."""
-    return json.loads(PLAN_FILE.read_text())
+    data = json.loads(PLAN_FILE.read_text())
+    data.setdefault("columns", PLAN_COLUMNS)
+    return data
 
 
 class PlanStatusIn(BaseModel):
@@ -1608,15 +1610,44 @@ class PlanBoardIn(BaseModel):
     board: str
 
 
-PLAN_BOARDS = ("key", "important", "later", "idea")
+PLAN_COLUMNS = [  # колонки доски по умолчанию; её свои колонки — plan.json → columns (её решение 11.11)
+    {"id": "key", "name": "Ключевое", "sub": "без этого Студия не работает сама", "color": "#141414"},
+    {"id": "important", "name": "Важное", "sub": "следом за ключевым", "color": "#f4f9e6"},
+    {"id": "later", "name": "Потом", "sub": "когда дойдём", "color": "#e3f0ff"},
+    {"id": "idea", "name": "Идеи и гипотезы", "sub": "попробовать", "color": "#efeaff"},
+]
+
+
+class PlanColumnsIn(BaseModel):
+    columns: list[dict[str, str]]
+
+
+@app.post("/api/plan/columns")
+def plan_columns(body: PlanColumnsIn) -> dict[str, Any]:
+    """Она создала, переименовала, перекрасила или переставила колонки доски: весь список целиком. Колонку с задачами удалить нельзя."""
+    cols = [{"id": c["id"], "name": c.get("name", "").strip() or "Без названия", "sub": c.get("sub", ""), "color": c.get("color", "#eef0f3")}
+            for c in body.columns if c.get("id")]
+    if not cols:
+        raise HTTPException(400, "нужна хотя бы одна колонка")
+    data = json.loads(PLAN_FILE.read_text())
+    ids = {c["id"] for c in cols}
+    lost = [t["title"] for t in data["tasks"] if t.get("board", "later") not in ids and t.get("status") != "dropped"]
+    if lost:
+        raise HTTPException(400, f"в колонке есть задачи: {lost[0]}")
+    data["columns"] = cols
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    E.emit("decision.recorded", "ws:factory", {"topic": "колонки доски", "quote": ", ".join(c["name"] for c in cols), "kind": "plan"},
+           actor="user", source="studio:board")
+    return {"ok": True}
 
 
 @app.post("/api/plan/task/{task_id}/board")
 def plan_task_board(task_id: str, body: PlanBoardIn) -> dict[str, Any]:
     """Она перетащила карточку в другую колонку доски (studio-ui п. 60): файл плана + событие в Базе."""
-    if body.board not in PLAN_BOARDS:
-        raise HTTPException(400, f"колонка одна из: {', '.join(PLAN_BOARDS)}")
     data = json.loads(PLAN_FILE.read_text())
+    boards = [c["id"] for c in data.get("columns", PLAN_COLUMNS)]
+    if body.board not in boards:
+        raise HTTPException(400, f"колонка одна из: {', '.join(boards)}")
     task = next((t for t in data["tasks"] if t["id"] == task_id), None)
     if not task:
         raise HTTPException(404, f"нет задачи {task_id}")
