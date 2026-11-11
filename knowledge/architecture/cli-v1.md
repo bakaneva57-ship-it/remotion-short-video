@@ -110,6 +110,7 @@
 | `house check` | проверка дома | `tools/check.py` | есть |
 | `house audit` | опись скриптов (как аудит 4.11) | скрипт описи из сессии 4.11 | новая (перенести) |
 | `jobs add|list|result|worker` | очередь задач; обработчик стартует вместе со `studio`, второй не запускается (замок `.cache/worker.lock`); шаги очереди `fetch`, `analyze-ref`, `footage` вызывают сами команды завода (4.11) | Huey + SqliteHuey | ✅ 4.11 (`cancel|retry` — позже) |
+| `rules load [файл]` · `rules for --video … [--style …] [--format …]` | правила слоями в Базу; один список правил на ролик | `engine/factory/rules.py`, `knowledge/rules/layers.json` | ✅ 11.11 |
 | `studio [--port]` | Студия http://127.0.0.1:8765 + обработчик очереди | FastAPI + `engine/studio/dist` | ✅ 4.11 |
 | `spend approve <job>` | «да» на трату | событие `spend.approved` | новая |
 

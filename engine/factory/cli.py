@@ -315,6 +315,43 @@ def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_p
     rep.done(0)
 
 
+
+@main.group("rules", help="Правила слоями: загрузить в Базу (load), один список правил на ролик (for)")
+def rules_grp() -> None:
+    pass
+
+
+@rules_grp.command("load", help="Записать правила из knowledge/rules/layers.json в Базу (повтор ничего не дублирует)")
+@click.argument("file", type=click.Path(exists=True, dir_okay=False), default="knowledge/rules/layers.json")
+@json_opt
+def rules_load(file: str, as_json: bool) -> None:
+    from pathlib import Path
+
+    from . import rules
+    rep = Report("rules load", as_json)
+    added, skipped = rules.load(Path(file))
+    rep.data.update(added=added, skipped=skipped)
+    rep.say(f"добавлено: {added}, уже было: {skipped}")
+    rep.done(0)
+
+
+@rules_grp.command("for", help="Список правил для ролика: база + формат + стиль + ролик. Его читают монтажёр и судьи")
+@click.option("--video", "video_id", help="video:<проект>/<ролик> или clip:… — стиль берётся из Базы")
+@click.option("--style", "style_id", help="style:… (если ролика ещё нет или стиль другой)")
+@click.option("--format", "fmt", help="svoi-razgovornyi | narezka | perechislenie | split; по умолчанию clip:… → narezka, иначе свой разговорный")
+@json_opt
+def rules_for(video_id: str | None, style_id: str | None, fmt: str | None, as_json: bool) -> None:
+    from . import rules
+    rep = Report("rules for", as_json)
+    style_id = style_id or (rules.video_style(video_id) if video_id else None)
+    fmt = fmt or ("narezka" if (video_id or "").startswith("clip:") else "svoi-razgovornyi")
+    rows = rules.compile_for(fmt, style_id, video_id)
+    rep.data.update(format=fmt, style=style_id, rules=rows)
+    rep.say(rules.render(rows, f"Правила: формат {fmt}, стиль {style_id or 'не задан'}, ролик {video_id or 'не задан'}"))
+    rep.say(f"всего: {len(rows)}")
+    rep.done(0)
+
+
 @main.group("video", help="Ролики в Студии: черновик → База + судьи (draft), вопрос Claude пользователю (ask)")
 def video_grp() -> None:
     pass
