@@ -64,3 +64,4 @@ engine/video-engineer/
 engine/remotion/public/*/prep.log
 engine/remotion/public/*/render-*.log
 critic/
+engine/remotion/public/*/ins/
