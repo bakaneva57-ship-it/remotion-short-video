@@ -1,4 +1,4 @@
-/* Макет «Плана»: цвет = чьё дело. Оранжевый — ждёт её, салатовый — делает Claude, зелёный — готово. Образцы library/refs/ui-studio. */
+/* «План»: цвет = чьё дело. Оранжевый — ждёт её, салатовый — делает Claude, зелёный — готово. Образцы library/refs/ui-studio. */
 .pm { --you: #ff7a1a; --you-bg: #fff1e6; --lime: #c4e86b; --ink: #141414; --ready: #2fb36b; --soft: #f4f9e6;
   display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1100px; color: var(--ink); }
 .pm h2 { margin: 0 0 8px; font-size: 18px; }
@@ -23,17 +23,31 @@
 .pm-you .pm-card { border-left: 6px solid var(--you); font-weight: 600; }
 .pm-now .pm-card span { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 8px; margin-right: 8px; background: #e6e6e6; }
 .pm-now .pm-card.on span { background: var(--lime); }
-.pm-day { grid-column: 1 / -1; background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 16px; }
+.pm-journal { grid-column: 1 / -1; display: grid; grid-template-columns: 300px 1fr; gap: 14px; }
+.pm-cal { background: var(--ink); color: #fff; border-radius: 22px; padding: 14px; }
+.pm-cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; text-transform: capitalize; }
+.pm-cal-head button { background: #333; color: #fff; border: 0; border-radius: 99px; width: 28px; height: 28px; cursor: pointer; }
+.pm-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 13px; }
+.pm-cal-grid .wd { opacity: .5; font-size: 11px; }
+.pm-cal-grid button { aspect-ratio: 1; min-width: 0; width: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #777; font: inherit; }
+.pm-cal-grid button.has { background: #333; color: #fff; cursor: pointer; }
+.pm-cal-grid button.today { box-shadow: inset 0 0 0 2px var(--you); }
+.pm-cal-grid button.on { background: var(--lime); color: var(--ink); font-weight: 700; }
+.pm-day { background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 16px; }
+.pm-day h2::first-letter { text-transform: uppercase; }
+.pm-day h3 { margin: 0 0 4px; font-size: 14px; }
+.pm-day-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pm-day ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; }
 .pm-day details { font-size: 13px; opacity: .8; }
 .pm-h { grid-column: 1 / -1; margin: 8px 0 0; }
 .pm-reels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.pm-reel { background: #fff; border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.pm-reel { color: inherit; text-decoration: none; background: #fff; border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 .pm-reel img, .pm-noimg { width: 100%; aspect-ratio: 9 / 12; object-fit: cover; border-radius: 12px; background: #eee; }
 .pm-reel b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pm-tag { font-size: 13px; font-weight: 700; border-radius: 10px; padding: 6px 8px; line-height: 1.2; overflow-wrap: anywhere; }
 .pm-tag.t-work { background: var(--lime); color: var(--ink); }
 .pm-tag.t-you { background: var(--you); color: #fff; }
 .pm-tag.t-ready { background: var(--ready); color: #fff; }
-@media (max-width: 700px) { .pm { grid-template-columns: 1fr; } .pm-road { grid-template-columns: 1fr; gap: 8px; } .pm-road::before { display: none; }
+@media (max-width: 700px) { .pm, .pm-journal, .pm-day-cols { grid-template-columns: 1fr; } .pm-road { grid-template-columns: 1fr; gap: 8px; } .pm-road::before { display: none; }
   .pm-stop { flex-direction: row; text-align: left; } }
+.pm-more { float: right; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--lime); border-radius: 99px; padding: 3px 10px; text-decoration: none; }

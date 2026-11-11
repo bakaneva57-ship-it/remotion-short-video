@@ -1,7 +1,7 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" };
-export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; done: string[]; tomorrow: string }[];
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: "key" | "important" | "later" | "idea" };
+export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done: string[]; tomorrow: string }[];
   tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
 export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string;
   subject?: string; at?: number | null; choices?: string[]; file?: string | null; options?: { label: string; url: string | null }[] };

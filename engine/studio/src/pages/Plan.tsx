@@ -1,83 +1,129 @@
-// «План»: ключевая задача, её задачи и гипотезы со статусами, итоги дней, цели (её решение 11.11, rules/studio-ui.md п. 37).
-// Данные — knowledge/plan.json; Claude дописывает итог дня в конце чата, она меняет статус кнопкой (→ событие в Базе).
+// «План» (studio-ui п. 53, 56, 57; образцы library/refs/ui-studio): путь А→Д к цели, «ждёт тебя» оранжевым,
+// «делает Claude» салатовым (её словами — что это даст), календарь дней = бортовой журнал (план утра + итог вечера),
+// ниже одна метка ролика «что с ним сейчас». Статусы ставит Claude. Данные: knowledge/plan.json, ролики из Базы.
 import { useState } from "react";
-import { api, type PlanTask } from "../api";
+import { Link } from "react-router-dom";
+import { api, img, type PlanData, type VideoRow } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
+import "./plan.css";
 
-const STATUS: [PlanTask["status"], string][] = [
-  ["work", "В работе"], ["queue", "В очереди"], ["wait", "Ждёт вас"], ["later", "Отложено"], ["done", "Сделано"], ["dropped", "Отменено"],
+const PATH = [
+  { k: "А", t: "Студия собрана", s: "done" },
+  { k: "Б", t: "Ролик за 30 минут", s: "now" },
+  { k: "В", t: "Правки кнопками", s: "next" },
+  { k: "Г", t: "Партия сама по расписанию", s: "next" },
+  { k: "Д", t: "Студия работает сама — ты только скидываешь", s: "next" },
 ];
-const day = (d: string) => new Date(d).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+const hm = (t: string | null) => (t ? new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "");
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const WD = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+// одна метка «что с ним сейчас» (п. 53); «нормально» = готов (её слова 11.11)
+function videoState(v: VideoRow): { tone: "work" | "you" | "ready"; text: string } {
+  const w = v.work && v.work.stage !== "done" ? v.work : null;
+  if (w) return { tone: "work", text: `в работе у Claude${w.eta ? (w.overdue ? " · опаздывает" : ` · к ${hm(w.eta)}`) : ""}` };
+  if (v.open_notes) return { tone: "work", text: `в работе у Claude · правок ${v.open_notes}` };
+  if (v.mark === "best" || v.mark === "good" || v.mark === "ok") return { tone: "ready", text: "готов, можно выкладывать" };
+  return { tone: "you", text: "ждёт тебя: посмотреть" };
+}
+
+function Calendar({ days, pick, onPick }: { days: PlanData["days"]; pick: string; onPick: (d: string) => void }) {
+  const [base, setBase] = useState(() => { const d = new Date(pick); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const have = new Set(days.map((d) => d.date));
+  const lead = (base.getDay() + 6) % 7;
+  const n = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  const today = iso(new Date());
+  const shift = (m: number) => setBase(new Date(base.getFullYear(), base.getMonth() + m, 1));
+  return (
+    <div className="pm-cal">
+      <div className="pm-cal-head">
+        <button onClick={() => shift(-1)} aria-label="Прошлый месяц">‹</button>
+        <b>{base.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</b>
+        <button onClick={() => shift(1)} aria-label="Следующий месяц">›</button>
+      </div>
+      <div className="pm-cal-grid">
+        {WD.map((w) => <span key={w} className="wd">{w}</span>)}
+        {Array.from({ length: lead }, (_, i) => <span key={`e${i}`} />)}
+        {Array.from({ length: n }, (_, i) => {
+          const d = iso(new Date(base.getFullYear(), base.getMonth(), i + 1));
+          return (
+            <button key={d} className={`${have.has(d) ? "has" : ""} ${d === today ? "today" : ""} ${d === pick ? "on" : ""}`}
+              disabled={!have.has(d)} onClick={() => onPick(d)}>{i + 1}</button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function Plan() {
-  const { data, error, reload } = useLoad(api.plan);
-  const [busy, setBusy] = useState("");
-  if (error) return <Problem error={error} />;
-  if (!data) return <p className="muted">Загружаю…</p>;
-  const setStatus = (id: string, s: string) => { setBusy(id); api.planTask(id, s).then(reload).finally(() => setBusy("")); };
-  const open = data.tasks.filter((t) => !["done", "dropped"].includes(t.status));
-  const closed = data.tasks.filter((t) => ["done", "dropped"].includes(t.status));
-  const task = (t: PlanTask) => (
-    <li key={t.id} className={`plan-task st-${t.status}`}>
-      <div>
-        <b>{t.title}</b>
-        <p className="small muted">{t.quote ? `«${t.quote}» · ` : ""}сказано {t.said}</p>
-      </div>
-      <select value={t.status} disabled={busy === t.id} onChange={(e) => setStatus(t.id, e.target.value)} aria-label={`Статус: ${t.title}`}>
-        {STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-      </select>
-    </li>
-  );
+  const plan = useLoad<PlanData>(api.plan);
+  const vids = useLoad(api.videos);
+  const last = plan.data?.days[plan.data.days.length - 1]?.date ?? iso(new Date());
+  const [pick, setPick] = useState<string | null>(null);
+  if (plan.error) return <Problem error={plan.error} />;
+  if (!plan.data) return <p className="muted">Загружаю…</p>;
+  const d = plan.data;
+  const you = d.tasks.filter((t) => t.status === "wait");
+  const now = [...d.tasks.filter((t) => t.status === "work"), ...d.tasks.filter((t) => t.status === "queue").slice(0, 2)];
+  const day = d.days.find((x) => x.date === (pick ?? last));
+  const reels = (vids.data ?? []).flatMap((p) => p.videos).filter((v) => !v.hidden && v.file).slice(0, 6);
   return (
-    <>
-      <header className="page-head">
-        <h1>План</h1>
-        <p>Всё, что вы поручали, и где оно сейчас. В конце каждого чата Claude дописывает итог дня и главное на завтра.</p>
-      </header>
-
-      <section className="plan-focus">
-        <span className="small muted">Главное на {day(data.focus.date)}</span>
-        <h2>{data.focus.title}</h2>
-        <p className="small muted">{data.focus.why}</p>
+    <div className="pm">
+      <section className="pm-goal">
+        <span className="pm-chip">Цель</span>
+        <h1>Студия работает сама: ты скидываешь — получаешь ролик</h1>
+        <ol className="pm-road">
+          {PATH.map((p) => (
+            <li key={p.k} className={`pm-stop s-${p.s}`}>
+              <b>{p.k}</b><span>{p.t}</span>{p.s === "now" && <em>мы здесь</em>}
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <div className="plan-grid">
-        <section className="section">
-          <h2>Ваши задачи <span className="muted small">{open.length} открыто</span></h2>
-          {STATUS.filter(([k]) => !["done", "dropped"].includes(k)).map(([k, l]) => {
-            const part = open.filter((t) => t.status === k);
-            return part.length ? <div key={k}><h3 className="plan-h3">{l}</h3><ul className="plan-list">{part.map(task)}</ul></div> : null;
-          })}
-          {closed.length > 0 && (
-            <details><summary className="small muted">Сделано и отменено ({closed.length})</summary><ul className="plan-list">{closed.map(task)}</ul></details>
-          )}
-        </section>
+      <section className="pm-you">
+        <h2>Ждёт тебя <i>{you.length}</i></h2>
+        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : you.map((t) => <div key={t.id} className="pm-card">{t.title}</div>)}
+      </section>
 
-        <aside>
-          <section className="section">
-            <h2>Цели на 1–3 месяца</h2>
-            <ul className="plan-list">
-              {data.goals.map((g) => (
-                <li key={g.title} className="plan-goal">
-                  <span>{g.title}</span>
-                  <span className="plan-bar" role="img" aria-label={`${g.progress} %`}><i style={{ width: `${g.progress}%` }} /></span>
-                  <span className="small muted">{g.progress} % · {g.note}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section className="section">
-            <h2>Итоги дней</h2>
-            {data.days.map((d) => (
-              <div key={d.date} className="plan-day">
-                <h3>{day(d.date)}</h3>
-                <ul>{d.done.map((x) => <li key={x}>{x}</li>)}</ul>
-                <p className="small"><span className="muted">Дальше:</span> {d.tomorrow}</p>
-              </div>
-            ))}
-          </section>
-        </aside>
-      </div>
-    </>
+      <section className="pm-now">
+        <h2>Сейчас делает Claude <Link className="pm-more" to="/mockup-board">все задачи и гипотезы →</Link></h2>
+        {now.map((t) => (
+          <div key={t.id} className={`pm-card ${t.status === "work" ? "on" : ""}`}>
+            <span>{t.status === "work" ? "делаю" : "следом"}</span>{t.plain ?? t.title}
+          </div>
+        ))}
+      </section>
+
+      <section className="pm-journal">
+        <Calendar days={d.days} pick={pick ?? last} onPick={setPick} />
+        <div className="pm-day">
+          <h2>{new Date(pick ?? last).toLocaleDateString("ru-RU", { day: "numeric", month: "long", weekday: "long" })}</h2>
+          {day ? (
+            <div className="pm-day-cols">
+              <div><h3>План утром</h3>{day.plan?.length ? <ul>{day.plan.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">не записан</p>}</div>
+              <div><h3>Итог вечером</h3>{day.done.length ? <ul>{day.done.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
+            </div>
+          ) : <p className="muted">В этот день записей нет.</p>}
+          {day?.tomorrow && <p><b>Завтра главное:</b> {day.tomorrow}</p>}
+        </div>
+      </section>
+
+      <h2 className="pm-h">Ролики: что с ними сейчас</h2>
+      <section className="pm-reels">
+        {!vids.data && <p className="muted">Загружаю ролики…</p>}
+        {reels.map((v) => {
+          const st = videoState(v);
+          return (
+            <a key={v.id} className="pm-reel" href={`/video/${encodeURIComponent(v.id)}`}>
+              {v.cover ? <img src={img(v.cover)} alt="" /> : <div className="pm-noimg" />}
+              <b>{v.title}</b>
+              <span className={`pm-tag t-${st.tone}`}>{st.text}</span>
+            </a>
+          );
+        })}
+      </section>
+    </div>
   );
 }
