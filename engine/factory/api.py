@@ -111,11 +111,14 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     font = next((e["data"] for e in reversed(decisions) if e["data"].get("kind") == "font"), None)
     mark = next((e["data"]["mark"] for e in reversed(decisions) if e["data"].get("kind") == "mark"), None)
     file = next((f"/files/renders/{f.relative_to(RENDERS)}" for f in reversed(files) if f.is_absolute() and f.is_relative_to(RENDERS) and f.exists()), None)
+    # чистовой для выкладки (ловушка 11.11): «Скачать» отдаёт только его, черновик не скачивается
+    final = next((f"/files/renders/{Path(e['data']['path']).relative_to(RENDERS)}" for e in reversed(E.find("video.version_rendered", v["id"]))
+                  if e["data"].get("kind") == "final" and Path(e["data"]["path"]).is_file() and Path(e["data"]["path"]).is_relative_to(RENDERS)), None)
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
     v = {**v, "hidden": hid if hid is not None else mark == "drop"}
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
-            "font": font["font"] if font else None, "mark": mark, "file": file, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
+            "font": font["font"] if font else None, "mark": mark, "file": file, "final": final, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
             "open_notes": _open_notes(v["id"])}
 
 
@@ -200,19 +203,21 @@ def ready_videos() -> list[dict[str, Any]]:
     out = []
     for passport in sorted(PROJECTS.glob("*/videos/*/PASSPORT.md")):
         m = re.search(r"\|\s*Статус\s*\|([^|]*)\|", passport.read_text())
-        if not m or "одобрен" not in m.group(1).lower() or "не одобрен" in m.group(1).lower():
-            continue
         vid = f"video:{passport.parents[2].name}/{passport.parent.name}"
-        versions = [e["data"] for e in E.find("video.version_rendered", vid)]
-        want = re.search(r"(черновик\s*\d+)", m.group(1))
-        finals = [v for v in versions if v.get("kind") == "final" and Path(v["path"]).expanduser().is_file()]
-        pick = finals[-1] if finals else next((v for v in versions if want and v["version"] == want.group(1)), versions[-1] if versions else None)
-        if not pick:
+        dec = [e["data"] for e in E.find("decision.recorded", vid) if e["data"].get("kind") == "mark"]
+        mark_ok = bool(dec) and dec[-1].get("mark") in ("best", "good", "ok")  # её отметка «лучший/хороший/нормальный» (11.11)
+        approved = bool(m) and "одобрен" in m.group(1).lower() and "не одобрен" not in m.group(1).lower()
+        if not (mark_ok or approved):
             continue
+        # выдаём только чистовой (ловушка 11.11 «выдаётся черновик»): нет чистового — ролика в списке нет
+        finals = [v for v in (e["data"] for e in E.find("video.version_rendered", vid)) if v.get("kind") == "final" and Path(v["path"]).expanduser().is_file()]
+        if not finals:
+            continue
+        pick = finals[-1]
         path = Path(pick["path"]).expanduser()
         if not (path.is_file() and path.is_relative_to(RENDERS)):
             continue
-        out.append({"id": vid, "title": passport.parent.name, "version": pick["version"], "status": m.group(1).strip().replace("*", ""),
+        out.append({"id": vid, "title": passport.parent.name, "version": pick["version"], "status": m.group(1).strip().replace("*", "") if m else "",
                     "size_mb": round(path.stat().st_size / 1e6, 1), "url": f"/api/download/{path.relative_to(RENDERS)}"})
     return out
 
@@ -810,6 +815,8 @@ def clips() -> dict[str, Any]:
             tag = "" if s["id"].lower() == "dmqlbk4awmg" else s["id"].lower() + "-"  # имена файлов нарезки: у пастора без источника, у остальных с ним
             f = RENDERS / "ЧЕРНОВИКИ" / "нарезка" / f"нарезка-{tag}{c['n']:02d}-ЭТОТ.mp4"
             c["draft"] = f"/files/renders/ЧЕРНОВИКИ/нарезка/{f.name}" if f.is_file() else None
+            ff = RENDERS / "ЧИСТОВЫЕ" / "нарезка" / f"нарезка-{tag}{c['n']:02d}.mp4"  # чистовой 1080, 10 Мбит/с (tools/final_render.py)
+            c["final"] = f"/files/renders/ЧИСТОВЫЕ/нарезка/{ff.name}" if ff.is_file() else None
             c["variants"] = [{"name": v.stem.split("раскладка-")[-1], "url": f"/files/renders/ЧЕРНОВИКИ/нарезка/{v.name}"}
                              for v in sorted((RENDERS / "ЧЕРНОВИКИ" / "нарезка").glob(f"нарезка-{tag}{c['n']:02d}-раскладка-*.mp4"))]  # варианты раскладки кадра (10.11, два говорящих)
             ins = KNOWLEDGE / "clips" / f"inserts-{s['id']}.json"

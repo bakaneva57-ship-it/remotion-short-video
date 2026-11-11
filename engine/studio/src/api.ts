@@ -58,7 +58,7 @@ export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: F
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
-  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number };
+  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; final?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number };
 export type VideoMarkId = "best" | "good" | "ok" | "redo" | "drop";
 export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
 export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;
@@ -80,7 +80,7 @@ export type YtItem = {
 export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
 export type Clip = {
   id: string; n: number; t_from: number; t_to: number; length: number; hook: string; thesis?: string; titles?: string[]; end: string; scores: Record<string, number>;
-  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; mark: "new" | "wip" | "ready" | "problem" | null; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
+  total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; final: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; mark: "new" | "wip" | "ready" | "problem" | null; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];
 };
 export type MontageParams = { small_size: number; big_scale: number; red_share: number; inserts: Record<string, { from?: number; len?: number; trim_in?: number }> };
 export type Montage = { params: MontageParams; inserts: { file: string; from: number; to: number; len: number; trim_in: number; score: number }[]; status: { state: string; text: string; pct: number } };

@@ -47,7 +47,7 @@ export default function Videos() {
                   <td><span className="row">{v.cover && <img className="thumb-big" src={img(v.cover)} alt="" />}<span><strong>{v.title}</strong>
                     {v.about && <span className="small muted clip about-line">«{v.about}…»</span>}</span></span></td>
                   <td>{v.open_notes ? <span className="tag-redo">на правках: {v.open_notes}</span>
-                    : <VideoMark id={v.id} mark={v.mark} file={v.file} title={v.title} compact />}</td>
+                    : <VideoMark id={v.id} mark={v.mark} file={v.final} title={v.title} compact />}</td>
                   <td className="small">{v.last_version ?? "—"}</td>
                   <td className="small">{v.feedback || ""}</td>
                   <td className="small muted clip-cell">{v.last_feedback ?? ""}</td>

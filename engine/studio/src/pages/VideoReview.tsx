@@ -222,7 +222,7 @@ export default function VideoReview() {
         <Crumbs path={[{ to: "/videos", label: "Разговорные" }, { label: v.title }]} />
         <div className="title-row"><h1>{v.title}</h1><Help k="video.review" />
           <span className="small muted">{full.data.versions[0]?.version ?? ""}{v.judges?.total != null ? `, судьи ${v.judges.total}/100` : ""}</span>
-          <VideoMark id={id} mark={v.mark} file={v.file ?? src ?? null} title={v.title} /></div>
+          <VideoMark id={id} mark={v.mark} file={v.final ?? null} title={v.title} /></div>
       </header>
 
       <div className="rv-top">

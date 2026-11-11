@@ -130,7 +130,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
         <span className="small">{phase === "ready" ? <b className="status-ok">✓ готов</b> : <span className="muted">{dots}</span>}</span>
         <span className="row">
           <Marks c={c} src={src.id} onSaved={onSaved} />
-          {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
+          {c.final ? <a className="btn" href={c.final} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a> : <span className="small muted">чистовой не готов</span>}
           <button onClick={toggle} aria-expanded={false}>Развернуть</button>
         </span>
       </li>
@@ -141,7 +141,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
       <span className="cl-fold-bar">
         <Marks c={c} src={src.id} onSaved={onSaved} />
         <span className="small muted">этапы {dots}</span>
-        {c.draft && <a className="btn" href={c.draft} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a>}
+        {c.final ? <a className="btn" href={c.final} download={`нарезка-${String(c.n).padStart(2, "0")}.mp4`}>⬇ Скачать</a> : <span className="small muted">чистовой не готов</span>}
         <button onClick={toggle} aria-expanded={true}>Свернуть</button>
       </span>
       <span className="cl-no">{c.n}</span>
