@@ -72,14 +72,21 @@ export default function Plan() {
     <div className="pm">
       <section className="pm-goal">
         <span className="pm-chip">Цель</span>
-        <h1>Студия работает сама: ты скидываешь — получаешь ролик</h1>
+        <h1>Ролики выходят с Claude лучше, чем одной, — и потоком по скрипту</h1>
         <ol className="pm-road">
-          {PATH.map((p) => (
-            <li key={p.k} className={`pm-stop s-${p.s}`}>
-              <b>{p.k}</b><span>{p.t}</span>{p.s === "now" && <em>мы здесь</em>}
-            </li>
-          ))}
+          {(d.stages ?? PATH.map((p) => ({ ...p, done_when: "" }))).map((p) => {
+            const tasks = d.tasks.filter((t) => t.stage === p.k && t.status !== "dropped");
+            return (
+              <li key={p.k} className={`pm-stop s-${p.s}`}>
+                <b>{p.s === "done" ? "✓" : p.k}</b><span>{p.t}</span>{p.s === "now" && <em>мы здесь</em>}
+                {p.done_when && <small className="pm-when">готово, когда {p.done_when}</small>}
+                {tasks.length > 0 && <ul className="pm-steps">{tasks.map((t) => (
+                  <li key={t.id} className={`st-${t.status}`}>{t.title}</li>))}</ul>}
+              </li>
+            );
+          })}
         </ol>
+        <Link className="pm-board" to="/board">Все задачи и идеи — доска →</Link>
       </section>
 
       <section className="pm-you">
@@ -88,10 +95,10 @@ export default function Plan() {
       </section>
 
       <section className="pm-now">
-        <h2>Сейчас делает Claude <Link className="pm-more" to="/mockup-board">все задачи и гипотезы →</Link></h2>
+        <h2>Сейчас делает Claude</h2>
         {now.map((t) => (
           <div key={t.id} className={`pm-card ${t.status === "work" ? "on" : ""}`}>
-            <span>{t.status === "work" ? "делаю" : "следом"}</span>{t.plain ?? t.title}
+            <span>{t.status === "work" ? "делаю" : "следом"}</span>{t.title}
           </div>
         ))}
       </section>

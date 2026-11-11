@@ -1,0 +1,12 @@
+/* Пузырь «Идеи и задачи»: справа внизу на каждой странице, цвета «Плана». */
+.ib { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.ib-btn { background: #141414; color: #fff; border: 0; border-radius: 99px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 15px;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.ib-btn i { font-style: normal; background: #c4e86b; color: #141414; border-radius: 99px; padding: 0 8px; margin-left: 8px; }
+.ib-panel { background: #fff; color: #141414; border-radius: 20px; padding: 14px; width: min(340px, calc(100vw - 40px)); box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  display: flex; flex-direction: column; gap: 8px; }
+.ib-panel textarea { font: inherit; font-size: 14px; border: 2px solid #e2e2e2; border-radius: 12px; padding: 8px; resize: vertical; }
+.ib-row { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+.ib-row a { margin-left: auto; color: #141414; font-weight: 600; }
+.ib-save { background: #c4e86b; border: 0; border-radius: 99px; padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.ib-save:disabled { opacity: .5; cursor: default; }

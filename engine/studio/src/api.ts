@@ -1,7 +1,8 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: "key" | "important" | "later" | "idea" };
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: "key" | "important" | "later" | "idea"; done_when?: string; stage?: string };
 export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done: string[]; tomorrow: string }[];
+  stages?: { k: string; t: string; done_when: string; s: "done" | "now" | "next" }[];
   tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
 export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string;
   subject?: string; at?: number | null; choices?: string[]; file?: string | null; options?: { label: string; url: string | null }[] };
@@ -134,6 +135,8 @@ export const api = {
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
+  planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
+  planIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/plan/idea", { text }),
   planTask: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   meUnseen: (key: string) => post<{ ok: boolean }>("/api/me/unseen", { key }),
   meSeen: (key: string) => post<{ ok: boolean }>("/api/me/seen", { key }),

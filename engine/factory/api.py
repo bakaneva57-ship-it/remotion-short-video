@@ -1604,6 +1604,48 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     return {"ok": True}
 
 
+class PlanBoardIn(BaseModel):
+    board: str
+
+
+PLAN_BOARDS = ("key", "important", "later", "idea")
+
+
+@app.post("/api/plan/task/{task_id}/board")
+def plan_task_board(task_id: str, body: PlanBoardIn) -> dict[str, Any]:
+    """Она перетащила карточку в другую колонку доски (studio-ui п. 60): файл плана + событие в Базе."""
+    if body.board not in PLAN_BOARDS:
+        raise HTTPException(400, f"колонка одна из: {', '.join(PLAN_BOARDS)}")
+    data = json.loads(PLAN_FILE.read_text())
+    task = next((t for t in data["tasks"] if t["id"] == task_id), None)
+    if not task:
+        raise HTTPException(404, f"нет задачи {task_id}")
+    task["board"] = body.board
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    E.emit("decision.recorded", "ws:factory", {"topic": "колонка задачи на доске", "quote": f"{task['title']}: {body.board}", "kind": "plan"},
+           actor="user", source="studio:board")
+    return {"ok": True}
+
+
+class PlanIdeaIn(BaseModel):
+    text: str
+
+
+@app.post("/api/plan/idea")
+def plan_idea(body: PlanIdeaIn) -> dict[str, Any]:
+    """Она записала идею в пузыре «Твои идеи»: карточка в колонке «Идеи», цитата целиком; Claude потом формулирует по SMART."""
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустая идея")
+    data = json.loads(PLAN_FILE.read_text())
+    tid = "i-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+    data["tasks"].append({"id": tid, "title": text[:80] + ("…" if len(text) > 80 else ""), "said": datetime.now().strftime("%d.%m"),
+                          "quote": text, "status": "queue", "kind": "idea", "board": "idea", "raw": True})
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    E.emit("decision.recorded", "ws:factory", {"topic": "её идея", "quote": text, "kind": "plan"}, actor="user", source="studio:idea")
+    return {"ok": True, "id": tid}
+
+
 @app.post("/api/me/unseen")
 def me_unseen(body: SeenIn) -> dict[str, Any]:
     """Вернуть пункт в «Мне» (нажала «Посмотрела» по ошибке)."""

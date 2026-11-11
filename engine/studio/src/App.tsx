@@ -20,7 +20,8 @@ import Clips from "./pages/Clips";
 import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
 import Plan from "./pages/Plan";
-import BoardMockup from "./pages/BoardMockup";
+import Board from "./pages/Board";
+import { IdeaBubble } from "./ui/IdeaBubble";
 import Styles from "./pages/Styles";
 
 const DOORS: { to: string; label: string; help: string }[] = [
@@ -30,6 +31,7 @@ const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/studio", label: "Студия", help: "nav.styles" },
   { to: "/inbox", label: "Загрузить", help: "nav.upload" },
   { to: "/plan", label: "План", help: "nav.plan" },
+  { to: "/board", label: "Задачи и идеи", help: "nav.board" },
 ];
 // Служебное (решение 11.11): ей не нужно каждый день — свёрнуто внизу меню
 const SERVICE = [
@@ -122,11 +124,12 @@ export default function App() {
           <Route path="/media" element={<Media />} />
           <Route path="/youtube" element={<YouTube />} />
           <Route path="/clips" element={<Clips />} />
-          <Route path="/mockup-board" element={<BoardMockup />} />
+          <Route path="/board" element={<Board />} />
           <Route path="/mockup-menu" element={<MenuMockup />} />
         </Routes>
         </PageGuard>
       </main>
+      <IdeaBubble />
     </div>
   );
 }
