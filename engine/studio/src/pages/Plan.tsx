@@ -56,6 +56,8 @@ function Calendar({ days, pick, onPick }: { days: PlanData["days"]; pick: string
   );
 }
 
+const STATUS_WORD: Record<string, string> = { work: "делаю", wait: "ждёт тебя", queue: "в очереди", todo: "в очереди", later: "потом", done: "готово", dropped: "снято" };
+
 export default function Plan() {
   const plan = useLoad<PlanData>(api.plan);
   const vids = useLoad(api.videos);
@@ -109,7 +111,11 @@ export default function Plan() {
           <h2>{new Date(pick ?? last).toLocaleDateString("ru-RU", { day: "numeric", month: "long", weekday: "long" })}</h2>
           {day ? (
             <div className="pm-day-cols">
-              <div><h3>{(pick ?? last) > last ? "План на день" : "План утром"}</h3>{day.plan?.length ? <ul>{day.plan.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">не записан</p>}</div>
+              <div><h3>{(pick ?? last) > last ? "План на день" : "План утром"}</h3>{day.plan?.length ? <ul className="pm-dayplan">{day.plan.slice(0, 3).map((x) => {
+                // пункт дня — карточка доски (её решение 11.11: план из важных задач доски); старые дни — текстом
+                const t = d.tasks.find((z) => z.id === x);
+                return t ? <li key={x} className={`st-${t.status}`}><Link to={`/board#${t.id}`}>{t.status === "done" ? <s>{t.title}</s> : t.title}</Link> <small className="muted">{STATUS_WORD[t.status] ?? ""}</small></li> : <li key={x}>{x}</li>;
+              })}</ul> : <p className="muted">не записан</p>}</div>
               <div><h3>Итог вечером</h3>{day.done?.length ? <ul>{day.done.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
             </div>
           ) : <p className="muted">В этот день записей нет.</p>}

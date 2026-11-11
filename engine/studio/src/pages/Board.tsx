@@ -18,7 +18,7 @@ const KIND_NAME: Record<string, string> = { work: "делаю", you: "ждёт �
 function Card({ t, cols, onMove }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void }) {
   const k = kind(t);
   return (
-    <article className={`bd-card k-${k}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
+    <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
       <div className="bd-top">
         <span className="bd-kind">{KIND_NAME[k]}</span>
         {t.stage && <span className="bd-stage" title="этап пути">этап {t.stage}</span>}
@@ -42,6 +42,9 @@ export default function Board() {
     window.addEventListener("plan-changed", reload);
     return () => window.removeEventListener("plan-changed", reload);
   }, [reload]);
+  useEffect(() => {  // переход из «Плана» на карточку (#id)
+    if (data && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "center" });
+  }, [data]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const cols = data.columns ?? [];

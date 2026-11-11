@@ -38,3 +38,5 @@
 .bd-card details { font-size: 12px; opacity: .75; } .bd-card summary { cursor: pointer; }
 .bd-card q { font-style: italic; }
 @media (max-width: 900px) { .bd-cols { grid-template-columns: 1fr; } }
+.bd-card.bd-hit { outline: 3px solid var(--accent, #2b6); }
+.pm-dayplan a { color: inherit; } .pm-dayplan .st-done a { opacity: .6; }
