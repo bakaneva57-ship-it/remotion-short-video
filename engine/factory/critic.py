@@ -78,7 +78,7 @@ def _norm(w: str) -> str:
     return re.sub(r"[^\wё]", "", w.lower().replace("ё", "е"))
 
 
-def repeated_phrases(lines: list[dict], within_s: float = 3.0) -> list[float]:
+def repeated_phrases(lines: list[dict], within_s: float = 3.0, n: int = 3) -> list[float]:
     """Дубль фразы в подписях (правило 0102; 11.11 tf-scripts «"и как будто бы" повторяется дважды»): та же пара слов
     (слова равны по общему началу до 5 букв — чтение кадров обрезает концы: «буд» = «будто», но «какой» ≠ «какие»)
     снова в пределах within_s, не одновременно. «читай описание» не считается — оно повторяет речь нарочно."""
@@ -91,13 +91,19 @@ def repeated_phrases(lines: list[dict], within_s: float = 3.0) -> list[float]:
         if "описан" in c["s"].lower():
             continue
         stream += [(w, c["from"]) for w in map(_norm, c["s"].split()) if len(w) >= 3]
-    pairs = [(a, b, t0) for (a, t0), (b, _) in zip(stream, stream[1:])]
+    grams = [(tuple(w for w, _ in stream[i: i + n]), stream[i][1]) for i in range(len(stream) - n + 1)]
     out: list[float] = []
-    for i, (a, b, t0) in enumerate(pairs):
-        if any(p[2] + 0.3 < t0 <= p[2] + within_s and same(a, p[0]) and same(b, p[1]) for p in pairs[:i]) \
+    for i, (g, t0) in enumerate(grams):
+        if any(p[1] + 0.3 < t0 <= p[1] + within_s and all(same(x, y) for x, y in zip(g, p[0])) for p in grams[:i]) \
                 and (not out or t0 - out[-1] > 1.0):
             out.append(round(t0, 2))
-    return out
+    if n >= 3:  # оборванная попытка: два слова и сразу те же два («я хотела сказать, я хотела сказать что…»)
+        for i in range(len(stream) - 3):
+            t0 = stream[i + 2][1]
+            if same(stream[i][0], stream[i + 2][0]) and same(stream[i + 1][0], stream[i + 3][0]) \
+                    and stream[i][1] + 0.3 < t0 and all(abs(t0 - d) > 1.0 for d in out):
+                out.append(round(t0, 2))
+    return sorted(out)
 
 
 def edge_seams(video: Path, fps: float = 2.0) -> list[float]:
@@ -315,8 +321,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     bare = uncaptioned_speech(loud, band) if loud.size else []
     add("caption_coverage", "Подпись есть всё время, пока звучит речь, и на вставках тоже (правило 11.11)", 8, bare,
         f"речь без подписи: {len(bare)} мест")
+    # 11.11: запрет — повтор 3+ слов подряд; повтор 2 слов часто нарочный («как жили без этого и как… без этого») —
+    # только подсказка Критику в отчёте, ролик не блокирует
     dup = repeated_phrases(band)
-    add("dup_phrase", "Фраза не повторяется дублем (оставлен последний вариант)", 8, dup, f"повторов: {len(dup)}")
+    maybe = [t for t in repeated_phrases(band, n=2) if all(abs(t - d) > 1.0 for d in dup)]
+    add("dup_phrase", "Фраза не повторяется дублем (оставлен последний вариант)", 8, dup,
+        f"повторов: {len(dup)}" + (f"; послушать, не дубль ли (2 слова): {', '.join(f'{t:g} с' for t in maybe[:6])}" if maybe else ""))
     seams = edge_seams(video)
     add("edge_seam", "Вставка ровно на весь кадр: нет полосы у края", 6, seams, f"кадров с полосой: {len(seams)}")
     on_win = [c["from"] for w in wins for c in caps if c["from"] < w["to"] and c["to"] > w["from"] and _overlap(c["box"], w["box"]) > 0.3]
