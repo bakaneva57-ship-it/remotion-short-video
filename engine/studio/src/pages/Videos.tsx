@@ -1,4 +1,5 @@
 // Ролики: по проектам, плотной таблицей; проекты без роликов в Базе — одной строкой внизу.
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, img } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -6,8 +7,17 @@ import { VideoMark } from "../ui/VideoMark";
 
 const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "—");
 
+const FOLD_KEY = "videos.folded";
+const readFolded = (): string[] => { try { return JSON.parse(localStorage.getItem(FOLD_KEY) ?? "[]"); } catch { return []; } };
+
 export default function Videos() {
   const { data, error } = useLoad(api.videos);
+  const [folded, setFolded] = useState<string[]>(readFolded);
+  const toggle = (pid: string) => setFolded((f) => {
+    const next = f.includes(pid) ? f.filter((x) => x !== pid) : [...f, pid];
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify(next)); } catch { /* без памяти — просто не запомнит */ }
+    return next;
+  });
   const ready = useLoad(api.ready);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
@@ -37,9 +47,10 @@ export default function Videos() {
         <section className="card section-tight" key={p.id}>
           <div className="card-head">
             <h2><Link to={`/studio/project/${encodeURIComponent(p.id)}`}>{p.name}</Link></h2>
-            <span className="small muted">{p.style}</span>
+            <span className="row"><span className="small muted">{p.style}{folded.includes(p.id) ? `, роликов ${p.videos.length}` : ""}</span>
+              <button onClick={() => toggle(p.id)} aria-expanded={!folded.includes(p.id)}>{folded.includes(p.id) ? "Развернуть" : "Свернуть"}</button></span>
           </div>
-          <table className="grid-table">
+          {!folded.includes(p.id) && <table className="grid-table">
             <thead><tr><th>Ролик</th><th>Оценка</th><th>Версия</th><th>Правок</th><th>Последняя правка</th><th>Изменён</th></tr></thead>
             <tbody>
               {p.videos.map((v) => (
@@ -54,7 +65,7 @@ export default function Videos() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table>}
         </section>
       ))}
       {empty.length > 0 && (
