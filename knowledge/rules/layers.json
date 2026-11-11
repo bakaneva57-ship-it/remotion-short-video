@@ -59,6 +59,10 @@
     {"key": "text.words", "scope": "style:podkastnyi", "kind": "param", "check": "auto:words", "text": "В подписи не больше 3 слов; конец предложения закрывает подпись.", "basis": "правила нарезок 4, 15"},
     {"key": "title.look", "scope": "style:podkastnyi", "kind": "param", "check": "critic", "text": "Заголовок красным вверху, как ключевые слова.", "basis": "правило нарезок 34"},
     {"key": "music.mood", "scope": "style:podkastnyi", "kind": "param", "check": "critic", "text": "Музыка динамичнее, чем в «Лайфхаке» 11.11; громкость 0,03–0,05.", "basis": "«может, динамичнее музыку какую-то» 11.11; правило нарезок 16"},
+    {"key": "caption", "scope": "style:propoved", "kind": "param", "check": "critic", "text": "Подпись двухстрочная без подложки: мелкая строка + крупная узким жирным шрифтом, одно слово красным; один говорящий.", "basis": "нарезки пастора 9–11.11; правило нарезок 25 («у пастора без плашки»)"},
+    {"key": "text.words", "scope": "style:propoved", "kind": "param", "check": "auto:words", "text": "В подписи не больше 3 слов; конец предложения закрывает подпись.", "basis": "правила нарезок 4, 15"},
+    {"key": "title.look", "scope": "style:propoved", "kind": "param", "check": "critic", "text": "Заголовок красным вверху, как ключевые слова.", "basis": "правило нарезок 34"},
+    {"key": "music.mood", "scope": "style:propoved", "kind": "param", "check": "critic", "text": "Музыка по теме речи: воинственные темы — war, спокойные — calm; громкость ≤ 0,04; звуки привязаны к словам.", "basis": "правило нарезок 22"},
     {"key": "fit", "scope": "style:podkastnyi", "kind": "param", "check": "manual", "text": "Условия применимости: любые исходники (подпись на своей полосе, вставка на весь экран — кадр съёмки не важен).", "basis": "разбор 11.11"}
   ]
 }
