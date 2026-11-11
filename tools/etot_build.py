@@ -17,7 +17,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -257,7 +257,7 @@ def main() -> None:
                 keys.add(i)
         caps = []
         for i, c in enumerate(chunks):
-            txt = [t for t, _, _ in c]
+            txt = [t for t, _, _ in c if t.strip()] or [""]  # слово, удалённое ею в Студии (""), не даёт двойной пробел
             nxt = chunks[i + 1][0][1] if i + 1 < len(chunks) else c[-1][2] + 0.3
             row = {"from": round(c[0][1], 2), "to": round(min(nxt, c[-1][2] + 0.45), 2)}
             if in_list[i]:
@@ -315,7 +315,8 @@ def main() -> None:
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
         # capYIns: подпись по центру (подкаст) не прыгает на вставках (её правка 11.11: «0:03 субтитры заходят на заголовок, 0:07 текст скачет»)
-        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.11, **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
+        plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
+                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
                 "captions": caps, "lists": lists, **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -91,7 +91,8 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const onIns = ins.some((i) => frame >= i.s && frame < i.e);
   const sm = plan.smallSize ?? 40;
   const outroCover = !!plan.outro?.cover && t >= plan.outro.from;
-  const top = `${(outroCover ? 0.72 : onIns ? plan.capYIns ?? 0.11 : plan.capY) * 100}%`;  // в концовке с обложкой подпись уходит под карточку
+  // в концовке с обложкой подпись уходит под карточку; в концовке «читай описание» подпись не прыгает (надпись со стрелкой ниже неё)
+  const top = `${(outroCover ? 0.72 : onIns ? plan.capYIns ?? plan.capY : plan.capY) * 100}%`;
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
@@ -105,7 +106,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {plan.outro && t >= plan.outro.from && (
         <AbsoluteFill style={{ opacity: interpolate(t, [plan.outro.from, plan.outro.from + 0.4], [0, 1], { extrapolateRight: "clamp" }) }}>
           <AbsoluteFill style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(26px)", WebkitBackdropFilter: "blur(26px)" }} />
-          {plan.outro.cover ? <OutroCover cover={plan.outro.cover} text={plan.outro.text} t={t - plan.outro.from} font={small} /> : <div style={{ position: "absolute", left: 60, right: 60, top: "30%", textAlign: "center", fontFamily: small, fontWeight: 600, fontSize: 52, lineHeight: 1.2, color: "#FFFFFF", textShadow: SHADOW }}>{plan.outro.text}</div>}
+          {plan.outro.cover ? <OutroCover cover={plan.outro.cover} text={plan.outro.text} t={t - plan.outro.from} font={small} /> : <OutroDown text={plan.outro.text} t={t - plan.outro.from} font={small} />}
         </AbsoluteFill>
       )}
       {plan.title && t < plan.title.to && <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />}
@@ -115,7 +116,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </div>
       ) : (
         cap && (
-          <div style={{ position: "absolute", left: 40, right: 64, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
+          <div style={{ position: "absolute", left: 60, right: 120, top, textAlign: "right", opacity: pop, transform: `translateY(${(1 - pop) * 14}px)` }}>
             <div style={plan.capBack ? { display: "inline-block", padding: "14px 30px 18px", borderRadius: 28, background: plan.capBack === "dark" ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.5)", backdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined, WebkitBackdropFilter: plan.capBack === "blur" ? "blur(22px)" : undefined } : undefined}>
             {cap.key === false ? (
               <div style={{ fontFamily: small, fontWeight: 500, fontSize: sm * 1.1, lineHeight: 1.15, color: "#FFFFFF", textShadow: SHADOW }}>{cap.big}</div>
@@ -145,10 +146,30 @@ const Title: React.FC<{ text: string; to: number; t: number; font: string }> = (
   const size = Math.min(130, 900 / (Math.max(...lines.map((l) => l.length)) * 0.42));
   const o = interpolate(t, [0, 0.25, to - 0.35, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top: "5%", textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * -12}px)` }}>
+    <div style={{ position: "absolute", left: 60, right: 120, top: SAFE_TOP, textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * -12}px)` }}>
       {lines.map((l) => (
         <div key={l} style={{ fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1, color: RED, WebkitTextStroke: `7px ${CREAM}`, paintOrder: "stroke fill", textShadow: "0 0 14px rgba(243,235,221,0.95)" }}>{l}</div>
       ))}
+    </div>
+  );
+};
+
+// Безопасная зона Reels (её правка 11.11: «"где сценарии?" слишком высоко… учитывай рамки инсты»): текст не выше 270 px сверху
+// и не ниже 420 px снизу (подпись и кнопки Reels) — как у Проверяющего (critic.py, in_frame, rule:0157)
+const SAFE_TOP = 270;
+const SAFE_BOTTOM = 440;  // «читай описание» — внизу, над подписью Reels (Критик 11.11: на 670 px надпись висела на лице)
+
+// Концовка «читай описание»: внизу, над подписью Инсты, со стрелкой вниз, которая покачивается (её правка 11.11:
+// «"читай описание" слишком высоко, должно быть внизу и со стрелочкой, которая ведёт вниз»)
+const OutroDown: React.FC<{ text: string; t: number; font: string }> = ({ text, t, font }) => {
+  const k = interpolate(t, [0.05, 0.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const bob = Math.sin(t * 6) * 12;
+  return (
+    <div style={{ position: "absolute", left: 60, right: 120, bottom: SAFE_BOTTOM, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+      <div style={{ fontFamily: font, fontWeight: 700, fontSize: 64, lineHeight: 1.1, color: "#FFFFFF", textShadow: SHADOW, textAlign: "center" }}>{text}</div>
+      <svg width={120} height={130} viewBox="0 0 84 96" style={{ transform: `translateY(${bob - 12}px)`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
+        <path d="M42 6 V78 M12 50 L42 82 L72 50" fill="none" stroke={CREAM} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </div>
   );
 };
