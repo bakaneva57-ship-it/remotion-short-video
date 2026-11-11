@@ -136,6 +136,7 @@ export const api = {
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
+  planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
   planColumns: (columns: PlanColumn[]) => post<{ ok: boolean }>("/api/plan/columns", { columns }),
   planIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/plan/idea", { text }),

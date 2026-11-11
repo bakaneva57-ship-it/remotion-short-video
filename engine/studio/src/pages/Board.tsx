@@ -15,7 +15,7 @@ const kind = (t: PlanTask) =>
   t.status === "done" ? "done" : t.status === "wait" ? "you" : t.status === "work" ? "work" : t.kind === "hypothesis" || t.kind === "idea" ? "hyp" : "task";
 const KIND_NAME: Record<string, string> = { work: "делаю", you: "ждёт тебя", task: "в очереди", hyp: "идея", done: "сделано" };
 
-function Card({ t, cols, onMove }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void }) {
+function Card({ t, cols, onMove, onDrop }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void }) {
   const k = kind(t);
   return (
     <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
@@ -26,6 +26,7 @@ function Card({ t, cols, onMove }: { t: PlanTask; cols: PlanColumn[]; onMove: (i
           <option value="">→</option>
           {cols.filter((c) => c.id !== (t.board ?? "later")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
+        <button className="bd-del" onClick={() => onDrop(t)} aria-label={`Удалить «${t.title}»`} title="Удалить (можно вернуть внизу)">✕</button>
       </div>
       <b>{t.title}</b>
       {t.done_when && <span className="bd-when">готово, когда: {t.done_when}</span>}
@@ -49,6 +50,9 @@ export default function Board() {
   if (!data) return <p className="muted">Загружаю…</p>;
   const cols = data.columns ?? [];
   const fail = (e: Error) => { setMsg(e.message); setTimeout(() => setMsg(""), 4000); };
+  // удалить карточку (её просьба 11.11: «если вдруг случайно добавила»): не стирается, уходит в «Удалённые» с «Вернуть»
+  const drop1 = (t: PlanTask) => { if (confirm(`Удалить «${t.title}»?`)) api.planStatus(t.id, "dropped").then(reload, fail); };
+  const back = (t: PlanTask) => api.planStatus(t.id, "queue").then(reload, fail);
   const move = (id: string, board: string) => api.planBoard(id, board).then(reload, fail);
   const saveCols = (next: PlanColumn[]) => api.planColumns(next).then(reload, fail);
   const addCol = () => {
@@ -102,11 +106,17 @@ export default function Board() {
                 </span>
                 {c.sub && <p>{c.sub}</p>}
               </header>
-              {items.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} />)}
+              {items.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
             </section>
           );
         })}
       </div>
+      {data.tasks.some((t) => t.status === "dropped" && !t.internal) && (
+        <details className="bd-internal">
+          <summary>Удалённые ({data.tasks.filter((t) => t.status === "dropped" && !t.internal).length})</summary>
+          <ul>{data.tasks.filter((t) => t.status === "dropped" && !t.internal).map((t) => <li key={t.id}>{t.title} <button onClick={() => back(t)}>Вернуть</button></li>)}</ul>
+        </details>
+      )}
       {mine.length > 0 && (
         <details className="bd-internal">
           <summary>Внутреннее Claude — служебные шаги, тебе не нужно разбираться ({mine.length})</summary>
