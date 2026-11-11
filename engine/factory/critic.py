@@ -178,7 +178,9 @@ def _lufs(video: Path) -> float | None:
 
 
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
-          account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None) -> dict[str, Any]:
+          account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
+          rules: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    max_words = rule_max_words(rules) or MAX_WORDS
     rd = reading.read(video)
     private = privacy(rd, plan) if plan else []  # по сырому чтению: apply_plan убирает текст со вставок во весь экран
     if plan:  # с планом ролика: содержимое наших вставок не считается подписями и лицом героя
@@ -201,14 +203,16 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     add("text_on_face", "Текст не заходит на лицо", 15, on_face, f"подписей на лице: {len(on_face)} из {len(caps)}", len(caps))
     win_face = [w["from"] for w in wins if any(_overlap(f, w["box"]) > 0.2 for f in _faces_at(faces, w["from"], w["to"]))]
     add("window_on_face", "Окна/вставки не закрывают лицо", 15, win_face, f"окон на лице: {len(win_face)} из {len(wins)}", len(wins))
-    long_caps = [c["from"] for c in caps if len(c["s"].split()) > MAX_WORDS]
-    add("words", f"Не больше {MAX_WORDS} слов в куске подписи", 8, long_caps, f"длинных подписей: {len(long_caps)}", len(caps))
+    long_caps = [c["from"] for c in caps if len(c["s"].split()) > max_words]
+    add("words", f"Не больше {max_words} слов в куске подписи", 8, long_caps, f"длинных подписей: {len(long_caps)}", len(caps))
     off = [c["from"] for c in caps if c["box"][0] < 0.04 or c["box"][0] + c["box"][2] > 0.96 or c["box"][1] + c["box"][3] > 0.96]
     add("in_frame", "Подпись целиком в кадре (поля 4 %)", 6, off, f"у края: {len(off)}", len(caps))
     on_win = [c["from"] for w in wins for c in caps if c["from"] < w["to"] and c["to"] > w["from"] and _overlap(c["box"], w["box"]) > 0.3]
     add("text_on_window", "Подпись не стоит на окне/плашке", 8, on_win, f"подписей на окне: {len(on_win)}", len(caps))
     clash = sorted({round(max(a["from"], b["from"]), 2) for i, a in enumerate(caps) for b in caps[i + 1:]
-                    if min(a["to"], b["to"]) - max(a["from"], b["from"]) > 0.3 and a["s"] != b["s"]  # смена фраз на месте — не наложение and _overlap(a["box"], b["box"]) > 0.05
+                    if min(a["to"], b["to"]) - max(a["from"], b["from"]) > 0.3 and a["s"] != b["s"]
+                    and not (abs(a["from"] - b["from"]) < 0.15 and abs(a["to"] - b["to"]) < 0.15)  # 11.11: строки одного блока (заголовок в 2 строки)
+                    and _overlap(a["box"], b["box"]) > 0.05  # 11.11: условие было закомментировано по ошибке
                     and abs(a["box"][1] - b["box"][1]) < max(a["box"][3], b["box"][3]) * 1.2})
     add("text_on_text", "Текст не стоит на тексте (заголовок, подпись, надпись в кадре)", 8, clash, f"наложений: {len(clash)}", len(caps))
     # план с low=True — её решение 6.11 «опустить в самый низ экрана, да»: граница зоны кнопок 90 % вместо 80 %
@@ -261,7 +265,9 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
 
     match: dict[str, Any] = {}
     # 7.11: сверка со стилем — только если формат ролика совпадает с форматом стиля («отходить не от стиля, а от формата»)
-    fmt_ok = not plan or not plan.get("format") or not (style_layers or {}).get("format") or plan["format"] == style_layers["format"]
+    # 11.11: сходство с рефом — только внутри слоя «стиль»: нет у ролика правил стиля — не сверяем
+    has_style = rules is None or any(r["layer"] == 2 for r in rules)
+    fmt_ok = has_style and (not plan or not plan.get("format") or not (style_layers or {}).get("format") or plan["format"] == style_layers["format"])
     if style_numbers and fmt_ok:
         mine = rd["numbers"]
         def near(key: str, tol: float, rel: bool = False) -> tuple[bool, str]:
@@ -291,16 +297,55 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
 
     total = sum(c["weight"] for c in checks)
     score = round(100 * sum(c["earned"] for c in checks) / total) if total else 0
-    return {"video": str(video), "score": score, "verdict": "пользователю" if score >= 85 else "на правки",
-            "checks": checks, "layers": lay, "numbers": rd["numbers"]}
+    res = {"video": str(video), "score": score, "verdict": "пользователю" if score >= 85 else "на правки",
+           "checks": checks, "layers": lay, "numbers": rd["numbers"]}
+    return judge(res, rules) if rules is not None else res
+
+
+def rule_max_words(rules: list[dict[str, Any]] | None) -> int | None:
+    """Порог слов из правила text.words самого узкого слоя («не больше N слов»)."""
+    rows = sorted((r for r in rules or [] if r.get("key") == "text.words"), key=lambda r: r["layer"])
+    m = re.search(r"не больше (\d+) слов", rows[-1]["text"]) if rows else None
+    return int(m.group(1)) if m else None
+
+
+def judge(res: dict[str, Any], rules: list[dict[str, Any]]) -> dict[str, Any]:
+    """Единый список правил (rules for): нарушен запрет — «на правки» при любом балле (rules-layers-v0.1, 11.11).
+    Правила без кода не выдумываем: они уходят Критику («for_taste») или до монтажа («manual»)."""
+    by_id = {c["id"]: c for c in res["checks"]}
+    broken, unchecked, taste, manual = [], [], [], []
+    for r in rules:
+        ck = r["check"]
+        if ck["kind"] == "auto":
+            c = by_id.get(ck["script"])
+            if c is None:
+                unchecked.append(r["id"])  # проверка не запускалась (например, нет плана ролика)
+                continue
+            c.setdefault("rules", []).append(r["id"])
+            if r["kind"] == "ban" and not c["ok"]:
+                broken.append({"rule": r["id"], "text": r["text"], "check": c["id"], "detail": c["detail"], "seconds": c["seconds"]})
+        elif ck["kind"] == "critic":
+            taste.append({"rule": r["id"], "kind": r["kind"], "question": ck["question"]})
+        else:
+            manual.append({"rule": r["id"], "text": r["text"]})
+    if broken:
+        res["verdict"] = "на правки"
+    res.update(rules_total=len(rules), broken=broken, unchecked=unchecked, for_taste=taste, manual=manual)
+    return res
 
 
 def report(res: dict[str, Any]) -> str:
     lines = [f"Проверяющий: {res['score']}/100 → {res['verdict']}"]
+    if "broken" in res:
+        lines.append(f"  правил в списке: {res['rules_total']}; нарушено запретов: {len(res['broken'])}"
+                     + (f"; не проверено кодом (нет данных): {', '.join(res['unchecked'])}" if res["unchecked"] else ""))
+        lines += [f"  ✗ ЗАПРЕТ {b['rule']}: {b['text']} — {b['detail']}" for b in res["broken"]]
     for c in res["checks"]:
         mark = "✓" if c["ok"] else "✗"
         sec = f" (с: {', '.join(map(str, c['seconds']))})" if c["seconds"] and not c["ok"] else ""
         lines.append(f"  {mark} {c['rule']}: {c['detail']}{sec}")
+    if res.get("for_taste"):
+        lines.append(f"  для Критика ({len(res['for_taste'])}): " + "; ".join(t["rule"] for t in res["for_taste"]))
     return "\n".join(lines)
 
 

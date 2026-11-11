@@ -554,3 +554,32 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .vmarks.compact { flex-wrap: nowrap; gap: 4px; margin: 0; }
 .vmarks.compact .vm-dl { padding: 0 6px; line-height: 20px; }
 .grid-table td.clip-cell { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- макет нового меню (MenuMockup, 11.11): картинка до кода ---- */
+.mm-frame { display: grid; grid-template-columns: 184px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  background: var(--glow); min-height: 420px; margin-bottom: var(--s5); }
+.mm-nav { background: var(--table-edge); border-right: 1px solid var(--line); padding: var(--s4) var(--s3); display: flex; flex-direction: column; }
+.mm-brand { font-weight: 600; margin: 0 10px var(--s4); }
+.mm-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mm-nav button { all: unset; cursor: pointer; display: flex; align-items: center; gap: var(--s2); padding: 6px 10px; border-radius: 6px; width: 100%; box-sizing: border-box; }
+.mm-nav button:hover { background: var(--glow); }
+.mm-nav button.on { font-weight: 600; background: var(--glow); }
+.mm-nav button:focus-visible { outline: 2px solid var(--focus); }
+.mm-badge { background: var(--pencil); color: #fff; border-radius: 9px; font-size: 11px; padding: 0 6px; line-height: 18px; }
+.mm-svc { margin-top: auto; padding-top: var(--s4); }
+.mm-svc ul { padding: 0 10px; }
+.mm-svc-toggle { color: var(--muted); font-size: var(--t-small); }
+.mm-page { padding: var(--s5); display: grid; align-content: start; gap: var(--s3); }
+.mm-what { max-width: 64ch; }
+.mm-placeholder { border: 1px dashed var(--line); border-radius: 6px; padding: var(--s5); }
+.mm-me { display: grid; gap: var(--s3); }
+.mm-me h3 { margin-top: var(--s2); }
+.mm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.mm-list li { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; padding: var(--s2) var(--s3); background: var(--table); border-radius: 6px; }
+.mm-frame916 { width: 27px; height: 48px; background: var(--film); border-radius: 2px; flex: none; }
+.mm-dots, .mm-btns { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
+.mm-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; flex: none; }
+.mm-done summary { cursor: pointer; }
+.mm-table { border-collapse: collapse; }
+.mm-table th, .mm-table td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 720px) { .mm-frame { grid-template-columns: 1fr; } .mm-nav { border-right: 0; border-bottom: 1px solid var(--line); } }

@@ -19,6 +19,7 @@ import Later from "./pages/Later";
 import YouTube from "./pages/YouTube";
 import Clips from "./pages/Clips";
 import ForYou from "./pages/ForYou";
+import MenuMockup from "./pages/MenuMockup";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Стол", help: "nav.desk" },
@@ -89,6 +90,7 @@ export default function App() {
           ))}
         </ul>
         <div className="nav-foot">
+          <Link to="/mockup-menu" className="queue-mark small"><b>Макет меню — посмотреть</b></Link>
           <ForYouMark />
           <QueueMark />
           <div className="small muted"><span className="nav-item">Скоро<Help k="nav.later" /></span>
@@ -113,6 +115,7 @@ export default function App() {
           <Route path="/media" element={<Media />} />
           <Route path="/youtube" element={<YouTube />} />
           <Route path="/clips" element={<Clips />} />
+          <Route path="/mockup-menu" element={<MenuMockup />} />
           {LATER.map((d) => <Route key={d.to} path={d.to} element={<Later door={d.label} />} />)}
         </Routes>
         </PageGuard>

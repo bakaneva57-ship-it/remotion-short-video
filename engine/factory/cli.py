@@ -300,20 +300,31 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
 @click.option("--plan", "plan_path", type=click.Path(exists=True, dir_okay=False),
               help="план ролика (JSON): надписи и лица внутри вставок не считаются подписями и лицом героя")
 @json_opt
-def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_path: str | None, as_json: bool) -> None:
+@click.option("--for", "for_video", help="video:… или clip:… — судить по его единому списку правил (rules for)")
+def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_path: str | None, for_video: str | None,
+               as_json: bool) -> None:
     from pathlib import Path as _P
     from . import critic as C
     rep = Report("critic", as_json)
     style_numbers, style_layers = _ref_numbers(ref_id) if ref_id else (None, None)
     if ref_id and style_numbers is None:
         rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
-    res = C.check(_P(video), style_numbers, style_layers, account, draft, json.loads(_P(plan_path).read_text()) if plan_path else None)
+    res = C.check(_P(video), style_numbers, style_layers, account, draft, json.loads(_P(plan_path).read_text()) if plan_path else None,
+                  rules=_rules_for(for_video) if for_video else None)
     out = _P(video).parent / "critic" / f"{_P(video).stem}.json"
     C.save(res, out)
     rep.data.update({"score": res["score"], "verdict": res["verdict"], "file": str(out)})
     rep.say(C.report(res))
     rep.done(0)
 
+
+
+def _rules_for(video_id: str, style_id: str | None = None) -> list:
+    """Единый список правил ролика — тот же, что печатает `rules for --video`."""
+    from . import rules
+    style_id = style_id or rules.video_style(video_id)
+    fmt = "narezka" if video_id.startswith("clip:") else "svoi-razgovornyi"
+    return rules.compile_for(fmt, style_id, video_id)
 
 
 @main.group("rules", help="Правила слоями: загрузить в Базу (load), один список правил на ролик (for)")
@@ -396,11 +407,11 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
              **({"ref": ref_id} if ref_id else {})}
     ev_mod.emit("video.version_rendered", video_id, {"version": version, "path": path, "kind": "draft", "plan_path": plan_rel, "note": notes, **extra},
                 actor="claude", source="tools/factory video draft")
-    checker = None
+    checker, res = None, {}
     if not no_check:
         from . import critic as C
         res = C.check(_P(path), *(_ref_numbers(ref_id) if ref_id else (None, None)), draft=True,
-                      plan=json.loads(_P(plan_path).read_text()) if plan_path else None)
+                      plan=json.loads(_P(plan_path).read_text()) if plan_path else None, rules=_rules_for(video_id, style_id))
         C.save(res, _P(path).parent / "critic" / f"{_P(path).stem}.json")
         checker = res["score"]
         rep.say(C.report(res))
@@ -412,6 +423,9 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     verdict = ("пользователю" if total >= 85 else "на правки") if total is not None else "ждёт Критика-вкус"
     if rounds >= 3 and total is not None and total < 85:
         verdict = "пользователю после 3 кругов (порог не взят)"
+    broken = [b["rule"] for b in (res.get("broken") or [])] if not no_check else []
+    if broken:  # 11.11: нарушен запрет из единого списка — «на правки» при любом балле
+        verdict = f"на правки: нарушен запрет {', '.join(broken)}"
     ev_mod.emit("analysis.done", video_id, {"kind": "critic", "version": version, "checker": checker, "taste": taste, "total": total,
                                            "verdict": verdict, "rounds": rounds, "notes": notes}, actor="claude", source="tools/factory video draft")
     rep.data.update({"video": video_id, "checker": checker, "taste": taste, "total": total, "verdict": verdict})
@@ -467,7 +481,7 @@ def video_rebuild_cmd(video_id: str, work_id: str | None, as_json: bool) -> None
         out = RENDERS / "ЧЕРНОВИКИ" / f"{base}-{n}-черновик.mp4"
         stage("checker", "Проверяющий", 3)
         res = C.check(out, *(_ref_numbers(last["ref"]) if last.get("ref") else (None, None)), draft=True,
-                      plan=json.loads(plan.read_text()))
+                      plan=json.loads(plan.read_text()), rules=_rules_for(video_id))
         C.save(res, out.parent / "critic" / f"{out.stem}.json")
     except subprocess.CalledProcessError as e:
         stage("failed", f"шаг упал: {(e.stderr or b'').decode(errors='replace')[-300:]}")
