@@ -502,6 +502,12 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .cl-edit { display: grid; gap: var(--s2); margin-top: var(--s2); max-width: 760px; }
 .cl-edit textarea, .cl-notes textarea { width: 100%; font: inherit; }
 .cl-notes { display: grid; gap: var(--s2); max-width: 760px; }
+.cl-notelist { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s1); }
+.note-badge { display: inline-block; padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; font-weight: 600; white-space: nowrap; }
+.note-waiting .note-badge, .note-working .note-badge { color: var(--pencil); }
+.note-applied .note-badge { color: var(--ok); }
+.note-rejected .note-badge { color: var(--muted); }
+.note-applied, .note-rejected { color: var(--muted); }
 
 .cl-stages { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .cl-stages button { padding: 3px 8px; font-size: var(--t-small); }

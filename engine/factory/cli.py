@@ -649,6 +649,46 @@ def work_stage_cmd(request_id: str, stage: str, eta_min: float | None, note: str
     rep.done(0)
 
 
+@main.group("note", help="Лента правок: что не сделано (pending), погасить правку (resolve) — notes-ribbon-v0.1")
+def note_grp() -> None:
+    pass
+
+
+@note_grp.command("pending", help="Непогашенные правки её (нарезки и ролики); фильтр — кусок id, например p5ze89avv8w")
+@click.argument("source", required=False, default="")
+@json_opt
+def note_pending_cmd(source: str, as_json: bool) -> None:
+    from . import notes as N
+    rep = Report("note pending", as_json)
+    res = N._resolutions()
+    items = N.pending(source)
+    rep.data["notes"] = [{"id": n["id"], "subject": n["subject"], "time": n["time"],
+                          "text": n["data"].get("text") or n["data"].get("quote"), **N.state(n, res)} for n in items]
+    for d in rep.data["notes"]:
+        rep.say(f"{d['id']}  {d['time'][5:16]}  {d['subject']}  [{d['status']}]  {d['text']}")
+    rep.say(f"непогашенных правок: {len(items)}")
+    rep.done(0)
+
+
+@note_grp.command("resolve", help="Погасить правку: applied «что сделано» или rejected «почему нет»; заказ закроется сам, если правок не осталось")
+@click.argument("note_id")
+@click.argument("status", type=click.Choice(["applied", "rejected"]))
+@click.argument("what")
+@click.option("--version", default="", help="в какой версии/файле сделано")
+@click.option("--all-for", is_flag=True, help="NOTE_ID — это нарезка/ролик (clip:… / video:…): погасить все её правки")
+@json_opt
+def note_resolve_cmd(note_id: str, status: str, what: str, version: str, all_for: bool, as_json: bool) -> None:
+    from . import notes as N
+    rep = Report("note resolve", as_json)
+    try:
+        out = N.resolve_all(note_id, status, what, version) if all_for else N.resolve(note_id, status, what, version)
+    except ev_mod.EventError as e:
+        rep.fail(str(e))
+    rep.data.update(out)
+    rep.say(f"погашено: {', '.join(out.get('resolved', [note_id]))}; закрыто заказов: {len(out['closed'])}")
+    rep.done(0)
+
+
 @main.group("insta", help="Статистика своих Reels (официальный Instagram API, только чтение): check, pull, refresh")
 def insta_grp() -> None:
     pass

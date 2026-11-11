@@ -36,6 +36,10 @@
    Запустить `python3 tools/watch_higgsfield.py --if-older 7` (раз в неделю); если есть новое — коротко сказать пользователю.
    Запустить `python3 tools/usage_report.py --if-older 7` (раз в неделю сверка расхода, `knowledge/rules/models.md`): итог одной
    строкой ей и попросить снимок claude.ai → Settings → Usage (%).
+   **Лента правок (решение 11.11.2026, аудит `knowledge/research/2026-11-11-аудит-завода.md`):** `tools/factory note pending`
+   и `tools/factory work list` → открытые правки и заказы **первой строкой ответа**; сторож `tools/factory work wait` в фоне на
+   весь чат. Правка гасится только `tools/factory note resolve <id> applied|rejected "что сделано / почему нет"` после проверки
+   кадром — заказ закроется сам. «Собрал» ≠ «сделал». Архитектура `knowledge/architecture/notes-ribbon-v0.1.md`.
 2. Определить проект → прочитать `projects/<проект>/README.md` и CHANGELOG проекта; для ролика его `PASSPORT.md`.
 3. Прочитать правила формата (`knowledge/formats/...`) и общий свод `knowledge/rules/README.md` + `knowledge/rules/checklist.md`.
 4. Повторить пользователю задачу и результат в двух строках, показать план (шаги, что изменится, что потратится) и

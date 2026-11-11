@@ -55,6 +55,7 @@ export type VideoRow = { id: string; title: string; project: string; project_nam
 export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
 export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;
   updated: string | null; eta: string | null; overdue: boolean; steps: WorkStep[]; claude_alive: boolean };
+export type ClipNote = { id: string; text: string; time: string; status: "waiting" | "working" | "applied" | "rejected"; what: string; version: string | null; resolved: string | null };
 export type WorkState = { work: Work | null; unsent: string[]; claude_alive: boolean };
 export type InsertOption = { src: string; label?: string; why?: string; url: string | null };
 export type FontPick = { name: string; family: string; url: string | null; source: string; cyrillic: boolean };
@@ -154,7 +155,7 @@ export const api = {
   transcript: (src: string, n: number) => req<{ words: { t: string; from: number; orig: string }[]; edited: boolean }>(`/api/clips/${encodeURIComponent(src)}/${n}/transcript`),
   saveTranscript: (src: string, n: number, words: string[]) => fetch(`/api/clips/${encodeURIComponent(src)}/${n}/transcript`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ words }) })
     .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? `Ошибка ${r.status}`); }),
-  clipNotes: (src: string, n: number) => req<{ notes: { text: string; time: string }[]; work: Work | null }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`),
+  clipNotes: (src: string, n: number) => req<{ notes: ClipNote[]; work: Work | null }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`),
   clipStage: (src: string, n: number, stage: string, done: boolean) => post<{ stages: Clip["stages"] }>(`/api/clips/${encodeURIComponent(src)}/${n}/stage`, { stage, done }),
   clipMark: (src: string, n: number, mark: string) => post<{ mark: string }>(`/api/clips/${encodeURIComponent(src)}/${n}/mark`, { mark }),
   addClipNote: (src: string, n: number, text: string) => post<{ event: string }>(`/api/clips/${encodeURIComponent(src)}/${n}/notes`, { text }),

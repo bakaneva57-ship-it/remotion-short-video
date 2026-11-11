@@ -1,7 +1,7 @@
 // Страница «Нарезка» (architecture/clipper-v0.1.md): моменты длинного YouTube-ролика, которые завод предлагает вырезать в шортсы.
 // Она решает по каждому: берём / не берём / позже (+ комментарий); одобренные уходят дежурному кнопкой «Отдать в работу».
 import { useEffect, useState } from "react";
-import { api, img, type Clip, type ClipSource, type Work } from "../api";
+import { api, img, type Clip, type ClipNote, type ClipSource, type Work } from "../api";
 import { hm, mmss } from "../ui/format";
 import { Help, Pencil } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -52,10 +52,13 @@ function Transcript({ src, n }: { src: string; n: number }) {
   );
 }
 
+// Статус правки (лента правок, notes-ribbon-v0.1): видно, что с каждой правкой стало.
+const NOTE_STATUS: Record<ClipNote["status"], string> = { waiting: "ждёт Claude", working: "в работе", applied: "✓ сделано", rejected: "✕ не сделано" };
+
 // «Правки к ролику»: пишет она, уходит в Базу и заказом дежурному — вместо чата.
 function Notes({ src, n }: { src: string; n: number }) {
   const [text, setText] = useState("");
-  const [d, setD] = useState<{ notes: { text: string; time: string }[]; work: Work | null } | null>(null);
+  const [d, setD] = useState<{ notes: ClipNote[]; work: Work | null } | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const load = () => api.clipNotes(src, n).then(setD, () => undefined);
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -67,7 +70,9 @@ function Notes({ src, n }: { src: string; n: number }) {
       <span className="row"><button disabled={!text.trim()} onClick={send}>Отдать в работу</button>
         {d?.work && d.work.stage !== "done" && d.work.stage !== "failed" && <span className="small"><Pencil>{d.work.stage_name}</Pencil></span>}
         {msg && <span className="small" role="status">{msg}</span>}</span>
-      {d && d.notes.length > 0 && <ul className="small muted">{d.notes.slice(0, 5).map((x) => <li key={x.time}>{hm(x.time)}: {x.text}</li>)}</ul>}
+      {d && d.notes.length > 0 && <ul className="small cl-notelist">{d.notes.slice(0, 5).map((x) => (
+        <li key={x.id} className={`note-${x.status}`}><span className="note-badge">{NOTE_STATUS[x.status]}</span> {hm(x.time)}: {x.text}
+          {x.what && <div className="muted">{x.status === "applied" ? "Сделано" : "Нет"}{x.version ? ` (${x.version})` : ""}: {x.what}</div>}</li>))}</ul>}
     </div>
   );
 }

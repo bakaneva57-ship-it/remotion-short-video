@@ -1005,7 +1005,10 @@ def clip_note(source_id: str, n: int, body: NoteIn) -> dict[str, Any]:
 @app.get("/api/clips/{source_id}/{n}/notes")
 def clip_notes(source_id: str, n: int) -> dict[str, Any]:
     clip = f"clip:{source_id.lower()}-{n:02d}"
-    return {"notes": [{"text": e["data"]["text"], "time": e["time"]} for e in reversed(E.find("clip.note", clip))],
+    from . import notes as N
+    res = N._resolutions()
+    return {"notes": [{"id": e["id"], "text": e["data"]["text"], "time": e["time"], **N.state(e, res)}
+                      for e in reversed(E.find("clip.note", clip))],
             "work": W.status(f"{clip}-note")}
 
 
