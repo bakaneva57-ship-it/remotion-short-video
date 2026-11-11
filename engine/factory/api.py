@@ -1539,7 +1539,7 @@ def me_tasks() -> dict[str, Any]:
     """Очередь «Тебе»: что ждёт её (черновики на просмотр, вопросы, неузнанные файлы, застрявшие заказы)."""
     from . import autopilot
     tasks = autopilot.for_you()
-    return {"count": len(tasks), "tasks": tasks}
+    return {"count": len(tasks), "tasks": tasks, "done": autopilot.seen_recent()}
 
 
 class SeenIn(BaseModel):
@@ -1550,6 +1550,44 @@ class SeenIn(BaseModel):
 def me_seen(body: SeenIn) -> dict[str, Any]:
     from . import autopilot
     autopilot.mark_seen(body.key)
+    return {"ok": True}
+
+
+PLAN_FILE = KNOWLEDGE / "plan.json"
+PLAN_STATUSES = ("queue", "work", "wait", "done", "later", "dropped")
+
+
+@app.get("/api/plan")
+def plan() -> dict[str, Any]:
+    """Страница «План» (её решение 11.11): ключевая задача, итоги дней, её задачи со статусами, цели. Источник knowledge/plan.json."""
+    return json.loads(PLAN_FILE.read_text())
+
+
+class PlanStatusIn(BaseModel):
+    status: str
+
+
+@app.post("/api/plan/task/{task_id}")
+def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
+    """Она меняет статус задачи кнопкой: файл плана + событие в Базе (решение не теряется)."""
+    if body.status not in PLAN_STATUSES:
+        raise HTTPException(400, f"статус один из: {', '.join(PLAN_STATUSES)}")
+    data = json.loads(PLAN_FILE.read_text())
+    task = next((t for t in data["tasks"] if t["id"] == task_id), None)
+    if not task:
+        raise HTTPException(404, f"нет задачи {task_id}")
+    task["status"] = body.status
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    E.emit("decision.recorded", "ws:factory", {"topic": "статус задачи в плане", "quote": f"{task['title']}: {body.status}", "kind": "plan"},
+           actor="user", source="studio:plan")
+    return {"ok": True}
+
+
+@app.post("/api/me/unseen")
+def me_unseen(body: SeenIn) -> dict[str, Any]:
+    """Вернуть пункт в «Мне» (нажала «Посмотрела» по ошибке)."""
+    from . import autopilot
+    autopilot.unseen(body.key)
     return {"ok": True}
 
 

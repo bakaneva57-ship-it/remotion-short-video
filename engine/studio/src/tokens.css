@@ -583,3 +583,33 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .mm-table { border-collapse: collapse; }
 .mm-table th, .mm-table td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 720px) { .mm-frame { grid-template-columns: 1fr; } .mm-nav { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+/* ---- «Мне», «План», «Стили», служебное в меню (11.11) ---- */
+.nav-svc { margin-top: var(--s4); }
+.nav-svc summary { cursor: pointer; padding: 4px 10px; }
+.nav-svc ul { list-style: none; padding: 0; margin: var(--s1) 0 var(--s2); display: grid; }
+.nav .nav-svc a { padding: 3px 10px; }
+.nav li > a .you-badge { margin-left: 6px; font-size: 11px; }
+.me-list, .plan-list, .styles-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.me-row { display: flex; gap: var(--s3); align-items: center; background: var(--glow); border: 1px solid var(--line); border-radius: 6px; padding: var(--s2) var(--s3); }
+.me-text { flex: 1; min-width: 0; }
+.me-q { white-space: pre-line; max-width: 80ch; margin-top: var(--s1); }
+.me-btns { display: flex; gap: var(--s2); flex: none; margin-left: auto; }
+.me-empty { font-size: var(--t-h2); padding: var(--s5) 0; }
+.me-done { margin-top: var(--s4); }
+.me-done summary { cursor: pointer; margin-bottom: var(--s2); }
+.styles-list a { display: block; padding: var(--s2) var(--s3); background: var(--glow); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; max-width: 480px; }
+.plan-focus { border-left: 3px solid var(--pencil); padding: var(--s2) var(--s4); margin-bottom: var(--s5); display: grid; gap: var(--s1); }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); }
+.plan-h3 { margin: var(--s3) 0 var(--s2); color: var(--muted); font-weight: 500; }
+.plan-task { display: flex; gap: var(--s3); align-items: flex-start; justify-content: space-between; background: var(--glow); border: 1px solid var(--line); border-radius: 6px; padding: var(--s2) var(--s3); }
+.plan-task.st-work { border-left: 3px solid var(--ok); }
+.plan-task.st-wait { border-left: 3px solid var(--pencil); }
+.plan-task.st-done b, .plan-task.st-dropped b { font-weight: 500; color: var(--muted); }
+.plan-goal { display: grid; gap: 2px; }
+.plan-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.plan-bar i { display: block; height: 100%; background: var(--ok); }
+.plan-day { margin-bottom: var(--s4); }
+.plan-day ul { margin: var(--s1) 0; padding-left: 18px; }
+@media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } .me-row { flex-wrap: wrap; } }
+.rv-back { margin-bottom: var(--s2); }

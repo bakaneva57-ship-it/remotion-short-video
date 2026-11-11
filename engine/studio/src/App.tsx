@@ -15,25 +15,25 @@ import Base from "./pages/Base";
 import Queue from "./pages/Queue";
 import Inbox from "./pages/Inbox";
 import Media from "./pages/Media";
-import Later from "./pages/Later";
 import YouTube from "./pages/YouTube";
 import Clips from "./pages/Clips";
 import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
+import Plan from "./pages/Plan";
+import Styles from "./pages/Styles";
 
 const DOORS: { to: string; label: string; help: string }[] = [
-  { to: "/", label: "Стол", help: "nav.desk" },
-  { to: "/videos", label: "Ролики", help: "nav.videos" },
-  { to: "/inbox", label: "Входящие", help: "nav.inbox" },
-  { to: "/studio", label: "Студия", help: "nav.studio" },
-  { to: "/youtube", label: "YouTube", help: "nav.youtube" },
-  { to: "/clips", label: "Нарезка", help: "nav.clips" },
-  { to: "/media", label: "Медиатека", help: "nav.media" },
-  { to: "/base", label: "База", help: "nav.base" },
+  { to: "/", label: "Мне", help: "nav.me" },
+  { to: "/videos", label: "Разговорные", help: "nav.talk" },
+  { to: "/clips", label: "Нарезки", help: "nav.clips" },
+  { to: "/styles", label: "Стили", help: "nav.styles" },
+  { to: "/inbox", label: "Загрузить", help: "nav.upload" },
+  { to: "/plan", label: "План", help: "nav.plan" },
 ];
-const LATER = [
-  { to: "/editor", label: "Редактор" }, { to: "/conveyor", label: "Конвейер" },
-  { to: "/voices", label: "Голоса" }, { to: "/rules", label: "Правила" },
+// Служебное (решение 11.11): ей не нужно каждый день — свёрнуто внизу меню
+const SERVICE = [
+  { to: "/desk", label: "Стол" }, { to: "/youtube", label: "YouTube" }, { to: "/queue", label: "Очередь" },
+  { to: "/base", label: "База" }, { to: "/media", label: "Медиатека" }, { to: "/studio", label: "Движки" },
 ];
 
 // Студия обновилась, а вкладка открыта давно: одностраничное приложение само не перезагружается — показываем плашку.
@@ -67,10 +67,13 @@ function QueueMark() {
   );
 }
 
-function ForYouMark() {
-  const { data } = useLoad(api.me);
-  const n = data?.count ?? 0;
-  return <Link to="/me" className="queue-mark small">Тебе: {data ? (n ? <b className="you-badge">{n}</b> : "пусто") : "…"}</Link>;
+function MeCount() {
+  const { data, reload } = useLoad(api.me);
+  useEffect(() => {  // «Посмотрела» на странице «Мне» → счётчик в меню сразу меньше
+    window.addEventListener("me-changed", reload);
+    return () => window.removeEventListener("me-changed", reload);
+  }, [reload]);
+  return data?.count ? <b className="you-badge" aria-label={`ждёт вас: ${data.count}`}>{data.count}</b> : null;
 }
 
 export default function App() {
@@ -83,25 +86,28 @@ export default function App() {
           {DOORS.map((d) => (
             <li key={d.to} className="nav-item">
               <NavLink to={d.to} end={d.to === "/"}>
-                {({ isActive }) => (isActive ? <Pencil>{d.label}</Pencil> : d.label)}
+                {({ isActive }) => <>{isActive ? <Pencil>{d.label}</Pencil> : d.label}{d.to === "/" && <MeCount />}</>}
               </NavLink>
               <Help k={d.help} />
             </li>
           ))}
         </ul>
         <div className="nav-foot">
-          <Link to="/mockup-menu" className="queue-mark small"><b>Макет меню — посмотреть</b></Link>
-          <ForYouMark />
-          <QueueMark />
-          <div className="small muted"><span className="nav-item">Скоро<Help k="nav.later" /></span>
-            {LATER.map((l, i) => <span key={l.to}>{i > 0 && ", "}<Link to={l.to}>{l.label}</Link></span>)}</div>
+          <details className="nav-svc" open={SERVICE.some((l) => pathname.startsWith(l.to))}>
+            <summary className="small muted">Служебное</summary>
+            <ul>{SERVICE.map((l) => <li key={l.to}><NavLink to={l.to} className="small">{l.label}</NavLink></li>)}</ul>
+            <QueueMark />
+          </details>
         </div>
       </nav>
       <main className="main">
         <UpdateBar />
         <PageGuard resetKey={pathname}>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<ForYou />} />
+          <Route path="/desk" element={<Home />} />
+          <Route path="/styles" element={<Styles />} />
+          <Route path="/plan" element={<Plan />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/studio" element={<Studio />} />
           <Route path="/studio/engine/:id" element={<EnginePage />} />
@@ -116,7 +122,6 @@ export default function App() {
           <Route path="/youtube" element={<YouTube />} />
           <Route path="/clips" element={<Clips />} />
           <Route path="/mockup-menu" element={<MenuMockup />} />
-          {LATER.map((d) => <Route key={d.to} path={d.to} element={<Later door={d.label} />} />)}
         </Routes>
         </PageGuard>
       </main>

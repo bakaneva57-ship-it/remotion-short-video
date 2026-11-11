@@ -133,20 +133,43 @@ def for_you() -> list[dict[str, Any]]:
     last: dict[str, dict] = {}
     for e in E.find("video.version_rendered"):
         last[e["subject"]] = e
+    def name(vid: str) -> str:  # 11.11: без кодовых имён — название ролика из Базы
+        made = E.find("video.created", vid)
+        return (made[-1]["data"].get("title") if made else None) or vid.split("/")[-1]
+
     for vid, e in last.items():
         if e["time"] >= cutoff and e["time"] > seen.get(vid, ""):
-            tasks.append({"kind": "watch", "key": vid, "title": f"Посмотреть: {vid.split('/')[-1]} · {e['data'].get('version', '')}",
+            tasks.append({"kind": "watch", "key": vid, "video": name(vid), "title": f"черновик: {e['data'].get('version', '')}",
                           "link": f"/video/{quote(vid, safe='')}", "time": e["time"]})
     for subj in {q["subject"] for q in E.find("question.asked")}:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):
-            if q["id"] not in answered and q["time"] >= cutoff:
-                tasks.append({"kind": "answer", "key": q["id"], "title": f"Вопрос: {str(q['data'].get('text', ''))[:90]}",
+            if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff:  # 11.11: «посмотрела» гасит и вопрос
+                tasks.append({"kind": "answer", "key": q["id"], "video": name(subj), "title": str(q["data"].get("text", "")),
                               "link": f"/video/{quote(subj, safe='')}", "time": q["time"]})
     for p in _load(FILES).get("unmatched", []):
         tasks.append({"kind": "place", "key": p, "title": f"Куда отнести файл: {Path(p).name}", "link": "/videos", "time": "", "path": p})
     # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)
     return sorted(tasks, key=lambda t: t["time"], reverse=True)
+
+
+def seen_recent(limit: int = 8) -> list[dict[str, Any]]:
+    """Что она уже отметила «посмотрела» (свёрнуто в «Мне»): ключ и время, свежие сверху."""
+    s = _load(SEEN)
+    out, asked = [], {q["id"]: q for q in E.find("question.asked")}
+    for key, t in sorted(s.items(), key=lambda kv: kv[1], reverse=True)[:limit]:
+        q = asked.get(key)
+        subj = (q or {}).get("subject", key)
+        made = E.find("video.created", subj)
+        out.append({"key": key, "time": t, "video": (made[-1]["data"].get("title") if made else subj.split("/")[-1]),
+                    "what": "вопрос" if q else "черновик"})
+    return out
+
+
+def unseen(key: str) -> None:
+    s = _load(SEEN)
+    s.pop(key, None)
+    _save(SEEN, s)
 
 
 def integrity() -> list[str]:

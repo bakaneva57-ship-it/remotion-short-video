@@ -1,7 +1,7 @@
 // «Разбор ролика» (studio-work-v0.1): плеер, таймлайн-плёнка с дорожками плана, правка на секунду или на вставку,
 // вопросы и выбор вставки из вариантов, статус заказа. Всё в одном экране (rules/studio-ui.md п. 2).
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { api, img, type Question, type Target, type Timeline } from "../api";
 import { Crumbs, Help } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -165,6 +165,7 @@ function Questions({ videoId, items, onSeek, onAnswered }: { videoId: string; it
 export default function VideoReview() {
   const { id: raw = "" } = useParams();
   const id = decodeURIComponent(raw);
+  const nav = useNavigate();
   const full = useLoad(() => api.video(id), [id]);
   useEffect(() => { if (id) api.meSeen(id).catch(() => {}); }, [id]);  // открыла ролик — задача «Посмотреть» закрыта
   const tl = useLoad(() => api.timeline(id), [id]);
@@ -216,7 +217,9 @@ export default function VideoReview() {
   return (
     <div className="review">
       <header className="rv-head">
-        <Crumbs path={[{ to: "/videos", label: "Ролики" }, { label: v.title }]} />
+        {/* 11.11 её решение п. 35: назад на ту же страницу; оценка и правки уже в Базе — там видны сразу */}
+        <button type="button" className="btn rv-back" onClick={() => (history.length > 1 ? nav(-1) : nav("/"))}>← Назад</button>
+        <Crumbs path={[{ to: "/videos", label: "Разговорные" }, { label: v.title }]} />
         <div className="title-row"><h1>{v.title}</h1><Help k="video.review" />
           <span className="small muted">{full.data.versions[0]?.version ?? ""}{v.judges?.total != null ? `, судьи ${v.judges.total}/100` : ""}</span>
           <VideoMark id={id} mark={v.mark} file={v.file ?? src ?? null} title={v.title} /></div>

@@ -1,5 +1,9 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" };
+export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; done: string[]; tomorrow: string }[];
+  tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
+export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string };
 export type Frame = { ref: string; n: number; keyframe: string; t_from: number; t_to: number };
 export type Style = {
   id: string; name: string; engine: string; author: string; version: number;
@@ -127,7 +131,10 @@ export const api = {
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
-  me: () => req<{ count: number; tasks: { kind: string; key: string; title: string; link: string; time: string; path?: string }[] }>("/api/me"),
+  me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
+  plan: () => req<PlanData>("/api/plan"),
+  planTask: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
+  meUnseen: (key: string) => post<{ ok: boolean }>("/api/me/unseen", { key }),
   meSeen: (key: string) => post<{ ok: boolean }>("/api/me/seen", { key }),
   mePlace: (path: string, video: string) => post<{ ok: boolean }>("/api/me/place", { path, video }),
   jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[]; orders: { id: string; time: string; subject: string; kind: string; items: number; stage: string; note: string; eta: string | null }[]; journal: { id: string; time: string; type: string; subject: string; text: string }[] }>("/api/jobs"),
