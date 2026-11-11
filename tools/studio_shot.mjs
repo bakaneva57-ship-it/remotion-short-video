@@ -1,6 +1,7 @@
 // Снимки страниц Студии для самопроверки: node tools/studio_shot.mjs <папка> <страница[:кнопка]>…  (пример: /media /media:Шрифты /inbox)
 // Chrome без окна + протокол отладки: «--screenshot» висит на страницах с видео (pitfalls 4.11). Студия должна быть запущена.
 // Размер окна: SIZE=1440x900 (экран ноутбука — проверка правила «в один экран»); по умолчанию 1360x1500.
+// Ожидание загрузки страницы: WAIT=мс (по умолчанию 5000; медленные страницы — больше).
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -38,7 +39,7 @@ try {
   for (const spec of pages) {
     const [path, button] = spec.split(":");
     await call("Page.navigate", { url: BASE + path });
-    await sleep(5000);
+    await sleep(Number(process.env.WAIT ?? 5000));
     for (const b of button ? button.split(">") : []) {  // цепочка кликов: «Мои ролики>Выбрать шрифт»
       const js = `[...document.querySelectorAll('button')].find(x => x.textContent.trim().startsWith(${JSON.stringify(b)}))?.click()`;
       await call("Runtime.evaluate", { expression: js });

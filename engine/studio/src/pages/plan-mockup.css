@@ -1,41 +1,39 @@
-/* Макет «Плана» по её образцам (library/refs/ui-studio): яркие плоские карточки, цвет = вид дела, крупные цифры. */
-@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap");
-.pm { --lime: #c8e86b; --lilac: #c9b8f5; --sun: #ffd96a; --pink: #f7b7c8; --sky: #a9d8f2; --ink: #16181d;
-  display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
-.pm h1, .pm-h, .pm-stat b, .pm-goal-top b { font-family: "Unbounded", system-ui, sans-serif; }
-.pm .t-lime { background: var(--lime); } .pm .t-lilac { background: var(--lilac); } .pm .t-sun { background: var(--sun); }
-.pm .t-pink { background: var(--pink); } .pm .t-sky { background: var(--sky); }
-.pm-focus { background: var(--ink); color: #fff; border-radius: 28px; padding: 26px 30px; }
-.pm-focus h1 { font-size: 30px; line-height: 1.15; margin: 12px 0 8px; font-weight: 700; color: #fff; }
-.pm-focus p { color: #c9ccd3; margin: 0; }
-.pm-chip { display: inline-block; background: var(--lime); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
-.pm-chip.dark { background: var(--ink); color: #fff; }
-.pm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.pm-stat { border-radius: 22px; padding: 16px 20px; display: flex; flex-direction: column; color: var(--ink); }
-.pm-stat b { font-size: 44px; line-height: 1; font-weight: 700; }
-.pm-stat span { font-weight: 600; margin-top: 6px; }
-.pm-h { font-size: 20px; margin: 8px 0 -6px; font-weight: 700; }
-.pm-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.pm-goal { border-radius: 22px; padding: 16px 20px; color: var(--ink); }
-.pm-goal-top { display: flex; gap: 12px; align-items: baseline; }
-.pm-goal-top b { font-size: 32px; font-weight: 700; }
-.pm-goal-top span { font-weight: 700; }
-.pm-bar { height: 10px; background: rgba(22, 24, 29, .15); border-radius: 99px; margin: 10px 0; overflow: hidden; }
-.pm-bar i { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
-.pm-goal p { margin: 0; font-size: 13px; }
-.pm-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; align-items: start; }
-.pm-col { display: flex; flex-direction: column; gap: 8px; }
-.pm-pill { align-self: flex-start; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--ink); }
-.pm-task { border-radius: 18px; padding: 12px 14px; color: var(--ink); display: flex; flex-direction: column; gap: 4px;
-  background-blend-mode: lighten; filter: saturate(.85); }
-.pm-task b { font-size: 14px; line-height: 1.3; }
-.pm-task q { font-size: 12px; font-style: italic; opacity: .75; }
-.pm-days { display: flex; flex-direction: column; gap: 0; border-left: 3px solid var(--ink); margin-left: 8px; padding-left: 22px; }
-.pm-day { position: relative; padding-bottom: 14px; }
-.pm-dot { position: absolute; left: -31px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--lime); border: 3px solid var(--ink); }
-.pm-day-card { background: #fff; border-radius: 20px; padding: 14px 18px; border: 1px solid rgba(22, 24, 29, .08); }
-.pm-day-card ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.pm-day-card li::before { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--lime); font-size: 12px; font-weight: 700; margin-right: 8px; }
-.pm-next { margin: 10px 0 0; font-weight: 600; }
-@media (max-width: 900px) { .pm-stats { grid-template-columns: repeat(2, 1fr); } .pm-focus h1 { font-size: 22px; } }
+/* Макет «Плана»: цвет = чьё дело. Оранжевый — ждёт её, салатовый — делает Claude, зелёный — готово. Образцы library/refs/ui-studio. */
+.pm { --you: #ff7a1a; --you-bg: #fff1e6; --lime: #c4e86b; --ink: #141414; --ready: #2fb36b; --soft: #f4f9e6;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1100px; color: var(--ink); }
+.pm h2 { margin: 0 0 8px; font-size: 18px; }
+.pm-note { grid-column: 1 / -1; margin: 0; font-size: 13px; opacity: .7; }
+.pm-chip { background: var(--ink); color: var(--lime); border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+.pm-goal { grid-column: 1 / -1; background: var(--ink); color: #fff; border-radius: 26px; padding: 20px 22px; }
+.pm-goal h1 { margin: 10px 0 18px; font-size: 26px; line-height: 1.15; }
+.pm-road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.pm-road::before { content: ""; position: absolute; left: 10%; right: 10%; top: 21px; height: 4px; background: #444; border-radius: 2px; }
+.pm-stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 13px; padding: 0 4px; }
+.pm-stop b { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: #333; color: #aaa; z-index: 1; }
+.pm-stop.s-done b { background: var(--lime); color: var(--ink); }
+.pm-stop.s-now b { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 6px rgba(196, 232, 107, .35); }
+.pm-stop.s-next span { opacity: .6; }
+.pm-stop em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink); background: var(--lime); border-radius: 99px; padding: 1px 8px; }
+.pm-you, .pm-now { align-self: start; }
+.pm-you { background: var(--you-bg); border: 3px solid var(--you); border-radius: 22px; padding: 16px; }
+.pm-you h2 { color: var(--you); }
+.pm-you h2 i { font-style: normal; background: var(--you); color: #fff; border-radius: 99px; padding: 0 9px; margin-left: 4px; }
+.pm-now { background: var(--soft); border-radius: 22px; padding: 16px; }
+.pm-card { background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px; }
+.pm-you .pm-card { border-left: 6px solid var(--you); font-weight: 600; }
+.pm-now .pm-card span { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 8px; margin-right: 8px; background: #e6e6e6; }
+.pm-now .pm-card.on span { background: var(--lime); }
+.pm-day { grid-column: 1 / -1; background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 16px; }
+.pm-day ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; }
+.pm-day details { font-size: 13px; opacity: .8; }
+.pm-h { grid-column: 1 / -1; margin: 8px 0 0; }
+.pm-reels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.pm-reel { background: #fff; border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.pm-reel img, .pm-noimg { width: 100%; aspect-ratio: 9 / 12; object-fit: cover; border-radius: 12px; background: #eee; }
+.pm-reel b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-tag { font-size: 13px; font-weight: 700; border-radius: 10px; padding: 6px 8px; line-height: 1.2; overflow-wrap: anywhere; }
+.pm-tag.t-work { background: var(--lime); color: var(--ink); }
+.pm-tag.t-you { background: var(--you); color: #fff; }
+.pm-tag.t-ready { background: var(--ready); color: #fff; }
+@media (max-width: 700px) { .pm { grid-template-columns: 1fr; } .pm-road { grid-template-columns: 1fr; gap: 8px; } .pm-road::before { display: none; }
+  .pm-stop { flex-direction: row; text-align: left; } }
