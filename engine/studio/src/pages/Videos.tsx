@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { api, img } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
+import { VideoMark } from "../ui/VideoMark";
 
 const day = (t: string | null) => (t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "—");
 
@@ -39,12 +40,13 @@ export default function Videos() {
             <span className="small muted">{p.style}</span>
           </div>
           <table className="grid-table">
-            <thead><tr><th>Ролик</th><th>Версия</th><th>Правок</th><th>Последняя правка</th><th>Изменён</th></tr></thead>
+            <thead><tr><th>Ролик</th><th>Оценка</th><th>Версия</th><th>Правок</th><th>Последняя правка</th><th>Изменён</th></tr></thead>
             <tbody>
               {p.videos.map((v) => (
                 <tr key={v.id}>
                   <td><span className="row">{v.cover && <img className="thumb" src={img(v.cover)} alt="" />}<span><strong>{v.title}</strong>
                     {v.about && <span className="small muted clip about-line">«{v.about}…»</span>}</span></span></td>
+                  <td><VideoMark id={v.id} mark={v.mark} file={v.file} title={v.title} compact /></td>
                   <td className="small">{v.last_version ?? "—"}</td>
                   <td className="small">{v.feedback || ""}</td>
                   <td className="small muted clip-cell">{v.last_feedback ?? ""}</td>

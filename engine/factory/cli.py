@@ -751,5 +751,20 @@ def studio_cmd(port: int) -> None:
         worker.terminate()
 
 
+@video_grp.command("marks", help="Её отметки роликов из Студии (лучший / хороший / нормальный / перемонтировать / не берём), последняя действует")
+@click.option("--json", "as_json", is_flag=True, help="отчёт в JSON")
+def video_marks_cmd(as_json: bool) -> None:
+    names = {"best": "лучший", "good": "хороший", "ok": "нормальный", "redo": "перемонтировать", "drop": "не берём"}
+    last: dict[str, dict[str, Any]] = {}
+    for e in ev_mod.find("decision.recorded"):
+        if e["data"].get("kind") == "mark":
+            last[e["subject"]] = e
+    if as_json:
+        click.echo(json.dumps({k: {"mark": v["data"]["mark"], "time": v["time"]} for k, v in last.items()}, ensure_ascii=False, indent=1))
+        return
+    for subj, e in sorted(last.items(), key=lambda kv: kv[1]["data"]["mark"]):
+        click.echo(f"{names.get(e['data']['mark'], e['data']['mark']):16} {subj}  ({e['time'][5:16]})")
+    click.echo(f"отметок: {len(last)}")
+
 if __name__ == "__main__":
     main()

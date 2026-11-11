@@ -7,6 +7,7 @@ import { StyleName } from "../ui/StyleName";
 import { ReadingLanes, readingSummary } from "../ui/Reading";
 import { FontPicker } from "../ui/FontPicker";
 import { WorkBar } from "../ui/WorkBar";
+import { VideoMark } from "../ui/VideoMark";
 import { Problem, useLoad } from "../ui/useLoad";
 import { CAMERA } from "../ui/format";
 import { DownloadList } from "../ui/Downloads";
@@ -253,6 +254,7 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
       <div className="video-body">
         <div className="card-head"><h3><Link to={`/video/${encodeURIComponent(v.id)}`}>{v.title}</Link></h3>
           <Link className="small-btn" to={`/video/${encodeURIComponent(v.id)}`}>Открыть разбор</Link><span className="small muted">{v.last_version ?? "без версии"}{v.status ? `, ${v.status}` : ""}</span></div>
+        <VideoMark id={v.id} mark={v.mark} file={v.file} title={v.title} />
         {v.about && <p className="small about">«{v.about}…»</p>}
         <WorkBar videoId={v.id} initial={{ work: v.work ?? null, unsent: v.unsent ?? [], claude_alive: v.work?.claude_alive ?? false }}
           bump={bump} onDone={full.reload} />

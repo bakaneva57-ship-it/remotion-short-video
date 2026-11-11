@@ -51,7 +51,8 @@ export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: F
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
-  judges?: Judges | null; questions?: Question[]; font?: string | null; work?: Work | null; unsent?: string[] };
+  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; work?: Work | null; unsent?: string[] };
+export type VideoMarkId = "best" | "good" | "ok" | "redo" | "drop";
 export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
 export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;
   updated: string | null; eta: string | null; overdue: boolean; steps: WorkStep[]; claude_alive: boolean };
@@ -171,6 +172,7 @@ export const api = {
   commentAt: (id: string, text: string, at: number | null, target: Target | null) =>
     post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind: "note", at, target }),
   fonts: () => req<FontPick[]>("/api/fonts"),
+  videoMark: (id: string, mark: VideoMarkId) => post<{ event: string; mark: VideoMarkId }>(`/api/videos/${encodeURIComponent(id)}/mark`, { mark }),
   chooseFont: (id: string, font: string, source: string) => post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
   answer: (id: string, question: string, text: string, pick?: number) =>
     post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }),

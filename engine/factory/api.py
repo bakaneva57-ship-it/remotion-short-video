@@ -107,16 +107,19 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
             subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
                            capture_output=True, timeout=30)
         cover = f"images/covers/{dst.name}" if dst.exists() else None
-    font = next((e["data"] for e in reversed(E.find("decision.recorded", v["id"])) if e["data"].get("kind") == "font"), None)
+    decisions = E.find("decision.recorded", v["id"])
+    font = next((e["data"] for e in reversed(decisions) if e["data"].get("kind") == "font"), None)
+    mark = next((e["data"]["mark"] for e in reversed(decisions) if e["data"].get("kind") == "mark"), None)
+    file = next((f"/files/renders/{f.relative_to(RENDERS)}" for f in reversed(files) if f.is_absolute() and f.is_relative_to(RENDERS) and f.exists()), None)
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
-            "font": font["font"] if font else None, "work": W.status(v["id"]), "unsent": _unsent(v["id"])}
+            "font": font["font"] if font else None, "mark": mark, "file": file, "work": W.status(v["id"]), "unsent": _unsent(v["id"])}
 
 
 def _unsent(video_id: str) -> list[str]:
     """Правки и ответы пользователя после последнего заказа — их заберёт следующее «Отдать в работу»."""
     last = max((e["time"] for e in E.find("work.requested", video_id)), default="")
     return [e["id"] for e in E.find(("feedback.said", "question.answered", "decision.recorded"), video_id)
-            if e["actor"] == "user" and e["time"] > last]
+            if e["actor"] == "user" and e["time"] > last and e["data"].get("kind") != "mark"]  # отметка — не правка
 
 
 def _judges(video_id: str) -> dict[str, Any] | None:
@@ -1479,6 +1482,27 @@ def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
         else "выбор записан; наш шрифт подключит Claude"
     _fresh()
     return {"event": ev["id"], "message": msg}
+
+
+VIDEO_MARKS = {"best": "лучший", "good": "хороший", "ok": "нормальный", "redo": "перемонтировать", "drop": "не берём"}
+
+
+class VideoMarkIn(BaseModel):
+    mark: str
+
+
+@app.post("/api/videos/{video_id:path}/mark")
+def video_mark(video_id: str, body: VideoMarkIn) -> dict[str, Any]:
+    """Её оценка ролика цветом (лучший / хороший / нормальный / перемонтировать / не берём) → decision.recorded (kind mark).
+    Читает Claude: tools/factory video marks. Последняя отметка действует."""
+    _fresh()
+    if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
+        raise HTTPException(404, f"нет ролика {video_id}")
+    if body.mark not in VIDEO_MARKS:
+        raise HTTPException(400, "отметка: " + " / ".join(VIDEO_MARKS))
+    ev = E.emit("decision.recorded", video_id, {"topic": "оценка ролика", "quote": f"отметка: {VIDEO_MARKS[body.mark]}", "kind": "mark",
+                                                "mark": body.mark}, actor="user", source="Студия: отметка ролика")
+    return {"event": ev["id"], "mark": body.mark}
 
 
 @app.on_event("startup")
