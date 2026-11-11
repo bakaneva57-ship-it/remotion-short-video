@@ -111,6 +111,9 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     font = next((e["data"] for e in reversed(decisions) if e["data"].get("kind") == "font"), None)
     mark = next((e["data"]["mark"] for e in reversed(decisions) if e["data"].get("kind") == "mark"), None)
     file = next((f"/files/renders/{f.relative_to(RENDERS)}" for f in reversed(files) if f.is_absolute() and f.is_relative_to(RENDERS) and f.exists()), None)
+    hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
+    # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
+    v = {**v, "hidden": hid if hid is not None else mark == "drop"}
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
             "font": font["font"] if font else None, "mark": mark, "file": file, "work": W.status(v["id"]), "unsent": _unsent(v["id"])}
 
@@ -119,7 +122,7 @@ def _unsent(video_id: str) -> list[str]:
     """Правки и ответы пользователя после последнего заказа — их заберёт следующее «Отдать в работу»."""
     last = max((e["time"] for e in E.find("work.requested", video_id)), default="")
     return [e["id"] for e in E.find(("feedback.said", "question.answered", "decision.recorded"), video_id)
-            if e["actor"] == "user" and e["time"] > last and e["data"].get("kind") != "mark"]  # отметка — не правка
+            if e["actor"] == "user" and e["time"] > last and e["data"].get("kind") not in ("mark", "hidden")]  # отметка и «убрать» — не правки
 
 
 def _judges(video_id: str) -> dict[str, Any] | None:
@@ -160,13 +163,16 @@ def desk() -> dict[str, Any]:
     last: dict[str, dict] = {}
     for j in jobs:  # последнее состояние каждой задачи
         last[j["subject"]] = j
-    failed = [j for j in last.values() if j["type"] == "job.failed"][-5:][::-1]
-    running = [j for j in last.values() if j["type"] == "job.started"]
+    now = datetime.now().astimezone()
+    age_h = lambda j: (now - datetime.fromisoformat(j["time"])).total_seconds() / 3600  # noqa: E731
+    failed = [j for j in last.values() if j["type"] == "job.failed" and age_h(j) < 48][-5:][::-1]
+    running = [j for j in last.values() if j["type"] == "job.started" and age_h(j) < 6]  # старше — оборвалась, не «идёт»
     unanalyzed = _rows("SELECT r.id, r.author, r.platform FROM refs r WHERE r.platform IN ('tiktok','youtube','instagram') "
                        "AND NOT EXISTS (SELECT 1 FROM shots s WHERE s.ref = r.id)")
     st = index.stats()
     return {
-        "videos": [_video_extra(v) for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC LIMIT 8")],
+        "videos": [v for v in (_video_extra(r) for r in _rows(_VIDEOS_SQL + " ORDER BY changed DESC LIMIT 30"))
+                   if not v["hidden"] and v["file"]][:8],
         "pending_rules": index.rules("proposed"),
         "failed": [{"id": j["id"], "step": j["data"].get("step"), "time": j["time"], "error": str(j["data"].get("error", ""))[-300:]}
                    for j in failed],
@@ -1503,6 +1509,22 @@ def video_mark(video_id: str, body: VideoMarkIn) -> dict[str, Any]:
     ev = E.emit("decision.recorded", video_id, {"topic": "оценка ролика", "quote": f"отметка: {VIDEO_MARKS[body.mark]}", "kind": "mark",
                                                 "mark": body.mark}, actor="user", source="Студия: отметка ролика")
     return {"event": ev["id"], "mark": body.mark}
+
+
+class VideoHideIn(BaseModel):
+    hidden: bool
+
+
+@app.post("/api/videos/{video_id:path}/hide")
+def video_hide(video_id: str, body: VideoHideIn) -> dict[str, Any]:
+    """«Убрать» / «Вернуть» ролик в списках Студии (её слова 11.11: «дать кнопку удалить, чтобы я могла их из интерфейса удалять»).
+    В Базе и на диске ничего не удаляется: это отметка decision.recorded (kind hidden), последняя действует."""
+    _fresh()
+    if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
+        raise HTTPException(404, f"нет ролика {video_id}")
+    ev = E.emit("decision.recorded", video_id, {"topic": "ролик в списках Студии", "quote": "убрать из списков" if body.hidden else "вернуть в списки",
+                                                "kind": "hidden", "hidden": body.hidden}, actor="user", source="Студия: убрать ролик")
+    return {"event": ev["id"], "hidden": body.hidden}
 
 
 @app.on_event("startup")

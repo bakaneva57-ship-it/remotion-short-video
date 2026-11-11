@@ -24,6 +24,7 @@ export function VideoMark({ id, mark, file, title, compact = false }: {
           {compact && <span className="sr-only">{label}</span>}
         </button>
       ))}
+      {compact && <span className="small vm-word">{VIDEO_MARKS.find(([m]) => m === cur)?.[1] ?? "без оценки"}</span>}
       {file ? <a className="btn vm-dl" href={file} download title="Скачать">{compact ? "⬇" : "⬇ Скачать"}</a> : <span className="small muted">{compact ? "—" : "файла нет"}</span>}
       {err && <span className="small status-bad">{err}</span>}
     </span>

@@ -538,10 +538,16 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .vmarks { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
 .vm { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--vm); background: transparent; color: var(--ink); cursor: pointer; }
 .vm[aria-pressed="true"] { background: var(--vm); color: #fff; font-weight: 600; }
-.vmarks.compact .vm { padding: 0; width: 20px; height: 20px; display: inline-grid; place-items: center; opacity: 0.5; }
-.vmarks.compact .vm[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.vmarks.compact .vm { padding: 0; width: 18px; height: 18px; display: inline-grid; place-items: center; opacity: 0.45; border: 2px solid transparent; background: var(--vm); }
+.vmarks.compact .vm[aria-pressed="true"] { opacity: 1; border-color: var(--ink); }
+.vmarks.compact .vm-best::after { content: "★"; color: #fff; font-size: 10px; line-height: 1; }
+.vmarks.compact .vm-dot { display: none; }
+.vm-word { min-width: 7.5em; }
+.hidden-videos { margin-top: 8px; }
+.hidden-videos .line { padding: 3px 0; }
 .vm-dot { width: 100%; height: 100%; border-radius: 50%; background: var(--vm); }
-.vm-best { --vm: #7b3fd1; } .vm-good { --vm: var(--ok); } .vm-ok { --vm: #c99a00; } .vm-redo { --vm: #d9731a; } .vm-drop { --vm: #c0392b; }
+/* цвета как у отметок нарезок (её слова 11.11: «в нарезках всё было супер»): зелёный — хорошо, серый — нормально, жёлтый — в переделку, красный — нет */
+.vm-best { --vm: #1f7a3d; } .vm-good { --vm: var(--ok); } .vm-ok { --vm: #9aa3ad; } .vm-redo { --vm: #e0b400; } .vm-drop { --vm: #c0392b; }
 .vm-dl { font-size: 13px; padding: 3px 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .status-bad { color: #c0392b; }

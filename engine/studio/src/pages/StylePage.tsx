@@ -328,7 +328,8 @@ export default function StylePage() {
           items={data.patterns.map((p) => ({ key: p.id, main: p.name, note: `${STATUS[p.status] ?? p.status}${p.role === "core" ? ", основной" : ""}` }))} />}
         {tab === "rules" && <Rules d={data} />}
         {tab === "videos" && (data.videos.length === 0 ? <p className="muted small">В этом стиле роликов ещё не делали.</p> : (
-          <div className="video-grid">{data.videos.map((v) => <VideoCard key={v.id} v={v} />)}</div>
+          <><div className="video-grid">{data.videos.filter((v) => !v.hidden && !!v.file).map((v) => <VideoCard key={v.id} v={v} />)}</div>
+          {data.videos.some((v) => v.hidden || !v.file) && <p className="small muted">Убранные и без файла ({data.videos.filter((v) => v.hidden || !v.file).length}) — на странице «Ролики», свёрнуты внизу проекта.</p>}</>
         ))}
       </div>
       <p className="small muted" style={{ marginTop: 12 }}>
