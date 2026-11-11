@@ -294,7 +294,7 @@ def main() -> None:
                 pairs.append((f, m))
         pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file()]  # вставки из библиотеки (10.11): файл + фраза, к которой он
         for f, m in pairs:
-            pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—\-]", " ", m["phrase"]).split()]
+            pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", m["phrase"]).split()]  # дефис не делит слово — как в ww («кодер-программист», 11.11)
             ww = [re.sub(r"\W", "", t).lower() for t, _, _ in words]
             best, bi = 0.0, 0
             for i in range(max(1, len(ww) - len(pw) + 1)):
