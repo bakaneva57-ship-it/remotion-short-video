@@ -19,6 +19,8 @@ MAX_WORDS = 4
 PAUSE_S = 0.7
 FACE_GAP_S = 5.0
 ACCOUNT = "dadaria"
+# безопасная зона Reels для текста, px кадра 1080×1920 (правило 0110; 11.11: сверху 270 — строже площадок и сетки профиля 3:4)
+SAFE_PX = {"left": 60, "right": 120, "buttons_from": 1150, "top": 270, "bottom": 420}
 
 
 def _overlap(a: list[float], b: list[float]) -> float:
@@ -33,16 +35,21 @@ def _faces_at(faces: list[dict], t0: float, t1: float) -> list[list[float]]:
     return [f["box"] for f in faces if f["from"] < t1 and f["to"] > t0]
 
 
-def _pauses(video: Path, sr: int = 16000) -> list[float]:
-    """Паузы в речи длиннее PAUSE_S (секунда начала каждой)."""
+def _loud(video: Path, sr: int = 16000) -> np.ndarray:
+    """Где звучит речь: окна по 0,05 с, громче (90-й перцентиль − 25 дБ). Пусто — звука нет или ролик короче 1 с."""
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
     pcm = np.frombuffer(r.stdout, dtype=np.float32)
     hop = int(0.05 * sr)
     n = pcm.size // hop
     if n < 20:
-        return []
+        return np.zeros(0, dtype=bool)
     db = 20 * np.log10(np.sqrt((pcm[: n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9)
-    loud = db > np.percentile(db, 90) - 25
+    return db > np.percentile(db, 90) - 25
+
+
+def _pauses(video: Path, loud: np.ndarray | None = None) -> list[float]:
+    """Паузы в речи длиннее PAUSE_S (секунда начала каждой)."""
+    loud = _loud(video) if loud is None else loud
     idx = np.nonzero(loud)[0]
     if idx.size == 0:
         return []
@@ -52,6 +59,73 @@ def _pauses(video: Path, sr: int = 16000) -> list[float]:
         if run == int(PAUSE_S / 0.05):
             out.append(round((i - run + 1) * 0.05, 2))
     return out
+
+
+def uncaptioned_speech(loud: np.ndarray, caps: list[dict], min_s: float = 1.0) -> list[float]:
+    """Речь звучит, а подписи нет дольше min_s (правило 11.11 «субтитры должны быть везде даже если вставки показаны»)."""
+    on = np.zeros(loud.size, dtype=bool)
+    for c in caps:
+        on[int(c["from"] / 0.05): int(c["to"] / 0.05) + 1] = True
+    out, run = [], 0
+    for i, v in enumerate(loud & ~on[: loud.size]):
+        run = run + 1 if v else 0
+        if run == int(min_s / 0.05):
+            out.append(round((i - run + 1) * 0.05, 2))
+    return out
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\wё]", "", w.lower().replace("ё", "е"))
+
+
+def repeated_phrases(lines: list[dict], within_s: float = 3.0) -> list[float]:
+    """Дубль фразы в подписях (правило 0102; 11.11 tf-scripts «"и как будто бы" повторяется дважды»): та же пара слов
+    (слова равны по общему началу до 5 букв — чтение кадров обрезает концы: «буд» = «будто», но «какой» ≠ «какие»)
+    снова в пределах within_s, не одновременно. «читай описание» не считается — оно повторяет речь нарочно."""
+    def same(x: str, y: str) -> bool:
+        n = min(len(x), len(y), 5)
+        return x[:n] == y[:n]
+
+    stream: list[tuple[str, float]] = []
+    for c in sorted(lines, key=lambda c: (c["from"], c["box"][1])):
+        if "описан" in c["s"].lower():
+            continue
+        stream += [(w, c["from"]) for w in map(_norm, c["s"].split()) if len(w) >= 3]
+    pairs = [(a, b, t0) for (a, t0), (b, _) in zip(stream, stream[1:])]
+    out: list[float] = []
+    for i, (a, b, t0) in enumerate(pairs):
+        if any(p[2] + 0.3 < t0 <= p[2] + within_s and same(a, p[0]) and same(b, p[1]) for p in pairs[:i]) \
+                and (not out or t0 - out[-1] > 1.0):
+            out.append(round(t0, 2))
+    return out
+
+
+def edge_seams(video: Path, fps: float = 2.0) -> list[float]:
+    """Полоса у левого/правого края кадра (11.11 tf-scripts 0:16 «неаккуратно наложена, слева видна черная полоса»): вставка
+    встала не на весь кадр, и в 3–90 px от края по всей высоте идёт вертикальный шов. Шов = столбец, где больше половины строк
+    резко меняют яркость (> 25 из 255). Проверено 11.11: шов 15,5–18 с даёт 0,52–0,66, интерфейс Студии во вставке — 0,40."""
+    w, h = 360, 640
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps={fps},scale={w}:{h},format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    frames = np.frombuffer(r.stdout, dtype=np.uint8)
+    if frames.size < w * h:
+        return []
+    frames = frames[: frames.size // (w * h) * w * h].reshape(-1, h, w).astype(np.int16)
+    out: list[float] = []
+    for i, f in enumerate(frames):
+        frac = (np.abs(np.diff(f, axis=1)) > 25).mean(axis=0)
+        if max(frac[:30].max(), frac[-30:].max()) > 0.5:
+            t = round(i / fps, 2)
+            if not out or t - out[-1] > 1.0:
+                out.append(t)
+    return out
+
+
+def caption_band(text: list[dict]) -> list[dict]:
+    """Строки подписи на экране: и крупная, и мелкая строка (мелкую чтение кадров относит к «ui» по высоте), без надписей
+    внутри вставок (их убирает apply_plan) и без мелкого текста интерфейсов. Нужна для покрытия речи и дублей (11.11)."""
+    return [t for t in text if t["kind"] in ("caption", "ui") and t["box"][3] >= 0.015
+            and 0.08 <= t["box"][1] + t["box"][3] / 2 <= 0.9]  # на вставках «Подкастный» поднимает подпись вверх (capYIns)
 
 
 def _panel_width_px(video: Path, t: float, box: list[float]) -> float:
@@ -93,6 +167,20 @@ def _insert_box(i: dict[str, Any]) -> list[float]:
     return [0.04, top, 0.92, h + (0.04 if i["kind"] == "fan" else 0.0)]
 
 
+def normalize_plan(plan: dict[str, Any]) -> dict[str, Any]:
+    """План «Подкастного» (`tools/etot_build.py`: inserts без kind, captions small/big, title) → вид плана Тенфолда, который
+    читают проверки: вставки на весь экран, наши фразы = подписи + заголовок. До 11.11 с таким планом Проверяющий падал (KeyError)."""
+    if all("kind" in i for i in plan.get("inserts", [])) and "captions" not in plan:
+        return plan
+    phrases = [{"from": c["from"], "to": c["to"], "words": [{"text": f"{c.get('small', '')} {c.get('big', '')}".strip()}]}
+               for c in plan.get("captions", [])]
+    title = plan.get("title") or {}
+    if title.get("text"):
+        phrases.append({"from": 0.0, "to": float(title.get("to", 5.0)), "words": [{"text": title["text"]}]})
+    return {**plan, "phrases": plan.get("phrases") or phrases,
+            "inserts": [{**i, "kind": i.get("kind", "full")} for i in plan.get("inserts", [])]}
+
+
 def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     """Отделить наше от содержимого вставок по плану ролика (6.11): подпись — только та, что совпадает со словами фразы плана
     в это время; надписи и лица ВНУТРИ наших вставок (экран ноутбука, лица на фото) — не подписи и не «лицо героя»."""
@@ -114,7 +202,7 @@ def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     full = [i for i in ins if i["kind"] == "full"]
     in_full = lambda t: any(i["from"] < t["to"] and i["to"] > t["from"] for i in full)  # noqa: E731 — кадр вставки, не окно
     text = [t if t["kind"] != "caption" or ours(t) else {**t, "kind": "inset"} for t in rd["text"]
-            if not (in_full(t) and not (t["kind"] == "caption" and ours(t)))]
+            if not (in_full(t) and not (t["kind"] in ("caption", "ui") and ours(t)))]  # 11.11: мелкая строка подписи — «ui»
     return {**rd, "text": text, "faces": [f for f in rd["faces"] if not inside(f)]}
 
 
@@ -181,6 +269,7 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
           rules: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     max_words = rule_max_words(rules) or MAX_WORDS
+    plan = normalize_plan(plan) if plan else plan
     rd = reading.read(video)
     private = privacy(rd, plan) if plan else []  # по сырому чтению: apply_plan убирает текст со вставок во весь экран
     if plan:  # с планом ролика: содержимое наших вставок не считается подписями и лицом героя
@@ -205,8 +294,23 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     add("window_on_face", "Окна/вставки не закрывают лицо", 15, win_face, f"окон на лице: {len(win_face)} из {len(wins)}", len(wins))
     long_caps = [c["from"] for c in caps if len(c["s"].split()) > max_words]
     add("words", f"Не больше {max_words} слов в куске подписи", 8, long_caps, f"длинных подписей: {len(long_caps)}", len(caps))
-    off = [c["from"] for c in caps if c["box"][0] < 0.04 or c["box"][0] + c["box"][2] > 0.96 or c["box"][1] + c["box"][3] > 0.96]
-    add("in_frame", "Подпись целиком в кадре (поля 4 %)", 6, off, f"у края: {len(off)}", len(caps))
+    # 11.11 (вечер): раньше проверялись только поля 4 %, а правило 0110 говорит о зоне Reels; «"где сценарии?" слишком высоко…
+    # учитывай рамки инсты» → зона по строгим числам площадок и сетке профиля 3:4 (research/2026-11-12-ролик-за-30-минут.md §3)
+    l, r_, t_, b_ = SAFE_PX["left"] / 1080, SAFE_PX["right"] / 1080, SAFE_PX["top"] / 1920, SAFE_PX["bottom"] / 1920
+    # справа кнопки Reels (лайк, комментарий…) стоят в нижней части кадра: там отступ SAFE_PX["right"], выше — как слева
+    off = [c["from"] for c in caps if c["box"][0] < l or c["box"][1] < t_ or c["box"][1] + c["box"][3] > 1 - b_
+           or c["box"][0] + c["box"][2] > 1 - (r_ if c["box"][1] + c["box"][3] / 2 > SAFE_PX["buttons_from"] / 1920 else l)]
+    add("in_frame", "Подпись в безопасной зоне Reels (слева {left}, справа {right} ниже {buttons_from} px, сверху {top}, "
+        "снизу {bottom} px)".format(**SAFE_PX), 6, off, f"вне зоны: {len(off)}", len(caps))
+    band = caption_band(rd["text"])
+    loud = _loud(video)
+    bare = uncaptioned_speech(loud, band) if loud.size else []
+    add("caption_coverage", "Подпись есть всё время, пока звучит речь, и на вставках тоже (правило 11.11)", 8, bare,
+        f"речь без подписи: {len(bare)} мест")
+    dup = repeated_phrases(band)
+    add("dup_phrase", "Фраза не повторяется дублем (оставлен последний вариант)", 8, dup, f"повторов: {len(dup)}")
+    seams = edge_seams(video)
+    add("edge_seam", "Вставка ровно на весь кадр: нет полосы у края", 6, seams, f"кадров с полосой: {len(seams)}")
     on_win = [c["from"] for w in wins for c in caps if c["from"] < w["to"] and c["to"] > w["from"] and _overlap(c["box"], w["box"]) > 0.3]
     add("text_on_window", "Подпись не стоит на окне/плашке", 8, on_win, f"подписей на окне: {len(on_win)}", len(caps))
     clash = sorted({round(max(a["from"], b["from"]), 2) for i, a in enumerate(caps) for b in caps[i + 1:]
@@ -238,9 +342,17 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         mdb = plan.get("music_db")
         add("music_quiet", "Музыки нет или она очень тихая, ≤ −28 дБ (правило 7.11)", 4,
             [0.0] if mdb is not None and mdb > -28 else [], f"музыка: {mdb if mdb is not None else 'нет'}")
+        if any(r["check"].get("script") == "no_music" for r in rules or []):  # только где правило «Музыки нет» (разговорные)
+            music = plan.get("music")
+            has_music = mdb is not None or bool(music.get("src") if isinstance(music, dict) else music)
+            add("no_music", "Музыки нет (разговорные, её решение 11.11)", 6, [0.0] if has_music else [],
+                f"музыка: {(music or {}).get('src') if isinstance(music, dict) else (mdb if mdb is not None else 'нет')}")
+        hidden = [i.get("from", 0.0) for i in plan.get("inserts", []) if i.get("no_cap") or i.get("noCap")]
+        add("caption_on_inserts", "Подпись не прячется на вставках (вставку со своим текстом заменить, 11.11)", 6, hidden,
+            f"вставок без подписи: {len(hidden)}")
     small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
     add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
-    pauses = _pauses(video)
+    pauses = _pauses(video, loud)
     add("pauses", f"Нет пауз длиннее {PAUSE_S} с", 8, pauses, f"пауз: {len(pauses)}")
     seen = sorted((f["from"], f["to"]) for f in faces)
     gaps, last = [], 0.0

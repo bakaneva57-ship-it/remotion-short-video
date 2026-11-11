@@ -46,9 +46,12 @@ def load(path: Path) -> tuple[int, int]:
     изменённый текст — новое правило с тем же ключом: в сбор идёт последнее, прежнее остаётся в Базе. Возвращает (добавлено, пропущено)."""
     have = keyed()
     added = skipped = 0
+    last: dict[tuple[str, str], dict[str, Any]] = {}  # 11.11: строка с тем же ключом ниже в файле заменяет верхнюю (поле replaces)
     for r in json.loads(path.read_text(encoding="utf-8"))["rules"]:
+        last[(r["scope"], r["key"])] = r
+    for r in last.values():
         old = have.get((r["scope"], r["key"]))
-        if old and old["text"] == r["text"]:
+        if old and old["text"] == r["text"] and old.get("check") == _check(r["check"], r["text"]):  # 11.11: и проверка тоже
             skipped += 1
             continue
         data = {"text": r["text"], "evidence": [], "scope": r["scope"], "check": _check(r["check"], r["text"]),
