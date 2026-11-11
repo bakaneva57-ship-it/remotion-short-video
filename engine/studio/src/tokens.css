@@ -621,3 +621,22 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .me-opt img { width: 90px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 3px; }
 .me-own { display: flex; gap: var(--s2); }
 .me-own input { flex: 1; min-width: 0; }
+/* Разговорные (11.11 вечер): ролик узнаётся по кадру, вся строка ведёт в ролик, «на правках» вместо оценки */
+.thumb-big { width: 72px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; background: var(--film); flex: none; }
+.vid-row { cursor: pointer; }
+.vid-row:hover { background: var(--glow); }
+.tag-redo { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #f6d9d6; color: #8a2b20; font-size: var(--t-small, 12px); white-space: nowrap; }
+/* Нарезки (11.11 вечер): формат сверху, проекты карточками, открыт один */
+.fmt-tabs { display: flex; gap: var(--s2); margin-bottom: var(--s3); }
+.fmt-tabs button { font-size: var(--t-h2); padding: var(--s2) var(--s4); border-radius: 999px; }
+.fmt-tabs button.on { background: var(--ink); color: var(--paper, #fff); }
+.clip-projs { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
+.clip-proj { display: flex; align-items: center; gap: var(--s2); background: var(--glow); border: 1px solid var(--line); border-radius: 12px; padding: var(--s2); }
+.clip-proj.on { border-color: var(--ink); }
+.clip-proj-head { flex: 1; display: flex; gap: var(--s3); align-items: center; text-align: left; background: none; border: 0; padding: 0; min-width: 0; }
+.clip-proj-head img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: none; }
+.clip-proj-text { display: flex; flex-direction: column; min-width: 0; }
+.clip-proj-text b { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.clip-proj-nums { display: flex; flex-direction: column; font-size: 12px; white-space: nowrap; }
+@media (max-width: 900px) { .clip-projs { grid-template-columns: 1fr; } }
+.vid-row td { vertical-align: middle; }

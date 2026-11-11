@@ -82,9 +82,8 @@ export default function Inbox() {
   return (
     <>
       <header className="page-head">
-        <h1>Входящие</h1>
-        <p>Новый материал для завода: ролики других авторов по ссылке и клипы с телефона. Скачанное ложится в медиатеку
-          по площадке и автору, разбор записывается в Базу.</p>
+        <h1>Загрузить</h1>
+        <p>Перетащите файлы с телефона или вставьте ссылку на чужой ролик — дальше завод сам.</p>
       </header>
 
       <section className="section">
@@ -100,7 +99,7 @@ export default function Inbox() {
       </section>
 
       {!data ? <p className="muted">Загружаю…</p> : (
-        <>
+        <details className="section"><summary className="small muted">Что уже скачано и разобрано</summary>
           <section className="section">
             <h2>Скачано по ссылке</h2>
             {data.fetched.length === 0 ? (
@@ -168,7 +167,7 @@ export default function Inbox() {
               </ul>
             </section>
           )}
-        </>
+        </details>
       )}
     </>
   );

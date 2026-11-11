@@ -56,7 +56,7 @@ export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: F
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
-  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[] };
+  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number };
 export type VideoMarkId = "best" | "good" | "ok" | "redo" | "drop";
 export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
 export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;
@@ -82,7 +82,7 @@ export type Clip = {
 };
 export type MontageParams = { small_size: number; big_scale: number; red_share: number; inserts: Record<string, { from?: number; len?: number; trim_in?: number }> };
 export type Montage = { params: MontageParams; inserts: { file: string; from: number; to: number; len: number; trim_in: number; score: number }[]; status: { state: string; text: string; pct: number } };
-export type ClipSource = { id: string; title: string; channel: string; url: string; duration: number; thumb: string | null; clips: Clip[]; work: Work | null };
+export type ClipSource = { id: string; title: string; channel: string; url: string; duration: number; thumb: string | null; clips: Clip[]; work: Work | null; format?: string };
 export type Download = { url: string; state: string; time: string | null; error?: string | null; ref?: string; shots?: number; keyframe?: string | null };
 export type Desk = {
   videos: VideoRow[]; pending_rules: Rule[]; failed: { id: string; step: string; time: string; error: string }[];

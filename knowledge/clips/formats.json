@@ -1,0 +1,12 @@
+{
+  "_about": "Формат нарезки по источнику (страница «Нарезки»): pastor — кафедра пастора, podcast — подкасты. Новый источник без записи — default.",
+  "names": {
+    "pastor": "Кафедра пастора",
+    "podcast": "Подкасты"
+  },
+  "default": "podcast",
+  "sources": {
+    "DMqLBK4aWMg": "pastor",
+    "P5ZE89AvV8w": "podcast"
+  }
+}

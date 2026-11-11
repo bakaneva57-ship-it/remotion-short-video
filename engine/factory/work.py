@@ -79,8 +79,14 @@ def update(request_id: str, stage: str, eta_min: float | None = None, note: str 
 
 def _follow_up(req: dict[str, Any]) -> None:
     """Правки и ответы, пришедшие, пока заказ был в работе, сами открывают следующий заказ (11.11 п. 39: ничего не теряется)."""
+    from . import notes as N
+    if open_order(req["subject"]):
+        return
+    pend = {n["id"] for n in N.pending()}
+    taken = {i for r in requests() for i in r["event"]["data"].get("items", [])}
     later = [e["id"] for e in E.find(("feedback.said", "question.answered"), req["subject"])
-             if e["actor"] == "user" and e["time"] > req["time"] and e["data"].get("kind") != "like"]
+             if e["actor"] == "user" and e["time"] > req["time"] and e["data"].get("kind") != "like"
+             and (e["id"] in pend if e["type"] == "feedback.said" else e["id"] not in taken)]
     if later:
         E.emit("work.requested", req["subject"], {"kind": "rework", "items": later, "note": "пришло, пока шёл прошлый заказ"},
                actor="claude", source="tools/factory work: следующий заказ")
@@ -151,5 +157,16 @@ def brief(request_id: str) -> dict[str, Any]:
         else:
             out.append({"kind": "правка", "at": d.get("at") or d.get("timecode"), "target": d.get("target"), "text": d["quote"]})
     last = next((v for v in reversed(E.find("video.version_rendered", subj))), None)
+    from . import notes as N  # 11.11 вечер: заказ = ролик; в нём ВСЕ её непогашенные правки, а не только снятые в момент заказа
+    pend = [{"id": n["id"], "time": n["time"][:16], "at": n["data"].get("at") or n["data"].get("timecode"), "text": n["data"].get("quote", "")}
+            for n in N.pending() if N._order_subject(n["subject"]) == subj]
     return {"request": request_id, "subject": subj, "kind": r["event"]["data"]["kind"], "note": r["event"]["data"].get("note", ""),
-            "version": last["data"] if last else None, "items": out}
+            "version": last["data"] if last else None, "items": out, "pending_notes": pend}
+
+
+def open_order(subject: str) -> dict[str, Any] | None:
+    """Незакрытый заказ по ролику (последний), если есть."""
+    for r in reversed(requests()):
+        if r["event"]["subject"] == subject and (not r["updates"] or r["updates"][-1]["data"]["stage"] not in ("done", "failed")):
+            return r["event"]
+    return None

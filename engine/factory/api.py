@@ -115,7 +115,14 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
     v = {**v, "hidden": hid if hid is not None else mark == "drop"}
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
-            "font": font["font"] if font else None, "mark": mark, "file": file, "work": W.status(v["id"]), "unsent": _unsent(v["id"])}
+            "font": font["font"] if font else None, "mark": mark, "file": file, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
+            "open_notes": _open_notes(v["id"])}
+
+
+def _open_notes(video_id: str) -> int:
+    """Сколько её правок по ролику ещё не погашено. Есть такие — ролик «на правках», даже если раньше стояло «нормальный» (11.11 вечер)."""
+    from . import notes as N
+    return sum(1 for n in N.pending() if N._order_subject(n["subject"]) == video_id)
 
 
 def _unsent(video_id: str) -> list[str]:
@@ -793,7 +800,10 @@ def clips() -> dict[str, Any]:
         s = c.pop("source")
         src = by.setdefault(s["id"], {**s, "clips": []})
         src["clips"].append(c)
+    fmt_file = KNOWLEDGE / "clips" / "formats.json"  # 11.11 вечер: нарезки по форматам — «кафедра пастора» и «подкасты»
+    fmts = json.loads(fmt_file.read_text(encoding="utf-8")) if fmt_file.is_file() else {}
     for s in by.values():
+        s["format"] = fmts.get("sources", {}).get(s["id"], fmts.get("default", "podcast"))
         s["clips"].sort(key=lambda c: c["n"])  # № = место по итогу, как в таблице исследования
         for c in s["clips"]:  # готовая нарезка (tools/cut_clips.sh) показывается прямо в Студии
             # её решение 9.11: показываем одну версию, «ЭТОТ»; старые варианты остаются в папке, но не показываются
@@ -1277,9 +1287,8 @@ def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
 def _to_work(video_id: str, kind: str) -> str:
     """11.11 п. 39: каждое нажатие уходит в работу. Нет заказа — новый заказ со всеми новыми правками и ответами;
     ролик в работе — ляжет в следующий, который откроется сам, когда текущий закончат (work.update → done)."""
-    cur = W.status(video_id)
-    if cur and cur["stage"] not in ("done", "failed"):
-        return "уйдёт следующим заказом: ролик сейчас в работе"
+    if W.open_order(video_id):  # заказ уже открыт: он берёт все непогашенные правки ролика (work.brief), второй не плодим
+        return "добавлен к открытому заказу по этому ролику"
     W.request(video_id, kind, _unsent(video_id))
     return "отдан в работу"
 

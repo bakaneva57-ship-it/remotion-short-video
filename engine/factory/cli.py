@@ -380,7 +380,7 @@ def video_grp() -> None:
 @click.option("--notes", default="", help="что осталось / главное из отчёта Критика, одной строкой")
 @click.option("--no-check", is_flag=True, help="не запускать Проверяющего (балл возьмётся последний)")
 @click.option("--plan", "plan_path", type=click.Path(exists=True, dir_okay=False), help="план ролика (JSON) — из него таймлайн в Студии")
-@click.option("--work", "work_id", help="заказ из Студии (work.requested): после черновика он станет «готово»")
+@click.option("--work", "work_id", help="заказ из Студии; без него берётся открытый заказ ролика сам. «Готово» — когда погашены все её правки")
 @click.option("--composition", help="композиция Remotion (Tenfold-Blog) — чтобы выборы пользователя пересобирались скриптом")
 @click.option("--plan-script", help="скрипт плана от engine/remotion (scripts/plans/tenfold_blog.py)")
 @json_opt
@@ -429,9 +429,20 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     ev_mod.emit("analysis.done", video_id, {"kind": "critic", "version": version, "checker": checker, "taste": taste, "total": total,
                                            "verdict": verdict, "rounds": rounds, "notes": notes}, actor="claude", source="tools/factory video draft")
     rep.data.update({"video": video_id, "checker": checker, "taste": taste, "total": total, "verdict": verdict})
-    if work_id:
-        from . import work as W
-        W.update(work_id, "done", note=f"{version}: Проверяющий {checker}, Критик {taste}, итог {total} → {verdict}")
+    # 11.11 вечер (её: «вы не коннектитесь»): черновик всегда идёт через заказ ролика — открытый берётся сам;
+    # заказ закрывается, только когда погашены все её правки (note resolve после проверки кадром), иначе ждёт сверки
+    from . import notes as N, work as W
+    order = work_id or (W.open_order(video_id) or {}).get("id")
+    pend = [n for n in N.pending() if N._order_subject(n["subject"]) == video_id]
+    head = f"{version}: Проверяющий {checker}, итог {total} → {verdict}"
+    if order:
+        if pend:
+            W.update(order, "checker", note=f"{head}; сверить по кадрам правок: {len(pend)}", force=True)
+        else:
+            W.update(order, "done", note=head, force=True)
+    for n in pend:
+        rep.say(f"  правка ждёт сверки кадром → note resolve {n['id']}: {n['data'].get('quote', '')[:90]}")
+    rep.data["pending_notes"] = [n["id"] for n in pend]
     rep.say(f"{video_id} {version}: Проверяющий {checker}, Критик {taste}, итог {total} → {verdict}. В Студии: стиль → «Мои ролики».")
     rep.done(0)
 
@@ -507,6 +518,8 @@ def video_ask_cmd(video_id: str, text: str, at: float | None, options_file: str 
     rep = Report("video ask", as_json)
     if not ev_mod.find("video.created", video_id):
         rep.fail(f"нет ролика {video_id}")
+    if len(text) > 140:  # её правило 11.11 (studio-ui п. 42): коротко, как пятилетнему; план — в паспорт, в вопрос — одно решение
+        rep.fail(f"вопрос длинный ({len(text)} знаков > 140): одно место — один вопрос, без техники; подробности — в паспорт ролика")
     opts = json.loads(open(options_file, encoding="utf-8").read()) if options_file else None
     ev = ev_mod.emit("question.asked", video_id, {"text": text, **({"at": at} if at is not None else {}),
                                                   **({"kind": "insert", "options": opts} if opts else {}),

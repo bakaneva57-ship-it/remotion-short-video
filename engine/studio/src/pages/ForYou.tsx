@@ -31,7 +31,7 @@ export default function ForYou() {
         {said[t.key] ? <p className="small">✓ {said[t.key]}</p> : (
           <>
             <div className="me-choices">
-              {(t.choices ?? []).map((c) => <button key={c} disabled={busy === t.key} onClick={() => answer(t, c)}>{c}</button>)}
+              {["Оставить как есть", ...(t.choices ?? []).filter((c) => c !== "Оставить как есть")].map((c) => <button key={c} disabled={busy === t.key} onClick={() => answer(t, c)}>{c}</button>)}
               {(t.options ?? []).map((o, i) => (
                 <button key={i} className="me-opt" disabled={busy === t.key} onClick={() => answer(t, "", i)}>
                   {o.url && <img src={o.url} alt="" />}{o.label || `вариант ${i + 1}`}

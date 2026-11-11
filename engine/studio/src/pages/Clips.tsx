@@ -297,19 +297,62 @@ function Source({ src, onSaved }: { src: ClipSource; onSaved: () => void }) {
   );
 }
 
+const FORMATS: [string, string][] = [["pastor", "Кафедра пастора"], ["podcast", "Подкасты"]];
+const DONE_KEY = "clips.done";
+const readDone = (): string[] => { try { return JSON.parse(localStorage.getItem(DONE_KEY) ?? "[]"); } catch { return []; } };
+
+// 11.11 вечер (её слова): «если их будет 10, я буду их 10 листать? Нет» — сверху формат, ниже проекты карточками, открыт один;
+// прошедшие проекты — «Завершён» (уходят вниз свёрнутыми, вернуть можно).
 export default function Clips() {
   const { data, error, reload } = useLoad(api.clips);
+  const [fmt, setFmt] = useState(() => { try { return localStorage.getItem("clips.fmt") ?? "pastor"; } catch { return "pastor"; } });
+  const [open, setOpen] = useState<string | null>(null);
+  const [done, setDone] = useState<string[]>(readDone);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
+  const pickFmt = (f: string) => { setFmt(f); setOpen(null); try { localStorage.setItem("clips.fmt", f); } catch { /* не запомнит */ } };
+  const flip = (id: string) => setDone((d) => {
+    const next = d.includes(id) ? d.filter((x) => x !== id) : [...d, id];
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(next)); } catch { /* не запомнит */ }
+    return next;
+  });
+  const mine = data.sources.filter((s) => (s.format ?? "podcast") === fmt);
+  const active = mine.filter((s) => !done.includes(s.id));
+  const past = mine.filter((s) => done.includes(s.id));
+  const card = (s: ClipSource) => {
+    const ok = s.clips.filter((c) => c.verdict === "take").length;
+    const ready = s.clips.filter((c) => c.draft).length;
+    return (
+      <div key={s.id} className={`clip-proj${open === s.id ? " on" : ""}`}>
+        <button className="clip-proj-head" onClick={() => setOpen(open === s.id ? null : s.id)} aria-expanded={open === s.id}>
+          {s.thumb && <img src={img(s.thumb)} alt="" />}
+          <span className="clip-proj-text"><b>{s.title}</b><span className="small muted">{s.channel}</span></span>
+          <span className="clip-proj-nums"><span><b>{s.clips.length}</b> моментов</span><span><b>{ok}</b> берём</span><span><b>{ready}</b> готово</span></span>
+        </button>
+        <button className="small-btn" onClick={() => flip(s.id)}>{done.includes(s.id) ? "Вернуть" : "Завершён"}</button>
+      </div>
+    );
+  };
+  const shown = mine.find((s) => s.id === open);
   return (
     <>
       <header className="page-head">
-        <div className="title-row"><h1>Нарезка</h1><Help k="clips.page" /></div>
-        <p className="wide">Моменты из длинных роликов YouTube, которые стоит вырезать в шортсы. По каждому решите: берём, не берём или позже.</p>
+        <div className="title-row"><h1>Нарезки</h1><Help k="clips.page" /></div>
       </header>
-      {data.sources.length === 0
-        ? <p className="empty-state small muted">Моментов пока нет. Завод предложит их, когда разберёт длинный ролик из вкладки YouTube.</p>
-        : data.sources.map((s) => <Source key={s.id} src={s} onSaved={reload} />)}
+      <div className="fmt-tabs">
+        {FORMATS.map(([k, label]) => (
+          <button key={k} className={fmt === k ? "on" : ""} onClick={() => pickFmt(k)}>
+            {label} <span className="muted">{data.sources.filter((s) => (s.format ?? "podcast") === k && !done.includes(s.id)).length}</span>
+          </button>
+        ))}
+      </div>
+      {active.length === 0 && <p className="empty-state small muted">Здесь пока нет проектов.</p>}
+      <div className="clip-projs">{active.map(card)}</div>
+      {shown && <Source key={shown.id} src={shown} onSaved={reload} />}
+      {past.length > 0 && (
+        <details className="section"><summary className="small muted">Завершённые ({past.length})</summary>
+          <div className="clip-projs">{past.map(card)}</div></details>
+      )}
     </>
   );
 }

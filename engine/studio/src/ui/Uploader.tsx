@@ -73,6 +73,7 @@ export function Uploader() {
         </ul>
       )}
       {msg && <p className="small">{msg}</p>}
+      {batches.length > 0 && <details className="small"><summary className="muted">Что уже загружено ({batches.length})</summary>
       {batches.map((b) => {
         const fresh = b.files.some((f) => f.state === "не начат") && b.files.length > 0;
         return (
@@ -98,6 +99,7 @@ export function Uploader() {
           </div>
         );
       })}
+      </details>}
     </div>
   );
 }

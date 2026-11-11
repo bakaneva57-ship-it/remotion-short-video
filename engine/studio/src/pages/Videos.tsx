@@ -1,6 +1,6 @@
 // Ролики: по проектам, плотной таблицей; проекты без роликов в Базе — одной строкой внизу.
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api, img } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import { VideoMark } from "../ui/VideoMark";
@@ -12,6 +12,7 @@ const readFolded = (): string[] => { try { return JSON.parse(localStorage.getIte
 
 export default function Videos() {
   const { data, error, reload } = useLoad(api.videos);
+  const go = useNavigate();
   const hide = (id: string, hidden: boolean) => api.videoHide(id, hidden).then(reload, () => undefined);
   const [folded, setFolded] = useState<string[]>(readFolded);
   const toggle = (pid: string) => setFolded((f) => {
@@ -24,7 +25,6 @@ export default function Videos() {
   const withVideos = data.filter((p) => p.videos.length > 0);
   // в списке — ролики с файлом, которые она не убрала; остальное свёрнуто внизу проекта (её слова 11.11)
   const shown = (v: (typeof data)[number]["videos"][number]) => !v.hidden && !!v.file;
-  const ready = data.flatMap((p) => p.videos).filter((v) => shown(v) && (v.mark === "best" || v.mark === "good" || v.mark === "ok"));
   const empty = data.filter((p) => p.videos.length === 0);
   return (
     <>
@@ -32,34 +32,22 @@ export default function Videos() {
         <h1>Ролики</h1>
         <p>{withVideos.reduce((n, p) => n + p.videos.filter(shown).length, 0)} роликов в {withVideos.length} проектах. Убранные и ролики без файла свёрнуты внизу каждого проекта.</p>
       </header>
-      {ready.length > 0 && (
-        <section className="card section-tight">
-          <div className="card-head"><h2>Готово к выкладке</h2><span className="small muted">ролики, которым ты поставила «лучший», «хороший» или «нормальный»</span></div>
-          <table className="grid-table"><tbody>
-            {ready.map((v) => (
-              <tr key={v.id}>
-                <td><strong>{v.title}</strong></td><td className="small">{v.last_version ?? ""}</td>
-                <td><a className="btn" href={v.file ?? ""} download>Скачать</a></td>
-              </tr>
-            ))}
-          </tbody></table>
-        </section>
-      )}
       {withVideos.map((p) => (
         <section className="card section-tight" key={p.id}>
           <div className="card-head">
             <h2><Link to={`/studio/project/${encodeURIComponent(p.id)}`}>{p.name}</Link></h2>
-            <span className="row"><span className="small muted">{p.style}{folded.includes(p.id) ? `, роликов ${p.videos.length}` : ""}</span>
+            <span className="row"><span className="small muted">{folded.includes(p.id) ? `роликов ${p.videos.length}` : ""}</span>
               <button onClick={() => toggle(p.id)} aria-expanded={!folded.includes(p.id)}>{folded.includes(p.id) ? "Развернуть" : "Свернуть"}</button></span>
           </div>
           {!folded.includes(p.id) && <table className="grid-table">
             <thead><tr><th>Ролик</th><th>Оценка</th><th>Версия</th><th>Правок</th><th>Последняя правка</th><th>Изменён</th></tr></thead>
             <tbody>
               {p.videos.filter(shown).map((v) => (
-                <tr key={v.id}>
-                  <td><span className="row">{v.cover && <img className="thumb" src={img(v.cover)} alt="" />}<span><strong>{v.title}</strong>
+                <tr key={v.id} className="vid-row" onClick={(e) => { if (!(e.target as HTMLElement).closest("button,a,input")) go(`/video/${encodeURIComponent(v.id)}`); }}>
+                  <td><span className="row">{v.cover && <img className="thumb-big" src={img(v.cover)} alt="" />}<span><strong>{v.title}</strong>
                     {v.about && <span className="small muted clip about-line">«{v.about}…»</span>}</span></span></td>
-                  <td><VideoMark id={v.id} mark={v.mark} file={v.file} title={v.title} compact /></td>
+                  <td>{v.open_notes ? <span className="tag-redo">на правках: {v.open_notes}</span>
+                    : <VideoMark id={v.id} mark={v.mark} file={v.file} title={v.title} compact />}</td>
                   <td className="small">{v.last_version ?? "—"}</td>
                   <td className="small">{v.feedback || ""}</td>
                   <td className="small muted clip-cell">{v.last_feedback ?? ""}</td>
