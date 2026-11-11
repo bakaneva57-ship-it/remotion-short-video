@@ -500,15 +500,18 @@ def video_rebuild_cmd(video_id: str, work_id: str | None, as_json: bool) -> None
 @click.option("--options", "options_file", type=click.Path(exists=True, dir_okay=False),
               help="выбор вставки: JSON-список вариантов [{src (от public/), video?, from?, label, why}] — 2–3 штуки")
 @click.option("--slot", type=int, help="номер вставки в плане, которую заменит выбранный вариант (тогда пересоберёт скрипт)")
+@click.option("--choice", "choices", multiple=True, help="вариант ответа кнопкой в «Мне» (2–4 раза: --choice Убрать --choice Оставить)")
 @json_opt
-def video_ask_cmd(video_id: str, text: str, at: float | None, options_file: str | None, slot: int | None, as_json: bool) -> None:
+def video_ask_cmd(video_id: str, text: str, at: float | None, options_file: str | None, slot: int | None,
+                  choices: tuple[str, ...], as_json: bool) -> None:
     rep = Report("video ask", as_json)
     if not ev_mod.find("video.created", video_id):
         rep.fail(f"нет ролика {video_id}")
     opts = json.loads(open(options_file, encoding="utf-8").read()) if options_file else None
     ev = ev_mod.emit("question.asked", video_id, {"text": text, **({"at": at} if at is not None else {}),
                                                   **({"kind": "insert", "options": opts} if opts else {}),
-                                                  **({"slot": slot} if slot is not None else {})}, actor="claude",
+                                                  **({"slot": slot} if slot is not None else {}),
+                                                  **({"choices": list(choices)} if choices else {})}, actor="claude",
                      source="tools/factory video ask")
     rep.data["event"] = ev["id"]
     rep.say(f"вопрос записан: {text}")

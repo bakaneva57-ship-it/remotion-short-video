@@ -14,7 +14,7 @@ from urllib.parse import quote
 from typing import Any
 
 from . import events as E, work as W
-from .paths import CACHE, RENDERS
+from .paths import CACHE, ENGINE, RENDERS
 
 SEEN = CACHE / "user_seen.json"
 FILES = CACHE / "drafts_seen.json"
@@ -126,6 +126,19 @@ def stuck() -> list[dict[str, Any]]:
     return out
 
 
+def draft_url(vid: str) -> str | None:
+    """Адрес последнего черновика ролика для плеера Студии (/files/renders/…), если файл на месте."""
+    for e in reversed(E.find("video.version_rendered", vid)):
+        f = Path(e["data"].get("path", ""))
+        if f.is_absolute() and f.is_relative_to(RENDERS) and f.exists():
+            return f"/files/renders/{f.relative_to(RENDERS)}"
+    return None
+
+
+def public_url(src: str) -> str | None:
+    return f"/files/public/{src}" if src and (ENGINE / "public" / src).is_file() else None
+
+
 def for_you() -> list[dict[str, Any]]:
     """Шаг 2. Очередь «Тебе»: что ждёт её самой."""
     seen, tasks = _load(SEEN), []
@@ -145,8 +158,11 @@ def for_you() -> list[dict[str, Any]]:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):
             if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff:  # 11.11: «посмотрела» гасит и вопрос
-                tasks.append({"kind": "answer", "key": q["id"], "video": name(subj), "title": str(q["data"].get("text", "")),
-                              "link": f"/video/{quote(subj, safe='')}", "time": q["time"]})
+                d = q["data"]  # 11.11 п. 36: конкретно — ролик, секунда, кадр из черновика, варианты кнопками
+                tasks.append({"kind": "answer", "key": q["id"], "video": name(subj), "title": str(d.get("text", "")),
+                              "link": f"/video/{quote(subj, safe='')}", "time": q["time"], "subject": subj,
+                              "at": d.get("at"), "choices": d.get("choices", []), "file": draft_url(subj),
+                              "options": [{"label": o.get("label", ""), "url": public_url(o.get("src", ""))} for o in d.get("options", [])]})
     for p in _load(FILES).get("unmatched", []):
         tasks.append({"kind": "place", "key": p, "title": f"Куда отнести файл: {Path(p).name}", "link": "/videos", "time": "", "path": p})
     # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)

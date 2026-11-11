@@ -3,7 +3,8 @@
 export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" };
 export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; done: string[]; tomorrow: string }[];
   tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
-export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string };
+export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string;
+  subject?: string; at?: number | null; choices?: string[]; file?: string | null; options?: { label: string; url: string | null }[] };
 export type Frame = { ref: string; n: number; keyframe: string; t_from: number; t_to: number };
 export type Style = {
   id: string; name: string; engine: string; author: string; version: number;
@@ -177,7 +178,7 @@ export const api = {
   timeline: (id: string) => req<Timeline>(`/api/videos/${encodeURIComponent(id)}/timeline`),
   stripUrl: (id: string, version: string | null) => `/api/videos/${encodeURIComponent(id)}/strip?v=${encodeURIComponent(version ?? "")}`,
   commentAt: (id: string, text: string, at: number | null, target: Target | null) =>
-    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind: "note", at, target }),
+    post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind: "note", at, target }),
   fonts: () => req<FontPick[]>("/api/fonts"),
   videoHide: (id: string, hidden: boolean) => post<{ event: string; hidden: boolean }>(`/api/videos/${encodeURIComponent(id)}/hide`, { hidden }),
   videoMark: (id: string, mark: VideoMarkId) => post<{ event: string; mark: VideoMarkId }>(`/api/videos/${encodeURIComponent(id)}/mark`, { mark }),
@@ -187,7 +188,7 @@ export const api = {
   workState: (id: string) => req<WorkState>(`/api/videos/${encodeURIComponent(id)}/work`),
   giveWork: (id: string, note = "") => post<{ event: string; work: Work }>(`/api/videos/${encodeURIComponent(id)}/work`, { note }),
   comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>
-    post<{ event: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
+    post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/comments`, { text, kind, timecode }),
 };
 
 export const img = (path: string) => `/base/${path}`;

@@ -613,3 +613,11 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .plan-day ul { margin: var(--s1) 0; padding-left: 18px; }
 @media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } .me-row { flex-wrap: wrap; } }
 .rv-back { margin-bottom: var(--s2); }
+/* «Мне»: вопрос с кадром и кнопками ответа (11.11 п. 36) */
+.me-ask { align-items: flex-start; }
+.me-frame { width: 150px; aspect-ratio: 9 / 16; background: #000; border-radius: 4px; flex: none; }
+.me-choices { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; }
+.me-opt { display: flex; flex-direction: column; align-items: center; gap: var(--s1); }
+.me-opt img { width: 90px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 3px; }
+.me-own { display: flex; gap: var(--s2); }
+.me-own input { flex: 1; min-width: 0; }

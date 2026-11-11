@@ -12,10 +12,44 @@ export default function ForYou() {
   const vids = useLoad(api.videos);
   const [pick, setPick] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
+  const [own, setOwn] = useState<Record<string, string>>({});
+  const [said, setSaid] = useState<Record<string, string>>({});
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const act = (key: string, f: () => Promise<unknown>) => { setBusy(key); f().then(() => { reload(); window.dispatchEvent(new Event("me-changed")); }).finally(() => setBusy("")); };
-  const row = (t: MeTask) => (
+  const answer = (t: MeTask, text: string, pick?: number) => act(t.key, () =>
+    api.answer(t.subject!, t.key, text, pick).then((r) => setSaid((m) => ({ ...m, [t.key]: r.message ?? "ответ записан" }))));
+  const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  // Вопрос конкретно (п. 36): ролик, кадр на нужной секунде, «▶ кусок», ответ кнопкой или своими словами — и сразу в работу (п. 39)
+  const ask = (t: MeTask) => (
+    <li key={t.key} className="me-row me-ask">
+      {t.file && <video className="me-frame" src={`${t.file}#t=${t.at ?? 0}`} preload="metadata" controls playsInline
+        onPlay={(e) => { const v = e.currentTarget; if (t.at != null && Math.abs(v.currentTime - t.at) > 6) v.currentTime = Math.max(0, t.at - 2); }} />}
+      <div className="me-text">
+        <b>{t.video}</b>{t.at != null && <span className="muted"> · {mmss(t.at)}</span>}
+        <p className="me-q">{t.title}</p>
+        {said[t.key] ? <p className="small">✓ {said[t.key]}</p> : (
+          <>
+            <div className="me-choices">
+              {(t.choices ?? []).map((c) => <button key={c} disabled={busy === t.key} onClick={() => answer(t, c)}>{c}</button>)}
+              {(t.options ?? []).map((o, i) => (
+                <button key={i} className="me-opt" disabled={busy === t.key} onClick={() => answer(t, "", i)}>
+                  {o.url && <img src={o.url} alt="" />}{o.label || `вариант ${i + 1}`}
+                </button>
+              ))}
+            </div>
+            <div className="me-own">
+              <input value={own[t.key] ?? ""} placeholder="Свой ответ" onChange={(e) => setOwn({ ...own, [t.key]: e.target.value })}
+                onKeyDown={(e) => { if (e.key === "Enter" && own[t.key]?.trim()) answer(t, own[t.key]); }} />
+              <button disabled={!own[t.key]?.trim() || busy === t.key} onClick={() => answer(t, own[t.key])}>Ответить</button>
+              <button disabled={busy === t.key} onClick={() => act(t.key, () => api.meSeen(t.key))}>Не сейчас</button>
+            </div>
+          </>
+        )}
+      </div>
+    </li>
+  );
+  const row = (t: MeTask) => t.kind === "answer" && t.subject ? ask(t) : (
     <li key={t.kind + t.key} className="me-row">
       <div className="me-text">
         <b>{t.video ?? t.title}</b>

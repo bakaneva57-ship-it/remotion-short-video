@@ -135,7 +135,7 @@ def _questions(video_id: str) -> list[dict[str, Any]]:
     """Вопросы Claude по ролику и ответы пользователя (question.asked / question.answered)."""
     answers = {e["data"]["question"]: e for e in E.find("question.answered", video_id)}
     return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"], "at": q["data"].get("at"), "to": q["data"].get("to"),
-             "kind": q["data"].get("kind", "text"), "options": [{**o, "url": _public_url(o.get("src", ""))} for o in q["data"].get("options", [])],
+             "kind": q["data"].get("kind", "text"), "choices": q["data"].get("choices", []), "options": [{**o, "url": _public_url(o.get("src", ""))} for o in q["data"].get("options", [])],
              "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None,
              "pick": answers[q["id"]]["data"].get("pick") if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
 
@@ -1221,8 +1221,8 @@ def _passport_note(video_id: str, quote: str, timecode: str) -> None:
 
 @app.post("/api/videos/{video_id:path}/comments")
 def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
-    """Комментарий пользователя к ролику → feedback.said в Базе + строка в паспорте ролика. Ролик не переделывается:
-    комментарий идёт на заметку (журнал ошибок, правила); Claude раскладывает его на «хорошо» и «исправить»."""
+    """Комментарий пользователя к ролику → feedback.said в Базе + строка в паспорте ролика; правка сразу уходит заказом
+    (с 11.11, раньше ждала кнопки «Отдать в работу» и терялась), похвала («like») — только на заметку."""
     _fresh()
     if not _rows("SELECT id FROM videos WHERE id = ?", video_id):
         raise HTTPException(404, f"нет ролика {video_id}")
@@ -1234,8 +1234,9 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
     where = f"{tc} {body.target.get('label', '')}".strip() if body.target else tc
     _passport_note(video_id, data["quote"], where)
+    msg = _to_work(video_id, "rework") if body.kind != "like" else ""  # похвала — на заметку, правка — в работу (11.11 п. 39)
     _fresh()
-    return {"event": ev["id"]}
+    return {"event": ev["id"], **({"message": f"правка {msg}"} if msg else {})}
 
 
 class AnswerIn(BaseModel):
@@ -1268,8 +1269,19 @@ def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
         msg = _auto_rebuild(video_id, {"inserts": {slot: {"media": [media]}}}, ev["id"], f"вставка: {picked}")
         _fresh()
         return {"event": ev["id"], "message": msg}
+    msg = _to_work(video_id, "answer")
     _fresh()
-    return {"event": ev["id"]}
+    return {"event": ev["id"], "message": f"ответ {msg}"}
+
+
+def _to_work(video_id: str, kind: str) -> str:
+    """11.11 п. 39: каждое нажатие уходит в работу. Нет заказа — новый заказ со всеми новыми правками и ответами;
+    ролик в работе — ляжет в следующий, который откроется сам, когда текущий закончат (work.update → done)."""
+    cur = W.status(video_id)
+    if cur and cur["stage"] not in ("done", "failed"):
+        return "уйдёт следующим заказом: ролик сейчас в работе"
+    W.request(video_id, kind, _unsent(video_id))
+    return "отдан в работу"
 
 
 class WorkIn(BaseModel):

@@ -71,7 +71,19 @@ def update(request_id: str, stage: str, eta_min: float | None = None, note: str 
         data["eta"] = (datetime.now().astimezone() + timedelta(minutes=eta_min)).isoformat(timespec="seconds")
     if note:
         data["note"] = note
-    return E.emit("work.updated", req["subject"], data, actor=actor, source="tools/factory work")
+    ev = E.emit("work.updated", req["subject"], data, actor=actor, source="tools/factory work")
+    if stage == "done":
+        _follow_up(req)
+    return ev
+
+
+def _follow_up(req: dict[str, Any]) -> None:
+    """Правки и ответы, пришедшие, пока заказ был в работе, сами открывают следующий заказ (11.11 п. 39: ничего не теряется)."""
+    later = [e["id"] for e in E.find(("feedback.said", "question.answered"), req["subject"])
+             if e["actor"] == "user" and e["time"] > req["time"] and e["data"].get("kind") != "like"]
+    if later:
+        E.emit("work.requested", req["subject"], {"kind": "rework", "items": later, "note": "пришло, пока шёл прошлый заказ"},
+               actor="claude", source="tools/factory work: следующий заказ")
 
 
 def status(subject: str) -> dict[str, Any] | None:
