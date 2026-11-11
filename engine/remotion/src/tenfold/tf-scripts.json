@@ -1721,237 +1721,77 @@
    "y": 0.705
   }
  ],
- "windows": [
-  {
-   "kind": "checklist",
-   "from": 9.79,
-   "to": 16.99,
-   "title": "Во что играем",
-   "items": [
-    [
-     "моушн",
-     12.03
-    ],
-    [
-     "вставки",
-     13.55
-    ],
-    [
-     "перелёты",
-     14.31
-    ],
-    [
-     "улетающие субтитры",
-     15.07
-    ]
-   ]
-  }
- ],
+ "windows": [],
  "inserts": [
   {
-   "kind": "card",
-   "from": 3.1,
-   "to": 6.15,
-   "text": "сценарий: —",
-   "top": 979,
-   "height": 518
-  },
-  {
-   "kind": "card",
-   "from": 6.15,
-   "to": 9.75,
+   "kind": "full",
+   "from": 6.6,
+   "to": 9.794,
    "media": [
     {
-     "src": "assets/library/цензура-блюр/063-заблюренные-превью-гориз.mp4",
+     "src": "tf-scripts/ins/capcut.mp4",
      "video": true,
-     "from": 1.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 50%"
+     "from": 0.0
     }
    ],
    "top": 1025,
    "height": 472
   },
   {
-   "kind": "card",
-   "from": 17.0,
-   "to": 20.6,
+   "kind": "full",
+   "from": 11.4,
+   "to": 14.314,
    "media": [
     {
-     "src": "assets/library/жизнь-быт-путешествия/135-девушка-на-кровати-смотрит-в-сторону.mp4",
+     "src": "tf-scripts/ins/hormozi.mp4",
      "video": true,
-     "from": 0.5,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 35%"
+     "from": 0.0
     }
    ],
    "top": 997,
    "height": 500
   },
   {
-   "kind": "card",
-   "from": 20.6,
-   "to": 24.458,
+   "kind": "full",
+   "from": 27.8,
+   "to": 31.098,
    "media": [
     {
-     "src": "assets/library/жизнь-быт-путешествия/102-девушка-в-телефоне.mp4",
+     "src": "tf-scripts/ins/carter.mp4",
      "video": true,
-     "from": 0.3,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
+     "from": 0.0
     }
    ],
-   "top": 1035,
-   "height": 462
+   "top": 1045,
+   "height": 452
   },
   {
-   "kind": "card",
-   "from": 27.3,
-   "to": 30.3,
+   "kind": "full",
+   "from": 36.7,
+   "to": 39.08,
    "media": [
     {
-     "src": "assets/library/жизнь-быт-путешествия/116-съёмка-неон-свет-закулисье.mp4",
-     "video": true,
-     "from": 4.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 45%"
+     "src": "tf-scripts/ins/studio-v.png",
+     "video": false,
+     "from": 0.0
     }
    ],
-   "top": 1007,
-   "height": 490
+   "top": 1025,
+   "height": 472
   },
   {
-   "kind": "chart",
-   "from": 30.3,
-   "to": 33.1,
-   "points": [
-    [
-     "бюджет",
-     100
-    ],
-    [
-     "сборы",
-     12
-    ]
-   ],
-   "caption": "красиво ≠ окупилось",
-   "top": 1045
-  },
-  {
-   "kind": "card",
-   "from": 33.1,
-   "to": 36.298,
-   "text": "дешевле ↓",
-   "top": 1026,
-   "height": 471
-  },
-  {
-   "kind": "card",
-   "from": 36.9,
-   "to": 40.064,
+   "kind": "full",
+   "from": 45.864,
+   "to": 49.026,
    "media": [
     {
-     "src": "assets/library/мультики-3д/016-стройка-мультяшная.mp4",
+     "src": "tf-scripts/ins/lifehack.mp4",
      "video": true,
-     "from": 1.0,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 55%"
+     "from": 0.0
     }
    ],
-   "top": 1082,
-   "height": 415
-  },
-  {
-   "kind": "card",
-   "from": 40.064,
-   "to": 43.306,
-   "text": "о чём?",
-   "top": 1082,
-   "height": 415
-  },
-  {
-   "kind": "beforeafter",
-   "from": 46.424,
-   "to": 52.584,
-   "media": [
-    {
-     "src": "assets/library/мультики-3д/015-лоуполи-авария-полёт.mp4",
-     "video": true,
-     "from": 3.0,
-     "label": "технология"
-    },
-    {
-     "src": "assets/library/жизнь-работа-за-ноутом/131-девушка-с-ноутом-на-кровати.mp4",
-     "video": true,
-     "from": 8.0,
-     "label": "суть"
-    }
-   ],
-   "top": 1034,
-   "height": 463
-  },
-  {
-   "kind": "card",
-   "from": 52.584,
-   "to": 55.764,
-   "media": [
-    {
-     "src": "assets/library/экран-приложения-сериалы/096-игра-доставщик-реклама.mp4",
-     "video": true,
-     "from": 6.2,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 42%"
-    }
-   ],
-   "top": 1026,
-   "height": 471
-  },
-  {
-   "kind": "card",
-   "from": 55.764,
-   "to": 60.064,
-   "media": [
-    {
-     "src": "assets/library/жизнь-быт-путешествия/112-девушка-пьёт-воду-селфи.mp4",
-     "video": true,
-     "from": 0.2,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 40%"
-    }
-   ],
-   "top": 1035,
-   "height": 462
-  },
-  {
-   "kind": "comment",
-   "from": 60.064,
-   "to": 64.692,
-   "text": "смотрю всё, что ты выкладываешь ❤",
-   "top": 1367
-  },
-  {
-   "kind": "card",
-   "from": 64.692,
-   "to": 67.574,
-   "media": [
-    {
-     "src": "assets/library/жизнь-быт-путешествия/039-девушка-в-кафе-говорит.mp4",
-     "video": true,
-     "from": 0.5,
-     "label": "",
-     "fit": "cover",
-     "pos": "50% 30%"
-    }
-   ],
-   "top": 1054,
-   "height": 443
+   "top": 1016,
+   "height": 481
   }
  ],
  "nick": [],
@@ -1966,18 +1806,6 @@
   "71,7 с: клип кончается на «читайте описание» (видео 71,67 с, слово до 71,87) — последний слог может срезаться",
   "33 с: «дешевле ↓» — окно кодом (экран CapCut 044 с человеком в превью убран)"
  ],
- "hook": {
-  "text": "",
-  "from": 0.0,
-  "to": 3.1,
-  "cards": [
-   "blog-15k/me-2.jpg"
-  ]
- },
- "music": {
-  "src": "assets/music/mixkit-613.mp3",
-  "volume": 0.13
- },
  "zone": "top",
  "low": true
 }
