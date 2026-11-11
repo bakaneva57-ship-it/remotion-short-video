@@ -161,6 +161,8 @@ def layout_filter(layout, sx, split_x):
         return f"[0:v]split[a][b];[a]crop=810:720:{a}:0,scale=1080:960:flags=lanczos[t];[b]crop=810:720:{b}:0,scale=1080:960:flags=lanczos[u];[t][u]vstack"
     if layout == "wide":
         return "[0:v]null"
+    if layout == "vertical":  # своё видео с телефона 9:16 как есть, без обработки цвета (стиль «Подкастный», 11.11)
+        return "[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=30"
     if layout == "full":
         return "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2"
     return "[0:v]split[a][b];[a]crop=665:377:590:53,scale=1080:608:flags=lanczos[top];[b]crop=590:720:0:0,scale=1080:1312:flags=lanczos[bot];[top][bot]vstack"
@@ -194,7 +196,8 @@ def main() -> None:
         par0 = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
         base = OUT / f"нарезка-{tag}{nn}-вариант-Б-без-пауз.mp4"
         if not base.is_file():
-            video = next((HOME / "library/refs/youtube").glob(f"*/*{a.src.lower()}*/video.mp4"))
+            # свой исходник (montage.json "source", путь от дома) или скачанный с YouTube
+            video = HOME / par0["source"] if par0.get("source") else next((HOME / "library/refs/youtube").glob(f"*/*{a.src.lower()}*/video.mp4"))
             raw = OUT / f"нарезка-{tag}{nn}-вариант-Б-слайд-сверху.mp4"
             run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.t_from), "-t", str(a.t_to - a.t_from), "-i", str(video), "-filter_complex",
                  layout_filter("wide" if par0.get("layout") == "mix" else par0.get("layout"), par0.get("speaker_x", 880), par0.get("split_x", [293, 880])),
