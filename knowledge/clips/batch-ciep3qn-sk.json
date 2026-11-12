@@ -1,32 +1,79 @@
 [
  {
   "n": 1,
-  "t_from": 3297.6,
-  "t_to": 3370.8,
-  "music": "calm/mixkit-127"
+  "t_from": 891.75,
+  "t_to": 959.5,
+  "music": "sad/mixkit-580",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
  },
  {
   "n": 2,
-  "t_from": 3857.0,
-  "t_to": 3913.4,
-  "music": "uplift/mixkit-31"
+  "t_from": 1917.55,
+  "t_to": 1980.75,
+  "music": "sad/mixkit-688",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
  },
  {
   "n": 3,
-  "t_from": 901.4,
-  "t_to": 959.3,
-  "music": "sad/mixkit-580"
+  "t_from": 4150.95,
+  "t_to": 4201.0,
+  "music": "solemn/mixkit-614",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
  },
  {
   "n": 4,
-  "t_from": 324.8,
-  "t_to": 380.5,
-  "music": "calm/mixkit-148"
+  "t_from": 3593.35,
+  "t_to": 3646.0,
+  "music": "warm/mixkit-801",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
  },
  {
   "n": 5,
-  "t_from": 3593.2,
-  "t_to": 3650.5,
-  "music": "uplift/mixkit-682"
+  "t_from": 375.95,
+  "t_to": 432.3,
+  "music": "uplift/mixkit-32",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 6,
+  "t_from": 4645.55,
+  "t_to": 4687.8,
+  "music": "bold/mixkit-262",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 7,
+  "t_from": 3298.75,
+  "t_to": 3349.9,
+  "music": "warm/mixkit-839",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
  }
 ]

@@ -39,7 +39,7 @@ def prepare(b: dict) -> None:
         if f.is_file():
             shutil.copy(f, d / f.name)
             extra.append({"file": f.name, "phrase": e["phrase"]})
-    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, "cap_back": "blur", "title": ti, "outro": "Полное интервью уже на канале", **({"outro_cover": f"etot/cover-{src.lower()}.png"} if (HOME / f"engine/remotion/public/etot/cover-{src.lower()}.png").is_file() and n not in COVERLESS else {}), "ins_extra": extra, "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
+    (d / "montage.json").write_text(json.dumps({"layout": "mix", "capY": 0.50, **b.get("montage", {}), "cap_back": "blur", "title": ti, "outro": "Полное интервью уже на канале", **({"outro_cover": f"etot/cover-{src.lower()}.png"} if (HOME / f"engine/remotion/public/etot/cover-{src.lower()}.png").is_file() and n not in COVERLESS else {}), "ins_extra": extra, "music": {"src": f"assets/music/{track}.mp3", "volume": 0.03}}, ensure_ascii=False), encoding="utf-8")
 
 
 def build(b: dict) -> str:

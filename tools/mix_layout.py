@@ -75,15 +75,19 @@ def plan(who: np.ndarray, dur: float, fps: int = 10, solo: tuple = (5.0, 8.0), s
 
 
 def build(wide: str, out: str, segs: list[dict]) -> None:
-    cl = lambda v, lo, hi: int(max(lo, min(hi, v)))
+    # координаты заданы для кадра 1280×720; для 1080p (HQ, 13.11) всё умножаем на k = ширина/1280
+    wpx = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", wide], capture_output=True, text=True, check=True).stdout.strip())
+    k = wpx / 1280
+    cl = lambda v, lo, hi: int(round(max(lo, min(hi, v)) * k))
+    CW, CH, CW2 = round(405 * k), round(720 * k), round(810 * k)
     parts, ins = [], []
     for i, s in enumerate(segs):
         tr = f"trim={s['from']}:{s['to']},setpts=PTS-STARTPTS"
         if s["layout"] == "solo":
-            parts.append(f"[v{i}]{tr},crop=405:720:{cl(s['x'] - 202, 0, 875)}:0,scale=1080:1920:flags=lanczos,setsar=1[s{i}]")
+            parts.append(f"[v{i}]{tr},crop={CW}:{CH}:{cl(s['x'] - 202, 0, 875)}:0,scale=1080:1920:flags=lanczos,setsar=1[s{i}]")
         else:
             a, b = (cl(x - 405, 0, 470) for x in SPLIT)
-            parts.append(f"[v{i}]{tr},split[a{i}][b{i}];[a{i}]crop=810:720:{a}:0,scale=1080:960:flags=lanczos[t{i}];[b{i}]crop=810:720:{b}:0,scale=1080:960:flags=lanczos[u{i}];[t{i}][u{i}]vstack,setsar=1[s{i}]")
+            parts.append(f"[v{i}]{tr},split[a{i}][b{i}];[a{i}]crop={CW2}:{CH}:{a}:0,scale=1080:960:flags=lanczos[t{i}];[b{i}]crop={CW2}:{CH}:{b}:0,scale=1080:960:flags=lanczos[u{i}];[t{i}][u{i}]vstack,setsar=1[s{i}]")
         ins.append(f"[v{i}]")
     graph = f"[0:v]split={len(segs)}{''.join(ins)};" + ";".join(parts) + ";" + "".join(f"[s{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[v]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wide, "-filter_complex", graph, "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)

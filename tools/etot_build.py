@@ -30,6 +30,15 @@ STOP = {"когда", "что", "чтобы", "если", "где", "кто", "�
         "ну", "вот", "да", "нет", "то", "это", "или", "и", "так", "тогда", "хотя", "пока", "ведь", "же"}
 
 
+SACRED = {"бог", "бога", "богу", "богом", "боге", "боже", "господь", "господа", "господу", "господом", "господи", "христос", "христа", "христу", "христом", "иисус", "иисуса", "иисусу", "иисусом"}
+
+
+def sacred(t: str) -> str:
+    """Бог/Господь/Христос с заглавной (правило пастора, 13.11): GigaAM пишет их строчными."""
+    m = re.match(r"^([«\"(]*)([^\W\d_]+)(.*)$", t)
+    return m[1] + m[2].capitalize() + m[3] if m and m[2].lower() in SACRED and m[2][0].islower() else t
+
+
 def norm(t: str) -> str:
     return re.sub(r"[^\w\-]", "", t.lower()).replace("ё", "е") if t else ""
 
@@ -207,17 +216,18 @@ def main() -> None:
         st("run", "база и слова", 5)
         OUT.mkdir(parents=True, exist_ok=True)
         nn = f"{a.n:02d}"
-        tag = "" if a.src.lower() == "dmqlbk4awmg" else a.src.lower() + "-"  # у пастора имена без источника (так было), у остальных с ним, чтобы № не путались
+        HQ = bool(os.environ.get("ETOT_HQ"))  # 13.11: источник video-hq.mp4 (1080p), имена с «HQ»
+        tag = "" if a.src.lower() == "dmqlbk4awmg" else a.src.lower() + "-" + ("HQ-" if HQ else "")  # у пастора имена без источника (так было), у остальных с ним, чтобы № не путались
         mf = d / "montage.json"
         par0 = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
         base = OUT / f"нарезка-{tag}{nn}-вариант-Б-без-пауз.mp4"
         if not base.is_file():
             # свой исходник (montage.json "source", путь от дома) или скачанный с YouTube
-            video = HOME / par0["source"] if par0.get("source") else next((HOME / "library/refs/youtube").glob(f"*/*{a.src.lower()}*/video.mp4"))
+            video = HOME / par0["source"] if par0.get("source") else next((HOME / "library/refs/youtube").glob(f"*/*{a.src.lower()}*/{'video-hq.mp4' if HQ else 'video.mp4'}"))
             raw = OUT / f"нарезка-{tag}{nn}-вариант-Б-слайд-сверху.mp4"
             run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.t_from), "-t", str(a.t_to - a.t_from), "-i", str(video), "-filter_complex",
                  layout_filter("wide" if par0.get("layout") == "mix" else par0.get("layout"), par0.get("speaker_x", 880), par0.get("split_x", [293, 880])),
-                 "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(raw)])
+                 "-c:v", "libx264", "-crf", "16" if HQ else "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(raw)])
             if par0.get("layout") == "mix":  # широкий кадр без пауз → микс планов (tools/mix_layout.py)
                 wide = OUT / f"нарезка-{tag}{nn}-широкий-без-пауз.mp4"
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(wide)])
@@ -235,7 +245,7 @@ def main() -> None:
         edited = json.loads(edited_f.read_text(encoding="utf-8")) if edited_f.is_file() else None
         for i, x in enumerate(json.loads(words_f.read_text(encoding="utf-8"))):
             t = x["text"].strip()
-            t = edited[i] if edited and i < len(edited) else FIX.get(t, t)
+            t = edited[i] if edited and i < len(edited) else sacred(FIX.get(t, t))
             words.append((t, x["startMs"] / 1000, x["endMs"] / 1000))
         # перечисления: пункт → номер; на границах пунктов фразы рвутся принудительно
         lists_w = [] if par.get("no_lists") else detect_lists(words)
