@@ -192,6 +192,12 @@ def main() -> None:
     d = HOME / "projects/dadaria-reels/media/clip-inserts" / a.src / f"{a.n:02d}"
     d.mkdir(parents=True, exist_ok=True)
     status = d / "status.json"
+    # ловушка 13.11: два рендера одного ролика (чат + «Пересобрать» в Студии) делят порт и файл → падает один
+    me = f"etot_build.py {a.src} {a.n} "
+    others = [ln for ln in subprocess.run(["pgrep", "-fl", "etot_build.py"], capture_output=True, text=True).stdout.splitlines()
+              if me in ln and not ln.startswith(f"{os.getpid()} ")]
+    if others and not a.plan_only:
+        sys.exit(f"уже идёт сборка {a.src} {a.n} — дождитесь её")
 
     def st(state: str, text: str, pct: int = 0) -> None:
         status.write_text(json.dumps({"state": state, "text": text, "pct": pct}, ensure_ascii=False), encoding="utf-8")

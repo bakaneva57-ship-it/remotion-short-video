@@ -1,7 +1,7 @@
 // Этаж 3 — стиль: шапка (+ «Добавить рефы по ссылкам») и вкладки Обзор, Рефы, Паттерны, Правила, Мои ролики.
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, img, type Judges, type Question, SpendNeeded, type Comment, type StyleFull } from "../api";
+import { api, img, type Judges, type Question, SpendNeeded, type Comment, type StyleFull , type Creative } from "../api";
 import { Crumbs, Help, Pencil, Strip } from "../ui/marks";
 import { StyleName } from "../ui/StyleName";
 import { ReadingLanes, readingSummary } from "../ui/Reading";
@@ -137,8 +137,27 @@ function Refs({ d }: { d: StyleFull }) {
           </div>
           <Strip frames={r.frames} count={40} emptyText="ещё не разобран" />
           {r.reading ? <ReadingLanes r={r.reading} /> : <p className="small muted">Лента читалки ещё не готова: реф в очереди на чтение.</p>}
+          {r.creative && <CreativeNote c={r.creative} />}
         </section>
       ))}
+    </div>
+  );
+}
+
+// Креативный помощник (13.11, её просьба): не монтаж, а хук, сценарий, визуал, почему зашло, что взять — розовым блоком
+function CreativeNote({ c }: { c: Creative }) {
+  const list = (xs: string[] | string) => (Array.isArray(xs) ? <ul>{xs.map((x) => <li key={x}>{x}</li>)}</ul> : <p>{xs}</p>);
+  return (
+    <div className="creative-note">
+      <h4>Креативный помощник</h4>
+      {c.summary && <p className="creative-sum">{c.summary}</p>}
+      <dl>
+        <dt>Хук</dt><dd>{c.hook}</dd>
+        <dt>Сценарий</dt><dd>{c.script}</dd>
+        <dt>Визуал</dt><dd>{list(c.visual)}</dd>
+        <dt>Почему зашло</dt><dd>{list(c.why)}</dd>
+        <dt>Что взять нам</dt><dd className="creative-take">{list(c.take)}</dd>
+      </dl>
     </div>
   );
 }

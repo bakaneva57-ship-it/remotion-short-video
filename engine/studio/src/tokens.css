@@ -668,3 +668,13 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .me-qgroup { border: 1px solid var(--line, #ccd); border-radius: 6px; padding: var(--s2, 8px) var(--s3, 12px); margin-bottom: var(--s2, 8px); }
 .me-qgroup h3 { font-size: 15px; margin: 0 0 4px; }
 .me-qgroup .me-row { border: 0; padding-left: 0; }
+
+/* Креативный помощник — розовый блок (13.11) */
+.creative-note { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #fde7f1; border: 1px solid #f4a6c8; color: #3a1028; }
+.creative-note h4 { margin: 0 0 4px; color: #c2185b; font-size: 14px; }
+.creative-note .creative-sum { font-weight: 600; margin: 0 0 6px; }
+.creative-note dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 10px; margin: 0; font-size: 13px; }
+.creative-note dt { color: #c2185b; font-weight: 600; }
+.creative-note dd { margin: 0; } .creative-note ul { margin: 0; padding-left: 16px; }
+.creative-note .creative-take { background: #fff5fa; border-radius: 4px; padding: 2px 6px; }
+@media (max-width: 640px) { .creative-note dl { grid-template-columns: 1fr; } }

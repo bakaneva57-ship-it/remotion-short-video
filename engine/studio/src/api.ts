@@ -23,7 +23,8 @@ export type ReadingNumbers = { captions_per_10s: number | null; caption_words_av
   caption_zone: string | null; typing_share: number | null; face_share: number | null; cuts_on_beat_share: number | null };
 export type Reading = { duration: number; numbers: ReadingNumbers; beats: number[]; cuts: number[];
   faces: { from: number; to: number }[]; captions: { from: number; to: number; s: string; typing: boolean }[] };
-export type Ref = { id: string; url: string | null; platform: string; author: string; path: string; frames: Frame[]; reading?: Reading | null };
+export type Ref = { id: string; url: string | null; platform: string; author: string; path: string; frames: Frame[]; reading?: Reading | null; creative?: Creative | null };
+export type Creative = { summary?: string; hook: string; script: string; visual: string[]; why: string[]; take: string[] };
 export type Pattern = { id: string; name: string; description: string; status: string; role: string };
 export type StyleFull = {
   style: Style; engine: { id: string; name: string } | null; recipe: { label: string; text: string }[];

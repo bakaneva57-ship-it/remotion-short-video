@@ -422,6 +422,8 @@ def style(style_id: str) -> dict[str, Any]:
     for r in refs:
         r["frames"] = _keyframes([r["id"]], 40)
         r["reading"] = _reading(r["id"])
+        # креативный помощник (13.11): хук, сценарий, визуал, почему зашло, что взять — последний разбор
+        r["creative"] = next((e["data"] for e in reversed(E.find("analysis.done", r["id"])) if e["data"].get("kind") == "creative"), None)
     moods = [e["data"] for r in refs for e in E.find("analysis.done", r["id"]) if e["data"].get("kind") == "moodboard"]
     motion = _rows("SELECT json_extract(motion, '$.class') AS c, count(*) AS n FROM shots WHERE ref IN (%s) AND motion IS NOT NULL "
                    "GROUP BY c ORDER BY n DESC" % ",".join("?" * len(refs)), *[r["id"] for r in refs]) if refs else []  # noqa: S608

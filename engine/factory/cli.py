@@ -11,6 +11,7 @@ import time
 from typing import Any
 
 import click
+from pathlib import Path
 
 from . import events as ev_mod
 
@@ -289,6 +290,27 @@ def analyze_read_cmd(ref: str, force: bool, as_json: bool) -> None:
         rep.fail(f"чтение не удалось: {e}")
     rep.data.update(res)
     rep.say(f"{ref}: {res.get('skipped') or res['numbers']}")
+    rep.done(0)
+
+
+@analyze.command("creative", help="Креативный помощник: записать его разбор рефа (хук, сценарий, визуал, почему зашло, что взять) из JSON → База")
+@click.argument("ref")
+@click.argument("src", type=click.Path(exists=True, dir_okay=False))
+@json_opt
+def analyze_creative_cmd(ref: str, src: str, as_json: bool) -> None:
+    """Разбор пишет агент .claude/agents/creative.md (Sonnet); команда только проверяет поля и пишет событие analysis.done kind creative."""
+    import json as _j
+    from . import events as E
+    rep = Report("analyze creative", as_json)
+    d = _j.loads(Path(src).read_text(encoding="utf-8"))
+    need = ["hook", "script", "visual", "why", "take"]
+    miss = [k for k in need if not d.get(k)]
+    if miss:
+        rep.fail(f"нет полей: {', '.join(miss)}")
+    ev = E.emit("analysis.done", ref, {"kind": "creative", **{k: d[k] for k in [*need, "summary"] if k in d}},
+                actor="claude", source="креативный помощник (агент creative, 13.11)")
+    rep.data["event"] = ev["id"]
+    rep.say(f"{ref}: креативный разбор записан ({ev['id']})")
     rep.done(0)
 
 
