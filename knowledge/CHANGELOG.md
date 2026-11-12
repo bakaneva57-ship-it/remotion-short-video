@@ -1524,3 +1524,9 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 - critic.privacy: вставки с флагом own (её съёмки и наши экраны, ins_extra "own": true → etot_build → plan) не проверяются на чужие ники; ник со смешанным регистром внутри = мусор чтения.
 - critic.repeated_phrases: та же подпись, прочитанная снова после пропуска ≤ 1 с, — не дубль.
 - tf-tokens-hacks: ручная вырезка 25,73–25,87 и 45,80–46,10 в основе (копия ч6 рядом), сдвиг words.json.
+
+## 2026-11-12 (вечер) — движок под стиль ЮДЖИСИ
+- EtotClip: capMode "word" (одно слово, белый Inter 700, жёсткая смена, в концовке скрыто), stickers (картинка/видео в долях кадра, высота ≤ 250 px, без рамки, жёсткое появление, label антиквой), Title style "serif" (Playfair Display, *слово* курсивом, подстрока Inter, виньетка).
+- etot_build: montage.json cap_mode, stickers [{file, phrase|from, len, x, y, w, label}], title_style, title_sub, title_to.
+- snap_inserts: вставка не короче 3 с (её правило 3–5 с); стиль style:yujisi в Базе; разбор knowledge/styles/yujisi.md (агент Sonnet).
+- Её правило «ключевое слово каждые ≤ 2 предложения — вставка (сток/галерея/наши экраны)» → rules/README.md, карточка t-keyword-insert-rule.

@@ -17,7 +17,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -321,9 +321,37 @@ def main() -> None:
         # её правка 12.11: «если у нас идет перечисление типа 1-2-3 то мы можем визуально цифру добавить» — номер пункта на слове-счётчике
         NUMW = {"во-первых": 1, "первое": 1, "во-вторых": 2, "второе": 2, "в-третьих": 3, "третье": 3, "в-четвёртых": 4, "четвёртое": 4}
         nums = [{"n": NUMW[k], "from": round(s0, 2), "to": round(min(dur, s0 + 2.4), 2)} for t, s0, _ in words if (k := re.sub(r"[^\w-]", "", t.lower())) in NUMW]
+        # стиль ЮДЖИСИ (knowledge/styles/yujisi.md, architecture/yujisi-engine-v0.1.md): подпись по одному слову, наклейки по смыслу
+        def at_phrase(ph: str) -> float:
+            pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", ph).split()]
+            ww = [re.sub(r"\W", "", t).lower() for t, _, _ in words]
+            best, bi = 0.0, 0
+            for i in range(max(1, len(ww) - len(pw) + 1)):
+                r = difflib.SequenceMatcher(None, pw, ww[i:i + len(pw)]).ratio()
+                if r > best:
+                    best, bi = r, i
+            return round(words[bi][1], 2)
+        word_caps = []
+        if par.get("cap_mode") == "word":
+            for i, (t, s0, e0) in enumerate(words):
+                w = re.sub(r"[^\w%-]", "", t).lower().strip("-")
+                if not w:
+                    continue
+                nxt = words[i + 1][1] if i + 1 < len(words) else e0
+                word_caps.append({"w": w, "from": round(s0, 2), "to": round(nxt if nxt - e0 < 0.3 else e0 + 0.1, 2)})
+        stickers = []
+        for k in par.get("stickers", []):
+            f = d / k["file"]
+            if not f.is_file():
+                continue
+            s0 = k.get("from", at_phrase(k["phrase"]) if k.get("phrase") else 0.0)
+            stickers.append({"src": f"etot/{a.src}-{nn}/{k['file']}", "from": s0, "to": round(min(dur, s0 + k.get("len", 2.6)), 2),
+                             "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
+                             **({"label": k["label"]} if k.get("label") else {})})
+            shutil.copy(f, pub / k["file"])
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
-                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
-                "captions": caps, "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
+                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
+                "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {}), **({"stickers": stickers} if stickers else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")

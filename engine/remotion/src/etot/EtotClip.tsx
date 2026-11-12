@@ -4,7 +4,9 @@
 import React from "react";
 import { loadFont as sofia } from "@remotion/google-fonts/SofiaSansExtraCondensed";
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
-import { AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { loadFont as playfair } from "@remotion/google-fonts/PlayfairDisplay";
+import { loadFont as inter } from "@remotion/google-fonts/Inter";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 
 const RED = "#8B1A1F";
 const CREAM = "#F3EBDD";
@@ -14,9 +16,12 @@ const SEAM = 3; // кадров: щель между вставками мень
 const SHADOW = "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)";
 type Cap = { from: number; to: number; small: string; big: string; key?: boolean; mode?: "list"; list?: number; item?: number };
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
+// стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
+type Word = { w: string; from: number; to: number };
+type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif"; sub?: string }; capMode?: "word"; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -81,8 +86,12 @@ const ListBlock: React.FC<{ list: List; cap?: Cap; t: number; big: string; small
 export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const [big] = React.useState(() => sofia("normal", { weights: ["800"], subsets: ["latin", "cyrillic"] }).fontFamily);
   const [small] = React.useState(() => montserrat("normal", { weights: ["500", "600"], subsets: ["latin", "cyrillic"] }).fontFamily);
+  const [serif] = React.useState(() => playfair("normal", { weights: ["400"], subsets: ["latin", "cyrillic"] }).fontFamily);
+  React.useState(() => playfair("italic", { weights: ["400"], subsets: ["latin", "cyrillic"] }));
+  const [grot] = React.useState(() => inter("normal", { weights: ["400", "700"], subsets: ["latin", "cyrillic"] }).fontFamily);
   const frame = useCurrentFrame();
   const t = frame / FPS;
+  const word = plan.capMode === "word" ? plan.words?.find((x) => t >= x.from && t < x.to) : undefined;
   const ins = React.useMemo(() => slots(plan.inserts, etotFrames(plan)), [plan]);
   const quiet = plan.inserts.some((i) => i.noCap && t >= i.from && t < i.to);
   const cap0 = quiet ? undefined : plan.captions.find((c) => t >= c.from && t < c.to);
@@ -115,8 +124,12 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </AbsoluteFill>
       )}
       {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={big} top={plan.capY} />)}
-      {plan.title && t < plan.title.to && <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />}
-      {list ? (
+      {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} />)}
+      {plan.title && t < plan.title.to && (plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
+      {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
+        <div style={{ position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
+      )}
+      {plan.capMode === "word" ? null : list ? (
         <div style={{ position: "absolute", left: 56, right: 56, top }}>
           <ListBlock list={list} cap={cap} t={t} big={big} small={small} sm={sm} scale={plan.bigScale ?? 1} />
         </div>
@@ -216,3 +229,25 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
     </>
   );
 };
+
+const STICKER_MAX_H = 250; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
+// Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
+const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => (
+  <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
+    {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} />}
+    {k.label && <div style={{ fontFamily: serif, fontSize: 54, lineHeight: 1.05, color: "#F3E4EE", marginTop: 12, textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>{k.label}</div>}
+  </div>
+);
+
+// Заголовок ЮДЖИСИ: светлая антиква строчными, *слово* — курсивом; подстрока гротеском; тёмная виньетка сверху; без анимации
+const SerifTitle: React.FC<{ text: string; sub?: string; serif: string; grot: string }> = ({ text, sub, serif, grot }) => (
+  <>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 22%, rgba(0,0,0,0) 34%)" }} />
+    <div style={{ position: "absolute", left: 80, right: 130, top: SAFE_TOP + 24, color: "#F3E4EE" }}>
+      <div style={{ fontFamily: serif, fontSize: 104, lineHeight: 1.02, letterSpacing: 1 }}>
+        {text.split(/(\*[^*]+\*)/).map((part, i) => (part.startsWith("*") ? <span key={i} style={{ fontStyle: "italic" }}>{part.slice(1, -1)}</span> : <span key={i}>{part}</span>))}
+      </div>
+      {sub && <div style={{ fontFamily: grot, fontWeight: 400, fontSize: 46, marginTop: 14 }}>{sub}</div>}
+    </div>
+  </>
+);
