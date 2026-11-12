@@ -1554,3 +1554,7 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 - EtotClip: capMode "phrase-small" и Title "serif-center" (стиль «реф-2», knowledge/styles/ref2-krujok.md); etot_build передаёт cap_mode в план. Проба tf-ref2-clients.
 - EtotClip: capX (слово сбоку), wordSmear, zooms (пробивка с обесцвечиванием) — стиль «реф-3» (knowledge/styles/ref3.md); проба tf-ref3-boardgames. Реф-3 взят из iCloud «Монтаж-обмен/входящие/Примеры ».
 - Студия: одна и та же правка к ролику за 2 минуты не записывается повторно (api add_comment; было 6 дублей 12.11) — карточка t-note-double-submit. Студия перезапущена.
+
+
+## 13.11.2026 (ночь) — работа ночью без «делаем»
+- CLAUDE.md: ночью Claude сам берёт задачи доски и правки (Sonnet, ≤ ~5 % лимита), без трат/установок/удалений/выдачи. Её слова: «мне нужно, чтобы ты работал ночью… без моего "делаем"».
