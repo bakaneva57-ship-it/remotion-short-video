@@ -129,7 +129,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
         <div style={{ position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
-      {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && (
+      {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
         <div style={{ position: "absolute", left: 90, right: 150, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
           {`${cap.small ?? ""} ${cap.big}`.trim().toLowerCase().replace(/[.,!?:;«»"—]/g, "")}
         </div>
