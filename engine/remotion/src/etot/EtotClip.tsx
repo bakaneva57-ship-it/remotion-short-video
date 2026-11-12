@@ -21,7 +21,7 @@ type Word = { w: string; from: number; to: number };
 type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small"; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small"; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -110,7 +110,11 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
-      <OffthreadVideo src={staticFile(plan.video)} />
+      {(() => {
+        // реф-3: пробивка зумом — кадр крупнее, темнее и бледнее, вход и выход жёсткие
+        const z = plan.zooms?.find((x) => t >= x.from && t < x.to);
+        return <OffthreadVideo src={staticFile(plan.video)} style={z ? { transform: `scale(${z.scale})`, transformOrigin: "50% 35%", filter: "saturate(0.35) brightness(0.8)" } : undefined} />;
+      })()}
       {plan.music && <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume * interpolate(f, [0, 20, etotFrames(plan) - 20, etotFrames(plan)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />}
       {ins.map((i) => (
         <Sequence key={i.src + i.s} from={i.s} durationInFrames={i.e - i.s}>
@@ -127,7 +131,11 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} />)}
       {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
-        <div style={{ position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
+        <div style={plan.capX !== undefined
+          ? { position: "absolute", left: `${plan.capX * 100}%`, whiteSpace: "nowrap", top: `${plan.capY * 100}%`, textAlign: "left", fontFamily: grot, fontWeight: 600, fontSize: plan.smallSize ?? 45, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+              // реф-3: горизонтальная смазка слова 2 кадра на входе
+              ...(plan.wordSmear ? { filter: `blur(${interpolate(t - word.from, [0, 2 / FPS], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`, transform: `translateX(${interpolate(t - word.from, [0, 2 / FPS], [-18, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` } : {}) }
+          : { position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
       {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
         <div style={{ position: "absolute", left: 90, right: 150, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
