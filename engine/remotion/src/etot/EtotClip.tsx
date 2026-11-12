@@ -230,7 +230,7 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
   );
 };
 
-const STICKER_MAX_H = 250; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
+const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
 const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => (
   <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>

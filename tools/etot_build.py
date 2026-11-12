@@ -338,7 +338,11 @@ def main() -> None:
                 if not w:
                     continue
                 nxt = words[i + 1][1] if i + 1 < len(words) else e0
-                word_caps.append({"w": w, "from": round(s0, 2), "to": round(nxt if nxt - e0 < 0.3 else e0 + 0.1, 2)})
+                # Критик 12.11: связки короче 0,25 с мелькают мусором — клеим к следующему слову («как минимум»)
+                if word_caps and word_caps[-1].get("short") and s0 - word_caps[-1]["to"] < 0.15:
+                    prev = word_caps.pop()
+                    w, s0 = f"{prev['w']} {w}", prev["from"]
+                word_caps.append({"w": w, "from": round(s0, 2), "to": round(nxt if nxt - e0 < 0.3 else e0 + 0.1, 2), **({"short": True} if e0 - s0 < 0.25 and " " not in w else {})})
         stickers = []
         for k in par.get("stickers", []):
             f = d / k["file"]
