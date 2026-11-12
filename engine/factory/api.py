@@ -1248,6 +1248,11 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
     tc = body.timecode.strip() or (f"{int(body.at // 60)}:{body.at % 60:04.1f}" if body.at is not None else "")
     data = {"quote": body.text.strip(), "kind": body.kind, **({"timecode": tc} if tc else {}),
             **({"at": round(body.at, 2)} if body.at is not None else {}), **({"target": body.target} if body.target else {})}
+    # 12.11: одна правка записывалась 6 раз (повторные нажатия) — та же правка к ролику за 2 минуты не пишется снова
+    now = datetime.now().astimezone()
+    for old in reversed(E.find("feedback.said", video_id)):
+        if old["data"].get("quote") == data["quote"] and (now - datetime.fromisoformat(old["time"])).total_seconds() < 120:
+            return {"event": old["id"], "message": "эта правка уже записана"}
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
     where = f"{tc} {body.target.get('label', '')}".strip() if body.target else tc
     _passport_note(video_id, data["quote"], where)
