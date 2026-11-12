@@ -392,7 +392,7 @@ def main() -> None:
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
-        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=2", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
+        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
                              cwd=REM, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             m = re.search(r"Rendered (\d+)/(\d+)", line)

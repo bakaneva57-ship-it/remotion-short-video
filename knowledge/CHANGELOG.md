@@ -1576,3 +1576,6 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 
 ## 2026-11-13 ночь: нарезки жены пастора (ciep3qn-sk)
 10 моментов в `knowledge/clips/batch-ciep3qn-sk.json`, montage.json в `projects/dadaria-reels/media/clip-inserts/ciep3qn-sk/NN/`, раскладка solo; в `tools/etot_build.py` строка 395 `--concurrency=1` (перегрев). Рендер черновиков в очереди (`/tmp/ciep_done.log`). Таблица и оговорки: `research/2026-11-13-нарезки-жена-пастора.md`.
+
+## 13.11.2026 (ночь) — сборка нарезок в один поток
+- tools/etot_build.py: рендер нарезок --concurrency=1 вместо 2 — ноутбук перегревался (её жалоба 13.11 ночью). Медленнее, но холоднее.
