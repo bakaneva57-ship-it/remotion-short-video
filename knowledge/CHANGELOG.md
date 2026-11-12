@@ -1601,3 +1601,7 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 - tools/etot_build.py: ETOT_HQ=1 → берёт video-hq.mp4, имена нарезка-p5ze89avv8w-HQ-NN-ЭТОТ.mp4, crf 20. tools/mix_layout.py: кроп масштабируется от ширины/1280.
 - tools/clip_batch.py, knowledge/clips/*: правки агента нарезок проповеди (10+ нарезок, длина 60–120 с).
 - Первая HQ-нарезка в очереди сборки (/tmp/hq.sh 1), остальные после проверки кадра.
+
+
+## 13.11.2026 Подкаст p5ze89avv8w в HQ
+Скачан video-hq.mp4 (1080p). `tools/etot_build.py`: ETOT_HQ=1 (источник HQ, имена с HQ). `tools/mix_layout.py`: кроп масштабируется по ширине кадра. Нарезки пересобираются как `...-HQ-NN-ЭТОТ.mp4`.
