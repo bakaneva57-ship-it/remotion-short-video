@@ -113,7 +113,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {(() => {
         // реф-3: пробивка зумом — кадр крупнее, темнее и бледнее, вход и выход жёсткие
         const z = plan.zooms?.find((x) => t >= x.from && t < x.to);
-        return <OffthreadVideo src={staticFile(plan.video)} style={z ? { transform: `scale(${z.scale})`, transformOrigin: "50% 35%", filter: "saturate(0.35) brightness(0.8)" } : undefined} />;
+        return <OffthreadVideo src={staticFile(plan.video)} style={z ? { transform: `scale(${z.scale})`, transformOrigin: "50% 35%", filter: "saturate(0.65) brightness(0.88)" } : undefined} />;
       })()}
       {plan.music && <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume * interpolate(f, [0, 20, etotFrames(plan) - 20, etotFrames(plan)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />}
       {ins.map((i) => (
