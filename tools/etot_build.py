@@ -105,15 +105,18 @@ def snap_inserts(ins: list, caps: list) -> list:
     """Границы вставки не режут подпись (её правка 9.11 к №1): подпись на стыке вставки целиком уходит на вставку или целиком с неё."""
     for x in ins:
         for c in caps:
+            if c["from"] < x["from"] < c["to"]:
+                x["from"] = round(c["from"], 2) if x["from"] - c["from"] <= 0.6 else round(c["to"], 2)
+                break
+        x["to"] = round(max(x["to"], min(x["from"] + 3.0, x["from"] + x["max"])), 2)  # 12.11: после сдвига начала — не короче 3 с
+        for c in caps:
             if c["from"] < x["to"] < c["to"]:
                 if c["to"] - x["to"] <= 0.9 and c["to"] - x["from"] <= x["max"]:
                     x["to"] = round(c["to"], 2)
+                elif c["from"] - x["from"] < 3.0:  # 12.11 её правило «вставка 3–5 с» важнее стыка по подписи
+                    x["to"] = round(min(c["to"], x["from"] + x["max"]), 2)
                 else:
                     x["to"] = round(c["from"], 2)
-                break
-        for c in caps:
-            if c["from"] < x["from"] < c["to"]:
-                x["from"] = round(c["from"], 2) if x["from"] - c["from"] <= 0.6 else round(c["to"], 2)
                 break
         x["len"] = round(x["to"] - x["from"], 2)
     return ins
@@ -292,7 +295,7 @@ def main() -> None:
             m = next((c for c in cand if any(k in letters(c["prompt"]) for k in keys)), None)
             if m:
                 pairs.append((f, m))
-        pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file()]  # вставки из библиотеки (10.11): файл + фраза, к которой он
+        pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {}), **({"own": True} if e.get("own") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file()]  # вставки из библиотеки (10.11): файл + фраза, к которой он
         for f, m in pairs:
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", m["phrase"]).split()]  # дефис не делит слово — как в ww («кодер-программист», 11.11)
             ww = [re.sub(r"\W", "", t).lower() for t, _, _ in words]
@@ -307,7 +310,7 @@ def main() -> None:
             clip = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
                                         capture_output=True, text=True, check=True).stdout)
             mx = round(max(1.0, clip - trim - 0.1), 2)  # дальше исходника вставки не тянем (иначе стоп-кадр/чёрное)
-            ins.append({"file": f.name, "from": start, "len": min(ov.get("len", 4.0), mx), "max": mx, "trim_in": trim, "score": round(best, 2), **({"no_cap": True} if m.get("no_cap") else {})})
+            ins.append({"file": f.name, "from": start, "len": min(ov.get("len", 4.0), mx), "max": mx, "trim_in": trim, "score": round(best, 2), **({"no_cap": True} if m.get("no_cap") else {}), **({"own": True} if m.get("own") else {})})
         ins = snap_inserts(schedule_inserts(ins, dur, par["min_gap"], par["min_base"]), caps)
         pub = REM / "public/etot" / f"{a.src}-{nn}"
         pub.mkdir(parents=True, exist_ok=True)
@@ -320,7 +323,7 @@ def main() -> None:
         nums = [{"n": NUMW[k], "from": round(s0, 2), "to": round(min(dur, s0 + 2.4), 2)} for t, s0, _ in words if (k := re.sub(r"[^\w-]", "", t.lower())) in NUMW]
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
                 **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
-                "captions": caps, "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {})} for x in ins]}
+                "captions": caps, "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")

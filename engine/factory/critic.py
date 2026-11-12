@@ -87,8 +87,13 @@ def repeated_phrases(lines: list[dict], within_s: float = 3.0, n: int = 3) -> li
         return x[:n] == y[:n]
 
     stream: list[tuple[str, float]] = []
+    last: dict[str, float] = {}  # текст подписи → когда видели в последний раз
     for c in sorted(lines, key=lambda c: (c["from"], c["box"][1])):
         if "описан" in c["s"].lower():
+            continue
+        # 12.11 tf-tokens-hacks 59.75: та же подпись прочитана снова после пропуска чтения ≤ 1 с — это она же, не дубль
+        seen, last[c["s"]] = last.get(c["s"]), c.get("to", c["from"])
+        if seen is not None and c["from"] - seen <= 1.0:
             continue
         stream += [(w, c["from"]) for w in map(_norm, c["s"].split()) if len(w) >= 3]
     grams = [(tuple(w for w, _ in stream[i: i + n]), stream[i][1]) for i in range(len(stream) - n + 1)]
@@ -222,7 +227,8 @@ PRIVATE = [  # чужие данные в кадре вставки (Крити�
 
 def privacy(rd: dict[str, Any], plan: dict[str, Any]) -> list[dict[str, Any]]:
     """Надписи внутри наших вставок, похожие на чужие данные: почта, @ники, ники с цифрами/точками, «Имя Фамилия»."""
-    ins = [i for i in plan.get("inserts", []) if i["kind"] in INSERT_KINDS_WITH_PICTURE]
+    # 12.11: own — наши экраны и её съёмки (ins_extra "own": true): чужих данных там нет, а код читается латинским мусором
+    ins = [i for i in plan.get("inserts", []) if i["kind"] in INSERT_KINDS_WITH_PICTURE and not i.get("own")]
     out = []
     for t in rd["text"]:
         cx, cy = t["box"][0] + t["box"][2] / 2, t["box"][1] + t["box"][3] / 2
@@ -242,7 +248,9 @@ def _code_not_nick(s: str) -> bool:
     ники в Instagram строчные, и букв в них больше, чем цифр. Заглавные или почти одни цифры — не ник."""
     letters = sum(ch.isalpha() for ch in s)
     digits = sum(ch.isdigit() for ch in s)
-    return not any(ch.islower() for ch in s) or letters < 3 or digits > letters
+    # 12.11 tf-tokens-hacks: «a_TRATLiVil» — русская строка HANDOFF, прочитанная латиницей; заглавные внутри = мусор чтения
+    mixed = sum(ch.isupper() for ch in s[1:]) >= 2
+    return not any(ch.islower() for ch in s) or letters < 3 or digits > letters or mixed
 
 
 def insert_freezes(video: Path, plan: dict[str, Any], min_s: float = 2.0) -> list[float]:
