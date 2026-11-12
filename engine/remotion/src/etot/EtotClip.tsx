@@ -16,7 +16,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number }; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -114,6 +114,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           {plan.outro.cover ? <OutroCover cover={plan.outro.cover} text={plan.outro.text} t={t - plan.outro.from} font={small} /> : <OutroDown text={plan.outro.text} t={t - plan.outro.from} font={small} />}
         </AbsoluteFill>
       )}
+      {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={big} top={plan.capY} />)}
       {plan.title && t < plan.title.to && <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />}
       {list ? (
         <div style={{ position: "absolute", left: 56, right: 56, top }}>
@@ -136,6 +137,17 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         )
       )}
     </AbsoluteFill>
+  );
+};
+
+// Номер пункта перечисления (её правка 12.11): круг с цифрой над подписью слева, выпрыгивает и уходит
+const NumBadge: React.FC<{ n: number; t: number; d: number; font: string; top: number }> = ({ n, t, d, font, top }) => {
+  const k = interpolate(t, [0, 0.3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
+  const o = interpolate(t, [0, 0.12, d - 0.25, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 70, top: `calc(${top * 100}% - 190px)`, width: 150, height: 150, borderRadius: 75, background: RED, border: `7px solid ${CREAM}`, boxShadow: "0 12px 34px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", opacity: o, transform: `scale(${0.4 + 0.6 * k}) rotate(${(1 - k) * -20}deg)` }}>
+      <div style={{ fontFamily: font, fontWeight: 800, fontSize: 104, lineHeight: 1, color: CREAM, marginTop: 6 }}>{n}</div>
+    </div>
   );
 };
 

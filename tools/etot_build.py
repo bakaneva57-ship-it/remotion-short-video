@@ -315,9 +315,12 @@ def main() -> None:
         for x in ins:
             shutil.copy(d / x["file"], pub / x["file"])
         # capYIns: подпись по центру (подкаст) не прыгает на вставках (её правка 11.11: «0:03 субтитры заходят на заголовок, 0:07 текст скачет»)
+        # её правка 12.11: «если у нас идет перечисление типа 1-2-3 то мы можем визуально цифру добавить» — номер пункта на слове-счётчике
+        NUMW = {"во-первых": 1, "первое": 1, "во-вторых": 2, "второе": 2, "в-третьих": 3, "третье": 3, "в-четвёртых": 4, "четвёртое": 4}
+        nums = [{"n": NUMW[k], "from": round(s0, 2), "to": round(min(dur, s0 + 2.4), 2)} for t, s0, _ in words if (k := re.sub(r"[^\w-]", "", t.lower())) in NUMW]
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
                 **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": 5.0}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
-                "captions": caps, "lists": lists, **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {})} for x in ins]}
+                "captions": caps, "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")
