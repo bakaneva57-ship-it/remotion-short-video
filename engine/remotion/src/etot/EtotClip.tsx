@@ -21,7 +21,7 @@ type Word = { w: string; from: number; to: number };
 type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif"; sub?: string }; capMode?: "word"; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small"; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -125,11 +125,16 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       )}
       {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={big} top={plan.capY} />)}
       {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} />)}
-      {plan.title && t < plan.title.to && (plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
+      {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
         <div style={{ position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
-      {plan.capMode === "word" ? null : list ? (
+      {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && (
+        <div style={{ position: "absolute", left: 90, right: 150, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: grot, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
+          {`${cap.small ?? ""} ${cap.big}`.trim().toLowerCase().replace(/[.,!?:;«»"—]/g, "")}
+        </div>
+      )}
+      {plan.capMode ? null : list ? (
         <div style={{ position: "absolute", left: 56, right: 56, top }}>
           <ListBlock list={list} cap={cap} t={t} big={big} small={small} sm={sm} scale={plan.bigScale ?? 1} />
         </div>
@@ -250,4 +255,13 @@ const SerifTitle: React.FC<{ text: string; sub?: string; serif: string; grot: st
       {sub && <div style={{ fontFamily: grot, fontWeight: 400, fontSize: 46, marginTop: 14 }}>{sub}</div>}
     </div>
   </>
+);
+
+// Заголовок «реф-2» (knowledge/styles/ref2-krujok.md): антиква целиком курсивом, по центру, строки через « / », появление по строке
+const SerifCenterTitle: React.FC<{ text: string; t: number; serif: string }> = ({ text, t, serif }) => (
+  <div style={{ position: "absolute", left: 80, right: 130, top: 960, textAlign: "center", color: "#F6EBDD" }}>
+    {text.split(" / ").map((l, i) => (
+      <div key={l} style={{ fontFamily: serif, fontStyle: "italic", fontSize: 96, lineHeight: 1.0, opacity: t >= i * 0.25 ? 1 : 0, textShadow: "0 2px 16px rgba(0,0,0,0.35)" }}>{l}</div>
+    ))}
+  </div>
 );

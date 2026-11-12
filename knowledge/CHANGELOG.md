@@ -1530,3 +1530,4 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 - etot_build: montage.json cap_mode, stickers [{file, phrase|from, len, x, y, w, label}], title_style, title_sub, title_to.
 - snap_inserts: вставка не короче 3 с (её правило 3–5 с); стиль style:yujisi в Базе; разбор knowledge/styles/yujisi.md (агент Sonnet).
 - Её правило «ключевое слово каждые ≤ 2 предложения — вставка (сток/галерея/наши экраны)» → rules/README.md, карточка t-keyword-insert-rule.
+- EtotClip: capMode "phrase-small" и Title "serif-center" (стиль «реф-2», knowledge/styles/ref2-krujok.md); etot_build передаёт cap_mode в план. Проба tf-ref2-clients.
