@@ -58,7 +58,7 @@ export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: F
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
-  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; final?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number };
+  judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; final?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number; style?: { id: string; name: string } | null };
 export type VideoMarkId = "best" | "good" | "ok" | "redo" | "drop";
 export type WorkStep = { stage: string; name: string; state: "done" | "now" | "next" };
 export type Work = { request: string; requested: string; kind: string; items: number; stage: string; stage_name: string; note: string;

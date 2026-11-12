@@ -31,7 +31,7 @@ INSERTS = ENGINE / "public" / "assets" / "library"  # библиотека вс�
 FONTS = LIBRARY / "fonts"
 FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой формат брать, если есть несколько
 # адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
-SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS, "public": ENGINE / "public"}
+SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS, "public": ENGINE / "public", "refs": LIBRARY / "refs"}
 
 app = FastAPI(title="Студия контент-завода")
 
@@ -114,12 +114,14 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     # чистовой для выкладки (ловушка 11.11): «Скачать» отдаёт только его, черновик не скачивается
     final = next((f"/files/renders/{Path(e['data']['path']).relative_to(RENDERS)}" for e in reversed(E.find("video.version_rendered", v["id"]))
                   if e["data"].get("kind") == "final" and Path(e["data"]["path"]).is_file() and Path(e["data"]["path"]).is_relative_to(RENDERS)), None)
+    st = next((e["data"]["style"] for e in reversed(decisions) if e["data"].get("kind") == "style"), None)
+    style = next(({"id": r["id"], "name": r["name"]} for r in _rows("SELECT id, name FROM styles WHERE id = ?", st)), None) if st else None
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
     v = {**v, "hidden": hid if hid is not None else mark == "drop"}
     return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
             "font": font["font"] if font else None, "mark": mark, "file": file, "final": final, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
-            "open_notes": _open_notes(v["id"])}
+            "open_notes": _open_notes(v["id"]), "style": style}
 
 
 def _open_notes(video_id: str) -> int:

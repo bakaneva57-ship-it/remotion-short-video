@@ -1,7 +1,7 @@
 // «Разбор ролика» (studio-work-v0.1): плеер, таймлайн-плёнка с дорожками плана, правка на секунду или на вставку,
 // вопросы и выбор вставки из вариантов, статус заказа. Всё в одном экране (rules/studio-ui.md п. 2).
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, img, type Question, type Target, type Timeline } from "../api";
 import { Crumbs, Help } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -223,6 +223,7 @@ export default function VideoReview() {
         <Crumbs path={[{ to: "/videos", label: "Разговорные" }, { label: v.title }]} />
         <div className="title-row"><h1>{v.title}</h1><Help k="video.review" />
           <span className="small muted">{full.data.versions[0]?.version ?? ""}{v.judges?.total != null ? `, судьи ${v.judges.total}/100` : ""}</span>
+          {v.style && <Link className="small" to={`/studio/style/${encodeURIComponent(v.style.id)}`} title="страница стиля: реф (оригинал), рецепт, ролики в этом стиле">стиль «{v.style.name}» → реф</Link>}
           <VideoMark id={id} mark={v.mark} file={v.final ?? null} title={v.title} /></div>
       </header>
 
