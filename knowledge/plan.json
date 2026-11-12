@@ -314,9 +314,10 @@
    "done_when": "вставка из своей галереи в черновике",
    "stage": "В",
    "board": "idea",
-   "status": "later",
+   "status": "work",
    "said": "11.11",
-   "quote": "7.11, 9.11"
+   "quote": "7.11, 9.11",
+   "note": "поиск есть: tools/photos_find.py (12.11); дальше — в reel_make сам"
   },
   {
    "id": "t-millionaires",

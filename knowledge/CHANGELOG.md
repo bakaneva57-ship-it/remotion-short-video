@@ -1509,3 +1509,4 @@
 - Её ответы по ролику за 30 мин записаны в `architecture/reel-30min-v0.1.md` (нарочный повтор оставлять, подпись двигать самой).
 - Исследование `research/2026-11-12-capcut-подключение.md`; карточки t-intended-repeat, t-caption-drag, t-capcut-pilot.
 - Ролик за 30 мин, шаги 3–6: рецепт `knowledge/recipes/razgovornyi.json` (capY 0.66: 0.72 вылезает за низ зоны Reels, 0.5 — на лицо), `tools/reel_make.py prep|build` (замер в timing.json). Проба на 9711 (tf-clients): черновик за 12 мин, Проверяющий 94. Название стиля «Подкастный» оставлено (её слово 12.11).
+- `tools/photos_find.py` — поиск её видео/фото в «Фото» по меткам самого «Фото» (только чтение psi.sqlite + Photos.sqlite), выгрузка osascript. Её разрешение 12.11: галерею брать свободно, лучше стока.
