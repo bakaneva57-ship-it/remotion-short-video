@@ -1,0 +1,18 @@
+{
+ "_about": "Рецепт «разговорный ролик» в стиле «Подкастный»: умолчания montage.json для tools/reel_make.py. Правила: rule:0156–0163 (rules for), architecture/reel-30min-v0.1.md",
+ "version": "0.1 (12.11.2026)",
+ "style": "style:podkastnyi",
+ "montage": {
+  "layout": "vertical",
+  "music": null,
+  "capY": 0.66,
+  "cap_back": "blur",
+  "max_words": 3,
+  "red_share": 0.25,
+  "red_one": true,
+  "outro": "читай описание",
+  "min_gap": 1.5,
+  "min_base": 2.0
+ },
+ "spots": ["вот этот", "вот эта", "вот это", "этот парень", "интервью", "камер", "описани", "сервис", "интерфейс", "студи", "скрипт", "критик", "клиент", "черновик", "claude", "клод", "capcut", "капкат", "блог"]
+}

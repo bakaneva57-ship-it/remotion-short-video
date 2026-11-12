@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Ролик из исходника за 30 минут (architecture/reel-30min-v0.1.md): prep — папка, рецепт, вырез пауз, слова, места «что показать»; build — черновик в Студию.
+Использование: python3 tools/reel_make.py prep <исходник> <имя>  |  python3 tools/reel_make.py build <имя> [--version "черновик 1"] [--title …]
+Данные: projects/dadaria-reels/media/clip-inserts/<имя>/01/ (montage.json, words.json, spots.json, timing.json)."""
+from __future__ import annotations
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
+from paths import RENDERS  # noqa: E402
+RECIPE = HOME / "knowledge/recipes/razgovornyi.json"
+CLIPS = HOME / "projects/dadaria-reels/media/clip-inserts"
+OUT = RENDERS / "ЧЕРНОВИКИ/нарезка"
+
+
+def dur(f: Path) -> float:
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                                capture_output=True, text=True, check=True).stdout)
+
+
+def timing(d: Path, key: str) -> dict:
+    f = d / "timing.json"
+    t = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    t[key] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    f.write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    return t
+
+
+def prep(src: Path, name: str) -> None:
+    rec = json.loads(RECIPE.read_text(encoding="utf-8"))
+    d = CLIPS / name / "01"
+    d.mkdir(parents=True, exist_ok=True)
+    timing(d, "prep_start")
+    mf = d / "montage.json"
+    m = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
+    m = {**rec["montage"], **m, "source": str(src.resolve().relative_to(HOME))}
+    mf.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), name, "1", "0", f"{dur(src):.2f}", "--plan-only"], check=True)
+    words = json.loads((d / "words.json").read_text(encoding="utf-8"))
+    low = [w["text"].strip().lower() for w in words]
+    spots, seen = [], set()
+    for i in range(len(words)):
+        frag = " ".join(low[i:i + 2])
+        for key in rec["spots"]:
+            if (frag.startswith(key) or low[i].startswith(key)) and key not in seen:
+                seen.add(key)
+                spots.append({"at": round(words[i]["startMs"] / 1000, 2), "key": key,
+                              "phrase": " ".join(w["text"] for w in words[max(0, i - 3):i + 5])})
+    (d / "spots.json").write_text(json.dumps(spots, ensure_ascii=False, indent=1), encoding="utf-8")
+    t = timing(d, "prep_done")
+    print("ТЕКСТ:", " ".join(w["text"] for w in words))
+    print("МЕСТА:", json.dumps(spots, ensure_ascii=False))
+    print("ВРЕМЯ:", t)
+
+
+def build(name: str, version: str, title: str | None) -> None:
+    rec = json.loads(RECIPE.read_text(encoding="utf-8"))
+    d = CLIPS / name / "01"
+    timing(d, "build_start")
+    src = HOME / json.loads((d / "montage.json").read_text(encoding="utf-8"))["source"]
+    subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), name, "1", "0", f"{dur(src):.2f}"], check=True,
+                   env={**os.environ, "ETOT_DRAFT": "1"})
+    out = OUT / f"нарезка-{name.lower()}-01-ЭТОТ.mp4"
+    vdir = HOME / "projects/dadaria-reels/videos" / name
+    vdir.mkdir(parents=True, exist_ok=True)
+    cmd = [str(HOME / "tools/factory"), "video", "draft", str(out), "--video", f"video:dadaria-reels/{name}", "--style", rec["style"],
+           "--version", version, "--plan", str(d / "plan.json")]
+    subprocess.run(cmd + (["--title", title] if title else []), check=True)
+    t = timing(d, "build_done")
+    print("ВРЕМЯ:", t)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["prep", "build"])
+    ap.add_argument("arg")
+    ap.add_argument("name", nargs="?")
+    ap.add_argument("--version", default="черновик 1")
+    ap.add_argument("--title")
+    a = ap.parse_args()
+    prep(Path(a.arg), a.name) if a.cmd == "prep" else build(a.arg, a.version, a.title)
