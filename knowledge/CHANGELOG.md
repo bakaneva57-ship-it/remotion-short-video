@@ -1573,3 +1573,6 @@ EtotClip OutroDown переделан по рефам (research/2026-11-12-ко�
 ## 13.11.2026 (ночь) — нарезки проповеди жены пастора
 - 5 нарезок ciep3qn-sk по конвейеру пастора (solo-кроп), план knowledge/clips/batch-ciep3qn-sk.json, отчёт research/2026-11-13-нарезки-жена-пастора.md. Субтитры vtt перенесены из корня в папку рефа.
 - (ночь) critic.py правит агент музыки — проверка громкости П2, коммит после проверки на черновике.
+
+## 2026-11-13 ночь: нарезки жены пастора (ciep3qn-sk)
+10 моментов в `knowledge/clips/batch-ciep3qn-sk.json`, montage.json в `projects/dadaria-reels/media/clip-inserts/ciep3qn-sk/NN/`, раскладка solo; в `tools/etot_build.py` строка 395 `--concurrency=1` (перегрев). Рендер черновиков в очереди (`/tmp/ciep_done.log`). Таблица и оговорки: `research/2026-11-13-нарезки-жена-пастора.md`.
