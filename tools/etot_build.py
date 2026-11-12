@@ -17,7 +17,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": []}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -295,7 +295,10 @@ def main() -> None:
             m = next((c for c in cand if any(k in letters(c["prompt"]) for k in keys)), None)
             if m:
                 pairs.append((f, m))
-        pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {}), **({"own": True} if e.get("own") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file()]  # вставки из библиотеки (10.11): файл + фраза, к которой он
+        # экран «фраза → вставка → почему» (t-inserts-plan-ui): файл, на который она ответила «нет» или «своя», не ставим
+        pf = d / "inserts.plan.json"
+        drop = {i["file"] for i in json.loads(pf.read_text(encoding="utf-8"))["items"] if i.get("file") and i.get("verdict") in ("no", "own")} if pf.is_file() else set()
+        pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {}), **({"own": True} if e.get("own") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file() and e["file"] not in drop]  # вставки из библиотеки (10.11): файл + фраза, к которой он
         for f, m in pairs:
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", m["phrase"]).split()]  # дефис не делит слово — как в ww («кодер-программист», 11.11)
             ww = [re.sub(r"\W", "", t).lower() for t, _, _ in words]
@@ -344,7 +347,7 @@ def main() -> None:
                     w, s0 = f"{prev['w']} {w}", prev["from"]
                 word_caps.append({"w": w, "from": round(s0, 2), "to": round(nxt if nxt - e0 < 0.3 else e0 + 0.1, 2), **({"short": True} if e0 - s0 < 0.25 and " " not in w else {})})
         stickers = []
-        for k in par.get("stickers", []):
+        for k in [k for k in par.get("stickers", []) if k["file"] not in drop]:
             f = d / k["file"]
             if not f.is_file():
                 continue
@@ -354,7 +357,7 @@ def main() -> None:
                              **({"label": k["label"]} if k.get("label") else {})})
             shutil.copy(f, pub / k["file"])
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
-                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], "bigScale": par["big_scale"],
+                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
                 "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")

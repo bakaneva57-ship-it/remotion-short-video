@@ -263,15 +263,21 @@ def _names(st: dict[str, Any]) -> list[str]:
     return [*st["params"].get("aliases", []), st["name"]]
 
 
-def _style_videos(st: dict[str, Any]) -> list[dict[str, Any]]:
+def _style_own() -> dict[str, str]:
+    """Ролик → свой стиль: из video.created и переноса (decision.recorded kind style, 12.11)."""
+    own = {e["subject"]: e["data"]["style"] for e in E.find("video.created") if e["data"].get("style")}
+    return own | {e["subject"]: e["data"]["style"] for e in E.find("decision.recorded") if e["data"].get("kind") == "style" and e["data"].get("style")}
+
+
+def _style_videos(st: dict[str, Any], own: dict[str, str] | None = None, rows: list[dict[str, Any]] | None = None, projs: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Ролики проектов этого стиля: проекты, явно привязанные к стилю в Базе (params.projects), и проекты, у которых в
     паспорте указан этот стиль («как Ната» в поле «стиль/формат» проекта)."""
     keys = {n.split(" (")[0].lower() for n in _names(st)}
     projects = set(st["params"].get("projects", [])) | {
-        p["id"] for p in _rows("SELECT id, style FROM projects") if any(k in _plain(p["style"]).lower() for k in keys)}
-    # ролик со своим стилем (video.created data.style) — только у этого стиля, даже если проект «как Ната»
-    own = {e["subject"]: e["data"]["style"] for e in E.find("video.created") if e["data"].get("style")}
-    return [v for v in _rows(_VIDEOS_SQL + " ORDER BY changed DESC")
+        p["id"] for p in (projs if projs is not None else _rows("SELECT id, style FROM projects")) if any(k in _plain(p["style"]).lower() for k in keys)}
+    # ролик со своим стилем (video.created data.style или перенос) — только у этого стиля, даже если проект «как Ната»
+    own = own if own is not None else _style_own()
+    return [v for v in (rows if rows is not None else _rows(_VIDEOS_SQL + " ORDER BY changed DESC"))
             if own.get(v["id"]) == st["id"] or (v["id"] not in own and v["project"] in projects)]
 
 
@@ -287,7 +293,16 @@ def _engine_card(e: dict[str, Any], styles: list[dict[str, Any]]) -> dict[str, A
 def styles_list() -> list[dict[str, Any]]:
     """Короткий список стилей (для выбора стиля при скачивании рефа)."""
     _fresh()
-    return [{"id": s["id"], "name": s["name"], "engine": s["engine"]} for s in _styles_rows()]
+    out, own = [], _style_own()
+    rows, projs = _rows(_VIDEOS_SQL + " ORDER BY changed DESC"), _rows("SELECT id, style FROM projects")
+    for s in _styles_rows():
+        vids = _style_videos(s, own, rows, projs)
+        covers = (BASE / "images" / "covers" / f"{slug(x['id'].removeprefix('video:'), 80)}.jpg" for x in vids[:12])  # готовые обложки роликов, без пересчёта
+        cover = s["params"].get("cover") or next((f"images/covers/{c.name}" for c in covers if c.exists()), None) \
+            or (s["frames"][0]["keyframe"] if s["frames"] else None)
+        out.append({"id": s["id"], "name": s["name"], "engine": s["engine"], "videos": len(vids), "cover": cover,
+                    "format": s["params"].get("format", "")})
+    return out
 
 
 @app.get("/api/engines")
@@ -944,7 +959,9 @@ def clip_montage(source_id: str, n: int) -> dict[str, Any]:
 def clip_montage_save(source_id: str, n: int, body: MontageIn) -> dict[str, Any]:
     d = _insert_dir(source_id, n)
     d.mkdir(parents=True, exist_ok=True)
-    (d / "montage.json").write_text(json.dumps(body.model_dump(), ensure_ascii=False, indent=1), encoding="utf-8")
+    f = d / "montage.json"
+    cur = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    f.write_text(json.dumps({**cur, **body.model_dump()}, ensure_ascii=False, indent=1), encoding="utf-8")  # слиянием: стили (cap_mode, stickers…) не теряются
     return {"ok": True}
 
 
@@ -1103,7 +1120,7 @@ def _secs(tc: str | None) -> float | None:
 def _ins_label(i: dict[str, Any]) -> str:
     m = (i.get("media") or [{}])[0]
     return (m.get("label") or i.get("caption") or i.get("text") or (str(i["value"]) if i.get("value") else "")
-            or Path(m.get("src", "")).stem or i["kind"])
+            or Path(m.get("src", "")).stem or i.get("kind", "вставка"))
 
 
 INSERT_NAMES = {"card": "окно", "fan": "веер", "beforeafter": "до/после", "number": "цифра", "chart": "график", "banned": "блок",
@@ -1133,6 +1150,110 @@ def _auto_rebuild(video_id: str, patch: dict[str, Any], event_id: str, what: str
     return "пересобираю по вашему выбору — статус в карточке"
 
 
+# ---------- «фраза → вставка → почему» (её правка 12.11, t-inserts-plan-ui): план вставок до монтажа ----------
+def _video_clip_dir(video_id: str) -> Path:
+    """video:dadaria-reels/<имя> → папка нарезки <имя>/01 (ролики reel_make)."""
+    name = video_id.split("/", 1)[-1]
+    return _insert_dir(name, 1)
+
+
+def _plan_read(d: Path) -> dict[str, Any]:
+    f = d / "inserts.plan.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {"items": []}
+
+
+@app.get("/api/videos/{video_id:path}/inserts-plan")
+def inserts_plan(video_id: str) -> dict[str, Any]:
+    d = _video_clip_dir(video_id)
+    plan = _plan_read(d)
+    name = video_id.split("/", 1)[-1]
+    for it in plan["items"]:
+        if it.get("file") and (d / it["file"]).is_file():
+            it["url"] = f"/api/clips/{name}/1/file/{it['file']}"
+    items = plan["items"]
+    return {"items": items, "total": len(items), "decided": sum(1 for i in items if i.get("verdict")), "exists": bool(items)}
+
+
+class PickIn(BaseModel):
+    verdict: str  # yes | no | own
+    text: str = ""
+
+
+@app.post("/api/videos/{video_id:path}/inserts-plan/{item_id}")
+def inserts_pick(video_id: str, item_id: str, body: PickIn) -> dict[str, Any]:
+    """Её ответ на предложение вставки → план и База (decision.recorded kind insert_pick: фраза → что хотела)."""
+    if body.verdict not in ("yes", "no", "own"):
+        raise HTTPException(400, "verdict: yes | no | own")
+    if body.verdict == "own" and not body.text.strip():
+        raise HTTPException(400, "напишите свою задумку")
+    d = _video_clip_dir(video_id)
+    plan = _plan_read(d)
+    it = next((i for i in plan["items"] if i["id"] == item_id), None)
+    if not it:
+        raise HTTPException(404, "нет такой вставки")
+    it["verdict"], it["own"] = body.verdict, body.text.strip()
+    (d / "inserts.plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    E.emit("decision.recorded", video_id, {"topic": "вставка к фразе", "quote": f"«{it.get('phrase', '')}» → " + ({"yes": "беру: ", "no": "убрать: ", "own": "своя: "}[body.verdict]) + (it["own"] or it.get("scene", "")), "kind": "insert_pick", "phrase": it.get("phrase", ""), "context": it.get("context", ""),
+                                            "scene": it.get("scene", ""), "verdict": body.verdict, "own": it["own"], "item": item_id},
+           actor="user", source="Студия: вставки")
+    return {"ok": True}
+
+
+@app.get("/api/clips/{source_id}/{n}/file/{fname}")
+def clip_file(source_id: str, n: int, fname: str) -> FileResponse:
+    """Картинка/видео вставки из папки нарезки (для экрана «фраза → вставка»)."""
+    return _served(_insert_dir(source_id, n), fname)
+
+
+# ---------- пакет к ролику: описание + музыка (t-reel-package) ----------
+@app.get("/api/videos/{video_id:path}/package")
+def video_package(video_id: str) -> dict[str, Any]:
+    """projects/<проект>/videos/<ролик>/package.json: описание для выкладки (скопировать) и музыка с причиной."""
+    proj, _, name = video_id.removeprefix("video:").partition("/")
+    f = FACTORY / "projects" / proj / "videos" / name / "package.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+# ---------- субтитры: размер и шрифт сама (t-caption-size-ui) ----------
+CAP_FONTS = {"inter": "Inter", "montserrat": "Montserrat", "playfair": "Playfair (антиква)"}
+
+
+@app.get("/api/videos/{video_id:path}/captions")
+def captions_get(video_id: str) -> dict[str, Any]:
+    f = _video_clip_dir(video_id) / "montage.json"
+    m = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    return {"exists": f.is_file(), "size": m.get("small_size", 40), "font": m.get("cap_font") or "inter", "fonts": CAP_FONTS,
+            "status": json.loads((f.parent / "status.json").read_text(encoding="utf-8")) if (f.parent / "status.json").is_file() else None}
+
+
+class CapIn(BaseModel):
+    size: float
+    font: str
+
+
+@app.post("/api/videos/{video_id:path}/captions")
+def captions_set(video_id: str, body: CapIn) -> dict[str, Any]:
+    """Сохранить размер/шрифт в montage.json (слиянием) и пересобрать черновик фоном (tools/reel_make.py build)."""
+    if body.font not in CAP_FONTS or not 20 <= body.size <= 120:
+        raise HTTPException(400, "размер 20–120, шрифт из списка")
+    if subprocess.run(["pgrep", "-f", "etot_build.py"], capture_output=True).stdout:
+        raise HTTPException(409, "сборка уже идёт, подождите")
+    d = _video_clip_dir(video_id)
+    f = d / "montage.json"
+    if not f.is_file():
+        raise HTTPException(404, "у ролика нет параметров монтажа")
+    m = json.loads(f.read_text(encoding="utf-8"))
+    m["small_size"], m["cap_font"] = round(body.size), body.font
+    f.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    E.emit("decision.recorded", video_id, {"topic": "субтитры", "quote": f"размер {round(body.size)}, шрифт {CAP_FONTS[body.font]}", "kind": "captions", "size": round(body.size), "font": body.font}, actor="user", source="Студия: субтитры")
+    (d / "status.json").write_text(json.dumps({"state": "run", "text": "пересборка с новыми субтитрами", "pct": 1}, ensure_ascii=False), encoding="utf-8")
+    name = video_id.split("/", 1)[-1]
+    subprocess.Popen(["python3", str(FACTORY / "tools" / "reel_make.py"), "build", name, "--version",
+                      f"субтитры {round(body.size)} {CAP_FONTS[body.font]}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True, cwd=FACTORY)
+    return {"started": True}
+
+
 @app.get("/api/videos/{video_id:path}/timeline")
 def timeline(video_id: str) -> dict[str, Any]:
     """Таймлайн ролика для «Разбора»: дорожки из плана (подписи, вставки, окна, музыка), правки и вопросы на своих секундах."""
@@ -1150,7 +1271,7 @@ def timeline(video_id: str) -> dict[str, Any]:
         out["duration"] = out["duration"] or plan["duration"] + plan.get("end", {}).get("hold", 0)
         out["captions"] = [{"from": p["from"], "to": p["to"], "accent": p["accent"], "text": " ".join(w["text"] for w in p["words"])}
                            for p in plan.get("phrases", [])]
-        out["inserts"] = [{"n": n, "from": i["from"], "to": i["to"], "kind": i["kind"], "kind_name": INSERT_NAMES.get(i["kind"], i["kind"]),
+        out["inserts"] = [{"n": n, "from": i["from"], "to": i["to"], "kind": i.get("kind", "insert"), "kind_name": INSERT_NAMES.get(i.get("kind", "insert"), "вставка"),
                            "label": _ins_label(i)} for n, i in enumerate(plan.get("inserts", []))]
         out["windows"] = [{"from": w["from"], "to": w["to"], "kind": w["kind"], "label": w.get("title", "")} for w in plan.get("windows", [])]
         if plan.get("music"):

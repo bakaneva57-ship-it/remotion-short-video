@@ -110,11 +110,20 @@ async function req<T>(url: string, init?: RequestInit): Promise<T> {
 const post = <T,>(url: string, body: unknown) =>
   req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
+export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
+  source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
+export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; status: { state: string; text: string; pct: number } | null };
+
 export const api = {
+  insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
+  insertPick: (id: string, item: string, verdict: string, text = "") => post<{ ok: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan/${encodeURIComponent(item)}`, { verdict, text }),
+  reelPackage: (id: string) => req<{ caption?: string; music?: string; music_why?: string }>(`/api/videos/${encodeURIComponent(id)}/package`),
+  captions: (id: string) => req<CapSettings>(`/api/videos/${encodeURIComponent(id)}/captions`),
+  setCaptions: (id: string, size: number, font: string) => post<{ started: boolean }>(`/api/videos/${encodeURIComponent(id)}/captions`, { size, font }),
   overview: () => req<Overview>("/api/overview"),
   engines: () => req<EngineCard[]>("/api/engines"),
   engine: (id: string) => req<EngineFull>(`/api/engines/${encodeURIComponent(id)}`),
-  styles: () => req<{ id: string; name: string; engine: string | null }[]>("/api/styles"),
+  styles: () => req<{ id: string; name: string; engine: string | null; videos?: number; cover?: string | null; format?: string }[]>("/api/styles"),
   style: (id: string) => req<StyleFull>(`/api/styles/${encodeURIComponent(id)}`),
   projects: () => req<Project[]>("/api/projects"),
   uploads: (project: string) => req<{ project: string; batches: UploadBatch[] }>(`/api/uploads?project=${encodeURIComponent(project)}`),

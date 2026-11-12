@@ -7,6 +7,7 @@ import { Crumbs, Help } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
 import { WorkBar } from "../ui/WorkBar";
 import { VideoMark } from "../ui/VideoMark";
+import { CaptionBox, InsertsPlan, ReelPackage } from "../ui/InsertsPlan";
 
 const tc = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0").replace(".", ",")}`;
 const secs = (x: string | null) => {
@@ -235,6 +236,9 @@ export default function VideoReview() {
           <WorkBar videoId={id} initial={{ work: v.work ?? null, unsent: v.unsent ?? [], claude_alive: v.work?.claude_alive ?? false }}
             bump={bump} onDone={() => { full.reload(); tl.reload(); }} />
 
+          <ReelPackage videoId={id} />
+          <CaptionBox videoId={id} onRebuilt={() => { full.reload(); tl.reload(); }} />
+
           <div className="rv-compose">
             <div className="title-row small">
               <strong>Правка</strong>
@@ -276,6 +280,7 @@ export default function VideoReview() {
       {tl.data && tl.data.duration ? (
         <TimelineView id={id} tl={tl.data} t={t} onSeek={seek} target={target} onTarget={setTarget} />
       ) : <p className="small muted">{tl.data ? "Таймлайн появится, когда у ролика будет файл." : "Собираю таймлайн…"}</p>}
+      <InsertsPlan videoId={id} onSeek={seek} />
       {tl.data && !tl.data.has_plan && tl.data.duration && <p className="small muted">У этой версии нет плана: видны только кадры, без дорожек вставок.</p>}
     </div>
   );

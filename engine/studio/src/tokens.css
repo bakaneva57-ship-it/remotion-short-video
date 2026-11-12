@@ -640,3 +640,26 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .clip-proj-nums { display: flex; flex-direction: column; font-size: 12px; white-space: nowrap; }
 @media (max-width: 900px) { .clip-projs { grid-template-columns: 1fr; } }
 .vid-row td { vertical-align: middle; }
+
+/* «фраза → вставка → почему» (t-inserts-plan-ui) и субтитры (t-caption-size-ui) */
+.ip { display: grid; gap: var(--s2); }
+.ip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ip-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 120px auto; gap: var(--s3); align-items: start; padding: var(--s2) var(--s3); background: var(--glow); }
+.ip-row.ip-no { opacity: .55; }
+.ip-row.ip-yes { box-shadow: inset 3px 0 0 var(--ok); }
+.ip-row.ip-own { box-shadow: inset 3px 0 0 var(--pencil); }
+.ip-text { display: grid; gap: 2px; font-size: var(--t-body); }
+.ip-phrase { font-weight: 600; }
+.ip-pic img, .ip-pic video { width: 120px; height: 120px; object-fit: cover; display: block; background: var(--table-edge); }
+.ip-acts { display: flex; gap: var(--s1); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.ip-acts [aria-pressed="true"] { outline: 2px solid var(--focus); }
+.cap-box { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; padding: var(--s2) 0; border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .ip-row { grid-template-columns: auto minmax(0, 1fr); } .ip-pic, .ip-acts { grid-column: 2; } }
+/* «Стили» карточками с обложкой (t-styles-cards-edit) */
+.style-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3); }
+.style-cards li { display: grid; gap: 2px; align-content: start; }
+.sc-cover { display: grid; place-items: center; aspect-ratio: 9 / 16; max-height: 230px; background: var(--film); overflow: hidden; }
+.sc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-cover:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pkg summary { cursor: pointer; display: flex; gap: var(--s2); align-items: center; }
+.pkg-text { white-space: pre-line; margin: var(--s2) 0; max-width: 60ch; }
