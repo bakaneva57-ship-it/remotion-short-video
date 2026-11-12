@@ -18,7 +18,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
 type Word = { w: string; from: number; to: number };
-type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string };
+type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string; full?: boolean };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
 export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small"; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
@@ -246,7 +246,9 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
 
 const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
-const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => (
+const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => k.full ? (
+  <AbsoluteFill>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
+) : (
   <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
     {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} />}
     {k.label && <div style={{ fontFamily: serif, fontSize: 54, lineHeight: 1.05, color: "#F3E4EE", marginTop: 12, textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>{k.label}</div>}

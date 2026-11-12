@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
@@ -366,7 +367,7 @@ def main() -> None:
             s0 = k.get("from", at_phrase(k["phrase"]) if k.get("phrase") else 0.0)
             stickers.append({"src": f"etot/{a.src}-{nn}/{k['file']}", "from": s0, "to": round(min(dur, s0 + k.get("len", 2.6)), 2),
                              "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
-                             **({"label": k["label"]} if k.get("label") else {})})
+                             **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {})})
             shutil.copy(f, pub / k["file"])
         if par.get("sticker_sync"):  # её правка 13.11: «вставки должны пропадать одновременно, а не одна за одной»
             stickers.sort(key=lambda k: k["from"])
@@ -388,11 +389,12 @@ def main() -> None:
         if a.plan_only:
             st("done", "план обновлён", 100)
             return
+        PORT = 3300 + (zlib.crc32(a.src.encode()) % 60) * 40 + a.n  # порт зависит от источника: у разных источников один № не сталкивается (13.11)
         st("run", "рендер", 15)
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
-        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
+        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
                              cwd=REM, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             m = re.search(r"Rendered (\d+)/(\d+)", line)
@@ -403,7 +405,7 @@ def main() -> None:
         black = black_frames(outf)
         if black:  # ловушка 13.11: OffthreadVideo изредка отдаёт пустой кадр героя → рендер ещё раз
             st("run", f"чёрные кадры {black} — рендер заново", 50)
-            run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
+            run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
             if (black := black_frames(outf)):
                 raise RuntimeError(f"чёрные кадры после повторного рендера: {black}")
         st("done", "готово", 100)
