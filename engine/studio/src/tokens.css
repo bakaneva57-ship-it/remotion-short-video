@@ -663,3 +663,8 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .sc-cover:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pkg summary { cursor: pointer; display: flex; gap: var(--s2); align-items: center; }
 .pkg-text { white-space: pre-line; margin: var(--s2) 0; max-width: 60ch; }
+
+/* «Мне»: вопросы по ролику одной карточкой (13.11, studio-ui п. 61) */
+.me-qgroup { border: 1px solid var(--line, #ccd); border-radius: 6px; padding: var(--s2, 8px) var(--s3, 12px); margin-bottom: var(--s2, 8px); }
+.me-qgroup h3 { font-size: 15px; margin: 0 0 4px; }
+.me-qgroup .me-row { border: 0; padding-left: 0; }

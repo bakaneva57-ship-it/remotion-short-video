@@ -29,15 +29,13 @@ export default function ForYou() {
   // Вопрос конкретно (п. 36): ролик, кадр на нужной секунде, «▶ кусок», ответ кнопкой или своими словами — и сразу в работу (п. 39)
   const ask = (t: MeTask) => (
     <li key={t.key} className="me-row me-ask">
-      {t.file && <video className="me-frame" src={`${t.file}#t=${t.at ?? 0}`} preload="metadata" controls playsInline
-        onPlay={(e) => { const v = e.currentTarget; if (t.at != null && Math.abs(v.currentTime - t.at) > 6) v.currentTime = Math.max(0, t.at - 2); }} />}
       <div className="me-text">
-        <b>{t.video}</b>{t.at != null && <span className="muted"> · {mmss(t.at)}</span>}
+        {t.at != null && <span className="muted small">{mmss(t.at)} · </span>}
         <p className="me-q">{t.title}</p>
         {said[t.key] ? <p className="small">✓ {said[t.key]}</p> : (
           <>
             <div className="me-choices">
-              {["Оставить как есть", ...(t.choices ?? []).filter((c) => c !== "Оставить как есть")].map((c) => <button key={c} disabled={busy === t.key} onClick={() => answer(t, c)}>{c}</button>)}
+              {(t.choices?.length ? t.choices : ["Оставить как есть"]).map((c) => <button key={c} disabled={busy === t.key} onClick={() => answer(t, c)}>{c}</button>)}
               {(t.options ?? []).map((o, i) => (
                 <button key={i} className="me-opt" disabled={busy === t.key} onClick={() => answer(t, "", i)}>
                   {o.url && <img src={o.url} alt="" />}{o.label || `вариант ${i + 1}`}
@@ -88,6 +86,22 @@ export default function ForYou() {
       {data.tasks.length === 0 && <p className="me-empty">От вас сейчас ничего не нужно.</p>}
       {GROUPS.map(([k, label]) => {
         const part = data.tasks.filter((t) => t.kind === k);
+        // 13.11 её правка (studio-ui п. 61): вопросы по ролику — одной карточкой без видео (видео = «согласуй финал»), ссылка на страницу ролика
+        if (k === "answer" && part.length) {
+          const by = new Map<string, MeTask[]>();
+          part.forEach((t) => by.set(t.subject ?? "", [...(by.get(t.subject ?? "") ?? []), t]));
+          return (
+            <section className="section" key={k}>
+              <h2>Вопросы <span className="muted small">{part.length}</span></h2>
+              {[...by].map(([subj, qs]) => (
+                <div className="me-qgroup" key={subj}>
+                  <h3>{subj ? <>По ролику «{qs[0].video}»: {qs.length} {qs.length === 1 ? "вопрос" : qs.length < 5 ? "вопроса" : "вопросов"} <Link className="small" to={qs[0].link}>страница ролика →</Link></> : "Общие вопросы"}</h3>
+                  <ul className="me-list">{qs.map((t) => (t.subject ? ask(t) : row(t)))}</ul>
+                </div>
+              ))}
+            </section>
+          );
+        }
         return part.length ? (
           <section className="section" key={k}>
             <h2>{label} <span className="muted small">{part.length}</span></h2>

@@ -17,7 +17,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None, "sticker_sync": False}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -169,6 +169,12 @@ def layout_filter(layout, sx, split_x):
     if layout == "full":
         return "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2"
     return "[0:v]split[a][b];[a]crop=665:377:590:53,scale=1080:608:flags=lanczos[top];[b]crop=590:720:0:0,scale=1080:1312:flags=lanczos[bot];[top][bot]vstack"
+
+
+def black_frames(f: Path) -> list:
+    """Секунды почти чёрных кадров готового ролика (ffmpeg blackframe)."""
+    r = subprocess.run(["ffmpeg", "-i", str(f), "-vf", "blackframe=amount=90", "-an", "-f", "null", "-"], capture_output=True, text=True)
+    return [float(m) for m in re.findall(r"blackframe.* t:([0-9.]+)", r.stderr)]
 
 
 def run(cmd, **kw):
@@ -356,6 +362,17 @@ def main() -> None:
                              "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
                              **({"label": k["label"]} if k.get("label") else {})})
             shutil.copy(f, pub / k["file"])
+        if par.get("sticker_sync"):  # её правка 13.11: «вставки должны пропадать одновременно, а не одна за одной»
+            stickers.sort(key=lambda k: k["from"])
+            group: list = []
+            for k in [*stickers, None]:
+                if k is None or (group and k["from"] >= max(g["to"] for g in group)):
+                    end = max((g["to"] for g in group), default=0)
+                    for g in group:
+                        g["to"] = end
+                    group = []
+                if k is not None:
+                    group.append(k)
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
                 **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
                 "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
@@ -377,6 +394,12 @@ def main() -> None:
                 st("run", "рендер", 15 + int(80 * int(m[1]) / int(m[2])))
         if p.wait() != 0:
             raise RuntimeError("рендер Remotion не удался")
+        black = black_frames(outf)
+        if black:  # ловушка 13.11: OffthreadVideo изредка отдаёт пустой кадр героя → рендер ещё раз
+            st("run", f"чёрные кадры {black} — рендер заново", 50)
+            run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(3300 + a.n), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
+            if (black := black_frames(outf)):
+                raise RuntimeError(f"чёрные кадры после повторного рендера: {black}")
         st("done", "готово", 100)
     except Exception as e:  # noqa: BLE001
         st("failed", str(e)[:200])
