@@ -287,6 +287,29 @@ def _lufs(video: Path) -> float | None:
     return float(m[-1]) if m else None
 
 
+def _stem_lufs(src: Path, stream: int | None = None) -> float | None:
+    """Громкость одной дорожки (LUFS): stream — номер аудиодорожки файла, None — весь файл."""
+    cmd = ["ffmpeg", "-hide_banner", "-i", str(src)] + (["-map", f"0:a:{stream}"] if stream is not None else []) + ["-af", "ebur128", "-f", "null", "-"]
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(cmd, capture_output=True, text=True).stderr)
+    return float(m[-1]) if m else None
+
+
+def music_gap(video: Path, plan: dict[str, Any] | None) -> tuple[float | None, str]:
+    """П2 (правило музыки 13.11): разрыв голос−музыка в дБ. Нужны раздельные дорожки: в плане voice/music (файлы)
+    или в файле ≥ 2 аудиодорожек (0 — голос, 1 — музыка). В обычном mp4 они уже слиты: вернёт (None, причина)."""
+    voice = music = None
+    if plan and plan.get("voice") and plan.get("music"):
+        voice, music = _stem_lufs(Path(plan["voice"])), _stem_lufs(Path(plan["music"]))
+    else:
+        n = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", str(video)],
+                           capture_output=True, text=True).stdout.split()
+        if len(n) >= 2:
+            voice, music = _stem_lufs(video, 0), _stem_lufs(video, 1)
+    if voice is None or music is None:
+        return None, "нет раздельных дорожек голос/музыка (дорожки слиты в одну), замер невозможен"
+    return round(voice - music, 1), f"голос {voice} LUFS, музыка {music} LUFS"
+
+
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
           rules: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -400,6 +423,13 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         seen = sorted({round(t["from"], 1) for t in rd["text"] if account in t["s"].lower().replace(" ", "")}
                       | ({0.0} if any(account in w.lower().replace(" ", "") for w in rd.get("watermark", [])) else set()))
         add("account", f"Ника {account} нет нигде (правило 6.11)", 4, seen, f"ник в кадре: {len(seen)}")
+
+    gap, gap_txt = music_gap(video, plan)
+    if gap is None:  # предупреждение: ограничение, а не провал
+        checks.append({"id": "music_gap", "rule": "Музыка ≥ 15 дБ ниже голоса (П2)", "weight": 0, "ok": True, "earned": 0,
+                       "detail": "предупреждение: " + gap_txt, "seconds": []})
+    else:
+        add("music_gap", "Музыка ≥ 15 дБ ниже голоса (П2)", 6, [] if gap >= 15 else [0.0], f"разрыв {gap} дБ ({gap_txt}), цель 18–22")
 
     match: dict[str, Any] = {}
     # 7.11: сверка со стилем — только если формат ролика совпадает с форматом стиля («отходить не от стиля, а от формата»)
