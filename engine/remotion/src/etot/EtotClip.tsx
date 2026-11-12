@@ -85,7 +85,10 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const t = frame / FPS;
   const ins = React.useMemo(() => slots(plan.inserts, etotFrames(plan)), [plan]);
   const quiet = plan.inserts.some((i) => i.noCap && t >= i.from && t < i.to);
-  const cap = quiet ? undefined : plan.captions.find((c) => t >= c.from && t < c.to);
+  const cap0 = quiet ? undefined : plan.captions.find((c) => t >= c.from && t < c.to);
+  // её правка 12.11 «не надо два раза "читай описание"»: на этих словах подписью служит сама плашка концовки (rule:0161 не нарушается)
+  const sameAsOutro = (c: typeof cap0) => !!c && !!plan.outro && !plan.outro.cover && t >= plan.outro.from && /описан/i.test(`${c.small ?? ""} ${c.big}`);
+  const cap = sameAsOutro(cap0) ? undefined : cap0;
   const list = plan.lists?.find((l) => t >= l.from && t < l.to);
   const pop = cap ? interpolate(t, [cap.from, cap.from + 0.14], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const onIns = ins.some((i) => frame >= i.s && frame < i.e);
@@ -164,13 +167,19 @@ const SAFE_BOTTOM = 440;  // «читай описание» — внизу, н�
 // Концовка «читай описание»: внизу, над подписью Инсты, со стрелкой вниз, которая покачивается (её правка 11.11:
 // «"читай описание" слишком высоко, должно быть внизу и со стрелочкой, которая ведёт вниз»)
 const OutroDown: React.FC<{ text: string; t: number; font: string }> = ({ text, t, font }) => {
-  const k = interpolate(t, [0.05, 0.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const bob = Math.sin(t * 6) * 12;
+  // 12.11 по рефам (research/2026-11-12-концовки-читай-описание.md): компактная капсула-кнопка вместо крупного текста,
+  // стрелка отдельно с отступом 36 px, лёгкий «отскок» при появлении
+  const k = interpolate(t, [0.05, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.4)) });
+  const a = interpolate(t, [0.35, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const bob = Math.sin(t * 5) * 9;
   return (
-    <div style={{ position: "absolute", left: 60, right: 120, bottom: SAFE_BOTTOM, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
-      <div style={{ fontFamily: font, fontWeight: 700, fontSize: 64, lineHeight: 1.1, color: "#FFFFFF", textShadow: SHADOW, textAlign: "center" }}>{text}</div>
-      <svg width={120} height={130} viewBox="0 0 84 96" style={{ transform: `translateY(${bob - 12}px)`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
-        <path d="M42 6 V78 M12 50 L42 82 L72 50" fill="none" stroke={CREAM} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+    <div style={{ position: "absolute", left: 60, right: 120, bottom: SAFE_BOTTOM - 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 36 }}>
+      <div style={{ opacity: Math.min(1, k), transform: `scale(${0.85 + 0.15 * k})`, display: "flex", alignItems: "center", gap: 18, padding: "22px 40px 24px", borderRadius: 999, background: CREAM, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+        <div style={{ width: 16, height: 16, borderRadius: 8, background: RED }} />
+        <div style={{ fontFamily: font, fontWeight: 600, fontSize: 50, lineHeight: 1, letterSpacing: -0.5, color: "#1C1A17" }}>{text}</div>
+      </div>
+      <svg width={64} height={72} viewBox="0 0 84 96" style={{ opacity: a, transform: `translateY(${bob}px)`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
+        <path d="M42 8 V80 M18 56 L42 82 L66 56" fill="none" stroke={CREAM} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );
