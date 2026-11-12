@@ -17,8 +17,14 @@ export default function ForYou() {
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const act = (key: string, f: () => Promise<unknown>) => { setBusy(key); f().then(() => { reload(); window.dispatchEvent(new Event("me-changed")); }).finally(() => setBusy("")); };
-  const answer = (t: MeTask, text: string, pick?: number) => act(t.key, () =>
-    api.answer(t.subject!, t.key, text, pick).then((r) => setSaid((m) => ({ ...m, [t.key]: r.message ?? "ответ записан" }))));
+  // 12.11 её «нажимаю Ответить — ничего не происходит»: ✓ «ответ записан» видно 2,5 с, потом пункт уходит
+  const answer = (t: MeTask, text: string, pick?: number) => {
+    setBusy(t.key);
+    api.answer(t.subject!, t.key, text, pick)
+      .then((r) => { setSaid((m) => ({ ...m, [t.key]: `ответ записан: «${text || "вариант"}» — ${r.message ?? "в работе"}` })); setTimeout(() => { reload(); window.dispatchEvent(new Event("me-changed")); }, 2500); })
+      .catch((e) => setSaid((m) => ({ ...m, [t.key]: `не сохранилось: ${e}` })))
+      .finally(() => setBusy(""));
+  };
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   // Вопрос конкретно (п. 36): ролик, кадр на нужной секунде, «▶ кусок», ответ кнопкой или своими словами — и сразу в работу (п. 39)
   const ask = (t: MeTask) => (

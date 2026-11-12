@@ -1286,7 +1286,10 @@ def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
         msg = _auto_rebuild(video_id, {"inserts": {slot: {"media": [media]}}}, ev["id"], f"вставка: {picked}")
         _fresh()
         return {"event": ev["id"], "message": msg}
-    msg = _to_work(video_id, "answer")
+    try:  # 12.11: ответ уже в Базе — сбой заказа не должен давать 500 (иначе она видит «ничего не происходит»)
+        msg = _to_work(video_id, "answer")
+    except Exception as e:  # noqa: BLE001
+        msg = f"записан, но в работу не ушёл: {e}"
     _fresh()
     return {"event": ev["id"], "message": f"ответ {msg}"}
 

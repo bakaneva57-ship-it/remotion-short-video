@@ -150,8 +150,9 @@ def for_you() -> list[dict[str, Any]]:
         made = E.find("video.created", vid)
         return (made[-1]["data"].get("title") if made else None) or vid.split("/")[-1]
 
-    def her_last(vid: str) -> str:  # 11.11 вечер: её правка, ответ или оценка после — значит, она уже сделала своё, задачу не кидаем
-        return max((x["time"] for x in E.find(("feedback.said", "question.answered", "decision.recorded", "work.requested"), vid)
+    def her_last(vid: str, answers: bool = True) -> str:  # 11.11 вечер: её правка, ответ или оценка после — значит, она уже сделала своё, задачу не кидаем
+        kinds = ("feedback.said", "question.answered", "decision.recorded", "work.requested") if answers else ("feedback.said", "decision.recorded")
+        return max((x["time"] for x in E.find(kinds, vid)
                     if x["actor"] == "user"), default="")
 
     for vid, e in last.items():
@@ -161,7 +162,7 @@ def for_you() -> list[dict[str, Any]]:
     for subj in {q["subject"] for q in E.find("question.asked")}:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):
-            if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff and q["time"] > her_last(subj):  # 11.11: «посмотрела» гасит и вопрос
+            if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff and q["time"] > her_last(subj, answers=False):  # 11.11: «посмотрела» гасит и вопрос; 12.11: ответ на один вопрос не прячет соседние (её «ничего не происходит»)
                 d = q["data"]  # 11.11 п. 36: конкретно — ролик, секунда, кадр из черновика, варианты кнопками
                 tasks.append({"kind": "answer", "key": q["id"], "video": name(subj), "title": str(d.get("text", "")),
                               "link": f"/video/{quote(subj, safe='')}", "time": q["time"], "subject": subj,

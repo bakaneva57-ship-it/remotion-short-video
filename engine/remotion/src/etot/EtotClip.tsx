@@ -92,7 +92,9 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const sm = plan.smallSize ?? 40;
   const outroCover = !!plan.outro?.cover && t >= plan.outro.from;
   // в концовке с обложкой подпись уходит под карточку; в концовке «читай описание» подпись не прыгает (надпись со стрелкой ниже неё)
-  const top = `${(outroCover ? 0.72 : onIns ? plan.capYIns ?? plan.capY : plan.capY) * 100}%`;
+  const outroDown = !!plan.outro && !plan.outro.cover && t >= plan.outro.from;
+  // её ответ 12.11: «текст вообще нигде и никогда не должен заходить на другой текст» — в концовке подпись над «читай описание»
+  const top = `${(outroCover ? 0.72 : outroDown ? Math.min(plan.capY, 0.55) : onIns ? plan.capYIns ?? plan.capY : plan.capY) * 100}%`;
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
@@ -143,7 +145,7 @@ const Title: React.FC<{ text: string; to: number; t: number; font: string }> = (
     for (let i = 1; i < words.length; i++) if (Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length) < Math.abs(words.slice(0, best).join(" ").length - words.slice(best).join(" ").length)) best = i;
     lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
   }
-  const size = Math.min(130, 900 / (Math.max(...lines.map((l) => l.length)) * 0.42));
+  const size = Math.min(lines.length > 1 ? 104 : 130, 900 / (Math.max(...lines.map((l) => l.length)) * 0.42));  // 12.11: два ряда по 130 закрывали глаза (tf-clients, rule:0108)
   const o = interpolate(t, [0, 0.25, to - 0.35, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", left: 60, right: 120, top: SAFE_TOP, textAlign: "center", opacity: o, transform: `translateY(${(1 - Math.min(1, o * 1.5)) * 12}px)` }}>
