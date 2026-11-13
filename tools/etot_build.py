@@ -468,7 +468,7 @@ def main() -> None:
         # на экране «Вставки» не рендерим. Ночью — --unapproved, черновик получает метку «не согласовано».
         items = json.loads(pf.read_text(encoding="utf-8")).get("items", []) if pf.is_file() else []
         unanswered = [i.get("file") or i.get("phrase", "?") for i in items if not i.get("verdict")]
-        if (not pf.is_file() or unanswered) and ins:
+        if (not pf.is_file() or unanswered) and (ins or stickers):
             why = "нет плана вставок (inserts.plan.json)" if not pf.is_file() else f"без её ответа: {len(unanswered)} — " + ", ".join(map(str, unanswered[:5]))
             if not a.unapproved:
                 st("error", "вставки не согласованы: " + why, 100)

@@ -82,17 +82,17 @@ def prep(srcs: list[Path], name: str) -> None:
     print("ВРЕМЯ:", t)
 
 
-def build(name: str, version: str, title: str | None) -> None:
+def build(name: str, version: str, title: str | None, style: str | None = None, unapproved: bool = False) -> None:
     rec = json.loads(RECIPE.read_text(encoding="utf-8"))
     d = CLIPS / name / "01"
     timing(d, "build_start")
     src = HOME / json.loads((d / "montage.json").read_text(encoding="utf-8"))["source"]
-    subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), name, "1", "0", f"{dur(src):.2f}"], check=True,
+    subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), name, "1", "0", f"{dur(src):.2f}", *(["--unapproved"] if unapproved else [])], check=True,
                    env={**os.environ, "ETOT_DRAFT": "1"})
     out = OUT / f"нарезка-{name.lower()}-01-ЭТОТ.mp4"
     vdir = HOME / "projects/dadaria-reels/videos" / name
     vdir.mkdir(parents=True, exist_ok=True)
-    cmd = [str(HOME / "tools/factory"), "video", "draft", str(out), "--video", f"video:dadaria-reels/{name}", "--style", rec["style"],
+    cmd = [str(HOME / "tools/factory"), "video", "draft", str(out), "--video", f"video:dadaria-reels/{name}", "--style", style or rec["style"],
            "--version", version, "--plan", str(d / "plan.json")]
     subprocess.run(cmd + (["--title", title] if title else []), check=True)
     t = timing(d, "build_done")
@@ -106,5 +106,7 @@ if __name__ == "__main__":
     ap.add_argument("srcs", nargs="*", type=Path, help="prep: исходники по порядку (iPhone можно как есть)")
     ap.add_argument("--version", default="черновик 1")
     ap.add_argument("--title")
+    ap.add_argument("--style", help="style:… — если не стиль рецепта (Ультра, Девчачий)")
+    ap.add_argument("--unapproved", action="store_true", help="собрать без её ответов по вставкам (метка «не согласовано»)")
     a = ap.parse_args()
-    prep(a.srcs, a.arg) if a.cmd == "prep" else build(a.arg, a.version, a.title)
+    prep(a.srcs, a.arg) if a.cmd == "prep" else build(a.arg, a.version, a.title, a.style, a.unapproved)
