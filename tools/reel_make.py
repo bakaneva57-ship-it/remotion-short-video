@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ролик из исходника за 30 минут (architecture/reel-30min-v0.1.md): prep — папка, рецепт, вырез пауз, слова, места «что показать»; build — черновик в Студию.
-Использование: python3 tools/reel_make.py prep <исходник> <имя>  |  python3 tools/reel_make.py build <имя> [--version "черновик 1"] [--title …]
+Использование: python3 tools/reel_make.py prep <имя> <исходник> [исходник…]  |  python3 tools/reel_make.py build <имя> [--version "черновик 1"] [--title …]
 Данные: projects/dadaria-reels/media/clip-inserts/<имя>/01/ (montage.json, words.json, spots.json, timing.json)."""
 from __future__ import annotations
 import argparse
@@ -33,11 +33,33 @@ def timing(d: Path, key: str) -> dict:
     return t
 
 
-def prep(src: Path, name: str) -> None:
+def normalize(srcs: list[Path], d: Path) -> Path:
+    """Исходники с iPhone (HEVC, 60 к/с, несколько файлов) → один source.mp4: H.264 30 к/с через libx264.
+    Только libx264: h264_videotoolbox на HEVC с iPhone дал битый файл (pitfalls, 14.11)."""
+    out = d / "source.mp4"
+    if out.is_file() and out.stat().st_mtime > max(s.stat().st_mtime for s in srcs):
+        return out
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for s in srcs:
+        cmd += ["-i", str(s)]
+    n = len(srcs)
+    fg = "".join(f"[{i}:v:0]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
+                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]aresample=48000[a{i}];" for i in range(n))
+    fg += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
+    cmd += ["-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-g", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    if abs(dur(out) - sum(dur(s) for s in srcs)) > 1.0:
+        sys.exit(f"source.mp4 по длине не сходится с исходниками — проверить {out}")
+    return out
+
+
+def prep(srcs: list[Path], name: str) -> None:
     rec = json.loads(RECIPE.read_text(encoding="utf-8"))
     d = CLIPS / name / "01"
     d.mkdir(parents=True, exist_ok=True)
     timing(d, "prep_start")
+    src = normalize(srcs, d)
     mf = d / "montage.json"
     m = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
     m = {**rec["montage"], **m, "source": str(src.resolve().relative_to(HOME))}
@@ -80,9 +102,9 @@ def build(name: str, version: str, title: str | None) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prep", "build"])
-    ap.add_argument("arg")
-    ap.add_argument("name", nargs="?")
+    ap.add_argument("arg", help="prep: имя ролика; build: имя ролика")
+    ap.add_argument("srcs", nargs="*", type=Path, help="prep: исходники по порядку (iPhone можно как есть)")
     ap.add_argument("--version", default="черновик 1")
     ap.add_argument("--title")
     a = ap.parse_args()
-    prep(Path(a.arg), a.name) if a.cmd == "prep" else build(a.arg, a.version, a.title)
+    prep(a.srcs, a.arg) if a.cmd == "prep" else build(a.arg, a.version, a.title)
