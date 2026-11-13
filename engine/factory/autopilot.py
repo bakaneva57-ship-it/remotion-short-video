@@ -14,7 +14,7 @@ from urllib.parse import quote
 from typing import Any
 
 from . import events as E, work as W
-from .paths import CACHE, ENGINE, RENDERS
+from .paths import CACHE, ENGINE, KNOWLEDGE, RENDERS
 
 SEEN = CACHE / "user_seen.json"
 FILES = CACHE / "drafts_seen.json"
@@ -172,6 +172,25 @@ def for_you() -> list[dict[str, Any]]:
                               "link": f"/video/{quote(subj, safe='')}", "time": q["time"], "subject": subj,
                               "at": d.get("at"), "choices": d.get("choices", []), "file": draft_url(subj),
                               "options": [{"label": o.get("label", ""), "url": public_url(o.get("src", ""))} for o in d.get("options", [])]})
+    # 13.11 её слова: «все что мне нужно смотреть лучше в "мне" кидать» — свежие нарезки (файл …-ЭТОТ.mp4) тоже сюда
+    titles: dict[str, dict] = {}
+    for tf in (KNOWLEDGE / "clips").glob("thesis-*.json"):
+        try:
+            titles[tf.stem[7:].lower()] = json.loads(tf.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    clip_cut = (datetime.now().astimezone() - timedelta(hours=12)).isoformat(timespec="seconds")
+    for f in (RENDERS / "ЧЕРНОВИКИ" / "нарезка").glob("нарезка-*-ЭТОТ.mp4"):
+        m = re.match(r"нарезка-(.+)-(\d\d)-ЭТОТ$", f.stem)
+        if not m:
+            continue
+        t = datetime.fromtimestamp(f.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+        cid = f"clip:{m[1].lower()}-{m[2]}"
+        ti = (titles.get(m[1].lower(), {}).get(str(int(m[2])), {}).get("titles") or [""])[0]
+        if not ti or t < clip_cut or seen.get(cid, "") >= t or her_last(cid) >= t:  # только свежие (12 ч) и с названием — иначе «Мне» тонет в старых нарезках
+            continue
+        tasks.append({"kind": "watch", "key": cid, "video": f"Нарезка {int(m[2])}" + (f" · {ti}" if ti else ""), "title": "новая версия нарезки",
+                      "link": "/clips", "time": t, "file": f"/files/renders/{f.relative_to(RENDERS)}"})
     # «Куда отнести файл» ей больше не показываем (13.11: «я не знаю, куда отнести файл… я вообще не знаю, как он выглядит») — разносит Claude сам
     # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)
     return sorted(tasks, key=lambda t: t["time"], reverse=True)

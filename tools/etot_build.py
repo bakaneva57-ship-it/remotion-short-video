@@ -187,7 +187,10 @@ def heal_black(base: Path) -> list:
     bl = black_frames(base)
     if not bl:
         return []
-    fr = sorted({round(t * 30) for t in bl})
+    # 13.11 нарезка 8: исходник 29,97 к/с — номер кадра по 30 промахивался на 3 кадра
+    rr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", str(base)], capture_output=True, text=True).stdout.strip().split("/")
+    fps = float(rr[0]) / float(rr[1]) if len(rr) == 2 and float(rr[1]) else 30.0
+    fr = sorted({int(t * fps + 0.001) for t in bl})
     runs, cur = [], [fr[0]]
     for k in fr[1:]:
         if k - cur[-1] <= 2:
@@ -209,7 +212,14 @@ def heal_black(base: Path) -> list:
 def black_frames(f: Path) -> list:
     """Секунды почти чёрных кадров готового ролика (ffmpeg blackframe)."""
     r = subprocess.run(["ffmpeg", "-i", str(f), "-vf", "blackframe=amount=90", "-an", "-f", "null", "-"], capture_output=True, text=True)
-    return [float(m) for m in re.findall(r"blackframe.* t:([0-9.]+)", r.stderr)]
+    out = [float(m) for m in re.findall(r"blackframe.* t:([0-9.]+)", r.stderr)]
+    # 13.11 нарезка 8: почти чёрный кадр исходника blackframe пропускал → ещё blackdetect (порог яркости 0,1)
+    r2 = subprocess.run(["ffmpeg", "-i", str(f), "-vf", "blackdetect=d=0.01:pix_th=0.1", "-an", "-f", "null", "-"], capture_output=True, text=True)
+    for a0, a1 in re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", r2.stderr):
+        t = float(a0)
+        while t < float(a1) - 0.001:
+            out.append(round(t, 3)); t += 1 / 30
+    return sorted(set(out))
 
 
 def run(cmd, **kw):
