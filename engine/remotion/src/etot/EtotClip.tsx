@@ -14,6 +14,19 @@ const FPS = 30;
 const FADE = 4; // кадров: переход база ↔ вставка; между встык стоящими вставками — чистая склейка без фейда
 const SEAM = 3; // кадров: щель между вставками меньше этого считается стыком (защита от округления)
 const SHADOW = "0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)";
+// «по 3-4 слова в предложении максимум, не переносить на 2 строки» (13.11): фраза делится на равные куски ≤ 4 слов,
+// кусок показывается по своей доле времени фразы (доля по числу знаков — ближе к темпу речи).
+export const phraseChunk = (text: string, k: number): string => {
+  const w = text.split(/\s+/).filter(Boolean);
+  if (w.length <= 4) return w.join(" ");
+  const n = Math.ceil(w.length / 4), size = Math.ceil(w.length / n);
+  const chunks: string[][] = [];
+  for (let i = 0; i < w.length; i += size) chunks.push(w.slice(i, i + size));
+  const lens = chunks.map((c) => c.join(" ").length), total = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  for (let i = 0; i < chunks.length; i++) { acc += lens[i] / total; if (k < acc) return chunks[i].join(" "); }
+  return chunks[chunks.length - 1].join(" ");
+};
 type Cap = { from: number; to: number; small: string; big: string; key?: boolean; mode?: "list"; list?: number; item?: number };
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
@@ -128,7 +141,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           {plan.outro.cover ? <OutroCover cover={plan.outro.cover} text={plan.outro.text} t={t - plan.outro.from} font={small} /> : <OutroDown text={plan.outro.text} t={t - plan.outro.from} font={small} />}
         </AbsoluteFill>
       )}
-      {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={big} top={plan.capY} />)}
+      {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={serif} top={plan.capY} />)}
       {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} />)}
       {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
@@ -139,8 +152,8 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           : { position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
       {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
-        <div style={{ position: "absolute", left: 90, right: 150, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
-          {`${cap.small ?? ""} ${cap.big}`.trim().toLowerCase().replace(/[.,!?:;«»"—]/g, "")}
+        <div style={{ position: "absolute", left: 40, right: 40, top: `${plan.capY * 100}%`, textAlign: "center", whiteSpace: "nowrap", fontFamily: capF, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
+          {phraseChunk(`${cap.small ?? ""} ${cap.big}`.trim().toLowerCase().replace(/[.,!?:;«»"—]/g, ""), (t - cap.from) / Math.max(0.01, cap.to - cap.from))}
         </div>
       )}
       {plan.capMode ? null : list ? (
@@ -172,8 +185,10 @@ const NumBadge: React.FC<{ n: number; t: number; d: number; font: string; top: n
   const k = interpolate(t, [0, 0.3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
   const o = interpolate(t, [0, 0.12, d - 0.25, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 70, top: `calc(${top * 100}% - 190px)`, width: 150, height: 150, borderRadius: 75, background: RED, border: `7px solid ${CREAM}`, boxShadow: "0 12px 34px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", opacity: o, transform: `scale(${0.4 + 0.6 * k}) rotate(${(1 - k) * -20}deg)` }}>
-      <div style={{ fontFamily: font, fontWeight: 800, fontSize: 104, lineHeight: 1, color: CREAM, marginTop: 6 }}>{n}</div>
+    // «нам нужны цифры более эстетичные не в кружке» (12.11): крупная антиква курсивом «01» + тонкая черта, без плашки
+    <div style={{ position: "absolute", left: 72, top: `calc(${top * 100}% - 230px)`, opacity: o, transform: `translateY(${(1 - k) * 24}px)`, display: "flex", alignItems: "flex-end", gap: 18 }}>
+      <div style={{ fontFamily: font, fontWeight: 400, fontSize: 170, lineHeight: 0.9, color: CREAM, textShadow: "0 4px 22px rgba(0,0,0,0.55)" }}>{String(n).padStart(2, "0")}</div>
+      <div style={{ width: 90 * k, height: 3, background: CREAM, marginBottom: 26, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />
     </div>
   );
 };
