@@ -412,6 +412,14 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     from pathlib import Path as _P
     rep = Report("video draft", as_json)
     path = str(_P(file).resolve())
+    # Правило в коде (14.11: «я вообще не увидела, где ты это сделал… как ты эти стили повторил?»): черновик без стиля
+    # и без строки «Как повторён стиль» в PASSPORT ролика в Студию не попадает.
+    if not style_id:
+        rep.fail("нужен --style style:… — без стиля черновик не принимается (правило 14.11)")
+    from .paths import FACTORY as _F
+    _pp = _F / "projects" / video_id.removeprefix("video:").split("/")[0] / "videos" / video_id.split("/", 1)[1] / "PASSPORT.md"
+    if not _pp.is_file() or "как повторён стиль" not in _pp.read_text(encoding="utf-8").lower():
+        rep.fail(f"в {_pp.relative_to(_F)} нет строки «Как повторён стиль: …» (что взято из рефа) — правило 14.11")
     if not ev_mod.find("video.created", video_id):
         if not title:
             rep.fail("новый ролик: нужен --title")

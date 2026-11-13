@@ -233,6 +233,7 @@ def main() -> None:
     ap.add_argument("t_from", type=float)
     ap.add_argument("t_to", type=float)
     ap.add_argument("--plan-only", action="store_true")
+    ap.add_argument("--unapproved", action="store_true", help="ночь: собрать без её ответов по вставкам, с меткой «не согласовано»")
     a = ap.parse_args()
     d = HOME / "projects/dadaria-reels/media/clip-inserts" / a.src / f"{a.n:02d}"
     d.mkdir(parents=True, exist_ok=True)
@@ -420,17 +421,25 @@ def main() -> None:
                              "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), **({"h": k["h"]} if k.get("h") else {}), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
                              **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {})})
             shutil.copy(f, pub / k["file"])
-        if par.get("sticker_sync"):  # её правка 13.11: «вставки должны пропадать одновременно, а не одна за одной»
-            stickers.sort(key=lambda k: k["from"])
-            group: list = []
-            for k in [*stickers, None]:
-                if k is None or (group and k["from"] >= max(g["to"] for g in group)):
-                    end = max((g["to"] for g in group), default=0)
-                    for g in group:
-                        g["to"] = end
-                    group = []
-                if k is not None:
-                    group.append(k)
+        # Правило в коде (её правки 13.11 и 14.11 tf-content: «появляются друг за другом… потом совместно исчезают»):
+        # наклейки, что встречаются на экране, — группа ≤ 2, общий старт, общий конец, висит ≤ 4 с. Всегда, не по флагу.
+        stickers.sort(key=lambda k: k["from"])
+        group: list = []
+        # Вместе — только если вторая встаёт ≤ 1,5 с после первой (не уводим её от своей фразы); иначе прошлая группа
+        # уходит в момент появления следующей — лесенки «одна за другой, потом все разом» не бывает.
+        def _close(g: list, cut: float = 1e9) -> None:
+            if g:
+                s0 = g[0]["from"]
+                end = round(min(dur, s0 + 4.0, max(x["to"] for x in g), max(cut, s0 + 1.0)), 2)
+                for x in g:
+                    x["from"], x["to"] = s0, end
+        for k in stickers:
+            if group and not k.get("full") and not group[0].get("full") and len(group) < 2 and k["from"] - group[0]["from"] <= 1.5:
+                group.append(k)
+            else:
+                _close(group, k["from"])
+                group = [k]
+        _close(group)
         # Правило в коде (её правка 14.11 tf-content: «не видит одна вставка»): наклейки, висящие одновременно, не должны
         # закрывать друг друга (> 30 % площади), иначе сборка останавливается — правим раскладку, а не показываем ей.
         clash = []
@@ -455,6 +464,18 @@ def main() -> None:
         if a.plan_only:
             st("done", "план обновлён", 100)
             return
+        # Правило в коде (её правки 12.11, 14.11: «нужно снова согласовывать вставки»): без её ответа на каждую вставку
+        # на экране «Вставки» не рендерим. Ночью — --unapproved, черновик получает метку «не согласовано».
+        items = json.loads(pf.read_text(encoding="utf-8")).get("items", []) if pf.is_file() else []
+        unanswered = [i.get("file") or i.get("phrase", "?") for i in items if not i.get("verdict")]
+        if (not pf.is_file() or unanswered) and ins:
+            why = "нет плана вставок (inserts.plan.json)" if not pf.is_file() else f"без её ответа: {len(unanswered)} — " + ", ".join(map(str, unanswered[:5]))
+            if not a.unapproved:
+                st("error", "вставки не согласованы: " + why, 100)
+                sys.exit("вставки не согласованы (правило 14.11): " + why + ". Ответ — экран «Вставки» в Студии; ночью --unapproved")
+            plan["unapproved"] = True
+            (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+            print("⚠ не согласовано:", why)
         PORT = 3300 + (zlib.crc32(a.src.encode()) % 60) * 40 + a.n  # порт зависит от источника: у разных источников один № не сталкивается (13.11)
         while True:  # занят другим рендером (хэши разных источников могут совпасть) — берём следующий свободный
             with socket.socket() as sk:
