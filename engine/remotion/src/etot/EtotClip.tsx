@@ -227,9 +227,8 @@ const OutroDown: React.FC<{ text: string; t: number; font: string }> = ({ text, 
   const a = interpolate(t, [0.35, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const bob = Math.sin(t * 5) * 9;
   return (
-    <div style={{ position: "absolute", left: 60, right: 120, bottom: SAFE_BOTTOM - 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 36 }}>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: SAFE_BOTTOM - 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 36 }}>  {/* «"читай описание" должно быть по центру четко выровнено» (13.11) */}
       <div style={{ opacity: Math.min(1, k), transform: `scale(${0.85 + 0.15 * k})`, display: "flex", alignItems: "center", gap: 18, padding: "22px 40px 24px", borderRadius: 999, background: CREAM, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
-        <div style={{ width: 16, height: 16, borderRadius: 8, background: RED }} />
         <div style={{ fontFamily: font, fontWeight: 600, fontSize: 50, lineHeight: 1, letterSpacing: -0.5, color: "#1C1A17" }}>{text}</div>
       </div>
       <svg width={64} height={72} viewBox="0 0 84 96" style={{ opacity: a, transform: `translateY(${bob}px)`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>

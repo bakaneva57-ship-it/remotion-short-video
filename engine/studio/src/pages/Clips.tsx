@@ -218,6 +218,9 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
           <video src={c.draft} controls preload="none" playsInline />
         </details>
       )}
+      {c.draft && (  /* «и возможность скачать черновые нарезки» (13.11) */
+        <a className="btn vm-dl" href={c.draft} download>⬇ Скачать нарезку</a>
+      )}
     </li>
   );
 }

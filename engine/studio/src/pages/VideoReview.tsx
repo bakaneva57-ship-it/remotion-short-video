@@ -231,6 +231,7 @@ export default function VideoReview() {
         <div className="rv-player">
           {src ? <video ref={player} src={src} controls playsInline preload="auto" poster={v.cover ? img(v.cover) : undefined} />
             : <p className="small muted">Файл ролика ещё не связан.</p>}
+          {src && <a className="btn vm-dl" href={src} download>⬇ Скачать черновик</a>}  {/* t-download-buttons, 13.11 */}
         </div>
 
         <div className="rv-side">
