@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import zlib
@@ -425,6 +426,11 @@ def main() -> None:
             st("done", "план обновлён", 100)
             return
         PORT = 3300 + (zlib.crc32(a.src.encode()) % 60) * 40 + a.n  # порт зависит от источника: у разных источников один № не сталкивается (13.11)
+        while True:  # занят другим рендером (хэши разных источников могут совпасть) — берём следующий свободный
+            with socket.socket() as sk:
+                if sk.connect_ex(("127.0.0.1", PORT)) != 0:
+                    break
+            PORT += 1
         st("run", "рендер", 15)
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
