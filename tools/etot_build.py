@@ -272,6 +272,8 @@ def main() -> None:
         for i, x in enumerate(json.loads(words_f.read_text(encoding="utf-8"))):
             t = x["text"].strip()
             t = edited[i] if edited and i < len(edited) else sacred(FIX.get(t, t))
+            if not t:  # слово убрано её правкой текста (склейка двух слов в одно)
+                continue
             words.append((t, x["startMs"] / 1000, x["endMs"] / 1000))
         # перечисления: пункт → номер; на границах пунктов фразы рвутся принудительно
         lists_w = [] if par.get("no_lists") else detect_lists(words)
@@ -373,6 +375,8 @@ def main() -> None:
         # её правка 12.11: «если у нас идет перечисление типа 1-2-3 то мы можем визуально цифру добавить» — номер пункта на слове-счётчике
         NUMW = {"во-первых": 1, "первое": 1, "во-вторых": 2, "второе": 2, "в-третьих": 3, "третье": 3, "в-четвёртых": 4, "четвёртое": 4}
         nums = [{"n": NUMW[k], "from": round(s0, 2), "to": round(min(dur, s0 + 2.4), 2)} for t, s0, _ in words if (k := re.sub(r"[^\w-]", "", t.lower())) in NUMW]
+        if len({x["n"] for x in nums}) < 2 or par.get("no_lists"):  # одна цифра без пары — не перечисление (склейка «второе…» без «первого», 13.11)
+            nums = []
         # стиль ЮДЖИСИ (knowledge/styles/yujisi.md, architecture/yujisi-engine-v0.1.md): подпись по одному слову, наклейки по смыслу
         def at_phrase(ph: str) -> float:
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", ph).split()]
