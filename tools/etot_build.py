@@ -271,7 +271,7 @@ def main() -> None:
         edited = json.loads(edited_f.read_text(encoding="utf-8")) if edited_f.is_file() else None
         for i, x in enumerate(json.loads(words_f.read_text(encoding="utf-8"))):
             t = x["text"].strip()
-            t = edited[i] if edited and i < len(edited) else sacred(FIX.get(t, t))
+            t = sacred(edited[i]) if edited and i < len(edited) else sacred(FIX.get(t, t))  # заглавные Бог/Господь и в её правленых словах (13.11)
             if not t:  # слово убрано её правкой текста (склейка двух слов в одно)
                 continue
             words.append((t, x["startMs"] / 1000, x["endMs"] / 1000))
@@ -399,6 +399,7 @@ def main() -> None:
                     prev = word_caps.pop()
                     w, s0 = f"{prev['w']} {w}", prev["from"]
                 word_caps.append({"w": w, "from": round(s0, 2), "to": round(nxt if nxt - e0 < 0.3 else e0 + 0.1, 2), **({"short": True} if e0 - s0 < 0.25 and " " not in w else {})})
+        # 13.11 «в конце текст на текст»: концовка начинается после последнего слова (не раньше dur-2,6, не позже dur-1,2)
         stickers = []
         for k in [k for k in par.get("stickers", []) if k["file"] not in drop]:
             f = d / k["file"]
@@ -406,7 +407,7 @@ def main() -> None:
                 continue
             s0 = k.get("from", at_phrase(k["phrase"]) if k.get("phrase") else 0.0)
             stickers.append({"src": f"etot/{a.src}-{nn}/{k['file']}", "from": s0, "to": round(min(dur, s0 + k.get("len", 2.6)), 2),
-                             "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
+                             "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), **({"h": k["h"]} if k.get("h") else {}), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
                              **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {})})
             shutil.copy(f, pub / k["file"])
         if par.get("sticker_sync"):  # её правка 13.11: «вставки должны пропадать одновременно, а не одна за одной»
@@ -421,7 +422,7 @@ def main() -> None:
                 if k is not None:
                     group.append(k)
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
-                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
+                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(min(dur - 1.2, max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6), (words[-1][2] + 0.15) if words else 0.0)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
                 "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")

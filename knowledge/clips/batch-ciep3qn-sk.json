@@ -29,19 +29,115 @@
   "montage": {
    "layout": "solo",
    "speaker_x": 800,
-   "capY": 0.7
-  }
+   "capY": 0.7,
+   "stickers": [
+    {
+     "file": "px-kladovka.jpg",
+     "phrase": "Садишь в кладовку",
+     "len": 1.4,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    },
+    {
+     "file": "px-zamok.jpg",
+     "phrase": "вешаешь туда замок",
+     "len": 3.2,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    },
+    {
+     "file": "px-reshetka.jpg",
+     "phrase": "за решёткой-то",
+     "len": 3.2,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    },
+    {
+     "file": "px-temnica.jpg",
+     "phrase": "посадил в эту",
+     "len": 2.8,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    },
+    {
+     "file": "px-svoboda.jpg",
+     "phrase": "Я выпущу измученных",
+     "len": 3.4,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    },
+    {
+     "file": "px-klyuch.jpg",
+     "phrase": "вот этот ключ",
+     "len": 2.2,
+     "x": 0.1,
+     "y": 0.06,
+     "w": 0.8,
+     "h": 560
+    }
+   ]
+  },
+  "note": "13.11 её правка 76b2: вставки сверху как в ЮДЖИСИ (над головой, в тёмной зоне)"
  },
  {
   "n": 4,
   "t_from": 3593.35,
   "t_to": 3646.0,
-  "music": "warm/mixkit-801",
+  "music": "sad/mixkit-22",
   "montage": {
    "layout": "solo",
    "speaker_x": 800,
-   "capY": 0.7
-  }
+   "capY": 0.7,
+   "stickers": [
+    {
+     "file": "px-rings.jpg",
+     "phrase": "что муж изменил",
+     "full": true,
+     "len": 3.0
+    },
+    {
+     "file": "px-wallet.jpg",
+     "phrase": "что деньги закончились",
+     "full": true,
+     "len": 3.0
+    },
+    {
+     "file": "px-bride.jpg",
+     "phrase": "Я никогда не изменю",
+     "full": true,
+     "len": 3.0
+    },
+    {
+     "file": "px-cry.jpg",
+     "phrase": "ты толстая жопа",
+     "full": true,
+     "len": 3.0
+    },
+    {
+     "file": "px-pray.jpg",
+     "phrase": "наш Бог",
+     "full": true,
+     "len": 3.0
+    },
+    {
+     "file": "px-cross.jpg",
+     "phrase": "Что он пришёл",
+     "len": 2.4,
+     "full": true
+    }
+   ]
+  },
+  "note": "13.11 её правка c0bc: слезливая мелодия (Piano Reflections), стоки на весь экран на жёстких моментах"
  },
  {
   "n": 5,
@@ -70,6 +166,50 @@
   "t_from": 3298.75,
   "t_to": 3349.9,
   "music": "warm/mixkit-839",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 8,
+  "t_from": 689.4,
+  "t_to": 802.9,
+  "music": "calm/mixkit-588",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 9,
+  "t_from": 2688.3,
+  "t_to": 2778.4,
+  "music": "sad/mixkit-168",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 10,
+  "t_from": 3832.2,
+  "t_to": 3946.1,
+  "music": "solemn/mixkit-871",
+  "montage": {
+   "layout": "solo",
+   "speaker_x": 800,
+   "capY": 0.7
+  }
+ },
+ {
+  "n": 11,
+  "t_from": 3720.4,
+  "t_to": 3793.7,
+  "music": "uplift/mixkit-682",
   "montage": {
    "layout": "solo",
    "speaker_x": 800,

@@ -31,7 +31,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
 type Word = { w: string; from: number; to: number };
-type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; video?: boolean; label?: string; full?: boolean };
+type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
 export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small"; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
@@ -120,7 +120,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   // в концовке с обложкой подпись уходит под карточку; в концовке «читай описание» подпись не прыгает (надпись со стрелкой ниже неё)
   const outroDown = !!plan.outro && !plan.outro.cover && t >= plan.outro.from;
   // её ответ 12.11: «текст вообще нигде и никогда не должен заходить на другой текст» — в концовке подпись над «читай описание»
-  const top = `${(outroCover ? 0.72 : outroDown ? Math.min(plan.capY, 0.55) : onIns ? plan.capYIns ?? plan.capY : plan.capY) * 100}%`;
+  const top = `${(outroCover ? 0.72 : outroDown ? Math.min(plan.capY, 0.45) : onIns ? plan.capYIns ?? plan.capY : plan.capY) * 100}%`;
   const size = cap ? Math.min(150, 1000 / Math.max(6, cap.big.length * 0.42)) * (plan.bigScale ?? 1) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
@@ -229,7 +229,7 @@ const OutroDown: React.FC<{ text: string; t: number; font: string }> = ({ text, 
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: SAFE_BOTTOM - 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 36 }}>  {/* «"читай описание" должно быть по центру четко выровнено» (13.11) */}
       <div style={{ opacity: Math.min(1, k), transform: `scale(${0.85 + 0.15 * k})`, display: "flex", alignItems: "center", gap: 18, padding: "22px 40px 24px", borderRadius: 999, background: CREAM, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
-        <div style={{ fontFamily: font, fontWeight: 600, fontSize: 50, lineHeight: 1, letterSpacing: -0.5, color: "#1C1A17" }}>{text}</div>
+        <div style={{ fontFamily: font, fontWeight: 600, fontSize: 50, lineHeight: 1, letterSpacing: -0.5, color: "#1C1A17", whiteSpace: "nowrap" }}>{text}</div>
       </div>
       <svg width={64} height={72} viewBox="0 0 84 96" style={{ opacity: a, transform: `translateY(${bob}px)`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
         <path d="M42 8 V80 M18 56 L42 82 L66 56" fill="none" stroke={CREAM} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
@@ -264,7 +264,7 @@ const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => k
   <AbsoluteFill>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
 ) : (
   <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
-    {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} />}
+    {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: k.h ?? STICKER_MAX_H, objectFit: "contain", objectPosition: k.h ? "center top" : "left top", display: "block" }} />}
     {k.label && <div style={{ fontFamily: serif, fontSize: 54, lineHeight: 1.05, color: "#F3E4EE", marginTop: 12, textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>{k.label}</div>}
   </div>
 );
