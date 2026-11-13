@@ -172,8 +172,7 @@ def for_you() -> list[dict[str, Any]]:
                               "link": f"/video/{quote(subj, safe='')}", "time": q["time"], "subject": subj,
                               "at": d.get("at"), "choices": d.get("choices", []), "file": draft_url(subj),
                               "options": [{"label": o.get("label", ""), "url": public_url(o.get("src", ""))} for o in d.get("options", [])]})
-    for p in _load(FILES).get("unmatched", []):
-        tasks.append({"kind": "place", "key": p, "title": f"Куда отнести файл: {Path(p).name}", "link": "/videos", "time": "", "path": p})
+    # «Куда отнести файл» ей больше не показываем (13.11: «я не знаю, куда отнести файл… я вообще не знаю, как он выглядит») — разносит Claude сам
     # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)
     return sorted(tasks, key=lambda t: t["time"], reverse=True)
 
