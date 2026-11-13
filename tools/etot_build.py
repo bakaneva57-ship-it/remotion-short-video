@@ -431,6 +431,21 @@ def main() -> None:
                     group = []
                 if k is not None:
                     group.append(k)
+        # Правило в коде (её правка 14.11 tf-content: «не видит одна вставка»): наклейки, висящие одновременно, не должны
+        # закрывать друг друга (> 30 % площади), иначе сборка останавливается — правим раскладку, а не показываем ей.
+        clash = []
+        for i, p in enumerate(stickers):
+            for q in stickers[i + 1:]:
+                if p.get("full") or q.get("full") or p["from"] >= q["to"] or q["from"] >= p["to"]:
+                    continue
+                ph, qh = p.get("h", p["w"] * 9 / 16), q.get("h", q["w"] * 9 / 16)
+                ix = max(0.0, min(p["x"] + p["w"], q["x"] + q["w"]) - max(p["x"], q["x"]))
+                iy = max(0.0, min(p["y"] + ph, q["y"] + qh) - max(p["y"], q["y"]))
+                if ix * iy > 0.3 * min(p["w"] * ph, q["w"] * qh):
+                    clash.append(f"{p['src'].rsplit('/', 1)[-1]} ↔ {q['src'].rsplit('/', 1)[-1]} ({max(p['from'], q['from']):.1f} с)")
+        if clash:
+            st("error", "наклейки закрывают друг друга: " + "; ".join(clash), 100)
+            sys.exit("наклейки закрывают друг друга (правило 14.11): " + "; ".join(clash))
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
                 **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(min(dur - 1.2, max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6), (words[-1][2] + 0.15) if words else 0.0)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
                 "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
