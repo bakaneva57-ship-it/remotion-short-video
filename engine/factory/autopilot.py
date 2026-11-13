@@ -157,7 +157,8 @@ def for_you() -> list[dict[str, Any]]:
 
     def judged_ok(vid: str, version: str) -> bool:  # её правка 12.11: «уходят ролики на просмотр в "мне" даже тогда когда они не готовы» — только прошедший судей (итог ≥ 85 или «пользователю»)
         a = [x["data"] for x in E.find("analysis.done", vid) if x["data"].get("kind") == "critic" and x["data"].get("version") == version]
-        return bool(a) and ((a[-1].get("total") or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
+        # 14.11 её решение: «давай пока критика уберем… если что, мы его запустим обратно» — хватает Проверяющего ≥ 85
+        return bool(a) and ((a[-1].get("total") or a[-1].get("checker") or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
 
     for vid, e in last.items():
         if e["time"] >= cutoff and e["time"] > seen.get(vid, "") and e["time"] > her_last(vid) and judged_ok(vid, e["data"].get("version", "")):

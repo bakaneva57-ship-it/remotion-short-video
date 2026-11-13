@@ -68,7 +68,10 @@ export default function Plan() {
   const d = plan.data;
   const you = d.tasks.filter((t) => t.status === "wait");
   const now = [...d.tasks.filter((t) => t.status === "work"), ...d.tasks.filter((t) => t.status === "queue").slice(0, 2)];
-  const day = d.days.find((x) => x.date === (pick ?? last));
+  // 14.11: итог дня бывает строкой и в двух записях за дату (13.11 страница падала) — склеиваем в один список
+  const same = d.days.filter((x) => x.date === (pick ?? last));
+  const asList = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [String(v)] : []);
+  const day = same.length ? { ...same[same.length - 1], plan: same.flatMap((x) => asList(x.plan)).slice(-3), done: same.flatMap((x) => asList(x.done)) } : undefined;
   const reels = (vids.data ?? []).flatMap((p) => p.videos).filter((v) => !v.hidden && v.file).slice(0, 6);
   return (
     <div className="pm">
@@ -116,7 +119,7 @@ export default function Plan() {
                 const t = d.tasks.find((z) => z.id === x);
                 return t ? <li key={x} className={`st-${t.status}`}><Link to={`/board#${t.id}`}>{t.status === "done" ? <s>{t.title}</s> : t.title}</Link> <small className="muted">{STATUS_WORD[t.status] ?? ""}</small></li> : <li key={x}>{x}</li>;
               })}</ul> : <p className="muted">не записан</p>}</div>
-              <div><h3>Итог вечером</h3>{day.done?.length ? <ul>{day.done.slice(0, 3).map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
+              <div><h3>Итог вечером</h3>{day.done?.length ? <ul>{day.done.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
             </div>
           ) : <p className="muted">В этот день записей нет.</p>}
           {day?.tomorrow && <p><b>Завтра главное:</b> {day.tomorrow}</p>}
