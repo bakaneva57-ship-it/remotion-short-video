@@ -181,6 +181,30 @@ def layout_filter(layout, sx, split_x):
     return "[0:v]split[a][b];[a]crop=665:377:590:53,scale=1080:608:flags=lanczos[top];[b]crop=590:720:0:0,scale=1080:1312:flags=lanczos[bot];[top][bot]vstack"
 
 
+def heal_black(base: Path) -> list:
+    """Провал в чёрное в самом исходнике (камера моргнула, 13.11 нарезка 5 жены пастора, 3–7 кадров): кадры заменяются последним целым (freezeframes), звук не трогаем."""
+    bl = black_frames(base)
+    if not bl:
+        return []
+    fr = sorted({round(t * 30) for t in bl})
+    runs, cur = [], [fr[0]]
+    for k in fr[1:]:
+        if k - cur[-1] <= 2:
+            cur.append(k)
+        else:
+            runs.append(cur)
+            cur = [k]
+    runs.append(cur)
+    runs = [r for r in runs if r[0] > 4]
+    if not runs:
+        return []
+    for r in runs:
+        tmp = base.with_name(base.stem + "-heal.mp4")
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(base), "-i", str(base), "-filter_complex", f"[0:v][1:v]freezeframes=first={r[0] - 2}:last={r[-1] + 2}:replace={r[0] - 4}[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "copy", "-movflags", "+faststart", str(tmp)])
+        tmp.replace(base)
+    return bl
+
+
 def black_frames(f: Path) -> list:
     """Секунды почти чёрных кадров готового ролика (ffmpeg blackframe)."""
     r = subprocess.run(["ffmpeg", "-i", str(f), "-vf", "blackframe=amount=90", "-an", "-f", "null", "-"], capture_output=True, text=True)
@@ -234,6 +258,7 @@ def main() -> None:
                 run([str(REM / ".venv/bin/python"), str(HOME / "tools/mix_layout.py"), str(wide), str(base), "--json", str(d / "mix.json")])
             else:
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(base)])
+        heal_black(base)
         words_f = d / "words.json"
         if not words_f.is_file():
             run([str(REM / ".venv/bin/python"), str(REM / "scripts/gigaam_transcribe.py"), str(base), str(words_f)], cwd=REM)
