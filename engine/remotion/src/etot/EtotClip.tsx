@@ -149,7 +149,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           ? { position: "absolute", left: `${plan.capX * 100}%`, whiteSpace: "nowrap", top: `${plan.capY * 100}%`, textAlign: "left", fontFamily: capF, fontWeight: 600, fontSize: plan.smallSize ?? 45, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.55)",
               // реф-3: горизонтальная смазка слова 2 кадра на входе
               ...(plan.wordSmear ? { filter: `blur(${interpolate(t - word.from, [0, 2 / FPS], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`, transform: `translateX(${interpolate(t - word.from, [0, 2 / FPS], [-18, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` } : {}) }
-          : { position: "absolute", left: 60, right: 120, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
+          : { position: "absolute", left: 60, right: 60, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
       {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
         <div style={{ position: "absolute", left: 40, right: 40, top: `${plan.capY * 100}%`, textAlign: "center", whiteSpace: "nowrap", fontFamily: capF, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
