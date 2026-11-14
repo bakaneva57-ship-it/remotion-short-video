@@ -990,6 +990,16 @@
    "board": "key",
    "status": "todo",
    "quote": "следующие задания ты уточнишь у меня… главной моей задачей, вот приоритетной, не сделали"
+  },
+  {
+   "id": "t-unique-engine",
+   "title": "Движок под УНИКАЛЬНЫЙ: холст 4:3, она слева, картинка справа, холодный цвет",
+   "done_when": "reel_make build со style:ref-3 собирает черновик (рецепт knowledge/recipes/ref-3.json без needs_engine)",
+   "stage": "Б",
+   "board": "important",
+   "status": "later",
+   "made": "2026-11-14",
+   "quote": "уникальное оставим на следующую неделю"
   }
  ],
  "goals": [
