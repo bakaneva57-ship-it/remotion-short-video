@@ -1194,7 +1194,9 @@ def inserts_plan(video_id: str) -> dict[str, Any]:
         if it.get("file") and (d / it["file"]).is_file():
             it["url"] = f"/api/clips/{name}/1/file/{it['file']}"
     items = plan["items"]
-    return {"items": items, "total": len(items), "decided": sum(1 for i in items if i.get("verdict")), "exists": bool(items)}
+    nf = d / "norm.json"  # состав стиля для этого ролика (reel_make prep): длина и сколько вставок нужно по образцу — 14.11 она согласовала 8, не зная, что ролик 99 с
+    norm = json.loads(nf.read_text(encoding="utf-8")) if nf.is_file() else None
+    return {"items": items, "total": len(items), "decided": sum(1 for i in items if i.get("verdict")), "exists": bool(items), "norm": norm}
 
 
 class PickIn(BaseModel):

@@ -102,6 +102,8 @@ def main() -> None:
                                           clip_settings=at(0.5, 0.22)), "заголовок")
     script.save()
     made = STAGE / draft_name
+    # CapCut на Mac читает draft_info.json (на Windows — draft_content.json): без него проект виден в списке, но не открывается (14.11)
+    shutil.copy2(made / "draft_content.json", made / "draft_info.json")
     print(f"черновик: {made}  ({end:.1f} с, наклеек {len(stickers)}, подписей до {last:.1f} с)")
     if CAPCUT_DRAFTS.is_dir():
         dst = CAPCUT_DRAFTS / draft_name

@@ -332,13 +332,22 @@ def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_p
     if ref_id and style_numbers is None:
         rep.fail(f"у {ref_id} нет чтения: tools/factory analyze read {ref_id}")
     res = C.check(_P(video), style_numbers, style_layers, account, draft, json.loads(_P(plan_path).read_text()) if plan_path else None,
-                  rules=_rules_for(for_video) if for_video else None)
+                  rules=_rules_for(for_video) if for_video else None, must=_style_must(None, for_video))
     out = _P(video).parent / "critic" / f"{_P(video).stem}.json"
     C.save(res, out)
     rep.data.update({"score": res["score"], "verdict": res["verdict"], "file": str(out)})
     rep.say(C.report(res))
     rep.done(0)
 
+
+
+def _style_must(style_id: str | None, video_id: str | None = None) -> dict:
+    """Состав стиля из рецепта (knowledge/recipes/<стиль>.json → must) — для проверок Проверяющего «по стилю» (14.11)."""
+    from . import rules
+    from .paths import KNOWLEDGE
+    style_id = style_id or (rules.video_style(video_id) if video_id else None)
+    f = KNOWLEDGE / "recipes" / f"{(style_id or '').removeprefix('style:')}.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("must") or {} if style_id and f.is_file() else {}
 
 
 def _rules_for(video_id: str, style_id: str | None = None) -> list:
@@ -441,7 +450,8 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     if not no_check:
         from . import critic as C
         res = C.check(_P(path), *(_ref_numbers(ref_id) if ref_id else (None, None)), draft=True,
-                      plan=json.loads(_P(plan_path).read_text()) if plan_path else None, rules=_rules_for(video_id, style_id))
+                      plan=json.loads(_P(plan_path).read_text()) if plan_path else None, rules=_rules_for(video_id, style_id),
+                      must=_style_must(style_id, video_id))
         C.save(res, _P(path).parent / "critic" / f"{_P(path).stem}.json")
         checker = res["score"]
         rep.say(C.report(res))
@@ -522,7 +532,7 @@ def video_rebuild_cmd(video_id: str, work_id: str | None, as_json: bool) -> None
         out = RENDERS / "ЧЕРНОВИКИ" / f"{base}-{n}-черновик.mp4"
         stage("checker", "Проверяющий", 3)
         res = C.check(out, *(_ref_numbers(last["ref"]) if last.get("ref") else (None, None)), draft=True,
-                      plan=json.loads(plan.read_text()), rules=_rules_for(video_id))
+                      plan=json.loads(plan.read_text()), rules=_rules_for(video_id), must=_style_must(None, video_id))
         C.save(res, out.parent / "critic" / f"{out.stem}.json")
     except subprocess.CalledProcessError as e:
         stage("failed", f"шаг упал: {(e.stderr or b'').decode(errors='replace')[-300:]}")

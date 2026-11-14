@@ -49,6 +49,9 @@ export function InsertsPlan({ videoId, onSeek }: { videoId: string; onSeek: (s: 
     <section className="ip" aria-label="Вставки: фраза, кадр, почему">
       <div className="title-row"><h2>Вставки</h2>
         <span className="small muted">{left ? `ждут вашего ответа: ${left} из ${plan.data.total}. Монтаж — после ответов` : `все ${plan.data.total} отвечены — собираю по ним`}</span></div>
+      {plan.data.norm?.need ? <p className={plan.data.total < plan.data.norm.need * 0.7 ? "small status-fail" : "small muted"}>
+        Ролик {Math.round(plan.data.norm.duration)} с. По образцу стиля нужно около {plan.data.norm.need} вставок, предложено {plan.data.total}
+        {plan.data.total < plan.data.norm.need * 0.7 ? " — мало, Claude должен добавить до сборки" : ""}.</p> : null}
       <ul className="ip-list">{plan.data.items.map((it) => <Row key={it.id} it={it} videoId={videoId} onSeek={onSeek} onDone={plan.reload} />)}</ul>
     </section>
   );

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ролик из исходника за 30 минут (architecture/reel-30min-v0.1.md): prep — папка, рецепт, вырез пауз, слова, места «что показать»; build — черновик в Студию.
-Использование: python3 tools/reel_make.py prep <имя> <исходник> [исходник…]  |  python3 tools/reel_make.py build <имя> [--version "черновик 1"] [--title …]
+Использование: python3 tools/reel_make.py prep <имя> <исходник> [исходник…]  |  build <имя> [--version "черновик 1"] [--title …]  |  sample <style:…> <имя образца> (снять состав стиля с её «Лучшего»)
 Данные: projects/dadaria-reels/media/clip-inserts/<имя>/01/ (montage.json, words.json, spots.json, timing.json)."""
 from __future__ import annotations
 import argparse
@@ -28,7 +28,35 @@ def recipe(style: str | None) -> dict:
     r = json.loads(f.read_text(encoding="utf-8"))
     if r.get("needs_engine"):
         sys.exit(f"{style}: движку не хватает {r['needs_engine']} — сначала доработка (см. _about рецепта)")
+    if not r.get("must"):  # 14.11 аудит: разбор стиля оставался текстом, в сборку шла только внешность → ролик «не туда»
+        sys.exit(f"{style}: в рецепте нет состава ролика (must): заголовок, плотность вставок, музыка. Снять с её образца: "
+                 f"python3 tools/reel_make.py sample {style} <имя образца>")
     return r
+
+
+def sample(style: str, name: str) -> None:
+    """Снять состав ролика с её образца («Лучший») и записать в рецепт стиля: числа берутся из плана образца, не руками."""
+    import statistics
+    p = json.loads((CLIPS / name / "01/plan.json").read_text(encoding="utf-8"))
+    st = p.get("stickers", []) + p.get("inserts", [])
+    f = HOME / "knowledge/recipes" / f"{style.removeprefix('style:')}.json"
+    r = json.loads(f.read_text(encoding="utf-8"))
+    r["must"] = {**r.get("must", {}), "sample": name, "measured": time.strftime("%Y-%m-%d"), "title": bool((p.get("title") or {}).get("text")),
+                 "inserts_per_10s": round(len(st) / p["duration"] * 10, 1),
+                 "insert_len_s": round(statistics.median(x["to"] - x["from"] for x in st), 1) if st else None,
+                 "music": r.get("must", {}).get("music", bool(p.get("music")))}
+    f.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{f.relative_to(HOME)} must:", json.dumps(r["must"], ensure_ascii=False))
+
+
+def norm(rec: dict, d: Path) -> dict:
+    """Сколько чего нужно этому ролику по составу стиля: длина после выреза пауз × плотность образца."""
+    length = json.loads((d / "plan.json").read_text(encoding="utf-8"))["duration"]
+    must = rec.get("must") or {}
+    n = {"duration": round(length, 1), "need": round(length / 10 * must["inserts_per_10s"]) if must.get("inserts_per_10s") else None,
+         "title": bool(must.get("title")), "music": must.get("music"), "sample": must.get("sample"), "style": rec.get("style")}
+    (d / "norm.json").write_text(json.dumps(n, ensure_ascii=False, indent=1), encoding="utf-8")
+    return n
 CLIPS = HOME / "projects/dadaria-reels/media/clip-inserts"
 OUT = RENDERS / "ЧЕРНОВИКИ/нарезка"
 
@@ -89,6 +117,9 @@ def prep(srcs: list[Path], name: str, style: str | None = None) -> None:
                 spots.append({"at": round(words[i]["startMs"] / 1000, 2), "key": key,
                               "phrase": " ".join(w["text"] for w in words[max(0, i - 3):i + 5])})
     (d / "spots.json").write_text(json.dumps(spots, ensure_ascii=False, indent=1), encoding="utf-8")
+    n = norm(rec, d)
+    print(f"СОСТАВ ПО СТИЛЮ: ролик {n['duration']} с → вставок нужно ~{n['need']} (образец «{n['sample']}»); заголовок "
+          f"{'обязателен — предложить ей 3 варианта' if n['title'] else 'не нужен'}; музыка {'нужна' if n['music'] else 'нет'}")
     t = timing(d, "prep_done")
     print("ТЕКСТ:", " ".join(w["text"] for w in words))
     print("МЕСТА:", json.dumps(spots, ensure_ascii=False))
@@ -96,10 +127,23 @@ def prep(srcs: list[Path], name: str, style: str | None = None) -> None:
 
 
 def build(name: str, version: str, title: str | None, style: str | None = None, unapproved: bool = False) -> None:
-    rec = recipe(style)
     d = CLIPS / name / "01"
+    nf = d / "norm.json"  # стиль ролика запоминает prep; без стиля не собираем — раньше молча брался разговорный рецепт (14.11)
+    style = style or (json.loads(nf.read_text(encoding="utf-8")).get("style") if nf.is_file() else None)
+    if not style:
+        sys.exit(f"не знаю стиль ролика {name}: укажи --style style:… (список: tools/factory style list)")
+    rec = recipe(style)
     timing(d, "build_start")
-    src = HOME / json.loads((d / "montage.json").read_text(encoding="utf-8"))["source"]
+    m = json.loads((d / "montage.json").read_text(encoding="utf-8"))
+    src = HOME / m["source"]
+    if rec.get("must"):  # состав стиля — стоп до рендера (14.11: «Сервис» собрался без заголовка и с 8 наклейками из ~20)
+        n, have = norm(rec, d), len(m.get("stickers") or []) + len(m.get("inserts") or []) + len(m.get("ins_extra") or [])
+        miss = ([f"нет заголовка (montage.json → title; в стиле он обязателен)"] if n["title"] and not m.get("title") else []) \
+            + ([f"вставок {have}, по образцу «{n['sample']}» на {n['duration']} с нужно ~{n['need']} (не меньше {round(n['need'] * 0.7)})"]
+               if n["need"] and have < round(n["need"] * 0.7) else []) \
+            + (["нет музыки (в стиле она нужна)"] if n["music"] and not m.get("music") else [])
+        if miss:
+            sys.exit("не собираю — ролик не дотягивает до состава стиля: " + "; ".join(miss))
     subprocess.run([sys.executable, str(HOME / "tools/etot_build.py"), name, "1", "0", f"{dur(src):.2f}", *(["--unapproved"] if unapproved else [])], check=True,
                    env={**os.environ, "ETOT_DRAFT": "1"})
     out = OUT / f"нарезка-{name.lower()}-01-ЭТОТ.mp4"
@@ -114,12 +158,17 @@ def build(name: str, version: str, title: str | None, style: str | None = None, 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "build"])
-    ap.add_argument("arg", help="prep: имя ролика; build: имя ролика")
+    ap.add_argument("cmd", choices=["prep", "build", "sample"])
+    ap.add_argument("arg", help="prep, build: имя ролика; sample: стиль (style:…), следом имя ролика-образца")
     ap.add_argument("srcs", nargs="*", type=Path, help="prep: исходники по порядку (iPhone можно как есть)")
     ap.add_argument("--version", default="черновик 1")
     ap.add_argument("--title")
     ap.add_argument("--style", help="style:… — если не стиль рецепта (Ультра, Девчачий)")
     ap.add_argument("--unapproved", action="store_true", help="собрать без её ответов по вставкам (метка «не согласовано»)")
     a = ap.parse_args()
-    prep(a.srcs, a.arg, a.style) if a.cmd == "prep" else build(a.arg, a.version, a.title, a.style, a.unapproved)
+    if a.cmd == "sample":
+        sample(a.arg, str(a.srcs[0]))
+    elif a.cmd == "prep":
+        prep(a.srcs, a.arg, a.style)
+    else:
+        build(a.arg, a.version, a.title, a.style, a.unapproved)

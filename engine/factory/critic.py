@@ -312,7 +312,10 @@ def music_gap(video: Path, plan: dict[str, Any] | None) -> tuple[float | None, s
 
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
-          rules: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+          rules: list[dict[str, Any]] | None = None, must: dict[str, Any] | None = None) -> dict[str, Any]:
+    """must — состав стиля из рецепта (knowledge/recipes/<стиль>.json → must): заголовок, плотность вставок, музыка.
+    14.11 аудит: без него Проверяющий мерил только аккуратность — «Сервис» без заголовка получил 94, её «Лучший» 97."""
+    must = must or {}
     max_words = rule_max_words(rules) or MAX_WORDS
     plan = normalize_plan(plan) if plan else plan
     rd = reading.read(video)
@@ -391,7 +394,7 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         mdb = plan.get("music_db")
         add("music_quiet", "Музыки нет или она очень тихая, ≤ −28 дБ (правило 7.11)", 4,
             [0.0] if mdb is not None and mdb > -28 else [], f"музыка: {mdb if mdb is not None else 'нет'}")
-        if any(r["check"].get("script") == "no_music" for r in rules or []):  # только где правило «Музыки нет» (разговорные)
+        if not must.get("music") and any(r["check"].get("script") == "no_music" for r in rules or []):  # только где правило «Музыки нет» (разговорные); стиль с музыкой — нет
             music = plan.get("music")
             has_music = mdb is not None or bool(music.get("src") if isinstance(music, dict) else music)
             add("no_music", "Музыки нет (разговорные, её решение 11.11)", 6, [0.0] if has_music else [],
@@ -399,8 +402,10 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         hidden = [i.get("from", 0.0) for i in plan.get("inserts", []) if i.get("no_cap") or i.get("noCap")]
         add("caption_on_inserts", "Подпись не прячется на вставках (вставку со своим текстом заменить, 11.11)", 6, hidden,
             f"вставок без подписи: {len(hidden)}")
-    small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < WINDOW_MIN_PX]
-    add("window_size", f"Окно не мельче {WINDOW_MIN_PX} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
+    stick_w = [x["w"] for x in (plan or {}).get("stickers") or [] if x.get("w")]
+    min_px = min(WINDOW_MIN_PX, int(0.85 * min(stick_w) * 1080)) if stick_w else WINDOW_MIN_PX  # наклейка стиля 0,36 кадра = 389 px: порог 400 был ложным (14 из 15)
+    small = [w["from"] for w in wins if _panel_width_px(video, (w["from"] + w["to"]) / 2, w["box"]) < min_px]
+    add("window_size", f"Окно не мельче {min_px} px", 6, small, f"мелких окон: {len(small)} из {len(wins)}", len(wins))
     pauses = _pauses(video, loud)
     add("pauses", f"Нет пауз длиннее {PAUSE_S} с", 8, pauses, f"пауз: {len(pauses)}")
     seen = sorted((f["from"], f["to"]) for f in faces)
@@ -463,11 +468,34 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         key_ok = not want or (got and any(k in got for k in want.split(" + ")))
         add("style_entry", "Подпись появляется как у рефа", 4, [] if key_ok else [0.0], f"у нас «{got}», у рефа «{want}»")
 
+    # состав стиля (14.11): заголовок, плотность вставок, музыка — по плану ролика; провал = запрет, «на правки» при любом балле
+    style_broken: list[dict[str, Any]] = []
+    if must and plan:
+        def must_check(cid: str, rule: str, ok: bool, detail: str) -> None:
+            add(cid, rule, 10, [] if ok else [0.0], detail)
+            if not ok:
+                style_broken.append({"rule": f"стиль:{cid}", "text": rule, "check": cid, "detail": detail, "seconds": []})
+        if must.get("title"):
+            title = (plan.get("title") or {}).get("text") or ""
+            must_check("style_title", "Заголовок есть (состав стиля)", bool(title.strip()), f"заголовок: «{title}»" if title else "заголовка в плане нет")
+        if must.get("inserts_per_10s"):
+            have = len(plan.get("stickers") or []) + len(plan.get("inserts") or [])
+            need = round(dur / 10 * must["inserts_per_10s"])
+            must_check("style_density", f"Вставок не меньше 70 % от образца «{must.get('sample', '')}» (состав стиля)", have >= round(need * 0.7),
+                       f"вставок {have}, по образцу на {dur:.0f} с нужно ~{need}")
+        if must.get("music") is not None:
+            has = bool(plan.get("music")) or plan.get("music_db") is not None
+            must_check("style_music", "Музыка как в стиле: " + ("есть" if must["music"] else "нет"), has == bool(must["music"]), "музыка: " + ("есть" if has else "нет"))
+
     total = sum(c["weight"] for c in checks)
     score = round(100 * sum(c["earned"] for c in checks) / total) if total else 0
     res = {"video": str(video), "score": score, "verdict": "пользователю" if score >= 85 else "на правки",
            "checks": checks, "layers": lay, "numbers": rd["numbers"]}
-    return judge(res, rules) if rules is not None else res
+    res = judge(res, rules) if rules is not None else res
+    if style_broken:
+        res["broken"] = res.get("broken", []) + style_broken
+        res["verdict"] = "на правки"
+    return res
 
 
 def rule_max_words(rules: list[dict[str, Any]] | None) -> int | None:
@@ -505,8 +533,8 @@ def judge(res: dict[str, Any], rules: list[dict[str, Any]]) -> dict[str, Any]:
 def report(res: dict[str, Any]) -> str:
     lines = [f"Проверяющий: {res['score']}/100 → {res['verdict']}"]
     if "broken" in res:
-        lines.append(f"  правил в списке: {res['rules_total']}; нарушено запретов: {len(res['broken'])}"
-                     + (f"; не проверено кодом (нет данных): {', '.join(res['unchecked'])}" if res["unchecked"] else ""))
+        lines.append(f"  правил в списке: {res.get('rules_total', 0)}; нарушено запретов: {len(res['broken'])}"
+                     + (f"; не проверено кодом (нет данных): {', '.join(res['unchecked'])}" if res.get("unchecked") else ""))
         lines += [f"  ✗ ЗАПРЕТ {b['rule']}: {b['text']} — {b['detail']}" for b in res["broken"]]
     for c in res["checks"]:
         mark = "✓" if c["ok"] else "✗"

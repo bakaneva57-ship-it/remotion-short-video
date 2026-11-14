@@ -12,6 +12,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 import zlib
 from pathlib import Path
 
@@ -470,7 +471,8 @@ def main() -> None:
         unanswered = [i.get("file") or i.get("phrase", "?") for i in items if not i.get("verdict")]
         if (not pf.is_file() or unanswered) and (ins or stickers):
             why = "нет плана вставок (inserts.plan.json)" if not pf.is_file() else f"без её ответа: {len(unanswered)} — " + ", ".join(map(str, unanswered[:5]))
-            if not a.unapproved:
+            night = time.localtime().tm_hour >= 23 or time.localtime().tm_hour < 8  # 14.11: «Ленту» собрали без ответов днём, через 48 минут после вопроса
+            if not a.unapproved or not night:
                 st("error", "вставки не согласованы: " + why, 100)
                 sys.exit("вставки не согласованы (правило 14.11): " + why + ". Ответ — экран «Вставки» в Студии; ночью --unapproved")
             plan["unapproved"] = True

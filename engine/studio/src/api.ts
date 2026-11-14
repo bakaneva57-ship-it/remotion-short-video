@@ -116,7 +116,7 @@ export type PlanItem = { id: string; at: number; phrase: string; context?: strin
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; status: { state: string; text: string; pct: number } | null };
 
 export const api = {
-  insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
+  insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
   insertPick: (id: string, item: string, verdict: string, text = "") => post<{ ok: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan/${encodeURIComponent(item)}`, { verdict, text }),
   reelPackage: (id: string) => req<{ caption?: string; music?: string; music_why?: string }>(`/api/videos/${encodeURIComponent(id)}/package`),
   captions: (id: string) => req<CapSettings>(`/api/videos/${encodeURIComponent(id)}/captions`),

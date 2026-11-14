@@ -14,7 +14,7 @@ from urllib.parse import quote
 from typing import Any
 
 from . import events as E, work as W
-from .paths import CACHE, ENGINE, KNOWLEDGE, RENDERS
+from .paths import CACHE, ENGINE, KNOWLEDGE, PROJECTS, RENDERS
 
 SEEN = CACHE / "user_seen.json"
 FILES = CACHE / "drafts_seen.json"
@@ -158,6 +158,12 @@ def for_you() -> list[dict[str, Any]]:
     def judged_ok(vid: str, version: str, version_time: str = "") -> bool:  # её правка 12.11: «уходят ролики на просмотр в "мне" даже тогда когда они не готовы» — только прошедший судей (итог ≥ 85 или «пользователю»)
         a = [x["data"] for x in E.find("analysis.done", vid) if x["data"].get("kind") == "critic" and x["data"].get("version") == version]
         # 14.11 её решение: «давай пока критика уберем… если что, мы его запустим обратно» — хватает Проверяющего ≥ 85
+        if a and str(a[-1].get("verdict", "")).startswith("на правки"):  # 14.11 аудит: «Сервис» ушёл к ней с нарушенным запретом, потому что балл 94 ≥ 85
+            return False
+        made = E.find("video.created", vid)  # 14.11 её «давай включать»: Критик обязателен там, где рецепт стиля говорит critic: true (новый стиль, пока не пойдёт без её правок)
+        rf = KNOWLEDGE / "recipes" / f"{str((made[-1]['data'].get('style') if made else '') or '').removeprefix('style:')}.json"
+        if a and rf.is_file() and json.loads(rf.read_text(encoding="utf-8")).get("critic") and version_time >= "2026-11-14T16" and a[-1].get("taste") is None:
+            return False
         return bool(a) and ((a[-1].get("total") or (a[-1].get("checker") if version_time >= "2026-11-13T22" else 0) or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
 
     for vid, e in last.items():
@@ -167,12 +173,31 @@ def for_you() -> list[dict[str, Any]]:
     for subj in {q["subject"] for q in E.find("question.asked")}:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):
-            if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff and q["time"] > her_last(subj, answers=False):  # 11.11: «посмотрела» гасит и вопрос; 12.11: ответ на один вопрос не прячет соседние (её «ничего не происходит»)
+            decided = max((x["time"] for x in E.find("decision.recorded", subj) if x["actor"] == "user" and x["data"].get("topic") != "вставка к фразе"), default="")
+            if q["id"] not in answered and q["id"] not in seen and q["time"] >= cutoff and q["time"] > decided:  # 14.11 аудит: её правка к ролику прятала вопрос («в "Мне" нет никаких вопросов») — вопрос гасит только ответ или «Посмотрела»  # 11.11: «посмотрела» гасит и вопрос; 12.11: ответ на один вопрос не прячет соседние (её «ничего не происходит»)
                 d = q["data"]  # 11.11 п. 36: конкретно — ролик, секунда, кадр из черновика, варианты кнопками
                 tasks.append({"kind": "answer", "key": q["id"], "video": name(subj), "title": str(d.get("text", "")),
                               "link": f"/video/{quote(subj, safe='')}", "time": q["time"], "subject": subj,
                               "at": d.get("at"), "choices": d.get("choices", []), "file": draft_url(subj),
                               "options": [{"label": o.get("label", ""), "url": public_url(o.get("src", ""))} for o in d.get("options", [])]})
+    # 14.11 аудит: план вставок без её ответов не был виден в «Мне» вовсе (у «Ленты» 8 вставок ждали, задач 0)
+    for pf in (PROJECTS / "dadaria-reels/media/clip-inserts").glob("*/01/inserts.plan.json"):
+        try:
+            p = json.loads(pf.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        items, vid = p.get("items", []), p.get("video") or f"video:dadaria-reels/{pf.parent.parent.name}"
+        wait = [i for i in items if not i.get("verdict")]
+        t = datetime.fromtimestamp(pf.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+        key = f"inserts:{vid}"
+        built = [e for e in E.find("video.version_rendered", vid) if e["time"] > t and "не согласован" not in e["data"].get("version", "")]
+        if not wait or t < cutoff or seen.get(key, "") >= t or built:  # после плана уже собрана согласованная версия — спрашивать поздно
+            continue
+        nf = pf.parent / "norm.json"
+        norm = json.loads(nf.read_text(encoding="utf-8")) if nf.is_file() else {}
+        about = f" · ролик {norm['duration']:.0f} с, по образцу стиля нужно ~{norm['need']}, предложено {len(items)}" if norm.get("need") else ""
+        tasks.append({"kind": "inserts", "key": key, "video": name(vid), "title": f"вставки ждут ответа: {len(wait)} из {len(items)}{about}",
+                      "link": f"/video/{quote(vid, safe='')}", "time": t})
     # 13.11 её слова: «все что мне нужно смотреть лучше в "мне" кидать» — свежие нарезки (файл …-ЭТОТ.mp4) тоже сюда
     titles: dict[str, dict] = {}
     for tf in (KNOWLEDGE / "clips").glob("thesis-*.json"):

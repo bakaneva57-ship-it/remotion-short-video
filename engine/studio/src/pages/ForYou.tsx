@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { api, type MeTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 
-const GROUPS: [string, string][] = [["watch", "Оценить черновик"], ["answer", "Ответить на вопрос"], ["place", "Куда отнести файл"]];
+const GROUPS: [string, string][] = [["inserts", "Согласовать вставки до монтажа"], ["watch", "Оценить черновик"], ["answer", "Ответить на вопрос"], ["place", "Куда отнести файл"]];
 
 export default function ForYou() {
   const { data, error, reload } = useLoad(api.me);
