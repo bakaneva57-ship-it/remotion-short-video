@@ -16,10 +16,21 @@ from pathlib import Path
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh) AppleWebKit/605 Safari/605"}
 
 
-def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read()
+def fetch(url: str, tries: int = 3) -> bytes:
+    """Ошибка 429 (слишком часто, ловушка 3 раза до 15.11) — ждём 60 с и повторяем, а не падаем."""
+    import time
+    import urllib.error
+    for i in range(tries):
+        try:
+            request = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries - 1:
+                raise
+            print("Pixabay: 429, жду 60 с", flush=True)
+            time.sleep(60)
+    raise RuntimeError("unreachable")
 
 
 def load_key() -> str:

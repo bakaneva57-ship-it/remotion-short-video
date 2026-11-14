@@ -142,7 +142,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </AbsoluteFill>
       )}
       {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={serif} top={plan.capY} />)}
-      {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} />)}
+      {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} t={t} />)}
       {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
         <div style={plan.capX !== undefined
@@ -260,8 +260,9 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
 
 const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
-const StickerView: React.FC<{ k: Sticker; serif: string }> = ({ k, serif }) => k.full ? (
-  <AbsoluteFill>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
+// Фото на весь кадр — медленный наезд 1→1,08 (15.11: неподвижное фото 3 с Проверяющий считает зависанием)
+const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, serif, t }) => k.full ? (
+  <AbsoluteFill style={k.video ? undefined : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
 ) : (
   <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
     {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: k.h ?? STICKER_MAX_H, objectFit: "contain", objectPosition: k.h ? "center top" : "left top", display: "block" }} />}

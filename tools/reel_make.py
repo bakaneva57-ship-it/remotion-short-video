@@ -15,7 +15,20 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
 from paths import RENDERS  # noqa: E402
-RECIPE = HOME / "knowledge/recipes/razgovornyi.json"
+RECIPE = HOME / "knowledge/recipes/razgovornyi.json"  # рецепт «Подкастного»; другие стили — knowledge/recipes/<стиль>.json (15.11)
+
+
+def recipe(style: str | None) -> dict:
+    """Рецепт по стилю. Её разбор 15.11: всё выходило «разговорным», потому что рецепт был один — молча не подставляем."""
+    if not style or style == "style:podkastnyi":
+        return json.loads(RECIPE.read_text(encoding="utf-8"))
+    f = HOME / "knowledge/recipes" / f"{style.removeprefix('style:')}.json"
+    if not f.is_file():
+        sys.exit(f"нет рецепта {f.relative_to(HOME)} для {style}: сначала рецепт из разбора стиля (knowledge/styles/), не разговорный")
+    r = json.loads(f.read_text(encoding="utf-8"))
+    if r.get("needs_engine"):
+        sys.exit(f"{style}: движку не хватает {r['needs_engine']} — сначала доработка (см. _about рецепта)")
+    return r
 CLIPS = HOME / "projects/dadaria-reels/media/clip-inserts"
 OUT = RENDERS / "ЧЕРНОВИКИ/нарезка"
 
@@ -54,8 +67,8 @@ def normalize(srcs: list[Path], d: Path) -> Path:
     return out
 
 
-def prep(srcs: list[Path], name: str) -> None:
-    rec = json.loads(RECIPE.read_text(encoding="utf-8"))
+def prep(srcs: list[Path], name: str, style: str | None = None) -> None:
+    rec = recipe(style)
     d = CLIPS / name / "01"
     d.mkdir(parents=True, exist_ok=True)
     timing(d, "prep_start")
@@ -83,7 +96,7 @@ def prep(srcs: list[Path], name: str) -> None:
 
 
 def build(name: str, version: str, title: str | None, style: str | None = None, unapproved: bool = False) -> None:
-    rec = json.loads(RECIPE.read_text(encoding="utf-8"))
+    rec = recipe(style)
     d = CLIPS / name / "01"
     timing(d, "build_start")
     src = HOME / json.loads((d / "montage.json").read_text(encoding="utf-8"))["source"]
@@ -109,4 +122,4 @@ if __name__ == "__main__":
     ap.add_argument("--style", help="style:… — если не стиль рецепта (Ультра, Девчачий)")
     ap.add_argument("--unapproved", action="store_true", help="собрать без её ответов по вставкам (метка «не согласовано»)")
     a = ap.parse_args()
-    prep(a.srcs, a.arg) if a.cmd == "prep" else build(a.arg, a.version, a.title, a.style, a.unapproved)
+    prep(a.srcs, a.arg, a.style) if a.cmd == "prep" else build(a.arg, a.version, a.title, a.style, a.unapproved)

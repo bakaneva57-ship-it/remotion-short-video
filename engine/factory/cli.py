@@ -767,6 +767,58 @@ def note_pending_cmd(source: str, as_json: bool) -> None:
     rep.done(0)
 
 
+@note_grp.command("news", help="ВСЕ её действия в Студии с прошлого просмотра (имена стилей, оценки, ответы, решения, траты) — читать в начале чата")
+@click.option("--since", help="с какого времени (ISO, 2026-11-14T00:00); без него — с прошлого просмотра")
+@click.option("--mark", is_flag=True, help="отметить просмотренным (следующий news начнёт отсюда)")
+@json_opt
+def note_news_cmd(since: str | None, mark: bool, as_json: bool) -> None:
+    """Её изменения не доходили до Claude (разбор research/2026-11-15-её-изменения-не-доходят.md): лента pending видит 2 типа из 16."""
+    from .paths import CACHE
+    rep = Report("note news", as_json)
+    seen_f = CACHE / "news_seen.txt"
+    since = since or (seen_f.read_text().strip() if seen_f.is_file() else "")
+    items = [e for e in ev_mod.iter_live() if e.get("actor") == "user" and e["time"] > since]
+    def short(e: dict) -> str:
+        d = e.get("data") or {}
+        return str(d.get("text") or d.get("quote") or d.get("name") and f"{d.get('previous', '')} → {d['name']}" or d.get("verdict")
+                   or d.get("answer") or d.get("mark") or d.get("stage") or d.get("title") or json.dumps(d, ensure_ascii=False))[:160]
+    rep.data["since"], rep.data["events"] = since, [{"id": e["id"], "time": e["time"], "type": e["type"], "subject": e["subject"], "text": short(e)} for e in items]
+    for d in rep.data["events"]:
+        rep.say(f"{d['time'][5:16]}  {d['type']:<20} {d['subject']}  {d['text']}")
+    rep.say(f"её действий с {since[:16] or 'начала'}: {len(items)}")
+    if mark and items:
+        seen_f.parent.mkdir(parents=True, exist_ok=True)
+        seen_f.write_text(max(e["time"] for e in items))
+    rep.done(0)
+
+
+@main.group("style", help="Стили: текущие имена (её переименования в Студии), цвет")
+def style_grp() -> None:
+    pass
+
+
+@style_grp.command("list", help="Стили с ТЕКУЩИМ именем (последний style.renamed) — им называть стиль, не старым")
+@json_opt
+def style_list_cmd(as_json: bool) -> None:
+    rep = Report("style list", as_json)
+    st: dict[str, dict] = {}
+    for e in ev_mod.iter_live():
+        if not e["type"].startswith("style."):
+            continue
+        s = st.setdefault(e["subject"], {"id": e["subject"], "name": "", "color": None, "created": e["time"]})
+        d = e.get("data") or {}
+        if e["type"] == "style.created":
+            s["name"] = s["name"] or d.get("title") or d.get("name") or ""
+        elif e["type"] == "style.renamed":
+            s["name"] = d.get("name", s["name"])
+        elif e["type"] == "style.colored":
+            s["color"] = d.get("color")
+    rep.data["styles"] = list(st.values())
+    for s in st.values():
+        rep.say(f"{s['id']:<34} {s['name']}" + (f"  {s['color']}" if s["color"] else ""))
+    rep.done(0)
+
+
 @note_grp.command("resolve", help="Погасить правку: applied «что сделано» или rejected «почему нет»; заказ закроется сам, если правок не осталось")
 @click.argument("note_id")
 @click.argument("status", type=click.Choice(["applied", "rejected"]))

@@ -15,17 +15,20 @@ export default function Styles() {
     <>
       <header className="page-head">
         <h1>Стили</h1>
-        <p>Стили, в которых собираются ваши ролики. Нажмите на обложку, чтобы открыть стиль, на ✎ — чтобы переименовать.</p>
+        <p>Стили, в которых собираются ваши ролики. Нажмите на обложку, чтобы открыть стиль, на ✎ — чтобы переименовать, на «цвет» — чтобы выбрать цвет.</p>
       </header>
       <ul className="style-cards">
         {list.map((s) => {
           const to = `/studio/style/${encodeURIComponent(s.id)}`;
           return (
-            <li key={s.id}>
+            <li key={s.id} style={s.color ? { borderLeft: `6px solid ${s.color}` } : undefined}>
               <Link to={to} className="sc-cover" aria-label={`Открыть «${s.name}»`}>
                 {s.cover ? <img src={img(s.cover)} alt="" loading="lazy" /> : <span className="small muted">нет кадра</span>}
               </Link>
               <StyleName id={s.id} name={s.name} onRenamed={reload}><Link to={to}>{s.name}</Link></StyleName>
+              <label className="small muted" title="Цвет стиля — виден на карточке">цвет{" "}
+                <input type="color" defaultValue={s.color ?? "#cccccc"} aria-label={`Цвет стиля «${s.name}»`}
+                  onBlur={(e) => { const c = e.currentTarget.value; if (c !== (s.color ?? "#cccccc")) api.colorStyle(s.id, c).then(reload); }} /></label>
               <span className="small muted">{s.videos ? `роликов: ${s.videos}` : "роликов нет"}</span>
             </li>
           );

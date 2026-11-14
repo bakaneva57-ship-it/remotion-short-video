@@ -1,0 +1,8 @@
+{
+ "_about": "Рецепт УНИКАЛЬНЫЙ (style:ref-3): styles/ref3.md п.3 «Пересмотр 13.11»: холст 4:3, слева она (2:3), справа картинка по смыслу и слово белым сверху, холодный приглушённый цвет, пробивка зум ×1,6 ч/б. ДВИЖКУ НЕ ХВАТАЕТ: раскладка «две зоны 4:3» и цветокор — сначала доработка (ref3.md п.5).",
+ "version": "0.1 (15.11.2026) — черновик, сборка невозможна до доработки движка",
+ "style": "style:ref-3",
+ "montage": {"layout": "wide", "music": null, "cap_mode": "word", "max_words": 1, "no_lists": true, "title": null, "outro": "black-logo"},
+ "needs_engine": ["layout two-zone 4:3", "grade cold", "zoom bw punch"],
+ "spots": []
+}

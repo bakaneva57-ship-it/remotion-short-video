@@ -303,7 +303,7 @@ def styles_list() -> list[dict[str, Any]]:
         cover = s["params"].get("cover") or next((f"images/covers/{c.name}" for c in covers if c.exists()), None) \
             or (s["frames"][0]["keyframe"] if s["frames"] else None)
         out.append({"id": s["id"], "name": s["name"], "engine": s["engine"], "videos": len(vids), "cover": cover,
-                    "format": s["params"].get("format", "")})
+                    "format": s["params"].get("format", ""), "color": s["params"].get("color")})
     return out
 
 
@@ -445,6 +445,25 @@ def style(style_id: str) -> dict[str, Any]:
 
 class NameIn(BaseModel):
     name: str
+
+
+class ColorIn(BaseModel):
+    color: str
+
+
+@app.post("/api/styles/{style_id}/color")
+def color_style(style_id: str, body: ColorIn) -> dict[str, Any]:
+    """Её цвет стиля (t-style-colors, просьба 11.11, повтор 15.11) → params.color в Базе (style.versioned, версия та же)."""
+    import re as _re
+    _fresh()
+    st = next((s for s in _styles_rows() if s["id"] == style_id), None)
+    if not st:
+        raise HTTPException(404, f"нет стиля {style_id}")
+    if not _re.fullmatch(r"#[0-9a-fA-F]{6}", body.color):
+        raise HTTPException(400, "цвет в виде #rrggbb")
+    E.emit("style.versioned", style_id, {"version": st.get("version") or 1, "params": {"color": body.color.lower()}, "reason": "её цвет стиля в Студии"},
+           actor="user", source="Студия: цвет стиля")
+    return {"color": body.color.lower()}
 
 
 @app.post("/api/styles/{style_id}/name")
