@@ -772,7 +772,7 @@ def note_pending_cmd(source: str, as_json: bool) -> None:
 @click.option("--mark", is_flag=True, help="отметить просмотренным (следующий news начнёт отсюда)")
 @json_opt
 def note_news_cmd(since: str | None, mark: bool, as_json: bool) -> None:
-    """Её изменения не доходили до Claude (разбор research/2026-11-15-её-изменения-не-доходят.md): лента pending видит 2 типа из 16."""
+    """Её изменения не доходили до Claude (разбор research/2026-11-14-её-изменения-не-доходят.md): лента pending видит 2 типа из 16."""
     from .paths import CACHE
     rep = Report("note news", as_json)
     seen_f = CACHE / "news_seen.txt"

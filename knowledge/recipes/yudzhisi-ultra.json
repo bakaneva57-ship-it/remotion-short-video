@@ -1,6 +1,6 @@
 {
  "_about": "Рецепт ЮДЖИСИ УЛЬТРА (ультра UGC): styles/yudzhisi-ultra.md + её правки «Дананг» 14.11: вставки на весь кадр, предмет целиком (без макро), ≥ 3 с; подписи 2 строки цветом как в рефе; хук — результат/контраст; призыв словом в конце.",
- "version": "0.1 (15.11.2026)",
+ "version": "0.1 (14.11.2026)",
  "style": "style:yudzhisi-ultra",
  "montage": {"layout": "vertical", "music": null, "capY": 0.66, "cap_back": "blur", "max_words": 4, "red_share": 0.25, "red_one": true,
   "title_to": 3.0, "outro": "читай описание", "sticker_sync": true},

@@ -1,6 +1,6 @@
 {
  "_about": "Рецепт ЮДЖИСИ (UGC): по knowledge/styles/yujisi.md п.3.2 и её «Лучший» tf-yujisi-future (14.11). Подпись по 1 слову, серифный заголовок с *курсивом*, наклейки над головой ≤ 2, ≥ 3 с.",
- "version": "0.1 (15.11.2026)",
+ "version": "0.1 (14.11.2026)",
  "style": "style:yujisi",
  "montage": {"layout": "vertical", "music": null, "cap_mode": "word", "small_size": 34, "capY": 0.7, "cap_back": "blur", "max_words": 3,
   "no_lists": true, "title_style": "serif", "title_to": 3.8, "outro": "читай описание", "sticker_sync": true},

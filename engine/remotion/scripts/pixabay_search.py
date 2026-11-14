@@ -17,7 +17,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh) AppleWebKit/605 Safari/605"}
 
 
 def fetch(url: str, tries: int = 3) -> bytes:
-    """Ошибка 429 (слишком часто, ловушка 3 раза до 15.11) — ждём 60 с и повторяем, а не падаем."""
+    """Ошибка 429 (слишком часто, ловушка 3 раза до 14.11) — ждём 60 с и повторяем, а не падаем."""
     import time
     import urllib.error
     for i in range(tries):

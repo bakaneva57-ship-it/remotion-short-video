@@ -15,11 +15,11 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
 from paths import RENDERS  # noqa: E402
-RECIPE = HOME / "knowledge/recipes/razgovornyi.json"  # рецепт «Подкастного»; другие стили — knowledge/recipes/<стиль>.json (15.11)
+RECIPE = HOME / "knowledge/recipes/razgovornyi.json"  # рецепт «Подкастного»; другие стили — knowledge/recipes/<стиль>.json (14.11)
 
 
 def recipe(style: str | None) -> dict:
-    """Рецепт по стилю. Её разбор 15.11: всё выходило «разговорным», потому что рецепт был один — молча не подставляем."""
+    """Рецепт по стилю. Её разбор 14.11: всё выходило «разговорным», потому что рецепт был один — молча не подставляем."""
     if not style or style == "style:podkastnyi":
         return json.loads(RECIPE.read_text(encoding="utf-8"))
     f = HOME / "knowledge/recipes" / f"{style.removeprefix('style:')}.json"

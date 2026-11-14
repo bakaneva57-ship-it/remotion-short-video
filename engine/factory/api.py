@@ -453,7 +453,7 @@ class ColorIn(BaseModel):
 
 @app.post("/api/styles/{style_id}/color")
 def color_style(style_id: str, body: ColorIn) -> dict[str, Any]:
-    """Её цвет стиля (t-style-colors, просьба 11.11, повтор 15.11) → params.color в Базе (style.versioned, версия та же)."""
+    """Её цвет стиля (t-style-colors, просьба 11.11, повтор 14.11) → params.color в Базе (style.versioned, версия та же)."""
     import re as _re
     _fresh()
     st = next((s for s in _styles_rows() if s["id"] == style_id), None)

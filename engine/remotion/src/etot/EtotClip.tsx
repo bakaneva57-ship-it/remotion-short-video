@@ -260,7 +260,7 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
 
 const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
-// Фото на весь кадр — медленный наезд 1→1,08 (15.11: неподвижное фото 3 с Проверяющий считает зависанием)
+// Фото на весь кадр — медленный наезд 1→1,08 (14.11: неподвижное фото 3 с Проверяющий считает зависанием)
 const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, serif, t }) => k.full ? (
   <AbsoluteFill style={k.video ? undefined : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
 ) : (
