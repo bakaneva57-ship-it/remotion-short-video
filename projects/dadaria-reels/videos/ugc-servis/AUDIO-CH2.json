@@ -1,0 +1,9 @@
+{
+  "method": "ffmpeg ebur128, 98.32 s; voice source-ch2-clean, music mixkit-135 at volume 0.05",
+  "stems": {
+    "voice": -19.7,
+    "music": -38.2,
+    "gap_db": 18.5
+  },
+  "note": "Numeric level comparison; not a listening assessment of lavalier clicks."
+}

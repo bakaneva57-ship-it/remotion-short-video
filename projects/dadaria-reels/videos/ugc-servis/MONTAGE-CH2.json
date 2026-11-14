@@ -1,0 +1,291 @@
+{
+  "small_size": 34,
+  "big_scale": 0.8,
+  "red_share": 0.25,
+  "min_gap": 1.5,
+  "min_base": 2.0,
+  "music": {
+    "src": "assets/music/mixkit-135-mono.mp3",
+    "volume": 0.05
+  },
+  "no_lists": true,
+  "max_words": 3,
+  "red_one": true,
+  "title": "я не *программист*",
+  "outro": null,
+  "outro_cover": null,
+  "ins_extra": [],
+  "layout": "vertical",
+  "speaker_x": 880,
+  "split_x": [
+    293,
+    880
+  ],
+  "capY": 0.7,
+  "cap_back": "blur",
+  "source": "projects/dadaria-reels/media/clip-inserts/ugc-servis/01/source-ch2-clean.mp4",
+  "cap_mode": "word",
+  "stickers": [
+    {
+      "file": "px-apps.jpg",
+      "len": 3.0,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 3.8
+    },
+    {
+      "file": "ch2-own-02.mp4",
+      "len": 3.0,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 3.8
+    },
+    {
+      "file": "ch2-customize.png",
+      "len": 3.0,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 6.8
+    },
+    {
+      "file": "px-finance.jpg",
+      "len": 3.0,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 9.8
+    },
+    {
+      "file": "ai-thinking-v1.png",
+      "len": 3.0,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 12.8
+    },
+    {
+      "file": "px-support.jpg",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 15.8
+    },
+    {
+      "file": "ch2-five-apps.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.55,
+      "from": 19.0
+    },
+    {
+      "file": "ai-cliff-v1.png",
+      "len": 3.2,
+      "x": 0.43,
+      "y": 0.06,
+      "w": 0.55,
+      "from": 22.2
+    },
+    {
+      "file": "ch2-own-09.mp4",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 25.4
+    },
+    {
+      "file": "ch2-two-crossed.png",
+      "len": 3.2,
+      "x": 0.43,
+      "y": 0.06,
+      "w": 0.55,
+      "from": 28.6
+    },
+    {
+      "file": "ch2-own-11.mp4",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 31.8
+    },
+    {
+      "file": "px-code.jpg",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 35.0
+    },
+    {
+      "file": "ch2-own-13.mp4",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 38.2
+    },
+    {
+      "file": "ch2-own-14.mp4",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 41.4
+    },
+    {
+      "file": "ch2-own-15.mp4",
+      "len": 3.0,
+      "x": 0.065,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 44.6,
+      "label": "Моя студия"
+    },
+    {
+      "file": "ai-twins-v1.png",
+      "len": 3.0,
+      "x": 0.43,
+      "y": 0.06,
+      "w": 0.55,
+      "from": 47.6
+    },
+    {
+      "file": "ch2-own-17.mp4",
+      "len": 3.1,
+      "x": 0.065,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 50.6,
+      "label": "Claude Code"
+    },
+    {
+      "file": "ai-assistant-v1.png",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 53.7
+    },
+    {
+      "file": "ai-iron-scroll-v1.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 56.9
+    },
+    {
+      "file": "ai-mac-mini-v1.png",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 60.1
+    },
+    {
+      "file": "ch2-ram.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.41,
+      "from": 63.3
+    },
+    {
+      "file": "ai-snail-v1.png",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 66.5
+    },
+    {
+      "file": "ai-fine-meme-v1.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 69.7
+    },
+    {
+      "file": "px-servers.jpg",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 72.9
+    },
+    {
+      "file": "ai-mac-mini-v1.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 76.1
+    },
+    {
+      "file": "claude-official.png",
+      "len": 3.2,
+      "x": 0.68,
+      "y": 0.06,
+      "w": 0.24,
+      "label": "Claude",
+      "from": 79.3
+    },
+    {
+      "file": "ch2-own-27.mp4",
+      "len": 3.2,
+      "x": 0.065,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 82.5,
+      "label": "Claude Code"
+    },
+    {
+      "file": "ai-asking-v1.png",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 85.7
+    },
+    {
+      "file": "ai-house-plan-v1.png",
+      "len": 3.2,
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.55,
+      "from": 88.9
+    },
+    {
+      "file": "px-folders.jpg",
+      "len": 3.2,
+      "x": 0.6,
+      "y": 0.06,
+      "w": 0.36,
+      "from": 92.1
+    },
+    {
+      "file": "ch2-description.png",
+      "len": 3.022,
+      "x": 0.275,
+      "y": 0.55,
+      "w": 0.45,
+      "from": 95.3
+    }
+  ],
+  "title_style": "serif",
+  "title_sub": "Собираю студию в Claude Code",
+  "title_to": 3.8,
+  "cap_x": null,
+  "word_smear": false,
+  "zooms": [],
+  "cap_font": null,
+  "sticker_sync": true,
+  "inserts": {}
+}
