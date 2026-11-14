@@ -318,7 +318,9 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     must = must or {}
     max_words = rule_max_words(rules) or MAX_WORDS
     plan = normalize_plan(plan) if plan else plan
-    rd = reading.read(video)
+    # Последовательное появление слов требует 4 fps и после 90 с: при 2 fps
+    # трекер склеивает разные стадии строки и находит мнимые дубли/наложения.
+    rd = reading.read(video, fps=4) if plan and plan.get("capMode") == "ultra" else reading.read(video)
     private = privacy(rd, plan) if plan else []  # по сырому чтению: apply_plan убирает текст со вставок во весь экран
     if plan:  # с планом ролика: содержимое наших вставок не считается подписями и лицом героя
         rd = apply_plan(rd, plan)

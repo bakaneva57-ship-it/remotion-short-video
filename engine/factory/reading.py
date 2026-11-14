@@ -114,9 +114,9 @@ def _track(rows: list[dict[str, Any]], key: str, same) -> list[dict[str, Any]]:
     return done + live
 
 
-def read(video: Path, cuts: list[float] | None = None) -> dict[str, Any]:
+def read(video: Path, cuts: list[float] | None = None, *, fps: int | None = None) -> dict[str, Any]:
     dur = duration_of(video)
-    fps = FPS if dur <= LONG_S else FPS_LONG if dur <= LONG_VIDEO_S else FPS_YT
+    fps = fps or (FPS if dur <= LONG_S else FPS_LONG if dur <= LONG_VIDEO_S else FPS_YT)
     tmp = Path(tempfile.mkdtemp(prefix="reading-"))
     try:
         shots = frames(video, tmp, fps, "png" if dur <= LONG_VIDEO_S else "jpg")
