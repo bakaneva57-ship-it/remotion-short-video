@@ -9,7 +9,8 @@ export type UltraAccent = { from: number; to: number; text: string; top?: number
 export type UltraTextPlan = { phrases: UltraPhrase[]; accents: UltraAccent[]; color?: string };
 let fontReady: Promise<FontFace> | undefined;
 
-export const UltraCaptions: React.FC<{ plan: UltraTextPlan }> = ({ plan }) => {
+// accentsOnly: ЮДЖИСИ со своими подписями берёт только акценты антиквой (её заказ 15.11: ключевые слова шрифтом заголовка везде)
+export const UltraCaptions: React.FC<{ plan: UltraTextPlan; accentsOnly?: boolean }> = ({ plan, accentsOnly }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -19,7 +20,7 @@ export const UltraCaptions: React.FC<{ plan: UltraTextPlan }> = ({ plan }) => {
     fontReady ??= new FontFace("UltraAnticva", `url(${staticFile("yt/fonts/Anticva-Regular.otf")})`).load();
     fontReady.then((font) => { document.fonts.add(font); continueRender(handle); }).catch(cancelRender);
   }, [handle]);
-  const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
+  const phrase = accentsOnly ? undefined : plan.phrases.find((p) => t >= p.from && t < p.to);
   const accent = plan.accents.find((a) => t >= a.from && t < a.to);
   const ease = (start: number) => interpolate(t - start, [0, 3 / fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const total = phrase?.words.map((w) => w.text).join(" ").length ?? 0;

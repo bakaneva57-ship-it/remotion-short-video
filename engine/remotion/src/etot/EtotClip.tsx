@@ -158,6 +158,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           : { position: "absolute", left: 60, right: 60, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
       {plan.capMode === "ultra" && plan.ultra && <UltraCaptions plan={plan.ultra} />}
+      {plan.capMode !== "ultra" && plan.ultra?.accents.length ? <UltraCaptions plan={plan.ultra} accentsOnly /> : null}
       {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
         <div style={{ position: "absolute", left: 40, right: 40, top: `${plan.capY * 100}%`, textAlign: "center", whiteSpace: "nowrap", fontFamily: capF, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
           {phraseChunk(`${cap.small ?? ""} ${cap.big}`.trim().toLowerCase().replace(/[.,!?:;«»"—]/g, ""), (t - cap.from) / Math.max(0.01, cap.to - cap.from))}
