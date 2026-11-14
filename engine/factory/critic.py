@@ -310,6 +310,22 @@ def music_gap(video: Path, plan: dict[str, Any] | None) -> tuple[float | None, s
     return round(voice - music, 1), f"голос {voice} LUFS, музыка {music} LUFS"
 
 
+def glued_words(plan: dict[str, Any]) -> list[tuple[float, str]]:
+    """Слипшиеся слова в пословных подписях плана: «вclaude» (кириллица вплотную к латинице) и «claudecode» (два соседних слова
+    фразы без пробела). 14.11: «Сервис» ч2 получил 100/100 с такими подписями — глазами по кадру видно, распознаванием нет."""
+    toks = [_norm(w) for c in plan.get("captions", []) for w in f"{c.get('small', '')} {c.get('big', '')}".split()]
+    toks = [t for t in toks if t]
+    known = set(toks)
+    pairs = {a + b for a, b in zip(toks, toks[1:])} | {a + b + c for a, b, c in zip(toks, toks[1:], toks[2:])}
+    bad = []
+    for w in plan.get("words", []):
+        for tok in str(w.get("w", "")).split():
+            n = _norm(tok)
+            if re.search(r"[а-яё][a-z]|[a-z][а-яё]", n) or (n in pairs and n not in known):
+                bad.append((float(w.get("from", 0.0)), tok))
+    return bad
+
+
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
           rules: list[dict[str, Any]] | None = None, must: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -317,6 +333,7 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     14.11 аудит: без него Проверяющий мерил только аккуратность — «Сервис» без заголовка получил 94, её «Лучший» 97."""
     must = must or {}
     max_words = rule_max_words(rules) or MAX_WORDS
+    glued = glued_words(plan) if plan else []  # до normalize_plan: нужны исходные captions и words
     plan = normalize_plan(plan) if plan else plan
     # Последовательное появление слов требует 4 fps и после 90 с: при 2 fps
     # трекер склеивает разные стадии строки и находит мнимые дубли/наложения.
@@ -472,6 +489,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
 
     # состав стиля (14.11): заголовок, плотность вставок, музыка — по плану ролика; провал = запрет, «на правки» при любом балле
     style_broken: list[dict[str, Any]] = []
+    if plan and plan.get("words"):  # слипшиеся слова — брак при любом балле
+        rule, detail = "Слова в подписи не слиплись", "слиплось: " + (", ".join(f"«{w}» {t:g} с" for t, w in glued[:6]) or "нет")
+        add("caption_glued", rule, 6, [t for t, _ in glued], detail, len(plan["words"]))
+        if glued:
+            style_broken.append({"rule": "подписи:caption_glued", "text": rule, "check": "caption_glued", "detail": detail,
+                                 "seconds": [round(t, 2) for t, _ in glued[:12]]})
     if must and plan:
         def must_check(cid: str, rule: str, ok: bool, detail: str) -> None:
             add(cid, rule, 10, [] if ok else [0.0], detail)

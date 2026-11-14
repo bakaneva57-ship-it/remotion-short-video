@@ -418,7 +418,8 @@ def main() -> None:
         word_caps = []
         if par.get("cap_mode") == "word":
             for i, (t, s0, e0) in enumerate(words):
-                w = re.sub(r"[^\w%-]", "", t).lower().strip("-")
+                # пробел внутри слова расшифровки оставляем: иначе «в Claude» слипается в «вclaude» (проверка кадром 14.11)
+                w = " ".join(re.sub(r"[^\w%\s-]", "", t).lower().split()).strip("-")
                 if not w:
                     continue
                 nxt = words[i + 1][1] if i + 1 < len(words) else e0
