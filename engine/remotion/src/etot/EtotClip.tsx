@@ -6,7 +6,7 @@ import { loadFont as sofia } from "@remotion/google-fonts/SofiaSansExtraCondense
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as playfair } from "@remotion/google-fonts/PlayfairDisplay";
 import { loadFont as inter } from "@remotion/google-fonts/Inter";
-import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 const RED = "#8B1A1F";
 const CREAM = "#F3EBDD";
@@ -104,6 +104,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const [grot] = React.useState(() => inter("normal", { weights: ["400", "700"], subsets: ["latin", "cyrillic"] }).fontFamily);
   const capF = plan.capFont === "montserrat" ? small : plan.capFont === "playfair" ? serif : grot;  // её выбор в Студии (t-caption-size-ui)
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const t = frame / FPS;
   const word = plan.capMode === "word" ? plan.words?.find((x) => t >= x.from && t < x.to) : undefined;
   const ins = React.useMemo(() => slots(plan.inserts, etotFrames(plan)), [plan]);
@@ -142,7 +143,11 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </AbsoluteFill>
       )}
       {plan.nums?.filter((x) => t >= x.from && t < x.to).map((x) => <NumBadge key={x.n} n={x.n} t={t - x.from} d={x.to - x.from} font={serif} top={plan.capY} />)}
-      {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => <StickerView key={k.src + k.from} k={k} serif={serif} t={t} />)}
+      {plan.stickers?.filter((k) => t >= k.from && t < k.to).map((k) => k.video ? (
+        <Sequence key={k.src + k.from} from={Math.round(k.from * fps)} durationInFrames={Math.max(1, Math.round((k.to - k.from) * fps))} layout="none">
+          <StickerView k={k} serif={serif} t={t} />
+        </Sequence>
+      ) : <StickerView key={k.src + k.from} k={k} serif={serif} t={t} />)}
       {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
         <div style={plan.capX !== undefined

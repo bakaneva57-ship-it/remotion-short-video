@@ -1,7 +1,7 @@
 // «Фраза → вставка → почему» (её правка 12.11, t-inserts-plan-ui): до монтажа она видит каждую вставку с контекстом
 // и причиной, отвечает «да» / «нет» / «своя: …». Ответы идут в Базу (decision.recorded insert_pick) — так подбор учится.
 // Рядом — размер и шрифт субтитров (t-caption-size-ui): сохранить → черновик пересобирается сам.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type CapSettings, type PlanItem } from "../api";
 import { useLoad } from "./useLoad";
 
@@ -12,30 +12,51 @@ function Row({ it, videoId, onSeek, onDone }: { it: PlanItem; videoId: string; o
   const [own, setOwn] = useState(it.own ?? "");
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState("");
-  const pick = (v: string, t = "") => api.insertPick(videoId, it.id, v, t).then(() => { setOpen(false); setErr(""); onDone(); }, (e: Error) => setErr(e.message));
+  const [saved, setSaved] = useState({ verdict: it.verdict, own: it.own ?? "" });
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const inFlight = useRef(false);
+  useEffect(() => {
+    setSaved({ verdict: it.verdict, own: it.own ?? "" });
+  }, [it.verdict, it.own]);
+  const pick = async (v: NonNullable<PlanItem["verdict"]>, t = "") => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setSaving(true); setErr(""); setMessage("");
+    try {
+      await api.insertPick(videoId, it.id, v, t);
+      setSaved({ verdict: v, own: t.trim() });
+      setOpen(false); setMessage("Сохранено"); onDone();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Не удалось сохранить. Попробуйте ещё раз.");
+    } finally {
+      inFlight.current = false; setSaving(false);
+    }
+  };
   const isVid = it.url && /\.(mp4|mov|webm)$/i.test(it.url);
   return (
-    <li className={`ip-row ${it.verdict ? "ip-" + it.verdict : ""}`}>
+    <li className={`ip-row ${saved.verdict ? "ip-" + saved.verdict : ""}`} aria-busy={saving}>
       <button type="button" className="small-btn seek-btn" onClick={() => onSeek(it.at)}>▶ {mmss(it.at)}</button>
       <div className="ip-text">
         <div className="ip-phrase">«{it.phrase}»</div>
         {it.context && <div className="small muted">о чём: {it.context}</div>}
         <div><strong>Кадр:</strong> {it.scene}</div>
         <div className="small"><strong>Почему:</strong> {it.why}</div>
-        {it.verdict === "own" && <div className="small">Ваша задумка: {it.own}</div>}
+        {saved.verdict === "own" && <div className="small">Ваша задумка: {saved.own}</div>}
         {open && <div className="row">
-          <input value={own} onChange={(e) => setOwn(e.target.value)} placeholder="Что показать здесь" aria-label="Своя вставка"
-            onKeyDown={(e) => e.key === "Enter" && own.trim() && pick("own", own)} autoFocus />
-          <button type="button" onClick={() => pick("own", own)} disabled={!own.trim()}>Сохранить</button></div>}
-        {err && <div className="small status-fail">{err}</div>}
+          <input value={own} onChange={(e) => setOwn(e.target.value)} placeholder="Что показать здесь" aria-label="Своя вставка" disabled={saving}
+            onKeyDown={(e) => { if (e.key === "Enter" && own.trim()) { e.preventDefault(); void pick("own", own); } }} autoFocus />
+          <button type="button" onClick={() => pick("own", own)} disabled={saving || !own.trim()}>Сохранить</button></div>}
+        <div className="small" role="status" aria-live="polite">{saving ? "Сохраняю…" : open ? "Напишите задумку и нажмите «Сохранить»" : message}</div>
+        {err && <div className="small status-fail" role="alert">{err}</div>}
       </div>
       <div className="ip-pic">{it.url ? (isVid ? <video src={it.url} muted playsInline loop autoPlay /> : <img src={it.url} alt={it.scene} loading="lazy" />)
         : <span className="small muted">ищу кадр</span>}</div>
       <div className="ip-acts">
-        {it.verdict && <span className="chip">{SAID[it.verdict]}</span>}
-        <button type="button" className="small-btn" onClick={() => pick("yes")} aria-pressed={it.verdict === "yes"}>Да</button>
-        <button type="button" className="small-btn" onClick={() => setOpen((o) => !o)} aria-pressed={it.verdict === "own"}>Своя</button>
-        <button type="button" className="small-btn" onClick={() => pick("no")} aria-pressed={it.verdict === "no"}>Убрать</button>
+        {saved.verdict && <span className="chip">{SAID[saved.verdict as keyof typeof SAID]}</span>}
+        <button type="button" className="small-btn" onClick={() => pick("yes")} disabled={saving} aria-pressed={saved.verdict === "yes"}>Да</button>
+        <button type="button" className="small-btn" onClick={() => { setOwn(saved.own); setOpen((o) => !o); setMessage(""); setErr(""); }} disabled={saving} aria-expanded={open} aria-pressed={saved.verdict === "own"}>Своя</button>
+        <button type="button" className="small-btn" onClick={() => pick("no")} disabled={saving} aria-pressed={saved.verdict === "no"}>Убрать</button>
       </div>
     </li>
   );

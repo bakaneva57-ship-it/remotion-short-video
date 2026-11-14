@@ -165,6 +165,22 @@ def schedule_inserts(ins: list, dur: float, min_gap: float = 1.5, min_base: floa
     return out
 
 
+def rejected_insert_files(items):
+    """«Своя» убирает старый кандидат; реализованную собственную задумку сохраняем."""
+    drop = set()
+    for item in items:
+        file = item.get("file")
+        if not file:
+            continue
+        verdict = item.get("verdict")
+        applied = bool(item.get("own")) and item.get("applied_own") == item.get("own")
+        if verdict == "no" or (verdict == "own" and not applied):
+            drop.add(file)
+        elif verdict == "own" and item.get("approved_preview") != file and item.get("approved_preview"):
+            drop.add(item["approved_preview"])
+    return drop
+
+
 def layout_filter(layout, sx, split_x):
     """Раскладка базы 9:16 (1080×1920) из горизонтального кадра 1280×720. None — как у пастора (слайд сверху, спикер снизу);
     solo — крупно один говорящий (центр sx); split — двое друг над другом (центры split_x); full — весь кадр по центру на размытом фоне."""
@@ -360,7 +376,7 @@ def main() -> None:
                 pairs.append((f, m))
         # экран «фраза → вставка → почему» (t-inserts-plan-ui): файл, на который она ответила «нет» или «своя», не ставим
         pf = d / "inserts.plan.json"
-        drop = {i["file"] for i in json.loads(pf.read_text(encoding="utf-8"))["items"] if i.get("file") and i.get("verdict") in ("no", "own")} if pf.is_file() else set()
+        drop = rejected_insert_files(json.loads(pf.read_text(encoding="utf-8"))["items"]) if pf.is_file() else set()
         pairs += [(d / e["file"], {"phrase": e["phrase"], **({"no_cap": True} if e.get("no_cap") else {}), **({"own": True} if e.get("own") else {})}) for e in par.get("ins_extra", []) if (d / e["file"]).is_file() and e["file"] not in drop]  # вставки из библиотеки (10.11): файл + фраза, к которой он
         for f, m in pairs:
             pw = [re.sub(r"\W", "", w).lower() for w in re.sub(r"[.,?!«»—]", " ", m["phrase"]).split()]  # дефис не делит слово — как в ww («кодер-программист», 11.11)
