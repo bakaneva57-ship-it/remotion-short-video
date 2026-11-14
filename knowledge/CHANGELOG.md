@@ -7,6 +7,7 @@
 - **Доска:** t-final-button, t-every-click-read, t-inserts-logic, t-inserts-one-look, t-stock-memes-first; t-servis-stickers закрыта.
 - **Ловушка:** остаточные паузы после `tighten_pauses --words` — второй проход `--joins` по секундам из отчёта (`pitfalls.md`).
 - Код не менялся. Ворота «без её ответа по вставкам не рендерим» в `etot_build.py` остались — ждут её слова (t-inserts-logic).
+- Незакоммиченные правки кода в доме на 15.11 01:00 — не этого чата: `engine/factory/api.py`, `engine/studio/src/{api.ts,pages/YouTube.tsx,tokens.css}`, `engine/remotion/src/{Root.tsx,closeness/*}` (работа Codex над вкладкой YouTube и «Близостью», описана в его записях 14.11 выше). Этим чатом не тронуты и не закоммичены; пробная правка `engine/factory/critic.py` (надписи на наклейках) оказалась не нужна и отменена.
 
 ## 2026-11-14 (ночь-8) — «Сервис» ч4 в «Мне», «ИИ-контент» ч3 по её ответам, правило «сразу сток и мемы»
 - **Её слова:** «лучше сразу ищи сток во всем, или мемы, мемы круто всегда брать» → `rules/README.md` (источник вставок), память.
