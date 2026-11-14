@@ -1,0 +1,42 @@
+// Текстовая основа Ультра: фразы по словам + светлая антиква для смысловых акцентов.
+import React from "react";
+import { cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Inter";
+
+export type UltraWord = { text: string; from: number; to: number };
+export type UltraPhrase = { from: number; to: number; words: UltraWord[] };
+export type UltraAccent = { from: number; to: number; text: string; top?: number };
+export type UltraTextPlan = { phrases: UltraPhrase[]; accents: UltraAccent[]; color?: string };
+let fontReady: Promise<FontFace> | undefined;
+
+export const UltraCaptions: React.FC<{ plan: UltraTextPlan }> = ({ plan }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const [handle] = React.useState(() => delayRender("Anticva for Ultra captions"));
+  const [body] = React.useState(() => loadFont("normal", { weights: ["400"], subsets: ["latin", "cyrillic"] }).fontFamily);
+  React.useEffect(() => {
+    fontReady ??= new FontFace("UltraAnticva", `url(${staticFile("yt/fonts/Anticva-Regular.otf")})`).load();
+    fontReady.then((font) => { document.fonts.add(font); continueRender(handle); }).catch(cancelRender);
+  }, [handle]);
+  const phrase = plan.phrases.find((p) => t >= p.from && t < p.to);
+  const accent = plan.accents.find((a) => t >= a.from && t < a.to);
+  const ease = (start: number) => interpolate(t - start, [0, 3 / fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const total = phrase?.words.map((w) => w.text).join(" ").length ?? 0;
+  const half = phrase && total > 27 ? Math.ceil(phrase.words.length / 2) : -1;
+  return <>
+    {accent && <div style={{ position: "absolute", left: 80, right: 120, top: (accent.top ?? 0.565) * 1920,
+      fontFamily: "UltraAnticva", fontSize: accent.top ? 88 : 74, fontWeight: 400, lineHeight: 1.06, textAlign: "center",
+      color: plan.color ?? "#E8E4AD", letterSpacing: -1.4, opacity: ease(accent.from),
+      filter: `blur(${(1 - ease(accent.from)) * 5}px)`, transform: `translateY(${(1 - ease(accent.from)) * 8}px)`,
+      textShadow: "0 2px 8px rgba(0,0,0,.55)" }}>{accent.text}</div>}
+    {phrase && <div style={{ position: "absolute", left: 80, right: 120, top: "68%", textAlign: "center", fontFamily: body,
+      fontSize: 42, fontWeight: 400, lineHeight: 1.16, color: "#FFFFFF", letterSpacing: -1.1,
+      textShadow: "0 1px 6px rgba(0,0,0,.75)" }}>
+      {phrase.words.map((word, i) => <React.Fragment key={i}>
+        {i === half && <br />}
+        <span style={{ opacity: t + 0.055 >= word.from ? 1 : 0 }}>{word.text}{i + 1 < phrase.words.length ? " " : ""}</span>
+      </React.Fragment>)}
+    </div>}
+  </>;
+};

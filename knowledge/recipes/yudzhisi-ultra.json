@@ -2,8 +2,48 @@
  "_about": "Рецепт ЮДЖИСИ УЛЬТРА (ультра UGC): styles/yudzhisi-ultra.md + её правки «Дананг» 14.11: вставки на весь кадр, предмет целиком (без макро), ≥ 3 с; подписи 2 строки цветом как в рефе; хук — результат/контраст; призыв словом в конце.",
  "version": "0.1 (14.11.2026)",
  "style": "style:yudzhisi-ultra",
- "montage": {"layout": "vertical", "music": null, "capY": 0.66, "cap_back": "blur", "max_words": 4, "red_share": 0.25, "red_one": true,
-  "title_to": 3.0, "outro": "читай описание", "sticker_sync": true},
- "sticker_defaults": {"full": true, "len": 3.0, "fit": "whole-on-dark-blur"},
- "spots": []
+ "montage": {
+  "layout": "vertical",
+  "music": null,
+  "capY": 0.66,
+  "cap_back": "blur",
+  "max_words": 4,
+  "red_share": 0.25,
+  "red_one": true,
+  "title_to": 3.0,
+  "outro": "читай описание",
+  "sticker_sync": true
+ },
+ "sticker_defaults": {
+  "full": true,
+  "len": 3.0,
+  "fit": "whole-on-dark-blur"
+ },
+ "spots": [],
+ "typography": {
+  "status": "candidate, needs user visual approval",
+  "reference": "ref:instagram:unknown:dxg3sesjfvi",
+  "body": {
+   "font": "Inter",
+   "weight": 400,
+   "size_px_1080": 42,
+   "max_words": 4,
+   "max_lines": 2,
+   "y": 0.68,
+   "reveal": "by spoken word; layout fixed"
+  },
+  "accent": {
+   "font_file": "yt/fonts/Anticva-Regular.otf",
+   "identity_confirmed": false,
+   "color": "#E8E4AD",
+   "size_px_1080": 74,
+   "y": 0.565,
+   "entry_frames": 3
+  },
+  "title": {
+   "size_px_1080": 88,
+   "y": 0.16
+  },
+  "text_only_exception": "ultra-lenta: user adds own inserts; no stock plan, no required B-roll density"
+ }
 }
