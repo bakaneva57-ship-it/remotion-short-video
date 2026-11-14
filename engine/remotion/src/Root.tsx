@@ -1,4 +1,6 @@
 import { Composition, Folder, staticFile } from "remotion";
+import { Closeness90 } from "./closeness/Closeness90";
+import { Closeness20 } from "./closeness/Closeness20";
 import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import { OpusLifehack, OPUS_FRAMES } from "./tenfold/OpusLifehack";
 import { Blog15k, BLOG_FRAMES } from "./tenfold/Blog15k";
@@ -184,6 +186,8 @@ const buildNewFormat = (): React.ReactNode[] =>
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Closeness90" component={Closeness90} width={1920} height={1080} fps={30} durationInFrames={2700} />
+      <Composition id="Closeness20" component={Closeness20} width={1280} height={720} fps={30} durationInFrames={600} />
       <Composition id="Vlad-V3" component={VladV3} width={1080} height={1920} fps={30} durationInFrames={VLAD_V3_FRAMES} defaultProps={{ draft: false, num400: "chat" as const }} />
       <Composition id="Phone-Variants" component={PhoneVariants} width={1080} height={1920} fps={30} durationInFrames={60} defaultProps={{ variant: 1 }} />
       <Composition id="Feed-Reel" component={FeedReel} width={1080} height={1920} fps={FEED_FPS} durationInFrames={FEED_FRAMES} />

@@ -24,7 +24,7 @@ YTDLP = ENGINE / ".venv" / "bin" / "yt-dlp"
 DENO_DIR = ENGINE / "tools" / "bin"
 FORMAT = "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
 # длинное горизонтальное (вкладка YouTube): нужны приёмы монтажа, а не качество — ≤ 720p
-FORMAT_LONG = "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b[height<=720]/b"
+FORMAT_LONG = "bv*[height<=720][ext=mp4][vcodec^=avc1]+ba[ext=m4a]/b[height<=720][ext=mp4][vcodec^=avc1]/bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b[height<=720]/b"
 SUB_LANGS = "ru,ru-orig,en,en-orig"  # свои или автосубтитры YouTube вместо GigaAM: бесплатно и без памяти Mac
 SHELVES = ("youtube",)  # полки Студии (не стили): куда складываются рефы
 APIFY_ACTOR = "seemuapps~instagram-video-downloader"

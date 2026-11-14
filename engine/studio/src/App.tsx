@@ -26,7 +26,8 @@ import Styles from "./pages/Styles";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Мне", help: "nav.me" },
-  { to: "/videos", label: "Разговорные", help: "nav.talk" },
+  { to: "/videos", label: "Короткие ролики", help: "nav.talk" },
+  { to: "/youtube", label: "YouTube", help: "yt.page" },
   { to: "/clips", label: "Нарезки", help: "nav.clips" },
   { to: "/studio", label: "Студия", help: "nav.styles" },
   { to: "/inbox", label: "Загрузить", help: "nav.upload" },
@@ -35,7 +36,7 @@ const DOORS: { to: string; label: string; help: string }[] = [
 ];
 // Служебное (решение 11.11): ей не нужно каждый день — свёрнуто внизу меню
 const SERVICE = [
-  { to: "/desk", label: "Стол" }, { to: "/youtube", label: "YouTube" }, { to: "/queue", label: "Очередь" },
+  { to: "/desk", label: "Стол" }, { to: "/queue", label: "Очередь" },
   { to: "/base", label: "База" }, { to: "/media", label: "Медиатека" }, { to: "/studio", label: "Движки" },
 ];
 

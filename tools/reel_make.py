@@ -90,6 +90,9 @@ def normalize(srcs: list[Path], d: Path) -> Path:
     cmd += ["-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-g", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
+    # стыки дублей (секунды в source.mp4): на них дорезка пауз режет до щелчка петлички впритык (её правило 14.11, tighten_pauses --joins)
+    ends = [sum(dur(s) for s in srcs[:i + 1]) for i in range(n - 1)]
+    (d / "joins.json").write_text(json.dumps([round(e, 2) for e in ends]), encoding="utf-8")
     if abs(dur(out) - sum(dur(s) for s in srcs)) > 1.0:
         sys.exit(f"source.mp4 по длине не сходится с исходниками — проверить {out}")
     return out

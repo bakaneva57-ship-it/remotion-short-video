@@ -1,6 +1,7 @@
 // Вкладка YouTube (architecture/youtube-tab-v0.1.md): полка длинных роликов с монтажом, который нравится. Ссылка → скачать ≤ 720p и
 // разобрать скриптами (0 токенов) → карточка с «штрихкодом монтажа» и цифрами → «Вывести приёмы» (агент на Sonnet по выжимкам).
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api, img, type YtItem, type YtShelf } from "../api";
 import { DownloadList } from "../ui/Downloads";
 import { CAMERA, hm, mmss } from "../ui/format";
@@ -38,10 +39,11 @@ function Card({ it }: { it: YtItem }) {
   const cam = cameraLine(it.camera);
   return (
     <li className="card yt-card">
-      <a className="yt-thumb" href={it.url} target="_blank" rel="noreferrer" aria-label={`Открыть на YouTube: ${it.title ?? it.url}`}>
+      {it.playback_url ? <video className="yt-reference-player" src={it.playback_url} controls playsInline preload="none"
+        poster={it.thumb ? img(it.thumb) : undefined} aria-label={`Референс: ${it.title ?? it.author}`} /> : <a className="yt-thumb" href={it.url} target="_blank" rel="noreferrer" aria-label={`Открыть на YouTube: ${it.title ?? it.url}`}>
         {it.thumb ? <img src={img(it.thumb)} alt="" loading="lazy" /> : <span className="small">нет обложки</span>}
         {it.duration != null && <span className="yt-len">{mmss(it.duration)}</span>}
-      </a>
+      </a>}
       <div className="yt-body">
         <a className="yt-title" href={it.url} target="_blank" rel="noreferrer">{it.title ?? it.url}</a>
         <span className="small muted">{it.author}</span>
@@ -143,9 +145,27 @@ export default function YouTube() {
     <>
       <header className="page-head">
         <div className="title-row"><h1>YouTube</h1><Help k="yt.page" /></div>
-        <p className="wide">Длинные ролики, монтаж которых нравится. Завод скачивает их в 720p и сам разбирает: склейки, планы, камеру,
-          текст в кадре. Приёмы из них берутся в наши ролики.</p>
+        <p className="wide">Наши YouTube-проекты: оригинал, на который ориентируемся, и результат рядом. Ниже — библиотека референсов.</p>
       </header>
+      {(data.projects ?? []).map(({video, reference}) => <section className="card yt-project" key={video.id}>
+        <h2>{video.title}</h2>
+        <div className="yt-comparison">
+          <div>
+            <h3>Оригинал</h3>
+            {reference?.playback_url ? <video src={reference.playback_url} controls playsInline preload="metadata"
+              poster={reference.thumb ? img(reference.thumb) : undefined} aria-label="Оригинал ролика про миллионеров" /> : <p>Локальный оригинал пока не привязан.</p>}
+            {reference && <p className="small"><a href={reference.url} target="_blank" rel="noreferrer">{reference.title ?? reference.author} — открыть на YouTube</a></p>}
+          </div>
+          <div>
+            <h3>Наша проба {video.review_status === "rejected" && <span className="status-fail small">— отклонена</span>}</h3>
+            {video.file ? <video src={video.file} controls playsInline preload="metadata" aria-label="Наша отклонённая проба" /> : <p>Пробы ещё нет.</p>}
+            <p className="small">{video.review_note || video.last_version}</p>
+            <Link className="small" to={`/video/${encodeURIComponent(video.id)}`}>Сценарий, версии и правки</Link>
+          </div>
+        </div>
+        <p className="small muted">Сначала проверяем короткий фрагмент монтажа по референсу. Длительность следующей пробы согласуем отдельно.</p>
+      </section>)}
+      <h2>Референсы</h2>
       <div className="yt-top">
         <AddLinks onDone={reload} />
         <Patterns data={data} onDone={reload} />

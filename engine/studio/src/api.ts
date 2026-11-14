@@ -58,6 +58,7 @@ export type Font = { name: string; family: string; url: string };
 export type Media = { inserts: { category: string; items: Insert[] }[]; fonts: Font[]; refs: (Ref & { shots: number })[]; persona: number };
 export type Queued = { task: string };
 export type VideoRow = { id: string; title: string; project: string; project_name: string; last_version: string | null;
+  format?: string; reference?: string; review_status?: string; review_note?: string;
   changed: string | null; feedback: number; last_feedback: string | null; about?: string; status?: string; cover?: string | null;
   judges?: Judges | null; questions?: Question[]; font?: string | null; mark?: VideoMarkId | null; file?: string | null; final?: string | null; hidden?: boolean; work?: Work | null; unsent?: string[]; open_notes?: number; style?: { id: string; name: string } | null };
 export type VideoMarkId = "best" | "good" | "ok" | "redo" | "drop";
@@ -72,13 +73,14 @@ export type Judges = { version: string; checker: number | null; taste: number | 
 export type Question = { id: string; text: string; time: string; answer: string | null; at?: number | null; to?: number | null;
   kind?: string; options?: InsertOption[]; pick?: number | null };
 export type YtItem = {
+  playback_url?: string | null;
   ref: string; url: string; author: string; title: string | null; duration: number | null; added: string; thumb: string | null;
   analyzed: boolean; shots: number | null; avg_shot: number | null; median_shot: number | null; face_share: number | null;
   camera: Record<string, number>; reading: ReadingNumbers | null; cuts: number[];
   frames: Frame[];
   subtitles: boolean;
 };
-export type YtShelf = { items: YtItem[]; downloads: Download[]; work: Work | null };
+export type YtShelf = { items: YtItem[]; projects?: { video: VideoRow; reference: YtItem | null }[]; downloads: Download[]; work: Work | null };
 export type Clip = {
   id: string; n: number; t_from: number; t_to: number; length: number; hook: string; thesis?: string; titles?: string[]; end: string; scores: Record<string, number>;
   total: number; quote: string; has_quote: boolean; risk: string; verdict: "take" | "skip" | "later" | null; comment: string; decided: string | null; draft: string | null; final: string | null; variants: { name: string; url: string }[]; uploads: string[]; stages: { text: boolean; inserts: boolean; build: boolean }; mark: "new" | "wip" | "ready" | "problem" | null; styles: Record<string, { name: string; look: string; motion: string }>; inserts: { at: string; phrase: string; idea: string; image: string; prompt: string }[];

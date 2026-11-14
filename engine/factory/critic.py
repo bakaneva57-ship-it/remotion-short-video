@@ -17,6 +17,7 @@ from . import layers, reading
 WINDOW_MIN_PX = 400
 MAX_WORDS = 4
 PAUSE_S = 0.7
+VOICE_GAP_S = 0.35  # тишина на дорожке голоса (основа без музыки): дольше — пауза не вырезана
 FACE_GAP_S = 5.0
 ACCOUNT = "dadaria"
 # безопасная зона Reels для текста, px кадра 1080×1920 (правило 0110; 11.11: сверху 270 — строже площадок и сетки профиля 3:4)
@@ -58,6 +59,44 @@ def _pauses(video: Path, loud: np.ndarray | None = None) -> list[float]:
         run = 0 if loud[i] else run + 1
         if run == int(PAUSE_S / 0.05):
             out.append(round((i - run + 1) * 0.05, 2))
+    return out
+
+
+def voice_gaps(base: Path) -> list[tuple[float, float]]:
+    """Невырезанные паузы на дорожке голоса: [(секунда, длина)]. Меряем основу ролика (без музыки) окнами 20 мс;
+    щелчок петлички (громко, но короче 60 мс) — не речь, поэтому пауза со щелчком остаётся паузой. Тишина в начале и в конце — тоже.
+    Правило на все монтажи, её слова 14.11.2026: «ВЫРЕЗАТЬ ПАУЗЫ В КОНЦЕ ВИДЕО ДО ЩЕЛЧКА… ЧТОБЫ НЕ БЫЛО ЩЕЛЧКА И КАДРЫ БЫЛИ ПРЯМ
+    ВПРИТЫК ДРУГ К ДРУГУ» (до этого 12.11 и 13.11 — то же; общая проверка pauses по готовому файлу их не видела)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(base), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True)
+    a = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
+    win = 320
+    n = a.size // win
+    if n < 50:
+        return []
+    db = 20 * np.log10(np.sqrt((a[: n * win].reshape(n, win) ** 2).mean(axis=1)) + 1e-9)
+    loud = db > np.percentile(db, 90) - 21
+    speech, i = loud.copy(), 0
+    while i < n:  # короткие всплески — щелчки, не речь
+        if loud[i]:
+            j = i
+            while j < n and loud[j]:
+                j += 1
+            if j - i < 3:
+                speech[i:j] = False
+            i = j
+        else:
+            i += 1
+    out, i = [], 0
+    while i < n:
+        if not speech[i]:
+            j = i
+            while j < n and not speech[j]:
+                j += 1
+            if (j - i) * 0.02 >= VOICE_GAP_S:
+                out.append((round(i * 0.02, 2), round((j - i) * 0.02, 2)))
+            i = j
+        else:
+            i += 1
     return out
 
 
@@ -188,8 +227,11 @@ def normalize_plan(plan: dict[str, Any]) -> dict[str, Any]:
     title = plan.get("title") or {}
     if title.get("text"):
         phrases.append({"from": 0.0, "to": float(title.get("to", 5.0)), "words": [{"text": title["text"]}]})
+    # наклейка на весь кадр (её видео, 14.11) — такая же вставка «full»: текст на её экране не подпись и не окно;
+    # own: лицо в её собственном видео — это она, «человек в кадре» считается
+    full_st = [{"from": k["from"], "to": k["to"], "kind": "full", "own": True, "src": k.get("src")} for k in plan.get("stickers") or [] if k.get("full")]
     return {**plan, "phrases": plan.get("phrases") or phrases,
-            "inserts": [{**i, "kind": i.get("kind", "full")} for i in plan.get("inserts", [])]}
+            "inserts": [{**i, "kind": i.get("kind", "full")} for i in plan.get("inserts", [])] + full_st}
 
 
 def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
@@ -208,7 +250,7 @@ def apply_plan(rd: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         cx, cy = f["box"][0] + f["box"][2] / 2, f["box"][1] + f["box"][3] / 2
         span = max(f["to"] - f["from"], 1e-6)  # лицо — часть вставки, только если больше половины его времени внутри неё
         return any(min(i["to"], f["to"]) - max(i["from"], f["from"]) >= 0.5 * span
-                   and (b := _insert_box(i))[0] <= cx <= b[0] + b[2] and b[1] <= cy <= b[1] + b[3] for i in ins)
+                   and (b := _insert_box(i))[0] <= cx <= b[0] + b[2] and b[1] <= cy <= b[1] + b[3] for i in ins if not i.get("own"))
 
     full = [i for i in ins if i["kind"] == "full"]
     in_full = lambda t: any(i["from"] < t["to"] and i["to"] > t["from"] for i in full)  # noqa: E731 — кадр вставки, не окно
@@ -334,6 +376,8 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     must = must or {}
     max_words = rule_max_words(rules) or MAX_WORDS
     glued = glued_words(plan) if plan else []  # до normalize_plan: нужны исходные captions и words
+    base = Path(__file__).resolve().parents[2] / "engine/remotion/public" / str((plan or {}).get("video") or "-")
+    vgaps = voice_gaps(base) if base.is_file() else None  # основа ролика без музыки; у планов без поля video проверки нет
     plan = normalize_plan(plan) if plan else plan
     # Последовательное появление слов требует 4 fps и после 90 с: при 2 fps
     # трекер склеивает разные стадии строки и находит мнимые дубли/наложения.
@@ -495,6 +539,13 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         if glued:
             style_broken.append({"rule": "подписи:caption_glued", "text": rule, "check": "caption_glued", "detail": detail,
                                  "seconds": [round(t, 2) for t, _ in glued[:12]]})
+    if vgaps is not None:  # невырезанная пауза или щелчок на стыке — брак при любом балле (правило на все монтажи, 14.11)
+        rule = f"На дорожке голоса нет тишины дольше {VOICE_GAP_S} с (паузы и щелчки петлички вырезаны впритык)"
+        detail = "паузы: " + (", ".join(f"{t:g} с ({d:g} с)" for t, d in vgaps[:8]) or "нет")
+        add("voice_gaps", rule, 8, [t for t, _ in vgaps], detail)
+        if vgaps:
+            style_broken.append({"rule": "паузы:voice_gaps", "text": rule, "check": "voice_gaps", "detail": detail,
+                                 "seconds": [t for t, _ in vgaps[:12]]})
     if must and plan:
         def must_check(cid: str, rule: str, ok: bool, detail: str) -> None:
             add(cid, rule, 10, [] if ok else [0.0], detail)

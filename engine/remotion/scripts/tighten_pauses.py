@@ -10,6 +10,9 @@
 JSON: [[начало, конец], ...] оставленные куски в секундах входного файла, по нему пересчитываются тайминги плана.
 --words <расшифровка входного файла>: внутри слов GigaAM порог речи -50 дБ вместо -36 (иначе тихо сказанные «мы», «в контенте»
 срезались как тишина, 28.10.2026). Целиком слово речью не считаем: границы слов GigaAM захватывают паузы (ролик Жана 149 → 157 с).
+--joins <joins.json | 56.2,79.3>: секунды стыков склеенных дублей. На стыке, в начале и в конце ролика остаётся только громкая речь:
+поблажка «тихое слово» там выключена, режем от последнего громкого звука до первого громкого (её слова 14.11.2026: «ВЫРЕЗАТЬ ПАУЗЫ
+В КОНЦЕ ВИДЕО ДО ЩЕЛЧКА ДАЖЕ ЕСЛИ ЧУТЬ РЕЧЬ ПОРЕЖЕШЬ… ЧТОБЫ НЕ БЫЛО ЩЕЛЧКА И КАДРЫ БЫЛИ ПРЯМ ВПРИТЫК»).
 """
 
 from __future__ import annotations
@@ -70,6 +73,23 @@ def word_spans(n: int, words_path: str) -> np.ndarray:
     return out
 
 
+def strict_edges(mask: np.ndarray, strict: np.ndarray, joins: list[float]) -> np.ndarray:
+    """На стыках дублей и по краям ролика — только громкая речь (strict): тишина, щелчок петлички и тихий хвост слова уходят."""
+    out, n = mask.copy(), len(mask)
+    idx = np.nonzero(strict)[0]
+    if idx.size == 0:
+        return out
+    out[: idx[0]] = False
+    out[idx[-1] + 1:] = False
+    for j in joins:
+        i = min(n - 1, max(0, int(j / WIN)))
+        before, after = idx[idx < i], idx[idx >= i]
+        if strict[i] or before.size == 0 or after.size == 0:  # на стыке говорят без паузы — резать нечего
+            continue
+        out[before[-1] + 1: after[0]] = False
+    return out
+
+
 def kept_segments(mask: np.ndarray, duration: float) -> list[list[float]]:
     speech = []
     i, n = 0, len(mask)
@@ -91,7 +111,7 @@ def kept_segments(mask: np.ndarray, duration: float) -> list[list[float]]:
     return [[round(max(0.0, a - KEEP_SEC), 3), round(min(duration, b + KEEP_SEC), 3)] for a, b in merged]
 
 
-def main(src: str, dst: str, plan: str, reuse: bool = False, words: str | None = None) -> None:
+def main(src: str, dst: str, plan: str, reuse: bool = False, words: str | None = None, joins: list[float] | None = None) -> None:
     """reuse: взять готовые куски из plan (тот же ролик, перерисованная картинка), а не считать заново."""
     duration = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                                     capture_output=True, text=True, check=True).stdout)
@@ -99,7 +119,7 @@ def main(src: str, dst: str, plan: str, reuse: bool = False, words: str | None =
         segments = json.load(open(plan, encoding="utf-8"))
     else:
         db = frame_db(src)
-        mask = speech_mask(db, word_spans(len(db), words) if words else None)
+        mask = strict_edges(speech_mask(db, word_spans(len(db), words) if words else None), speech_mask(db), joins or [])
         segments = kept_segments(mask, duration)
     parts, labels = [], []
     for k, (a, b) in enumerate(segments):
@@ -123,4 +143,6 @@ def main(src: str, dst: str, plan: str, reuse: bool = False, words: str | None =
 if __name__ == "__main__":
     args = sys.argv[1:]
     words_arg = args[args.index("--words") + 1] if "--words" in args else None
-    main(args[0], args[1], args[2], "--reuse" in args, words_arg)
+    joins_arg = args[args.index("--joins") + 1] if "--joins" in args else None
+    joins = (json.load(open(joins_arg, encoding="utf-8")) if joins_arg.endswith(".json") else [float(x) for x in joins_arg.split(",")]) if joins_arg else None
+    main(args[0], args[1], args[2], "--reuse" in args, words_arg, joins)

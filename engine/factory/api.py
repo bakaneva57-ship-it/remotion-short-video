@@ -94,6 +94,8 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
         speech = [c[2].strip() for c in (ln.split("|") for ln in score.read_text().splitlines() if re.match(r"^\| \d+:\d", ln)) if len(c) > 2 and c[2].strip()]
         about = " ".join(x.replace(" / ", " ") for x in speech[:4])[:160]
     passport = folder / "PASSPORT.md"
+    editorial_file = folder / "editorial.json"
+    editorial = json.loads(editorial_file.read_text()) if editorial_file.is_file() else {}
     if passport.exists():
         m = re.search(r"^\| Статус \| (.+?) \|", passport.read_text(), flags=re.M)
         status = _plain(m.group(1)) if m else ""
@@ -119,7 +121,9 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
     v = {**v, "hidden": hid if hid is not None else mark == "drop"}
-    return {**v, "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
+    return {**v, "format": editorial.get("format"), "reference": editorial.get("reference"),
+            "review_status": editorial.get("review_status"), "review_note": editorial.get("review_note"),
+            "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
             "font": font["font"] if font else None, "mark": mark, "file": file, "final": final, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
             "open_notes": _open_notes(v["id"]), "style": style}
 
@@ -781,7 +785,14 @@ def youtube_shelf() -> dict[str, Any]:
         cuts = [round(c / m["duration"], 4) for c in m.get("cuts", [])] if m.get("duration") else []
         cam = dict(Counter(c["class"] for c in _json(an.get("camera", {}).get("data_path")) or []))
         thumb = copy_image(FACTORY / Path(r["path"]).parent / "thumb.jpg", f"thumbs/youtube/{slug(r['id'], 80)}.jpg") if r["path"] else None
+        local = (FACTORY / r["path"]).resolve() if r["path"] else None
+        # Исходный MP4 может содержать AV1: для просмотра в браузере предпочитаем H.264-копию.
+        if local and (compatible := local.with_name(local.stem + ".browser.mp4")).is_file():
+            local = compatible
+        ref_root = (LIBRARY / "refs").resolve()
+        playback = f"/files/refs/{local.relative_to(ref_root)}" if local and local.is_file() and local.is_relative_to(ref_root) else None
         items.append({"ref": r["id"], "url": r["url"], "author": r["author"], "title": added["data"].get("title"),
+                      "playback_url": playback,
                       "duration": added["data"].get("duration"), "added": added["time"], "thumb": thumb,
                       "analyzed": bool(mb), "shots": mb.get("shots"), "avg_shot": mb.get("avg_shot"),
                       "median_shot": mb.get("median_shot"), "face_share": mb.get("face_share"),
@@ -789,7 +800,15 @@ def youtube_shelf() -> dict[str, Any]:
                       "frames": _keyframes([r["id"]], 48),
                       "subtitles": (an.get("transcript") or {}).get("source") == "youtube-subs"})
     items.sort(key=lambda i: i["added"], reverse=True)
-    return {"items": items, "downloads": [d for d in _downloads(YT) if d["state"] != "готово"],
+    references = {it["ref"]: it for it in items}
+    projects = []
+    for row in _rows(_VIDEOS_SQL + " ORDER BY changed DESC"):
+        folder = FACTORY / "projects" / row["id"].removeprefix("video:").replace("/", "/videos/", 1)
+        config = folder / "editorial.json"
+        if config.is_file() and json.loads(config.read_text()).get("format") == "youtube":
+            video = _video_extra(row)
+            projects.append({"video": video, "reference": references.get(video.get("reference"))})
+    return {"items": items, "projects": projects, "downloads": [d for d in _downloads(YT) if d["state"] != "готово"],
             "work": W.status(SHELF_YT)}
 
 

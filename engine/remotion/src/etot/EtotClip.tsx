@@ -269,7 +269,9 @@ const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
 // Фото на весь кадр — медленный наезд 1→1,08 (14.11: неподвижное фото 3 с Проверяющий считает зависанием)
 const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, serif, t }) => k.full ? (
-  <AbsoluteFill style={k.video ? undefined : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</AbsoluteFill>
+  <AbsoluteFill style={k.video ? undefined : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+    {k.label && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "30%", background: "linear-gradient(to bottom, rgba(0,0,0,0.62), rgba(0,0,0,0.45) 60%, rgba(0,0,0,0))" }} />}
+    {k.label && <div style={{ position: "absolute", left: "6.5%", top: 300, maxWidth: "80%", fontFamily: serif, fontSize: 60, lineHeight: 1.05, color: "#F3E4EE", textShadow: "0 2px 14px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6)" }}>{k.label}</div>}</AbsoluteFill>
 ) : (
   <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
     {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: k.h ?? STICKER_MAX_H, objectFit: "contain", objectPosition: k.h ? "center top" : "left top", display: "block" }} />}

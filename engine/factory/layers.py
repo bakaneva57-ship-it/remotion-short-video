@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import subprocess
+import json
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -17,10 +19,10 @@ MAX_CAPTIONS = 60        # глубокий разбор — не больше �
 
 
 def _fps(video: Path) -> float:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0",
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "json",
                         str(video)], capture_output=True, text=True)
-    a, _, b = r.stdout.strip().partition("/")
-    return float(a) / float(b or 1)
+    # CSV добавляет запятую при side_data у H.264; JSON отделяет частоту от побочных данных.
+    return float(Fraction(json.loads(r.stdout)["streams"][0]["r_frame_rate"]))
 
 
 def _clip(video: Path, t0: float, dur: float, box: tuple[int, int, int, int]) -> np.ndarray:

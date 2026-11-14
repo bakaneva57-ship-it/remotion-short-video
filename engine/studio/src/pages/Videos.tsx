@@ -22,14 +22,16 @@ export default function Videos() {
   });
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  const withVideos = data.filter((p) => p.videos.length > 0);
+  const shortProjects = data.filter((p) => !p.videos.length || p.videos.some((v) => v.format !== "youtube"))
+    .map((p) => ({ ...p, videos: p.videos.filter((v) => v.format !== "youtube") }));
+  const withVideos = shortProjects.filter((p) => p.videos.length > 0);
   // в списке — ролики с файлом, которые она не убрала; остальное свёрнуто внизу проекта (её слова 11.11)
   const shown = (v: (typeof data)[number]["videos"][number]) => !v.hidden && !!v.file;
-  const empty = data.filter((p) => p.videos.length === 0);
+  const empty = shortProjects.filter((p) => p.videos.length === 0);
   return (
     <>
       <header className="page-head">
-        <h1>Ролики</h1>
+        <h1>Короткие ролики</h1>
         <p>{withVideos.reduce((n, p) => n + p.videos.filter(shown).length, 0)} роликов в {withVideos.length} проектах. Убранные и ролики без файла свёрнуты внизу каждого проекта.</p>
       </header>
       {withVideos.map((p) => (

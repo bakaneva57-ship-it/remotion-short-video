@@ -285,6 +285,14 @@ def main() -> None:
                 wide = OUT / f"нарезка-{tag}{nn}-широкий-без-пауз.mp4"
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(wide)])
                 run([str(REM / ".venv/bin/python"), str(HOME / "tools/mix_layout.py"), str(wide), str(base), "--json", str(d / "mix.json")])
+            elif par0.get("source"):
+                # Свой исходник (разговорный ролик): паузы режем все, на стыках дублей — до щелчка петлички впритык.
+                # Правило на все монтажи, её слова 14.11: «одно и то же приходится повторять сотни раз» (12.11, 13.11, 14.11).
+                # cut_pauses брал только тишину > 1,8 с, щелчок её ломал — стыки оставались. Слова сырого файла нужны, чтобы не срезать тихие.
+                raw_words, joins_f = d / "words.raw.json", d / "joins.json"
+                run([str(REM / ".venv/bin/python"), str(REM / "scripts/gigaam_transcribe.py"), str(raw), str(raw_words)], cwd=REM)
+                run([str(REM / ".venv/bin/python"), "-I", str(REM / "scripts/tighten_pauses.py"), str(raw), str(base), str(d / "tight.json"),
+                     "--words", str(raw_words), *(["--joins", str(joins_f)] if joins_f.is_file() and a.t_from == 0 else [])])
             else:
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(base)])
         heal_black(base)

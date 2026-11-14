@@ -171,6 +171,7 @@ export default function VideoReview() {
   useEffect(() => { if (id) api.meSeen(id).catch(() => {}); }, [id]);  // открыла ролик — задача «Посмотреть» закрыта
   const tl = useLoad(() => api.timeline(id), [id]);
   const player = useRef<HTMLVideoElement>(null);
+  const [landscape, setLandscape] = useState(false);
   const [t, setT] = useState(0);
   const [target, setTarget] = useState<Target | null>(null);
   const [text, setText] = useState("");
@@ -220,16 +221,19 @@ export default function VideoReview() {
       <header className="rv-head">
         {/* 11.11 её решение п. 35: назад на ту же страницу; оценка и правки уже в Базе — там видны сразу */}
         <button type="button" className="btn rv-back" onClick={() => (history.length > 1 ? nav(-1) : nav("/"))}>← Назад</button>
-        <Crumbs path={[{ to: "/videos", label: "Разговорные" }, { label: v.title }]} />
+        <Crumbs path={[{ to: v.format === "youtube" ? "/youtube" : "/videos", label: v.format === "youtube" ? "YouTube" : "Короткие ролики" }, { label: v.title }]} />
         <div className="title-row"><h1>{v.title}</h1><Help k="video.review" />
           <span className="small muted">{full.data.versions[0]?.version ?? ""}{v.judges?.total != null ? `, судьи ${v.judges.total}/100` : ""}</span>
           {v.style && <Link className="small" to={`/studio/style/${encodeURIComponent(v.style.id)}`} title="страница стиля: реф (оригинал), рецепт, ролики в этом стиле">стиль «{v.style.name}» → реф</Link>}
           <VideoMark id={id} mark={v.mark} file={v.final ?? null} title={v.title} /></div>
       </header>
 
-      <div className="rv-top">
+      {v.review_status === "rejected" && <p className="status-fail" role="note"><strong>Проба отклонена.</strong> {v.review_note}</p>}
+
+      <div className={`rv-top${landscape ? " rv-landscape" : ""}`}>
         <div className="rv-player">
-          {src ? <video ref={player} src={src} controls playsInline preload="auto" poster={v.cover ? img(v.cover) : undefined} />
+          {src ? <video ref={player} src={src} controls playsInline preload="auto" poster={v.cover ? img(v.cover) : undefined}
+            onLoadedMetadata={(e) => setLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)} />
             : <p className="small muted">Файл ролика ещё не связан.</p>}
           {src && <a className="btn vm-dl" href={src} download>⬇ Скачать черновик</a>}  {/* t-download-buttons, 13.11 */}
         </div>
