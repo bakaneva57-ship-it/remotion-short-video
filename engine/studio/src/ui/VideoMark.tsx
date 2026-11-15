@@ -25,7 +25,7 @@ export function VideoMark({ id, mark, file, title, compact = false }: {
         </button>
       ))}
       {compact && <span className="small vm-word">{VIDEO_MARKS.find(([m]) => m === cur)?.[1] ?? "без оценки"}</span>}
-      {file ? <a className="btn vm-dl" href={file} download title="Скачать чистовик">{compact ? "⬇ чистовик" : "⬇ Скачать чистовик"}</a> : <span className="small muted">{compact ? "—" : "чистовика ещё нет"}</span>}
+      {file ? <a className="btn vm-dl" href={file} download title="Скачать чистовик">{compact ? "⬇ чистовик" : "⬇ Скачать чистовик"}</a> : <span className="small muted">{compact ? "—" : cur === "best" || cur === "good" || cur === "ok" ? "чистовик собирается сам (~15 мин)" : "чистовик соберётся сам после «Нормальный» и выше"}</span>}
       {err && <span className="small status-bad">{err}</span>}
     </span>
   );

@@ -502,9 +502,9 @@ def main() -> None:
         if (not pf.is_file() or unanswered) and (ins or stickers):
             why = "нет плана вставок (inserts.plan.json)" if not pf.is_file() else f"без её ответа: {len(unanswered)} — " + ", ".join(map(str, unanswered[:5]))
             night = time.localtime().tm_hour >= 23 or time.localtime().tm_hour < 8  # 14.11: «Ленту» собрали без ответов днём, через 48 минут после вопроса
-            if not a.unapproved or not night:
-                st("error", "вставки не согласованы: " + why, 100)
-                sys.exit("вставки не согласованы (правило 14.11): " + why + ". Ответ — экран «Вставки» в Студии; ночью --unapproved")
+            # 15.11 её решение: «я согласовывала вставки чтобы ты научился теперь пробуй сразу их ставить сам» — ворота сняты,
+            # вставки ставит Claude; пункт без ответа просто помечается (night/--unapproved оставлены для совместимости)
+            print("вставки без её ответа (ставит Claude, решение 15.11):", why, "| ночь" if night else "", "| --unapproved" if a.unapproved else "")
             plan["unapproved"] = True
             (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
             print("⚠ не согласовано:", why)

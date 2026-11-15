@@ -925,5 +925,42 @@ def video_marks_cmd(as_json: bool) -> None:
         click.echo(f"{names.get(e['data']['mark'], e['data']['mark']):16} {subj}  ({e['time'][5:16]})")
     click.echo(f"отметок: {len(last)}")
 
+
+@video_grp.command("finals", help="Чистовик сам после её оценки «лучший/хороший/нормальный» (t-final-button): находит ролики без свежего чистовика и собирает его")
+@click.option("--loop", is_flag=True, help="сторож: проверять каждые 60 с")
+@click.option("--dry", is_flag=True, help="только показать, что собрал бы")
+def video_finals_cmd(loop: bool, dry: bool) -> None:
+    import subprocess
+    import time as _t
+    home = Path(__file__).resolve().parents[2]
+    clips = home / "projects/dadaria-reels/media/clip-inserts"
+    py = home / "engine/remotion/.venv/bin/python"
+    failed: set[str] = set()
+    while True:
+        last: dict[str, dict[str, Any]] = {}
+        for e in ev_mod.find("decision.recorded"):
+            if e["data"].get("kind") == "mark":
+                last[e["subject"]] = e
+        for vid, e in last.items():
+            if e["data"]["mark"] not in ("best", "good", "ok") or vid in failed or not vid.startswith("video:dadaria-reels/"):
+                continue
+            name = vid.split("/", 1)[1]
+            props = clips / name / "01/props.json"
+            drafts = [x["time"] for x in ev_mod.find("video.version_rendered", vid) if x["data"].get("kind") != "final"]
+            finals = [x["time"] for x in ev_mod.find("video.version_rendered", vid) if x["data"].get("kind") == "final"
+                      and Path(x["data"]["path"]).expanduser().is_file()]
+            if not props.is_file() or (finals and max(finals) >= max(drafts or [""])):
+                continue  # чистовик уже свежее последнего черновика или ролик собран не через Etot-Clip
+            click.echo(f"чистовик: {vid} (отметка {e['data']['mark']})")
+            if dry:
+                continue
+            r = subprocess.run([str(py), str(home / "tools/final_render.py"), name, "1", "--video", vid, "--name", name], cwd=home)
+            if r.returncode:
+                failed.add(vid)
+                click.echo(f"  не собрался (код {r.returncode}) — повторять не буду до перезапуска сторожа")
+        if not loop:
+            return
+        _t.sleep(60)
+
 if __name__ == "__main__":
     main()
