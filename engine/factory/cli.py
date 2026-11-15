@@ -958,7 +958,8 @@ def clicks_cmd(days: int, as_json: bool) -> None:
             built[e["subject"]] = max(built.get(e["subject"], ""), e["time"])  # нарезка собрана/принята
         if what:
             last[key] = {"time": e["time"], "subject": e["subject"], "what": what, "id": e["id"]}
-    out = Path.home() / "Movies/Ролики/ЧЕРНОВИКИ/нарезка"
+    from .paths import RENDERS
+    out = RENDERS / "ЧЕРНОВИКИ/нарезка"
     for x in last.values():  # нарезки не пишут video.version_rendered — смотрим файл сборки clip:<источник>-NN
         if x["subject"].startswith("clip:"):
             src, nn = x["subject"][5:].rsplit("-", 1)
