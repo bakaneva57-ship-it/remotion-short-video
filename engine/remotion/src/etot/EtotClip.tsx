@@ -150,6 +150,10 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         </Sequence>
       ) : <StickerView key={k.src + k.from} k={k} serif={serif} t={t} />)}
       {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
+      {/* её правка 15.11 («Жестокость»): белые слова сливаются → постоянное затемнение низа под подписями (capBack в режиме word) */}
+      {plan.capMode === "word" && plan.capBack && (
+        <AbsoluteFill style={{ pointerEvents: "none", background: `linear-gradient(to bottom, transparent ${Math.max(0, plan.capY * 100 - 14)}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) ${plan.capY * 100 + 4}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) 100%)` }} />
+      )}
       {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
         <div style={plan.capX !== undefined
           ? { position: "absolute", left: `${plan.capX * 100}%`, whiteSpace: "nowrap", top: `${plan.capY * 100}%`, textAlign: "left", fontFamily: capF, fontWeight: 600, fontSize: plan.smallSize ?? 45, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.55)",
