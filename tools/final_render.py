@@ -76,6 +76,8 @@ def main() -> None:
         out = FINAL / "нарезка" / f"нарезка-{tag}{a.n:02d}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = out.with_name("_raw-" + out.name)
+    from heat_guard import wait_ok  # t-heat-guard (15.11): ждать зарядку, без перегрева, без второго рендера
+    wait_ok()
     r = subprocess.run(["npx", "remotion", "render", a.comp or "Etot-Clip", str(raw), *([] if a.comp else [f"--props={props}"]), "--concurrency=2", f"--port={a.port}",
                         f"--video-bitrate={BITRATE}", "--timeout=600000"], cwd=REM)
     if r.returncode:

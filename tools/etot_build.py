@@ -514,6 +514,9 @@ def main() -> None:
                 if sk.connect_ex(("127.0.0.1", PORT)) != 0:
                     break
             PORT += 1
+        st("run", "жду: Mac на зарядке и не горячий", 14)
+        from heat_guard import wait_ok  # t-heat-guard (15.11): одна тяжёлая задача за раз, без перегрева
+        wait_ok()
         st("run", "рендер", 15)
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"

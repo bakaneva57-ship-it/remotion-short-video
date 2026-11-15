@@ -7,6 +7,7 @@ comp=${1:?укажите композицию, например Vlad-Final}
 name=${2:-$comp}
 cd "$(dirname "$0")/.." && source scripts/paths.sh
 mkdir -p "$RENDERS/ЧЕРНОВИКИ"
+python3 ../../tools/heat_guard.py --wait  # t-heat-guard 15.11: зарядка, без перегрева, один рендер
 npx remotion render "$comp" "$RENDERS/ЧЕРНОВИКИ/""$name"-черновик.mp4 --scale=0.5 --concurrency=2 --crf=30 --props='{"draft":true}' --port=${PORT:-3170} --timeout=600000 &
 pid=$!
 waited=0

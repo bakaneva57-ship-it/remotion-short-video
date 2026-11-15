@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.." && source scripts/paths.sh
 ID=$1; NAME=$2; CONC=${3:-2}; PORT=${4:-3100}
 X="$EXCHANGE"
 OUT="$RENDERS"; RAW="$OUT/_raw-$NAME.mp4"
+python3 ../../tools/heat_guard.py --wait  # t-heat-guard 15.11: зарядка, без перегрева, один рендер
 npx remotion render "$ID" "$RAW" --port=$PORT --concurrency=$CONC --timeout=600000 || exit 1
 ffmpeg -v error -y -i "$RAW" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k "$OUT/$NAME.mp4" && rm -f "$RAW"
 cp "$OUT/$NAME.mp4" "$X/готовые/$NAME.mp4"; cp "$OUT/$NAME.mp4" "$OUT/НАТА ГОТОВЫЕ/"

@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.." && source scripts/paths.sh
 ID=$1; NAME=$2
 OUT="$RENDERS"; mkdir -p "$OUT"
 RAW="$OUT/_raw-$NAME.mp4"
+python3 ../../tools/heat_guard.py --wait  # t-heat-guard 15.11: зарядка, без перегрева, один рендер
 npx remotion render "$ID" "$RAW" --port=3100 --concurrency=2 --timeout=600000 || exit 1
 ffmpeg -v error -y -i "$RAW" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k "$OUT/$NAME.mp4" && rm -f "$RAW"
 echo "готово: $OUT/$NAME.mp4"
