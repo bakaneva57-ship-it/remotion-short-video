@@ -368,6 +368,30 @@ def glued_words(plan: dict[str, Any]) -> list[tuple[float, str]]:
     return bad
 
 
+def caption_contrast(base: Path, plan: dict[str, Any], min_ratio: float = 3.0) -> list[float]:
+    """Секунды, где белая подпись стоит на светлом фоне (её правки 15.11, трижды за вечер: «сливаются белые субтитры», «затемнить низ»).
+    Меряем по основе ролика (без подписей) в полосе подписи, с учётом затемнения capBack; контраст белого с фоном < 3:1 (норма для
+    крупного текста) — плохо. На вставках во весь кадр не меряем: основу там не видно. Разбор: research/2026-11-15-почему-судьи-не-совпадают-с-ней.md."""
+    y0 = float(plan.get("capY") or 0.7)
+    shade = {"dark": 0.6, "blur": 0.45}.get(plan.get("capBack") or "", 0.0)
+    w, h = 108, 192
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(base), "-vf", f"fps=1,scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    fr = np.frombuffer(raw[:len(raw) // (w * h) * w * h], np.uint8).reshape(-1, h, w)
+    band = fr[:, int(y0 * h):int(min(1.0, y0 + 0.07) * h), int(0.2 * w):int(0.8 * w)].astype(float) / 255
+    covered = [(i["from"], i["to"]) for i in plan.get("inserts", []) if i.get("kind", "full") == "full"]
+    shown = [(x["from"], x["to"]) for x in plan.get("words") or plan.get("captions") or []]
+    bad = []
+    for t in range(len(band)):
+        if any(a <= t < b for a, b in covered) or not any(a < t + 1 and b > t for a, b in shown):
+            continue
+        v = float(np.percentile(band[t], 75)) * (1 - shade)  # светлая четверть полосы: слово попадает и на светлые места
+        lin = v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+        if 1.05 / (lin + 0.05) < min_ratio:
+            bad.append(float(t))
+    return bad
+
+
 def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers: dict[str, Any] | None = None,
           account: str = ACCOUNT, draft: bool = False, plan: dict[str, Any] | None = None,
           rules: list[dict[str, Any]] | None = None, must: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -539,6 +563,23 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         if glued:
             style_broken.append({"rule": "подписи:caption_glued", "text": rule, "check": "caption_glued", "detail": detail,
                                  "seconds": [round(t, 2) for t, _ in glued[:12]]})
+    # 15.11 (разбор Fable): её правки по форме, которые Проверяющий не называл раньше неё, — запреты при любом балле.
+    # Наклейки берём из плана (точные координаты): чтение кадра видело 3 наклейки из 37 в «Мужчинах».
+    if plan and plan.get("stickers"):
+        st = [k for k in plan["stickers"] if not k.get("full")]
+        out = [k["from"] for k in st if k["x"] < l - 1e-6 or k["x"] + k["w"] > 1 - l + 1e-6 or k["y"] < t_ - 1e-6]
+        rule = f"Наклейка внутри рамки Instagram (по бокам {SAFE_PX['left']} px, сверху {SAFE_PX['top']} px)"
+        detail = f"наклеек вне рамки: {len(out)} из {len(st)}"
+        add("sticker_frame", rule, 8, out, detail, len(st))
+        if out:
+            style_broken.append({"rule": "её правка 15.11:sticker_frame", "text": rule, "check": "sticker_frame", "detail": detail, "seconds": [round(t, 2) for t in out[:12]]})
+    if plan and base.is_file() and plan.get("capMode") in ("word", "phrase-small"):
+        low_c = caption_contrast(base, plan)
+        rule = "Белая подпись читается: контраст с фоном ≥ 3:1 (затемнить низ или перенести подпись)"
+        detail = f"секунд со светлым фоном под подписью: {len(low_c)}"
+        add("caption_contrast", rule, 8, low_c, detail, max(1, int(dur)))
+        if len(low_c) >= 3:  # одна-две секунды вспышки — замечание, три и больше — запрет
+            style_broken.append({"rule": "её правка 15.11:caption_contrast", "text": rule, "check": "caption_contrast", "detail": detail, "seconds": low_c[:12]})
     if vgaps is not None:  # невырезанная пауза или щелчок на стыке — брак при любом балле (правило на все монтажи, 14.11)
         rule = f"На дорожке голоса нет тишины дольше {VOICE_GAP_S} с (паузы и щелчки петлички вырезаны впритык)"
         detail = "паузы: " + (", ".join(f"{t:g} с ({d:g} с)" for t, d in vgaps[:8]) or "нет")
