@@ -936,6 +936,49 @@ def video_marks_cmd(as_json: bool) -> None:
     click.echo(f"отметок: {len(last)}")
 
 
+@video_grp.command("flow", help="Метрики потока (t-flow-metrics, research/2026-11-15-как-строятся-студии.md): часы до первого черновика и до её «нормальный+», черновики, её правки; норма ≤48 ч и 2 круга")
+@click.option("--json", "as_json", is_flag=True, help="отчёт в JSON")
+def video_flow_cmd(as_json: bool) -> None:
+    from datetime import datetime
+    hrs = lambda a, b: round((datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() / 3600, 1)  # noqa: E731
+    rows: dict[str, dict[str, Any]] = {}
+    for e in ev_mod.find("video.created"):
+        rows[e["subject"]] = {"start": e["time"], "drafts": 0, "first_draft": None, "ok": None, "fixes": 0}
+    for e in ev_mod.find("video.version_rendered"):
+        r = rows.setdefault(e["subject"], {"start": e["time"], "drafts": 0, "first_draft": None, "ok": None, "fixes": 0})
+        if e["data"].get("kind") == "draft":
+            r["drafts"] += 1
+            r["first_draft"] = r["first_draft"] or e["time"]
+    for e in ev_mod.find(("feedback.said", "clip.note")):
+        if e["subject"] in rows:
+            rows[e["subject"]]["fixes"] += 1
+    for e in ev_mod.find("decision.recorded"):
+        d = e["data"]
+        if d.get("kind") == "mark" and e["subject"] in rows and d.get("mark") in ("best", "good", "ok") and not rows[e["subject"]]["ok"]:
+            rows[e["subject"]]["ok"] = e["time"]
+    out = []
+    for subj, r in rows.items():
+        if not r["drafts"]:
+            continue
+        to_ok = hrs(r["start"], r["ok"]) if r["ok"] else None
+        over = [w for w, bad in (("дольше 48 ч", to_ok is not None and to_ok > 48), ("больше 2 кругов", r["drafts"] > 3)) if bad]
+        out.append({"video": subj, "to_draft_h": hrs(r["start"], r["first_draft"]), "to_ok_h": to_ok, "drafts": r["drafts"],
+                    "fixes": r["fixes"], "over": over})
+    out.sort(key=lambda x: (x["to_ok_h"] is None, -(x["to_ok_h"] or 0)))
+    if as_json:
+        click.echo(json.dumps(out, ensure_ascii=False, indent=1))
+        return
+    click.echo(f"{'ролик':44} {'до черн.':>8} {'до «ок»':>8} {'черн.':>5} {'правки':>6}  норма")
+    for x in out:
+        ok = f"{x['to_ok_h']} ч" if x["to_ok_h"] is not None else "—"
+        click.echo(f"{x['video'].removeprefix('video:'):44} {x['to_draft_h']:>6} ч {ok:>8} {x['drafts']:>5} {x['fixes']:>6}  {', '.join(x['over']) or 'в норме'}")
+    done = [x for x in out if x["to_ok_h"] is not None]
+    if done:
+        med = sorted(x["to_ok_h"] for x in done)[len(done) // 2]
+        click.echo(f"принято ею: {len(done)} из {len(out)}; медиана до «нормальный+» {med} ч; "
+                   f"в норме (≤48 ч, ≤2 круга): {sum(not x['over'] for x in done)}")
+
+
 @main.command("clicks", help="Её нажатия в Студии без исполнителя и ещё не отработанные (knowledge/architecture/clicks-v0.1.md): перемонтировать, шрифт, своя вставка, нарезка «брать»")
 @click.option("--days", default=7, help="за сколько дней")
 @click.option("--json", "as_json", is_flag=True, help="отчёт в JSON")
