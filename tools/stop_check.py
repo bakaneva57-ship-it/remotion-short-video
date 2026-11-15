@@ -33,6 +33,10 @@ def changed() -> list[str]:
     return paths
 
 
+QUIET = re.compile(r"\d?>&\d|\d?>\s*/dev/null")  # перенаправления, которые ничего не пишут в дом
+WRITES = re.compile(r">|sed -i|\btee\b|\bcp\b|\bmv\b|\brm\b|open\(|write_text|json\.dump|git (checkout|restore|apply|stash)")
+
+
 def touched_by_chat(transcript: str | None, paths: list[str]) -> list[str] | None:
     """Какие из незакоммиченных путей упомянуты в вызовах инструментов этого чата; None — транскрипта нет."""
     if not transcript or not Path(transcript).is_file():
@@ -46,7 +50,10 @@ def touched_by_chat(transcript: str | None, paths: list[str]) -> list[str] | Non
         for c in msg.get("content") or [] if isinstance(msg.get("content"), list) else []:
             if isinstance(c, dict) and c.get("type") == "tool_use":
                 inp = c.get("input") or {}
-                calls.append(" ".join(str(inp.get(k, "")) for k in ("file_path", "command", "notebook_path")))
+                # 16.11 (её «разрешаю править проверку»): чтение чужого файла (git diff, sed -n, grep) не делает его «своим» —
+                # команда Bash считается, только если она что-то пишет
+                cmd = str(inp.get("command", ""))
+                calls.append(" ".join([str(inp.get("file_path", "")), str(inp.get("notebook_path", "")), cmd if WRITES.search(QUIET.sub("", cmd)) else ""]))
                 direct += [Path(str(inp[k])).name for k in ("file_path", "notebook_path") if inp.get(k)]
     text = "\n".join(calls)
     files = subprocess.run(["git", "-C", str(FACTORY), "ls-files"], capture_output=True, text=True).stdout.splitlines()
