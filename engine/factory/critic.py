@@ -21,6 +21,7 @@ VOICE_GAP_S = 0.35  # тишина на дорожке голоса (основ�
 FACE_GAP_S = 5.0
 ACCOUNT = "dadaria"
 # безопасная зона Reels для текста, px кадра 1080×1920 (правило 0110; 11.11: сверху 270 — строже площадок и сетки профиля 3:4)
+STICKER_TOP_PX = 150
 SAFE_PX = {"left": 60, "right": 120, "buttons_from": 1150, "top": 270, "bottom": 420}
 
 
@@ -567,8 +568,11 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     # Наклейки берём из плана (точные координаты): чтение кадра видело 3 наклейки из 37 в «Мужчинах».
     if plan and plan.get("stickers"):
         st = [k for k in plan["stickers"] if not k.get("full")]
-        out = [k["from"] for k in st if k["x"] < l - 1e-6 or k["x"] + k["w"] > 1 - l + 1e-6 or k["y"] < t_ - 1e-6]
-        rule = f"Наклейка внутри рамки Instagram (по бокам {SAFE_PX['left']} px, сверху {SAFE_PX['top']} px)"
+        # верх для наклеек — 150 px (шапка просмотра Reels), а не 270 (обрезка обложки в сетке профиля: наклейка не обложка).
+        # 16.11 проверено кадром: при 270 наклейка на крупном плане садится на лоб, при ~160 — над головой.
+        st_top = STICKER_TOP_PX / 1920
+        out = [k["from"] for k in st if k["x"] < l - 1e-6 or k["x"] + k["w"] > 1 - l + 1e-6 or k["y"] < st_top - 1e-6]
+        rule = f"Наклейка внутри рамки Instagram (по бокам {SAFE_PX['left']} px, сверху {STICKER_TOP_PX} px)"
         detail = f"наклеек вне рамки: {len(out)} из {len(st)}"
         add("sticker_frame", rule, 8, out, detail, len(st))
         if out:

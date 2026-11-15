@@ -35,7 +35,7 @@ type Word = { w: string; from: number; to: number };
 type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -149,7 +149,7 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
           <StickerView k={k} serif={serif} t={t} />
         </Sequence>
       ) : <StickerView key={k.src + k.from} k={k} serif={serif} t={t} />)}
-      {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
+      {plan.title && t < plan.title.to && (plan.title.style === "serif-center" ? <SerifCenterTitle text={plan.title.text} t={t} serif={serif} /> : plan.title.style === "serif" ? <SerifTitle text={plan.title.text} sub={plan.title.sub} serif={serif} grot={grot} size={plan.title.size} /> : <Title text={plan.title.text} to={plan.title.to} t={t} font={big} />)}
       {/* её правка 15.11 («Жестокость»): белые слова сливаются → постоянное затемнение низа под подписями (capBack в режиме word) */}
       {plan.capMode === "word" && plan.capBack && (
         <AbsoluteFill style={{ pointerEvents: "none", background: `linear-gradient(to bottom, transparent ${Math.max(0, plan.capY * 100 - 14)}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) ${plan.capY * 100 + 4}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) 100%)` }} />
@@ -285,14 +285,15 @@ const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, se
 );
 
 // Заголовок ЮДЖИСИ: светлая антиква строчными, *слово* — курсивом; подстрока гротеском; тёмная виньетка сверху; без анимации
-const SerifTitle: React.FC<{ text: string; sub?: string; serif: string; grot: string }> = ({ text, sub, serif, grot }) => (
+// size — размер шрифта заголовка (16.11: заголовок в 2–3 строки садился на голову; меньший размер = меньше строк, заголовок над головой)
+const SerifTitle: React.FC<{ text: string; sub?: string; serif: string; grot: string; size?: number }> = ({ text, sub, serif, grot, size = 104 }) => (
   <>
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 22%, rgba(0,0,0,0) 34%)" }} />
     <div style={{ position: "absolute", left: 80, right: 130, top: SAFE_TOP + 24, color: "#F3E4EE" }}>
-      <div style={{ fontFamily: serif, fontSize: 104, lineHeight: 1.02, letterSpacing: 1 }}>
+      <div style={{ fontFamily: serif, fontSize: size, lineHeight: 1.02, letterSpacing: 1 }}>
         {text.split(/(\*[^*]+\*)/).map((part, i) => (part.startsWith("*") ? <span key={i} style={{ fontStyle: "italic" }}>{part.slice(1, -1)}</span> : <span key={i}>{part}</span>))}
       </div>
-      {sub && <div style={{ fontFamily: grot, fontWeight: 400, fontSize: 46, marginTop: 14 }}>{sub}</div>}
+      {sub && <div style={{ fontFamily: grot, fontWeight: 400, fontSize: Math.round(46 * Math.max(0.8, size / 104)), marginTop: 14 }}>{sub}</div>}
     </div>
   </>
 );

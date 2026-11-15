@@ -80,7 +80,7 @@ stickers, items = [], []
 for i, (phrase, src, slot) in enumerate(CFG['P'], 1):
     fn = f'g{i:02d}{src.suffix.lower()}'
     shutil.copy2(src, d / fn)
-    stickers.append({'file': fn, 'phrase': phrase, 'len': 3.4, 'x': 0.10 if slot == 'L' else 0.60, 'y': 0.145, 'w': 0.3})
+    stickers.append({'file': fn, 'phrase': phrase, 'len': 3.4, 'x': 0.10 if slot == 'L' else 0.60, 'y': 0.085, 'w': 0.3})
     items.append({'id': f'{name}-1-{i:02d}', 'phrase': phrase, 'file': fn, 'source': src.name, 'scene': 'сток/наши', 'verdict': 'yes',
                   'own': 'поставил Claude сам (её решение 15.11)'})
 m = json.loads((d / 'montage.json').read_text())

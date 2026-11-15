@@ -86,7 +86,7 @@ for i, (phrase, src, slot) in enumerate(P, 1):
     if src.parent != d:
         shutil.copy2(src, d / name)
     k = {'file': name, 'phrase': phrase, 'len': 3.4}
-    k |= {'x': 0, 'y': 0, 'w': 1, 'full': True, 'len': 3.0} if slot == 'F' else {'x': 0.10 if slot == 'L' else 0.60, 'y': 0.145, 'w': 0.3}
+    k |= {'x': 0, 'y': 0, 'w': 1, 'full': True, 'len': 3.0} if slot == 'F' else {'x': 0.10 if slot == 'L' else 0.60, 'y': 0.085, 'w': 0.3}
     stickers.append(k)
     items.append({'id': f'gc1-{i:02d}', 'phrase': phrase, 'file': name, 'source': str(src.relative_to(HOME)),
                   'scene': ('её новелла «Другими глазами»' if GAME in src.parents else 'библиотека/сток'), 'verdict': '', 'own': ''})

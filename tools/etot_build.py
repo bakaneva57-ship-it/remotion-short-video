@@ -20,7 +20,7 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None, "sticker_sync": False, "accents": []}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_size": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None, "sticker_sync": False, "accents": []}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -482,13 +482,21 @@ def main() -> None:
             st("error", "наклейки закрывают друг друга: " + "; ".join(clash), 100)
             sys.exit("наклейки закрывают друг друга (правило 14.11): " + "; ".join(clash))
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
-                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(min(dur - 1.2, max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6), (words[-1][2] + 0.15) if words else 0.0)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
+                **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {}), **({"size": par["title_size"]} if par.get("title_size") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(min(dur - 1.2, max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6), (words[-1][2] + 0.15) if words else 0.0)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
                 "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         if par.get("accents"):  # 15.11 её заказ: ключевые слова шрифтом заголовка (антиква) во всём ролике — [{phrase, text, len?}]
             acc = [{"from": (a0 := at_phrase(x["phrase"])), "to": round(min(dur, a0 + x.get("len", 2.2)), 2), "text": x["text"]} for x in par["accents"]]
             plan["ultra"] = {"phrases": [], "accents": acc, "color": "#E8E4AD"}
             low = lambda t: set(re.sub(r"[^\wё ]", "", t.lower()).split())  # подпись-слово под тем же акцентом молчит (rule:0109)
             plan["words"] = [w for w in plan.get("words", []) if not any(x["from"] - .3 <= w["from"] < x["to"] and low(w["w"]) <= low(x["text"]) for x in acc)]
+        # 16.11: наклейка не встаёт на заголовок (в рамке Instagram они делят одно место; проверено кадром).
+        # Заголовок уходит с первой наклейкой, но держится не меньше 2,8 с; наклейки, начавшиеся раньше, ждут его ухода.
+        small = [k for k in plan.get("stickers") or [] if not k.get("full")]
+        if plan.get("title") and small:
+            plan["title"]["to"] = t_end = round(max(2.8, min(plan["title"]["to"], min(k["from"] for k in small))), 2)
+            for k in small:
+                if k["from"] < t_end:
+                    k["from"] = t_end
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")
