@@ -436,6 +436,16 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
         ev_mod.emit("video.created", video_id, {"title": title, "project": project, **({"style": style_id} if style_id else {})},
                     actor="claude", source="tools/factory video draft")
     plan_rel = ""
+    if not plan_path:  # t-checker-plan-always (15.11): без плана Проверяющий судит надписи наклеек как подписи — ищем сам
+        from .paths import FACTORY, PROJECTS
+        name = video_id.split("/", 1)[-1]
+        cand = PROJECTS / "dadaria-reels/media/clip-inserts" / name / "01/plan.json"
+        prev_plan = next((e["data"].get("plan_path") for e in reversed(ev_mod.find("video.version_rendered", video_id)) if e["data"].get("plan_path")), "")
+        for c in [cand, FACTORY / prev_plan if prev_plan else None]:
+            if c and c.is_file() and c.stat().st_mtime <= _P(path).stat().st_mtime + 60:  # план не новее ролика — его план
+                plan_path = str(c)
+                rep.say(f"план ролика найден сам: {c}")
+                break
     if plan_path:
         from .paths import FACTORY
         p = _P(plan_path).resolve()
