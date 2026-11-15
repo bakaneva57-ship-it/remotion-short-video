@@ -926,6 +926,54 @@ def video_marks_cmd(as_json: bool) -> None:
     click.echo(f"отметок: {len(last)}")
 
 
+@main.command("clicks", help="Её нажатия в Студии без исполнителя и ещё не отработанные (knowledge/architecture/clicks-v0.1.md): перемонтировать, шрифт, своя вставка, нарезка «брать»")
+@click.option("--days", default=7, help="за сколько дней")
+@click.option("--json", "as_json", is_flag=True, help="отчёт в JSON")
+def clicks_cmd(days: int, as_json: bool) -> None:
+    from datetime import datetime, timedelta
+    since = (datetime.now().astimezone() - timedelta(days=days)).isoformat(timespec="seconds")
+    built: dict[str, str] = {}
+    for e in ev_mod.find("video.version_rendered"):
+        built[e["subject"]] = max(built.get(e["subject"], ""), e["time"])
+    last: dict[tuple, dict] = {}
+    for e in ev_mod.iter_live():
+        if e.get("actor") != "user" or e["time"] < since:
+            continue
+        d, t = e.get("data") or {}, e["type"]
+        what = None
+        if t == "decision.recorded" and d.get("kind") == "mark" and d.get("mark") == "redo":
+            what = "перемонтировать ролик"
+        elif t == "decision.recorded" and d.get("kind") == "font":
+            what = f"шрифт ролика: {d.get('quote', '')}"
+        elif t == "decision.recorded" and d.get("kind") == "insert_pick" and d.get("verdict") == "own":
+            what = f"своя вставка: {d.get('text') or d.get('quote', '')}"
+        elif t == "clip.decision" and d.get("verdict") == "take":
+            what = "нарезку брать — собрать"
+        elif t == "clip.mark" and d.get("mark") in ("redo", "bad"):
+            what = f"нарезка: {d.get('mark')}"
+        key = (e["subject"], t, d.get("kind"), d.get("item") or "")
+        if t == "decision.recorded" and d.get("kind") == "mark" or t in ("clip.decision", "clip.mark"):
+            last.pop(key, None)  # последнее её решение действует: «брать» снято «пропустить», «перемонтировать» — новой оценкой
+        if t == "clip.mark" and d.get("mark") == "ready" or t == "clip.stage" and d.get("stage") == "build" and d.get("done"):
+            built[e["subject"]] = max(built.get(e["subject"], ""), e["time"])  # нарезка собрана/принята
+        if what:
+            last[key] = {"time": e["time"], "subject": e["subject"], "what": what, "id": e["id"]}
+    out = Path.home() / "Movies/Ролики/ЧЕРНОВИКИ/нарезка"
+    for x in last.values():  # нарезки не пишут video.version_rendered — смотрим файл сборки clip:<источник>-NN
+        if x["subject"].startswith("clip:"):
+            src, nn = x["subject"][5:].rsplit("-", 1)
+            fs = [f for f in [out / f"нарезка-{nn}-ЭТОТ.mp4", out / f"нарезка-{src}-{nn}-ЭТОТ.mp4"] if f.is_file()]
+            if fs:
+                built[x["subject"]] = datetime.fromtimestamp(max(f.stat().st_mtime for f in fs)).astimezone().isoformat(timespec="seconds")
+    todo = [x for x in last.values() if built.get(x["subject"], "") < x["time"]]
+    if as_json:
+        click.echo(json.dumps(todo, ensure_ascii=False, indent=1))
+        return
+    for x in sorted(todo, key=lambda x: x["time"]):
+        click.echo(f"{x['time'][5:16]}  {x['subject']}  {x['what'][:120]}")
+    click.echo(f"неотработанных нажатий: {len(todo)}")
+
+
 @video_grp.command("finals", help="Чистовик сам после её оценки «лучший/хороший/нормальный» (t-final-button): находит ролики без свежего чистовика и собирает его")
 @click.option("--loop", is_flag=True, help="сторож: проверять каждые 60 с")
 @click.option("--dry", is_flag=True, help="только показать, что собрал бы")

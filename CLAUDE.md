@@ -41,6 +41,7 @@
    строкой ей и попросить снимок claude.ai → Settings → Usage (%).
    **Лента правок (решение 11.11.2026, аудит `knowledge/research/2026-11-11-аудит-завода.md`):** `tools/factory note pending`
    и `tools/factory work list` → открытые правки и заказы **первой строкой ответа**;
+   **плюс `tools/factory clicks`** (её нажатия без исполнителя: перемонтировать, шрифт, своя вставка — `knowledge/architecture/clicks-v0.1.md`, 15.11)
    **плюс `tools/factory note news --mark`** — ВСЕ её действия в Студии с прошлого раза (ответы по вставкам, имена стилей, оценки;
    разбор 14.11: `pending` видит 2 типа из 16); стили называть по `tools/factory style list`; сторож `tools/factory work wait` в фоне на
    весь чат. Правка гасится только `tools/factory note resolve <id> applied|rejected "что сделано / почему нет"` после проверки
