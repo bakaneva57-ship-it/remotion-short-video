@@ -21,8 +21,13 @@ export const UltraCaptions: React.FC<{ plan: UltraTextPlan; accentsOnly?: boolea
     fontReady ??= new FontFace("UltraAnticva", `url(${staticFile("yt/fonts/Anticva-Regular.otf")})`).load();
     fontReady.then((font) => { document.fonts.add(font); continueRender(handle); }).catch(cancelRender);
   }, [handle]);
-  const phrase = accentsOnly ? undefined : plan.phrases.find((p) => t >= p.from && t < p.to);
   const accent = plan.accents.find((a) => t >= a.from && t < a.to);
+  // 16.11 «Дананг» 2:02: подпись не повторяет ключевую фразу на экране («Всё остальное» над «Всё остальное не дешевле») — rule:0109
+  const low = (x: string) => x.toLowerCase().replace(/[^a-zа-яё\s]/gi, " ").split(/\s+/).filter(Boolean);
+  const spoken = accentsOnly ? undefined : plan.phrases.find((p) => t >= p.from && t < p.to);
+  const accWords = accent ? new Set(low(accent.text)) : undefined;
+  const sw = spoken ? low(spoken.words.map((w) => w.text).join(" ")) : [];
+  const phrase = spoken && accWords && sw.length && sw.filter((w) => accWords.has(w)).length / sw.length >= 0.6 ? undefined : spoken;  // ≥ 60 % слов — та же мысль
   const ease = (start: number) => interpolate(t - start, [0, 3 / fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const total = phrase?.words.map((w) => w.text).join(" ").length ?? 0;
   const half = phrase && total > 27 ? Math.ceil(phrase.words.length / 2) : -1;
