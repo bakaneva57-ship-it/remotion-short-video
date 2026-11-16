@@ -1,0 +1,51 @@
+"""Уникализация готового смонтированного рилса (тест t-uniq-test): переставить сильный кусок речи в начало + свой заголовок первых 3,5 с.
+
+Запуск: engine/remotion/.venv/bin/python tools/uniq_recut.py <видео.mp4> <план.json>
+План: {"variants": {"a": {"hook": [нач, кон], "title": "текст"}}}. Выход — рядом: <имя>-<вариант>.mp4.
+Без зеркала/скорости/шума (research/2026-11-13-уникализация.md): меняем хук, порядок и заголовок.
+"""
+import json, subprocess, sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+FONT = Path(__file__).resolve().parents[1] / "library/fonts/шрифты/Evolventa-Bold 2.otf"
+
+
+def plate(text: str, w: int, out: Path) -> None:
+    f = ImageFont.truetype(str(FONT), 46)
+    words, lines, cur = text.split(), [], ""
+    for x in words:
+        t = (cur + " " + x).strip()
+        if f.getlength(t) > w - 120 and cur: lines.append(cur); cur = x
+        else: cur = t
+    lines.append(cur)
+    lh = 58; h = lh * len(lines) + 40
+    im = Image.new("RGBA", (w, 400), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    y0 = 70
+    d.rounded_rectangle([40, y0, w - 40, y0 + h], 22, fill=(245, 242, 235, 255))
+    for i, l in enumerate(lines):
+        d.text((w / 2, y0 + 20 + i * lh + lh / 2), l, font=f, fill=(15, 15, 15), anchor="mm")
+    im.save(out)
+
+
+def main() -> None:
+    src, plan = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
+    for k, v in plan["variants"].items():
+        a, b = v["hook"]
+        segs = [(a, b), (0, a), (b, dur)]
+        png = src.with_name(f"{src.stem}-{k}-title.png"); plate(v["title"], 720, png)
+        fc, n = "", 0
+        for i, (s, e) in enumerate(segs):
+            if e - s < 0.05: continue
+            fc += f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{n}];[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e-s-0.03:.3f}:d=0.03[a{n}];"
+            n += 1
+        fc += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca];[cv][1:v]overlay=0:0:enable='lt(t,3.5)'[ov]"
+        out = src.with_name(f"{src.stem}-{k}.mp4")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", png, "-filter_complex", fc, "-map", "[ov]", "-map", "[ca]",
+                        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+        print(out)
+
+
+if __name__ == "__main__":
+    main()
