@@ -23,7 +23,8 @@ export default function Ready() {
       <header className="page-head">
         <h1>Готовые</h1>
         <p>{data.videos.length} роликов с чистовиком и вашей оценкой. Скачайте файл и скопируйте описание под нужную площадку.
-          {noText ? ` Без описания пока: ${noText} — Claude допишет.` : ""}</p>
+          {noText ? ` Без описания пока: ${noText} — Claude допишет.` : ""}
+          {" "}<Link to="/videos">Все ролики: черновики, на правках, убранные →</Link></p>
       </header>
       <ul className="rd-list">
         {data.videos.map((v) => {

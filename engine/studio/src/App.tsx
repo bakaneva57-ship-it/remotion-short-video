@@ -30,7 +30,6 @@ import Styles from "./pages/Styles";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Мне", help: "nav.me" },
-  { to: "/videos", label: "Короткие ролики", help: "nav.talk" },
   { to: "/ready", label: "Готовые", help: "nav.talk" },
   { to: "/youtube", label: "YouTube", help: "yt.page" },
   { to: "/clips", label: "Нарезки", help: "nav.clips" },
