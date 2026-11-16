@@ -444,7 +444,7 @@ def main() -> None:
                 continue
             s0 = k.get("from", at_phrase(k["phrase"]) if k.get("phrase") else 0.0)
             stickers.append({"src": f"etot/{a.src}-{nn}/{k['file']}", "from": s0, "to": round(min(dur, s0 + k.get("len", 2.6)), 2),
-                             "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), **({"h": k["h"]} if k.get("h") else {}), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"),
+                             "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), **({"h": k["h"]} if k.get("h") else {}), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"), **({"zoom": k["zoom"]} if k.get("zoom") else {}),
                              **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {})})
             shutil.copy(f, pub / k["file"])
         # Правило в коде (её правки 13.11 и 14.11 tf-content: «появляются друг за другом… потом совместно исчезают»):

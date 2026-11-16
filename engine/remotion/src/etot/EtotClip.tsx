@@ -32,7 +32,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
 type Word = { w: string; from: number; to: number };
-type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean };
+type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean; zoom?: number };  // zoom: обрезать вшитые полосы у видео во весь кадр (16.11, rule:0163)
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
 export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
@@ -285,7 +285,7 @@ const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
 // Фото на весь кадр — медленный наезд 1→1,08 (14.11: неподвижное фото 3 с Проверяющий считает зависанием)
 const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, serif, t }) => k.full ? (
-  <AbsoluteFill style={k.video ? undefined : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+  <AbsoluteFill style={k.video ? (k.zoom ? { transform: `scale(${k.zoom})` } : undefined) : { transform: `scale(${interpolate(t, [k.from, k.to], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * (k.zoom ?? 1)})` }}>{k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
     {k.label && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "30%", background: "linear-gradient(to bottom, rgba(0,0,0,0.62), rgba(0,0,0,0.45) 60%, rgba(0,0,0,0))" }} />}
     {k.label && <div style={{ position: "absolute", left: "6.5%", top: 300, maxWidth: "80%", fontFamily: serif, fontSize: 60, lineHeight: 1.05, color: "#F3E4EE", textShadow: "0 2px 14px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6)" }}>{k.label}</div>}</AbsoluteFill>
 ) : (
