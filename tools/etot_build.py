@@ -491,12 +491,14 @@ def main() -> None:
             plan["words"] = [w for w in plan.get("words", []) if not any(x["from"] - .3 <= w["from"] < x["to"] and low(w["w"]) <= low(x["text"]) for x in acc)]
         # 16.11: наклейка не встаёт на заголовок (в рамке Instagram они делят одно место; проверено кадром).
         # Заголовок уходит с первой наклейкой, но держится не меньше 2,8 с; наклейки, начавшиеся раньше, ждут его ухода.
-        small = [k for k in plan.get("stickers") or [] if not k.get("full")]
+        small = list(plan.get("stickers") or [])  # 16.11 «Клуб»: и вставка во весь кадр не идёт под заголовок (текст на тексте)
         if plan.get("title") and small:
             plan["title"]["to"] = t_end = round(max(2.8, min(plan["title"]["to"], min(k["from"] for k in small))), 2)
             for k in small:
                 if k["from"] < t_end:
                     k["from"] = t_end
+            # после сдвига вставка короче 1,5 с — мелькание, убрать (16.11 «Клуб»: 0,03 и 0,4 с)
+            plan["stickers"] = [k for k in plan["stickers"] if k["to"] - k["from"] >= 1.5]
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")
