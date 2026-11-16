@@ -34,14 +34,26 @@ def changed() -> list[str]:
 
 
 QUIET = re.compile(r"\d?>&\d|\d?>\s*/dev/null")  # перенаправления, которые ничего не пишут в дом
-WRITES = re.compile(r">|sed -i|\btee\b|\bcp\b|\bmv\b|\brm\b|open\(|write_text|json\.dump|git (checkout|restore|apply|stash)")
+TOOLS = re.compile(r"(sed -i|\btee\b|\bcp\b|\bmv\b|\brm\b|git (checkout|restore|apply|stash))")
+PY_WRITE = re.compile(r"open\([^)]*,\s*[\"'][wa]|write_text|json\.dump")
+
+
+def bash_writes(cmd: str, p: str) -> bool:
+    """Пишет ли команда Bash именно в этот файл: перенаправление в него, sed -i/cp/mv/tee с ним, или скрипт Python, где путь стоит
+    отдельной строкой в кавычках и есть запись. Просто упомянуть путь (git diff, grep, текст примера) — не запись."""
+    name = re.escape(p)
+    if re.search(r">>?\s*[\"']?[^\s\"'|;&]*" + name, QUIET.sub("", cmd)):
+        return True
+    if re.search(TOOLS.pattern + r"[^;|&\n]*" + name, cmd):
+        return True
+    return bool(re.search(r"[\"']([^\"'\s]*/)?" + name + r"[\"']", cmd) and PY_WRITE.search(cmd))
 
 
 def touched_by_chat(transcript: str | None, paths: list[str]) -> list[str] | None:
     """Какие из незакоммиченных путей упомянуты в вызовах инструментов этого чата; None — транскрипта нет."""
     if not transcript or not Path(transcript).is_file():
         return None
-    calls, direct = [], []
+    calls, direct, cmds = [], [], []
     for line in Path(transcript).read_text(encoding="utf-8", errors="ignore").splitlines():
         try:
             msg = json.loads(line).get("message") or {}
@@ -52,14 +64,14 @@ def touched_by_chat(transcript: str | None, paths: list[str]) -> list[str] | Non
                 inp = c.get("input") or {}
                 # 16.11 (её «разрешаю править проверку»): чтение чужого файла (git diff, sed -n, grep) не делает его «своим» —
                 # команда Bash считается, только если она что-то пишет
-                cmd = str(inp.get("command", ""))
-                calls.append(" ".join([str(inp.get("file_path", "")), str(inp.get("notebook_path", "")), cmd if WRITES.search(QUIET.sub("", cmd)) else ""]))
+                cmds.append(str(inp.get("command", "")))
+                calls.append(" ".join([str(inp.get("file_path", "")), str(inp.get("notebook_path", ""))]))
                 direct += [Path(str(inp[k])).name for k in ("file_path", "notebook_path") if inp.get(k)]
     text = "\n".join(calls)
     files = subprocess.run(["git", "-C", str(FACTORY), "ls-files"], capture_output=True, text=True).stdout.splitlines()
     from collections import Counter
     common = Counter(Path(f).name for f in set(files) | set(paths))  # plan.json, README.md… — по одному имени не узнать, чей
-    return [p for p in paths if p in text or (common[Path(p).name] == 1 and Path(p).name in direct)]
+    return [p for p in paths if p in text or any(bash_writes(c, p) for c in cmds) or (common[Path(p).name] == 1 and Path(p).name in direct)]
 
 
 def main() -> int:

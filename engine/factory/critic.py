@@ -445,8 +445,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         f"речь без подписи: {len(bare)} мест")
     # 11.11: запрет — повтор 3+ слов подряд; повтор 2 слов часто нарочный («как жили без этого и как… без этого») —
     # только подсказка Критику в отчёте, ролик не блокирует
-    dup = repeated_phrases(band)
-    maybe = [t for t in repeated_phrases(band, n=2) if all(abs(t - d) > 1.0 for d in dup)]
+    # 16.11: заголовок на экране — не дубль речи («мужчины эмоционально тупые?» в заголовке и те же слова в хуке дали ложный запрет 0156)
+    ttl = (plan or {}).get("title") or {}
+    ttl_words = _words(f"{ttl.get('text', '')} {ttl.get('sub', '')}".replace("*", ""))
+    band_dup = [c for c in band if not (ttl_words and c["from"] < float(ttl.get("to", 0)) + 0.5 and _words(c["s"]) and _words(c["s"]) <= ttl_words)]
+    dup = repeated_phrases(band_dup)
+    maybe = [t for t in repeated_phrases(band_dup, n=2) if all(abs(t - d) > 1.0 for d in dup)]
     add("dup_phrase", "Фраза не повторяется дублем (оставлен последний вариант)", 8, dup,
         f"повторов: {len(dup)}" + (f"; послушать, не дубль ли (2 слова): {', '.join(f'{t:g} с' for t in maybe[:6])}" if maybe else ""))
     seams = edge_seams(video)
