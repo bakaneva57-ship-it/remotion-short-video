@@ -723,3 +723,12 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .rd-tabs .on { border-color: var(--ink); font-weight: 600; }
 .rd-copy { margin-left: auto; }
 .rd-text { white-space: pre-wrap; max-height: 9.5em; overflow: auto; margin: 0; }
+
+/* Охваты Instagram на «Готовых» (16.11) */
+.ig-stats { margin: 0 0 16px; }
+.ig-stats .rd-head { gap: 12px; align-items: center; }
+.ig-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.ig-table th, .ig-table td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line, #ddd); white-space: nowrap; }
+.ig-table th:nth-child(2), .ig-table td:nth-child(2), .ig-table th:first-child, .ig-table td:first-child { text-align: left; }
+.ig-table td:nth-child(2) { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.ig-table .ig-bad { color: #c0392b; font-weight: 600; }

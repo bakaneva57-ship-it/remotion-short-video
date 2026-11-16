@@ -117,6 +117,10 @@ export type PlanItem = { id: string; at: number; phrase: string; context?: strin
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
 
+export type InstaReel = { id: string; permalink: string; posted: string; caption: string; pulled: string;
+  views?: number; reach?: number; saved?: number; shares?: number; likes?: number; comments?: number;
+  ig_reels_avg_watch_time?: number; reels_skip_rate?: number };
+
 export const api = {
   insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
   insertPick: (id: string, item: string, verdict: string, text = "") => post<{ ok: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan/${encodeURIComponent(item)}`, { verdict, text }),
@@ -173,6 +177,8 @@ export const api = {
   ready: () => req<{ id: string; title: string; version: string; status: string; size_mb: number; url: string }[]>("/api/ready"),
   videos: () => req<ProjectVideos[]>("/api/videos"),
   flow: () => req<{ total: number; accepted: number; median_h: number | null; in_norm: number; drafts_avg: number | null }>("/api/flow"),
+  insta: () => req<{ reels: InstaReel[] }>("/api/insta"),
+  instaPull: () => post<{ reels: number }>("/api/insta/pull", {}),
   shipped: () => req<{ platforms: Record<string, string>; videos: { id: string; title: string; mark: string; cover: string | null; final: string; changed: string | null; captions: Record<string, string>; music?: string }[] }>("/api/shipped"),
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>

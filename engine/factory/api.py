@@ -230,6 +230,29 @@ def ready_videos() -> list[dict[str, Any]]:
     return out
 
 
+@app.get("/api/insta")
+def insta_reels() -> dict[str, Any]:
+    """Охваты своих рилсов Instagram (16.11): последний сбор по каждому ролику из Базы (analysis.done kind insights)."""
+    last: dict[str, dict[str, Any]] = {}
+    for ev in E.find("analysis.done"):
+        if ev["data"].get("kind") == "insights" and ev["subject"].startswith("asset:instagram:"):
+            last[ev["subject"]] = ev
+    reels = [{"id": s.split(":")[-1], "permalink": e["data"].get("permalink"), "posted": e["data"].get("posted"),
+              "caption": (e["data"].get("caption") or "")[:120], "pulled": e["time"], **(e["data"].get("metrics") or {})}
+             for s, e in last.items()]
+    return {"reels": sorted(reels, key=lambda r: r.get("posted") or "", reverse=True)}
+
+
+@app.post("/api/insta/pull")
+def insta_pull() -> dict[str, Any]:
+    """Забрать свежие цифры из Instagram в Базу (официальный API, только чтение)."""
+    from . import insta as I
+    try:
+        return {"reels": len(I.pull(30))}
+    except I.InstaError as e:
+        raise HTTPException(502, str(e)) from None
+
+
 @app.get("/api/download/{path:path}")
 def download(path: str) -> FileResponse:
     """Файл из папки «Ролики» с заголовком «скачать» (исходное качество, без пережатия)."""

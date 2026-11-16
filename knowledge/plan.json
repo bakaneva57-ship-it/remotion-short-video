@@ -209,12 +209,12 @@
       "title": "Охваты Instagram в Студии",
       "said": "6.11",
       "quote": "Давай подключим Instagram API",
-      "status": "doing",
+      "status": "done",
       "board": "key",
       "done_when": "у ролика видны просмотры и сохранения",
       "stage": "Д",
-      "ask": "Войти заново с правом на статистику: python3 tools/insta_login.py (в кабинете — redirect https://example.com/ и право instagram_manage_insights)",
-      "note": "16.11: ключ EAA (Unified login) в .env, аккаунт @bak.dariya виден, 4 рилса; охваты закрыты — нет instagram_manage_insights. Код переведён на graph.facebook.com."
+      "note": "16.11: ключ EAA (Unified login) в .env, аккаунт @bak.dariya виден, 4 рилса; охваты закрыты — нет instagram_manage_insights. Код переведён на graph.facebook.com.",
+      "result": "16.11: Студия → «Готовые» → «Охваты Instagram»: просмотры, охват, сохранения, репосты, лайки, ср. время, пролистали за 3 с; кнопка «Обновить». Ключ до ~15.01.2027."
     },
     {
       "id": "t-hypotheses",
@@ -1710,8 +1710,8 @@
     },
     {
       "title": "Цифры охватов в Студии",
-      "progress": 20,
-      "note": "команды готовы, ждут токен Meta"
+      "progress": 60,
+      "note": "16.11: охваты рилсов на «Готовых»; дальше — связать с роликами завода и Базой выводов"
     }
   ],
   "stages": [
