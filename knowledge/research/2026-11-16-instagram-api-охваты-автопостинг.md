@@ -30,3 +30,9 @@
 - https://dev.to/fermainpariz/how-to-automate-instagram-posts-in-2026-without-getting-banned-3nc0
 - https://techcrunch.com/?p=3019034
 - https://developers.secure.facebook.com/community/threads/488061407303498
+
+## Дополнение: пробные рилсы (trial reels), 16.11
+- С декабря 2025 API умеет **публиковать пробные рилсы** (поле `trial_params` при создании медиа) — показ только не-подписчикам.
+- Охваты пробного рилса — тот же запрос статистики по медиа (`reach`, `views`, сохранения, репосты); новые метрики `reels_skip_rate` (доля пролистываний) и `reposts`. Отдельной пометки «пробный» в статистике не нашли — помечать у себя в Базе при публикации.
+- Её аккаунт — скорее бизнес (16.11, «бизнес акк думаю»): подходит.
+- Источники: https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/ , https://developers.facebook.com/docs/instagram-platform/changelog

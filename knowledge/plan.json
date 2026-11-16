@@ -209,11 +209,12 @@
       "title": "Охваты Instagram в Студии",
       "said": "6.11",
       "quote": "Давай подключим Instagram API",
-      "status": "wait",
+      "status": "doing",
       "board": "key",
       "done_when": "у ролика видны просмотры и сохранения",
       "stage": "Д",
-      "ask": "Нужен доступ к Instagram (бизнес-аккаунт). Даёте сейчас или убираем?"
+      "ask": "Получить токен в приложении Meta (то же, что для Threads): продукт Instagram → вход через Instagram → свой аккаунт → токен; положить командой в Связку ключей",
+      "note": "16.11: «делаем» на шаг 1 (только чтение, вкл. пробные рилсы). Код готов (tools/factory insta check/pull/refresh), ждёт токен. Исследование research/2026-11-16-instagram-api-охваты-автопостинг.md"
     },
     {
       "id": "t-hypotheses",
