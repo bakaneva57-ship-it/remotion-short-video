@@ -27,7 +27,7 @@
  },
  "spots": [],
  "must": {
-  "music": true,
+  "music": false,
   "sample": "tf-yujisi-future",
   "measured": "2026-11-14",
   "title": true,
@@ -37,7 +37,8 @@
    15,
    20
   ],
-  "full_video_vertical": true
+  "full_video_vertical": true,
+  "music_note": "17.11: её правило 11.11 — музыки нет (girl-men, girl-cruelty без музыки)"
  },
  "critic": false,
  "her_fixes": [

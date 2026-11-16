@@ -2,7 +2,7 @@
 
 Запуск: engine/remotion/.venv/bin/python tools/uniq_recut.py <видео.mp4> <план.json>
 План: {"variants": {"a": {"hook": [нач, кон], "title": "текст"}}}. Выход — рядом: <имя>-<вариант>.mp4.
-Без зеркала/скорости/шума (research/2026-11-13-уникализация.md): меняем хук, порядок и заголовок.
+Без зеркала/скорости/шума (research/2026-11-13-уникализация.md): меняем хук, порядок, заголовок и тон голоса +5 % (замер 17.11).
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -43,6 +43,11 @@ def main() -> None:
         for i in range(1, len(segs)):
             fc += f"[{lv}][v{i}]xfade=transition=fade:duration={XF}:offset={t - XF:.3f}[xv{i}];[{la}][a{i}]acrossfade=d={XF}[xa{i}];"
             lv, la, t = f"xv{i}", f"xa{i}", t + (segs[i][1] - segs[i][0]) - XF
+        # звук (замер 17.11, research/2026-11-17-уникализация-замер.md): тон голоса +5 % при той же скорости ломает отпечаток Chromaprint
+        # (0 % совпадений; +3 % и тон вниз −5 % — нет). В плане "pitch": 1.0 выключает.
+        k_p = v.get("pitch", 1.05)
+        if k_p != 1.0:
+            fc += f"[{la}]aresample=48000,asetrate=48000*{k_p},aresample=48000,atempo={1 / k_p:.5f}[ap];"; la = "ap"
         fc += f"[{lv}][1:v]overlay=0:0:enable='lt(t,3.5)'[ov]"
         out = src.with_name(f"{src.stem}-{k}.mp4")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", png, "-filter_complex", fc, "-map", "[ov]", "-map", f"[{la}]",
