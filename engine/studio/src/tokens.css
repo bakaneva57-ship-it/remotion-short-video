@@ -732,3 +732,13 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .ig-table th:nth-child(2), .ig-table td:nth-child(2), .ig-table th:first-child, .ig-table td:first-child { text-align: left; }
 .ig-table td:nth-child(2) { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
 .ig-table .ig-bad { color: #c0392b; font-weight: 600; }
+
+/* Цвета карточек на «Готовых» (16.11) */
+.rd-colors { display: inline-flex; gap: 4px; margin-left: auto; align-items: center; }
+.rd-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); padding: 0; cursor: pointer; }
+.rd-dot.on { outline: 2px solid #222; outline-offset: 1px; }
+.rd-dot-none { background: #fff; }
+.rd-dot-green, .rd-c-green { --rdc: #2ecc71; } .rd-dot-yellow, .rd-c-yellow { --rdc: #f1c40f; }
+.rd-dot-red, .rd-c-red { --rdc: #e74c3c; } .rd-dot-blue, .rd-c-blue { --rdc: #3498db; } .rd-dot-purple, .rd-c-purple { --rdc: #9b59b6; }
+.rd-dot:not(.rd-dot-none) { background: var(--rdc); }
+.rd-item[class*="rd-c-"] { border-color: var(--rdc); box-shadow: inset 4px 0 0 var(--rdc); background: color-mix(in srgb, var(--rdc) 8%, transparent); }

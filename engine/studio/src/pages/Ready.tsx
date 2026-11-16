@@ -5,11 +5,14 @@ import { api, img, type InstaReel } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 
 const MARK: Record<string, string> = { best: "Лучший", good: "Хороший", ok: "Нормальный" };
+// цвета карточек (16.11): её метки, смысл задаёт она сама
+const COLORS: [string, string][] = [["", "без цвета"], ["green", "зелёный"], ["yellow", "жёлтый"], ["red", "красный"], ["blue", "синий"], ["purple", "фиолетовый"]];
 
 export default function Ready() {
   const { data, error } = useLoad(api.shipped);
   const [tab, setTab] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState("");
+  const [colors, setColors] = useState<Record<string, string>>({});
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const plats = Object.entries(data.platforms);
@@ -27,13 +30,19 @@ export default function Ready() {
         {data.videos.map((v) => {
           const have = plats.filter(([k]) => v.captions[k]);
           const cur = tab[v.id] && v.captions[tab[v.id]] ? tab[v.id] : have[0]?.[0];
+          const color = colors[v.id] ?? v.color ?? "";
+          const paint = (c: string) => { setColors({ ...colors, [v.id]: c }); api.shippedColor(v.id, c).catch(() => setColors({ ...colors, [v.id]: color })); };
           return (
-            <li key={v.id} className="rd-item">
+            <li key={v.id} className={`rd-item${color ? ` rd-c-${color}` : ""}`}>
               {v.cover ? <img className="rd-cover" src={img(v.cover)} alt="" /> : <span className="rd-cover" />}
               <div className="rd-main">
                 <div className="rd-head">
                   <Link to={`/video/${encodeURIComponent(v.id)}`}><strong>{v.title}</strong></Link>
                   <span className={`vid-state s2`}>{MARK[v.mark] ?? v.mark}</span>
+                  <span className="rd-colors">
+                    {COLORS.map(([c, name]) => <button key={c || "none"} type="button" title={name} aria-label={name}
+                      className={`rd-dot rd-dot-${c || "none"}${color === c ? " on" : ""}`} onClick={() => paint(c)} />)}
+                  </span>
                   <a className="btn vm-dl" href={v.final} download>⬇ чистовик</a>
                 </div>
                 {have.length ? (

@@ -1318,9 +1318,27 @@ def shipped() -> dict[str, Any]:
             continue
         pk = video_package(v["id"])
         caps = pk.get("captions") or ({"instagram": pk["caption"]} if pk.get("caption") else {})
+        col = [e["data"].get("color") for e in E.find("decision.recorded", v["id"]) if e["data"].get("kind") == "card_color"]
         out.append({"id": v["id"], "title": v["title"], "mark": v["mark"], "cover": v.get("cover"), "final": v["final"],
-                    "changed": v.get("changed"), "captions": caps, "music": pk.get("music")})
+                    "changed": v.get("changed"), "captions": caps, "music": pk.get("music"), "color": col[-1] if col else ""})
     return {"platforms": PLATFORMS, "videos": out}
+
+
+CARD_COLORS = {"": "без цвета", "green": "зелёный", "yellow": "жёлтый", "red": "красный", "blue": "синий", "purple": "фиолетовый"}
+
+
+class ColorIn(BaseModel):
+    color: str
+
+
+@app.post("/api/shipped/{video_id:path}/color")
+def shipped_color(video_id: str, body: ColorIn) -> dict[str, Any]:
+    """Цвет карточки на «Готовых» (её просьба 16.11: «в готовых ещё цветами карточки выделять») — событие в Базе."""
+    if body.color not in CARD_COLORS:
+        raise HTTPException(400, "цвет из списка")
+    E.emit("decision.recorded", video_id, {"topic": "цвет карточки", "quote": f"цвет: {CARD_COLORS[body.color]}", "kind": "card_color",
+                                           "color": body.color}, actor="user", source="Студия: Готовые")
+    return {"ok": True}
 
 
 # ---------- субтитры: размер и шрифт сама (t-caption-size-ui) ----------
