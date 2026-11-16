@@ -441,6 +441,9 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     band = caption_band(rd["text"])
     loud = _loud(video)
     bare = uncaptioned_speech(loud, band) if loud.size else []
+    # 16.11 «Клуб» 0:40: слово под ключевой фразой нарочно молчит (оно уже крупно на экране, rule:0109) — фраза-акцент считается подписью
+    acc = ((plan or {}).get("ultra") or {}).get("accents") or []
+    bare = [b for b in bare if not any(x["from"] - 0.3 <= b <= x["to"] + 0.3 for x in acc)]
     add("caption_coverage", "Подпись есть всё время, пока звучит речь, и на вставках тоже (правило 11.11)", 8, bare,
         f"речь без подписи: {len(bare)} мест")
     # 11.11: запрет — повтор 3+ слов подряд; повтор 2 слов часто нарочный («как жили без этого и как… без этого») —
@@ -607,6 +610,30 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("sticker_on_face", rule, 10, on_f, detail, max(1, len(st_f)))
         if on_f:
             style_broken.append({"rule": "её правка 15.11:sticker_on_face", "text": rule, "check": "sticker_on_face", "detail": detail, "seconds": [round(t, 2) for t in on_f[:12]]})
+    # 16.11 (t-judge-exam): заголовок не на лице — её правка «Мужчины» 15.11 1:05.9 «заголовок и текст налазит на лицо».
+    # Рамка заголовка serif — как в SerifTitle (EtotClip.tsx): left 80, right 130, top 294, строки по ширине ~0,5 кегля на знак.
+    ti = (plan or {}).get("title") or {}
+    if ti.get("text") and ti.get("style") == "serif":
+        size = float(ti.get("size") or 104)
+        lines = max(1, -(-len(str(ti["text"]).replace("*", "")) * size * 0.5 // 870))
+        hpx = lines * size * 1.02 + (14 + 46 * max(0.8, size / 104) * 1.2 if ti.get("sub") else 0)
+        tb = [80 / 1080, 294 / 1920, 870 / 1080, hpx / 1920]
+        t_end = float(ti.get("to") or 2.8)
+        on_t = [round(t0, 2) for t0 in np.arange(0, t_end, 0.5) if any(_overlap(f, tb) > 0.15 for f in _faces_at(faces, t0, t0 + 0.5))]
+        rule = "Заголовок не закрывает лицо"
+        detail = f"секунд заголовка на лице: {len(on_t) / 2:g} из {t_end:g}"
+        add("title_on_face", rule, 10, on_t, detail, max(1, int(t_end * 2)))
+        if on_t:
+            style_broken.append({"rule": "её правка 15.11:title_on_face", "text": rule, "check": "title_on_face", "detail": detail, "seconds": on_t[:12]})
+    # 16.11 (t-judge-exam): видео-вставка — на весь экран; её правка «Клуб» 15.11 «если это видео они должны быть на весь экран».
+    if plan and plan.get("stickers"):
+        vids = [k for k in plan["stickers"] if k.get("video")]
+        small = [k["from"] for k in vids if not k.get("full") and k.get("w", 1) < 0.9 and not k.get("small_ok")]
+        rule = "Видео-вставка на весь экран (фото — наклейкой)"
+        detail = f"видео не во весь кадр: {len(small)} из {len(vids)}"
+        add("video_small", rule, 8, small, detail, max(1, len(vids)))
+        if small:
+            style_broken.append({"rule": "её правка 15.11:video_small", "text": rule, "check": "video_small", "detail": detail, "seconds": [round(t, 2) for t in small[:12]]})
     if plan and base.is_file() and plan.get("capMode") in ("word", "phrase-small"):
         low_c = caption_contrast(base, plan)
         rule = "Белая подпись читается: контраст с фоном ≥ 3:1 (затемнить низ или перенести подпись)"
@@ -699,3 +726,60 @@ def report(res: dict[str, Any]) -> str:
 def save(res: dict[str, Any], out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    # 16.11 (t-judge-exam): копия по времени — файл ролика и отчёт перезаписываются новой версией, а экзамену нужна та, что она смотрела
+    from datetime import datetime
+    hist = out.parent / "history"
+    hist.mkdir(exist_ok=True)
+    (hist / f"{out.stem}--{datetime.now().strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(res, ensure_ascii=False))
+
+
+# 16.11 (t-judge-exam): экзамен судьи по её правкам. Правка «по форме» (лицо, контраст, размер вставки, паузы, рамка, дубли)
+# считается пойманной, если в отчёте Проверяющего на ту версию, что она смотрела, сработала проверка этой формы.
+EXAM_FORMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
+    ("лицо", ("на лицо", "налазит на лиц", "закрывает лиц", "на лице"), ("text_on_face", "title_on_face", "sticker_on_face")),
+    ("контраст", ("затемн", "сливают", "контраст", "не видно текст", "не читается"), ("caption_contrast",)),
+    ("видео мелко", ("на весь экран", "на вес экран", "очень мелк", "маленькие вставки"), ("video_small",)),
+    ("паузы", ("пауз", "щелч", "тишин"), ("voice_gaps", "pauses")),
+    ("рамка", ("рамк", "инст"), ("sticker_frame", "safe_zone")),
+    ("дубль", ("дублир", "повторя"), ("repeats", "dup_text")),
+]
+
+
+def exam(events: list[dict[str, Any]]) -> dict[str, Any]:
+    """Доля её правок по форме, которые Проверяющий назвал до неё. events — журнал Базы (все события)."""
+    from datetime import datetime
+    rendered = [e for e in events if e["type"] == "video.version_rendered" and (e.get("data") or {}).get("path")]
+    rows = []
+    for n in events:
+        if n["type"] != "feedback.said" or n.get("actor") != "user" or not str(n.get("subject", "")).startswith("video:"):
+            continue
+        q = str((n.get("data") or {}).get("quote", "")).lower()
+        forms = [(name, ids) for name, keys, ids in EXAM_FORMS if any(k in q for k in keys)]
+        if not forms:
+            continue
+        before = [e for e in rendered if e["subject"] == n["subject"] and e["time"] <= n["time"]]
+        rep, state = None, "нет черновика"
+        if before:
+            p = Path(before[-1]["data"]["path"])
+            rp = p.parent / "critic" / f"{p.stem}.json"
+            # копия из истории: последняя до её правки (с 16.11)
+            tag = n["time"][:19].replace("-", "").replace(":", "").replace("T", "-")
+            hs = sorted(h for h in (p.parent / "critic/history").glob(f"{p.stem}--*.json") if h.stem.split("--")[-1] <= tag)
+            if hs:
+                rp = hs[-1]
+            if not rp.is_file():
+                state = "нет отчёта"
+            elif not hs and datetime.fromtimestamp(rp.stat().st_mtime).astimezone() > datetime.fromisoformat(n["time"]):
+                state = "отчёт перезаписан новой версией"
+            else:
+                rep, state = json.loads(rp.read_text(encoding="utf-8")), ""
+        for name, ids in forms:
+            caught = None
+            if rep:
+                fired = {c["id"] for c in rep.get("checks", []) if not c.get("ok")} | {b.get("check") for b in rep.get("broken", [])}
+                caught = bool(fired & set(ids))
+            rows.append({"note": n["id"], "time": n["time"][:16], "video": n["subject"], "form": name, "caught": caught,
+                         "why": state, "quote": q[:90]})
+    judged = [r for r in rows if r["caught"] is not None]
+    hit = sum(1 for r in judged if r["caught"])
+    return {"rows": rows, "judged": len(judged), "caught": hit, "share": round(hit / len(judged), 2) if judged else None}
