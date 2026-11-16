@@ -596,6 +596,34 @@ def video_ask_cmd(video_id: str, text: str, at: float | None, options_file: str 
     rep.done(0)
 
 
+@main.command("intake", help="Приёмка исходников: новые / уже в ролике / её копия / в облаке + раскладка новых по роликам (architecture/intake-v0.1.md)")
+@click.argument("paths", nargs=-1)
+@click.option("--photos", help="её «Фото» за даты: ГГГГ-ММ-ДД или ГГГГ-ММ-ДД..ГГГГ-ММ-ДД")
+@click.option("--all", "show_all", is_flag=True, help="показать и использованные (по умолчанию — только сводка по ним)")
+@json_opt
+def intake_cmd(paths: tuple[str, ...], photos: str | None, show_all: bool, as_json: bool) -> None:
+    from . import intake as I
+    rep = Report("intake", as_json)
+    if not paths and not photos:
+        rep.fail("укажите папку/файлы или --photos ДАТА")
+    res = I.run(list(paths), photos)
+    items = res["items"]
+    for it in items:
+        if show_all or it["status"] == "новое" or it["cloud"]:
+            when = it["when"].strftime("%d.%m %H:%M") if it["when"] else "—"
+            dur = f"{it['dur']:.0f} с" if it["dur"] else "?"
+            reel = f"→ ролик {it['reel']}" if it.get("reel") else ""
+            rep.say(f"{it['file']:<28} {when}  {dur:>6}  {it['status']}{'  [только в облаке]' if it['cloud'] else ''}  {reel}")
+    used = [it for it in items if it["status"] != "новое"]
+    rep.say(f"\nвсего {len(items)}: новых {len(items) - len(used)}, уже в работе/копии {len(used)}; новых роликов {len(res['groups'])}")
+    if used and not show_all:
+        from collections import Counter
+        for k, n in Counter(it["status"] for it in used).most_common(12):
+            rep.say(f"  {n:>3} × {k}")
+    rep.data["items"] = [{k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in it.items()} for it in items]
+    rep.done(0)
+
+
 @main.command("footage", help="Разбор папки исходников (tools/footage.py) → projects/<проект>/footage/ + событие и листы в Базу")
 @click.argument("src")
 @click.option("--project", required=True, help="код проекта, например busan")
