@@ -28,8 +28,10 @@ def reasons(ignore_pid: int | None = None) -> list[str]:
     """Почему сейчас нельзя рендерить; пусто — можно."""
     why = []
     batt = _out(["pmset", "-g", "batt"])
-    if batt and "AC Power" not in batt:
-        why.append("Mac не на зарядке")
+    # 17.11 её ответ на карточке: «ставь и на батарее норм» — батарея больше не стоп, только низкий заряд (< 20 %)
+    pct = re.search(r"(\d+)%", batt or "")
+    if batt and "AC Power" not in batt and pct and int(pct.group(1)) < 20:
+        why.append(f"Mac на батарее, заряд {pct.group(1)} %")
     therm = _out(["pmset", "-g", "therm"])
     lvl = re.search(r"(?:Thermal|Performance) warning level\D*(\d+)", therm, re.I)
     if lvl and int(lvl.group(1)) > 0:

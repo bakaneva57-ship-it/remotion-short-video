@@ -6,7 +6,7 @@ import { loadFont } from "@remotion/google-fonts/Inter";
 export type UltraWord = { text: string; from: number; to: number };
 export type UltraPhrase = { from: number; to: number; words: UltraWord[] };
 export type UltraAccent = { from: number; to: number; text: string; top?: number };
-export type UltraTextPlan = { phrases: UltraPhrase[]; accents: UltraAccent[]; color?: string };
+export type UltraTextPlan = { phrases: UltraPhrase[]; accents: UltraAccent[]; color?: string; accTop?: number };  // accTop: высота акцентов (17.11 «очки»: 0.565 садится на подбородок — rule:0108)
 let fontReady: Promise<FontFace> | undefined;
 
 // accentsOnly: ЮДЖИСИ со своими подписями берёт только акценты антиквой (её заказ 15.11: ключевые слова шрифтом заголовка везде)
@@ -32,7 +32,7 @@ export const UltraCaptions: React.FC<{ plan: UltraTextPlan; accentsOnly?: boolea
   const total = phrase?.words.map((w) => w.text).join(" ").length ?? 0;
   const half = phrase && total > 27 ? Math.ceil(phrase.words.length / 2) : -1;
   return <>
-    {accent && <div style={{ position: "absolute", left: 80, right: 120, top: (accent.top ?? 0.565) * 1920,
+    {accent && <div style={{ position: "absolute", left: 80, right: 120, top: (accent.top ?? plan.accTop ?? 0.565) * 1920,
       fontFamily: "UltraAnticva", fontSize: accent.top ? 88 : 74, fontWeight: 400, lineHeight: 1.06, textAlign: "center",
       color: plan.color ?? "#E8E4AD", letterSpacing: -1.4, opacity: ease(accent.from),
       filter: `blur(${(1 - ease(accent.from)) * 5}px)`, transform: `translateY(${(1 - ease(accent.from)) * 8}px)`,
