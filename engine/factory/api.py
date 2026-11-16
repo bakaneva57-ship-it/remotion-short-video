@@ -1856,6 +1856,47 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     return {"ok": True}
 
 
+# ---------- Threads (её «да» 16.11): режим, темы, очередь постов; публикует tools/threads_queue.py ----------
+THREADS_FILE = KNOWLEDGE / "threads.json"
+THREADS_STATUSES = ("draft", "approved", "rejected")
+
+
+@app.get("/api/threads")
+def threads_get() -> dict[str, Any]:
+    return json.loads(THREADS_FILE.read_text())
+
+
+class ThreadsPostIn(BaseModel):
+    status: str | None = None
+    text: str | None = None
+
+
+@app.post("/api/threads/post/{post_id}")
+def threads_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
+    """Её решение по посту: одобрить / вернуть в черновик / отклонить, правка текста (≤ 500 знаков). Опубликованные не меняются."""
+    data = json.loads(THREADS_FILE.read_text())
+    p = next((x for x in data["posts"] if x["id"] == post_id), None)
+    if not p:
+        raise HTTPException(404, f"нет поста {post_id}")
+    if p["status"] == "published":
+        raise HTTPException(409, "пост уже опубликован")
+    if body.text is not None:
+        if not body.text.strip() or len(body.text) > 500:
+            raise HTTPException(400, "текст 1–500 знаков")
+        p["text"] = body.text
+    if body.status is not None:
+        if body.status not in THREADS_STATUSES:
+            raise HTTPException(400, "статус: draft / approved / rejected")
+        p["status"] = body.status
+    THREADS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    try:
+        E.emit("decision.recorded", "project:dadaria-reels", {"kind": "threads_post", "post": post_id, "status": p["status"],
+               **({"text": body.text} if body.text is not None else {})}, actor="user", source="Студия: Threads")
+    except Exception as e:  # noqa: BLE001 — решение уже сохранено
+        print(f"threads: в Базу не записано: {e}")
+    return {"ok": True}
+
+
 class PlanAnswerIn(BaseModel):
     text: str
 

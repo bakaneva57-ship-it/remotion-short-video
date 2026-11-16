@@ -151,6 +151,8 @@ export const api = {
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
+  threads: () => req<ThreadsData>("/api/threads"),
+  threadsSet: (id: string, body: { status?: string; text?: string }) => post<{ ok: boolean }>(`/api/threads/post/${encodeURIComponent(id)}`, body),
   planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),
   planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
@@ -217,3 +219,7 @@ export const api = {
 };
 
 export const img = (path: string) => `/base/${path}`;
+
+export type ThreadsPost = { id: string; topic?: string; status: "draft" | "approved" | "published" | "rejected"; text: string; url?: string; published_at?: string; error?: string };
+export type ThreadsData = { goal: string; regime: { start: string; per_day_by_week: number[]; windows_msk: string[]; rules: string[]; source: string };
+  topics: { id: string; title: string; why: string; from?: string }[]; posts: ThreadsPost[] };
