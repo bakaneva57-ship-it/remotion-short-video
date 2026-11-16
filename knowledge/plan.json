@@ -213,8 +213,8 @@
       "board": "key",
       "done_when": "у ролика видны просмотры и сохранения",
       "stage": "Д",
-      "ask": "Получить токен в приложении Meta (то же, что для Threads): продукт Instagram → вход через Instagram → свой аккаунт → токен; положить командой в Связку ключей",
-      "note": "16.11: «делаем» на шаг 1 (только чтение, вкл. пробные рилсы). Код готов (tools/factory insta check/pull/refresh), ждёт токен. Исследование research/2026-11-16-instagram-api-охваты-автопостинг.md"
+      "ask": "Войти заново с правом на статистику: python3 tools/insta_login.py (в кабинете — redirect https://example.com/ и право instagram_manage_insights)",
+      "note": "16.11: ключ EAA (Unified login) в .env, аккаунт @bak.dariya виден, 4 рилса; охваты закрыты — нет instagram_manage_insights. Код переведён на graph.facebook.com."
     },
     {
       "id": "t-hypotheses",

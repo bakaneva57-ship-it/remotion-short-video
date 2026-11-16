@@ -1,5 +1,10 @@
 # CHANGELOG завода — паспорт изменений системы
 
+## 2026-11-16 (вечер, 9) — Instagram: Unified login (graph.facebook.com), ключ в .env
+- **Её слова 16.11:** «IGAA недоступен для новых приложений, Meta перевела приложение «инст» на Unified login… сохрани в .env как INSTAGRAM_TOKEN… переделай insta_login.py под graph.facebook.com… убери IGAA».
+- **Стало:** `engine/factory/insta.py` — хост graph.facebook.com, ключ и IG user ID из `.env`; `tools/insta_login.py` — вход через Facebook с `instagram_manage_insights`, долгий ключ 60 дн., права/срок через debug_token, запись в `.env`. `insta refresh` = подсказка «войти заново».
+- **Проверено:** `tools/factory insta check` → @bak.dariya; охваты рилсов → «(#10) нет прав»: у ключа нет `instagram_manage_insights` (есть реклама/публикация/директ). Нужен повторный вход.
+
 ## 2026-11-16 (вечер, 8) — Instagram: вход по коду, только чтение
 - **Её слова 16.11:** «проведи исследование… не будет ли баниться… можно ли автопостить… а охваты в трайал тоже будет видеть?» → «делаем» на шаг 1 (чтение).
 - **Стало:** `tools/insta_login.py` — ссылка входа Instagram (2 разрешения на чтение) → код → секрет скрытым вводом → долгий ключ IGAA в Связку ключей для `tools/factory insta`. Кнопка в кабинете Meta давала ключи EAA (вход через Facebook, с рекламой и публикацией, без статистики) — не взяты. Исследование `research/2026-11-16-instagram-api-охваты-автопостинг.md`, чужой опыт — `research/чужие/`.

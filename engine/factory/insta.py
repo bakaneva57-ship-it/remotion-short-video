@@ -1,15 +1,16 @@
-"""Статистика своих Reels через официальный Instagram API (вход через Instagram, только чтение) → База.
+"""Статистика своих Reels через официальный Instagram API (Unified login, graph.facebook.com, только чтение) → База.
 
-Исследование и риски: knowledge/research/2026-11-06-instagram-api.md. Токен — только в Связке ключей macOS
-(content-factory-instagram), положить: `security add-generic-password -U -s content-factory-instagram -a instagram -w`
-(спросит значение, в файлы и историю команд токен не попадает). Разрешения: instagram_business_basic +
-instagram_business_manage_insights. Ничего не публикует, не лайкает, не подписывается.
+С 16.11.2026: Meta перевела новые приложения на Unified login — ключи EAA, хост graph.facebook.com, запросы к IG user ID.
+Ключ и ID — в .env дома (вне git): INSTAGRAM_TOKEN, INSTAGRAM_USER_ID, INSTAGRAM_APP_ID; получить — tools/insta_login.py.
+Нужны права instagram_basic + instagram_manage_insights (+ pages_show_list, pages_read_engagement).
+Исследование: knowledge/research/2026-11-16-instagram-api-охваты-автопостинг.md. Ничего не публикует, не лайкает.
 Цифры роликов → analysis.done (kind insights) на asset:instagram:<id медиа>; повторный сбор — новое событие (динамика).
 """
 from __future__ import annotations
 
 import json
-import subprocess
+import os
+from pathlib import Path
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,8 +19,8 @@ from typing import Any
 from . import events as E
 from .util import secret
 
-HOST = "https://graph.instagram.com"
-SERVICE = "content-factory-instagram"
+HOST = "https://graph.facebook.com/v21.0"
+ROOT = Path(__file__).resolve().parents[2]
 # метрики Reels (reference/instagram-media/insights, 2026): часть «в разработке» — запрашиваем по одной, пустые пропускаем
 REELS_METRICS = ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions", "ig_reels_avg_watch_time",
                  "ig_reels_video_view_total_time", "reels_skip_rate"]
@@ -30,12 +31,31 @@ class InstaError(RuntimeError):
     pass
 
 
+def _env(name: str) -> str | None:
+    """Значение из окружения или из .env в корне дома (ключ на экран не выводится)."""
+    if os.environ.get(name):
+        return os.environ[name]
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() == name:
+                return v.strip() or None
+    return secret(name)
+
+
 def _token() -> str:
-    t = secret("INSTAGRAM_TOKEN")
+    t = _env("INSTAGRAM_TOKEN")
     if not t:
-        raise InstaError("нет токена Instagram в Связке ключей: security add-generic-password -U -s content-factory-instagram "
-                         "-a instagram -w  (вставить токен из кабинета Meta)")
+        raise InstaError("нет ключа Instagram в .env: запустите python3 tools/insta_login.py")
     return t
+
+
+def _uid() -> str:
+    u = _env("INSTAGRAM_USER_ID")
+    if not u:
+        raise InstaError("нет INSTAGRAM_USER_ID в .env: запустите python3 tools/insta_login.py")
+    return u
 
 
 def _get(path: str, **params: Any) -> dict[str, Any]:
@@ -54,12 +74,12 @@ def _get(path: str, **params: Any) -> dict[str, Any]:
 
 
 def me() -> dict[str, Any]:
-    return _get("me", fields="user_id,username,account_type,media_count")
+    return _get(_uid(), fields="id,username,name,media_count,followers_count")
 
 
 def media(limit: int = 50) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    page = _get("me/media", fields=MEDIA_FIELDS, limit=min(limit, 50))
+    page = _get(f"{_uid()}/media", fields=MEDIA_FIELDS, limit=min(limit, 50))
     while True:
         out += page.get("data", [])
         nxt = page.get("paging", {}).get("next")
@@ -96,11 +116,5 @@ def pull(limit: int = 30) -> list[dict[str, Any]]:
 
 
 def refresh() -> str:
-    """Продлить долгий токен ещё на 60 дней (делать раз в месяц) и положить новый в Связку ключей."""
-    r = _get("refresh_access_token", grant_type="ig_refresh_token")
-    new = r.get("access_token")
-    if not new:
-        raise InstaError(f"продление не удалось: {r}")
-    subprocess.run(["security", "add-generic-password", "-U", "-s", SERVICE, "-a", "instagram", "-w", new], check=True,
-                   capture_output=True)
-    return f"токен продлён на {int(r.get('expires_in', 0)) // 86400} дн."
+    """Долгий ключ Unified login продлевается только новым входом: python3 tools/insta_login.py (раз в ~50 дней)."""
+    raise InstaError("продление — заново войти: python3 tools/insta_login.py (нужен секрет приложения, вводится скрыто)")

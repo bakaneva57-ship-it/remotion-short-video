@@ -938,7 +938,7 @@ def insta_pull_cmd(limit: int, as_json: bool) -> None:
     rep.done(0)
 
 
-@insta_grp.command("refresh", help="Продлить токен ещё на 60 дней (раз в месяц)")
+@insta_grp.command("refresh", help="Как продлить ключ (новым входом tools/insta_login.py)")
 @json_opt
 def insta_refresh_cmd(as_json: bool) -> None:
     rep = Report("insta refresh", as_json)
