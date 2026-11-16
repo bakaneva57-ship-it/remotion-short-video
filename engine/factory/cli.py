@@ -340,6 +340,21 @@ def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_p
     rep.done(0)
 
 
+@main.command("critic-exam", help="Экзамен Проверяющего: доля её правок по форме, пойманных до неё (t-judge-exam, цель ≥ 70 %)")
+@json_opt
+def critic_exam_cmd(as_json: bool) -> None:
+    from . import critic as C, events as E
+    rep = Report("critic-exam", as_json)
+    res = C.exam(E.find(("video.version_rendered", "feedback.said")))
+    for r in res["rows"]:
+        mark = "✓" if r["caught"] else ("✗" if r["caught"] is False else "·")
+        rep.say(f"{mark} {r['time']} {r['video'].split('/')[-1]:<16} {r['form']:<12} {r['why'] or ''} «{r['quote'][:60]}»")
+    rep.say(f"поймано до неё: {res['caught']} из {res['judged']}" + (f" ({res['share']:.0%})" if res["share"] is not None else "")
+            + f"; без отчёта той версии: {len(res['rows']) - res['judged']}")
+    rep.data.update({k: v for k, v in res.items() if k != "rows"})
+    rep.done(0)
+
+
 
 def _style_must(style_id: str | None, video_id: str | None = None) -> dict:
     """Состав стиля из рецепта (knowledge/recipes/<стиль>.json → must) — для проверок Проверяющего «по стилю» (14.11)."""

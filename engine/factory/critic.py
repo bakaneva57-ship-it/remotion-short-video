@@ -374,6 +374,8 @@ def caption_contrast(base: Path, plan: dict[str, Any], min_ratio: float = 3.0) -
     Меряем по основе ролика (без подписей) в полосе подписи, с учётом затемнения capBack; контраст белого с фоном < 3:1 (норма для
     крупного текста) — плохо. На вставках во весь кадр не меряем: основу там не видно. Разбор: research/2026-11-15-почему-судьи-не-совпадают-с-ней.md."""
     y0 = float(plan.get("capY") or 0.7)
+    if plan.get("capMode") == "ultra" and plan.get("ultraTopSource"):  # Ультра: на исходнике подпись выше (её правка «Дананг» 15.11)
+        y0 = float(plan["ultraTopSource"])
     shade = {"dark": 0.6, "blur": 0.45}.get(plan.get("capBack") or "", 0.0)
     w, h = 108, 192
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(base), "-vf", f"fps=1,scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
@@ -634,7 +636,7 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("video_small", rule, 8, small, detail, max(1, len(vids)))
         if small:
             style_broken.append({"rule": "её правка 15.11:video_small", "text": rule, "check": "video_small", "detail": detail, "seconds": [round(t, 2) for t in small[:12]]})
-    if plan and base.is_file() and plan.get("capMode") in ("word", "phrase-small"):
+    if plan and base.is_file() and plan.get("capMode") in ("word", "phrase-small", "ultra"):  # 16.11: и Ультра — промах экзамена на «Дананге»
         low_c = caption_contrast(base, plan)
         rule = "Белая подпись читается: контраст с фоном ≥ 3:1 (затемнить низ или перенести подпись)"
         detail = f"секунд со светлым фоном под подписью: {len(low_c)}"
