@@ -68,6 +68,10 @@ def main() -> None:
         props = d / "props.json"
         if not props.is_file():
             sys.exit(f"нет {props}")
+        # ловушка 16.11: чистовик собирался из старого props.json, а одобренная версия лежала в props-<имя>.json
+        newer = [f.name for f in d.glob("props-*.json") if not f.stem.endswith("-old") and f.stat().st_mtime > props.stat().st_mtime + 60]
+        if newer:
+            sys.exit(f"есть сборка новее props.json: {', '.join(newer)} — скопируйте одобренную версию в props.json (pitfalls 16.11)")
         restore_public(a.src, a.n, d, props)
     if a.video:
         out = FINAL / f"{a.name or a.video.split('/')[-1]}.mp4"
