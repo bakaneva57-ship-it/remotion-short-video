@@ -59,3 +59,5 @@
 .pm-steps li.st-done { border-color: var(--ready); text-decoration: line-through; opacity: .6; }
 .pm-board { display: inline-block; margin-top: 16px; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 16px; border-radius: 99px;
   padding: 10px 20px; text-decoration: none; }
+
+.pm-saved { background: #e9f7d4; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin: 0 0 10px; }

@@ -65,6 +65,7 @@ export default function Plan() {
   const vids = useLoad(api.videos);
   const last = iso(new Date());
   const [pick, setPick] = useState<string | null>(null);
+  const [saved, setSaved] = useState("");  // 16.11: после ответа карточка уходит Claude — показать, что ответ сохранён
   if (plan.error) return <Problem error={plan.error} />;
   if (!plan.data) return <p className="muted">Загружаю…</p>;
   const d = plan.data;
@@ -98,9 +99,10 @@ export default function Plan() {
 
       <section className="pm-you">
         <h2>Ждёт тебя <i>{you.length}</i></h2>
+        {saved && <p className="pm-saved">✓ {saved}</p>}
         {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : you.map((t) => <div key={t.id} className="pm-card">{t.title}
           {/* 16.11 её слова: «я не вижу возможность отвечать в "план" в "ждут тебя"» — тот же ответ/«Убрать», что на доске */}
-          <YouReply t={t} onDone={plan.reload} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>)}
+          <YouReply t={t} onDone={() => { setSaved(`Ответ на «${t.title}» сохранён — карточка ушла Claude в работу`); plan.reload(); }} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>)}
       </section>
 
       <section className="pm-now">

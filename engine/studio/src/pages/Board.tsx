@@ -20,7 +20,7 @@ export function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => voi
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const q = t.ask ?? (t.note ? t.note.split(" · ").pop() : "");
-  const send = () => { setBusy(true); api.planAnswer(t.id, text).then(() => { setText(""); onDone(); }).finally(() => setBusy(false)); };
+  const send = () => { setBusy(true); api.planAnswer(t.id, text).then(() => { setText(""); onDone(); }, (e: Error) => alert(`Ответ не сохранился: ${e.message}`)).finally(() => setBusy(false)); };
   return (
     <div className="bd-reply">
       {q && <span className="bd-ask">{q}</span>}

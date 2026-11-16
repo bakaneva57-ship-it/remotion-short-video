@@ -1872,10 +1872,15 @@ def plan_answer(task_id: str, body: PlanAnswerIn) -> dict[str, Any]:
     if not task:
         raise HTTPException(404, f"нет задачи {task_id}")
     now = datetime.now().astimezone().isoformat(timespec="seconds")
+    # 16.11 ловушка: тема «task:…» Базой не принимается → 500 после записи, ответ казался потерянным. Сначала План, База — не роняет ответ.
     task.setdefault("answers", []).append({"time": now, "text": text})
     task["status"] = "queue"
     PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    E.emit("feedback.said", f"task:{task_id}", {"quote": text, "kind": "note", "task": task["title"]}, actor="user", source="Студия: ответ на карточку")
+    try:
+        E.emit("feedback.said", "project:dadaria-reels", {"quote": text, "kind": "note", "task": task_id, "task_title": task["title"]},
+               actor="user", source="Студия: ответ на карточку")
+    except Exception as e:  # noqa: BLE001 — ответ уже сохранён в плане
+        print(f"plan_answer: в Базу не записано: {e}")
     return {"ok": True}
 
 
