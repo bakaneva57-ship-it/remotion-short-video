@@ -8,6 +8,7 @@ import { CAMERA, hm, mmss } from "../ui/format";
 import { Help, Pencil } from "../ui/marks";
 import { readingSummary } from "../ui/Reading";
 import { Problem, useLoad } from "../ui/useLoad";
+import { ScriptReview } from "../ui/ScriptReview";
 
 const num = (x: number | null | undefined) => (x == null ? "—" : String(x).replace(".", ","));
 
@@ -49,9 +50,9 @@ function Card({ it }: { it: YtItem }) {
         <span className="small muted">{it.author}</span>
         {it.analyzed ? (
           <>
-            <Barcode cuts={it.cuts} label={`${it.shots} склеек на ${mmss(it.duration)}`} />
+            <Barcode cuts={it.cuts} label={`${it.shots} визуальных изменений на ${mmss(it.duration)}`} />
             <div className="facts">
-              <span>{it.shots} склеек</span>
+              <span>{it.shots} визуальных изменений</span>
               <span>план в среднем {num(it.avg_shot)} с, чаще {num(it.median_shot)} с</span>
               {it.face_share != null && <span>лицо ≈ {Math.round(it.face_share * 100)} % времени</span>}
               {cam && <span>камера: {cam}</span>}
@@ -149,6 +150,7 @@ export default function YouTube() {
       </header>
       {(data.projects ?? []).map(({video, reference}) => <section className="card yt-project" key={video.id}>
         <h2>{video.title}</h2>
+        <ScriptReview videoId={video.id}/>
         <div className="yt-comparison">
           <div>
             <h3>Оригинал</h3>
@@ -158,7 +160,8 @@ export default function YouTube() {
           </div>
           <div>
             <h3>Наша проба {video.review_status === "rejected" && <span className="status-fail small">— отклонена</span>}</h3>
-            {video.file ? <video src={video.file} controls playsInline preload="metadata" aria-label="Наша отклонённая проба" /> : <p>Пробы ещё нет.</p>}
+            {video.file ? <video src={video.file} controls playsInline preload="metadata" poster={video.cover ? img(video.cover) : undefined}
+              aria-label={video.review_status === "rejected" ? "Наша отклонённая проба" : "Наша монтажная проба"} /> : <p>Пробы ещё нет.</p>}
             <p className="small">{video.review_note || video.last_version}</p>
             <Link className="small" to={`/video/${encodeURIComponent(video.id)}`}>Сценарий, версии и правки</Link>
           </div>

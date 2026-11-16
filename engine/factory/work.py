@@ -84,9 +84,11 @@ def _follow_up(req: dict[str, Any]) -> None:
         return
     pend = {n["id"] for n in N.pending()}
     taken = {i for r in requests() for i in r["event"]["data"].get("items", [])}
+    # 16.11: ответ, данный до последнего черновика, уже в нём учтён — пустой заказ «ждёт Claude» по сданному ролику не открываем
+    last_draft = max((v["time"] for v in E.find("video.version_rendered", req["subject"])), default="")
     later = [e["id"] for e in E.find(("feedback.said", "question.answered"), req["subject"])
              if e["actor"] == "user" and e["time"] > req["time"] and e["data"].get("kind") != "like"
-             and (e["id"] in pend if e["type"] == "feedback.said" else e["id"] not in taken)]
+             and (e["id"] in pend if e["type"] == "feedback.said" else e["id"] not in taken and e["time"] > last_draft)]
     if later:
         E.emit("work.requested", req["subject"], {"kind": "rework", "items": later, "note": "пришло, пока шёл прошлый заказ"},
                actor="claude", source="tools/factory work: следующий заказ")
@@ -101,8 +103,7 @@ def status(subject: str) -> dict[str, Any] | None:
     ups = r["updates"]
     stage = ups[-1]["data"]["stage"] if ups else "requested"
     eta = next((u["data"]["eta"] for u in reversed(ups) if u["data"].get("eta")), None)
-    if not eta and stage not in ("done", "failed"):
-        eta = (_t(r["event"]["time"]) + timedelta(minutes=typical_minutes())).isoformat(timespec="seconds")
+    # 16.11 (ревизия Г1): выдуманное время убрано («через 999 мин») — срок показываем, только когда Claude его назвал
     seen = {u["data"]["stage"] for u in ups}
     steps = [{"stage": s, "name": STAGES[s], "state": "done" if s in seen and s != stage else "now" if s == stage else "next"}
              for s in WORK_STAGES]

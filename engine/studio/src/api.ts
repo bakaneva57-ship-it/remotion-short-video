@@ -34,7 +34,7 @@ export type StyleFull = {
   docs: { doc: string; topic: string; sections: { title: string; text: string }[] }[];
   videos: (VideoRow & { feedback_list: Comment[] })[];
 };
-export type Comment = { event: string; kind: string; quote: string; time: string; timecode: string | null; done: string | null;
+export type Comment = { event: string; kind: string; quote: string; time: string; timecode: string | null; done: string | null; trail?: { status: "waiting" | "working" | "applied" | "rejected"; what: string; in_version: string | null; resolved: string | null };
   at?: number | null; target?: string | Target | null };
 export type Target = { kind: "insert" | "caption" | "window"; n?: number; from: number; to: number; label: string };
 export type Timeline = { version: string | null; has_plan: boolean; duration: number | null;
@@ -120,7 +120,10 @@ export type CapSettings = { exists: boolean; size: number; font: string; fonts: 
 export const api = {
   insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
   insertPick: (id: string, item: string, verdict: string, text = "") => post<{ ok: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan/${encodeURIComponent(item)}`, { verdict, text }),
-  reelPackage: (id: string) => req<{ caption?: string; music?: string; music_why?: string }>(`/api/videos/${encodeURIComponent(id)}/package`),
+  reelPackage: (id: string) => req<{ caption?: string; music?: string; music_why?: string;
+    visual_review?: { title: string; summary: string; points: string[]; limitation: string; next_hook?: string };
+    script?: { title: string; status: string; sections: { title: string; paragraphs: string[] }[]; sources: { id: string; title: string; url: string }[] }
+  }>(`/api/videos/${encodeURIComponent(id)}/package`),
   captions: (id: string) => req<CapSettings>(`/api/videos/${encodeURIComponent(id)}/captions`),
   setCaptions: (id: string, size: number, font: string) => post<{ started: boolean }>(`/api/videos/${encodeURIComponent(id)}/captions`, { size, font }),
   overview: () => req<Overview>("/api/overview"),
@@ -146,7 +149,7 @@ export const api = {
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
-  me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
+  me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),

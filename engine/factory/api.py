@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from . import events as E
 from . import index
 from . import engines as ENG
+from urllib.parse import quote
 from . import work as W
 from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, RENDERS
 from .util import VIDEO_EXT, copy_image, in_cloud, mtime_iso, slug
@@ -103,7 +104,8 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     files = [Path(e["data"]["path"]) for e in E.find("video.version_rendered", v["id"]) if e["data"].get("path")]
     src = next((f for f in reversed(files) if f.exists()), None)
     if src:
-        dst = BASE / "images" / "covers" / f"{slug(v['id'].removeprefix('video:'), 80)}.jpg"
+        # Новая версия ролика должна получать собственную обложку, включая URL для кэша браузера.
+        dst = BASE / "images" / "covers" / f"{slug(v['id'].removeprefix('video:'), 80)}-{src.stat().st_mtime_ns}.jpg"
         if not dst.exists():
             dst.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
@@ -121,7 +123,7 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
     v = {**v, "hidden": hid if hid is not None else mark == "drop"}
-    return {**v, "format": editorial.get("format"), "reference": editorial.get("reference"),
+    return {**v, "title": editorial.get("title") or v["title"], "format": editorial.get("format"), "reference": editorial.get("reference"),
             "review_status": editorial.get("review_status"), "review_note": editorial.get("review_note"),
             "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
             "font": font["font"] if font else None, "mark": mark, "file": file, "final": final, "work": W.status(v["id"]), "unsent": _unsent(v["id"]),
@@ -1132,9 +1134,19 @@ def clips_work(source_id: str) -> dict[str, Any]:
 
 
 def _feedback(video_id: str) -> list[dict[str, Any]]:
-    return _rows("SELECT f.event, f.kind, f.quote, f.time, json_extract(e.data, '$.timecode') AS timecode, "
+    rows = _rows("SELECT f.event, f.kind, f.quote, f.time, json_extract(e.data, '$.timecode') AS timecode, "
                  "json_extract(e.data, '$.done') AS done, json_extract(e.data, '$.at') AS at, json_extract(e.data, '$.target') AS target FROM feedback f JOIN events e ON e.id = f.event "
                  "WHERE f.subject = ? ORDER BY f.time DESC", video_id)
+    # 16.11 (ревизия Г1, её «она учитывается или нет?»): след правки — получена → в работе → в черновике N → сделано / отклонено
+    from . import notes as N
+    res = N._resolutions()
+    vers = [(v["time"], str(v["data"].get("version", "")).split(" — ")[0]) for v in E.find("video.version_rendered", video_id)]
+    for r in rows:
+        st = N.state({"id": r["event"], "subject": video_id}, res)
+        done_t = st["resolved"] or "9"
+        after = next((name for t, name in reversed(vers) if r["time"] < t <= done_t), None)  # последняя версия до закрытия правки
+        r["trail"] = {"status": st["status"], "what": st["what"], "in_version": st.get("version") or after, "resolved": st["resolved"]}
+    return rows
 
 
 def _latest_render(video_id: str) -> tuple[Path | None, dict[str, Any] | None]:
@@ -1740,7 +1752,23 @@ def me_tasks() -> dict[str, Any]:
     """Очередь «Тебе»: что ждёт её (черновики на просмотр, вопросы, неузнанные файлы, застрявшие заказы)."""
     from . import autopilot
     tasks = autopilot.for_you()
-    return {"count": len(tasks), "tasks": tasks, "done": autopilot.seen_recent()}
+    return {"count": len(tasks), "tasks": tasks, "done": autopilot.seen_recent(), "fixing": _fixing()}
+
+
+def _fixing() -> list[dict[str, Any]]:
+    """Ролики, которые сейчас чинит Claude (ревизия 16.11, Г2): «Мне» не пустая, когда работа идёт, — видно что и почему."""
+    out = []
+    for subj in dict.fromkeys(r["event"]["subject"] for r in W.requests() if r["event"]["subject"].startswith("video:")):
+        w = W.status(subj)
+        if not w or w["stage"] in ("done", "failed", "waiting"):  # отложенное её словом не «чинится»
+            continue
+        cr = next((e["data"] for e in reversed(E.find("analysis.done", subj)) if e["data"].get("kind") == "critic"), None)
+        ver = next((str(e["data"].get("version", "")).split(" — ")[0] for e in reversed(E.find("video.version_rendered", subj))), "")
+        why = w.get("note") or (cr or {}).get("verdict") or ""
+        title = next((v["title"] for v in _rows("SELECT title FROM videos WHERE id = ?", subj)), subj.split("/")[-1])
+        out.append({"subject": subj, "video": title, "stage": w["stage_name"], "version": ver, "why": why,
+                    "link": f"/video/{quote(subj, safe='')}"})
+    return out
 
 
 class SeenIn(BaseModel):
@@ -1763,6 +1791,12 @@ def plan() -> dict[str, Any]:
     """Страница «План» (её решение 11.11): ключевая задача, итоги дней, её задачи со статусами, цели. Источник knowledge/plan.json."""
     data = json.loads(PLAN_FILE.read_text())
     data.setdefault("columns", PLAN_COLUMNS)
+    # 16.11 (ревизия Г4): карточки, записанные именем колонки или старым статусом, были не видны на доске — читаем оба написания
+    names = {c["name"]: c["id"] for c in data["columns"]} | {"ideas": "idea"}
+    olds = {"todo": "queue", "doing": "work", "idea": "queue", "review": "wait"}
+    for t in data.get("tasks", []):
+        t["board"] = names.get(t.get("board"), t.get("board") or "later")
+        t["status"] = olds.get(t.get("status"), t.get("status"))
     return data
 
 

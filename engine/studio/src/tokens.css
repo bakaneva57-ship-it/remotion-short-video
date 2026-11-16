@@ -428,6 +428,10 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 /* Вкладка YouTube: полка длинных роликов, штрихкод монтажа (architecture/youtube-tab-v0.1.md) */
 .yt-project { margin-bottom: var(--s4); padding: var(--s3); }
 .yt-project h2 { margin-top: 0; }
+.script-review { margin: var(--s3) 0; padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.script-review summary { cursor: pointer; }
+.script-review-text { max-width: 76ch; font-size: 16px; line-height: 1.65; }
+.script-review-text h3 { margin-top: 1.4em; }
 .yt-comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); }
 .yt-comparison > div { min-width: 0; }
 .yt-comparison h3 { margin: var(--s2) 0; }
@@ -688,3 +692,10 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .creative-note dd { margin: 0; } .creative-note ul { margin: 0; padding-left: 16px; }
 .creative-note .creative-take { background: #fff5fa; border-radius: 4px; padding: 2px 6px; }
 @media (max-width: 640px) { .creative-note dl { grid-template-columns: 1fr; } }
+
+/* след правки под комментарием (ревизия 16.11, Г1) */
+.trail { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; font-size: 12px; }
+.trail > span:not(.trail-what) { padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted, #888); opacity: .55; }
+.trail > span.on { opacity: 1; color: var(--ink); border-color: var(--ok); }
+.trail.rejected > span.on:nth-child(4) { border-color: var(--fail, #c44); }
+.trail-what { flex-basis: 100%; color: var(--muted, #888); }

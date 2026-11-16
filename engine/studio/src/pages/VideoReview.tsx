@@ -274,7 +274,8 @@ export default function VideoReview() {
                 return (
                   <li key={c.event} className="note">
                     {at != null ? <button className="small-btn seek-btn" onClick={() => seek(at)}>▶ {tcShort(at)}</button> : <span className="muted">весь</span>}
-                    <span>{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}</span>
+                    <span>{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}
+                      {c.trail && <NoteTrail tr={c.trail} />}</span>
                   </li>
                 );
               })}
@@ -289,5 +290,23 @@ export default function VideoReview() {
       <InsertsPlan videoId={id} onSeek={seek} />
       {tl.data && !tl.data.has_plan && tl.data.duration && <p className="small muted">У этой версии нет плана: видны только кадры, без дорожек вставок.</p>}
     </div>
+  );
+}
+
+
+// След правки (ревизия 16.11, Г1): она видит, что стало с каждой её правкой, без вопроса в чате
+function NoteTrail({ tr }: { tr: NonNullable<import("../api").Comment["trail"]> }) {
+  const closed = tr.status === "applied" || tr.status === "rejected";
+  const steps = [
+    { name: "получена", on: true },
+    { name: "в работе", on: tr.status !== "waiting" },
+    { name: tr.in_version ? `в «${tr.in_version}»` : "в черновике", on: !!tr.in_version && tr.status !== "waiting" },
+    { name: tr.status === "rejected" ? "не сделана" : "сделана", on: closed },
+  ];
+  return (
+    <span className={`trail ${tr.status}`}>
+      {steps.map((s, i) => <span key={i} className={s.on ? "on" : ""}>{s.name}</span>)}
+      {closed && tr.what && <span className="trail-what">{tr.what}</span>}
+    </span>
   );
 }

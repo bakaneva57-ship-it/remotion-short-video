@@ -106,7 +106,17 @@ export default function Board() {
                 </span>
                 {c.sub && <p>{c.sub}</p>}
               </header>
-              {items.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
+              {/* ревизия 16.11, Г4: сверху «делаю» и «жду тебя», очередь и сделанное свёрнуты */}
+              {items.filter((t) => t.status === "work" || t.status === "wait").map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
+              {(["queue", "later", "done"] as const).map((s) => {
+                const part = items.filter((t) => (s === "queue" ? t.status === "queue" || t.status === "todo" : t.status === s));
+                return part.length ? (
+                  <details key={s} className="bd-more">
+                    <summary>{s === "queue" ? "В очереди" : s === "later" ? "Отложено" : "Сделано"} · {part.length}</summary>
+                    {part.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
+                  </details>
+                ) : null;
+              })}
             </section>
           );
         })}

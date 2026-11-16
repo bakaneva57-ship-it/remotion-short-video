@@ -84,6 +84,17 @@ export default function ForYou() {
         <p>Всё, где нужно ваше решение. Посмотрели — нажмите «Посмотрела», пункт уйдёт вниз в «Уже решено».</p>
       </header>
       {data.tasks.length === 0 && <p className="me-empty">От вас сейчас ничего не нужно.</p>}
+      {!!data.fixing?.length && (
+        <section className="section me-fixing">
+          <h2>Чинит Claude <span className="muted small">{data.fixing.length}</span></h2>
+          <ul className="me-list">
+            {data.fixing.map((f) => (
+              <li key={f.subject}><Link to={f.link}>{f.video}</Link> <span className="small muted">{f.version} · {f.stage}</span>
+                {f.why && <span className="small"> — {f.why}</span>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {GROUPS.map(([k, label]) => {
         const part = data.tasks.filter((t) => t.kind === k);
         // 13.11 её правка (studio-ui п. 61): вопросы по ролику — одной карточкой без видео (видео = «согласуй финал»), ссылка на страницу ролика
