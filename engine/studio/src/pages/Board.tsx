@@ -16,7 +16,7 @@ const kind = (t: PlanTask) =>
 const KIND_NAME: Record<string, string> = { work: "делаю", you: "ждёт тебя", task: "в очереди", hyp: "идея", done: "сделано" };
 
 // 16.11 её просьба: «под "ждёт тебя" возможность ответить на вопрос или убрать его — чтобы не копить лишние задачи»
-function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => void; onDrop: () => void }) {
+export function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => void; onDrop: () => void }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const q = t.ask ?? (t.note ? t.note.split(" · ").pop() : "");

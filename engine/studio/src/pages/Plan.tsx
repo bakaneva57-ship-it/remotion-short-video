@@ -1,6 +1,8 @@
 // «План» (studio-ui п. 53, 56, 57; образцы library/refs/ui-studio): путь А→Д к цели, «ждёт тебя» оранжевым,
 // «делает Claude» салатовым (её словами — что это даст), календарь дней = бортовой журнал (план утра + итог вечера),
 // ниже одна метка ролика «что с ним сейчас». Статусы ставит Claude. Данные: knowledge/plan.json, ролики из Базы.
+import { YouReply } from "./Board";
+import "./board.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, img, type PlanData, type VideoRow } from "../api";
@@ -96,7 +98,9 @@ export default function Plan() {
 
       <section className="pm-you">
         <h2>Ждёт тебя <i>{you.length}</i></h2>
-        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : you.map((t) => <div key={t.id} className="pm-card">{t.title}</div>)}
+        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : you.map((t) => <div key={t.id} className="pm-card">{t.title}
+          {/* 16.11 её слова: «я не вижу возможность отвечать в "план" в "ждут тебя"» — тот же ответ/«Убрать», что на доске */}
+          <YouReply t={t} onDone={plan.reload} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>)}
       </section>
 
       <section className="pm-now">
