@@ -77,8 +77,13 @@ function MeCount() {
   const { data, reload } = useLoad(api.me);
   useEffect(() => {  // «Посмотрела» на странице «Мне» → счётчик в меню сразу меньше
     window.addEventListener("me-changed", reload);
-    return () => window.removeEventListener("me-changed", reload);
+    // 16.11 её правка: «красной двойкой висит процесс, который уже передан» — счётчик видел только «Посмотрела» на «Мне»;
+    // теперь сам раз в 20 с и при переходе по страницам (оценки и заказы со страницы ролика)
+    const t = setInterval(reload, 20000);
+    return () => { window.removeEventListener("me-changed", reload); clearInterval(t); };
   }, [reload]);
+  const loc = useLocation();
+  useEffect(() => { reload(); }, [loc.pathname, reload]);
   return data?.count ? <b className="you-badge" aria-label={`ждёт вас: ${data.count}`}>{data.count}</b> : null;
 }
 
