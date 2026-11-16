@@ -1,7 +1,7 @@
 """Публикатор очереди Threads: в окно режима выкладывает следующий одобренный пост из knowledge/threads.json (страница Студии «Threads»).
 
 Запуск службой раз в 10 мин (~/Library/LaunchAgents/local.content-factory.threads.plist) или руками: python3 tools/threads_queue.py [--dry]
-Режим (её «да» 16.11): неделя 1 — 1 пост/день, 2 — 2, 3–4 — до 3; окна по МСК из regime.windows_msk (каждое — 90 мин).
+Режим (её «да» 16.11): дни 1–3 — 1 пост/день, с 4-го — 2, с 15-го — 3; окна по МСК из regime.windows_msk (каждое — 90 мин).
 Только статус approved; черновики ждут её «одобрить». Ключ продлевается сам, если ему ≥ 30 дней (живёт 60).
 """
 import argparse
@@ -54,8 +54,8 @@ def main() -> int:
     d = json.loads(DATA.read_text())
     rg = d["regime"]
     now = datetime.now(MSK)
-    week = (now.date() - datetime.fromisoformat(rg["start"]).date()).days // 7
-    limit = rg["per_day_by_week"][min(week, len(rg["per_day_by_week"]) - 1)]
+    day = (now.date() - datetime.fromisoformat(rg["start"]).date()).days + 1  # день режима, с 1
+    limit = [n for d0, n in rg["per_day_by_day"] if day >= d0][-1]  # её правка 16.11: «с 4-ого дня по 2 поста в день»
     today = [p for p in d["posts"] if p["status"] == "published" and p.get("published_at", "")[:10] == now.date().isoformat()]
     if len(today) >= limit:
         print(f"сегодня уже {len(today)} из {limit}")

@@ -20,8 +20,8 @@ function Draft({ p, topic, onDone }: { p: ThreadsPost; topic?: string; onDone: (
       {topic && <small className="th-topic">{topic}</small>}
       <textarea value={text} rows={Math.min(12, Math.ceil(text.length / 48) + 2)} onChange={(e) => setText(e.target.value)} />
       <div className="th-row">
-        <span className={text.length > 500 ? "th-over" : "muted"}>{text.length} / 500</span>
-        <button disabled={busy || text.length > 500} className="th-ok" onClick={() => set("approved")}>Одобрить</button>
+        <span className={text.length > 500 || text.includes("—") ? "th-over" : "muted"}>{text.length} / 500{text.includes("—") ? " · уберите длинное тире «—»" : ""}</span>
+        <button disabled={busy || text.length > 500 || text.includes("—")} className="th-ok" onClick={() => set("approved")}>Одобрить</button>
         {text !== p.text && <button disabled={busy || text.length > 500} onClick={() => set()}>Сохранить правку</button>}
         <button disabled={busy} className="bd-drop" onClick={() => set("rejected")}>Убрать</button>
       </div>
@@ -37,17 +37,20 @@ export default function Threads() {
   const drafts = d.posts.filter((p) => p.status === "draft");
   const queue = d.posts.filter((p) => p.status === "approved");
   const done = d.posts.filter((p) => p.status === "published").reverse();
-  const week = Math.floor((Date.now() - new Date(d.regime.start).getTime()) / 864e5 / 7);
-  const perDay = d.regime.per_day_by_week[Math.min(week, d.regime.per_day_by_week.length - 1)];
+  const day = Math.floor((Date.now() - new Date(d.regime.start).getTime()) / 864e5) + 1;
+  const steps = d.regime.per_day_by_day;
+  const perDay = steps.filter(([d0]) => day >= d0).at(-1)?.[1] ?? 1;
   return (
     <div className="pm">
       <section className="pm-goal">
         <span className="pm-chip">Threads · @bak.dariya</span>
-        <h1>Посты продают Студию и обучение ИИ — без нарушений правил</h1>
+        <h1>Посты продают Студию и обучение ИИ, без нарушений правил</h1>
         <div className="th-regime">
-          {d.regime.per_day_by_week.map((n, i) => (
-            <div key={i} className={`th-week${i === week ? " on" : ""}`}><b>неделя {i + 1}</b><span>{n} {n === 1 ? "пост" : "поста"} в день</span></div>
-          ))}
+          {steps.map(([d0, n], i) => {
+            const end = steps[i + 1]?.[0];
+            return <div key={d0} className={`th-week${day >= d0 && (!end || day < end) ? " on" : ""}`}>
+              <b>{end ? `дни ${d0}–${end - 1}` : `с ${d0}-го дня`}</b><span>{n} {n === 1 ? "пост" : "поста"} в день</span></div>;
+          })}
           <div className="th-week"><b>окна (МСК)</b><span>{d.regime.windows_msk.join(" · ")}</span></div>
         </div>
         <ul className="th-rules">{d.regime.rules.map((r) => <li key={r}>{r}</li>)}</ul>

@@ -1883,6 +1883,8 @@ def threads_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
     if body.text is not None:
         if not body.text.strip() or len(body.text) > 500:
             raise HTTPException(400, "текст 1–500 знаков")
+        if "—" in body.text:
+            raise HTTPException(400, "длинное тире «—» палит нейронку — замените на запятую или точку")
         p["text"] = body.text
     if body.status is not None:
         if body.status not in THREADS_STATUSES:

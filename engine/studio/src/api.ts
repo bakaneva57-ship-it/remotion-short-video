@@ -221,5 +221,5 @@ export const api = {
 export const img = (path: string) => `/base/${path}`;
 
 export type ThreadsPost = { id: string; topic?: string; status: "draft" | "approved" | "published" | "rejected"; text: string; url?: string; published_at?: string; error?: string };
-export type ThreadsData = { goal: string; regime: { start: string; per_day_by_week: number[]; windows_msk: string[]; rules: string[]; source: string };
+export type ThreadsData = { goal: string; regime: { start: string; per_day_by_week: number[]; per_day_by_day: [number, number][]; windows_msk: string[]; rules: string[]; source: string };
   topics: { id: string; title: string; why: string; from?: string }[]; posts: ThreadsPost[] };

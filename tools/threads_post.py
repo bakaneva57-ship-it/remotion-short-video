@@ -55,6 +55,8 @@ def main() -> int:
     ap.add_argument("--publish", action="store_true", help="опубликовать (иначе только проверка)")
     ap.add_argument("--video", dest="vid", help="video:<проект>/<ролик> — записать публикацию в Базу")
     a = ap.parse_args()
+    if "—" in a.text or "–" in a.text:
+        sys.exit("в тексте длинное тире — её правило 16.11: «не ставь длинные тире, они палят нейронку»")
     if len(a.text) > 500:
         sys.exit(f"текст {len(a.text)} знаков — у Threads предел 500")
     me = call("GET", "me", fields="id,username")
