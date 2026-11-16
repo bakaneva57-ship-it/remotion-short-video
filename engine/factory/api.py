@@ -1856,6 +1856,22 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     return {"ok": True}
 
 
+# ---------- Уникализация (её ответ 16.11: «отдельная вкладка слева "уникализация" и прогоним там любой ролик "хорошо"/"отлично"») ----------
+@app.get("/api/uniq")
+def uniq_get() -> dict[str, Any]:
+    f = KNOWLEDGE / "uniq.json"
+    data = json.loads(f.read_text()) if f.is_file() else {"videos": {}}
+    out = []
+    for name, rec in data.get("videos", {}).items():
+        vs = []
+        for pid, v in rec["variants"].items():
+            path = Path(v["file"])
+            url = f"/files/renders/{path.relative_to(RENDERS)}" if path.is_file() and path.is_relative_to(RENDERS) else None
+            vs.append({**v, "id": pid, "url": url})
+        out.append({"name": name, "made": rec.get("made"), "variants": vs})
+    return {"videos": out}
+
+
 # ---------- Threads (её «да» 16.11): режим, темы, очередь постов; публикует tools/threads_queue.py ----------
 THREADS_FILE = KNOWLEDGE / "threads.json"
 THREADS_STATUSES = ("draft", "approved", "rejected")

@@ -152,6 +152,7 @@ export const api = {
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   threads: () => req<ThreadsData>("/api/threads"),
+  uniq: () => req<{ videos: { name: string; made?: string; variants: { id: string; platform: string; changed: string[]; title?: string; url: string | null }[] }[] }>("/api/uniq"),
   threadsSet: (id: string, body: { status?: string; text?: string }) => post<{ ok: boolean }>(`/api/threads/post/${encodeURIComponent(id)}`, body),
   planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),
   planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),

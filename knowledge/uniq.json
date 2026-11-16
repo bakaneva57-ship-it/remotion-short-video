@@ -1,0 +1,54 @@
+{
+ "about": "Уникализация: 1 ролик → версии под площадки (tools/uniq_variants.py, страница Студии «Уникализация»)",
+ "hooks": {
+  "tf-yujisi-future": {
+   "tiktok": {
+    "text": "автоматизации я *ненавидела*",
+    "sub": "пока они не начали монтировать за меня"
+   },
+   "shorts": {
+    "text": "я *хейтила* ИИ-монтаж",
+    "sub": "а теперь без него не снимаю"
+   }
+  }
+ },
+ "videos": {
+  "tf-yujisi-future": {
+   "made": "2026-11-16T23:29",
+   "variants": {
+    "instagram": {
+     "platform": "Instagram Reels",
+     "changed": [
+      "оригинал"
+     ],
+     "file": "/Users/darabakaneva/Movies/Ролики/ЧЕРНОВИКИ/уникализация/tf-yujisi-future-instagram.mp4",
+     "title": "я всегда *хейтила* автоматизации"
+    },
+    "tiktok": {
+     "platform": "TikTok",
+     "changed": [
+      "capFont=inter",
+      "capY=0.6",
+      "capBack=dark",
+      "наездов 10",
+      "хук «автоматизации я *ненавидела*»"
+     ],
+     "file": "/Users/darabakaneva/Movies/Ролики/ЧЕРНОВИКИ/уникализация/tf-yujisi-future-tiktok.mp4",
+     "title": "автоматизации я *ненавидела*"
+    },
+    "shorts": {
+     "platform": "YouTube Shorts",
+     "changed": [
+      "capFont=playfair",
+      "capY=0.66",
+      "capBack=blur",
+      "наездов 8",
+      "хук «я *хейтила* ИИ-монтаж»"
+     ],
+     "file": "/Users/darabakaneva/Movies/Ролики/ЧЕРНОВИКИ/уникализация/tf-yujisi-future-shorts.mp4",
+     "title": "я *хейтила* ИИ-монтаж"
+    }
+   }
+  }
+ }
+}
