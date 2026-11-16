@@ -115,7 +115,7 @@ const post = <T,>(url: string, body: unknown) =>
 
 export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
-export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; status: { state: string; text: string; pct: number } | null };
+export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
 
 export const api = {
   insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
@@ -125,7 +125,7 @@ export const api = {
     script?: { title: string; status: string; sections: { title: string; paragraphs: string[] }[]; sources: { id: string; title: string; url: string }[] }
   }>(`/api/videos/${encodeURIComponent(id)}/package`),
   captions: (id: string) => req<CapSettings>(`/api/videos/${encodeURIComponent(id)}/captions`),
-  setCaptions: (id: string, size: number, font: string) => post<{ started: boolean }>(`/api/videos/${encodeURIComponent(id)}/captions`, { size, font }),
+  setCaptions: (id: string, size: number, font: string, y?: number) => post<{ started: boolean }>(`/api/videos/${encodeURIComponent(id)}/captions`, { size, font, y }),
   overview: () => req<Overview>("/api/overview"),
   engines: () => req<EngineCard[]>("/api/engines"),
   engine: (id: string) => req<EngineFull>(`/api/engines/${encodeURIComponent(id)}`),
@@ -168,6 +168,8 @@ export const api = {
   desk: () => req<Desk>("/api/desk"),
   ready: () => req<{ id: string; title: string; version: string; status: string; size_mb: number; url: string }[]>("/api/ready"),
   videos: () => req<ProjectVideos[]>("/api/videos"),
+  flow: () => req<{ total: number; accepted: number; median_h: number | null; in_norm: number; drafts_avg: number | null }>("/api/flow"),
+  shipped: () => req<{ platforms: Record<string, string>; videos: { id: string; title: string; mark: string; cover: string | null; final: string; changed: string | null; captions: Record<string, string>; music?: string }[] }>("/api/shipped"),
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>
     post<{ tasks: string[]; count: number }>(`/api/styles/${encodeURIComponent(style)}/refs`, { urls, approve_spend }),

@@ -699,3 +699,27 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .trail > span.on { opacity: 1; color: var(--ink); border-color: var(--ok); }
 .trail.rejected > span.on:nth-child(4) { border-color: var(--fail, #c44); }
 .trail-what { flex-basis: 100%; color: var(--muted, #888); }
+
+/* «Короткие ролики» плотно (ревизия 16.11, Г3): строка в одну высоту, помещается в окно ноутбука */
+.thumb-row { width: 30px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; background: var(--film); flex: none; }
+.vid-row td { padding: 3px 8px 3px 0; vertical-align: middle; white-space: nowrap; }
+.vid-row td.vid-name { white-space: normal; max-width: 380px; }
+.vid-row .about-line { display: none; }
+.vid-state { padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); }
+.vid-state.s0 { border-color: var(--ink); font-weight: 600; }
+.vid-state.s2 { border-color: var(--ok); color: var(--ok); }
+.vid-state.s3 { opacity: .5; }
+.vid-row td.vid-name .row { align-items: center; flex-wrap: nowrap; gap: 8px; }
+.thumb-row { width: 24px; }
+
+/* «Готовые» (ревизия 16.11) */
+.rd-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; }
+.rd-item { display: flex; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card, #fff); }
+.rd-cover { width: 54px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 5px; background: var(--film); flex: none; align-self: flex-start; }
+.rd-main { min-width: 0; flex: 1; }
+.rd-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rd-head .vm-dl { margin-left: auto; }
+.rd-tabs { display: flex; gap: 4px; margin: 6px 0 4px; }
+.rd-tabs .on { border-color: var(--ink); font-weight: 600; }
+.rd-copy { margin-left: auto; }
+.rd-text { white-space: pre-wrap; max-height: 9.5em; overflow: auto; margin: 0; }

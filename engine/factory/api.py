@@ -1270,6 +1270,36 @@ def video_package(video_id: str) -> dict[str, Any]:
     return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
 
 
+# ---------- «Готовые»: чистовик и описания под площадки (ревизия 16.11, исследование «как строятся студии» п. 1) ----------
+PLATFORMS = {"instagram": "Instagram", "tiktok": "TikTok", "shorts": "YouTube Shorts"}
+
+
+@app.get("/api/flow")
+def flow() -> dict[str, Any]:
+    """Поток одной строкой для Студии (ревизия 16.11): сколько принято, сколько часов до «нормальный», сколько в норме. Считает `video flow`."""
+    r = subprocess.run([str(FACTORY / "tools" / "factory"), "video", "flow", "--json"], capture_output=True, text=True, cwd=FACTORY)
+    rows = json.loads(r.stdout or "[]")
+    done = sorted(x["to_ok_h"] for x in rows if x["to_ok_h"] is not None)
+    return {"total": len(rows), "accepted": len(done), "median_h": done[len(done) // 2] if done else None,
+            "in_norm": sum(1 for x in rows if x["to_ok_h"] is not None and not x["over"]),
+            "drafts_avg": round(sum(x["drafts"] for x in rows) / len(rows), 1) if rows else None}
+
+
+@app.get("/api/shipped")
+def shipped() -> dict[str, Any]:
+    """Ролики с чистовиком и её оценкой «нормальный» и выше: скачать и описание под каждую площадку (package.json → captions)."""
+    _fresh()
+    out = []
+    for v in (_video_extra(r) for r in _rows(_VIDEOS_SQL + " ORDER BY changed DESC")):
+        if not v.get("final") or v.get("mark") not in ("best", "good", "ok") or v.get("format") == "youtube":
+            continue
+        pk = video_package(v["id"])
+        caps = pk.get("captions") or ({"instagram": pk["caption"]} if pk.get("caption") else {})
+        out.append({"id": v["id"], "title": v["title"], "mark": v["mark"], "cover": v.get("cover"), "final": v["final"],
+                    "changed": v.get("changed"), "captions": caps, "music": pk.get("music")})
+    return {"platforms": PLATFORMS, "videos": out}
+
+
 # ---------- субтитры: размер и шрифт сама (t-caption-size-ui) ----------
 CAP_FONTS = {"inter": "Inter", "montserrat": "Montserrat", "playfair": "Playfair (антиква)"}
 
@@ -1279,12 +1309,14 @@ def captions_get(video_id: str) -> dict[str, Any]:
     f = _video_clip_dir(video_id) / "montage.json"
     m = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
     return {"exists": f.is_file(), "size": m.get("small_size", 40), "font": m.get("cap_font") or "inter", "fonts": CAP_FONTS,
+            "y": round((m.get("capY") or 0.40) * 100),  # высота подписи, % от верха кадра (её просьба 15.11: «могла бы сама двигать»)
             "status": json.loads((f.parent / "status.json").read_text(encoding="utf-8")) if (f.parent / "status.json").is_file() else None}
 
 
 class CapIn(BaseModel):
     size: float
     font: str
+    y: float | None = None
 
 
 @app.post("/api/videos/{video_id:path}/captions")
@@ -1300,8 +1332,12 @@ def captions_set(video_id: str, body: CapIn) -> dict[str, Any]:
         raise HTTPException(404, "у ролика нет параметров монтажа")
     m = json.loads(f.read_text(encoding="utf-8"))
     m["small_size"], m["cap_font"] = round(body.size), body.font
+    if body.y is not None:
+        if not 8 <= body.y <= 85:
+            raise HTTPException(400, "высота подписи 8–85 % от верха")
+        m["capY"] = round(body.y / 100, 3)
     f.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
-    E.emit("decision.recorded", video_id, {"topic": "субтитры", "quote": f"размер {round(body.size)}, шрифт {CAP_FONTS[body.font]}", "kind": "captions", "size": round(body.size), "font": body.font}, actor="user", source="Студия: субтитры")
+    E.emit("decision.recorded", video_id, {"topic": "субтитры", "quote": f"размер {round(body.size)}, шрифт {CAP_FONTS[body.font]}" + (f", высота {round(body.y)} %" if body.y is not None else ""), "kind": "captions", "size": round(body.size), "font": body.font}, actor="user", source="Студия: субтитры")
     (d / "status.json").write_text(json.dumps({"state": "run", "text": "пересборка с новыми субтитрами", "pct": 1}, ensure_ascii=False), encoding="utf-8")
     name = video_id.split("/", 1)[-1]
     subprocess.Popen(["python3", str(FACTORY / "tools" / "reel_make.py"), "build", name, "--version",

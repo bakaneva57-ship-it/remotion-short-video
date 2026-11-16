@@ -6,6 +6,7 @@ import { Help, Pencil } from "./ui/marks";
 import { PageGuard, useLoad } from "./ui/useLoad";
 import Home from "./pages/Home";
 import Videos from "./pages/Videos";
+import Ready from "./pages/Ready";
 import Studio from "./pages/Studio";
 import StylePage from "./pages/StylePage";
 import VideoReview from "./pages/VideoReview";
@@ -27,6 +28,7 @@ import Styles from "./pages/Styles";
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Мне", help: "nav.me" },
   { to: "/videos", label: "Короткие ролики", help: "nav.talk" },
+  { to: "/ready", label: "Готовые", help: "nav.talk" },
   { to: "/youtube", label: "YouTube", help: "yt.page" },
   { to: "/clips", label: "Нарезки", help: "nav.clips" },
   { to: "/studio", label: "Студия", help: "nav.styles" },
@@ -113,6 +115,7 @@ export default function App() {
           <Route path="/styles" element={<Styles />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/videos" element={<Videos />} />
+          <Route path="/ready" element={<Ready />} />
           <Route path="/studio" element={<Studio />} />
           <Route path="/studio/engine/:id" element={<EnginePage />} />
           <Route path="/studio/style/:id" element={<StylePage />} />

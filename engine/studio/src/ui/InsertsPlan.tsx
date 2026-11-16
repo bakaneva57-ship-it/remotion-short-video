@@ -82,6 +82,7 @@ export function CaptionBox({ videoId, onRebuilt }: { videoId: string; onRebuilt:
   const cap = useLoad(() => api.captions(videoId), [videoId]);
   const [size, setSize] = useState<number | null>(null);
   const [font, setFont] = useState<string | null>(null);
+  const [y, setY] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
   const d: CapSettings | null | undefined = cap.data;
   const running = d?.status?.state === "run";
@@ -93,16 +94,17 @@ export function CaptionBox({ videoId, onRebuilt }: { videoId: string; onRebuilt:
   const [was, setWas] = useState(false);
   useEffect(() => { if (was && !running) { onRebuilt(); setMsg("Готово: новая версия в плеере"); } setWas(running); }, [running]);  // eslint-disable-line react-hooks/exhaustive-deps
   if (!d?.exists) return null;
-  const s = size ?? d.size, f = font ?? d.font;
-  const save = () => api.setCaptions(videoId, s, f).then(() => { setMsg("Пересобираю черновик, 2–4 минуты"); cap.reload(); }, (e: Error) => setMsg(e.message));
+  const s = size ?? d.size, f = font ?? d.font, yy = y ?? d.y ?? 40;
+  const save = () => api.setCaptions(videoId, s, f, yy).then(() => { setMsg("Пересобираю черновик, 2–4 минуты"); cap.reload(); }, (e: Error) => setMsg(e.message));
   return (
     <div className="cap-box">
       <strong className="small">Субтитры</strong>
       <label className="small">размер <input type="range" min={24} max={90} value={s} onChange={(e) => setSize(Number(e.target.value))} /> {s}</label>
+      <label className="small" title="Где стоит подпись: 10 — у верха кадра, 80 — у низа">высота <input type="range" min={10} max={80} value={yy} onChange={(e) => setY(Number(e.target.value))} /> {yy < 30 ? "вверху" : yy < 55 ? "середина" : "внизу"} {yy}%</label>
       <select value={f} onChange={(e) => setFont(e.target.value)} aria-label="Шрифт субтитров">
         {Object.entries(d.fonts).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       <span className="small" style={{ fontFamily: f === "playfair" ? "Playfair Display, serif" : f === "montserrat" ? "Montserrat, sans-serif" : "Inter, sans-serif", fontSize: Math.round(s / 2.6) }}>пример</span>
-      <button type="button" className="small-btn" onClick={save} disabled={running || (s === d.size && f === d.font)}>Пересобрать</button>
+      <button type="button" className="small-btn" onClick={save} disabled={running || (s === d.size && f === d.font && yy === (d.y ?? 40))}>Пересобрать</button>
       {(running || msg) && <span className="small muted">{running ? d.status?.text : msg}</span>}
     </div>
   );
