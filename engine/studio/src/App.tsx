@@ -22,6 +22,7 @@ import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
 import Threads from "./pages/Threads";
 import Uniq from "./pages/Uniq";
+import Instagram from "./pages/Instagram";
 import Plan from "./pages/Plan";
 import Board from "./pages/Board";
 import { IdeaBubble } from "./ui/IdeaBubble";
@@ -37,6 +38,7 @@ const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/inbox", label: "Загрузить", help: "nav.upload" },
   { to: "/plan", label: "План", help: "nav.plan" },
   { to: "/threads", label: "Threads", help: "nav.plan" },
+  { to: "/instagram", label: "Instagram", help: "nav.plan" },
   { to: "/uniq", label: "Уникализация", help: "nav.plan" },
   { to: "/board", label: "Задачи и идеи", help: "nav.board" },
 ];
@@ -125,6 +127,7 @@ export default function App() {
           <Route path="/plan" element={<Plan />} />
           <Route path="/threads" element={<Threads />} />
           <Route path="/uniq" element={<Uniq />} />
+          <Route path="/instagram" element={<Instagram />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/ready" element={<Ready />} />
           <Route path="/studio" element={<Studio />} />

@@ -561,7 +561,7 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .hidden-videos .line { padding: 3px 0; }
 .vm-dot { width: 100%; height: 100%; border-radius: 50%; background: var(--vm); }
 /* цвета как у отметок нарезок (её слова 11.11: «в нарезках всё было супер»): зелёный — хорошо, серый — нормально, жёлтый — в переделку, красный — нет */
-.vm-best { --vm: #1f7a3d; } .vm-good { --vm: var(--ok); } .vm-ok { --vm: #9aa3ad; } .vm-redo { --vm: #e0b400; } .vm-drop { --vm: #c0392b; }
+.vm-best { --vm: #1f7a3d; } .vm-good { --vm: var(--ok); } .vm-ok { --vm: #9aa3ad; } .vm-redo { --vm: #e0b400; } .vm-meh { --vm: #8e6bb8; } .vm-drop { --vm: #c0392b; }
 .vm-dl { font-size: 13px; padding: 3px 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .status-bad { color: #c0392b; }

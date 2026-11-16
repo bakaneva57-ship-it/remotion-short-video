@@ -71,10 +71,10 @@ export default function Videos() {
           </table>}
           {!folded.includes(p.id) && p.videos.some((v) => !shown(v)) && (
             <details className="small hidden-videos">
-              <summary className="muted">Убранные и без файла: {p.videos.filter((v) => !shown(v)).length}</summary>
+              <summary>Не берём, стрёмно и убранные: {p.videos.filter((v) => !shown(v)).length} <span className="muted">(ничего не удалено, можно вернуть)</span></summary>
               {p.videos.filter((v) => !shown(v)).map((v) => (
                 <div key={v.id} className="line">
-                  <span>{v.title} <span className="muted">— {v.hidden ? (v.mark === "drop" ? "не берём" : "убран") : "файла нет"}</span></span>
+                  <span>{v.title} <span className="muted">— {v.hidden ? (v.mark === "drop" ? "не берём" : v.mark === "meh" ? "стрёмно" : "убран") : "файла нет"}</span></span>
                   {v.hidden ? <button className="small-btn" onClick={() => hide(v.id, false)}>Вернуть</button>
                     : <button className="small-btn" onClick={() => hide(v.id, true)}>Убрать</button>}
                 </div>

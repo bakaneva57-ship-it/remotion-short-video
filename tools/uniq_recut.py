@@ -35,14 +35,17 @@ def main() -> None:
         a, b = v["hook"]
         segs = [(a, b), (0, a), (b, dur)]
         png = src.with_name(f"{src.stem}-{k}-title.png"); plate(v["title"], 720, png)
-        fc, n = "", 0
-        for i, (s, e) in enumerate(segs):
-            if e - s < 0.05: continue
-            fc += f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{n}];[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e-s-0.03:.3f}:d=0.03[a{n}];"
-            n += 1
-        fc += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca];[cv][1:v]overlay=0:0:enable='lt(t,3.5)'[ov]"
+        # стык плавный (её правка 17.11: «заминка… не плавная склейка»): картинка и звук перетекают XF секунд
+        XF = 0.3
+        segs = [(s, e) for s, e in segs if e - s > XF * 2]
+        fc = "".join(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS[a{i}];" for i, (s, e) in enumerate(segs))
+        lv, la, t = "v0", "a0", segs[0][1] - segs[0][0]
+        for i in range(1, len(segs)):
+            fc += f"[{lv}][v{i}]xfade=transition=fade:duration={XF}:offset={t - XF:.3f}[xv{i}];[{la}][a{i}]acrossfade=d={XF}[xa{i}];"
+            lv, la, t = f"xv{i}", f"xa{i}", t + (segs[i][1] - segs[i][0]) - XF
+        fc += f"[{lv}][1:v]overlay=0:0:enable='lt(t,3.5)'[ov]"
         out = src.with_name(f"{src.stem}-{k}.mp4")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", png, "-filter_complex", fc, "-map", "[ov]", "-map", "[ca]",
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", png, "-filter_complex", fc, "-map", "[ov]", "-map", f"[{la}]",
                         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
         print(out)
 

@@ -26,7 +26,7 @@ export default function Uniq() {
               <figure key={x.id} className="pm-card" style={{ margin: 0 }}>
                 <b>{x.platform}</b>
                 {x.url ? <video src={x.url} controls preload="metadata" playsInline style={{ width: "100%", borderRadius: 10, marginTop: 8, background: "#000" }} />
-                  : <p className="muted">рендерится…</p>}
+                  : <p className="muted">файла пока нет: Claude ещё не собрал эту версию</p>}
                 <figcaption style={{ fontSize: 13, marginTop: 6 }}>{x.changed.join(" · ")}</figcaption>
               </figure>
             ))}

@@ -122,7 +122,7 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     style = next(({"id": r["id"], "name": r["name"]} for r in _rows("SELECT id, name FROM styles WHERE id = ?", st)), None) if st else None
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
     # убран из списков: она нажала «Убрать», либо поставила «не берём» и не вернула (решение 11.11: «удаляем» должно срабатывать)
-    v = {**v, "hidden": hid if hid is not None else mark == "drop"}
+    v = {**v, "hidden": hid if hid is not None else mark in ("drop", "meh")}  # 17.11: «стрёмно» тоже уходит вниз, но в свой список
     return {**v, "title": editorial.get("title") or v["title"], "format": editorial.get("format"), "reference": editorial.get("reference"),
             "review_status": editorial.get("review_status"), "review_note": editorial.get("review_note"),
             "about": about, "status": status, "cover": cover, "judges": _judges(v["id"]), "questions": _questions(v["id"]),
@@ -1780,7 +1780,7 @@ def choose_font(video_id: str, body: FontIn) -> dict[str, Any]:
     return {"event": ev["id"], "message": msg}
 
 
-VIDEO_MARKS = {"best": "лучший", "good": "хороший", "ok": "нормальный", "redo": "перемонтировать", "drop": "не берём"}
+VIDEO_MARKS = {"best": "лучший", "good": "хороший", "ok": "нормальный", "redo": "перемонтировать", "meh": "стрёмно", "drop": "не берём"}
 
 
 class VideoMarkIn(BaseModel):
@@ -1909,7 +1909,7 @@ def uniq_get() -> dict[str, Any]:
             path = Path(v["file"])
             url = f"/files/renders/{path.relative_to(RENDERS)}" if path.is_file() and path.is_relative_to(RENDERS) else None
             vs.append({**v, "id": pid, "url": url})
-        out.append({"name": name, "made": rec.get("made"), "variants": vs})
+        out.append({"name": rec.get("title") or name, "made": rec.get("made"), "variants": vs})
     return {"videos": out}
 
 

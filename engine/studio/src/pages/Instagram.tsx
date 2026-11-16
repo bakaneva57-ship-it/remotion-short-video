@@ -1,0 +1,50 @@
+// «Instagram» (её решение 17.11: «охваты Instagram не должны быть в готовых, должна быть отдельная папка»): цифры рилсов из официального API.
+import { useState } from "react";
+import { api, type InstaReel } from "../api";
+import { useLoad } from "../ui/useLoad";
+
+export default function Instagram() {
+  return (
+    <div className="page">
+      <h1>Instagram</h1>
+      <InstaStats />
+    </div>
+  );
+}
+
+// Охваты Instagram (16.11): цифры своих рилсов из официального API; «пролистали» — доля ушедших за первые 3 с.
+function InstaStats() {
+  const [n, setN] = useState(0);
+  const { data } = useLoad(api.insta, [n]);
+  const [busy, setBusy] = useState("");
+  if (!data) return null;
+  const pull = () => { setBusy("Забираю…"); api.instaPull().then(() => { setBusy(""); setN(n + 1); }, (e) => setBusy(String(e))); };
+  const f = (x?: number) => (x == null ? "—" : x.toLocaleString("ru"));
+  const sec = (ms?: number) => (ms == null ? "—" : `${(ms / 1000).toFixed(1)} с`);
+  const pulled = data.reels[0]?.pulled ? new Date(data.reels[0].pulled).toLocaleString("ru", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  return (
+    <section className="ig-stats">
+      <div className="rd-head">
+        <strong>Охваты Instagram</strong>
+        <span className="small muted">{pulled ? `обновлено ${pulled}` : "ещё не забирали"}</span>
+        <button type="button" className="small-btn" onClick={pull} disabled={!!busy}>{busy || "Обновить"}</button>
+      </div>
+      {data.reels.length > 0 && (
+        <table className="ig-table small">
+          <thead><tr><th>Дата</th><th>Ролик</th><th>Просмотры</th><th>Охват</th><th>Сохранили</th><th>Репосты</th><th>Лайки</th><th>Ср. время</th><th>Пролистали за 3 с</th></tr></thead>
+          <tbody>
+            {data.reels.map((r: InstaReel) => (
+              <tr key={r.id}>
+                <td>{r.posted?.slice(0, 10)}</td>
+                <td><a href={r.permalink} target="_blank" rel="noreferrer">{r.caption || "рилс"}</a></td>
+                <td>{f(r.views)}</td><td>{f(r.reach)}</td><td>{f(r.saved)}</td><td>{f(r.shares)}</td><td>{f(r.likes)}</td>
+                <td>{sec(r.ig_reels_avg_watch_time)}</td>
+                <td className={r.reels_skip_rate != null && r.reels_skip_rate > 50 ? "ig-bad" : ""}>{r.reels_skip_rate == null ? "—" : `${Math.round(r.reels_skip_rate)} %`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}

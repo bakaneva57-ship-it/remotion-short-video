@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api, type VideoMarkId } from "../api";
 
 export const VIDEO_MARKS: [VideoMarkId, string][] = [
-  ["best", "Лучший"], ["good", "Хороший"], ["ok", "Нормальный"], ["redo", "Перемонтировать"], ["drop", "Не берём"],
+  ["best", "Лучший"], ["good", "Хороший"], ["ok", "Нормальный"], ["redo", "Перемонтировать"], ["meh", "Стрёмно"], ["drop", "Не берём"],
 ];
 
 export function VideoMark({ id, mark, file, title, compact = false }: {
