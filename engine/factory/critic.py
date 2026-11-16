@@ -581,6 +581,32 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("sticker_frame", rule, 8, out, detail, len(st))
         if out:
             style_broken.append({"rule": "её правка 15.11:sticker_frame", "text": rule, "check": "sticker_frame", "detail": detail, "seconds": [round(t, 2) for t in out[:12]]})
+    # 16.11 (t-judge-exam): наклейка не садится на лицо — её правка «заголовок и текст налазит на лицо» и ловушка 16.11 (y 0,145 → лоб).
+    # Рамка наклейки — из плана: ширина w, высота по пропорции картинки, не выше 300 px (STICKER_MAX_H в EtotClip.tsx).
+    if plan and plan.get("stickers"):
+        pub = Path(__file__).resolve().parents[2] / "engine/remotion/public"
+        def _sbox(k: dict[str, Any]) -> list[float]:
+            wpx, hpx = k["w"] * 1080, 300.0
+            src = pub / str(k.get("src") or "")
+            if src.is_file() and not k.get("video"):
+                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(src)],
+                                    capture_output=True, text=True).stdout.strip().split(",")
+                if len(wh) == 2 and wh[0].isdigit() and int(wh[0]):
+                    hpx = min(300.0, wpx * int(wh[1]) / int(wh[0]))
+            wpx = min(wpx, hpx * (int(wh[0]) / int(wh[1])) if src.is_file() and not k.get("video") and len(wh) == 2 and wh[1].isdigit() and int(wh[1]) else wpx)
+            return [k["x"], k["y"], wpx / 1080, hpx / 1920]
+        st_f = [k for k in plan["stickers"] if not k.get("full")]
+        def _hits(k: dict[str, Any]) -> bool:
+            b = _sbox(k)
+            # лицо на самой фотографии-наклейке (сток с людьми) лежит внутри её рамки и меньше её — это не героиня
+            return any(0.15 < _overlap(f, b) and not (_overlap(f, b) > 0.85 and f[2] * f[3] < 0.6 * b[2] * b[3])
+                       for f in _faces_at(faces, k["from"], k["to"]))
+        on_f = [k["from"] for k in st_f if _hits(k)]
+        rule = "Наклейка не закрывает лицо"
+        detail = f"наклеек на лице: {len(on_f)} из {len(st_f)}"
+        add("sticker_on_face", rule, 10, on_f, detail, max(1, len(st_f)))
+        if on_f:
+            style_broken.append({"rule": "её правка 15.11:sticker_on_face", "text": rule, "check": "sticker_on_face", "detail": detail, "seconds": [round(t, 2) for t in on_f[:12]]})
     if plan and base.is_file() and plan.get("capMode") in ("word", "phrase-small"):
         low_c = caption_contrast(base, plan)
         rule = "Белая подпись читается: контраст с фоном ≥ 3:1 (затемнить низ или перенести подпись)"
