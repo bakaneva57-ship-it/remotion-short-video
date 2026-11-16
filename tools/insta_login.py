@@ -1,6 +1,7 @@
 """Вход в Instagram API (Unified login, graph.facebook.com): права на чтение + статистику → долгий ключ EAA в .env.
 
-Запуск в своём терминале: python3 tools/insta_login.py [App ID]   (по умолчанию INSTAGRAM_APP_ID из .env)
+Запуск в своём терминале: python3 tools/insta_login.py [App ID] [config_id]   (по умолчанию из .env: INSTAGRAM_APP_ID, INSTAGRAM_CONFIG_ID)
+Вход для бизнеса выдаёт права по «Конфигурации» (config_id), а не по scope: в конфигурации должна быть instagram_manage_insights.
 Перед первым запуском в кабинете Meta: «Настройки входа через Facebook» → Valid OAuth Redirect URIs → https://example.com/
 Печатает ссылку → «Продолжить/Разрешить» → вставить адрес https://example.com/?code=… → секрет приложения (скрыто).
 Показывает права и срок ключа (debug_token). Ключ на экран не печатается; пишется в .env (INSTAGRAM_TOKEN, права 600).
@@ -52,8 +53,10 @@ def get(path, **params):
 
 def main():
     app_id = (sys.argv[1] if len(sys.argv) > 1 else env_get("INSTAGRAM_APP_ID")) or input("App ID: ").strip()
-    link = "https://www.facebook.com/v21.0/dialog/oauth?" + urllib.parse.urlencode(
-        {"client_id": app_id, "redirect_uri": REDIRECT, "response_type": "code", "scope": SCOPES})
+    config = (sys.argv[2] if len(sys.argv) > 2 else env_get("INSTAGRAM_CONFIG_ID")) or ""
+    q = {"client_id": app_id, "redirect_uri": REDIRECT, "response_type": "code"}
+    q.update({"config_id": config} if config else {"scope": SCOPES})
+    link = "https://www.facebook.com/v21.0/dialog/oauth?" + urllib.parse.urlencode(q)
     print("\n1) Откройте ссылку, выберите аккаунт Instagram и страницу, нажмите «Продолжить»:\n\n" + link + "\n")
     subprocess.run(["open", link])
     back = input("2) Вставьте адрес, на который попали (https://example.com/?code=…): ").strip()
@@ -78,7 +81,7 @@ def main():
             ig_id = acc["id"]
             print(f"Instagram: @{acc.get('username')} (страница «{page.get('name')}»)")
             break
-    values = {"INSTAGRAM_TOKEN": long_tok, "INSTAGRAM_APP_ID": app_id}
+    values = {"INSTAGRAM_TOKEN": long_tok, "INSTAGRAM_APP_ID": app_id, **({"INSTAGRAM_CONFIG_ID": config} if config else {})}
     if ig_id:
         values["INSTAGRAM_USER_ID"] = ig_id
     env_set(values)
