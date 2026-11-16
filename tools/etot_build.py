@@ -494,11 +494,13 @@ def main() -> None:
         small = list(plan.get("stickers") or [])  # 16.11 «Клуб»: и вставка во весь кадр не идёт под заголовок (текст на тексте)
         if plan.get("title") and small:
             plan["title"]["to"] = t_end = round(max(2.8, min(plan["title"]["to"], min(k["from"] for k in small))), 2)
+            moved = set()
             for k in small:
                 if k["from"] < t_end:
                     k["from"] = t_end
-            # после сдвига вставка короче 1,5 с — мелькание, убрать (16.11 «Клуб»: 0,03 и 0,4 с)
-            plan["stickers"] = [k for k in plan["stickers"] if k["to"] - k["from"] >= 1.5]
+                    moved.add(id(k))
+            # сдвинутая из-под заголовка вставка короче 1,5 с — мелькание, убрать (16.11 «Клуб»: 0,03 и 0,4 с); остальные не трогать
+            plan["stickers"] = [k for k in plan["stickers"] if id(k) not in moved or k["to"] - k["from"] >= 1.5]
         (d / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "montage.json").write_text(json.dumps({k: par[k] for k in DEFAULTS if k != "inserts"} | {"inserts": par["inserts"]}, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "inserts.json").write_text(json.dumps(ins, ensure_ascii=False), encoding="utf-8")
