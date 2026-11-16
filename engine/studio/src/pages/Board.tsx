@@ -15,7 +15,27 @@ const kind = (t: PlanTask) =>
   t.status === "done" ? "done" : t.status === "wait" ? "you" : t.status === "work" ? "work" : t.kind === "hypothesis" || t.kind === "idea" ? "hyp" : "task";
 const KIND_NAME: Record<string, string> = { work: "делаю", you: "ждёт тебя", task: "в очереди", hyp: "идея", done: "сделано" };
 
-function Card({ t, cols, onMove, onDrop }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void }) {
+// 16.11 её просьба: «под "ждёт тебя" возможность ответить на вопрос или убрать его — чтобы не копить лишние задачи»
+function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => void; onDrop: () => void }) {
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const q = t.ask ?? (t.note ? t.note.split(" · ").pop() : "");
+  const send = () => { setBusy(true); api.planAnswer(t.id, text).then(() => { setText(""); onDone(); }).finally(() => setBusy(false)); };
+  return (
+    <div className="bd-reply">
+      {q && <span className="bd-ask">{q}</span>}
+      <textarea rows={2} value={text} placeholder="Ваш ответ — карточка вернётся Claude" onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim()) send(); }} />
+      <div className="bd-reply-btns">
+        <button disabled={busy || !text.trim()} onClick={send}>Ответить</button>
+        <button className="bd-drop" disabled={busy} onClick={onDrop} title="Задача лишняя — убрать с доски (можно вернуть внизу)">Убрать</button>
+      </div>
+    </div>
+  );
+}
+
+function Card({ t, cols, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void;
+  onAnswered: () => void; onRemove: (t: PlanTask) => void }) {
   const k = kind(t);
   return (
     <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
@@ -30,6 +50,7 @@ function Card({ t, cols, onMove, onDrop }: { t: PlanTask; cols: PlanColumn[]; on
       </div>
       <b>{t.title}</b>
       {t.done_when && <span className="bd-when">готово, когда: {t.done_when}</span>}
+      {k === "you" && <YouReply t={t} onDone={onAnswered} onDrop={() => onRemove(t)} />}
       {t.quote && t.quote !== t.title && <details><summary>твои слова · {t.said}</summary><q>{t.quote}</q></details>}
     </article>
   );
@@ -52,6 +73,7 @@ export default function Board() {
   const fail = (e: Error) => { setMsg(e.message); setTimeout(() => setMsg(""), 4000); };
   // удалить карточку (её просьба 11.11: «если вдруг случайно добавила»): не стирается, уходит в «Удалённые» с «Вернуть»
   const drop1 = (t: PlanTask) => { if (confirm(`Удалить «${t.title}»?`)) api.planStatus(t.id, "dropped").then(reload, fail); };
+  const remove1 = (t: PlanTask) => api.planStatus(t.id, "dropped").then(reload, fail);  // «Убрать» у «ждёт тебя» — без подтверждения, вернуть можно внизу
   const back = (t: PlanTask) => api.planStatus(t.id, "queue").then(reload, fail);
   const move = (id: string, board: string) => api.planBoard(id, board).then(reload, fail);
   const saveCols = (next: PlanColumn[]) => api.planColumns(next).then(reload, fail);
@@ -107,13 +129,13 @@ export default function Board() {
                 {c.sub && <p>{c.sub}</p>}
               </header>
               {/* ревизия 16.11, Г4: сверху «делаю» и «жду тебя», очередь и сделанное свёрнуты */}
-              {items.filter((t) => t.status === "work" || t.status === "wait").map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
+              {items.filter((t) => t.status === "work" || t.status === "wait").map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />)}
               {(["queue", "later", "done"] as const).map((s) => {
                 const part = items.filter((t) => (s === "queue" ? t.status === "queue" || t.status === "todo" : t.status === s));
                 return part.length ? (
                   <details key={s} className="bd-more">
                     <summary>{s === "queue" ? "В очереди" : s === "later" ? "Отложено" : "Сделано"} · {part.length}</summary>
-                    {part.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} />)}
+                    {part.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />)}
                   </details>
                 ) : null;
               })}

@@ -1,6 +1,6 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean };
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean; note?: string; ask?: string; answers?: { time: string; text: string }[] };
 export type PlanColumn = { id: string; name: string; sub?: string; color: string };
 export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done?: string[]; tomorrow?: string }[]; columns?: PlanColumn[];
   stages?: { k: string; t: string; done_when: string; s: "done" | "now" | "next" }[];
@@ -151,6 +151,7 @@ export const api = {
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
+  planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),
   planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
   planColumns: (columns: PlanColumn[]) => post<{ ok: boolean }>("/api/plan/columns", { columns }),

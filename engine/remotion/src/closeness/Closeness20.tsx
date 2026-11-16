@@ -30,29 +30,24 @@ const SecondPortrait:React.FC=()=>{
 
 const Hands:React.FC=()=>{
   const {fps}=useVideoConfig();
-  return <AbsoluteFill><OffthreadVideo src={staticFile('closeness20/medium-152798.mp4')} startFrom={Math.round(5*fps)} muted style={{width:'100%',height:'100%',objectFit:'cover',filter:'saturate(0.55) contrast(1.05) brightness(0.85)'}}/></AbsoluteFill>;
+  return <AbsoluteFill style={{overflow:'hidden'}}><OffthreadVideo src={staticFile('closeness20/medium-152798.mp4')} startFrom={Math.round(5*fps)} muted style={{width:'100%',height:'100%',objectFit:'cover',filter:'saturate(0.55) contrast(1.05) brightness(0.85)'}}/></AbsoluteFill>;
 };
 
 export const Closeness20:React.FC=()=>{
   const {fps}=useVideoConfig();
   return <AbsoluteFill style={{background:'#090a07'}}>
     <Sequence name="Два героя" from={0} durationInFrames={Math.round(4.5*fps)}><Pair intro/></Sequence>
-    <Sequence name="Работа · общий" from={135} durationInFrames={23}><Career trim={0} scale={1}/></Sequence>
-    <Sequence name="Работа · ближе" from={158} durationInFrames={18}><Career trim={1} scale={1.14}/></Sequence>
-    <Sequence name="Работа · общий" from={176} durationInFrames={19}><Career trim={2} scale={1.04}/></Sequence>
-    <Sequence name="Работа · лицо" from={195} durationInFrames={19}><Career trim={3} scale={1.22}/></Sequence>
-    <Sequence name="Работа · средний" from={214} durationInFrames={11}><Career trim={4} scale={1.08}/></Sequence>
-    <Sequence name="Работа · ближе" from={225} durationInFrames={19}><Career trim={4.6} scale={1.14}/></Sequence>
-    <Sequence name="Работа · общий" from={244} durationInFrames={19}><Career trim={5.5} scale={1.05}/></Sequence>
-    <Sequence name="Работа · руки" from={263} durationInFrames={22}><Career trim={6.5} scale={1.25} focus="70% 75%"/></Sequence>
-    <Sequence name="Работа · средний" from={285} durationInFrames={15}><Career trim={7.5} scale={1.13}/></Sequence>
-    <Sequence name="Работа · общий" from={300} durationInFrames={26}><Career trim={8.2} scale={1}/></Sequence>
-    <Sequence name="Работа · ближе" from={326} durationInFrames={19}><Career trim={9.3} scale={1.17}/></Sequence>
-    <Sequence name="Работа · выход" from={345} durationInFrames={15}><Career trim={10.2} scale={1.03}/></Sequence>
+    <Sequence name="Первый герой · живое видео" from={Math.round(4.5*fps)} durationInFrames={Math.round(7.5*fps)}><Career trim={0.5} scale={1}/></Sequence>
     <Sequence name="Второй герой · фото" from={12*fps} durationInFrames={64}><SecondPortrait/></Sequence>
     <Sequence name="Деталь · близость" from={424} durationInFrames={116}><Hands/></Sequence>
     <Sequence name="Возврат к выбору" from={18*fps} durationInFrames={2*fps}><Pair/></Sequence>
     <AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse at 50% 43%, transparent 27%, rgba(4,5,2,0.14) 56%, rgba(3,4,2,0.6) 85%, rgba(2,3,1,0.86) 110%)',boxShadow:'inset 0 0 48px 12px #0005'}}/>
+    <Sequence name="Световая перебивка" from={350} durationInFrames={18}><LightTransition/></Sequence>
     <Audio src={staticFile('closeness20/scratch-voice.wav')}/>
   </AbsoluteFill>;
+};
+
+const LightTransition:React.FC=()=>{
+  const f=useCurrentFrame();
+  return <AbsoluteFill style={{pointerEvents:'none',mixBlendMode:'screen',opacity:interpolate(f,[0,6,17],[0,0.72,0],clamp),transform:`translateY(${interpolate(f,[0,17],[-200,220],clamp)}px)`,background:'linear-gradient(170deg, transparent 20%, #6661df44 31%, #c3dafa99 38%, #ffffffe8 43%, #60b6ff99 48%, #9c3aa855 53%, transparent 63%)',filter:'blur(12px)'}}/>;
 };

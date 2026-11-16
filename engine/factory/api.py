@@ -1856,6 +1856,29 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     return {"ok": True}
 
 
+class PlanAnswerIn(BaseModel):
+    text: str
+
+
+@app.post("/api/plan/task/{task_id}/answer")
+def plan_answer(task_id: str, body: PlanAnswerIn) -> dict[str, Any]:
+    """Её ответ на карточку «ждёт тебя» (16.11: «возможность мне ответить на вопрос или убрать его»): ответ в карточку и в Ленту правок,
+    карточка возвращается Claude в очередь."""
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустой ответ")
+    data = json.loads(PLAN_FILE.read_text())
+    task = next((t for t in data["tasks"] if t["id"] == task_id), None)
+    if not task:
+        raise HTTPException(404, f"нет задачи {task_id}")
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    task.setdefault("answers", []).append({"time": now, "text": text})
+    task["status"] = "queue"
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    E.emit("feedback.said", f"task:{task_id}", {"quote": text, "kind": "note", "task": task["title"]}, actor="user", source="Студия: ответ на карточку")
+    return {"ok": True}
+
+
 class PlanBoardIn(BaseModel):
     board: str
 

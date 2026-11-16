@@ -45,3 +45,10 @@
 /* ревизия 16.11, Г4: свёрнутые части колонки */
 .bd-more > summary { cursor: pointer; font-size: 13px; padding: 6px 2px; opacity: .75; }
 .bd-more[open] > summary { margin-bottom: 6px; }
+
+/* ответ на «ждёт тебя» (16.11) */
+.bd-reply { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.15); }
+.bd-ask { font-size: 13px; }
+.bd-reply textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px; border-radius: 6px; border: 1px solid rgba(0,0,0,.2); resize: vertical; box-sizing: border-box; }
+.bd-reply-btns { display: flex; gap: 6px; }
+.bd-reply-btns .bd-drop { margin-left: auto; opacity: .8; }
