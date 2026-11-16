@@ -35,7 +35,7 @@ type Word = { w: string; from: number; to: number };
 type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -161,7 +161,18 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
               ...(plan.wordSmear ? { filter: `blur(${interpolate(t - word.from, [0, 2 / FPS], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`, transform: `translateX(${interpolate(t - word.from, [0, 2 / FPS], [-18, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` } : {}) }
           : { position: "absolute", left: 60, right: 60, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
       )}
-      {plan.capMode === "ultra" && plan.ultra && <UltraCaptions plan={plan.ultra} />}
+      {plan.capMode === "ultra" && plan.ultra && (() => {
+        // 16.11 её правка «Дананг»: на исходнике фразы выше (ultraTopSource), на вставках во весь кадр — как было (0,68);
+        // с capBack под строкой фраз — затемнение, сверху или снизу, где сейчас строка
+        const onFull = (plan.stickers ?? []).some((k) => k.full && t >= k.from && t < k.to);
+        const topAccent = plan.ultra.accents.some((x) => (x.top ?? 1) < 0.3 && t >= x.from && t < x.to);  // заголовок-акцент сверху — фразы внизу
+        const top = !onFull && !topAccent && plan.ultraTopSource !== undefined ? plan.ultraTopSource : 0.68;
+        const a = plan.capBack === "dark" ? 0.55 : 0.4;
+        const shade = !plan.capBack ? null : top < 0.5
+          ? `linear-gradient(to bottom, rgba(0,0,0,${a}) 0%, rgba(0,0,0,${a}) ${top * 100 + 6}%, transparent ${top * 100 + 16}%)`
+          : `linear-gradient(to bottom, transparent ${top * 100 - 14}%, rgba(0,0,0,${a}) ${top * 100 + 4}%, rgba(0,0,0,${a}) 100%)`;
+        return <>{shade && <AbsoluteFill style={{ pointerEvents: "none", background: shade }} />}<UltraCaptions plan={plan.ultra} top={top} /></>;
+      })()}
       {plan.capMode !== "ultra" && plan.ultra?.accents.length ? <UltraCaptions plan={plan.ultra} accentsOnly /> : null}
       {plan.capMode === "phrase-small" && cap && !(plan.outro && t >= plan.outro.from) && !(plan.title && t < plan.title.to) && (
         <div style={{ position: "absolute", left: 40, right: 40, top: `${plan.capY * 100}%`, textAlign: "center", whiteSpace: "nowrap", fontFamily: capF, fontWeight: 500, fontSize: plan.smallSize ?? 40, lineHeight: 1.2, color: "#FFFFFF", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
