@@ -119,7 +119,7 @@ export default function Plan() {
                 const t = d.tasks.find((z) => z.id === x);
                 return t ? <li key={x} className={`st-${t.status}`}><Link to={`/board#${t.id}`}>{t.status === "done" ? <s>{t.title}</s> : t.title}</Link> <small className="muted">{STATUS_WORD[t.status] ?? ""}</small></li> : <li key={x}>{x}</li>;
               })}</ul> : <p className="muted">не записан</p>}</div>
-              <div><h3>Итог вечером</h3>{day.done?.length ? <ul>{day.done.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
+              <div><h3>{day.date === new Date().toLocaleDateString("sv-SE") ? "Сделано сегодня (итог дня — ночью, в 00:05)" : "Итог дня"}</h3>{day.done?.length ? <ul>{day.done.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted">ещё нет</p>}</div>
             </div>
           ) : <p className="muted">В этот день записей нет.</p>}
           {day?.tomorrow && <p><b>Завтра главное:</b> {day.tomorrow}</p>}
