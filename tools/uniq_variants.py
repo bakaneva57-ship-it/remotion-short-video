@@ -14,9 +14,11 @@ from datetime import datetime
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
+from paths import RENDERS  # noqa: E402  пути только из paths.py
 CI = HOME / "projects/dadaria-reels/media/clip-inserts"
 REM = HOME / "engine/remotion"
-OUT = Path.home() / "Movies/Ролики/ЧЕРНОВИКИ/уникализация"
+OUT = RENDERS / "ЧЕРНОВИКИ/уникализация"
 DATA = HOME / "knowledge/uniq.json"
 
 # профиль площадки: подписи выше нижнего интерфейса (у TikTok он выше всех), свой шрифт и ритм наездов
@@ -65,7 +67,7 @@ def main() -> int:
         out = OUT / f"{a.name}-{pid}.mp4"
         rec["variants"][pid] = {"platform": pr["name"], "changed": changed or ["оригинал"], "file": str(out), "title": plan.get("title", {}).get("text")}
         print(pid, "·", "; ".join(changed) or "оригинал")
-        final = Path.home() / f"Movies/Ролики/ЧИСТОВЫЕ/{a.name}.mp4"
+        final = RENDERS / f"ЧИСТОВЫЕ/{a.name}.mp4"
         if a.render and pr.get("keep") and final.is_file():
             rec["variants"][pid]["file"] = str(final)  # оригинал = готовый чистовик, не рендерим заново
             print("  → оригинал:", final.name)
