@@ -183,7 +183,8 @@ export const api = {
   flow: () => req<{ total: number; accepted: number; median_h: number | null; in_norm: number; drafts_avg: number | null }>("/api/flow"),
   insta: () => req<{ reels: InstaReel[] }>("/api/insta"),
   instaPull: () => post<{ reels: number }>("/api/insta/pull", {}),
-  shipped: () => req<{ platforms: Record<string, string>; videos: { id: string; title: string; mark: string; cover: string | null; final: string; changed: string | null; captions: Record<string, string>; music?: string; color?: string }[] }>("/api/shipped"),
+  shipped: () => req<{ platforms: Record<string, string>; videos: { id: string; title: string; mark: string; cover: string | null; final: string; changed: string | null; captions: Record<string, string>; music?: string; color?: string; plan_date?: string; posted?: string }[] }>("/api/shipped"),
+  shippedPublish: (id: string, date: string, posted: string) => post<{ ok: boolean }>(`/api/shipped/${encodeURIComponent(id)}/publish`, { date, posted }),
   shippedColor: (id: string, color: string) => post<{ ok: boolean }>(`/api/shipped/${encodeURIComponent(id)}/color`, { color }),
   addJob: (step: string, args: string[]) => post<Queued>("/api/jobs", { step, args }),
   addStyleRefs: (style: string, urls: string[], approve_spend = false) =>

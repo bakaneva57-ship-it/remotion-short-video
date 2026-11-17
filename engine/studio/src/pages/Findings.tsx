@@ -19,10 +19,10 @@ export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) =>
               <span>{f.kind}</span><span>{f.date.split("-").reverse().slice(0, 2).join(".")}</span>
             </div>
             <h3 style={{ margin: "6px 0 8px", fontSize: 16 }}>{f.title}</h3>
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.45 }}>{f.points.map((p) => <li key={p}>{p.startsWith("Ссылка: ") ? <a href={p.slice(8)} target="_blank" rel="noreferrer">открыть ролик ↗</a> : p}</li>)}</ul>
-            {f.take && f.take.length > 0 && <>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.45 }}>{([] as string[]).concat(f.points ?? []).map((p) => <li key={p}>{p.startsWith("Ссылка: ") ? <a href={p.slice(8)} target="_blank" rel="noreferrer">открыть ролик ↗</a> : p}</li>)}</ul>
+            {f.take && ([] as string[]).concat(f.take).length > 0 && <>
               <b style={{ display: "block", marginTop: 10, fontSize: 13 }}>Берём себе</b>
-              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>{f.take.map((p) => <li key={p}>{p}</li>)}</ul></>}
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>{([] as string[]).concat(f.take).map((p) => <li key={p}>{p}</li>)}</ul></>}
             {f.odds && <p style={{ fontSize: 12, opacity: 0.75, margin: "8px 0 0" }}>{f.odds}</p>}
             {f.ask && <p style={{ fontSize: 13, margin: "10px 0 0", padding: "8px 10px", borderRadius: 8, background: "rgba(255,200,80,.12)" }}>❓ {f.ask}
               {onAnswer && <button onClick={() => onAnswer(f.title)} style={{ display: "block", marginTop: 6 }}>Ответить</button>}</p>}

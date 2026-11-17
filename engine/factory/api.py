@@ -1320,8 +1320,11 @@ def shipped() -> dict[str, Any]:
         pk = video_package(v["id"])
         caps = pk.get("captions") or ({"instagram": pk["caption"]} if pk.get("caption") else {})
         col = [e["data"].get("color") for e in E.find("decision.recorded", v["id"]) if e["data"].get("kind") == "card_color"]
+        pub = [e["data"] for e in E.find("decision.recorded", v["id"]) if e["data"].get("kind") == "publish"]
+        last = pub[-1] if pub else {}
         out.append({"id": v["id"], "title": v["title"], "mark": v["mark"], "cover": v.get("cover"), "final": v["final"],
-                    "changed": v.get("changed"), "captions": caps, "music": pk.get("music"), "color": col[-1] if col else ""})
+                    "changed": v.get("changed"), "captions": caps, "music": pk.get("music"), "color": col[-1] if col else "",
+                    "plan_date": last.get("date") or "", "posted": last.get("posted") or ""})
     return {"platforms": PLATFORMS, "videos": out}
 
 
@@ -1339,6 +1342,19 @@ def shipped_color(video_id: str, body: ColorIn) -> dict[str, Any]:
         raise HTTPException(400, "цвет из списка")
     E.emit("decision.recorded", video_id, {"topic": "цвет карточки", "quote": f"цвет: {CARD_COLORS[body.color]}", "kind": "card_color",
                                            "color": body.color}, actor="user", source="Студия: Готовые")
+    return {"ok": True}
+
+
+class PublishIn(BaseModel):
+    date: str = ""     # ГГГГ-ММ-ДД — когда выкладывать
+    posted: str = ""   # ГГГГ-ММ-ДД — когда выложила; "" — ещё нет
+
+
+@app.post("/api/shipped/{video_id:path}/publish")
+def shipped_publish(video_id: str, body: PublishIn) -> dict[str, Any]:
+    """Календарь публикаций (t-publish-calendar, 17.11): дата выкладки и отметка «выложила» — событие в Базе."""
+    E.emit("decision.recorded", video_id, {"topic": "календарь публикаций", "kind": "publish", "date": body.date, "posted": body.posted,
+                                           "quote": f"дата {body.date or '—'}, выложила {body.posted or 'нет'}"}, actor="user", source="Студия: Готовые")
     return {"ok": True}
 
 
