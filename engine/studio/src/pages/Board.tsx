@@ -5,6 +5,8 @@
 import { useEffect, useState } from "react";
 import { api, type PlanColumn, type PlanData, type PlanTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
+import { Collapse, Limited } from "../ui/Collapse";
+import { ColorPick, useColors } from "../ui/ColorPick";
 import "./plan.css";
 import "./board.css";
 
@@ -27,21 +29,22 @@ export function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => voi
       <textarea rows={2} value={text} placeholder="Ваш ответ — карточка вернётся Claude" onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim()) send(); }} />
       <div className="bd-reply-btns">
-        <button disabled={busy || !text.trim()} onClick={send}>Ответить</button>
+        <button disabled={busy || !text.trim()} onClick={send}>Отправить</button>
         <button className="bd-drop" disabled={busy} onClick={onDrop} title="Задача лишняя — убрать с доски (можно вернуть внизу)">Убрать</button>
       </div>
     </div>
   );
 }
 
-function Card({ t, cols, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void;
+function Card({ t, cols, color, onColor, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; color?: string; onColor: (c: string) => void; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void;
   onAnswered: () => void; onRemove: (t: PlanTask) => void }) {
   const k = kind(t);
   return (
-    <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
+    <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable style={color ? { background: color } : undefined} onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
       <div className="bd-top">
         <span className="bd-kind">{KIND_NAME[k]}</span>
         {t.stage && <span className="bd-stage" title="этап пути">этап {t.stage}</span>}
+        <ColorPick value={color} onPick={onColor} />
         <select className="bd-move" value="" aria-label="Перенести в колонку" onChange={(e) => e.target.value && onMove(t.id, e.target.value)}>
           <option value="">→</option>
           {cols.filter((c) => c.id !== (t.board ?? "later")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -49,7 +52,7 @@ function Card({ t, cols, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; 
         <button className="bd-del" onClick={() => onDrop(t)} aria-label={`Удалить «${t.title}»`} title="Удалить (можно вернуть внизу)">✕</button>
       </div>
       <b>{t.title}</b>
-      {t.done_when && <span className="bd-when">готово, когда: {t.done_when}</span>}
+      {t.done_when && <Collapse lines={2} className="bd-when">готово, когда: {t.done_when}</Collapse>}
       {k === "you" && <YouReply t={t} onDone={onAnswered} onDrop={() => onRemove(t)} />}
       {t.quote && t.quote !== t.title && <details><summary>твои слова · {t.said}</summary><q>{t.quote}</q></details>}
     </article>
@@ -58,6 +61,7 @@ function Card({ t, cols, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; 
 
 export default function Board() {
   const { data, error, reload } = useLoad<PlanData>(api.plan);
+  const { colors, set: setColor } = useColors();
   const [over, setOver] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   useEffect(() => {
@@ -116,6 +120,8 @@ export default function Board() {
         {cols.map((c) => {
           const items = live.filter((t) => !t.internal && (t.board ?? "later") === c.id).sort((a, b) => order(a) - order(b));
           const open = items.filter((t) => t.status !== "done").length;
+          const openItems = [...items.filter((t) => t.status === "work" || t.status === "wait"), ...items.filter((t) => t.status === "queue" || t.status === "todo")];
+          const card = (t: PlanTask) => <Card key={t.id} t={t} cols={cols} color={colors[`task:${t.id}`]} onColor={(c) => setColor(`task:${t.id}`, c)} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />;
           return (
             <section key={c.id} className={`bd-col ${dark(c.color) ? "dark" : ""} ${over === c.id ? "over" : ""}`} style={{ background: c.color }}
               onDragOver={(e) => { e.preventDefault(); setOver(c.id); }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(e, c.id)}>
@@ -128,14 +134,14 @@ export default function Board() {
                 </span>
                 {c.sub && <p>{c.sub}</p>}
               </header>
-              {/* ревизия 16.11, Г4: сверху «делаю» и «жду тебя», очередь и сделанное свёрнуты */}
-              {items.filter((t) => t.status === "work" || t.status === "wait").map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />)}
-              {(["queue", "later", "done"] as const).map((s) => {
-                const part = items.filter((t) => (s === "queue" ? t.status === "queue" || t.status === "todo" : t.status === s));
+              {/* 17.11: в колонке не больше 7 карточек, остальное за «Ещё N»; «сверху делаю и жду тебя»; отложенное и сделанное — свёрнутый архив */}
+              <Limited items={openItems} limit={7} render={card} />
+              {(["later", "done"] as const).map((s) => {
+                const part = items.filter((t) => t.status === s);
                 return part.length ? (
                   <details key={s} className="bd-more">
-                    <summary>{s === "queue" ? "В очереди" : s === "later" ? "Отложено" : "Сделано"} · {part.length}</summary>
-                    {part.map((t) => <Card key={t.id} t={t} cols={cols} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />)}
+                    <summary>{s === "later" ? "Отложено" : "Архив: сделано"} · {part.length}</summary>
+                    <Limited items={part} limit={7} render={card} />
                   </details>
                 ) : null;
               })}

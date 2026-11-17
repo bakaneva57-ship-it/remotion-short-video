@@ -9,6 +9,7 @@ import { api, img, type PlanData, type VideoRow } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
 import { FindingsList } from "./Findings";
+import { Collapse, Limited } from "../ui/Collapse";
 
 const PATH = [
   { k: "А", t: "Студия собрана", s: "done" },
@@ -71,7 +72,7 @@ export default function Plan() {
   if (!plan.data) return <p className="muted">Загружаю…</p>;
   const d = plan.data;
   const you = d.tasks.filter((t) => t.status === "wait");
-  const now = [...d.tasks.filter((t) => t.status === "work"), ...d.tasks.filter((t) => t.status === "queue").slice(0, 2)];
+  const now = [...d.tasks.filter((t) => t.status === "work"), ...d.tasks.filter((t) => t.status === "queue").slice(0, 2)];  // 17.11: показываем ≤ 7, остальное за «Ещё N»
   // 14.11: итог дня бывает строкой и в двух записях за дату (13.11 страница падала) — склеиваем в один список
   const same = d.days.filter((x) => x.date === (pick ?? last));
   const asList = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [String(v)] : []);
@@ -89,8 +90,8 @@ export default function Plan() {
               <li key={p.k} className={`pm-stop s-${p.s}`}>
                 <b>{p.s === "done" ? "✓" : p.k}</b><span>{p.t}</span>{p.s === "now" && <em>мы здесь</em>}
                 {p.done_when && <small className="pm-when">готово, когда {p.done_when}</small>}
-                {tasks.length > 0 && <ul className="pm-steps">{tasks.map((t) => (
-                  <li key={t.id} className={`st-${t.status}`}>{t.title}</li>))}</ul>}
+                {tasks.length > 0 && <ul className="pm-steps"><Limited items={tasks.filter((t) => t.status !== "done")} limit={5} render={(t) => <li key={t.id} className={`st-${t.status}`}>{t.title}</li>} />
+                  {tasks.some((t) => t.status === "done") && <small className="muted">сделано: {tasks.filter((t) => t.status === "done").length}</small>}</ul>}
               </li>
             );
           })}
@@ -101,18 +102,18 @@ export default function Plan() {
       <section className="pm-you">
         <h2>Ждёт тебя <i>{you.length}</i></h2>
         {saved && <p className="pm-saved">✓ {saved}</p>}
-        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : you.map((t) => <div key={t.id} className="pm-card">{t.title}
+        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : <Limited items={you} limit={7} render={(t) => <div key={t.id} className="pm-card"><Collapse lines={2}>{t.title}</Collapse>
           {/* 16.11 её слова: «я не вижу возможность отвечать в "план" в "ждут тебя"» — тот же ответ/«Убрать», что на доске */}
-          <YouReply t={t} onDone={() => { setSaved(`Ответ на «${t.title}» сохранён — карточка ушла Claude в работу`); plan.reload(); }} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>)}
+          <YouReply t={t} onDone={() => { setSaved(`Ответ на «${t.title}» сохранён — карточка ушла Claude в работу`); plan.reload(); }} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>} />}
       </section>
 
       <section className="pm-now">
         <h2>Сейчас делает Claude</h2>
-        {now.map((t) => (
+        <Limited items={now} limit={7} render={(t) => (
           <div key={t.id} className={`pm-card ${t.status === "work" ? "on" : ""}`}>
-            <span>{t.status === "work" ? "делаю" : "следом"}</span>{t.title}
+            <span>{t.status === "work" ? "делаю" : "следом"}</span><Collapse lines={2}>{t.title}</Collapse>
           </div>
-        ))}
+        )} />
       </section>
 
       <section className="pm-journal">

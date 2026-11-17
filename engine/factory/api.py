@@ -1981,6 +1981,80 @@ def findings_get() -> dict[str, Any]:
     return {"items": json.loads(f.read_text()).get("items", []) if f.is_file() else []}
 
 
+class AnswerIn(BaseModel):
+    text: str
+
+
+def _save_answer(kind: str, item_id: str, title: str, text: str) -> dict[str, Any]:
+    """Её ответ на вопрос Студии (17.11, t-ui-answer-fields): в Базу как feedback.said — его видит `tools/factory note news`."""
+    text = text.strip()
+    if not text:
+        raise HTTPException(400, "пустой ответ")
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    try:
+        E.emit("feedback.said", "project:dadaria-reels", {"quote": text, "kind": "note", "answer_to": f"{kind}:{item_id}", "task_title": title},
+               actor="user", source="Студия: ответ на вопрос")
+    except Exception as e:  # noqa: BLE001 — ответ уже сохранён в файле
+        print(f"answer: в Базу не записано: {e}")
+    return {"time": now, "text": text}
+
+
+@app.post("/api/findings/{fid}/answer")
+def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
+    """Ответ на вопрос в карточке «Выводов»: сохраняется в findings.json (answers) и в Базе."""
+    f = KNOWLEDGE / "findings.json"
+    data = json.loads(f.read_text())
+    it = next((x for x in data["items"] if x["id"] == fid), None)
+    if not it:
+        raise HTTPException(404, f"нет карточки {fid}")
+    it.setdefault("answers", []).append(_save_answer("finding", fid, it["title"], body.text))
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    return {"ok": True}
+
+
+@app.get("/api/doc")
+def doc_get(path: str) -> dict[str, Any]:
+    """Открыть документ из knowledge/ (список авторов, исследование) прямо в Студии: только .md внутри knowledge/."""
+    root = KNOWLEDGE.resolve()
+    f = (FACTORY / path).resolve() if not Path(path).is_absolute() else Path(path).resolve()
+    if not f.is_relative_to(root) or f.suffix != ".md" or not f.is_file():
+        raise HTTPException(404, "нет такого документа")
+    return {"path": path, "text": f.read_text()}
+
+
+COLORS_FILE = KNOWLEDGE / "colors.json"
+
+
+@app.get("/api/colors")
+def colors_get() -> dict[str, str]:
+    """Её цвета карточек доски, выводов и рефов (t-ui-colors-all): ключ «вид:id» → #rrggbb."""
+    return json.loads(COLORS_FILE.read_text()) if COLORS_FILE.is_file() else {}
+
+
+class CardColorIn(BaseModel):
+    key: str
+    color: str  # #rrggbb или "" (снять)
+
+
+@app.post("/api/colors")
+def colors_set(body: CardColorIn) -> dict[str, Any]:
+    import re as _re
+    if body.color and not _re.fullmatch(r"#[0-9a-fA-F]{6}", body.color):
+        raise HTTPException(400, "цвет вида #rrggbb")
+    data = colors_get()
+    if body.color:
+        data[body.key] = body.color.lower()
+    else:
+        data.pop(body.key, None)
+    COLORS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    try:
+        E.emit("decision.recorded", "project:dadaria-reels", {"topic": "цвет карточки", "quote": f"{body.key}: {body.color or 'снят'}", "kind": "card_color2"},
+               actor="user", source="Студия")
+    except Exception as e:  # noqa: BLE001
+        print(f"colors: в Базу не записано: {e}")
+    return {"ok": True}
+
+
 @app.get("/api/uniq")
 def uniq_get() -> dict[str, Any]:
     f = KNOWLEDGE / "uniq.json"

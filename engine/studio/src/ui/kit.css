@@ -1,0 +1,16 @@
+/* Общие мелочи интерфейса (17.11): сворачивание, «Ещё N», поле ответа, цвет карточки */
+.kit-collapse { line-height: 1.4; }
+.kit-clamp { overflow: hidden; }
+.kit-link { border: 0; background: none; padding: 0; margin: 2px 0 0; font: inherit; font-size: 12px; color: #2b5cff; cursor: pointer; text-align: left; }
+.kit-more { display: block; width: 100%; padding: 5px 2px; opacity: .85; }
+.kit-answer { display: grid; gap: 4px; margin-top: 6px; }
+.kit-answer-row { display: flex; gap: 6px; align-items: flex-start; }
+.kit-answer-row textarea { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 5px 7px; border-radius: 8px; border: 1px solid rgba(0,0,0,.2); resize: vertical; box-sizing: border-box; background: #fff; color: #141414; }
+.kit-answer-row button { flex: none; padding: 5px 10px; font-size: 13px; }
+.kit-answers { margin: 0; padding-left: 16px; font-size: 12px; color: #2a6b3c; }
+.kit-msg { font-size: 12px; opacity: .8; }
+.kit-color { position: relative; display: inline-flex; }
+.kit-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.3); padding: 0; cursor: pointer; font-size: 11px; line-height: 1; color: #555; }
+.kit-swatch.on { outline: 2px solid #141414; }
+.kit-pop { position: absolute; top: 20px; right: 0; z-index: 20; display: flex; gap: 4px; padding: 6px; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.kit-doc { max-height: 260px; overflow: auto; font-size: 12px; white-space: pre-wrap; background: rgba(0,0,0,.05); border-radius: 8px; padding: 8px; margin: 6px 0 0; }
