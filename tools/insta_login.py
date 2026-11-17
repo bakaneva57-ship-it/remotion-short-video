@@ -19,7 +19,7 @@ from pathlib import Path
 
 G = "https://graph.facebook.com/v21.0"
 REDIRECT = "https://example.com/"
-SCOPES = "instagram_basic,instagram_manage_insights,pages_show_list,pages_read_engagement"
+SCOPES = "instagram_basic,instagram_manage_insights,pages_show_list,pages_read_engagement,instagram_content_publish"  # публикация про запас (17.11), пока не используем
 ENV = Path(__file__).resolve().parents[1] / ".env"
 
 
@@ -84,11 +84,13 @@ def main():
     if not accs:
         print("⚠ Instagram не найден: аккаунт должен быть профессиональным и привязан к странице Facebook.")
     pick = accs[int(input("Какой аккаунт сохранить? номер: ") or 1) - 1] if len(accs) > 1 else (accs[0] if accs else None)
-    values = {"INSTAGRAM_APP_ID": app_id, **({"INSTAGRAM_CONFIG_ID": config} if config else {})}
+    first = not env_get("INSTAGRAM_APP_ID") or env_get("INSTAGRAM_APP_ID") == app_id
+    values = {"INSTAGRAM_APP_ID": app_id, **({"INSTAGRAM_CONFIG_ID": config} if config else {})} if first else {}  # другое приложение (2-й аккаунт, 18.11) не трогает основное
     if pick:
         ig_id, user = pick[0], pick[1]
         values[f"INSTAGRAM_TOKEN__{user}"] = long_tok
         values[f"INSTAGRAM_USER_ID__{user}"] = ig_id
+        values[f"INSTAGRAM_APP_ID__{user}"] = app_id
         known = [a for a in (env_get("INSTAGRAM_ACCOUNTS") or "").split(",") if a]
         values["INSTAGRAM_ACCOUNTS"] = ",".join(dict.fromkeys(known + [user]))
         if not env_get("INSTAGRAM_TOKEN") or env_get("INSTAGRAM_USER_ID") == ig_id:
