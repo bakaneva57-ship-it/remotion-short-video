@@ -359,3 +359,8 @@ autopilot.for_you брал любой video.version_rendered. Исправлен
 
 ## 17.11 — Студия: правки по каруселям не сохранялись
 - Симптом: «Не сохранилось: [object Object]». Причины: (1) класс формы NoteIn объявлен ниже и переопределён → тело не читалось; (2) тип carousel.note не входит в схему Базы. Обход: своя форма CarouselNoteIn, запись как feedback.said к video:<проект>/carousel-NN; ошибки показываются текстом.
+
+## Микрофон в Студии: «service-not-allowed» (18.11)
+- Симптом: при диктовке в поле ответа — «микрофон: service-not-allowed».
+- Причина: Web Speech API браузера шлёт звук во внешний сервис, в её браузере он запрещён.
+- Обход: запись MediaRecorder → `/api/transcribe` → локальный GigaAM на CPU (`engine/remotion/scripts/voice_note.py`). CoreML-провайдер падает — только CPUExecutionProvider.

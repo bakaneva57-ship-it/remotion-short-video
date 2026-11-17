@@ -2141,6 +2141,22 @@ def findings_approve(fid: str, body: ApproveIn | None = None) -> dict[str, Any]:
     return {"ok": True, "work": ev["id"]}
 
 
+@app.post("/api/transcribe")
+async def transcribe(request: Request) -> dict[str, Any]:
+    """Микрофон Студии (18.11: диктовка браузера давала service-not-allowed): звук → локальный GigaAM → текст."""
+    import subprocess, tempfile
+    data = await request.body()
+    if not data:
+        raise HTTPException(400, "пустая запись")
+    rem = KNOWLEDGE.parent / "engine/remotion"
+    with tempfile.NamedTemporaryFile(suffix=".webm") as t:
+        t.write(data); t.flush()
+        r = subprocess.run([str(rem / ".venv/bin/python"), "scripts/voice_note.py", t.name], cwd=rem, capture_output=True, text=True, timeout=300)
+    if r.returncode:
+        raise HTTPException(500, "не распозналось: " + r.stderr[-300:])
+    return {"text": r.stdout.strip()}
+
+
 @app.post("/api/findings/{fid}/answer")
 def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ на вопрос в карточке «Выводов»: сохраняется в findings.json (answers) и в Базе."""

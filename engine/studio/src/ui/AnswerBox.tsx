@@ -7,18 +7,25 @@ export function AnswerBox({ onSend, answers = [], placeholder = "Твой отв
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  // 17.11 её просьба: «добавить голосовой ввод… я голосом записываю, что мне понравилось». Диктовка браузера, ru-RU.
-  const Rec = (window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }).SpeechRecognition
-    ?? (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition;
-  const rec = useRef<any>(null);
+  // 17.11 её просьба: голосовой ввод. 18.11: диктовка браузера — «service-not-allowed», поэтому пишем звук
+  // и распознаём локально на Mac (GigaAM, /api/transcribe) — без интернета и чужих сервисов.
+  const rec = useRef<MediaRecorder | null>(null);
   const [listening, setListening] = useState(false);
-  const mic = () => {
+  const Rec = typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices;
+  const mic = async () => {
     if (listening) { rec.current?.stop(); return; }
-    const r = new Rec!(); r.lang = "ru-RU"; r.continuous = true; r.interimResults = false;
-    r.onresult = (e: any) => { const t = Array.from(e.results as ArrayLike<any>).slice(e.resultIndex).map((x) => x[0].transcript).join(" ");
-      setText((v) => (v ? v + " " : "") + t.trim()); };
-    r.onend = () => setListening(false); r.onerror = (e: any) => setMsg(`микрофон: ${e.error}`);
-    rec.current = r; r.start(); setListening(true);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const r = new MediaRecorder(stream); const parts: Blob[] = [];
+      r.ondataavailable = (e) => parts.push(e.data);
+      r.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop()); setListening(false); setMsg("распознаю…");
+        fetch("/api/transcribe", { method: "POST", body: new Blob(parts, { type: r.mimeType }) })
+          .then((x) => x.ok ? x.json() : x.text().then((t) => Promise.reject(new Error(t))))
+          .then((d: { text: string }) => { setText((v) => (v ? v + " " : "") + d.text); setMsg(""); }, (e: Error) => setMsg(`не распозналось: ${e.message.slice(0, 120)}`));
+      };
+      rec.current = r; r.start(); setListening(true); setMsg("говори… нажми ■, когда закончишь");
+    } catch (e) { setMsg(`микрофон: ${(e as Error).message}`); }
   };
   const send = () => {
     if (!text.trim() || busy) return;
