@@ -18,7 +18,7 @@ def render(D,pages):
         f=D/'html'/f'{i:02d}.html';f.write_text('<!doctype html><meta charset="utf-8"><style>'+CSS+'</style>'+b)
         out=D/'png'/f'{i:02d}.png'
         r=subprocess.run([CH,'--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1',f'--screenshot={out}','--window-size=1080,1350',f.as_uri()],capture_output=True,timeout=60)
-        if not out.exists():raise RuntimeError(r.stderr.decode())
+        if r.returncode or not out.exists():raise RuntimeError(r.stderr.decode())
     print(len(pages),'слайдов')
 def hook(photo,paras,top=170,shade=True):
     s=('<div class="shade" style="background:linear-gradient(#0006,#0000 38%)"></div>' if top<600 else '<div class="shade" style="background:linear-gradient(#0000 55%,#000a)"></div>') if shade else ''
