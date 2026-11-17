@@ -63,8 +63,10 @@ def _uid() -> str:
 
 
 def _get(path: str, **params: Any) -> dict[str, Any]:
-    q = urllib.parse.urlencode({**params, "access_token": _token()})
-    url = path if path.startswith("http") else f"{HOST}/{path.lstrip('/')}?{q}"
+    tok = _token()
+    q = urllib.parse.urlencode({**params, "access_token": tok})
+    host = "https://graph.instagram.com/v21.0" if tok.startswith("IG") else HOST  # ключ входа через Instagram (18.11)
+    url = path if path.startswith("http") else f"{host}/{path.lstrip('/')}?{q}"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             return json.loads(r.read())
