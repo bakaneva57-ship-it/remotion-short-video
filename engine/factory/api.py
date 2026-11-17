@@ -1935,8 +1935,8 @@ def _cd_run(text: str) -> None:
     def work() -> None:
         sid = next((m["session"] for m in reversed(_cd_msgs()) if m.get("session")), None)
         role = (KNOWLEDGE / "roles/creative-director.md").read_text()
-        cmd = ["claude", "-p", "--model", "sonnet", "--output-format", "json", "--append-system-prompt", role,
-               "--allowedTools", "Read Grep Glob WebSearch WebFetch Edit(knowledge/findings.json) Edit(knowledge/plan.json)",
+        cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json", "--append-system-prompt", role,
+               "--allowedTools", f"Read Grep Glob WebSearch WebFetch Edit(/{KNOWLEDGE}/findings.json) Edit(/{KNOWLEDGE}/plan.json)",
                "--permission-mode", "dontAsk"] + (["--resume", sid] if sid else [])
         try:
             r = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=900)

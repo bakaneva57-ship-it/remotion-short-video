@@ -39,6 +39,7 @@ export default function Threads() {
   const done = d.posts.filter((p) => p.status === "published").reverse();
   const day = Math.floor((Date.now() - new Date(d.regime.start).getTime()) / 864e5) + 1;
   const steps = d.regime.per_day_by_day;
+  const dt = (n: number) => { const x = new Date(d.regime.start); x.setDate(x.getDate() + n - 1); return x.toLocaleDateString("ru-RU", { day: "numeric", month: "numeric" }); };
   const perDay = steps.filter(([d0]) => day >= d0).at(-1)?.[1] ?? 1;
   return (
     <div className="pm">
@@ -49,7 +50,8 @@ export default function Threads() {
           {steps.map(([d0, n], i) => {
             const end = steps[i + 1]?.[0];
             return <div key={d0} className={`th-week${day >= d0 && (!end || day < end) ? " on" : ""}`}>
-              <b>{end ? `дни ${d0}–${end - 1}` : `с ${d0}-го дня`}</b><span>{n} {n === 1 ? "пост" : "поста"} в день</span></div>;
+              <b>{end ? `дни ${d0}–${end - 1}` : `с ${d0}-го дня`}</b>
+              <small>{dt(d0)}{end ? `–${dt(end - 1)}` : " и дальше"}</small><span>{n} {n === 1 ? "пост" : "поста"} в день</span></div>;
           })}
           <div className="th-week"><b>окна (МСК)</b><span>{d.regime.windows_msk.join(" · ")}</span></div>
         </div>
