@@ -2082,6 +2082,25 @@ def _save_answer(kind: str, item_id: str, title: str, text: str) -> dict[str, An
     return {"time": now, "text": text}
 
 
+@app.post("/api/findings/{fid}/approve")
+def findings_approve(fid: str) -> dict[str, Any]:
+    """17.11 её слова: «если я жму approve, то он идёт их и делает… кодексу или тебе, у кого больше лимитов».
+    Одобрение идеи → заказ work.requested (kind auto) на проект; исполнителя выбирает дежурный."""
+    from . import work as W
+    f = KNOWLEDGE / "findings.json"
+    data = json.loads(f.read_text())
+    it = next((x for x in data["items"] if x["id"] == fid), None)
+    if not it:
+        raise HTTPException(404, f"нет карточки {fid}")
+    if it.get("approved"):
+        return {"ok": True, "work": it["approved"]}
+    ev = W.request("project:dadaria-reels", "auto", [f"finding:{fid}"],
+                   note=f"Одобрено: «{it['title']}» — сделать по карточке; исполнитель Claude или Кодекс (у кого больше лимитов)")
+    it["approved"] = ev["id"]
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    return {"ok": True, "work": ev["id"]}
+
+
 @app.post("/api/findings/{fid}/answer")
 def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ на вопрос в карточке «Выводов»: сохраняется в findings.json (answers) и в Базе."""

@@ -18,17 +18,35 @@ function DocLink({ path }: { path: string }) {
 }
 
 // 17.11 её слова: «давай не "выводы" а "инстаграм"» — карточки живут на странице Instagram
+// 17.11 её слова: «мы должны разделять чётко разные объекты… сценарии, потом ниже идеи для карусели… гипотезы, разборы —
+// всё в разных папках». Раздел — поле section, иначе по kind. Карточки по 2 в ряд, длинное свёрнуто (как в «Плане»).
+const SECTIONS: { key: string; title: string; approve?: boolean }[] = [
+  { key: "script", title: "Сценарии роликов", approve: true },
+  { key: "carousel", title: "Идеи каруселей", approve: true },
+  { key: "hypothesis", title: "Гипотезы", approve: true },
+  { key: "own", title: "Разборы моих роликов" },
+  { key: "refs", title: "Разборы чужих рефов" },
+  { key: "other", title: "Исследования и замеры" },
+];
+type F = { kind: string; section?: string };
+const sectionOf = (f: F) => f.section ?? (/сценари/i.test(f.kind) ? "script" : /карусел/i.test(f.kind) ? "carousel"
+  : /гипотез/i.test(f.kind) ? "hypothesis" : f.kind === "Разбор" || /своих/i.test(f.kind) ? "own"
+  : /реф/i.test(f.kind) ? "refs" : "other");
+
 export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) => void; page: string }) {
   const { data, error, reload } = useLoad(api.findings);
   const { colors, set } = useColors();
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  const items = data.items.filter((f) => (f.page ?? "plan") === page);
+  const all = data.items.filter((f) => (f.page ?? "plan") === page);
+  const approve = (id: string) => api.findingApprove(id).then(reload, (e: Error) => alert(`Не отправилось: ${e.message}`));
   return (
     <div className="pm fd-wrap">
-      {items.length === 0 && <p className="muted">Пока пусто — первое исследование появится здесь.</p>}
+      {all.length === 0 && <p className="muted">Пока пусто — первое исследование появится здесь.</p>}
+      {SECTIONS.map((sec) => { const items = all.filter((f) => sectionOf(f) === sec.key); return items.length === 0 ? null : (
+      <section key={sec.key} className="fd-sec"><h3 className="fd-sec-h">{sec.title} <span className="muted">{items.length}</span></h3>
       <div className="fd-grid">
-        <Limited items={items} limit={7} render={(f) => (
+        <Limited items={items} limit={6} render={(f) => (
           <article key={f.id} className="pm-card fd-card" style={{ background: colors[`finding:${f.id}`] }}>
             <div className="fd-top">
               <span>{f.kind}</span><span>{f.date.split("-").reverse().slice(0, 2).join(".")}</span>
@@ -43,12 +61,15 @@ export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) =>
               {f.odds && <p className="fd-odds">{f.odds}</p>}
             </Collapse>
             {f.file && <DocLink path={f.file} />}
+            {sec.approve && (f.approved
+              ? <p className="fd-ok">✓ Одобрено — в работе</p>
+              : <button type="button" className="small-btn fd-approve" onClick={() => approve(f.id)}>Одобрить — сделать</button>)}
             {f.ask && <div className="fd-ask"><span>❓ {f.ask}</span>
               <AnswerBox answers={f.answers} onSend={(t) => api.findingAnswer(f.id, t).then(reload)} />
               {onAnswer && <button type="button" className="kit-link" onClick={() => onAnswer(f.title)}>обсудить в чате</button>}</div>}
           </article>
         )} />
-      </div>
+      </div></section>); })}
     </div>
   );
 }

@@ -101,7 +101,13 @@ export type Hit = { subject: string; label?: string; snip?: string; score?: numb
 export class SpendNeeded extends Error {}
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(url, init);
+  // 17.11: при перезапуске Студии (секунды) запрос падал «Load failed» — чтения повторяем до 4 раз с паузой
+  let r: Response | undefined;
+  const reads = !init?.method || init.method === "GET";
+  for (let i = 0; ; i++) {
+    try { r = await fetch(url, init); break; }
+    catch (e) { if (!reads || i >= 3) throw e; await new Promise((ok) => setTimeout(ok, 1500)); }
+  }
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
     if (r.status === 402) throw new SpendNeeded(body.spend ?? "Нужно подтвердить трату");
@@ -159,7 +165,8 @@ export const api = {
   carousels: () => req<Carousel[]>("/api/carousels"),
   carouselNote: (project: string, name: string, text: string) => post<{ event: string }>(`/api/carousels/${project}/${name}/notes`, { text }),
   threads: () => req<ThreadsData>("/api/threads"),
-  findings: () => req<{ items: { id: string; date: string; kind: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
+  findingApprove: (id: string) => post<{ work: string }>(`/api/findings/${id}/approve`, {}),
+  findings: () => req<{ items: { id: string; date: string; kind: string; section?: string; approved?: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
   cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),
   cdSend: (text: string, card = "") => req<{ ok: boolean }>("/api/cd/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, card }) }),
   uniqMark: (video: string, variant: string, mark: string) => req<{ ok: boolean }>("/api/uniq/mark", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video, variant, mark }) }),
