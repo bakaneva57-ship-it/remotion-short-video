@@ -91,7 +91,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=7)
     ap.add_argument('--if-older', type=float)
-    ap.add_argument('--pro-percent', type=float, help='% недельной полосы в claude.ai у пользователя')
+    ap.add_argument('--pro-percent', type=float, help='%% недельной полосы в claude.ai у пользователя')
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     state_path = os.path.join(OUT, 'last.json')
