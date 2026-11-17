@@ -156,7 +156,7 @@ export const api = {
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   threads: () => req<ThreadsData>("/api/threads"),
-  findings: () => req<{ items: { id: string; date: string; kind: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string }[] }>("/api/findings"),
+  findings: () => req<{ items: { id: string; date: string; kind: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string }[] }>("/api/findings"),
   cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),
   cdSend: (text: string, card = "") => req<{ ok: boolean }>("/api/cd/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, card }) }),
   uniqMark: (video: string, variant: string, mark: string) => req<{ ok: boolean }>("/api/uniq/mark", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video, variant, mark }) }),

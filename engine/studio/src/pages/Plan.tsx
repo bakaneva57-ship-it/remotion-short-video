@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { api, img, type PlanData, type VideoRow } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
+import { FindingsList } from "./Findings";
 
 const PATH = [
   { k: "А", t: "Студия собрана", s: "done" },
@@ -146,6 +147,8 @@ export default function Plan() {
           );
         })}
       </section>
+      <h2 className="pm-h" style={{ marginTop: 24 }}>Выводы исследований</h2>
+      <FindingsList page="plan" />
     </div>
   );
 }

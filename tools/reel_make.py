@@ -74,6 +74,21 @@ def timing(d: Path, key: str) -> dict:
     return t
 
 
+def mono_fix(s: Path) -> str:
+    """Петличка с iPhone пишет голос в один канал, второй пустой → ролик звучит в одно ухо (её правка 17.11).
+    Если один канал тише другого на 25+ дБ — копируем громкий в оба. Иначе звук не трогаем."""
+    def lvl(c: str) -> float:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-t", "60", "-i", str(s), "-af", f"pan=mono|c0={c},volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        m = re.search(r"mean_volume: (-?[\d.]+)", r)
+        return float(m.group(1)) if m else -91.0
+    l, r = lvl("c0"), lvl("c1")
+    if abs(l - r) < 25:
+        return ""
+    c = "c0" if l > r else "c1"
+    return f"pan=stereo|c0={c}|c1={c},"
+
+
 def normalize(srcs: list[Path], d: Path) -> Path:
     """Исходники с iPhone (HEVC, 60 к/с, несколько файлов) → один source.mp4: H.264 30 к/с через libx264.
     Только libx264: h264_videotoolbox на HEVC с iPhone дал битый файл (pitfalls, 14.11)."""
@@ -85,7 +100,7 @@ def normalize(srcs: list[Path], d: Path) -> Path:
         cmd += ["-i", str(s)]
     n = len(srcs)
     fg = "".join(f"[{i}:v:0]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
-                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]aresample=48000[a{i}];" for i in range(n))
+                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]{mono_fix(srcs[i])}aresample=48000[a{i}];" for i in range(n))
     fg += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     cmd += ["-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-g", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]

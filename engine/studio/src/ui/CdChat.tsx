@@ -31,7 +31,7 @@ export function CdChat({ card, onCardUsed }: { card: string; onCardUsed: () => v
           <div key={i} style={{ alignSelf: m.who === "me" ? "flex-end" : "flex-start", maxWidth: "88%", background: m.who === "me" ? "#2b5cff" : "#222",
             padding: "8px 11px", borderRadius: 12, fontSize: 13, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>
             {m.card && <div style={{ fontSize: 11, opacity: 0.75, marginBottom: 3 }}>↳ {m.card}</div>}
-            {m.text}
+            {m.text.replace(/\*\*|^#+ /gm, "")}
           </div>))}
         {busy && <div style={{ fontSize: 13, opacity: 0.6 }}>думает… (обычно до минуты)</div>}
       </div>

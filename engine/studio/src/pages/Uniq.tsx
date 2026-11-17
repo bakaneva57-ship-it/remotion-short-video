@@ -5,6 +5,7 @@ import { api } from "../api";
 import { useState } from "react";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
+import { FindingsList } from "./Findings";
 
 const LIMIT = 80;  // от 80 % совпадения отпечаток считает ролик тем же видео (vPDQ)
 
@@ -71,6 +72,8 @@ export default function Uniq() {
           </div>
         </section>
       ))}
+      <h2 className="pm-h" style={{ marginTop: 24 }}>Что мы поняли</h2>
+      <FindingsList page="uniq" />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export default function Instagram() {
       <h1>Instagram</h1>
       <InstaStats />
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 380px", gap: 16, marginTop: 28, alignItems: "start" }}>
-        <div><h2 style={{ marginTop: 0 }}>Выводы: что снимать и как продавать</h2><FindingsList onAnswer={setCard} /></div>
+        <div><h2 style={{ marginTop: 0 }}>Сценарии и разборы чужих рефов</h2><FindingsList page="instagram" onAnswer={setCard} /></div>
         <CdChat card={card} onCardUsed={() => setCard("")} />
       </div>
     </div>
