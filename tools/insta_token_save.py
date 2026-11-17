@@ -21,25 +21,6 @@ if len(tok) % 2 == 0 and tok[:half] == tok[half:]:
     tok = tok[:half]
     print("(ключ был вставлен дважды — взял один)")
 print(f"Ключ начинается на {tok[:4]}…, длина {len(tok)}")
-FB = "https://graph.facebook.com/v21.0"
-me, err1 = call("https://graph.instagram.com/v21.0", "me", tok, fields="user_id,username")
-if not me:  # ключ единого входа (EAA…): ищем Instagram-пользователя
-    base, err2 = call(FB, "me", tok, fields="id,name")
-    if not base:
-        sys.exit(f"✗ Ключ не подошёл.\n  Instagram: {err1}\n  Facebook: {err2}")
-    ig, _ = call(FB, base["id"], tok, fields="id,username")  # ключ сразу Instagram-пользователя
-    if not (ig and ig.get("username")):
-        ig = None
-        pages, _ = call(FB, "me/accounts", tok, fields="instagram_business_account{id,username}")
-        for pg in (pages or {}).get("data", []):
-            a = pg.get("instagram_business_account")
-            if a and (not ig or a.get("username") == nick):
-                ig = a
-    if not ig:
-        sys.exit(f"✗ Ключ принят ({base.get('name') or base['id']}), но Instagram за ним не найден. Пришлите это Claude.")
-    me = ig
-uid = me.get("user_id") or me["id"]
 known = [a for a in (env_get("INSTAGRAM_ACCOUNTS") or "").split(",") if a]
-env_set({f"INSTAGRAM_TOKEN__{nick}": tok, f"INSTAGRAM_USER_ID__{nick}": uid,
-         "INSTAGRAM_ACCOUNTS": ",".join(dict.fromkeys(known + [nick]))})
-print(f"✓ @{me.get('username', nick)} сохранён. Напишите Claude «готово».")
+env_set({f"INSTAGRAM_TOKEN__{nick}": tok, "INSTAGRAM_ACCOUNTS": ",".join(dict.fromkeys(known + [nick]))})
+print(f"✓ Ключ для @{nick} сохранён. Дальше Claude проверит сам — напишите «готово».")
