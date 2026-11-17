@@ -1976,7 +1976,9 @@ def uniq_get() -> dict[str, Any]:
             path = Path(v["file"])
             url = f"/files/renders/{path.relative_to(RENDERS)}" if path.is_file() and path.is_relative_to(RENDERS) else None
             vs.append({**v, "id": pid, "url": url})
-        out.append({"name": rec.get("title") or name, "made": rec.get("made"), "variants": vs})
+        o = Path(rec.get("original", ""))
+        orig = f"/files/renders/{o.relative_to(RENDERS)}" if rec.get("original") and o.is_file() and o.is_relative_to(RENDERS) else None
+        out.append({"name": rec.get("title") or name, "made": rec.get("made"), "original": orig, "source": rec.get("source"), "variants": vs})
     return {"videos": out}
 
 
