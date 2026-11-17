@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -1898,6 +1899,65 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
 
 
 # ---------- Уникализация (её ответ 16.11: «отдельная вкладка слева "уникализация" и прогоним там любой ролик "хорошо"/"отлично"») ----------
+# ── Креативный директор: чат на странице Instagram (её решение 17.11, проба способа А из research/2026-11-15-claude-в-студии.md):
+# Студия сама запускает Claude Code без окна (claude -p) в доме, в её подписку; один разговор продолжается (--resume).
+CD_LOG = KNOWLEDGE / "cd_chat.jsonl"
+CD_STATE = {"busy": False}
+
+
+def _cd_msgs() -> list[dict[str, Any]]:
+    return [json.loads(l) for l in CD_LOG.read_text().splitlines() if l.strip()] if CD_LOG.is_file() else []
+
+
+def _cd_add(m: dict[str, Any]) -> None:
+    with CD_LOG.open("a") as f:
+        f.write(json.dumps(m, ensure_ascii=False) + "\n")
+
+
+def _cd_run(text: str) -> None:
+    import subprocess, threading
+    def work() -> None:
+        sid = next((m["session"] for m in reversed(_cd_msgs()) if m.get("session")), None)
+        role = (KNOWLEDGE / "roles/creative-director.md").read_text()
+        cmd = ["claude", "-p", "--model", "sonnet", "--output-format", "json", "--append-system-prompt", role,
+               "--allowedTools", "Read Grep Glob WebSearch WebFetch Edit(knowledge/findings.json) Edit(knowledge/plan.json)",
+               "--permission-mode", "dontAsk"] + (["--resume", sid] if sid else [])
+        try:
+            r = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=900)
+            d = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
+            _cd_add({"who": "cd", "text": d.get("result") or ("Ошибка: " + (r.stderr or r.stdout)[-400:]), "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                     "session": d.get("session_id") or sid, "cost": d.get("total_cost_usd")})
+        except Exception as e:  # noqa: BLE001
+            _cd_add({"who": "cd", "text": f"Ошибка запуска: {e}", "time": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        finally:
+            CD_STATE["busy"] = False
+    CD_STATE["busy"] = True
+    threading.Thread(target=work, daemon=True).start()
+
+
+class CdIn(BaseModel):
+    text: str
+    card: str = ""
+
+
+@app.get("/api/cd/chat")
+def cd_chat_get() -> dict[str, Any]:
+    return {"busy": CD_STATE["busy"], "messages": [{k: m.get(k) for k in ("who", "text", "time", "card")} for m in _cd_msgs()][-80:]}
+
+
+@app.post("/api/cd/chat")
+def cd_chat_post(body: CdIn) -> dict[str, Any]:
+    t = body.text.strip()
+    if not t:
+        raise HTTPException(400, "пустое сообщение")
+    if CD_STATE["busy"]:
+        raise HTTPException(409, "креативный директор ещё отвечает")
+    _cd_add({"who": "me", "text": t, "time": time.strftime("%Y-%m-%dT%H:%M:%S"), **({"card": body.card} if body.card else {})})
+    E.emit("decision.recorded", "project:dadaria-reels", {"topic": "чат креативного директора", "quote": t, "kind": "cd_chat", **({"card": body.card} if body.card else {})}, actor="user", source="studio")
+    _cd_run((f"[Ответ на вопрос карточки «{body.card}»] " if body.card else "") + t)
+    return {"ok": True}
+
+
 @app.get("/api/findings")
 def findings_get() -> dict[str, Any]:
     """Страница «Выводы» (её решение 17.11): итоги исследований и разборов карточками. Источник knowledge/findings.json."""

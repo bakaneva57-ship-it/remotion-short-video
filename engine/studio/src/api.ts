@@ -157,6 +157,8 @@ export const api = {
   plan: () => req<PlanData>("/api/plan"),
   threads: () => req<ThreadsData>("/api/threads"),
   findings: () => req<{ items: { id: string; date: string; kind: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string }[] }>("/api/findings"),
+  cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),
+  cdSend: (text: string, card = "") => req<{ ok: boolean }>("/api/cd/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, card }) }),
   uniq: () => req<{ videos: { name: string; made?: string; variants: { id: string; platform: string; changed: string[]; title?: string; url: string | null }[] }[] }>("/api/uniq"),
   threadsSet: (id: string, body: { status?: string; text?: string }) => post<{ ok: boolean }>(`/api/threads/post/${encodeURIComponent(id)}`, body),
   planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),

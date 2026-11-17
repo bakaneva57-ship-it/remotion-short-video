@@ -5,7 +5,7 @@ import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
 
 // 17.11 её слова: «давай не "выводы" а "инстаграм"» — карточки живут на странице Instagram
-export function FindingsList() {
+export function FindingsList({ onAnswer }: { onAnswer?: (title: string) => void }) {
   const { data, error } = useLoad(api.findings);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
@@ -24,7 +24,8 @@ export function FindingsList() {
               <b style={{ display: "block", marginTop: 10, fontSize: 13 }}>Берём себе</b>
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>{f.take.map((p) => <li key={p}>{p}</li>)}</ul></>}
             {f.odds && <p style={{ fontSize: 12, opacity: 0.75, margin: "8px 0 0" }}>{f.odds}</p>}
-            {f.ask && <p style={{ fontSize: 13, margin: "10px 0 0", padding: "8px 10px", borderRadius: 8, background: "rgba(255,200,80,.12)" }}>❓ {f.ask}</p>}
+            {f.ask && <p style={{ fontSize: 13, margin: "10px 0 0", padding: "8px 10px", borderRadius: 8, background: "rgba(255,200,80,.12)" }}>❓ {f.ask}
+              {onAnswer && <button onClick={() => onAnswer(f.title)} style={{ display: "block", marginTop: 6 }}>Ответить</button>}</p>}
           </article>
         ))}
       </div>
