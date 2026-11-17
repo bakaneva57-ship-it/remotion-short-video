@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { api, type Carousel } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
+import { FindingsList } from "./Findings";
+import { AnswerBox } from "../ui/AnswerBox";
 
 const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}`;
 
@@ -50,10 +52,22 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
   );
 }
 
+// 18.11 её слова: «разговоры про карусели перенесла в карусели… плашка, что я могу подкидывать идеи… вопросы от Клода…
+// план — 2 карусели в день». Сверху плашка-идея, ниже идеи и вопросы-интервью, ещё ниже готовые карусели.
+function Talk() {
+  const [k, setK] = useState(0);
+  return <div style={{ marginBottom: 18 }}>
+    <div className="pm-card" style={{ borderLeft: "4px solid #e0457b", padding: "10px 12px" }}>
+      <b>💬 Подкинуть идею или историю</b> <span className="muted">— о чём могу рассказать, что понравилось. Можно голосом 🎙. План: 2 карусели в день</span>
+      <AnswerBox placeholder="Например: могу рассказать, как переехала во Вьетнам и первый заказ…" onSend={(t) => api.findingIdea(t).then(() => setK(k + 1))} />
+    </div>
+    <FindingsList key={k} page="carousels" />
+  </div>;
+}
+
 export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  if (!data.length) return <p className="muted">Каруселей пока нет: нужна папка projects/&lt;проект&gt;/carousels/&lt;имя&gt;/png.</p>;
-  return <div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
+  return <div><Talk /><h2>Готовые карусели</h2>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
 }

@@ -165,6 +165,7 @@ export const api = {
   carousels: () => req<Carousel[]>("/api/carousels"),
   carouselNote: (project: string, name: string, text: string) => post<{ event: string }>(`/api/carousels/${project}/${name}/notes`, { text }),
   threads: () => req<ThreadsData>("/api/threads"),
+  findingIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/findings/idea", { text }),
   findingApprove: (id: string) => post<{ work: string }>(`/api/findings/${id}/approve`, {}),
   findings: () => req<{ items: { id: string; date: string; kind: string; section?: string; approved?: string; running?: boolean; result?: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
   cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),

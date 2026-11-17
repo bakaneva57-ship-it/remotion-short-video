@@ -2141,6 +2141,22 @@ def findings_approve(fid: str, body: ApproveIn | None = None) -> dict[str, Any]:
     return {"ok": True, "work": ev["id"]}
 
 
+@app.post("/api/findings/idea")
+def findings_idea(body: AnswerIn) -> dict[str, Any]:
+    """18.11 её слова: «плашка, что я могу подкидывать идеи, про что я могу рассказать» — новая карточка на странице «Карусели»."""
+    t = body.text.strip()
+    if not t:
+        raise HTTPException(400, "пустая идея")
+    f = KNOWLEDGE / "findings.json"
+    data = json.loads(f.read_text())
+    fid = "idea-" + time.strftime("%m%d-%H%M%S")
+    data["items"].insert(0, {"id": fid, "date": time.strftime("%Y-%m-%d"), "kind": "Моя идея", "page": "carousels", "section": "mine",
+                             "title": t[:90] + ("…" if len(t) > 90 else ""), "points": [t]})
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    _save_answer("finding", fid, "идея для карусели", t)
+    return {"ok": True, "id": fid}
+
+
 @app.post("/api/transcribe")
 async def transcribe(request: Request) -> dict[str, Any]:
     """Микрофон Студии (18.11: диктовка браузера давала service-not-allowed): звук → локальный GigaAM → текст."""

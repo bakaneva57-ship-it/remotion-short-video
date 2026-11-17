@@ -22,6 +22,8 @@ function DocLink({ path }: { path: string }) {
 // всё в разных папках». Раздел — поле section, иначе по kind. Карточки по 2 в ряд, длинное свёрнуто (как в «Плане»).
 // 17.11 её слова: «раздели их разными цветами, чтобы было понятнее, что есть что» — у раздела свой цвет полосы и фона.
 const SECTIONS: { key: string; title: string; tone: string; approve?: boolean }[] = [
+  { key: "mine", title: "🙋 Мои идеи и истории", tone: "#e0457b", approve: true },
+  { key: "questions", title: "🎤 Вопросы от Claude — ответь голосом, соберу карусели", tone: "#0ea5a4" },
   { key: "script", title: "🎬 Сценарии роликов", tone: "#e8506e", approve: true },
   { key: "carousel", title: "🖼 Идеи каруселей", tone: "#8a5cf6", approve: true },
   { key: "hypothesis", title: "💡 Гипотезы", tone: "#f2a516", approve: true },
