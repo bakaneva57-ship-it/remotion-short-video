@@ -20,13 +20,14 @@ function DocLink({ path }: { path: string }) {
 // 17.11 её слова: «давай не "выводы" а "инстаграм"» — карточки живут на странице Instagram
 // 17.11 её слова: «мы должны разделять чётко разные объекты… сценарии, потом ниже идеи для карусели… гипотезы, разборы —
 // всё в разных папках». Раздел — поле section, иначе по kind. Карточки по 2 в ряд, длинное свёрнуто (как в «Плане»).
-const SECTIONS: { key: string; title: string; approve?: boolean }[] = [
-  { key: "script", title: "Сценарии роликов", approve: true },
-  { key: "carousel", title: "Идеи каруселей", approve: true },
-  { key: "hypothesis", title: "Гипотезы", approve: true },
-  { key: "own", title: "Разборы моих роликов" },
-  { key: "refs", title: "Разборы чужих рефов" },
-  { key: "other", title: "Исследования и замеры" },
+// 17.11 её слова: «раздели их разными цветами, чтобы было понятнее, что есть что» — у раздела свой цвет полосы и фона.
+const SECTIONS: { key: string; title: string; tone: string; approve?: boolean }[] = [
+  { key: "script", title: "🎬 Сценарии роликов", tone: "#e8506e", approve: true },
+  { key: "carousel", title: "🖼 Идеи каруселей", tone: "#8a5cf6", approve: true },
+  { key: "hypothesis", title: "💡 Гипотезы", tone: "#f2a516", approve: true },
+  { key: "own", title: "📊 Разборы моих роликов", tone: "#1f9d74" },
+  { key: "refs", title: "👀 Разборы чужих рефов", tone: "#2f7de1" },
+  { key: "other", title: "🔬 Исследования и замеры", tone: "#7a8494" },
 ];
 type F = { kind: string; section?: string };
 const sectionOf = (f: F) => f.section ?? (/сценари/i.test(f.kind) ? "script" : /карусел/i.test(f.kind) ? "carousel"
@@ -44,7 +45,7 @@ export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) =>
     <div className="pm fd-wrap">
       {all.length === 0 && <p className="muted">Пока пусто — первое исследование появится здесь.</p>}
       {SECTIONS.map((sec) => { const items = all.filter((f) => sectionOf(f) === sec.key); return items.length === 0 ? null : (
-      <section key={sec.key} className="fd-sec"><h3 className="fd-sec-h">{sec.title} <span className="muted">{items.length}</span></h3>
+      <section key={sec.key} className="fd-sec" style={{ ["--tone" as string]: sec.tone }}><h3 className="fd-sec-h">{sec.title} <span className="muted">{items.length}</span></h3>
       <div className="fd-grid">
         <Limited items={items} limit={6} render={(f) => (
           <article key={f.id} className="pm-card fd-card" style={{ background: colors[`finding:${f.id}`] }}>
@@ -61,9 +62,13 @@ export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) =>
               {f.odds && <p className="fd-odds">{f.odds}</p>}
             </Collapse>
             {f.file && <DocLink path={f.file} />}
+            {f.result && <p className="fd-result">✅ {f.result}</p>}
+            {sec.approve && !f.ask && <AnswerBox answers={f.answers} placeholder="Что добавить: нравится / поменять / моя история (можно голосом 🎙)"
+              onSend={(t) => api.findingAnswer(f.id, t).then(reload)} />}
             {sec.approve && (f.approved
-              ? <p className="fd-ok">✓ Одобрено — в работе</p>
-              : <button type="button" className="small-btn fd-approve" onClick={() => approve(f.id)}>Одобрить — сделать</button>)}
+              ? <p className="fd-ok">{f.running ? "⏳ Одобрено — исполнитель делает первый шаг (план + вопросы тебе), итог появится здесь" : "✓ Одобрено"}</p>
+              : <><button type="button" className="small-btn fd-approve" onClick={() => approve(f.id)}>Одобрить — сделать</button>
+                <small className="muted fd-hint">После нажатия Claude сам берёт идею: план слайдов + вопросы-интервью тебе здесь же; твои дополнения выше учитываются</small></>)}
             {f.ask && <div className="fd-ask"><span>❓ {f.ask}</span>
               <AnswerBox answers={f.answers} onSend={(t) => api.findingAnswer(f.id, t).then(reload)} />
               {onAnswer && <button type="button" className="kit-link" onClick={() => onAnswer(f.title)}>обсудить в чате</button>}</div>}

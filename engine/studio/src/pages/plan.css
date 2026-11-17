@@ -112,3 +112,10 @@
 .fd-sec { margin-top: 14px; } .fd-sec-h { margin: 0; font-size: 15px; border-bottom: 1px solid var(--line, #ddd); padding-bottom: 4px; }
 .fd-approve { margin-top: 6px; } .fd-ok { margin: 6px 0 0; font-size: 12px; color: #2e7d32; }
 @media (max-width: 700px) { .fd-grid { grid-template-columns: 1fr; } }
+
+/* 17.11 разделы Instagram разными цветами */
+.fd-sec { border-left: 4px solid var(--tone, #999); padding-left: 10px; }
+.fd-sec .fd-sec-h { color: var(--tone); border-bottom-color: var(--tone); }
+.fd-sec .fd-card { border-top: 3px solid var(--tone); background-image: linear-gradient(color-mix(in srgb, var(--tone) 7%, transparent), transparent); }
+.fd-result { font-size: 12px; margin: 6px 0 0; padding: 5px 8px; border-radius: 6px; background: rgba(46,125,50,.1); }
+.fd-hint { display: block; font-size: 11px; margin-top: 3px; }

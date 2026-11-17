@@ -2082,8 +2082,44 @@ def _save_answer(kind: str, item_id: str, title: str, text: str) -> dict[str, An
     return {"time": now, "text": text}
 
 
+def _approve_run(fid: str) -> None:
+    """t-approve-executor (18.11): одобренная карточка сразу уходит исполнителю — фоновый Claude (Sonnet), без чата.
+    Он делает первый шаг по идее (план/черновик + интервью-вопросы ей) и пишет итог в карточку: result, ask."""
+    import subprocess, threading
+    def work() -> None:
+        f = KNOWLEDGE / "findings.json"
+        prompt = (f"Ты исполнитель контент-завода. Её одобренная карточка id={fid} в knowledge/findings.json (прочитай её целиком, "
+                  "включая answers — это её дополнения, часто голосом). Сделай первый реальный шаг: для карусели — план слайдов "
+                  "(текст каждого слайда её голосом, какое фото нужно: только качественные, из её галереи или сток), файл "
+                  f"projects/dadaria-reels/carousels/idea-{fid}.md; для сценария/гипотезы — черновик в том же месте. "
+                  "Чего не знаешь о её опыте — НЕ выдумывай, а задай 2–4 коротких вопроса-интервью. Затем отредактируй карточку "
+                  "в findings.json: поле result (2–3 строки: что сделано и где), file (путь к md), ask (вопросы одной строкой). "
+                  "Деньги не тратить, ничего не публиковать.")
+        cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json",
+               "--allowedTools", f"Read Grep Glob Write(/{KNOWLEDGE.parent}/projects/dadaria-reels/carousels/**) Edit(/{f})",
+               "--permission-mode", "dontAsk"]
+        try:
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=1200)
+            ok = r.returncode == 0
+        except Exception as e:  # noqa: BLE001
+            ok, r = False, None
+            print(f"approve: исполнитель не запустился: {e}")
+        d = json.loads(f.read_text())
+        it = next((x for x in d["items"] if x["id"] == fid), None)
+        if it is not None:
+            it["running"] = False
+            if not ok and not it.get("result"):
+                it["result"] = "Исполнитель не справился — Claude доделает в ближайшем чате."
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+    threading.Thread(target=work, daemon=True).start()
+
+
+class ApproveIn(BaseModel):
+    text: str = ""
+
+
 @app.post("/api/findings/{fid}/approve")
-def findings_approve(fid: str) -> dict[str, Any]:
+def findings_approve(fid: str, body: ApproveIn | None = None) -> dict[str, Any]:
     """17.11 её слова: «если я жму approve, то он идёт их и делает… кодексу или тебе, у кого больше лимитов».
     Одобрение идеи → заказ work.requested (kind auto) на проект; исполнителя выбирает дежурный."""
     from . import work as W
@@ -2094,10 +2130,14 @@ def findings_approve(fid: str) -> dict[str, Any]:
         raise HTTPException(404, f"нет карточки {fid}")
     if it.get("approved"):
         return {"ok": True, "work": it["approved"]}
+    if body and body.text.strip():
+        it.setdefault("answers", []).append(_save_answer("finding", fid, it["title"], body.text))
     ev = W.request("project:dadaria-reels", "auto", [f"finding:{fid}"],
                    note=f"Одобрено: «{it['title']}» — сделать по карточке; исполнитель Claude или Кодекс (у кого больше лимитов)")
     it["approved"] = ev["id"]
+    it["running"] = True
     f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    _approve_run(fid)
     return {"ok": True, "work": ev["id"]}
 
 
