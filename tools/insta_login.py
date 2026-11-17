@@ -100,6 +100,8 @@ def main():
         if not env_get("INSTAGRAM_TOKEN") or env_get("INSTAGRAM_USER_ID") == ig_id:
             values.update({"INSTAGRAM_TOKEN": long_tok, "INSTAGRAM_USER_ID": ig_id})  # основной аккаунт
         print(f"Instagram: @{user} — сохранён; основной аккаунт не тронут." if values.get("INSTAGRAM_USER_ID") != ig_id else f"Instagram: @{user} (основной)")
+    if not pick:
+        sys.exit("\n✗ Ничего не сохранено: Instagram не найден. Привяжите его к странице Facebook и запустите вход снова.")
     env_set(values)
     print(f"\n✓ Ключ {long_tok[:4]}… сохранён в .env. Напишите Claude «готово».")
 
