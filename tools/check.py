@@ -28,7 +28,7 @@ REQUIRED = [
     "projects/README.md",
     "engine/remotion/scripts/paths.py",
 ]
-SKIP_LINK_DIRS = {"research", "history", "node_modules", ".venv", "whisper.cpp", "public", "inbox", "work"}
+SKIP_LINK_DIRS = {"research", "history", "node_modules", ".venv", "whisper.cpp", "public", "inbox", "work", "cd-sources"}  # cd-sources: чужие репо для креативного директора (17.11), не наши ссылки
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 HARDCODED = re.compile(r"/Users/darabakaneva|remotion-short-video|Movies/Ролики|Mobile Documents|Desktop/(?:монтаж|Сайты)")
 CODE_DIRS = ["engine/factory", "engine/remotion/scripts", "engine/remotion/src", "engine/blender", "engine/hyperframes", "tools"]
