@@ -113,6 +113,7 @@ async function req<T>(url: string, init?: RequestInit): Promise<T> {
 const post = <T,>(url: string, body: unknown) =>
   req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
+export type Carousel = { id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string }[] };
 export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
@@ -155,6 +156,8 @@ export const api = {
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
+  carousels: () => req<Carousel[]>("/api/carousels"),
+  carouselNote: (project: string, name: string, text: string) => post<{ event: string }>(`/api/carousels/${project}/${name}/notes`, { text }),
   threads: () => req<ThreadsData>("/api/threads"),
   findings: () => req<{ items: { id: string; date: string; kind: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
   cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),

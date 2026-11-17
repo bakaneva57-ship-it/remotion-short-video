@@ -254,6 +254,60 @@ def insta_pull() -> dict[str, Any]:
         raise HTTPException(502, str(e)) from None
 
 
+# ---- Карусели (17.11): projects/*/carousels/<NN-имя>/png/*.png ----
+def _carousel_dirs() -> list[Path]:
+    from .paths import PROJECTS
+    return sorted(PROJECTS.glob("*/carousels/*/png"))
+
+
+@app.get("/api/carousels")
+def carousels() -> list[dict[str, Any]]:
+    from .paths import PROJECTS
+    from . import notes as N
+    res = N._resolutions()
+    out = []
+    for png in _carousel_dirs():
+        d = png.parent
+        proj = d.parents[1].name
+        slides = sorted(f.name for f in png.glob("*.png"))
+        if not slides:
+            continue
+        title = d.name
+        num = d.name.split("-")[0]
+        pas = PROJECTS / proj / "videos" / f"carousel-{num}" / "PASSPORT.md"
+        if pas.is_file():
+            first = pas.read_text(encoding="utf-8").splitlines()[:1]
+            if first:
+                title = first[0].lstrip("# ").strip() or title
+        cid = f"carousel:{proj}/{d.name}"
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides,
+                    "notes": [{"id": e["id"], "text": e["data"]["text"], "time": e["time"], **N.state(e, res)}
+                              for e in reversed(E.find("carousel.note", cid))]})
+    return out
+
+
+@app.get("/api/carousels/{project}/{name}/png/{fname}")
+def carousel_file(project: str, name: str, fname: str) -> FileResponse:
+    from .paths import PROJECTS
+    base = (PROJECTS / project / "carousels" / name / "png").resolve()
+    f = (base / fname).resolve()
+    if not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() != ".png":
+        raise HTTPException(404)
+    return FileResponse(f)
+
+
+@app.post("/api/carousels/{project}/{name}/notes")
+def carousel_note(project: str, name: str, body: NoteIn) -> dict[str, Any]:
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустая правка")
+    cid = f"carousel:{project}/{name}"
+    if not any(c["id"] == cid for c in carousels()):
+        raise HTTPException(404, "нет такой карусели")
+    ev = E.emit("carousel.note", cid, {"text": text}, actor="user", source="Студия: Карусели")
+    return {"event": ev["id"]}
+
+
 @app.get("/api/download/{path:path}")
 def download(path: str) -> FileResponse:
     """Файл из папки «Ролики» с заголовком «скачать» (исходное качество, без пережатия)."""

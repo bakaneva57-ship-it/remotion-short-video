@@ -1,0 +1,59 @@
+// «Карусели» (17.11): ленты слайдов 1080×1350 из projects/*/carousels/*/png, клик — крупно со стрелками, под каждой поле «Правка» (событие carousel.note в Базу).
+import { useEffect, useState } from "react";
+import { api, type Carousel } from "../api";
+import { Problem, useLoad } from "../ui/useLoad";
+
+const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}`;
+
+function One({ c, reload }: { c: Carousel; reload: () => void }) {
+  const [big, setBig] = useState<number | null>(null);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const n = c.slides.length;
+  useEffect(() => {
+    if (big === null) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") setBig((b) => (b === null ? b : Math.min(n - 1, b + 1)));
+      else if (e.key === "ArrowLeft") setBig((b) => (b === null ? b : Math.max(0, b - 1)));
+      else if (e.key === "Escape") setBig(null);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [big, n]);
+  const save = () => {
+    setBusy(true);
+    api.carouselNote(c.project, c.name, text).then(() => { setText(""); reload(); }, (e: Error) => alert(`Не сохранилось: ${e.message}`)).finally(() => setBusy(false));
+  };
+  return (
+    <section style={{ marginBottom: 18 }}>
+      <h3 style={{ margin: "0 0 6px" }}>{c.title} <small className="muted">{c.project} · {n} слайдов</small></h3>
+      <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
+        {c.slides.map((f, i) => (
+          <img key={f} src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
+            style={{ height: 300, aspectRatio: "1080 / 1350", width: 240, objectFit: "cover", borderRadius: 6, cursor: "zoom-in", flex: "none" }} />
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "flex-start" }}>
+        <textarea value={text} rows={2} placeholder="Правка к карусели: что поменять (номер слайда и суть)" onChange={(e) => setText(e.target.value)} style={{ flex: 1 }} />
+        <button disabled={busy || !text.trim()} onClick={save}>Сохранить правку</button>
+      </div>
+      {c.notes.map((x) => <p key={x.id} className="muted" style={{ margin: "4px 0 0" }}>{x.time.slice(0, 16).replace("T", " ")}: {x.text}</p>)}
+      {big !== null && (
+        <div onClick={() => setBig(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.85)", zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
+          <button onClick={(e) => { e.stopPropagation(); setBig(Math.max(0, big - 1)); }}>←</button>
+          <img src={src(c, c.slides[big])} alt={`Слайд ${big + 1}`} onClick={(e) => e.stopPropagation()} style={{ maxHeight: "94vh", maxWidth: "80vw" }} />
+          <button onClick={(e) => { e.stopPropagation(); setBig(Math.min(n - 1, big + 1)); }}>→</button>
+          <span style={{ position: "absolute", bottom: 10, color: "#fff" }}>{big + 1} / {n}</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function Carousels() {
+  const { data, error, reload } = useLoad(api.carousels);
+  if (error) return <Problem error={error} />;
+  if (!data) return <p className="muted">Загружаю…</p>;
+  if (!data.length) return <p className="muted">Каруселей пока нет: нужна папка projects/&lt;проект&gt;/carousels/&lt;имя&gt;/png.</p>;
+  return <div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
+}
