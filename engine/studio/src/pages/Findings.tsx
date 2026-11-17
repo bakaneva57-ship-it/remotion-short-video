@@ -4,17 +4,13 @@ import { api } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
 
-export default function Findings() {
+// 17.11 её слова: «давай не "выводы" а "инстаграм"» — карточки живут на странице Instagram
+export function FindingsList() {
   const { data, error } = useLoad(api.findings);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   return (
-    <div className="pm">
-      <section className="pm-goal">
-        <span className="pm-chip">Выводы</span>
-        <h1>Что мы узнали</h1>
-        <p style={{ color: "#cfcfcf", fontSize: 14, margin: "8px 0 0" }}>Итоги исследований, разборов рефов и замеров — коротко. Вопрос к тебе внизу карточки.</p>
-      </section>
+    <div className="pm" style={{ padding: 0 }}>
       {data.items.length === 0 && <p className="muted">Пока пусто — первое исследование появится здесь.</p>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 14, marginTop: 16 }}>
         {data.items.map((f) => (

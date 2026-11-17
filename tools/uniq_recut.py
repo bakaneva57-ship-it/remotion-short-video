@@ -30,6 +30,7 @@ def plate(text: str, w: int, out: Path) -> None:
 
 def main() -> None:
     src, plan = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
+    W, H = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src]).decode().strip().split(","))
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
     for k, v in plan["variants"].items():
         a, b = v["hook"]
@@ -48,6 +49,10 @@ def main() -> None:
         k_p = v.get("pitch", 1.05)
         if k_p != 1.0:
             fc += f"[{la}]aresample=48000,asetrate=48000*{k_p},aresample=48000,atempo={1 / k_p:.5f}[ap];"; la = "ap"
+        # картинка (её «приближение окей» 17.11): кадр крупнее на 6 % от центра — PDQ перестаёт узнавать (замер: ≥5 % → 6 % совпадений)
+        z = v.get("zoom", 1.06)
+        if z != 1.0:
+            fc += f"[{lv}]scale=trunc(iw*{z}/2)*2:-2,crop={W}:{H}[zv];"; lv = "zv"
         fc += f"[{lv}][1:v]overlay=0:0:enable='lt(t,3.5)'[ov]"
         out = src.with_name(f"{src.stem}-{k}.mp4")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", png, "-filter_complex", fc, "-map", "[ov]", "-map", f"[{la}]",

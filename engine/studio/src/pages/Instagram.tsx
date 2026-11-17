@@ -2,12 +2,15 @@
 import { useState } from "react";
 import { api, type InstaReel } from "../api";
 import { useLoad } from "../ui/useLoad";
+import { FindingsList } from "./Findings";
 
 export default function Instagram() {
   return (
     <div className="page">
       <h1>Instagram</h1>
       <InstaStats />
+      <h2 style={{ marginTop: 28 }}>Выводы: что снимать и как продавать</h2>
+      <FindingsList />
     </div>
   );
 }
