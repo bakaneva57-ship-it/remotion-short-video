@@ -281,8 +281,8 @@ def carousels() -> list[dict[str, Any]]:
                 title = first[0].lstrip("# ").strip() or title
         cid = f"carousel:{proj}/{d.name}"
         out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides,
-                    "notes": [{"id": e["id"], "text": e["data"]["text"], "time": e["time"], **N.state(e, res)}
-                              for e in reversed(E.find("carousel.note", cid))]})
+                    "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
+                              for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out
 
 
@@ -296,15 +296,21 @@ def carousel_file(project: str, name: str, fname: str) -> FileResponse:
     return FileResponse(f)
 
 
+class CarouselNoteIn(BaseModel):
+    text: str = ""
+
+
 @app.post("/api/carousels/{project}/{name}/notes")
-def carousel_note(project: str, name: str, body: NoteIn) -> dict[str, Any]:
+def carousel_note(project: str, name: str, body: CarouselNoteIn) -> dict[str, Any]:
     text = body.text.strip()
     if not text:
         raise HTTPException(400, "пустая правка")
     cid = f"carousel:{project}/{name}"
     if not any(c["id"] == cid for c in carousels()):
         raise HTTPException(404, "нет такой карусели")
-    ev = E.emit("carousel.note", cid, {"text": text}, actor="user", source="Студия: Карусели")
+    # 17.11: тип carousel.note не входил в схему Базы → правка не сохранялась; пишем обычной правкой к ролику-карусели
+    vid = f"video:{project}/carousel-{name.split('-')[0]}"
+    ev = E.emit("feedback.said", vid, {"quote": text, "kind": "note"}, actor="user", source="Студия: Карусели")
     return {"event": ev["id"]}
 
 
@@ -1172,7 +1178,7 @@ def clip_notes(source_id: str, n: int) -> dict[str, Any]:
     clip = f"clip:{source_id.lower()}-{n:02d}"
     from . import notes as N
     res = N._resolutions()
-    return {"notes": [{"id": e["id"], "text": e["data"]["text"], "time": e["time"], **N.state(e, res)}
+    return {"notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                       for e in reversed(E.find("clip.note", clip))],
             "work": W.status(f"{clip}-note")}
 

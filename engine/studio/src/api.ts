@@ -105,7 +105,7 @@ async function req<T>(url: string, init?: RequestInit): Promise<T> {
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
     if (r.status === 402) throw new SpendNeeded(body.spend ?? "Нужно подтвердить трату");
-    throw new Error(body.detail ?? `Ошибка ${r.status}`);
+    throw new Error(typeof body.detail === "string" ? body.detail : body.detail ? JSON.stringify(body.detail) : `Ошибка ${r.status}`);
   }
   return r.json() as Promise<T>;
 }
