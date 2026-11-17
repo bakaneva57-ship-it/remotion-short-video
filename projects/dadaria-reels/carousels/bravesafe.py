@@ -9,7 +9,7 @@ CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;ove
 .hook{position:absolute;left:0;right:0;text-align:center;font-size:58px;line-height:49px;font-weight:600;letter-spacing:-.2px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hook p+p{margin-top:48px}
 .name{position:absolute;left:0;right:0;top:100px;text-align:center;font-size:74px;line-height:76px;font-weight:500;letter-spacing:-.3px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.cap{position:absolute;left:0;right:0;text-align:center;font-size:40px;line-height:38px;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.5);padding:0 150px}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:40px;line-height:38px;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.5);padding:0 90px}
 .scr{position:absolute;border-radius:28px;box-shadow:0 0 0 1px #222}
 '''
 def render(D,pages):
@@ -24,8 +24,25 @@ def hook(photo,paras,top=170,shade=True):
     s=('<div class="shade" style="background:linear-gradient(#0006,#0000 38%)"></div>' if top<600 else '<div class="shade" style="background:linear-gradient(#0000 55%,#000a)"></div>') if shade else ''
     return f'<img class="ph" src="{photo}">{s}<div class="hook" style="top:{top}px">'+''.join(f'<p>{p}</p>' for p in paras)+'</div>'
 def named(photo,name,cap,cap_top=1010):
-    return (f'<img class="ph" src="{photo}"><div class="shade" style="background:linear-gradient(#0005,#0000 22%,#0000 62%,#0008)"></div>'
+    return (f'<img class="ph" src="{photo}"><div class="shade" style="background:linear-gradient(#0005,#0000 22%,#0000 55%,#000c)"></div>'
             f'<div class="name">{name}</div><div class="cap" style="top:{cap_top}px">{cap}</div>')
 def screen(img,paras,left,top,w,top_text=170):
     """чёрный слайд как у рефа со скрином-чата: текст + скрин."""
     return (f'<div class="hook" style="top:{top_text}px">'+''.join(f'<p>{p}</p>' for p in paras)+f'</div><img class="scr" style="left:{left}px;top:{top}px;width:{w}px" src="{img}">')
+
+# --- типы слайдов 6 и 8 рефа (разбор: knowledge/research/2026-11-18-карусель-brave-safe.md) ---
+CSS+='''.icon{position:absolute;left:472px;width:136px;height:136px;border-radius:32px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;box-shadow:0 4px 22px rgba(0,0,0,.35)}
+.lab{position:absolute;left:0;right:0;text-align:center;font-size:27px;line-height:30px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.half{position:absolute;left:0;width:1080px;height:675px;object-fit:cover}
+'''
+def icon(glyph,top,bg='linear-gradient(145deg,#7a5cff,#2b1a6b)',size=58):
+    return f'<div class="icon" style="top:{top}px;background:{bg};font-size:{size}px">{glyph}</div>'
+def split(top_photo,bot_photo,glyph,label,cap,top_pos='50% 50%',bot_pos='50% 50%',bg='linear-gradient(145deg,#7a5cff,#2b1a6b)',size=58):
+    """тип рефа №6: два фото 50/50, иконка на стыке, название под ней, подпись внизу"""
+    return (f'<img class="half" style="top:0;object-position:{top_pos}" src="{top_photo}"><img class="half" style="top:675px;object-position:{bot_pos}" src="{bot_photo}">'
+            '<div class="shade" style="background:linear-gradient(#0000 52%,#000c)"></div>'
+            f'{icon(glyph,607,bg,size)}<div class="lab" style="top:752px">{label}</div><div class="cap" style="top:1000px">{cap}</div>')
+def final(photo,cap,glyph,label,cap_top=880,bg='linear-gradient(145deg,#7a5cff,#2b1a6b)',size=58,pos='50% 50%'):
+    """тип рефа №8: атмосферное фото, подпись, иконка внизу, название под ней"""
+    return (f'<img class="ph" style="object-position:{pos}" src="{photo}"><div class="shade" style="background:linear-gradient(#0000 40%,#000b)"></div>'
+            f'<div class="cap" style="top:{cap_top}px">{cap}</div>{icon(glyph,1090,bg,size)}<div class="lab" style="top:1236px">{label}</div>')
