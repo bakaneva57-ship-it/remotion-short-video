@@ -18,13 +18,17 @@ def call(host, path, tok, **p):
 
 nick = sys.argv[1] if len(sys.argv) > 1 else input("Ник нового Инстаграма (без @): ").strip()
 tok = "".join(getpass.getpass("Вставьте ключ (буквы не видно), Enter: ").split())  # убрать пробелы и переносы
+half = len(tok) // 2
+if len(tok) % 2 == 0 and tok[:half] == tok[half:]:
+    tok = tok[:half]
+    print("(ключ был вставлен дважды — взял один)")
 print(f"Ключ начинается на {tok[:4]}…, длина {len(tok)}")
 FB = "https://graph.facebook.com/v21.0"
 me, err1 = call("https://graph.instagram.com/v21.0", "me", tok, fields="user_id,username")
 if not me:  # ключ единого входа (EAA…): ищем Instagram-пользователя
     base, err2 = call(FB, "me", tok, fields="id,name")
     if not base:
-        sys.exit(f"✗ Ключ не подошёл.\n  Instagram: {err1}\n  Facebook: {err2}")
+        sys.exit(f"✗ Ключ не подошёл.\n  Instagram: {err1}\n  Facebook: {(err2 or '').replace(tok, '<ключ>')}")
     ig, _ = call(FB, base["id"], tok, fields="id,username")  # ключ сразу Instagram-пользователя
     if not (ig and ig.get("username")):
         ig = None
