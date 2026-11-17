@@ -1,0 +1,100 @@
+[
+  {
+    "file": "01-overview.png",
+    "url": "http://127.0.0.1:8765/ready",
+    "selector": "document.querySelector('.rd-list')",
+    "clip": {
+      "x": 204,
+      "y": 349.34375,
+      "width": 1136,
+      "height": 650,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:19:54.531Z"
+  },
+  {
+    "file": "02-topics.png",
+    "url": "http://127.0.0.1:8765/instagram",
+    "selector": "document.querySelector('.recipe-card')",
+    "clip": {
+      "x": 204,
+      "y": 97.59375,
+      "width": 574,
+      "height": 521.796875,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:19:56.112Z"
+  },
+  {
+    "file": "03-montage.png",
+    "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
+    "selector": "document.querySelector('.rv-player')",
+    "clip": {
+      "x": 204,
+      "y": 160.09375,
+      "width": 327.75,
+      "height": 585.5,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:19:57.879Z"
+  },
+  {
+    "file": "04-review.png",
+    "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
+    "selector": "document.querySelector('.rv-head')",
+    "clip": {
+      "x": 204,
+      "y": 12,
+      "width": 1136,
+      "height": 160.09375,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:19:59.905Z"
+  },
+  {
+    "file": "05-feedback.png",
+    "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
+    "selector": "document.querySelector('.rv-compose')",
+    "clip": {
+      "x": 523.75,
+      "y": 320.59375,
+      "width": 812.25,
+      "height": 149.5,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:20:02.331Z"
+  },
+  {
+    "file": "06-ready.png",
+    "url": "http://127.0.0.1:8765/ready",
+    "selector": "[...document.querySelectorAll('.rd-item')].find(x=>x.textContent.includes('Я не программист'))",
+    "clip": {
+      "x": 204,
+      "y": 477.34375,
+      "width": 575,
+      "height": 292.5,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:20:07.533Z"
+  },
+  {
+    "file": "07-start.png",
+    "url": "http://127.0.0.1:8765/inbox",
+    "selector": "document.querySelector('.uploader')",
+    "clip": {
+      "x": 204,
+      "y": 137.59375,
+      "width": 1136,
+      "height": 176.5,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:20:09.033Z"
+  }
+]
