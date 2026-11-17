@@ -1898,6 +1898,13 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
 
 
 # ---------- Уникализация (её ответ 16.11: «отдельная вкладка слева "уникализация" и прогоним там любой ролик "хорошо"/"отлично"») ----------
+@app.get("/api/findings")
+def findings_get() -> dict[str, Any]:
+    """Страница «Выводы» (её решение 17.11): итоги исследований и разборов карточками. Источник knowledge/findings.json."""
+    f = KNOWLEDGE / "findings.json"
+    return {"items": json.loads(f.read_text()).get("items", []) if f.is_file() else []}
+
+
 @app.get("/api/uniq")
 def uniq_get() -> dict[str, Any]:
     f = KNOWLEDGE / "uniq.json"

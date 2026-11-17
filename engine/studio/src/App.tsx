@@ -22,6 +22,7 @@ import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
 import Threads from "./pages/Threads";
 import Uniq from "./pages/Uniq";
+import Findings from "./pages/Findings";
 import Instagram from "./pages/Instagram";
 import Plan from "./pages/Plan";
 import Board from "./pages/Board";
@@ -36,6 +37,7 @@ const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/studio", label: "Студия", help: "nav.styles" },
   { to: "/inbox", label: "Загрузить", help: "nav.upload" },
   { to: "/plan", label: "План", help: "nav.plan" },
+  { to: "/findings", label: "Выводы", help: "nav.plan" },
   { to: "/threads", label: "Threads", help: "nav.plan" },
   { to: "/instagram", label: "Instagram", help: "nav.plan" },
   { to: "/uniq", label: "Уникализация", help: "nav.plan" },
@@ -126,6 +128,7 @@ export default function App() {
           <Route path="/plan" element={<Plan />} />
           <Route path="/threads" element={<Threads />} />
           <Route path="/uniq" element={<Uniq />} />
+          <Route path="/findings" element={<Findings />} />
           <Route path="/instagram" element={<Instagram />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/ready" element={<Ready />} />
