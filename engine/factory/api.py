@@ -2088,18 +2088,23 @@ def _approve_run(fid: str) -> None:
     import subprocess, threading
     def work() -> None:
         f = KNOWLEDGE / "findings.json"
-        prompt = (f"Ты исполнитель контент-завода. Её одобренная карточка id={fid} в knowledge/findings.json (прочитай её целиком, "
-                  "включая answers — это её дополнения, часто голосом). Сделай первый реальный шаг: для карусели — план слайдов "
-                  "(текст каждого слайда её голосом, какое фото нужно: только качественные, из её галереи или сток), файл "
-                  f"projects/dadaria-reels/carousels/idea-{fid}.md; для сценария/гипотезы — черновик в том же месте. "
-                  "Чего не знаешь о её опыте — НЕ выдумывай, а задай 2–4 коротких вопроса-интервью. Затем отредактируй карточку "
-                  "в findings.json: поле result (2–3 строки: что сделано и где), file (путь к md), ask (вопросы одной строкой). "
-                  "Деньги не тратить, ничего не публиковать.")
+        # 18.11 её слова: «не обязательно ждать моего сообщения в чате… после того, как я на кнопку нажала, ты должен начать их
+        # собирать… чтобы я не помнила все подряд». Исполнитель собирает карусель целиком, вопросы — только в дополнение.
+        car = KNOWLEDGE.parent / "projects/dadaria-reels/carousels"
+        prompt = (f"Ты исполнитель контент-завода (~/content-factory). Её одобренная карточка id={fid} в knowledge/findings.json "
+                  "(прочитай целиком, answers — её дополнения, часто голосом). СОБЕРИ ГОТОВУЮ КАРУСЕЛЬ, не только план: "
+                  f"папка {car}/<NN>-<коротко>/ (NN — следующий номер) по образцу 02-esli-by-ya (build.py, html, 1080×1350, png/ внутри — "
+                  "так она видна в Студии). Сборка: engine/remotion/.venv/bin/python build.py. Фото только качественные: tools/photos_find.py "
+                  "или бесплатный сток; скрины Студии: node tools/studio_shot.mjs <папка> /<страница>. Не выдумывать факты о ней: где "
+                  "не хватает её истории — бери безопасный вариант и задай 2–4 вопроса. Проверь каждый PNG глазами. caption.txt — подпись "
+                  "без длинных тире. Затем в findings.json у карточки: result (что собрано, где смотреть: Студия → «Карусели»), ask "
+                  "(вопросы, если есть). Деньги не тратить, ничего не публиковать, не удалять, не коммитить.")
         cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json",
-               "--allowedTools", f"Read Grep Glob Write(/{KNOWLEDGE.parent}/projects/dadaria-reels/carousels/**) Edit(/{f})",
+               "--allowedTools", f"Read Grep Glob Write(/{car}/**) Edit(/{car}/**) Edit(/{f}) Bash(engine/remotion/.venv/bin/python:*) "
+               "Bash(python3:*) Bash(node tools/studio_shot.mjs:*) Bash(curl:*) Bash(ls:*) Bash(mkdir:*) Bash(cp:*) Bash(cd:*)",
                "--permission-mode", "dontAsk"]
         try:
-            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=1200)
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=3600)
             ok = r.returncode == 0
         except Exception as e:  # noqa: BLE001
             ok, r = False, None

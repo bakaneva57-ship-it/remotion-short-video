@@ -68,9 +68,9 @@ export function FindingsList({ onAnswer, page }: { onAnswer?: (title: string) =>
             {sec.approve && !f.ask && <AnswerBox answers={f.answers} placeholder="Что добавить: нравится / поменять / моя история (можно голосом 🎙)"
               onSend={(t) => api.findingAnswer(f.id, t).then(reload)} />}
             {sec.approve && (f.approved
-              ? <p className="fd-ok">{f.running ? "⏳ Одобрено — исполнитель делает первый шаг (план + вопросы тебе), итог появится здесь" : "✓ Одобрено"}</p>
+              ? <p className="fd-ok">{f.running ? "⏳ Одобрено — собираю карусель, она появится в «Каруселях» внизу" : "✓ Одобрено"}</p>
               : <><button type="button" className="small-btn fd-approve" onClick={() => approve(f.id)}>Одобрить — сделать</button>
-                <small className="muted fd-hint">После нажатия Claude сам берёт идею: план слайдов + вопросы-интервью тебе здесь же; твои дополнения выше учитываются</small></>)}
+                <small className="muted fd-hint">После нажатия Claude сразу собирает карусель целиком; твои дополнения выше учитываются</small></>)}
             {f.ask && <div className="fd-ask"><span>❓ {f.ask}</span>
               <AnswerBox answers={f.answers} onSend={(t) => api.findingAnswer(f.id, t).then(reload)} />
               {onAnswer && <button type="button" className="kit-link" onClick={() => onAnswer(f.title)}>обсудить в чате</button>}</div>}
