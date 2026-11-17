@@ -1,5 +1,8 @@
 # CHANGELOG завода — паспорт изменений системы
 
+## 17.11.2026: разбор её подписок (запись экрана)
+- `knowledge/me/her-subs-review-2026-11-17.md`: расшифровка (gigaam), таблица аккаунтов, паттерны вкуса, «Что меняем»; дополнены `portrait.md`, `creative-director.md`; 4 карточки в `findings.json`.
+
 ## 2026-11-17 — Студия: страница «Карусели»
 - Меню «Карусели» (`/carousels`), `engine/studio/src/pages/Carousels.tsx`: лента слайдов 1080×1350 из `projects/*/carousels/<NN-имя>/png/*.png`, клик — крупно со стрелками (← → Esc), заголовок из первой строки `videos/carousel-NN/PASSPORT.md`, под лентой поле «Правка».
 - API: `GET /api/carousels`, `GET /api/carousels/{проект}/{папка}/png/{файл}`, `POST /api/carousels/{проект}/{папка}/notes` → событие Базы `carousel.note`, subject `carousel:<проект>/<папка>`. Нужен перезапуск Студии (сделан).
