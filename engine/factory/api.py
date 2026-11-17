@@ -1978,8 +1978,28 @@ def uniq_get() -> dict[str, Any]:
             vs.append({**v, "id": pid, "url": url})
         o = Path(rec.get("original", ""))
         orig = f"/files/renders/{o.relative_to(RENDERS)}" if rec.get("original") and o.is_file() and o.is_relative_to(RENDERS) else None
-        out.append({"name": rec.get("title") or name, "made": rec.get("made"), "original": orig, "source": rec.get("source"), "variants": vs})
+        out.append({"key": name, "name": rec.get("title") or name, "made": rec.get("made"), "original": orig, "source": rec.get("source"), "variants": vs})
     return {"videos": out}
+
+
+class UniqMarkIn(BaseModel):
+    video: str
+    variant: str
+    mark: str  # posted | skip | maybe | ""
+
+
+@app.post("/api/uniq/mark")
+def uniq_mark(body: UniqMarkIn) -> dict[str, Any]:
+    """Цвет плашки версии (её решение 17.11: «цветами выбирала… выложила или нет»)."""
+    if body.mark not in ("posted", "skip", "maybe", ""):
+        raise HTTPException(400, "mark: posted | skip | maybe")
+    f = KNOWLEDGE / "uniq.json"
+    data = json.loads(f.read_text())
+    v = data["videos"][body.video]["variants"][body.variant]
+    v["mark"] = body.mark
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    E.emit("decision.recorded", "project:dadaria-reels", {"topic": "уникализация: отметка версии", "quote": f"{body.video}/{body.variant}: {body.mark or 'снята'}", "kind": "uniq_mark"}, actor="user", source="Студия: уникализация")
+    return {"ok": True}
 
 
 # ---------- Threads (её «да» 16.11): режим, темы, очередь постов; публикует tools/threads_queue.py ----------
