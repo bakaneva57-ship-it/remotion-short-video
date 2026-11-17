@@ -7,6 +7,7 @@
 
 | Проект | Что | Статус |
 |---|---|---|
+| [`closeness`](closeness/README.md) | «Соседи на одной планете»: YouTube-эссе о близости, вере и ИИ | сценарий v1, аниматик первых 90 секунд |
 | [`avtomontazh-reel`](avtomontazh-reel/README.md) | Ролик про автомонтаж («как монтировать с Claude») | v5 на 29.10 |
 | [`blender-dialog`](blender-dialog/README.md) | 3D-диалог из Blender (блочные персонажи по фото) | работа 24.10–25.10 |
 | [`busan`](busan/README.md) | Пусан: ТикТок-ролики и мини-влоги о городе | старт (план) |
