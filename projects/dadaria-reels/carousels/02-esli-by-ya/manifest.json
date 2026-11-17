@@ -2,122 +2,113 @@
   {
     "question": "городом",
     "answer": "Сеул.",
-    "her": 2,
+    "her": [
+      "old-1118/her/2.jpg",
+      29
+    ],
     "top": [
-      "сеул_40",
-      [
-        0,
-        0.415,
-        0.85,
-        0.55
-      ]
+      "hq/sul-top.jpg",
+      40
     ],
     "bottom": [
-      "сеул_39",
-      [
-        0.51,
-        0.16,
-        1,
-        0.305
-      ]
+      "hq/sul-bot.jpg",
+      50
     ]
   },
   {
     "question": "временем года",
     "answer": "Зима.",
-    "her": 5,
+    "her": [
+      "hq/zima-her.jpg",
+      52
+    ],
     "top": [
-      "снег_2",
-      [
-        0,
-        0.0,
-        1,
-        0.24
-      ]
+      "hq/zima-top.jpg",
+      50
     ],
     "bottom": [
-      "снег_8",
-      [
-        0.04,
-        0.13,
-        0.93,
-        0.3
-      ]
+      "hq/zima-bot.jpg",
+      35
     ]
   },
   {
     "question": "цветком",
     "answer": "Роза.",
-    "her": 3,
+    "her": [
+      "hq/roza-her.jpg",
+      41
+    ],
     "top": [
-      "цветок_4",
-      [
-        0.14,
-        0.59,
-        0.96,
-        0.76
-      ]
+      "hq/roza-top.jpg",
+      20
     ],
     "bottom": [
-      "цветок_10",
-      [
-        0.02,
-        0.2,
-        0.98,
-        0.77
-      ]
+      "hq/roza-bot.jpg",
+      55
     ]
   },
   {
     "question": "стихией",
     "answer": "Вода.",
-    "her": 8,
+    "her": [
+      "old-1118/her/8.jpg",
+      48
+    ],
     "top": [
-      "водопад_1",
-      null
+      "hq/voda-top.jpg",
+      50
     ],
     "bottom": [
-      "водопад_10",
-      null
+      "hq/voda-bot.jpg",
+      50
     ]
   },
   {
     "question": "работой",
     "answer": "Продюсер.",
-    "her": 7,
+    "her": [
+      "hq/rabota-her.jpg",
+      30
+    ],
     "top": [
-      "ноутбук_2",
-      null
+      "hq/rabota-top.jpg",
+      65
     ],
     "bottom": [
-      "ноутбук_10",
-      null
+      "hq/rabota-bot.jpg",
+      70
     ]
   },
   {
     "question": "местом силы",
     "answer": "Океан.",
-    "her": 4,
+    "her": [
+      "hq/okean-her.jpg",
+      82
+    ],
     "top": [
-      "море_5",
-      null
+      "hq/okean-top.jpg",
+      70
     ],
     "bottom": [
-      "море_6",
-      null
+      "hq/okean-bot.jpg",
+      60
     ]
   },
   {
     "question": "временем суток",
     "answer": "Ночь.",
-    "her": 1,
+    "her": [
+      "hq/noch-her.jpg",
+      50
+    ],
     "top": [
-      "город_9",
-      null
+      "hq/noch-top.jpg",
+      45
     ],
     "bottom": [
-      "ночь_1",
-      null
+      "hq/noch-bot.jpg",
+      55
     ]
   }
 ]
