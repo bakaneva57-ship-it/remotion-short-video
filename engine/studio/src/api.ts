@@ -1,8 +1,8 @@
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean; note?: string; ask?: string; answers?: { time: string; text: string }[] };
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean; note?: string; ask?: string; answers?: { time: string; text: string }[]; done_at?: string };
 export type PlanColumn = { id: string; name: string; sub?: string; color: string };
-export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done?: string[]; tomorrow?: string }[]; columns?: PlanColumn[];
+export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done?: string[]; tomorrow?: string; focus?: string }[]; week?: { marks: Record<string, { reached?: boolean | null; you?: string; key?: string }>; summary: Record<string, string> }; columns?: PlanColumn[];
   stages?: { k: string; t: string; done_when: string; s: "done" | "now" | "next" }[];
   tasks: PlanTask[]; goals: { title: string; progress: number; note: string }[] };
 export type MeTask = { kind: string; key: string; title: string; video?: string; link: string; time: string; path?: string;
@@ -165,6 +165,7 @@ export const api = {
   planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),
   planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
+  planWeek: (kind: string, key: string, value: unknown) => post<{ ok: boolean }>("/api/plan/week", { kind, key, value }),
   planColumns: (columns: PlanColumn[]) => post<{ ok: boolean }>("/api/plan/columns", { columns }),
   planIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/plan/idea", { text }),
   planTask: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),

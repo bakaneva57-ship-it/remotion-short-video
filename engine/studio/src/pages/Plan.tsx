@@ -10,6 +10,7 @@ import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
 import { FindingsList } from "./Findings";
 import { Collapse, Limited } from "../ui/Collapse";
+import Week from "./Week";
 
 const PATH = [
   { k: "А", t: "Студия собрана", s: "done" },
@@ -67,6 +68,7 @@ export default function Plan() {
   const vids = useLoad(api.videos);
   const last = iso(new Date());
   const [pick, setPick] = useState<string | null>(null);
+  const [view, setView] = useState<"day" | "week">("day");
   const [saved, setSaved] = useState("");  // 16.11: после ответа карточка уходит Claude — показать, что ответ сохранён
   if (plan.error) return <Problem error={plan.error} />;
   if (!plan.data) return <p className="muted">Загружаю…</p>;
@@ -80,6 +82,9 @@ export default function Plan() {
   const reels = (vids.data ?? []).flatMap((p) => p.videos).filter((v) => !v.hidden && v.file).slice(0, 6);
   return (
     <div className="pm">
+      <div className="pm-tabs"><button className={view === "day" ? "on" : ""} onClick={() => setView("day")}>День</button>
+        <button className={view === "week" ? "on" : ""} onClick={() => setView("week")}>Неделя</button></div>
+      {view === "week" ? <Week d={d} reload={plan.reload} /> : <>
       <section className="pm-goal">
         <span className="pm-chip">Цель</span>
         <h1>Ролики выходят с Claude лучше, чем одной, — и потоком по скрипту</h1>
@@ -150,6 +155,7 @@ export default function Plan() {
       </section>
       <h2 className="pm-h" style={{ marginTop: 24 }}>Выводы исследований</h2>
       <FindingsList page="plan" />
+      </>}
     </div>
   );
 }

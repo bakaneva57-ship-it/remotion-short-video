@@ -73,3 +73,37 @@
 .fd-ask > span { font-size: 12px; }
 .ig-bottom { margin: 14px 0 0; font-size: 13px; } .ig-coll .kit-clamp { max-height: 0 !important; }
 .pm.fd-wrap { display: block; padding: 0; max-width: none; width: auto; }
+
+/* «Неделя»: 7 колонок пн–вс (17.11) */
+.pm-tabs { grid-column: 1 / -1; display: flex; gap: 6px; }
+.pm-tabs button { border: 0; background: #e9ebef; border-radius: 99px; padding: 6px 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.pm-tabs button.on { background: var(--ink); color: var(--lime); }
+.wk { grid-column: 1 / -1; display: grid; gap: 10px; }
+.wk-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wk-head h2 { margin: 0; } .wk-head h2 small { font-weight: 500; font-size: 13px; opacity: .65; margin-left: 6px; }
+.wk-head button { border: 0; background: #e9ebef; border-radius: 99px; min-width: 30px; height: 30px; font-size: 16px; cursor: pointer; padding: 0 10px; }
+.wk-head button:disabled { opacity: .35; cursor: default; }
+.wk-score { margin-left: auto; font-size: 13px; }
+.wk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.wk-day { background: #f4f5f7; border-radius: 14px; padding: 8px; display: grid; gap: 8px; border-top: 4px solid #d5d8de; }
+.wk-day.today { border-top-color: var(--you); background: var(--you-bg); }
+.wk-day.sun { background: #eef0f7; }
+.wk-day.ok { border-top-color: var(--ready); } .wk-day.no { border-top-color: #c4423a; }
+.wk-day h3 { margin: 0; font-size: 14px; } .wk-day h3 small { opacity: .6; font-weight: 500; margin-left: 4px; }
+.wk-rest { margin: 0; font-size: 11px; opacity: .7; line-height: 1.3; }
+.wk-day b { font-size: 12px; display: block; margin-bottom: 3px; } .wk-day b i { font-style: normal; background: var(--lime); border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+.wk-field { width: 100%; box-sizing: border-box; font: inherit; font-size: 12px; line-height: 1.35; border: 1px solid #d5d8de; border-radius: 8px; padding: 5px 7px; background: #fff; resize: vertical; }
+.wk-reach { display: flex; gap: 4px; margin-top: 4px; }
+.wk-reach button { flex: 1; border: 1px solid #d5d8de; background: #fff; border-radius: 8px; padding: 4px 0; font-size: 12px; font-weight: 700; cursor: pointer; }
+.wk-reach button.on { background: var(--ready); color: #fff; border-color: var(--ready); }
+.wk-reach button.off { background: #c4423a; color: #fff; border-color: #c4423a; }
+.wk-who.ai { background: var(--soft); border-radius: 8px; padding: 6px 7px; }
+.wk-who ul { margin: 0; padding-left: 14px; font-size: 12px; line-height: 1.35; }
+.wk-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.wk-sum, .wk-chart { background: #f4f5f7; border-radius: 14px; padding: 10px 12px; } .wk-sum b, .wk-chart b { font-size: 14px; display: block; margin-bottom: 6px; }
+.wk-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 110px; align-items: end; }
+.wk-bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.wk-bar i { width: 100%; background: var(--ink); border-radius: 6px 6px 0 0; min-height: 2px; } .wk-bar i.today { background: var(--you); }
+.wk-bar em { font-style: normal; font-size: 11px; opacity: .7; margin-top: 3px; } .wk-num { font-size: 11px; font-weight: 700; }
+@media (max-width: 1100px) { .wk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .wk-grid, .wk-bottom { grid-template-columns: 1fr; } }

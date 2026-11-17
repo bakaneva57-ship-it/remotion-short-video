@@ -1908,9 +1908,32 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     if not task:
         raise HTTPException(404, f"нет задачи {task_id}")
     task["status"] = body.status
+    if body.status == "done" and not task.get("done_at"):
+        task["done_at"] = datetime.now().date().isoformat()  # 17.11: день, когда сделано — для недели на «Плане»
     PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     E.emit("decision.recorded", "ws:factory", {"topic": "статус задачи в плане", "quote": f"{task['title']}: {body.status}", "kind": "plan"},
            actor="user", source="studio:plan")
+    return {"ok": True}
+
+
+class WeekIn(BaseModel):
+    kind: str  # reached | you | key | summary
+    key: str   # дата дня (reached/you/key) или понедельник недели (summary)
+    value: Any = None
+
+
+@app.post("/api/plan/week")
+def plan_week(body: WeekIn) -> dict[str, Any]:
+    """Вид «Неделя» на «Плане»: отметка «достигнута», что сделала она, ключевая задача дня, итог недели. Хранится в plan.json → week."""
+    if body.kind not in ("reached", "you", "key", "summary"):
+        raise HTTPException(400, "kind: reached, you, key или summary")
+    data = json.loads(PLAN_FILE.read_text())
+    w = data.setdefault("week", {"marks": {}, "summary": {}})
+    if body.kind == "summary":
+        w.setdefault("summary", {})[body.key] = str(body.value or "")
+    else:
+        w.setdefault("marks", {}).setdefault(body.key, {})[body.kind] = body.value
+    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     return {"ok": True}
 
 
