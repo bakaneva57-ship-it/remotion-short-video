@@ -74,16 +74,26 @@ def main():
     if "instagram_manage_insights" not in d.get("scopes", []):
         print("⚠ нет instagram_manage_insights — охваты не придут. Добавьте право в «Разрешения и функции» и войдите снова.")
 
-    ig_id = None
+    accs = []
     for page in get("me/accounts", fields="name,instagram_business_account{id,username}", access_token=long_tok).get("data", []):
         acc = page.get("instagram_business_account")
         if acc:
-            ig_id = acc["id"]
-            print(f"Instagram: @{acc.get('username')} (страница «{page.get('name')}»)")
-            break
-    values = {"INSTAGRAM_TOKEN": long_tok, "INSTAGRAM_APP_ID": app_id, **({"INSTAGRAM_CONFIG_ID": config} if config else {})}
-    if ig_id:
-        values["INSTAGRAM_USER_ID"] = ig_id
+            accs.append((acc["id"], acc.get("username", ""), page.get("name")))
+    for i, (_, u, pg) in enumerate(accs, 1):
+        print(f"  {i}) @{u} (страница «{pg}»)")
+    if not accs:
+        print("⚠ Instagram не найден: аккаунт должен быть профессиональным и привязан к странице Facebook.")
+    pick = accs[int(input("Какой аккаунт сохранить? номер: ") or 1) - 1] if len(accs) > 1 else (accs[0] if accs else None)
+    values = {"INSTAGRAM_APP_ID": app_id, **({"INSTAGRAM_CONFIG_ID": config} if config else {})}
+    if pick:
+        ig_id, user = pick[0], pick[1]
+        values[f"INSTAGRAM_TOKEN__{user}"] = long_tok
+        values[f"INSTAGRAM_USER_ID__{user}"] = ig_id
+        known = [a for a in (env_get("INSTAGRAM_ACCOUNTS") or "").split(",") if a]
+        values["INSTAGRAM_ACCOUNTS"] = ",".join(dict.fromkeys(known + [user]))
+        if not env_get("INSTAGRAM_TOKEN") or env_get("INSTAGRAM_USER_ID") == ig_id:
+            values.update({"INSTAGRAM_TOKEN": long_tok, "INSTAGRAM_USER_ID": ig_id})  # основной аккаунт
+        print(f"Instagram: @{user} — сохранён; основной аккаунт не тронут." if values.get("INSTAGRAM_USER_ID") != ig_id else f"Instagram: @{user} (основной)")
     env_set(values)
     print(f"\n✓ Ключ {long_tok[:4]}… сохранён в .env. Напишите Claude «готово».")
 
