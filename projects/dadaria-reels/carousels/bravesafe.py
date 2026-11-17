@@ -8,8 +8,8 @@ CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;ove
 .shade{position:absolute;inset:0}
 .hook{position:absolute;left:0;right:0;text-align:center;font-size:58px;line-height:49px;font-weight:600;letter-spacing:-.2px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hook p+p{margin-top:48px}
-.name{position:absolute;left:0;right:0;top:100px;text-align:center;font-size:74px;line-height:76px;font-weight:500;letter-spacing:-.3px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.cap{position:absolute;left:0;right:0;text-align:center;font-size:40px;line-height:38px;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.5);padding:0 90px}
+.name{position:absolute;left:0;right:0;top:100px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:84px;line-height:94px;font-weight:400;letter-spacing:-1px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:42px;line-height:46px;font-weight:400;text-shadow:0 2px 12px rgba(0,0,0,.5);padding:0 90px}
 .scr{position:absolute;border-radius:28px;box-shadow:0 0 0 1px #222}
 '''
 def render(D,pages):
