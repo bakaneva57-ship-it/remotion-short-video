@@ -454,6 +454,9 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     ttl = (plan or {}).get("title") or {}
     ttl_words = _words(f"{ttl.get('text', '')} {ttl.get('sub', '')}".replace("*", ""))
     band_dup = [c for c in band if not (ttl_words and c["from"] < float(ttl.get("to", 0)) + 0.5 and _words(c["s"]) and _words(c["s"]) <= ttl_words)]
+    # 17.11 «Дананг» 66 с: фраза-акцент антиквой («Попробуем ещё раз») поверх той же речи — не дубль, как и заголовок
+    band_dup = [c for c in band_dup if not any(x["from"] - 0.5 <= c["from"] <= x["to"] + 0.5 and _words(c["s"])
+                                               and _words(c["s"]) <= _words(x.get("text", "")) for x in acc)]
     dup = repeated_phrases(band_dup)
     maybe = [t for t in repeated_phrases(band_dup, n=2) if all(abs(t - d) > 1.0 for d in dup)]
     add("dup_phrase", "Фраза не повторяется дублем (оставлен последний вариант)", 8, dup,
