@@ -1,3 +1,4 @@
+import { VoiceInput, VoiceTextarea } from "../ui/VoiceField";
 // Этаж 3 — стиль: шапка (+ «Добавить рефы по ссылкам») и вкладки Обзор, Рефы, Паттерны, Правила, Мои ролики.
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -50,7 +51,7 @@ function AddRefs({ style, onDone }: { style: string; onDone: () => void }) {
   return (
     <section className="card add-refs">
       <div className="title-row"><h3>Добавить рефы по ссылкам</h3><Help k="style.addrefs" /></div>
-      <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)}
+      <VoiceTextarea rows={2} value={text} onValueChange={setText}
         placeholder="https://www.instagram.com/reel/…   по одной ссылке в строке" aria-label="Ссылки на ролики автора" />
       <div className="row">
         <button onClick={() => send(false, urls)} disabled={urls.length === 0}>Скачать и разобрать{urls.length > 1 ? ` (${urls.length})` : ""}</button>
@@ -218,7 +219,7 @@ function Questions({ videoId, items, seek, onAnswered }: { videoId: string; item
               ▶ {String(q.at).replace(".", ",")} с</button>}
             {q.answer ? <div className="muted">Ваш ответ: {q.answer}</div> : (
               <div className="row">
-                <input value={draft[q.id] ?? ""} onChange={(e) => setDraft({ ...draft, [q.id]: e.target.value })}
+                <VoiceInput value={draft[q.id] ?? ""} onValueChange={(v) => setDraft({ ...draft, [q.id]: v })}
                   onKeyDown={(e) => e.key === "Enter" && send(q)} placeholder="Ваш ответ" aria-label={`Ответ: ${q.text}`} />
                 <button className="small-btn" onClick={() => send(q)} disabled={!(draft[q.id] ?? "").trim()}>Отправить</button>
               </div>
@@ -290,7 +291,7 @@ function VideoCard({ v }: { v: StyleFull["videos"][number] }) {
             </li>
           ))}
         </ul>
-        <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label={`Комментарий к ролику ${v.title}`}
+        <VoiceTextarea rows={2} value={text} onValueChange={setText} aria-label={`Комментарий к ролику ${v.title}`}
           placeholder="Одним предложением: что хорошо и что исправить (секунда возьмётся из плеера)"
           onKeyDown={(e) => e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim() && send()} />
         <div className="row">

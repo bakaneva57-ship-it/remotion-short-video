@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "./VoiceField";
 // Чат с креативным директором (её решение 17.11: «в выводах дай возможность мне тебе ответить… общаться в чате на этой странице
 // именно с упакованным креативным директором»). Сервер запускает Claude Code без окна, роль knowledge/roles/creative-director.md.
 import { useEffect, useRef, useState } from "react";
@@ -37,7 +38,7 @@ export function CdChat({ card, onCardUsed }: { card: string; onCardUsed: () => v
       </div>
       {card && <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 4 }}>Ответ на: {card} <button onClick={onCardUsed} style={{ marginLeft: 6 }}>×</button></div>}
       {err && <div style={{ fontSize: 12, color: "#ff8080" }}>{err}</div>}
-      <textarea ref={area} value={text} onChange={(e) => setText(e.target.value)} rows={3} placeholder="Сообщение…"
+      <VoiceTextarea ref={area} value={text} onValueChange={setText} rows={3} placeholder="Сообщение…"
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
         style={{ width: "100%", boxSizing: "border-box", borderRadius: 10, padding: 8, fontSize: 13, background: "#1c1c1c", color: "#eee", border: "1px solid #333", resize: "none" }} />
       <button onClick={send} disabled={busy || !text.trim()} style={{ marginTop: 6, padding: "8px", borderRadius: 10 }}>{busy ? "Отвечает…" : "Отправить"}</button>

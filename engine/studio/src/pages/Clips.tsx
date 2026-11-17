@@ -1,3 +1,4 @@
+import { VoiceInput, VoiceTextarea } from "../ui/VoiceField";
 // Страница «Нарезка» (architecture/clipper-v0.1.md): моменты длинного YouTube-ролика, которые завод предлагает вырезать в шортсы.
 // Она решает по каждому: берём / не берём / позже (+ комментарий); одобренные уходят дежурному кнопкой «Отдать в работу».
 import { useEffect, useState } from "react";
@@ -41,7 +42,7 @@ function Transcript({ src, n }: { src: string; n: number }) {
       <summary>✎ Что услышала нейронка{edited ? " (поправлено)" : ""}</summary>
       {words && (
         <div className="cl-edit">
-          <textarea rows={6} value={draft || text} onChange={(e) => setDraft(e.target.value)} aria-label={`Текст распознавания момента ${n}`} />
+          <VoiceTextarea rows={6} value={draft || text} onValueChange={setDraft} aria-label={`Текст распознавания момента ${n}`} />
           <span className="small muted">Правьте слова на месте, число слов не меняйте. Пустой ход: оригинал остаётся в файле.</span>
           <span className="row"><button onClick={save}>Сохранить и пересобрать субтитры</button>
             {edited && <button onClick={() => { setDraft(words.map((w) => w.orig).join(" ")); }}>Вернуть как услышала</button>}</span>
@@ -66,7 +67,7 @@ function Notes({ src, n }: { src: string; n: number }) {
   return (
     <div className="cl-video cl-notes">
       <b className="small">Правки к ролику {n}</b>
-      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Что поправить в этом ролике: субтитры, вставки, склейки, звук…" aria-label={`Правки к ролику ${n}`} />
+      <VoiceTextarea rows={3} value={text} onValueChange={setText} placeholder="Что поправить в этом ролике: субтитры, вставки, склейки, звук…" aria-label={`Правки к ролику ${n}`} />
       <span className="row"><button disabled={!text.trim()} onClick={send}>Отдать в работу</button>
         {d?.work && d.work.stage !== "done" && d.work.stage !== "failed" && <span className="small"><Pencil>{d.work.stage_name}</Pencil></span>}
         {msg && <span className="small" role="status">{msg}</span>}</span>
@@ -169,7 +170,7 @@ function Row({ c, src, onSaved }: { c: Clip; src: ClipSource; onSaved: () => voi
             <button key={v} className={v} aria-pressed={c.verdict === v} onClick={() => save(v)}>{label}</button>
           ))}
         </span>
-        <input type="text" value={comment} disabled={!c.verdict} onChange={(e) => setComment(e.target.value)}
+        <VoiceInput type="text" value={comment} onDictated={(next) => { if (c.verdict) void save(c.verdict, next); }} disabled={!c.verdict} onValueChange={setComment}
           onBlur={() => c.verdict && comment !== c.comment && save(c.verdict)}
           onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
           placeholder={c.verdict ? "комментарий" : "сначала решение"} aria-label={`Комментарий к моменту ${c.n}`} />
@@ -232,7 +233,7 @@ function GeneralNotes({ src }: { src: string }) {
   return (
     <section className="card cl-notes">
       <b>Общие правки ко всем нарезкам</b>
-      <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} aria-label="Общие правки ко всем нарезкам"
+      <VoiceTextarea rows={3} value={text} onValueChange={setText} aria-label="Общие правки ко всем нарезкам"
         placeholder="То, что верно для всех роликов: например, «слайд всегда сверху, человек внизу». Станет правилом." />
       <span className="row"><button disabled={!text.trim()} onClick={() => api.addClipNoteAll(src, text).then(() => { setText(""); setMsg("Записано как правило для всех роликов."); }, (e: Error) => setMsg(e.message))}>Записать для всех</button>
         {msg && <span className="small" role="status">{msg}</span>}</span>

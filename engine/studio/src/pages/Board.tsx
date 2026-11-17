@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "../ui/VoiceField";
 // Доска задач и идей (studio-ui п. 59–60; research/2026-11-11-доска-задач-smart.md): общее пространство её и Claude.
 // Колонки её: создать, переименовать, перекрасить, переставить (перетащить заголовок), удалить пустую (её решение 11.11).
 // Карточки перетаскиваются или переносятся «→»; служебные задачи Claude свёрнуты внизу. Идея из пузыря появляется сразу
@@ -26,7 +27,7 @@ export function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => voi
   return (
     <div className="bd-reply">
       {q && <span className="bd-ask">{q}</span>}
-      <textarea rows={2} value={text} placeholder="Ваш ответ — карточка вернётся Claude" onChange={(e) => setText(e.target.value)}
+      <VoiceTextarea rows={2} value={text} placeholder="Ваш ответ — карточка вернётся Claude" onValueChange={setText}
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim()) send(); }} />
       <div className="bd-reply-btns">
         <button disabled={busy || !text.trim()} onClick={send}>Отправить</button>

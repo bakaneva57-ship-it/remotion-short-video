@@ -1,3 +1,4 @@
+import { VoiceInput } from "./VoiceField";
 // Название стиля с карандашом «Переименовать»: новое имя пишется в Базу (style.renamed), старое остаётся псевдонимом.
 import { useState, type ReactNode } from "react";
 import { api } from "../api";
@@ -26,8 +27,8 @@ export function StyleName({ id, name, onRenamed, children }: {
   }
   return (
     <form className="rename-form" onSubmit={(e) => { e.preventDefault(); save(); }}>
-      <input autoFocus value={draft} maxLength={80} aria-label="Новое название стиля" disabled={busy}
-        onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setDraft(null)} />
+      <VoiceInput autoFocus value={draft} maxLength={80} aria-label="Новое название стиля" disabled={busy}
+        onValueChange={setDraft} onKeyDown={(e) => e.key === "Escape" && setDraft(null)} />
       <button type="submit" disabled={busy || !draft.trim()}>Сохранить</button>
       <button type="button" className="link-btn" onClick={() => setDraft(null)}>Отмена</button>
       {problem && <span className="small status-fail">{problem}</span>}

@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "./VoiceField";
 // Пузырь «Идеи» на каждой странице Студии (её слова 11.11: «все мои идеи очень важно отмечать… отдельным окошком, баблом… чтобы
 // они не терялись»): число открытых задач и идей, поле «записать идею» (сразу на доску), ссылка на доску.
 import { useEffect, useState } from "react";
@@ -21,7 +22,7 @@ export function IdeaBubble() {
       {open && (
         <div className="ib-panel">
           <b>Записать идею</b>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Что пришло в голову — Claude сформулирует коротко и разложит" rows={4} />
+          <VoiceTextarea value={text} onValueChange={setText} placeholder="Что пришло в голову — Claude сформулирует коротко и разложит" rows={4} />
           <div className="ib-row">
             <button className="ib-save" onClick={save} disabled={!text.trim()}>Записать</button>
             {saved && <span>✓ на доске</span>}

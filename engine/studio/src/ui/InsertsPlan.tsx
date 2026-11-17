@@ -1,3 +1,4 @@
+import { VoiceInput } from "./VoiceField";
 // «Фраза → вставка → почему» (её правка 12.11, t-inserts-plan-ui): до монтажа она видит каждую вставку с контекстом
 // и причиной, отвечает «да» / «нет» / «своя: …». Ответы идут в Базу (decision.recorded insert_pick) — так подбор учится.
 // Рядом — размер и шрифт субтитров (t-caption-size-ui): сохранить → черновик пересобирается сам.
@@ -44,7 +45,7 @@ function Row({ it, videoId, onSeek, onDone }: { it: PlanItem; videoId: string; o
         <div className="small"><strong>Почему:</strong> {it.why}</div>
         {saved.verdict === "own" && <div className="small">Ваша задумка: {saved.own}</div>}
         {open && <div className="row">
-          <input value={own} onChange={(e) => setOwn(e.target.value)} placeholder="Что показать здесь" aria-label="Своя вставка" disabled={saving}
+          <VoiceInput value={own} onValueChange={setOwn} placeholder="Что показать здесь" aria-label="Своя вставка" disabled={saving}
             onKeyDown={(e) => { if (e.key === "Enter" && own.trim()) { e.preventDefault(); void pick("own", own); } }} autoFocus />
           <button type="button" onClick={() => pick("own", own)} disabled={saving || !own.trim()}>Сохранить</button></div>}
         <div className="small" role="status" aria-live="polite">{saving ? "Сохраняю…" : open ? "Напишите задумку и нажмите «Сохранить»" : message}</div>

@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "../ui/VoiceField";
 // «Threads» (её «да» 16.11: «отдельная страница… по дизайну как в "плане", чтобы там и одобрялось и одновременно шла публикация»):
 // режим на 4 недели, «Ждёт тебя» — черновики (одобрить / править / убрать), очередь одобренных, опубликованные со ссылками,
 // папка «Темы постов» (предлагает Claude). Данные: knowledge/threads.json; публикует служба tools/threads_queue.py.
@@ -18,7 +19,7 @@ function Draft({ p, topic, onDone }: { p: ThreadsPost; topic?: string; onDone: (
   return (
     <div className="pm-card th-draft">
       {topic && <small className="th-topic">{topic}</small>}
-      <textarea value={text} rows={Math.min(12, Math.ceil(text.length / 48) + 2)} onChange={(e) => setText(e.target.value)} />
+      <VoiceTextarea value={text} rows={Math.min(12, Math.ceil(text.length / 48) + 2)} onValueChange={setText} />
       <div className="th-row">
         <span className={text.length > 500 || text.includes("—") ? "th-over" : "muted"}>{text.length} / 500{text.includes("—") ? " · уберите длинное тире «—»" : ""}</span>
         <button disabled={busy || text.length > 500 || text.includes("—")} className="th-ok" onClick={() => set("approved")}>Одобрить</button>

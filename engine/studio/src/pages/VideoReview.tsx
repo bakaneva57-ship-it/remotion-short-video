@@ -1,3 +1,4 @@
+import { VoiceInput, VoiceTextarea } from "../ui/VoiceField";
 // «Разбор ролика» (studio-work-v0.1): плеер, таймлайн-плёнка с дорожками плана, правка на секунду или на вставку,
 // вопросы и выбор вставки из вариантов, статус заказа. Всё в одном экране (rules/studio-ui.md п. 2).
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -118,7 +119,7 @@ function Choice({ videoId, q, onAnswered }: { videoId: string; q: Question; onAn
       </div>
       {q.answer == null ? (
         <div className="row">
-          <input value={note} onChange={(e) => setNoteText(e.target.value)} placeholder="Ни одна не подходит: чего не хватает?" aria-label="Чего не хватает" />
+          <VoiceInput value={note} onValueChange={setNoteText} placeholder="Ни одна не подходит: чего не хватает?" aria-label="Чего не хватает" />
           <button className="small-btn" disabled={!note.trim()} onClick={() => answer(-1)}>Ни одна</button>
         </div>
       ) : q.pick === -1 && <p className="small muted">Ваш ответ: {q.answer}</p>}
@@ -150,7 +151,7 @@ function Questions({ videoId, items, onSeek, onAnswered }: { videoId: string; it
             {q.kind === "insert" && (q.options ?? []).length > 0 ? <Choice videoId={videoId} q={q} onAnswered={done} />
               : q.answer != null ? <div>Ваш ответ: {q.answer}</div> : (
                 <div className="row">
-                  <input value={draft[q.id] ?? ""} onChange={(e) => setDraft({ ...draft, [q.id]: e.target.value })}
+                  <VoiceInput value={draft[q.id] ?? ""} onValueChange={(v) => setDraft({ ...draft, [q.id]: v })}
                     onKeyDown={(e) => e.key === "Enter" && send(q)} placeholder="Ваш ответ" aria-label={`Ответ: ${q.text}`} />
                   <button className="small-btn" onClick={() => send(q)} disabled={!(draft[q.id] ?? "").trim()}>Отправить</button>
                 </div>
@@ -254,7 +255,7 @@ export default function VideoReview() {
               ) : <span className="chip">на {tc(t)}</span>}
               <Help k="video.compose" />
             </div>
-            <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label="Текст правки"
+            <VoiceTextarea rows={2} value={text} onValueChange={setText} aria-label="Текст правки"
               placeholder={target ? "Что сделать с этим местом? Например: заменить на грустный кадр" : "Что поправить в этом месте? Нажмите на вставку на таймлайне, чтобы привязать правку к ней"}
               onKeyDown={(e) => e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim() && send()} />
             <div className="row">

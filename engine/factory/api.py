@@ -2256,7 +2256,11 @@ async def transcribe(request: Request) -> dict[str, Any]:
     rem = KNOWLEDGE.parent / "engine/remotion"
     with tempfile.NamedTemporaryFile(suffix=".webm") as t:
         t.write(data); t.flush()
-        r = subprocess.run([str(rem / ".venv/bin/python"), "scripts/voice_note.py", t.name], cwd=rem, capture_output=True, text=True, timeout=300)
+        from starlette.concurrency import run_in_threadpool
+        try:
+            r = await run_in_threadpool(subprocess.run, [str(rem / ".venv/bin/python"), "scripts/voice_note.py", t.name], cwd=rem, capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            raise HTTPException(504, "Распознавание заняло слишком много времени. Повтори попытку: запись осталась в поле.")
     if r.returncode:
         raise HTTPException(500, "не распозналось: " + r.stderr[-300:])
     return {"text": r.stdout.strip()}

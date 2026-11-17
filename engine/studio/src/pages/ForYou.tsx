@@ -1,3 +1,4 @@
+import { VoiceInput } from "../ui/VoiceField";
 // «Мне»: всё, где нужно её решение (решение 11.11, rules/studio-ui.md п. 21, 32, 36). Пусто — от неё ничего не нужно.
 // «Посмотрела» гасит пункт (Базу не трогает), «Вернуть» — если нажала по ошибке. Названия роликов человеческие, вопрос целиком.
 import { useState } from "react";
@@ -43,7 +44,7 @@ export default function ForYou() {
               ))}
             </div>
             <div className="me-own">
-              <input value={own[t.key] ?? ""} placeholder="Свой ответ" onChange={(e) => setOwn({ ...own, [t.key]: e.target.value })}
+              <VoiceInput value={own[t.key] ?? ""} placeholder="Свой ответ" onValueChange={(v) => setOwn({ ...own, [t.key]: v })}
                 onKeyDown={(e) => { if (e.key === "Enter" && own[t.key]?.trim()) answer(t, own[t.key]); }} />
               <button disabled={!own[t.key]?.trim() || busy === t.key} onClick={() => answer(t, own[t.key])}>Ответить</button>
               <button disabled={busy === t.key} onClick={() => act(t.key, () => api.meSeen(t.key))}>Не сейчас</button>

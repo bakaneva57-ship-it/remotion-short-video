@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "../ui/VoiceField";
 // Вид «Неделя» на «Плане» (карточка t-week-timeline, её слова 17.11): 7 колонок пн–вс, у каждого дня ключевая задача,
 // «достигнута», что сделала она и Claude, внизу итог недели и график сделанного по дням. Данные: plan.json (days, tasks.done_at, week).
 import { useEffect, useState } from "react";
@@ -12,7 +13,7 @@ const asList = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [String(v)]
 function Field({ value, placeholder, onSave, rows = 2 }: { value: string; placeholder: string; onSave: (v: string) => void; rows?: number }) {
   const [v, setV] = useState(value);
   useEffect(() => setV(value), [value]);
-  return <textarea className="wk-field" rows={rows} value={v} placeholder={placeholder} onChange={(e) => setV(e.target.value)} onBlur={() => v !== value && onSave(v)} />;
+  return <VoiceTextarea className="wk-field" rows={rows} value={v} placeholder={placeholder} onValueChange={setV} onDictated={(next) => onSave(next)} onBlur={() => v !== value && onSave(v)} />;
 }
 
 export default function Week({ d, reload }: { d: PlanData; reload: () => void }) {

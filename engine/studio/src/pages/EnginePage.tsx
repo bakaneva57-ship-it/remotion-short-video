@@ -1,3 +1,4 @@
+import { VoiceInput } from "../ui/VoiceField";
 // Этаж 2 — движок: описание и сетка карточек стилей (с кадрами — первыми); внизу проекты на движке одной строкой.
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -46,7 +47,7 @@ function AddStyle({ engine }: { engine: string }) {
   if (!open) return <button className="btn" onClick={() => setOpen(true)}>+ Добавить стиль</button>;
   return (
     <div className="card" style={{ display: "grid", gap: 8, maxWidth: 520 }}>
-      <input placeholder="Название стиля" value={name} onChange={(e) => setName(e.target.value)} />
+      <VoiceInput placeholder="Название стиля" value={name} onValueChange={setName} />
       <select value={format} onChange={(e) => setFormat(e.target.value)}>{FORMATS.map((f) => <option key={f}>{f}</option>)}</select>
       <textarea rows={3} placeholder="Ссылки на рефы — по одной в строке (необязательно). Файлы: «Входящие» или iCloud" value={urls} onChange={(e) => setUrls(e.target.value)} />
       {spend && <p className="small">{spend} <button className="btn" onClick={() => go(true)}>Да, потратить</button></p>}

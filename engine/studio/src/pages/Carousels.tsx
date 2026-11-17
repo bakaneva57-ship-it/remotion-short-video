@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "../ui/VoiceField";
 // «Карусели» (17.11): ленты слайдов 1080×1350 из projects/*/carousels/*/png, клик — крупно со стрелками, под каждой поле «Правка» (событие carousel.note в Базу).
 import { useEffect, useState } from "react";
 import { api, type Carousel } from "../api";
@@ -40,7 +41,7 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
         ))}
       </div>
       <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "flex-start" }}>
-        <textarea value={text} rows={2} placeholder="Правка к карусели: что поменять (номер слайда и суть)" onChange={(e) => setText(e.target.value)} style={{ flex: 1 }} />
+        <VoiceTextarea value={text} rows={2} placeholder="Правка к карусели: что поменять (номер слайда и суть)" onValueChange={setText} style={{ flex: 1 }} />
         <button disabled={busy || !text.trim()} onClick={save}>Сохранить правку</button>
       </div>
       {c.notes.map((x) => <p key={x.id} className="muted" style={{ margin: "4px 0 0" }}>{x.time.slice(0, 16).replace("T", " ")}: {x.text}</p>)}

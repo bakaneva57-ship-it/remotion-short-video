@@ -1,3 +1,4 @@
+import { VoiceTextarea } from "../ui/VoiceField";
 // Вкладка YouTube (architecture/youtube-tab-v0.1.md): полка длинных роликов с монтажом, который нравится. Ссылка → скачать ≤ 720p и
 // разобрать скриптами (0 токенов) → карточка с «штрихкодом монтажа» и цифрами → «Вывести приёмы» (агент на Sonnet по выжимкам).
 import { useEffect, useState } from "react";
@@ -94,7 +95,7 @@ function AddLinks({ onDone }: { onDone: () => void }) {
   return (
     <section className="card add-refs">
       <div className="title-row"><h3>Добавить ролики</h3><Help k="yt.add" /></div>
-      <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)}
+      <VoiceTextarea rows={2} value={text} onValueChange={setText}
         placeholder="https://www.youtube.com/watch?v=…   по одной ссылке в строке" aria-label="Ссылки на ролики YouTube" />
       <div className="row">
         <button onClick={send} disabled={urls.length === 0}>Скачать и разобрать{urls.length > 1 ? ` (${urls.length})` : ""}</button>

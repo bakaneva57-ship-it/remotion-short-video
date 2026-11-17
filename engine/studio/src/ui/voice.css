@@ -1,0 +1,10 @@
+.voice-field { position: relative; flex: 1 1 160px; min-width: 0; width: 100%; }
+.voice-field > textarea, .voice-field > input { box-sizing: border-box; width: 100%; padding-right: 46px !important; }
+.voice-field > button.voice-mic { position: absolute; right: 4px; top: 3px; width: 34px; min-height: 30px; padding: 3px; border: 1px solid #c8c8c8; border-radius: 7px; background: #fff; color: #333; cursor: pointer; font-size: 17px; line-height: 22px; }
+.voice-field > button.voice-mic.recording { background: #c52f4f; color: white; border-color: #c52f4f; }
+.voice-mic:disabled { opacity: .5; cursor: default; }
+.voice-status { font-size: 12px; line-height: 1.4; color: #805229; text-align: left; }
+.voice-status:empty { display: none; }
+.voice-recovery { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.voice-recovery button { font-size: 12px; }
+.voice-recovery a { color: inherit; text-decoration: underline; }
