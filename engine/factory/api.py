@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -294,6 +294,41 @@ def carousel_file(project: str, name: str, fname: str) -> FileResponse:
     if not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() != ".png":
         raise HTTPException(404)
     return FileResponse(f)
+
+
+@app.get("/api/carousels/{project}/{name}/download")
+def carousel_download(project: str, name: str) -> Response:
+    """Все актуальные PNG карусели одним ZIP, без пережатия и служебных файлов."""
+    import io
+    import zipfile
+    from .paths import PROJECTS
+
+    # Разрешаем только реально перечисленные карусели, а не произвольный путь.
+    folder = next((p for p in _carousel_dirs() if p.parent.name == name and p.parents[2].name == project), None)
+    if folder is None or not folder.resolve().is_relative_to(PROJECTS.resolve()):
+        raise HTTPException(404, "нет такой карусели")
+    files = sorted(p for p in folder.glob("*.png") if p.is_file() and p.resolve().is_relative_to(folder.resolve()))
+    if not files:
+        raise HTTPException(404, "у карусели пока нет слайдов")
+
+    def signature() -> list[tuple[str, int, int]]:
+        return [(p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in sorted(folder.glob("*.png")) if p.is_file()]
+
+    before = signature()
+    if [file.name for file in files] != [entry[0] for entry in before]:
+        raise HTTPException(409, "Слайды сейчас обновляются. Повтори скачивание через несколько секунд.")
+    archive = io.BytesIO()
+    try:
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_STORED) as output:
+            for file in files:
+                output.write(file, arcname=file.name)
+        if signature() != before:
+            raise HTTPException(409, "Слайды сейчас обновляются. Повтори скачивание через несколько секунд.")
+    except FileNotFoundError as e:
+        raise HTTPException(409, "Слайды сейчас обновляются. Повтори скачивание через несколько секунд.") from e
+    filename = quote(f"{project}-{name}.zip", safe="")
+    return Response(archive.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f"attachment; filename*=UTF-8''{filename}", "Cache-Control": "no-store"})
 
 
 class CarouselNoteIn(BaseModel):

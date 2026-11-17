@@ -28,7 +28,11 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
   };
   return (
     <section style={{ marginBottom: 18 }}>
-      <h3 style={{ margin: "0 0 6px" }}>{c.title} <small className="muted">{c.project} · {n} слайдов</small></h3>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
+        <h3 style={{ margin: 0 }}>{c.title} <small className="muted">{c.project} · {n} слайдов</small></h3>
+        <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
+          style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }}>Скачать все слайды (ZIP)</a>
+      </div>
       <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
           <img key={f} src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
