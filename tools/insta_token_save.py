@@ -10,10 +10,8 @@ def call(host, path, tok, **p):
         return json.load(urllib.request.urlopen(url, timeout=30)), None
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        try:
-            return None, json.loads(body)["error"]["message"]
-        except (ValueError, KeyError):
-            return None, body[:300]
+        import re
+        return None, re.sub(r"(EAA|IG)\w{10,}", "<ключ>", f"HTTP {e.code}: {body[:400]}")
 
 
 nick = sys.argv[1] if len(sys.argv) > 1 else input("Ник нового Инстаграма (без @): ").strip()
@@ -28,7 +26,7 @@ me, err1 = call("https://graph.instagram.com/v21.0", "me", tok, fields="user_id,
 if not me:  # ключ единого входа (EAA…): ищем Instagram-пользователя
     base, err2 = call(FB, "me", tok, fields="id,name")
     if not base:
-        sys.exit(f"✗ Ключ не подошёл.\n  Instagram: {err1}\n  Facebook: {(err2 or '').replace(tok, '<ключ>')}")
+        sys.exit(f"✗ Ключ не подошёл.\n  Instagram: {err1}\n  Facebook: {err2}")
     ig, _ = call(FB, base["id"], tok, fields="id,username")  # ключ сразу Instagram-пользователя
     if not (ig and ig.get("username")):
         ig = None
