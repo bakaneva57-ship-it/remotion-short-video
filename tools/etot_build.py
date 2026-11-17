@@ -528,7 +528,7 @@ def main() -> None:
             PORT += 1
         st("run", "жду: Mac на зарядке и не горячий", 14)
         from heat_guard import wait_ok  # t-heat-guard (15.11): одна тяжёлая задача за раз, без перегрева
-        wait_ok()
+        wait_ok(kind="final" if HQ or "ЧИСТОВЫЕ" in str(OUT) else "draft")  # 17.11: черновики ей — первыми
         st("run", "рендер", 15)
         outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
         props = d / "props.json"
