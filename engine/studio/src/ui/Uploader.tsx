@@ -1,6 +1,7 @@
 // Загрузка исходников в проект (studio-work-v0.1, шаг 6): перетащить файлы → полоска загрузки у каждого → «Разобрать» →
 // шаги по клипам (расшифровка, разбор) и «готово примерно к»; Claude получает заказ предложить ролики из этих клипов.
 import { useEffect, useState, type DragEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api, type UploadBatch } from "../api";
 import { Help } from "./marks";
 import { hm } from "./format";
@@ -11,6 +12,9 @@ const sec = (s: number) => (s >= 60 ? `${Math.floor(s / 60)} мин ${Math.round
 const BUSY = new Set(["в очереди", "идёт"]);
 
 export function Uploader() {
+  const [params] = useSearchParams();
+  const recipe = params.get("recipe") ?? "";
+  const context = useLoad(() => recipe ? api.recipeContext(recipe) : Promise.resolve(null), [recipe]);
   const projects = useLoad(api.projects);
   const [project, setProjectState] = useState(() => { try { return localStorage.getItem("upload.project") ?? ""; } catch { return ""; } });
   const setProject = (p: string) => { setProjectState(p); try { localStorage.setItem("upload.project", p); } catch { /* без памяти браузера */ } };
@@ -35,7 +39,7 @@ export function Uploader() {
     setSending(list.map((f) => ({ name: f.name, share: 0 })));
     for (const [i, f] of list.entries()) {  // по одному: восемь гигабайт памяти и один диск
       try {
-        await api.uploadFile(pid, f, (share) => setSending((s) => s.map((x, k) => (k === i ? { ...x, share } : x))));
+        await api.uploadFile(pid, f, (share) => setSending((s) => s.map((x, k) => (k === i ? { ...x, share } : x))), recipe);
         setSending((s) => s.map((x, k) => (k === i ? { ...x, share: 1 } : x)));
       } catch (e) {
         setSending((s) => s.map((x, k) => (k === i ? { ...x, error: (e as Error).message } : x)));
@@ -49,6 +53,13 @@ export function Uploader() {
 
   return (
     <div className="uploader">
+      {recipe && <div className="panel" style={{ marginBottom: 12 }}>
+        <strong>Снято по рецепту дня</strong>
+        {context.error ? <p role="alert">{context.error}. Вернись в Instagram и выбери тему ещё раз.</p>
+          : context.data ? <><p>{context.data.topic}</p><a href={context.data.reference} target="_blank" rel="noreferrer">Реф {context.data.author}</a>
+            <p className="muted small">Добавь исходник и нажми «Разобрать» в загруженной партии. Тема и реф передадутся вместе с ним.</p></>
+          : <p>Открываю выбранную тему…</p>}
+      </div>}
       <div className="row">
         <label className="field"><span>Проект</span>
           <select value={pid} onChange={(e) => setProject(e.target.value)}>

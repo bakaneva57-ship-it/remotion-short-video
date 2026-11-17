@@ -128,7 +128,16 @@ export type InstaReel = { id: string; permalink: string; posted: string; caption
   views?: number; reach?: number; saved?: number; shares?: number; likes?: number; comments?: number;
   ig_reels_avg_watch_time?: number; reels_skip_rate?: number };
 
+export type RecipeContext = { id: string; topic: string; reference: string; author: string; mechanism: string };
+export type DailyRecipe = { date: string; measured: string; note: string; cards: {
+  id: string; url: string; author: string; title: string; views: number; ratio: number; posted?: string;
+  measured: string; mechanism: string; why: string; topics: string[]; analysis: string; selected_topic: number | null;
+}[] };
+
 export const api = {
+  dailyRecipe: () => req<DailyRecipe>("/api/instagram/recipe"),
+  recipeFilmed: (id: string, topic: number) => post<{ ok: boolean; upload_url: string; context: RecipeContext }>(`/api/instagram/recipe/${encodeURIComponent(id)}/filmed`, { topic }),
+  recipeContext: (id: string) => req<RecipeContext>(`/api/instagram/recipe/${encodeURIComponent(id)}/context`),
   insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),
   insertPick: (id: string, item: string, verdict: string, text = "") => post<{ ok: boolean }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan/${encodeURIComponent(item)}`, { verdict, text }),
   reelPackage: (id: string) => req<{ caption?: string; music?: string; music_why?: string;
@@ -146,9 +155,9 @@ export const api = {
   uploads: (project: string) => req<{ project: string; batches: UploadBatch[] }>(`/api/uploads?project=${encodeURIComponent(project)}`),
   processBatch: (project: string, batch: string) => post<{ tasks: number; work: string }>("/api/uploads/process", { project, batch }),
   // файл потоком с ходом загрузки (fetch не даёт прогресс отправки — XHR)
-  uploadFile: (project: string, file: File, onProgress: (share: number) => void) => new Promise<{ batch: string; file: string }>((ok, fail) => {
+  uploadFile: (project: string, file: File, onProgress: (share: number) => void, recipe = "") => new Promise<{ batch: string; file: string }>((ok, fail) => {
     const x = new XMLHttpRequest();
-    x.open("POST", `/api/upload?project=${encodeURIComponent(project)}&name=${encodeURIComponent(file.name)}`);
+    x.open("POST", `/api/upload?project=${encodeURIComponent(project)}&name=${encodeURIComponent(file.name)}${recipe ? `&recipe=${encodeURIComponent(recipe)}` : ""}`);
     x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     x.onload = () => (x.status < 300 ? ok(JSON.parse(x.responseText)) : fail(new Error(JSON.parse(x.responseText || "{}").detail ?? `ошибка ${x.status}`)));
     x.onerror = () => fail(new Error("связь со Студией прервалась"));

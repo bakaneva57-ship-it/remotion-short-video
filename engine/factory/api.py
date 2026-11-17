@@ -1675,11 +1675,22 @@ def _batch_dir(project: str, batch: str) -> Path:
 
 
 @app.post("/api/upload")
-async def upload(request: Request, project: str, name: str, batch: str = "") -> dict[str, Any]:
+async def upload(request: Request, project: str, name: str, batch: str = "", recipe: str = "") -> dict[str, Any]:
     """Файл исходника потоком (тело запроса = файл) → projects/<п>/media/<партия>/<имя>; партия по умолчанию «ГГГГ-ММ-ДД-исходники».
     Оригиналы в проекте — правило 5.11 («ты можешь перемещать сам оригиналы»); вне git."""
+    recipe_context = None
+    if recipe:
+        from . import daily_recipe as DR
+        try:
+            recipe_context = DR.context(recipe)
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+        batch = batch or recipe.replace(":", "-реф-")
     batch = batch or f"{datetime.now():%Y-%m-%d}-исходники"
     folder = _batch_dir(project, batch)
+    context_path = folder / "recipe-context.json"
+    if context_path.exists() and recipe_context and json.loads(context_path.read_text())["id"] != recipe:
+        raise HTTPException(409, "эта партия уже относится к другой теме")
     safe = Path(name).name
     if Path(safe).suffix.lower() not in UPLOAD_EXT:
         raise HTTPException(400, f"этот тип файла не принимаю: {safe}")
@@ -1692,6 +1703,8 @@ async def upload(request: Request, project: str, name: str, batch: str = "") -> 
             f.write(chunk)
             size += len(chunk)
     tmp.rename(dst)
+    if recipe_context:
+        context_path.write_text(json.dumps(recipe_context, ensure_ascii=False, indent=2) + "\n")
     return {"batch": batch, "file": safe, "size": size}
 
 
@@ -1771,7 +1784,12 @@ def process_batch(body: ProcessIn) -> dict[str, Any]:
     for f in vids:
         if not f.with_name(f.stem + "-words.json").exists():
             tasks.append(_queue("transcribe", [str(f), str(f.with_name(f.stem + "-words.json"))])["task"])
-    ev = W.request(f"project:{p}", "sources", [f.name for f in vids], f"партия {body.batch}")
+    note = f"партия {body.batch}"
+    context_path = folder / "recipe-context.json"
+    if context_path.is_file():
+        context = json.loads(context_path.read_text())
+        note += f"; Рецепт дня: {context['topic']}; реф {context['reference']}; приём: {context['mechanism']}. Сохранить выбранную тему при монтаже."
+    ev = W.request(f"project:{p}", "sources", [f.name for f in vids], note)
     return {"tasks": len(tasks), "work": ev["id"]}
 
 
@@ -2062,6 +2080,37 @@ def findings_get() -> dict[str, Any]:
     """Страница «Выводы» (её решение 17.11): итоги исследований и разборов карточками. Источник knowledge/findings.json."""
     f = KNOWLEDGE / "findings.json"
     return {"items": json.loads(f.read_text()).get("items", []) if f.is_file() else []}
+
+
+@app.get("/api/instagram/recipe")
+def instagram_recipe() -> dict[str, Any]:
+    from . import daily_recipe as DR
+    try:
+        return DR.get()
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
+
+
+class RecipeFilmedIn(BaseModel):
+    topic: int
+
+
+@app.post("/api/instagram/recipe/{item_id}/filmed")
+def instagram_recipe_filmed(item_id: str, body: RecipeFilmedIn) -> dict[str, Any]:
+    from . import daily_recipe as DR
+    try:
+        return DR.select(item_id, body.topic)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.get("/api/instagram/recipe/{item_id}/context")
+def instagram_recipe_context(item_id: str) -> dict[str, Any]:
+    from . import daily_recipe as DR
+    try:
+        return DR.context(item_id)
+    except ValueError as e:
+        raise HTTPException(404, str(e)) from e
 
 
 class AnswerIn(BaseModel):

@@ -5,14 +5,16 @@ import { useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { CdChat } from "../ui/CdChat";
 import { Collapse } from "../ui/Collapse";
+import { DailyRecipe } from "../ui/DailyRecipe";
 
 export default function Instagram() {
   const [card, setCard] = useState("");
   return (
     <div className="page" style={{ maxWidth: "none" }}>
       <h1>Instagram</h1>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 340px", gap: 16, marginTop: 8, alignItems: "start" }}>
-        <div><h2 style={{ marginTop: 0 }}>Идеи, сценарии и разборы</h2><FindingsList page="instagram" onAnswer={setCard} /></div>
+      <DailyRecipe />
+      <div className="ig-content-grid">
+        <div><details><summary>Идеи, сценарии и разборы</summary><FindingsList page="instagram" onAnswer={setCard} /></details></div>
         <CdChat card={card} onCardUsed={() => setCard("")} />
       </div>
       <InstaStats />
