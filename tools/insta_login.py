@@ -58,8 +58,12 @@ def main():
     q.update({"config_id": config} if config else {"scope": SCOPES})
     link = "https://www.facebook.com/v21.0/dialog/oauth?" + urllib.parse.urlencode(q)
     print("\n1) Откройте ссылку, выберите аккаунт Instagram и страницу, нажмите «Продолжить»:\n\n" + link + "\n")
-    subprocess.run(["open", link])
-    back = input("2) Вставьте адрес, на который попали (https://example.com/?code=…): ").strip()
+    subprocess.run(["open", "-a", "Google Chrome", link])  # в Хроме — там нужный Facebook (18.11)
+    while True:
+        back = input("2) После «Продолжить» откроется пустая страница example.com. Скопируйте адрес ИЗ СТРОКИ БРАУЗЕРА этой страницы и вставьте сюда: ").strip()
+        if "code=" in back:
+            break
+        print("   Это не тот адрес: в нём должно быть «code=». Нужен адрес страницы example.com после «Продолжить», а не ссылка выше.")
     code = urllib.parse.parse_qs(urllib.parse.urlparse(back).query).get("code", [back])[0].split("#")[0]
     secret = getpass.getpass("3) App secret (Настройки → Основное, буквы не видно): ").strip()
 
