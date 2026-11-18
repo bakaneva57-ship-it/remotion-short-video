@@ -1,161 +1,204 @@
 #!/usr/bin/env python3
-"""Проверка и исправление «звук только в одном ухе»: мёртвый канал у стерео-дорожки (t-mono-audio, 18.11).
+"""Проверка каналов всей дорожки, без даунмикса. Автоисправление предназначено только для исходного голоса до микса.
 
-Различает: настоящее стерео, моно, одинаковые каналы (dual-mono), один мёртвый канал на всём файле (исправляется),
-смешанный случай (блокирует, решает человек), тишину. Настоящее стерео не трогаем. Только ffmpeg + numpy.
-
-  python3 engine/factory/audio_channels.py check <файл> [--json]     # код выхода 0 ок, 3 можно исправить, 4 блок, 5 тишина
-  python3 engine/factory/audio_channels.py fix <вход> <выход>         # видео копируется, звук → AAC; после — перепроверка
+check <file> [--json]: 0 ok, 3 fixable, 4 blocked/decode error, 5 silence.
+fix <source> <new-output>: копирует видео и дублирует единственный активный канал; существующий выход не перезаписывает.
+Намеренную панораму, частичные и чередующиеся провалы автоматически не исправляет.
 """
 from __future__ import annotations
-
 import json
 import subprocess
 import sys
+import threading
+from collections import deque
 from pathlib import Path
-
 import numpy as np
 
 SR = 16000
 WIN_S = 0.1
-ACTIVE_DB = -50.0      # окно «звучит», если громкий канал выше этого (dBFS RMS)
-DEAD_GAP_DB = 25.0     # канал мёртв, если тише громкого на 25+ дБ (как в старом mono_fix)
-FIX_FRAC = 0.95        # исправляем автоматически, если односторонних окон ≥ 95 % звучащих и все на одной стороне
-NOISE_FRAC = 0.02      # менее 2 % односторонних окон — шум стыков, не дефект
-EXIT = {"ok": 0, "fixable": 3, "blocked": 4, "silent": 5}
+ACTIVE_DB = -50.0
+DEAD_GAP_DB = 25.0
+NOISE_FRAC = 0.02
+EXIT = {'ok': 0, 'fixable': 3, 'blocked': 4, 'silent': 5}
 
 
-def _probe_channels(f: Path) -> int:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels",
-                        "-of", "csv=p=0", str(f)], capture_output=True, text=True)
-    try:
-        return int(r.stdout.strip().split()[0])
-    except (ValueError, IndexError):
-        return 0
-
-
-def _decode(f: Path, seconds: float | None = None) -> np.ndarray:
-    """(N, 2) float32: реальные каналы c0 и c1, БЕЗ даунмикса (в критике и др. стоит -ac 1, он прячет дефект)."""
-    cmd = ["ffmpeg", "-v", "error", "-i", str(f)]
-    if seconds:
-        cmd += ["-t", str(seconds)]
-    cmd += ["-vn", "-af", "pan=stereo|c0=c0|c1=c1", "-ar", str(SR), "-f", "f32le", "-"]
-    r = subprocess.run(cmd, capture_output=True)
-    pcm = np.frombuffer(r.stdout, dtype=np.float32)
-    return pcm[: pcm.size // 2 * 2].reshape(-1, 2)
+def _error(f: Path, kind: str, detail: str, channels: int = 0) -> dict:
+    return {'file': str(f), 'channels': channels, 'verdict': 'blocked', 'kind': kind, 'detail': detail}
 
 
 def analyze(f: Path | str, seconds: float | None = None) -> dict:
+    """Полный потоковый анализ, память ограничена блоком PCM. seconds — только диагностическая выборка.
+    Экспортные filter_for/gate никогда не ограничивают длительность.
+    """
     f = Path(f)
-    ch = _probe_channels(f)
-    base = {"file": str(f), "channels": ch}
-    if ch == 0:
-        return {**base, "verdict": "silent", "kind": "no_audio", "detail": "в файле нет звуковой дорожки"}
+    if not f.is_file():
+        return _error(f, 'missing_file', 'аудиофайл не существует')
+    try:
+        probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'json', str(f)],
+                               capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return _error(f, 'probe_error', f'не удалось проверить дорожку: {e}')
+    if probe.returncode:
+        return _error(f, 'probe_error', 'ffprobe не смог прочитать файл: ' + probe.stderr[-300:])
+    try:
+        streams = json.loads(probe.stdout).get('streams', [])
+        ch = int(streams[0]['channels']) if streams else 0
+    except (ValueError, KeyError, TypeError):
+        return _error(f, 'probe_error', 'неверный ответ ffprobe')
+    if not ch:
+        return _error(f, 'no_audio', 'нет звуковой дорожки')
+    if ch not in (1, 2):
+        return _error(f, 'unsupported_channels', f'{ch} каналов: автоматический выбор голосовой пары не подтверждён', ch)
+    command = ['ffmpeg', '-v', 'error', '-i', str(f), '-map', '0:a:0', '-vn']
+    if seconds is not None:
+        if seconds <= 0:
+            return _error(f, 'invalid_limit', 'длительность выборки должна быть положительной', ch)
+        command += ['-t', str(seconds)]
+    command += ['-ar', str(SR), '-f', 'f32le', '-']
+    hop = int(SR * WIN_S)
+    block_bytes = hop * ch * 4
+    active_count = one_count = left_dead = right_dead = total_windows = frames = 0
+    sums = np.zeros(5, dtype=np.float64)
+    means = np.zeros(2, dtype=np.float64)
+    first = last = None
+    try:
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        assert process.stdout is not None and process.stderr is not None
+        errors = deque(maxlen=8)
+        def drain_errors():
+            while True:
+                part = process.stderr.read(4096)
+                if not part: break
+                errors.append(part)
+        reader = threading.Thread(target=drain_errors, daemon=True)
+        reader.start()
+        pending = b'' 
+        while True:
+            chunk = process.stdout.read(block_bytes * 10)
+            if not chunk:
+                break
+            pending += chunk
+            count = len(pending) // block_bytes
+            if not count:
+                continue
+            end = count * block_bytes
+            pcm = np.frombuffer(pending[:end], dtype=np.float32).reshape(-1, ch).astype(np.float64)
+            pending = pending[end:]
+            if not np.isfinite(pcm).all():
+                process.kill(); process.wait(); reader.join(timeout=5); process.stdout.close(); process.stderr.close()
+                return _error(f, 'decode_error', 'декодер вернул некорректные отсчёты', ch)
+            windows = pcm.reshape(count, hop, ch)
+            db = 20 * np.log10(np.sqrt((windows * windows).mean(axis=1)) + 1e-9)
+            active = db.max(axis=1) > ACTIVE_DB
+            active_count += int(active.sum())
+            if ch == 2:
+                one = active & (np.abs(db[:, 0] - db[:, 1]) >= DEAD_GAP_DB)
+                left_dead += int((one & (db[:, 0] < db[:, 1])).sum())
+                right_dead += int((one & (db[:, 1] < db[:, 0])).sum())
+                one_count += int(one.sum())
+                indices = np.flatnonzero(one)
+                if indices.size:
+                    if first is None: first = (total_windows + int(indices[0])) * WIN_S
+                    last = (total_windows + int(indices[-1]) + 1) * WIN_S
+                if active.any(): means += db[active].sum(axis=0)
+                x, y = pcm[:, 0], pcm[:, 1]
+                sums += [x.sum(), y.sum(), np.dot(x, x), np.dot(y, y), np.dot(x, y)]
+            total_windows += count
+            frames += pcm.shape[0]
+        code = process.wait()
+        reader.join(timeout=5)
+        stderr = b''.join(errors).decode(errors='replace')
+        process.stdout.close()
+        process.stderr.close()
+    except OSError as e:
+        return _error(f, 'decode_error', f'не удалось запустить декодер: {e}', ch)
+    if code:
+        return _error(f, 'decode_error', 'ffmpeg не смог декодировать дорожку: ' + stderr[-300:], ch)
+    if pending:
+        # Остаток <0,1с тоже учитываем; поздний второй канал нельзя потерять на хвосте.
+        sample_bytes = ch * 4
+        n = len(pending) // sample_bytes
+        if n:
+            tail = np.frombuffer(pending[:n * sample_bytes], dtype=np.float32).reshape(-1, ch).astype(np.float64)
+            db = 20 * np.log10(np.sqrt((tail * tail).mean(axis=0)) + 1e-9)
+            if db.max() > ACTIVE_DB:
+                active_count += 1
+                if ch == 2:
+                    means += db
+                    if abs(db[0] - db[1]) >= DEAD_GAP_DB:
+                        one_count += 1
+                        left_dead += int(db[0] < db[1]); right_dead += int(db[1] < db[0])
+                        if first is None: first = total_windows * WIN_S
+                        last = (frames + n) / SR
+            if ch == 2:
+                x, y = tail[:, 0], tail[:, 1]
+                sums += [x.sum(), y.sum(), np.dot(x, x), np.dot(y, y), np.dot(x, y)]
+            frames += n
+    base = {'file': str(f), 'channels': ch, 'active_windows': active_count, 'analyzed_seconds': round(frames / SR, 3), 'limited': seconds is not None}
+    if not active_count:
+        return {**base, 'verdict': 'silent', 'kind': 'silent', 'detail': f'нет звучащих окон громче {ACTIVE_DB:g} дБ'}
     if ch == 1:
-        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"] if not seconds else
-                             ["ffmpeg", "-v", "error", "-i", str(f), "-t", str(seconds), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
-                             capture_output=True).stdout
-        a = np.frombuffer(pcm, dtype=np.float32)
-        rms = float(np.sqrt((a ** 2).mean())) if a.size else 0.0
-        if 20 * np.log10(rms + 1e-9) < ACTIVE_DB:
-            return {**base, "verdict": "silent", "kind": "silent", "detail": "дорожка моно и тихая"}
-        return {**base, "verdict": "ok", "kind": "mono",
-                "detail": "дорожка моно: плеер играет её в оба уха (проверять дальше нечего)"}
-    pcm = _decode(f, seconds)
-    hop = int(WIN_S * SR)
-    n = pcm.shape[0] // hop
-    if n < 3:
-        return {**base, "verdict": "silent", "kind": "too_short", "detail": f"короче {3 * WIN_S:.1f} с"}
-    w = pcm[: n * hop].reshape(n, hop, 2)
-    db = 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)) + 1e-9)       # (n, 2)
-    loud, quiet = db.max(axis=1), db.min(axis=1)
-    active = loud > ACTIVE_DB
-    na = int(active.sum())
-    if na == 0:
-        return {**base, "verdict": "silent", "kind": "silent", "detail": f"нет окон громче {ACTIVE_DB:.0f} дБ"}
-    one = active & (loud - quiet >= DEAD_GAP_DB)
-    left_dead = one & (db[:, 0] < db[:, 1])    # левый тише → мёртв левый
-    right_dead = one & (db[:, 1] < db[:, 0])
-    frac = float(one.sum()) / na
-    fl, fr = int(left_dead.sum()), int(right_dead.sum())
-    mean_l, mean_r = float(db[active, 0].mean()), float(db[active, 1].mean())
-    stats = {"active_windows": na, "one_sided_windows": int(one.sum()), "one_sided_frac": round(frac, 3),
-             "left_dead_windows": fl, "right_dead_windows": fr,
-             "mean_db_left": round(mean_l, 1), "mean_db_right": round(mean_r, 1)}
-    # первая/последняя секунда одностороннего участка — для отчёта
-    idx = np.flatnonzero(one)
-    if idx.size:
-        stats["one_sided_span_s"] = [round(float(idx[0]) * WIN_S, 1), round(float(idx[-1] + 1) * WIN_S, 1)]
-    if frac < NOISE_FRAC:
-        both = np.corrcoef(pcm[:, 0], pcm[:, 1])[0, 1] if pcm[:, 0].std() > 0 and pcm[:, 1].std() > 0 else 0.0
-        kind = "dual_mono" if both > 0.999 else "stereo"
-        return {**base, **stats, "verdict": "ok", "kind": kind,
-                "detail": "каналы одинаковые (моно в двух каналах)" if kind == "dual_mono" else "настоящее стерео, оба канала звучат; не трогаем"}
-    side = None
-    if frac >= FIX_FRAC and (fl == 0 or fr == 0):
-        side = "left" if fl else "right"       # какой канал мёртв
-    if side:
-        live = "c1" if side == "left" else "c0"
-        return {**base, **stats, "verdict": "fixable", "kind": f"{side}_dead", "dead": side,
-                "filter": f"pan=stereo|c0={live}|c1={live}",
-                "detail": f"мёртв {'левый' if side == 'left' else 'правый'} канал на {frac:.0%} звучащих участков: звук идёт в одно ухо"}
-    kind = "channel_swap" if fl and fr else "partial"
-    return {**base, **stats, "verdict": "blocked", "kind": kind,
-            "detail": ("каналы мёртвы по очереди (левый и правый на разных участках)" if kind == "channel_swap"
-                       else f"канал мёртв только на части файла ({frac:.0%} звучащих окон): автоисправление нельзя — "
-                            "это может быть панорама/стереоэффект или дефект стыка; решает человек")}
+        return {**base, 'verdict': 'ok', 'kind': 'mono', 'detail': 'один корректный моно-канал: плеер воспроизводит его в обоих ушах'}
+    fraction = one_count / active_count
+    stats = {'one_sided_windows': one_count, 'one_sided_frac': round(fraction, 6), 'left_dead_windows': left_dead,
+             'right_dead_windows': right_dead, 'mean_db_left': round(float(means[0] / active_count), 1),
+             'mean_db_right': round(float(means[1] / active_count), 1)}
+    if first is not None: stats['one_sided_span_s'] = [round(first, 3), round(last, 3)]
+    if one_count == active_count and (not left_dead or not right_dead):
+        side = 'left' if left_dead else 'right'; live = 'c1' if side == 'left' else 'c0'
+        return {**base, **stats, 'verdict': 'fixable', 'kind': side + '_dead', 'dead': side,
+                'filter': f'pan=stereo|c0={live}|c1={live}', 'detail': f'весь звучащий голос односторонний: мёртв {side} канал'}
+    if fraction >= NOISE_FRAC:
+        kind = 'channel_swap' if left_dead and right_dead else 'partial'
+        return {**base, **stats, 'verdict': 'blocked', 'kind': kind,
+                'detail': f'односторонний звук на {fraction:.1%} звучащих окон; частичные провалы/панораму автоматически не меняем'}
+    sx, sy, xx, yy, xy = sums
+    cov = xy - sx * sy / max(frames, 1)
+    denominator = np.sqrt(max(0, xx - sx * sx / max(frames, 1)) * max(0, yy - sy * sy / max(frames, 1)))
+    corr = cov / denominator if denominator else 0
+    kind = 'dual_mono' if corr > .999 else 'stereo'
+    return {**base, **stats, 'verdict': 'ok', 'kind': kind, 'detail': 'оба канала звучат; стерео сохраняется'}
 
 
 def filter_for(f: Path | str) -> str:
-    """Фрагмент -af ДО экспорта. '' — трогать нечего. Бросает RuntimeError при блокирующем случае (не молчаливый успех)."""
-    r = analyze(f, seconds=60)
-    if r["verdict"] == "blocked":
-        raise RuntimeError(f"звук {Path(f).name}: {r['detail']}")
-    return r.get("filter", "")
+    """Только для голосового исходника ДО смешивания музыки. Всегда весь переданный сегмент."""
+    report = analyze(f)
+    if report['verdict'] not in ('ok', 'fixable'):
+        raise RuntimeError(f"звук {Path(f).name}: {report['detail']}")
+    return report.get('filter', '')
+
+
+def gate(f: Path | str, what: str = 'ролик') -> dict:
+    """После экспорта — проверка без изменения звука. Ошибка/тишина также закрывает допуск."""
+    report = analyze(f)
+    if report['verdict'] != 'ok':
+        raise RuntimeError(f"{what} не выдавать: {report['detail']} ({f})")
+    return report
 
 
 def fix(src: Path | str, dst: Path | str) -> dict:
-    """Копия с исправленным звуком (видео без перекодирования). Возвращает отчёт перепроверки; после исправления оба канала звучат."""
-    r = analyze(src)
-    if r["verdict"] == "blocked":
-        raise RuntimeError(r["detail"])
-    if r["verdict"] != "fixable":
-        raise ValueError(f"исправлять нечего: {r['kind']}")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", r["filter"], "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], check=True)
-    after = analyze(dst)
-    if after["verdict"] != "ok":
-        raise RuntimeError(f"после исправления звук всё ещё не в порядке: {after['detail']}")
-    return after
-
-
-def gate(f: Path | str, what: str = "ролик") -> dict:
-    """Проверка ПОСЛЕ экспорта. fixable и blocked останавливают выдачу (sys.exit), ok проходит."""
-    r = analyze(f)
-    if r["verdict"] in ("fixable", "blocked"):
-        sys.exit(f"ЗВУК В ОДНО УХО — {what} не выдавать: {r['detail']} ({f})")
-    return r
+    """Создаёт новый файл; исходник и существующий выход сохраняются."""
+    src, dst = Path(src), Path(dst)
+    if dst.exists() or src.resolve() == dst.resolve():
+        raise RuntimeError('выход уже существует или совпадает с исходником; выбери новый путь')
+    report = analyze(src)
+    if report['verdict'] != 'fixable':
+        raise RuntimeError('автоматическое исправление не разрешено: ' + report['detail'])
+    subprocess.run(['ffmpeg', '-v', 'error', '-n', '-i', str(src), '-map', '0:v?', '-map', '0:a:0', '-af', report['filter'],
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(dst)], check=True)
+    return gate(dst, 'исправленная копия')
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) >= 2 and argv[0] == "check":
-        r = analyze(argv[1])
-        print(json.dumps(r, ensure_ascii=False) if "--json" in argv else f"{r['verdict']}/{r['kind']}: {r['detail']}")
-        return EXIT[r["verdict"]]
-    if len(argv) == 3 and argv[0] == "fix":
+    if len(argv) >= 2 and argv[0] == 'check':
+        report = analyze(argv[1]); print(json.dumps(report, ensure_ascii=False) if '--json' in argv else f"{report['verdict']}/{report['kind']}: {report['detail']}")
+        return EXIT[report['verdict']]
+    if len(argv) == 3 and argv[0] == 'fix':
         try:
-            r = fix(argv[1], argv[2])
-        except ValueError as e:
-            print(f"ничего исправлять не нужно: {e}")
-            return 0
-        except RuntimeError as e:
-            print(f"НЕ ИСПРАВЛЕНО: {e}")
-            return 4
-        print(f"исправлено: {r['kind']}: {r['detail']}")
-        return 0
-    print(__doc__)
-    return 2
+            report = fix(argv[1], argv[2]); print(json.dumps(report, ensure_ascii=False)); return 0
+        except (RuntimeError, subprocess.CalledProcessError) as e:
+            print(f'НЕ ИСПРАВЛЕНО: {e}'); return 4
+    print(__doc__); return 2
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

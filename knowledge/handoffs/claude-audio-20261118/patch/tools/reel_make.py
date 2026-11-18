@@ -14,8 +14,8 @@ from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
-from paths import RENDERS  # noqa: E402
 sys.path.insert(0, str(HOME / "engine"))
+from paths import RENDERS  # noqa: E402
 RECIPE = HOME / "knowledge/recipes/razgovornyi.json"  # рецепт «Подкастного»; другие стили — knowledge/recipes/<стиль>.json (14.11)
 
 
@@ -76,14 +76,9 @@ def timing(d: Path, key: str) -> dict:
 
 
 def mono_fix(s: Path) -> str:
-    """Петличка с iPhone пишет голос в один канал, второй пустой → ролик звучит в одно ухо (её правка 17.11).
-    18.11: решение в engine/factory/audio_channels.py (окна по 0,1 с, а не среднее за 60 с). Настоящее стерео не трогаем;
-    смешанный случай (канал мёртв только на части файла) — остановка, а не молчаливый успех."""
-    from factory import audio_channels
-    try:
-        f = audio_channels.filter_for(s)
-    except RuntimeError as e:
-        sys.exit(str(e))
+    """Только исходный голос до музыки; анализ всего файла, частичный/неясный дефект закрывает сборку."""
+    from factory.audio_channels import filter_for
+    f = filter_for(s)
     return f + "," if f else ""
 
 
@@ -92,24 +87,26 @@ def normalize(srcs: list[Path], d: Path) -> Path:
     Только libx264: h264_videotoolbox на HEVC с iPhone дал битый файл (pitfalls, 14.11)."""
     out = d / "source.mp4"
     if out.is_file() and out.stat().st_mtime > max(s.stat().st_mtime for s in srcs):
+        from factory.audio_channels import gate
+        gate(out, "сохранённый source.mp4")
         return out
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in srcs:
         cmd += ["-i", str(s)]
     n = len(srcs)
     fg = "".join(f"[{i}:v:0]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
-                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]{mono_fix(srcs[i])}aresample=48000[a{i}];" for i in range(n))
+                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]{mono_fix(srcs[i])}aresample=48000,aformat=channel_layouts=stereo[a{i}];" for i in range(n))
     fg += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     cmd += ["-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-g", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
+    from factory.audio_channels import gate
+    gate(out, "source.mp4")
     # стыки дублей (секунды в source.mp4): на них дорезка пауз режет до щелчка петлички впритык (её правило 14.11, tighten_pauses --joins)
     ends = [sum(dur(s) for s in srcs[:i + 1]) for i in range(n - 1)]
     (d / "joins.json").write_text(json.dumps([round(e, 2) for e in ends]), encoding="utf-8")
     if abs(dur(out) - sum(dur(s) for s in srcs)) > 1.0:
         sys.exit(f"source.mp4 по длине не сходится с исходниками — проверить {out}")
-    from factory import audio_channels  # после экспорта: склейка дублей (concat) могла смешать моно и стерео
-    audio_channels.gate(out, "source.mp4")
     return out
 
 

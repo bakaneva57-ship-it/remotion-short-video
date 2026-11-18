@@ -60,6 +60,7 @@ def main() -> None:
     ap.add_argument("--video", help="video:<проект>/<ролик> — записать чистовик в Базу")
     ap.add_argument("--name", help="имя файла без .mp4")
     ap.add_argument("--port", type=int, default=3400)
+    ap.add_argument("--voice-source", type=Path, help="голос до музыки для --comp; без него нельзя гарантировать оба канала речи")
     a = ap.parse_args()
     if a.comp:
         d, props = None, None
@@ -73,6 +74,19 @@ def main() -> None:
         if newer:
             sys.exit(f"есть сборка новее props.json: {', '.join(newer)} — скопируйте одобренную версию в props.json (pitfalls 16.11)")
         restore_public(a.src, a.n, d, props)
+    sys.path.insert(0, str(HOME / "engine"))
+    from factory.audio_channels import gate as audio_gate
+    if props:
+        _voice_plan = json.loads(props.read_text(encoding="utf-8"))["plan"]
+        voice = REM / "public" / _voice_plan["video"]
+    elif a.voice_source:
+        voice = a.voice_source
+    else:
+        sys.exit("Для --comp укажи --voice-source: мастер с музыкой не доказывает, что голос слышен в обоих ушах")
+    try:
+        audio_gate(voice, "голосовая основа до микса")
+    except RuntimeError as e:
+        sys.exit(str(e))
     if a.video:
         out = FINAL / f"{a.name or a.video.split('/')[-1]}.mp4"
     else:  # нарезка: имя как у черновика, без «-ЭТОТ» (у пастора без источника, у остальных с ним)
@@ -86,21 +100,23 @@ def main() -> None:
                         f"--video-bitrate={BITRATE}", "--timeout=600000"], cwd=REM)
     if r.returncode:
         sys.exit(f"рендер упал, код {r.returncode}")
-    # t-mono-audio 18.11: проверяем Remotion-вывод на мёртвый канал; исправляем до loudnorm (Музыка в обоих каналах ≠ голос в обоих)
-    sys.path.insert(0, str(HOME / "tools"))
-    from audio_check import balance_filter as _audio_bf  # noqa: E402
-    _afix = _audio_bf(raw)
-    _af_chain = (_afix + "," if _afix else "") + "loudnorm=I=-14:TP=-1.5:LRA=11"
-    if _afix:
-        print(f"⚠ mono-fix: один канал мёртв, исправляем до loudnorm (filter: {_afix})")
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", _af_chain, "-c:v", "copy",
-                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+    import time as _audio_time
+    candidate = out.with_name(out.stem + ".audio-pending-" + str(_audio_time.time_ns()) + out.suffix)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-n", "-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(candidate)])
     if r.returncode:
         sys.exit("ffmpeg (громкость) упал")
-    raw.unlink()
-    w, h, mb = probe(out)
+    try:
+        audio_gate(candidate, "чистовой мастер после loudnorm")
+    except RuntimeError as e:
+        sys.exit(str(e))
+    w, h, mb = probe(candidate)
     if (w, h) != (1080, 1920) or mb < 8:
         sys.exit(f"не чистовое качество: {w}×{h}, {mb:.1f} Мбит/с — {out}")
+    if out.exists():
+        out.rename(out.with_name(out.stem + ".before-audio-fix-" + str(_audio_time.time_ns()) + out.suffix))
+    candidate.rename(out)
+    # Сырой файл сохраняем для аудита; не удаляем автоматически.
     if a.video:
         sys.path.insert(0, str(HOME / "engine"))
         from factory import events as E

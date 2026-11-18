@@ -1,0 +1,226 @@
+{
+  "generated": "2026-11-18",
+  "researcher": "claude-code",
+  "facts": [
+    {
+      "id": "F1",
+      "type": "fact",
+      "claim": "GTA VI выходит через 13 лет после GTA V (2013). Предыдущий перерыв между частями был 5 лет.",
+      "url": "https://thetechhacker.com/2026/11/11/gta-6-facts/",
+      "source": "The Tech Hacker",
+      "published": "2026-11-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Факт хорошо известный, подтверждён множеством источников."
+    },
+    {
+      "id": "F2",
+      "type": "fact",
+      "claim": "Размер загрузки GTA VI — до 212 ГБ. Одна из самых больших игр в истории.",
+      "url": "https://thetechhacker.com/2026/11/11/gta-6-facts/",
+      "source": "The Tech Hacker",
+      "published": "2026-11-11",
+      "checked": "2026-11-18",
+      "confidence": "medium",
+      "limits": "Число из статьи, не из официального пресс-релиза Rockstar. Брать с оговоркой."
+    },
+    {
+      "id": "F3",
+      "type": "fact",
+      "claim": "Люсия — первый женский главный персонаж в основной серии GTA. Она делит повествование наравне с Джейсоном.",
+      "url": "https://thetechhacker.com/2026/11/11/gta-6-facts/",
+      "source": "The Tech Hacker",
+      "published": "2026-11-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Подтверждено официальными трейлерами Rockstar."
+    },
+    {
+      "id": "F4",
+      "type": "fact",
+      "claim": "В GTA VI есть 62 вида птиц с дневником наблюдений. Орнитологическое сообщество r/birding всерьёз заинтересовалось игрой.",
+      "url": "https://www.dexerto.com/gta/birdwatchers-are-buying-gta-6-just-to-look-at-birds-3428480/",
+      "source": "Dexerto",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "medium",
+      "limits": "Число птиц из предрелизных материалов, не из официального пресс-релиза Rockstar. Реакция r/birding задокументирована вторичным источником."
+    },
+    {
+      "id": "F5",
+      "type": "fact",
+      "claim": "GTA VI выходит только на PS5 и Xbox Series X|S. PC-версия не объявлена.",
+      "url": "https://tech.yahoo.com/gaming/breaking-news/article/gta-6-launches-this-week-pre-loads-global-release-pricing-and-everything-else-you-need-to-know-about-the-highly-anticipated-game-160715994.html",
+      "source": "Yahoo Tech",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Актуально на 18.11.2026."
+    },
+    {
+      "id": "F6",
+      "type": "fact",
+      "claim": "По данным BambooHR: заявки на отгул 19.11.2026 на 13% выше, чем в аналогичные дни 2024–2025. Примерно каждый пятый работник планировал взять день.",
+      "url": "https://finance.yahoo.com/media-advertising/articles/gta-vi-november-19-launch-165248830.html",
+      "source": "Yahoo Finance (источник: BambooHR)",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Аналитика BambooHR по базе клиентов, не nationwide census."
+    },
+    {
+      "id": "F7",
+      "type": "fact",
+      "claim": "Трейлер 2 GTA VI набрал более 475 млн просмотров на всех платформах за первые 24 часа. Rockstar назвал это самым большим видеолончем в истории.",
+      "url": "https://thetechhacker.com/2026/11/11/gta-6-facts/",
+      "source": "The Tech Hacker",
+      "published": "2026-11-11",
+      "checked": "2026-11-18",
+      "confidence": "medium",
+      "limits": "Число из вторичного источника, не из официального отчёта Rockstar/YouTube."
+    },
+    {
+      "id": "F8",
+      "type": "fact",
+      "claim": "Цена стандартного издания — $79.99 (Ultimate Edition — $99.99). Это выше, чем $60 у GTA V в 2013 году.",
+      "url": "https://shattered.io/gta-vi-13-year-wait-ends-79-99-nov-19-launch/",
+      "source": "Shattered.io",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Цена для США, может отличаться по регионам."
+    }
+  ],
+  "market": [
+    {
+      "id": "M1",
+      "type": "market",
+      "claim": "Selfridges (Лондон) открыл pop-up 17.11.2026. Товары раскупили в день открытия; брелок за $10.50 перепродавался на eBay за $80 (+660%).",
+      "url": "https://shopping.yahoo.com/general/articles/visited-london-viral-gta-6-163108335.html",
+      "source": "Yahoo Shopping",
+      "published": "2026-11-17",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Лимит 3 товара на покупателя зафиксирован репортёром. Суммарная выручка перекупщиков не документирована."
+    },
+    {
+      "id": "M2",
+      "type": "market",
+      "claim": "Rockstar превратил Майами в Vice City: вывеска за $975k на Kaseya Center, 10 муралов в Wynwood Walls, реальные билборды вымышленных брендов на улицах, фестиваль с Трэвисом Скоттом.",
+      "url": "https://www.eldorado.gg/blog/grand-theft-auto-en/gta-6-marketing-campaign/",
+      "source": "Eldorado Blog",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "high",
+      "limits": "Детали кампании — из редакционного источника, не из пресс-релизов Rockstar напрямую."
+    },
+    {
+      "id": "M3",
+      "type": "market",
+      "claim": "KFC Australia устроил 'похороны Анны Алиби' в день выхода GTA VI и предложил бесплатную доставку всем, кто взял больничный.",
+      "url": "https://meme.com/memes/gta-flu",
+      "source": "meme.com",
+      "published": "2026-11",
+      "checked": "2026-11-18",
+      "confidence": "medium",
+      "limits": "Нет прямого источника от KFC AU. Верифицировать через official KFC Australia перед публикацией."
+    },
+    {
+      "id": "M4",
+      "type": "market",
+      "claim": "Официальный Cfx Marketplace (запущен Rockstar в январе 2026): создатели FiveM/RedM продают скрипты и моды от $5 до $285.",
+      "url": "https://www.gta6hype.com/blog/gta-creator-economy-what-it-pays/",
+      "source": "GTA6hype.com",
+      "published": "2026",
+      "checked": "2026-11-18",
+      "confidence": "medium",
+      "limits": "Это рынок вокруг GTA V/FiveM — не GTA VI. GTA VI Online официально не объявлена."
+    },
+    {
+      "id": "M5",
+      "type": "market",
+      "claim": "В интернете появились курсы от $17 до $97 «Как заработать на GTA 6» для контентмейкеров. Rockstar не объявлял официальной creator-программы для GTA VI.",
+      "url": "https://medium.com/@-TheConfidentMale/everyone-will-play-gta-6-a-few-people-will-get-rich-from-it-heres-how-to-be-one-of-them-425a735645f7",
+      "source": "Medium",
+      "published": "2026",
+      "checked": "2026-11-18",
+      "confidence": "low",
+      "limits": "Суммы доходов не верифицированы. НЕ утверждать, что кто-то заработал. Только факт существования такого рынка."
+    }
+  ],
+  "posts": [
+    {
+      "id": "P1",
+      "platform": "Reddit",
+      "subreddit": "r/birding",
+      "author": "u/Save-theZombies",
+      "date": "2026-11-15",
+      "claim": "Пост о 62 видах птиц в GTA VI. Цитата: 'I think the crime sprees are going to have to wait.'",
+      "url_direct": "недоступен — Reddit закрыт для WebFetch",
+      "url_via_source": "https://www.dexerto.com/gta/birdwatchers-are-buying-gta-6-just-to-look-at-birds-3428480/",
+      "engagement": "1700+ upvotes (источник: Dexerto, точная дата снимка неизвестна)",
+      "confidence": "high",
+      "limits": "Прямой URL поста не проверен — только через вторичный источник."
+    },
+    {
+      "id": "P2",
+      "platform": "X (Twitter)",
+      "author": "@_Just_aNerd_",
+      "date": "2026-11 (точная дата неизвестна)",
+      "claim": "Me after realising 'We got before GTA 6' meme will end after November 19.",
+      "url_direct": "https://x.com/_Just_aNerd_/status/2118665509193544184",
+      "engagement": "недоступно (X вернул 403 при прямом фетче)",
+      "confidence": "medium",
+      "limits": "URL найден в поисковой выдаче. Лайки и просмотры не получены."
+    },
+    {
+      "id": "P3",
+      "platform": "X (Twitter)",
+      "author": "@GTAVI_Countdown",
+      "date": "2026-11 (точная дата неизвестна)",
+      "claim": "We got Rockstar Games acknowledging the before GTA 6 meme before GTA 6.",
+      "url_direct": "https://x.com/GTAVI_Countdown/status/2120353203997020587",
+      "engagement": "недоступно (X вернул 403 при прямом фетче)",
+      "confidence": "medium",
+      "limits": "URL найден в поисковой выдаче. Лайки и просмотры не получены."
+    },
+    {
+      "id": "P4",
+      "platform": "X (Twitter)",
+      "author": "@gtasix_",
+      "date": "2026-11 (точная дата неизвестна)",
+      "claim": "GTA 6 vs REAL LIFE — сравнение кадров игры с реальными локациями.",
+      "url_direct": "https://x.com/gtasix_/status/2120920134227554608",
+      "engagement": "798 500 просмотров (из поисковой выдачи, дата снимка независимо не верифицирована)",
+      "confidence": "medium",
+      "limits": "Число просмотров из поисковой выдачи, не из прямого фетча."
+    }
+  ],
+  "media": [
+    {
+      "id": "IMG1",
+      "type": "official_screenshots",
+      "description": "138 официальных скриншотов Rockstar + 51 Ultimate Edition + 12 Vintage Vice City Pack",
+      "url": "https://www.rockstargames.com/VI/downloads/screenshots",
+      "access": "Публично, бесплатно, ZIP-архивы. Прямые img-URL на странице недоступны — только скачивание.",
+      "confidence": "high"
+    },
+    {
+      "id": "IMG2",
+      "type": "official_trailer_page",
+      "description": "Трейлеры, Launch Trailer, An Extended Look (26 мин. геймплея на PS5, 27.08.2026)",
+      "url": "https://www.rockstargames.com/VI",
+      "access": "Публично. Прямые video URL не извлекаемы без JS.",
+      "confidence": "high"
+    },
+    {
+      "id": "IMG3",
+      "type": "fan_compiled_screenshots",
+      "description": "389 кадров из 'An Extended Look' + все официальные скриншоты собраны на GTAIntel (редакционно)",
+      "url": "https://gtaintel.com/games/gta-6/screenshots",
+      "access": "Публично. CDN-URL через Cloudflare. Редакционное использование — уточнить с GTAIntel.",
+      "confidence": "medium",
+      "limits": "Не первоисточник — агрегатор. Для карусели лучше брать из официального ZIP Rockstar."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  "engine/factory/audio_channels.py",
+  "engine/factory/critic.py",
+  "tools/audio_check.py",
+  "tools/reel_make.py",
+  "tools/etot_build.py",
+  "tools/final_render.py"
+]
