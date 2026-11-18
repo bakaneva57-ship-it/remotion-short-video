@@ -166,7 +166,11 @@ def for_you() -> list[dict[str, Any]]:
             return False
         return bool(a) and ((a[-1].get("total") or (a[-1].get("checker") if version_time >= "2026-11-13T22" else 0) or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
 
+    from . import notes as _N  # 18.11 её слова: «почему мне попадает то, что ещё не готово… только то, что реально могу посмотреть»
+    open_notes = {n["subject"] for n in _N.pending()}  # есть её непогашенная правка — черновик не готов, ей не показываем
     for vid, e in last.items():
+        if vid in open_notes:
+            continue
         if e["time"] >= cutoff and e["time"] > seen.get(vid, "") and e["time"] > her_last(vid) and judged_ok(vid, e["data"].get("version", ""), e["time"]):  # 14.11: старые черновики без Критика не всплывают
             tasks.append({"kind": "watch", "key": vid, "video": name(vid), "title": f"черновик: {e['data'].get('version', '')}",
                           "link": f"/video/{quote(vid, safe='')}", "time": e["time"]})
