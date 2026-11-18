@@ -111,7 +111,7 @@ def stars(img,boil,beat):
         c=[PINK,YEL,MINT][i%3]
         pts=[(x,y-s*2),(x+s*.6,y-s*.6),(x+s*2,y),(x+s*.6,y+s*.6),(x,y+s*2),(x-s*.6,y+s*.6),(x-s*2,y),(x-s*.6,y-s*.6),(x,y-s*2)]
         d.polygon(pts,fill=c); line(d,pts,rng,2,1)
-POS=[(40,90),(250,780),(60,780),(260,90),(30,420),(270,470),(80,60),(120,430)]
+POS=[(32,145),(300,150),(32,700),(290,560),(32,420),(300,330),(32,150),(120,430)]  # безопасная зона Reels: сверху ≥135, снизу ≤750, справа ≥60 (rule:0157)
 def word(img,txt,i,boil,age,beat):
     rng=random.Random(boil*5+i); d=ImageDraw.Draw(img)
     big=i>=6
@@ -123,17 +123,18 @@ def word(img,txt,i,boil,age,beat):
                 o=((yy//36)%2)*18
                 pd.ellipse((xx+o,yy,xx+o+12,yy+12),fill=(150,235,120))
         img.paste(pat,(0,0))
-        fs=150 if len(txt)<7 else 105
+        fs=108 if len(txt)<7 else 84
         font=ImageFont.truetype(f2,fs)
-        tw=d.textlength(txt,font=font); x=(W-tw)/2+rng.uniform(-2,2); y=(380 if i==6 else 640)+rng.uniform(-2,2)+math.sin(age*9)*6
+        tw=d.textlength(txt,font=font); x=(W-tw)/2+rng.uniform(-2,2); y=(380 if i==6 else 560)+rng.uniform(-2,2)+math.sin(age*9)*6
         for k in range(8,0,-1) if False else [0]:
             pass
         d.text((x,y),txt,font=font,fill=(255,255,255),stroke_width=16,stroke_fill=BLK)
         d.text((x,y),txt,font=font,fill=YEL if i==6 else PINK,stroke_width=8,stroke_fill=(255,255,255))
         d.text((x,y),txt,font=font,fill=YEL if i==6 else PINK)
         return
-    font=ImageFont.truetype(f1,92 if len(txt)<6 else 76)
+    font=ImageFont.truetype(f1,72 if len(txt)<6 else 60)
     x,y=POS[i]; x+=rng.uniform(-2,2); y+=rng.uniform(-2,2)
+    _tw=ImageDraw.Draw(img).textlength(txt,font=font); x=max(48,min(x,W-80-_tw)); y=max(165,min(y,600))
     sz=1+max(0,0.25-age)*1.2
     d.text((x,y),txt,font=font,fill=BLK,stroke_width=1)
     # подчёркивание/кружок

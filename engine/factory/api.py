@@ -2011,6 +2011,15 @@ def me_tasks() -> dict[str, Any]:
     """Очередь «Тебе»: что ждёт её (черновики на просмотр, вопросы, неузнанные файлы, застрявшие заказы)."""
     from . import autopilot
     tasks = autopilot.for_you()
+    # 18.11 её слова: «почему у нас не отображается в "Мне" никакие задачи… непонятно, о чём речь» — карусели, прошедшие
+    # Критика и ещё не принятые ею, тоже ждут её взгляда (раньше были видны только на странице «Карусели»).
+    seen = autopilot._load(autopilot.SEEN)
+    for c in carousels():
+        r = c.get("review") or {}
+        key = f"{c['id']}@{r.get('revision', '')[:12]}"
+        if r.get("allowed") and not str(r.get("verdict", "")).startswith("Принята") and key not in seen:
+            tasks.append({"kind": "watch", "key": key, "video": c["title"], "title": "карусель: можно смотреть",
+                          "link": "/carousels", "time": ""})
     return {"count": len(tasks), "tasks": tasks, "done": autopilot.seen_recent(), "fixing": _fixing()}
 
 
