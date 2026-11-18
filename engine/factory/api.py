@@ -2342,6 +2342,89 @@ async def transcribe(request: Request) -> dict[str, Any]:
     return {"text": r.stdout.strip()}
 
 
+VOICE_DRAFTS = KNOWLEDGE / "me/voice-drafts"  # вне git: куски голосовых правок (t-voice-autosave, 19.11)
+
+
+def _voice_dir(sid: str) -> Path:
+    import re
+    if not re.fullmatch(r"[A-Za-z0-9_-]{6,64}", sid):
+        raise HTTPException(400, "плохой id записи")
+    return VOICE_DRAFTS / sid
+
+
+@app.post("/api/voice/{sid}/chunk")
+async def voice_chunk(sid: str, request: Request, seq: int, page: str = "", field: str = "") -> dict[str, Any]:
+    """Кусок записи каждые 3 с: её слова 18.11 «даже если я закрою, резко вырубится интернет… бэкапалось»."""
+    d = _voice_dir(sid); d.mkdir(parents=True, exist_ok=True)
+    data = await request.body()
+    if data:
+        (d / f"{seq:05d}.part").write_bytes(data)
+    meta = d / "meta.json"
+    if not meta.exists():
+        meta.write_text(json.dumps({"sid": sid, "page": page, "field": field, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False))
+    return {"ok": True}
+
+
+@app.get("/api/voice/pending")
+def voice_pending(page: str = "") -> list[dict[str, Any]]:
+    """Незаконченные записи (не распознаны и не вставлены в поле)."""
+    out = []
+    for d in sorted(VOICE_DRAFTS.glob("*/meta.json")) if VOICE_DRAFTS.is_dir() else []:
+        m = json.loads(d.read_text())
+        if (d.parent / "done").exists() or not list(d.parent.glob("*.part")):
+            continue
+        if page and m.get("page") != page:
+            continue
+        m["parts"] = len(list(d.parent.glob("*.part")))
+        out.append(m)
+    return out
+
+
+@app.post("/api/voice/{sid}/transcribe")
+async def voice_transcribe(sid: str) -> dict[str, Any]:
+    """Склеить куски (один MediaRecorder → кусочки одного файла) и распознать."""
+    import subprocess, tempfile
+    d = _voice_dir(sid)
+    parts = sorted(d.glob("*.part"))
+    if not parts:
+        raise HTTPException(404, "кусков нет")
+    blob = b"".join(p.read_bytes() for p in parts)
+    rem = KNOWLEDGE.parent / "engine/remotion"
+    with tempfile.NamedTemporaryFile(suffix=".webm") as t:
+        t.write(blob); t.flush()
+        from starlette.concurrency import run_in_threadpool
+        r = await run_in_threadpool(subprocess.run, [str(rem / ".venv/bin/python"), "scripts/voice_note.py", t.name], cwd=rem, capture_output=True, text=True, timeout=300)
+    if r.returncode:
+        raise HTTPException(500, "не распозналось: " + r.stderr[-300:])
+    text = r.stdout.strip()
+    (d / "text.txt").write_text(text)
+    return {"text": text}
+
+
+@app.post("/api/voice/{sid}/done")
+def voice_done(sid: str) -> dict[str, Any]:
+    """Текст попал в поле — запись закрыта (файлы не удаляются)."""
+    d = _voice_dir(sid)
+    if d.is_dir():
+        (d / "done").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
+    return {"ok": True}
+
+
+@app.post("/api/voice/text-draft")
+async def voice_text_draft(request: Request) -> dict[str, Any]:
+    """Маяк при уходе со страницы: недописанный текст поля → журнал черновиков (на случай, если браузер всё потеряет)."""
+    raw = (await request.body()).decode("utf-8", "replace")[:20000]
+    try:
+        m = json.loads(raw)
+    except ValueError:
+        raise HTTPException(400, "не JSON")
+    if str(m.get("text", "")).strip():
+        VOICE_DRAFTS.mkdir(parents=True, exist_ok=True)
+        with (VOICE_DRAFTS / "text-drafts.jsonl").open("a") as f:
+            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), **m}, ensure_ascii=False) + "\n")
+    return {"ok": True}
+
+
 @app.post("/api/findings/{fid}/answer")
 def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ на вопрос в карточке «Выводов»: сохраняется в findings.json (answers) и в Базе."""

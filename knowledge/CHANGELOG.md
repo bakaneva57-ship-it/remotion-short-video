@@ -51,6 +51,11 @@
 
 # CHANGELOG завода — паспорт изменений системы
 
+## 2026-11-18 — Голосовые правки в Студии не теряются (t-voice-autosave)
+- engine/studio/src/ui/VoiceField.tsx: запись режется на куски каждые 3 с и сразу уходит на сервер Студии; текст любого голосового поля хранится в localStorage и маяком (sendBeacon) уходит на сервер при уходе/скрытии страницы; при возврате поле само подставляет черновик и предлагает «Распознать и вставить» незаконченную запись.
+- engine/factory/api.py: /api/voice/{sid}/chunk, /api/voice/pending, /api/voice/{sid}/transcribe, /api/voice/{sid}/done, /api/voice/text-draft. Файлы: knowledge/me/voice-drafts/ (вне git, не удаляются).
+- Проверка: тестовый клиент — куски → в списке незаконченных → закрыты; маяк пишет text-drafts.jsonl. Боевую Студию нужно перезапустить, чтобы подхватить сервер.
+
 ## 2026-11-18 — Критик каруселей: постоянное разрешение
 - Её слова: «Разрешаю критику записывать оценки для всех каруселей». В .claude/settings.json: allow Edit(projects/*/carousels/*/critic/taste.json), Bash(tools/factory critic-carousel *), правило autoMode.allow. Студия: карусели в рамках, «Прошлые версии» миниатюрами.
 
