@@ -18,13 +18,23 @@ B.CSS+='''
 def sl(photo,head,paras,pos='50% 22%'):
     return (f'<img class="ph" src="{photo if photo.startswith('..') else S+photo}" style="object-position:{pos}"><div class="shd"></div>'
             f'<div class="tb" data-block><h2>{head}</h2>'+''.join(f'<p>{p}</p>' for p in paras)+'</div>')
+def tp(photo,head,paras,pos='50% 22%'):
+    """текст сверху: когда человек внизу кадра"""
+    return (f'<img class="ph" src="{S}{photo}" style="object-position:{pos}"><div class="shd2"></div>'
+            f'<div class="tb tt" data-block><h2>{head}</h2>'+''.join(f'<p>{p}</p>' for p in paras)+'</div>')
+B.CSS+='.shd2{position:absolute;inset:0;background:linear-gradient(#000e,#000b 30%,#0000 62%)}.tt{bottom:auto;top:170px}'
+B.CSS+='.blr{position:absolute;left:300px;top:130px;width:800px;height:600px;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}'
+B.CSS+='.shl{position:absolute;inset:0;background:linear-gradient(#fff0 30%,#fffe 62%,#fff)}.lt h2,.lt p{color:#1a1a1a;text-shadow:none}'
+def light(photo,head,paras,pos):
+    return (f'<img class="ph" src="{S}{photo}" style="object-position:{pos}"><div class="shl"></div>'
+            f'<div class="tb lt" data-block><h2>{head}</h2>'+''.join(f'<p>{p}</p>' for p in paras)+'</div>')
 P=[
- sl('../src3/IMG_9625.jpg','Я считала себя пацанкой',['И почему-то не дружила с девочками. Теперь думаю, зря.']),
- sl('p2.jpg','Меня всегда тянуло к парням',['Мужчины много мне дали в жизни, я их обожаю.']),
- sl('p3.jpg','Но мне не хватало понимания',['Когда речь о чувствах и договорённостях, люди часто сами не знают, чего хотят и куда идут.']),
- sl('../src3/IMG_9624.jpg','Потом я поговорила с девчонкой',['И поняла: вот это понимание я так хотела получить от парней.'],'50% 30%'),
- sl('../src3/IMG_0324.jpg','Я думала, девочки это маникюр',['А мне интересны бизнес, маркетинг, съёмки, крипта и бокс.'],'50% 40%'),
- sl('../src3/IMG_0295.jpg','Оказалось, есть такие же',['Их меньше, но они есть. И они понимают с полуслова.'],'50% 35%'),
- sl('p7.jpg','Если это про тебя',['Напиши мне в директ, давай дружить.','Эту карусель я наговорила голосом, дальше собрал ИИ.']),
+ sl('fr4.jpg','Дружишь только с парнями?',['Я так жила и считала себя пацанкой. Зря. Покажу, что поменялось после одного разговора.'],'50% 20%'),
+ sl('../src3/n_IMG_2936.jpg','Меня тянуло к парням',['Они много мне дали в жизни, я их обожаю. С ними мне просто казалось проще.'],'50% 40%;transform:scale(2.8);transform-origin:80% 0%'),
+ sl('../src3/n_IMG_0520.jpg','Но чувствам нужно понимание',['Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и куда идёт. Строить не из чего.'],'50% 30%'),
+ sl('../src3/n_IMG_9192.jpg','Недавно я поговорила с девчонкой',['И поняла: вот это понимание я так хотела получить от парней.'],'15% 60%;transform:scale(1.9);transform-origin:12% 92%').replace('<div class="shd">','<div class="blr"></div><div class="shd">'),
+ sl('../src3/n_IMG_0064.jpg','Я думала, девочки это маникюр',['Мне казалось, это маникюрчики и миленькие штучки. А мне интересны маркетинг, съёмки, крипта и бокс.'],'50% 40%'),
+ sl('../src3/n_IMG_5784.jpg','Оказалось, есть такие же',['Их меньше, но они есть. Начни с одного сообщения такой девчонке.'],'50% 40%'),
+ light('../src3/n_IMG_7942.jpg','Хочешь так же?',['Напиши мне в директ слово <b>СТУДИЯ</b>, и мы познакомимся. Давай дружить.','Эту карусель я наговорила голосом, дальше собрал ИИ.'],'50% 30%'),
 ]
 if __name__=='__main__':B.render(D,P)
