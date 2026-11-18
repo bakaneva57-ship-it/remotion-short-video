@@ -281,6 +281,19 @@ def main() -> None:
             run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.t_from), "-t", str(a.t_to - a.t_from), "-i", str(video), "-filter_complex",
                  layout_filter("wide" if par0.get("layout") == "mix" else par0.get("layout"), par0.get("speaker_x", 880), par0.get("split_x", [293, 880])),
                  "-c:v", "libx264", "-crf", "16" if HQ else "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(raw)])
+            # Проверяем ровно вырезанный голосовой сегмент, не первые60секунд длинного источника.
+            sys.path.insert(0, str(HOME / "engine"))
+            from factory.audio_channels import analyze as _audio_analyze, fix as _audio_fix, gate as _audio_gate
+            _voice_report = _audio_analyze(raw)
+            if _voice_report["verdict"] == "fixable":
+                import time as _audio_time
+                _stamp = str(_audio_time.time_ns())
+                _fixed = raw.with_name(raw.stem + ".audio-fixed-" + _stamp + raw.suffix)
+                _audio_fix(raw, _fixed)
+                _original = raw.with_name(raw.stem + ".before-audio-fix-" + _stamp + raw.suffix)
+                raw.rename(_original)  # сохраняем исходный звук, не удаляем
+                _fixed.rename(raw)
+            _audio_gate(raw, "исходный сегмент голоса")
             if par0.get("layout") == "mix":  # широкий кадр без пауз → микс планов (tools/mix_layout.py)
                 wide = OUT / f"нарезка-{tag}{nn}-широкий-без-пауз.mp4"
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(wide)])
@@ -295,6 +308,9 @@ def main() -> None:
                      "--words", str(raw_words), *(["--joins", str(joins_f)] if joins_f.is_file() and a.t_from == 0 else [])])
             else:
                 run([sys.executable, str(HOME / "tools/cut_pauses.py"), str(raw), str(base)])
+        sys.path.insert(0, str(HOME / "engine"))
+        from factory.audio_channels import gate as _audio_gate
+        _audio_gate(base, "основа клипа до музыки (при дефекте пересобрать source/base)")
         heal_black(base)
         words_f = d / "words.json"
         if not words_f.is_file():

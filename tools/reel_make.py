@@ -14,6 +14,7 @@ from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME / "engine/remotion/scripts"))
+sys.path.insert(0, str(HOME / "engine"))
 from paths import RENDERS  # noqa: E402
 RECIPE = HOME / "knowledge/recipes/razgovornyi.json"  # рецепт «Подкастного»; другие стили — knowledge/recipes/<стиль>.json (14.11)
 
@@ -75,18 +76,10 @@ def timing(d: Path, key: str) -> dict:
 
 
 def mono_fix(s: Path) -> str:
-    """Петличка с iPhone пишет голос в один канал, второй пустой → ролик звучит в одно ухо (её правка 17.11).
-    Если один канал тише другого на 25+ дБ — копируем громкий в оба. Иначе звук не трогаем."""
-    def lvl(c: str) -> float:
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-t", "60", "-i", str(s), "-af", f"pan=mono|c0={c},volumedetect", "-f", "null", "-"],
-                           capture_output=True, text=True).stderr
-        m = re.search(r"mean_volume: (-?[\d.]+)", r)
-        return float(m.group(1)) if m else -91.0
-    l, r = lvl("c0"), lvl("c1")
-    if abs(l - r) < 25:
-        return ""
-    c = "c0" if l > r else "c1"
-    return f"pan=stereo|c0={c}|c1={c},"
+    """Только исходный голос до музыки; анализ всего файла, частичный/неясный дефект закрывает сборку."""
+    from factory.audio_channels import filter_for
+    f = filter_for(s)
+    return f + "," if f else ""
 
 
 def normalize(srcs: list[Path], d: Path) -> Path:
@@ -94,17 +87,21 @@ def normalize(srcs: list[Path], d: Path) -> Path:
     Только libx264: h264_videotoolbox на HEVC с iPhone дал битый файл (pitfalls, 14.11)."""
     out = d / "source.mp4"
     if out.is_file() and out.stat().st_mtime > max(s.stat().st_mtime for s in srcs):
+        from factory.audio_channels import gate
+        gate(out, "сохранённый source.mp4")
         return out
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in srcs:
         cmd += ["-i", str(s)]
     n = len(srcs)
     fg = "".join(f"[{i}:v:0]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
-                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]{mono_fix(srcs[i])}aresample=48000[a{i}];" for i in range(n))
+                 f"fps=30,setsar=1,format=yuv420p[v{i}];[{i}:a:0]{mono_fix(srcs[i])}aresample=48000,aformat=channel_layouts=stereo[a{i}];" for i in range(n))
     fg += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     cmd += ["-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-g", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
+    from factory.audio_channels import gate
+    gate(out, "source.mp4")
     # стыки дублей (секунды в source.mp4): на них дорезка пауз режет до щелчка петлички впритык (её правило 14.11, tighten_pauses --joins)
     ends = [sum(dur(s) for s in srcs[:i + 1]) for i in range(n - 1)]
     (d / "joins.json").write_text(json.dumps([round(e, 2) for e in ends]), encoding="utf-8")

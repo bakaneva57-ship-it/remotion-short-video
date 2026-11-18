@@ -37,6 +37,16 @@ def _faces_at(faces: list[dict], t0: float, t1: float) -> list[list[float]]:
     return [f["box"] for f in faces if f["from"] < t1 and f["to"] > t0]
 
 
+def _channel_balance(src: Path) -> dict:
+    """Ошибка чтения/декодирования/тишина не превращаются в успешную проверку."""
+    try:
+        from .audio_channels import analyze
+        report = analyze(src)
+        return {"ok": report["verdict"] == "ok", "note": report["detail"], "kind": report.get("kind")}
+    except Exception as e:
+        return {"ok": False, "note": f"проверка каналов не выполнена: {e}", "kind": "check_error"}
+
+
 def _loud(video: Path, sr: int = 16000) -> np.ndarray:
     """Где звучит речь: окна по 0,05 с, громче (90-й перцентиль − 25 дБ). Пусто — звука нет или ролик короче 1 с."""
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
@@ -405,6 +415,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     glued = glued_words(plan) if plan else []  # до normalize_plan: нужны исходные captions и words
     base = Path(__file__).resolve().parents[2] / "engine/remotion/public" / str((plan or {}).get("video") or "-")
     vgaps = voice_gaps(base) if base.is_file() else None  # основа ролика без музыки; у планов без поля video проверки нет
+    channel_checks = [("мастер", _channel_balance(video))]
+    if base.is_file():
+        channel_checks.append(("голос до микса", _channel_balance(base)))
+    elif (plan or {}).get("video"):
+        channel_checks.append(("голос до микса", {"ok": False, "note": "голосовая основа из плана не найдена", "kind": "missing_voice"}))
+
     plan = normalize_plan(plan) if plan else plan
     # Последовательное появление слов требует 4 fps и после 90 с: при 2 fps
     # трекер склеивает разные стадии строки и находит мнимые дубли/наложения.
@@ -646,6 +662,12 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
         add("caption_contrast", rule, 8, low_c, detail, max(1, int(dur)))
         if len(low_c) >= 3:  # одна-две секунды вспышки — замечание, три и больше — запрет
             style_broken.append({"rule": "её правка 15.11:caption_contrast", "text": rule, "check": "caption_contrast", "detail": detail, "seconds": low_c[:12]})
+    for _channel_label, _channel_report in channel_checks:
+        rule = f"Звук слышен в обоих ушах: {_channel_label}"
+        add("channel_balance:" + _channel_label, rule, 10, [] if _channel_report["ok"] else [0.0], _channel_report["note"])
+        if not _channel_report["ok"]:
+            style_broken.append({"rule": "audio:channel_balance", "text": rule, "check": "channel_balance",
+                                 "detail": _channel_report["note"], "seconds": []})
     if vgaps is not None:  # невырезанная пауза или щелчок на стыке — брак при любом балле (правило на все монтажи, 14.11)
         rule = f"На дорожке голоса нет тишины дольше {VOICE_GAP_S} с (паузы и щелчки петлички вырезаны впритык)"
         detail = "паузы: " + (", ".join(f"{t:g} с ({d:g} с)" for t, d in vgaps[:8]) or "нет")

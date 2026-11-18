@@ -1,0 +1,42 @@
+{
+  "before": {
+    "file": "/Users/darabakaneva/Movies/Ролики/ЧЕРНОВИКИ/нарезка/нарезка-tf-clients-01-вариант-Б-без-пауз.mp4",
+    "channels": 2,
+    "active_windows": 288,
+    "analyzed_seconds": 29.267,
+    "limited": false,
+    "one_sided_windows": 288,
+    "one_sided_frac": 1.0,
+    "left_dead_windows": 288,
+    "right_dead_windows": 0,
+    "mean_db_left": -179.9,
+    "mean_db_right": -23.1,
+    "one_sided_span_s": [
+      0.3,
+      29.267
+    ],
+    "verdict": "fixable",
+    "kind": "left_dead",
+    "dead": "left",
+    "filter": "pan=stereo|c0=c1|c1=c1",
+    "detail": "весь звучащий голос односторонний: мёртв left канал"
+  },
+  "after": {
+    "file": "engine/remotion/public/etot/audio-proof-1118-01/base.mp4",
+    "channels": 2,
+    "active_windows": 288,
+    "analyzed_seconds": 29.267,
+    "limited": false,
+    "one_sided_windows": 0,
+    "one_sided_frac": 0.0,
+    "left_dead_windows": 0,
+    "right_dead_windows": 0,
+    "mean_db_left": -23.1,
+    "mean_db_right": -23.1,
+    "verdict": "ok",
+    "kind": "dual_mono",
+    "detail": "оба канала звучат; стерео сохраняется"
+  },
+  "original_preserved": true,
+  "probe_props": "projects/dadaria-reels/media/clip-inserts/audio-proof-1118/01/props.json"
+}
