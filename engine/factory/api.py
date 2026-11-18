@@ -280,7 +280,12 @@ def carousels() -> list[dict[str, Any]]:
             if first:
                 title = first[0].lstrip("# ").strip() or title
         cid = f"carousel:{proj}/{d.name}"
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d),
+        source = C._read_object(d / 'source.json')
+        origin = None
+        if str(source.get('permalink', '')).startswith('https://www.instagram.com/reel/'):
+            origin = {k: source.get(k) for k in ['permalink', 'views', 'measured', 'trial_status', 'selection']}
+
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin,
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out
