@@ -7,3 +7,5 @@
 -02поздниефото/цвета подтверждены аудитом, принятаяSHAнеизменна.
 -Архитектуравыбораисполнителяготова knowledge/architecture/approve-executor-v0.1.md, автоматическое переключениеНЕреализовано.
 -GTAисследованиепровереновknowledge/research/gta6-1118-fact-review.md, карусельнестроюдопочинки02–05.
+
+Дополнительный аудит: закрыт прямойEtotмастер — gate после музыки и повторного рендера. Выдача только через проверенныйcandidate, предыдущийtargetсохраняется. Реальныеpositive/negativeкопиипроверены, etot-candidate-check.json. Коммитыc251893/8f21cc9. Остальныепути: knowledge/research/audio-audit-20261118/REMAINING-PATHS.md.
