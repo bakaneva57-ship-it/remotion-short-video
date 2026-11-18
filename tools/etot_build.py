@@ -20,6 +20,18 @@ HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
 FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
+
+def accept_render(candidate: Path, target: Path) -> None:
+    """Expose only a checked candidate; preserve the prior render before replacement."""
+    sys.path.insert(0, str(HOME / "engine"))
+    from factory.audio_channels import gate
+    gate(candidate, "готовый ЭТОТ после музыки и повторного рендера")
+    if target.exists():
+        backup = target.parent / "old-audio-checked"
+        backup.mkdir(exist_ok=True)
+        shutil.copy2(target, backup / f"{target.stem}-{time.time_ns()}{target.suffix}")
+    os.replace(candidate, target)
+
 DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_size": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None, "sticker_sync": False, "accents": [], "acc_top": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
 
 # перечисления: порядковые слова → номер пункта
@@ -546,7 +558,8 @@ def main() -> None:
         from heat_guard import wait_ok  # t-heat-guard (15.11): одна тяжёлая задача за раз, без перегрева
         wait_ok(kind="final" if HQ or "ЧИСТОВЫЕ" in str(OUT) else "draft")  # 17.11: черновики ей — первыми
         st("run", "рендер", 15)
-        outf = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
+        target = OUT / f"нарезка-{tag}{nn}-ЭТОТ.mp4"
+        outf = OUT / f".нарезка-{tag}{nn}-candidate-{time.time_ns()}.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
         p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
@@ -563,7 +576,7 @@ def main() -> None:
             run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
             if (black := black_frames(outf)):
                 raise RuntimeError(f"чёрные кадры после повторного рендера: {black}")
-        _audio_gate(outf, "готовый ЭТОТ после музыки и повторного рендера")
+        accept_render(outf, target)
         st("done", "готово", 100)
     except Exception as e:  # noqa: BLE001
         st("failed", str(e)[:200])
