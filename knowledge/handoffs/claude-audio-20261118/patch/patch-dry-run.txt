@@ -1,0 +1,9 @@
+patching file 'engine/factory/audio_channels.py'
+patching file 'engine/factory/critic.py'
+patching file 'engine/factory/test_audio_channels.py'
+patching file 'tools/audio_check.py'
+patching file 'tools/reel_make.py'
+patching file 'tools/etot_build.py'
+patching file 'tools/final_render.py'
+
+exit=0

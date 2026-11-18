@@ -1,0 +1,114 @@
+[
+  {
+    "question": "городом",
+    "answer": "Сеул.",
+    "her": [
+      "old-1118/her/2.jpg",
+      29
+    ],
+    "top": [
+      "hq/sul-top.jpg",
+      40
+    ],
+    "bottom": [
+      "hq/sul-bot.jpg",
+      50
+    ]
+  },
+  {
+    "question": "временем года",
+    "answer": "Зима.",
+    "her": [
+      "hq/zima-her.jpg",
+      52
+    ],
+    "top": [
+      "hq/zima-top.jpg",
+      50
+    ],
+    "bottom": [
+      "hq/zima-bot.jpg",
+      35
+    ]
+  },
+  {
+    "question": "цветком",
+    "answer": "Роза.",
+    "her": [
+      "hq/roza-her.jpg",
+      41
+    ],
+    "top": [
+      "hq/roza-top.jpg",
+      20
+    ],
+    "bottom": [
+      "hq/roza-bot.jpg",
+      55
+    ]
+  },
+  {
+    "question": "стихией",
+    "answer": "Вода.",
+    "her": [
+      "old-1118/her/8.jpg",
+      48
+    ],
+    "top": [
+      "hq/voda-top.jpg",
+      50
+    ],
+    "bottom": [
+      "hq/voda-bot.jpg",
+      50
+    ]
+  },
+  {
+    "question": "работой",
+    "answer": "Продюсер.",
+    "her": [
+      "hq/rabota-her.jpg",
+      30
+    ],
+    "top": [
+      "hq/rabota-top.jpg",
+      65
+    ],
+    "bottom": [
+      "hq/rabota-bot.jpg",
+      70
+    ]
+  },
+  {
+    "question": "местом силы",
+    "answer": "Океан.",
+    "her": [
+      "hq/okean-her.jpg",
+      82
+    ],
+    "top": [
+      "hq/okean-top.jpg",
+      70
+    ],
+    "bottom": [
+      "hq/okean-bot.jpg",
+      60
+    ]
+  },
+  {
+    "question": "временем суток",
+    "answer": "Ночь.",
+    "her": [
+      "hq/noch-her.jpg",
+      50
+    ],
+    "top": [
+      "hq/noch-top.jpg",
+      45
+    ],
+    "bottom": [
+      "hq/noch-bot.jpg",
+      55
+    ]
+  }
+]

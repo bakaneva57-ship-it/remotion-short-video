@@ -10,3 +10,15 @@ Traceback (most recent call last):
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
     raise TimeoutExpired(
 subprocess.TimeoutExpired: Command '['osascript', '-e', 'tell application "Notes"\nset r to ""\nrepeat with n in (notes whose name contains "для Клода" or name contains "ДЛЯ КЛОДА" or name contains "для клода")\nset r to r & "@@NOTE@@" & (name of n) & linefeed & (plaintext of n) & linefeed & "@@LINKS@@" & (body of n)\nend repeat\nreturn r\nend tell']' timed out after 120 seconds
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/notes_inbox.py", line 26, in <module>
+    raw = subprocess.run(["osascript", "-e", AS], capture_output=True, text=True, timeout=120).stdout
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['osascript', '-e', 'tell application "Notes"\nset r to ""\nrepeat with n in (notes whose name contains "для Клода" or name contains "ДЛЯ КЛОДА" or name contains "для клода")\nset r to r & "@@NOTE@@" & (name of n) & linefeed & (plaintext of n) & linefeed & "@@LINKS@@" & (body of n)\nend repeat\nreturn r\nend tell']' timed out after 120 seconds

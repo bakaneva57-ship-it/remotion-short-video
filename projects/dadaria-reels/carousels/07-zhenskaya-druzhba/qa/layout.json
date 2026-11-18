@@ -1,12 +1,12 @@
 {
-  "revision": "cec2291f570e16c5cc07f9e4a0a5c8f0e9b13c94785ff05ca36f05d29038150f",
+  "revision": "e918f648d3239ad468df74a3b7fba1d8b1d6477ba4f3abe68bdc195a5d166e1b",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 65,
-          "y": 935.578125,
+          "y": 987.65625,
           "right": 1015,
           "bottom": 1265,
           "text": "Дружишь только с парнями?Я так жила и считала себя пацанкой. Зря.",
@@ -22,40 +22,32 @@
           {
             "text": "Дружишь только с парнями?",
             "font_size": 70,
-            "pixels": 6789,
-            "p10_ratio": 12.94,
+            "pixels": 6785,
+            "p10_ratio": 13.33,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Дружишь только с парнями?",
             "font_size": 70,
-            "pixels": 3722,
-            "p10_ratio": 15.46,
+            "pixels": 3723,
+            "p10_ratio": 15.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я так жила и считала себя пацанкой. Зря. Покажу, что поменялось после ",
+            "text": "Я так жила и считала себя пацанкой. Зря. Расскажу, что поменял один ра",
             "font_size": 42,
-            "pixels": 6096,
-            "p10_ratio": 14.67,
+            "pixels": 6080,
+            "p10_ratio": 15.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я так жила и считала себя пацанкой. Зря. Покажу, что поменялось после ",
+            "text": "Я так жила и считала себя пацанкой. Зря. Расскажу, что поменял один ра",
             "font_size": 42,
-            "pixels": 5694,
-            "p10_ratio": 15.9,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я так жила и считала себя пацанкой. Зря. Покажу, что поменялось после ",
-            "font_size": 42,
-            "pixels": 1685,
-            "p10_ratio": 19.03,
+            "pixels": 5777,
+            "p10_ratio": 16.99,
             "bad_fraction": 0,
             "passed": true
           }
@@ -83,24 +75,24 @@
           {
             "text": "Меня тянуло к парням",
             "font_size": 70,
-            "pixels": 8269,
-            "p10_ratio": 13.52,
+            "pixels": 8273,
+            "p10_ratio": 14.09,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Они много мне дали в жизни, я их обожаю. С ними мне просто казалось пр",
             "font_size": 42,
-            "pixels": 6530,
-            "p10_ratio": 15.78,
+            "pixels": 6529,
+            "p10_ratio": 16.03,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Они много мне дали в жизни, я их обожаю. С ними мне просто казалось пр",
             "font_size": 42,
-            "pixels": 5092,
-            "p10_ratio": 17.04,
+            "pixels": 5084,
+            "p10_ratio": 17.34,
             "bad_fraction": 0,
             "passed": true
           }
@@ -128,32 +120,32 @@
           {
             "text": "Но чувствам нужно понимание",
             "font_size": 70,
-            "pixels": 7419,
-            "p10_ratio": 16.87,
+            "pixels": 7443,
+            "p10_ratio": 12.43,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Но чувствам нужно понимание",
             "font_size": 70,
-            "pixels": 3978,
-            "p10_ratio": 15.48,
+            "pixels": 3985,
+            "p10_ratio": 14.87,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и к",
             "font_size": 42,
-            "pixels": 6978,
-            "p10_ratio": 17.73,
+            "pixels": 7021,
+            "p10_ratio": 15.1,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и к",
             "font_size": 42,
-            "pixels": 6477,
-            "p10_ratio": 18.58,
+            "pixels": 6501,
+            "p10_ratio": 16.32,
             "bad_fraction": 0,
             "passed": true
           },
@@ -161,7 +153,7 @@
             "text": "Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и к",
             "font_size": 42,
             "pixels": 647,
-            "p10_ratio": 19.71,
+            "p10_ratio": 19.29,
             "bad_fraction": 0,
             "passed": true
           }
@@ -189,8 +181,8 @@
           {
             "text": "Недавно я поговорила с девчонкой",
             "font_size": 70,
-            "pixels": 8329,
-            "p10_ratio": 18.07,
+            "pixels": 8348,
+            "p10_ratio": 13.82,
             "bad_fraction": 0,
             "passed": true
           },
@@ -198,23 +190,23 @@
             "text": "Недавно я поговорила с девчонкой",
             "font_size": 70,
             "pixels": 3875,
-            "p10_ratio": 17.37,
+            "p10_ratio": 15.75,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "И поняла: вот это понимание я так хотела получить от парней.",
             "font_size": 42,
-            "pixels": 6008,
-            "p10_ratio": 18.43,
+            "pixels": 6042,
+            "p10_ratio": 15.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "И поняла: вот это понимание я так хотела получить от парней.",
             "font_size": 42,
-            "pixels": 2902,
-            "p10_ratio": 19.03,
+            "pixels": 2883,
+            "p10_ratio": 17.16,
             "bad_fraction": 0,
             "passed": true
           }
@@ -242,40 +234,40 @@
           {
             "text": "Я думала, девочки это маникюр",
             "font_size": 70,
-            "pixels": 8069,
-            "p10_ratio": 14.55,
+            "pixels": 8090,
+            "p10_ratio": 13.05,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я думала, девочки это маникюр",
             "font_size": 70,
-            "pixels": 3479,
-            "p10_ratio": 15.61,
+            "pixels": 3488,
+            "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
             "font_size": 42,
-            "pixels": 6911,
-            "p10_ratio": 16.29,
+            "pixels": 6927,
+            "p10_ratio": 15.4,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
             "font_size": 42,
-            "pixels": 6619,
-            "p10_ratio": 17.91,
+            "pixels": 6655,
+            "p10_ratio": 15.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
             "font_size": 42,
-            "pixels": 2058,
-            "p10_ratio": 17.31,
+            "pixels": 2073,
+            "p10_ratio": 18.46,
             "bad_fraction": 0,
             "passed": true
           }
@@ -303,24 +295,24 @@
           {
             "text": "Оказалось, есть такие же",
             "font_size": 70,
-            "pixels": 8839,
-            "p10_ratio": 18.91,
+            "pixels": 8868,
+            "p10_ratio": 14.82,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Их меньше, но они есть. Начни с одного сообщения такой девчонке.",
             "font_size": 42,
-            "pixels": 5579,
-            "p10_ratio": 19.14,
+            "pixels": 5664,
+            "p10_ratio": 15.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Их меньше, но они есть. Начни с одного сообщения такой девчонке.",
             "font_size": 42,
-            "pixels": 4219,
-            "p10_ratio": 19.28,
+            "pixels": 4310,
+            "p10_ratio": 17.03,
             "bad_fraction": 0,
             "passed": true
           }
@@ -348,24 +340,24 @@
           {
             "text": "Хочешь так же?",
             "font_size": 70,
-            "pixels": 5667,
-            "p10_ratio": 15.79,
+            "pixels": 5664,
+            "p10_ratio": 16.02,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Напиши мне в директ слово",
             "font_size": 42,
-            "pixels": 4331,
-            "p10_ratio": 16.22,
+            "pixels": 4327,
+            "p10_ratio": 16.42,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "СТУДИЯ",
             "font_size": 42,
-            "pixels": 2107,
-            "p10_ratio": 16.25,
+            "pixels": 2106,
+            "p10_ratio": 16.28,
             "bad_fraction": 0,
             "passed": true
           },
@@ -373,15 +365,15 @@
             "text": ", и мы познакомимся. Давай дружить.",
             "font_size": 42,
             "pixels": 728,
-            "p10_ratio": 16.37,
+            "p10_ratio": 16.1,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": ", и мы познакомимся. Давай дружить.",
             "font_size": 42,
-            "pixels": 5040,
-            "p10_ratio": 16.39,
+            "pixels": 5038,
+            "p10_ratio": 16.62,
             "bad_fraction": 0,
             "passed": true
           },
@@ -389,7 +381,7 @@
             "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
             "font_size": 42,
             "pixels": 6807,
-            "p10_ratio": 16.67,
+            "p10_ratio": 16.81,
             "bad_fraction": 0,
             "passed": true
           },
@@ -397,7 +389,7 @@
             "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
             "font_size": 42,
             "pixels": 1875,
-            "p10_ratio": 17.11,
+            "p10_ratio": 16.95,
             "bad_fraction": 0,
             "passed": true
           }

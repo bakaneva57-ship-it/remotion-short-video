@@ -1,0 +1,18 @@
+test_alternating_blocks (__main__.AudioRegression.test_alternating_blocks) ... ok
+test_critic_relative_import_and_fail_closed (__main__.AudioRegression.test_critic_relative_import_and_fail_closed) ... ok
+test_decode_error_fail_closed (__main__.AudioRegression.test_decode_error_fail_closed) ... ok
+test_etot_analyzes_extracted_raw (__main__.AudioRegression.test_etot_analyzes_extracted_raw) ... ok
+test_exact_segment_is_stereo (__main__.AudioRegression.test_exact_segment_is_stereo) ... ok
+test_existing_fix_output_not_overwritten (__main__.AudioRegression.test_existing_fix_output_not_overwritten) ... ok
+test_full_70_seconds_blocks_late_stereo (__main__.AudioRegression.test_full_70_seconds_blocks_late_stereo) ... ok
+test_left_right_fixed (__main__.AudioRegression.test_left_right_fixed) ... ok
+test_missing_and_corrupt_fail_closed (__main__.AudioRegression.test_missing_and_corrupt_fail_closed) ... ok
+test_mono_ok (__main__.AudioRegression.test_mono_ok) ... ok
+test_music_cannot_replace_voice_gate (__main__.AudioRegression.test_music_cannot_replace_voice_gate) ... ok
+test_silence_and_no_audio_fail_closed (__main__.AudioRegression.test_silence_and_no_audio_fail_closed) ... ok
+test_stereo_preserved (__main__.AudioRegression.test_stereo_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.503s
+
+OK

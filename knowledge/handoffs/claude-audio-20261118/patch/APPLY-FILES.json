@@ -1,8 +1,37 @@
 [
-  "engine/factory/audio_channels.py",
-  "engine/factory/critic.py",
-  "tools/audio_check.py",
-  "tools/reel_make.py",
-  "tools/etot_build.py",
-  "tools/final_render.py"
+  {
+    "path": "engine/factory/audio_channels.py",
+    "base_sha256": null,
+    "patch_sha256": "7e8398412c2bdc204e2ee23998c6b5f7f990b03ea225e44c6f311b7b9a78887f"
+  },
+  {
+    "path": "engine/factory/critic.py",
+    "base_sha256": "e01a4a411b6e6038bac6527c0ab0501fe7685601247e4fa399c15c3088e5661c",
+    "patch_sha256": "2b3404d23b463179fc2d86e0c6e783b1ee3cd0905b9ff58e5a7fff04811f5657"
+  },
+  {
+    "path": "engine/factory/test_audio_channels.py",
+    "base_sha256": null,
+    "patch_sha256": "bf85c727e5bdb9ac033eed341917769d08e8972986ee7bfe075ec38299ae1c58"
+  },
+  {
+    "path": "tools/audio_check.py",
+    "base_sha256": null,
+    "patch_sha256": "61626a73d5357ebdd5f9870916b1708086f1f9954d63f571f1c5af9982444f66"
+  },
+  {
+    "path": "tools/reel_make.py",
+    "base_sha256": "8141cb77f4509e2bf37fc5143e4e3d8f7efc63f64685b905293c26e2d61b8f3e",
+    "patch_sha256": "b4fdeee4b245d756214f2efaf02294beedbb55407fe8183f21d8c1d421030d41"
+  },
+  {
+    "path": "tools/etot_build.py",
+    "base_sha256": "cbadf1432662ac946d3bec2962b1aaa8dbef0ecd8a08ce66e9cbd6fbf9886255",
+    "patch_sha256": "641dba944bc82f09d6d1c3f140307192399f0f843a1cc5584423064726042433"
+  },
+  {
+    "path": "tools/final_render.py",
+    "base_sha256": "68123374062fdfdddcbc36f13078701b5857ab35a862a2d17da6f2a46e1c9e63",
+    "patch_sha256": "6c890b4eef4e99f147fcbe93b5ab1fc0fc4a9583288b84ea57881a72a55b0bf0"
+  }
 ]

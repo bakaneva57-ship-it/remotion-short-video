@@ -418,6 +418,8 @@ def check(video: Path, style_numbers: dict[str, Any] | None = None, style_layers
     channel_checks = [("мастер", _channel_balance(video))]
     if base.is_file():
         channel_checks.append(("голос до микса", _channel_balance(base)))
+    elif (plan or {}).get("video"):
+        channel_checks.append(("голос до микса", {"ok": False, "note": "голосовая основа из плана не найдена", "kind": "missing_voice"}))
 
     plan = normalize_plan(plan) if plan else plan
     # Последовательное появление слов требует 4 fps и после 90 с: при 2 fps
