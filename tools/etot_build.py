@@ -563,6 +563,7 @@ def main() -> None:
             run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
             if (black := black_frames(outf)):
                 raise RuntimeError(f"чёрные кадры после повторного рендера: {black}")
+        _audio_gate(outf, "готовый ЭТОТ после музыки и повторного рендера")
         st("done", "готово", 100)
     except Exception as e:  # noqa: BLE001
         st("failed", str(e)[:200])
