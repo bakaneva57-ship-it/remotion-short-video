@@ -175,6 +175,7 @@ def burst_text(img,txt,cx,cy,fs,rng,col,rot=0,age=1):
     # пухлый вылетающий текст
     tmp=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(tmp); font=ImageFont.truetype(f2,fs)
     tw=d.textlength(txt,font=font)
+    cy=max(175+fs/2,min(cy,700-fs/2)); cx=max(45+tw/2,min(cx,W-75-tw/2))  # безопасная зона Reels с запасом на наезд камеры
     x=cx-tw/2; y=cy-fs/2
     d.text((x,y),txt,font=font,fill=(255,255,255),stroke_width=int(fs/6),stroke_fill=BLK)
     d.text((x,y),txt,font=font,fill=(255,255,255),stroke_width=int(fs/12),stroke_fill=(255,255,255))
@@ -184,7 +185,7 @@ def burst_text(img,txt,cx,cy,fs,rng,col,rot=0,age=1):
 def small_text(img,txt,x,y,rng,fs=64):
     d=ImageDraw.Draw(img); font=ImageFont.truetype(f1,fs)
     x+=rng.uniform(-2,2); y+=rng.uniform(-2,2); tw=d.textlength(txt,font=font)
-    x=max(70,min(x,W-100-tw)); d.text((x,y),txt,font=font,fill=BLK,stroke_width=1)
+    y=max(175,min(y,690-fs)); x=max(70,min(x,W-100-tw)); d.text((x,y),txt,font=font,fill=BLK,stroke_width=1)
     line(d,[(x,y+fs+8),(x+tw*.5,y+fs+14),(x+tw,y+fs+7)],rng,3,2)
 PLAN=[(0,2.0),(2.0,3.1),(3.1,5.4),(5.4,6.9),(6.9,8.6),(8.6,10.0)]
 def scene_of(t):
@@ -219,7 +220,7 @@ def draw_frame(f):
         if lt>0.46: flash(img,380,350,90+beat*60,rng)
         for wt,wd in cur:
             sc=1+max(0,.25-(tb-wt))*3
-            if wd.lower().startswith("too"): burst_text(img,"TOO",230,250,int(100*sc),rng,YEL,-6)
+            if wd.lower().startswith("too"): burst_text(img,"TOO",400,215,int(100*sc),rng,YEL,-6)
             else: burst_text(img,"SLOW!",270,640,int(110*sc),rng,PINK,5)
         zoom=1.0+0.4*ease((lt-0.95)/0.15); zc=(270,500)
     elif i==2:
@@ -230,7 +231,8 @@ def draw_frame(f):
         gator(img,60,880,.6,rng,tb,1)
         speedlines(img,tb,rng,6+int(beat*6))
         pos=[(80,175),(250,215),(80,290),(250,330),(80,400),(70,480),(80,630),(250,640),(70,590),(240,650),(60,175)]
-        for k,(wt,wd) in enumerate(cur): small_text(img,wd,pos[k%len(pos)][0],pos[k%len(pos)][1],rng)
+        pos=[(80,180),(260,235),(80,305),(260,365)]  # v3.1: на экране последние 4 слова, не наезжают на машину
+        for k,(wt,wd) in enumerate(cur[-4:]): small_text(img,wd,pos[k][0],pos[k][1],rng)
         sh=3+beat*6; zoom=1.0+0.25*ease((lt-2.0)/0.3); zc=(330,500)
     elif i==3:
         p=ease(lt/1.45)
