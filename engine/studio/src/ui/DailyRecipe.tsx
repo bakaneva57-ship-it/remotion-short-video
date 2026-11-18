@@ -4,9 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { api, type DailyRecipe as Recipe } from "../api";
 import { Problem, useLoad } from "./useLoad";
 import { AnswerBox } from "./AnswerBox";
+import { ColorPick, useColors } from "./ColorPick";
 import "./daily-recipe.css";
 
-function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
+function RecipeCard({ card, color, onColor }: { card: Recipe["cards"][number]; color?: string; onColor: (v: string) => void }) {
   const navigate = useNavigate();
   const [topic, setTopic] = useState(card.selected_topic ?? -1);
   const [busy, setBusy] = useState(false);
@@ -19,8 +20,8 @@ function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   };
-  return <article className="recipe-card">
-    <div className="recipe-metrics"><span>{card.author} · {card.url.includes("youtube") ? "YouTube" : card.url.includes("tiktok") ? "TikTok" : "Instagram"}</span><span>{card.views.toLocaleString("ru")} просмотров · {card.ratio.toLocaleString("ru", { maximumFractionDigits: 1 })}× медианы</span></div>
+  return <article className="recipe-card" style={color ? { background: color } : undefined}>
+    <div className="recipe-metrics"><span><ColorPick value={color} onPick={onColor} /> {card.author} · {card.url.includes("youtube") ? "YouTube" : card.url.includes("tiktok") ? "TikTok" : "Instagram"}</span><span>{card.views.toLocaleString("ru")} просмотров · {card.ratio.toLocaleString("ru", { maximumFractionDigits: 1 })}× медианы</span></div>
     <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3>
     <p className="recipe-mechanism">{card.mechanism}</p>
     <details><summary>Почему выбрали и что снять</summary>
@@ -43,11 +44,12 @@ function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
 
 export function DailyRecipe() {
   const { data, error, reload } = useLoad(api.dailyRecipe);
+  const { colors, set } = useColors();
   if (error) return <><Problem error={error} /><button onClick={reload}>Повторить</button></>;
   if (!data) return <p>Собираю рецепт дня…</p>;
   return <section className="daily-recipe">
     <div className="recipe-heading"><h2>Рецепт дня</h2><span>{new Date(`${data.date}T12:00:00`).toLocaleDateString("ru", { day: "numeric", month: "long" })} · 5 рефов, 15 тем</span></div>
     <p className="muted">Посмотри чужой ролик, выбери свою тему и сними. Цифры из библиотеки, замер {data.measured.split("-").reverse().join(".")}. Новая подборка каждый день.</p>
-    <div className="recipe-grid">{data.cards.map((card) => <RecipeCard key={card.id} card={card} />)}</div>
+    <div className="recipe-grid">{data.cards.map((card) => <RecipeCard key={card.id} card={card} color={colors[`recipe:${card.id}`]} onColor={(v) => set(`recipe:${card.id}`, v)} />)}</div>
   </section>;
 }

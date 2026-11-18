@@ -6,6 +6,7 @@ import { Problem, useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
 import { Collapse } from "../ui/Collapse";
+import { ColorPick, useColors } from "../ui/ColorPick";
 
 // 18.11 её просьба: скачанные карусели сворачиваются в одну строку (запоминается в этом браузере).
 const foldKey = (c: Carousel) => `carousel-fold:${c.id}`;
@@ -15,7 +16,7 @@ const STATUS: Record<string, [string, string]> = { waiting: ["ждёт испо�
 
 const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}?v=${c.review?.revision ?? "legacy"}`;
 
-function One({ c, reload }: { c: Carousel; reload: () => void }) {
+function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; color?: string; onColor: (v: string) => void }) {
   const [big, setBig] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,10 +41,11 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
     api.carouselNote(c.project, c.name, text).then(() => { setText(""); reload(); }, (e: Error) => alert(`Не сохранилось: ${e.message}`)).finally(() => setBusy(false));
   };
   return (
-    <section style={{ marginBottom: 18 }}>
+    <section style={{ marginBottom: 18, background: color, borderRadius: 10, padding: color ? 12 : 0 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
-        <span style={{ display: "flex", gap: 8 }}>
+        <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <ColorPick value={color} onPick={onColor} />
         <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
           style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }} onClick={() => setTimeout(() => setFold(true), 300)}>Скачать все слайды (ZIP)</a>}
@@ -143,7 +145,8 @@ function Talk() {
 
 export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
+  const { colors, set } = useColors();
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
 }
