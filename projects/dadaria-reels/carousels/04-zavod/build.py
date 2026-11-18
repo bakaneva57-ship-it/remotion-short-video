@@ -26,7 +26,7 @@ html,body{background:#FBF7F2;color:#20252B}
 def background(file,own=False,pos='50% 38%'):
  return f'<img class="back" src="{A+file if own else F+file}" style="object-position:{pos}">'
 def title(n,t,top=170,size=62):
- return f'<h1 class="title04" data-block style="top:{top}px;font-size:{size}px">{n}. {t}</h1>'
+ return f'<h1 class="title04" data-block style="top:{top}px;font-size:{size}px">{(str(n-1)+'. ') if n>1 else ''}{t}</h1>'
 def panel(t,x,y,w=950,size=37,color='#FBF7F2'):
  return f'<div class="panel04" data-block style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;background:{color}">{t}</div>'
 def text(t,x,y,w=950,size=37):
@@ -54,7 +54,7 @@ P=[
  # 4. Её голосом формируется смысл, а не только комментарий после рендера.
  title(4,'Собираем сценарий',size=62)+
  photo('her-voice.jpg',65,355,430,670,pos='50% 30%')+
- panel('Выбираю тему.<br><br>Потом голосом объясняю,<br>что хочу сказать.<br><br>Claude помогает<br>собрать сценарий.',535,390,480,36,color='#ECD5D8')+
+ panel('<b>Что делаю я</b><br>Выбираю тему и голосом объясняю, что хочу сказать.<br><br><b>Что делает Claude</b><br>Собирает из моих слов сценарий.',535,390,480,34,color='#ECD5D8')+
  text('Сначала согласуем мысль.<br>Потом я снимаю видео.',65,1120,size=39),
  # 5. Реальный образец и реальный её ролик, роли изображений подписаны.
  title(5,'Показываю пример монтажа',size=56)+
@@ -72,17 +72,17 @@ P=[
 title(7,'Говорю, что поменять',size=62)+
  screen('05-feedback.png',65,375,950,390,True)+
  panel('«Здесь грустная история.<br>Давай фото без улыбки».',65,805,size=44,color='#ECD5D8')+
- photo('her-fix.jpg',65,1000,400,270,pos='50% 22%')+
+ photo('IMG_4597.jpg',65,1000,400,270,False,pos='50% 55%')+
  panel('Пишу или говорю голосом.<br>Правка остаётся<br>под нужным роликом.',495,1000,w=520,size=34),
  # 8. Показан настоящий готовый файл и его описание.
  title(8,'Забираю готовый ролик',size=62)+
  screen('06-ready.png',65,380,950,470,True)+
  text('Когда всё устраивает, скачиваю файл.<br>Описание тоже здесь, можно скопировать.',65,890,size=38)+
- photo('her-done.jpg',65,1040,950,220,pos='50% 31%'),
+ photo('IMG_0654.jpg',65,1040,303,220,False,'50% 45%')+photo('IMG_0014_work1515.jpg',388,1040,304,220,False,'50% 55%')+photo('IMG_9192.jpg',712,1040,303,220,False,'50% 50%'),
  # 9. Свободнее композиция, одна просьба написать и честная пометка про ИИ.
  title(9,'Хочешь собрать такую же?',size=60)+
  photo('her-final.jpg',65,390,430,680,pos='50% 35%')+
  panel('Напиши в директ<br>«СТУДИЯ» и задачу,<br>которую хочешь<br>передать ИИ.<br><br>Расскажу,<br>с чего начать.',545,460,470,38,color='#ECD5D8')+
- panel('Эту карусель я тоже наговорила голосом.<br>Собрали её с ИИ.',65,1115,size=34),
+ panel('Эту карусель я тоже наговорила голосом.<br>Собрала её с ИИ.',65,1115,size=34),
 ]
 if __name__=='__main__':B.render(D,P)
