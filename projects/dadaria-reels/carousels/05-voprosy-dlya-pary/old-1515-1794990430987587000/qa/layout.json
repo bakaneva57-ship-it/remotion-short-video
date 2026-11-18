@@ -1,0 +1,530 @@
+{
+  "revision": "b7437a363fb1c8408ddd8cf4f0fd5ae42de622bfdaaa125aa095084f95e47bfb",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 220,
+          "right": 1080,
+          "bottom": 415,
+          "text": "Как понять, твой это человек или нет?Я искала готовые вопросы.И н",
+          "class": "hook"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Как понять, твой это человек или нет?Я искала готовые вопросы.И н",
+        "Переполнение текста: Как понять, твой это человек или нет?Я и",
+        "Текст сливается с фоном: Как понять, твой это человек или нет? (контраст 2.28)",
+        "Текст сливается с фоном: Я искала готовые вопросы. (контраст 3.32)",
+        "Текст сливается с фоном: И нашла кое-что получше. (контраст 3.15)"
+      ],
+      "contrast": {
+        "passed": false,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как понять, твой это человек или нет?",
+            "font_size": 58,
+            "pixels": 13488,
+            "p10_ratio": 2.28,
+            "bad_fraction": 0.72,
+            "passed": false
+          },
+          {
+            "text": "Я искала готовые вопросы.",
+            "font_size": 58,
+            "pixels": 10001,
+            "p10_ratio": 3.32,
+            "bad_fraction": 0.439,
+            "passed": false
+          },
+          {
+            "text": "И нашла кое-что получше.",
+            "font_size": 58,
+            "pixels": 11722,
+            "p10_ratio": 3.15,
+            "bad_fraction": 0.633,
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 175,
+          "right": 1080,
+          "bottom": 258.59375,
+          "text": "Гуглила — не то",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 1010,
+          "right": 1015,
+          "bottom": 1172.515625,
+          "text": "В интернете сразу про секс.Мне хотелось сначала понятьболее важны",
+          "class": "cap05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Гуглила — не то"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Гуглила — не то",
+            "font_size": 76,
+            "pixels": 5940,
+            "p10_ratio": 9.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В интернете сразу про секс.",
+            "font_size": 43,
+            "pixels": 3639,
+            "p10_ratio": 7.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хотелось сначала понять",
+            "font_size": 43,
+            "pixels": 3737,
+            "p10_ratio": 9.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "более важные вещи.",
+            "font_size": 43,
+            "pixels": 2798,
+            "p10_ratio": 10.23,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 175,
+          "right": 1080,
+          "bottom": 258.59375,
+          "text": "Потом — ChatGPT",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 1010,
+          "right": 1015,
+          "bottom": 1172.515625,
+          "text": "Выдавал шаблонные вопросы,которые к реальной жизнивообще не соотн",
+          "class": "cap05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Потом — ChatGPT"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Потом — ChatGPT",
+            "font_size": 76,
+            "pixels": 7776,
+            "p10_ratio": 5.82,
+            "bad_fraction": 0.028,
+            "passed": true
+          },
+          {
+            "text": "Выдавал шаблонные вопросы,",
+            "font_size": 43,
+            "pixels": 4312,
+            "p10_ratio": 5.15,
+            "bad_fraction": 0.008,
+            "passed": true
+          },
+          {
+            "text": "которые к реальной жизни",
+            "font_size": 43,
+            "pixels": 3525,
+            "p10_ratio": 12.32,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вообще не соотносятся.",
+            "font_size": 43,
+            "pixels": 3091,
+            "p10_ratio": 11.16,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 175,
+          "right": 1080,
+          "bottom": 258.59375,
+          "text": "И я поняла",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 1010,
+          "right": 1015,
+          "bottom": 1172.515625,
+          "text": "Можно попросить ИИ выбрать вопросыиз реальных книги упаковать в т",
+          "class": "cap05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: И я поняла"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И я поняла",
+            "font_size": 76,
+            "pixels": 4533,
+            "p10_ratio": 5.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно попросить ИИ выбрать вопросы",
+            "font_size": 43,
+            "pixels": 5402,
+            "p10_ratio": 5.56,
+            "bad_fraction": 0.015,
+            "passed": true
+          },
+          {
+            "text": "из реальных книг",
+            "font_size": 43,
+            "pixels": 2190,
+            "p10_ratio": 6.28,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "и упаковать в тему.",
+            "font_size": 43,
+            "pixels": 2396,
+            "p10_ratio": 7.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 200,
+          "right": 1080,
+          "bottom": 283.59375,
+          "text": "Например, такие темы",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 520,
+          "right": 1015,
+          "bottom": 726.46875,
+          "text": "Как ведёт себя в ссоре?Как договаривается о деньгах?Какой жизни х",
+          "class": "yp05"
+        },
+        {
+          "x": 65,
+          "y": 1070,
+          "right": 1015,
+          "bottom": 1178.34375,
+          "text": "Вопросы из книг об отношениях —не придуманные.",
+          "class": "cap05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Например, такие темы"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Например, такие темы",
+            "font_size": 76,
+            "pixels": 10529,
+            "p10_ratio": 5.18,
+            "bad_fraction": 0.015,
+            "passed": true
+          },
+          {
+            "text": "Как ведёт себя в ссоре?",
+            "font_size": 38,
+            "pixels": 2945,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как договаривается о деньгах?",
+            "font_size": 38,
+            "pixels": 3860,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какой жизни хочет дальше?",
+            "font_size": 38,
+            "pixels": 3385,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вопросы из книг об отношениях —",
+            "font_size": 43,
+            "pixels": 4222,
+            "p10_ratio": 12.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "не придуманные.",
+            "font_size": 43,
+            "pixels": 2294,
+            "p10_ratio": 13.4,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 200,
+          "right": 1080,
+          "bottom": 283.59375,
+          "text": "Так работает MVP с ИИ",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 510,
+          "right": 1015,
+          "bottom": 716.46875,
+          "text": "Возникла проблема →поставила задачу ИИ →первая версия готова.",
+          "class": "gp05"
+        },
+        {
+          "x": 65,
+          "y": 1060,
+          "right": 1015,
+          "bottom": 1168.34375,
+          "text": "Не нужно ждатьидеального продукта.",
+          "class": "cap05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Так работает MVP с ИИ"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Так работает MVP с ИИ",
+            "font_size": 76,
+            "pixels": 11382,
+            "p10_ratio": 11.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возникла проблема →",
+            "font_size": 38,
+            "pixels": 2839,
+            "p10_ratio": 8.81,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "поставила задачу ИИ →",
+            "font_size": 38,
+            "pixels": 2906,
+            "p10_ratio": 8.81,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "первая версия готова.",
+            "font_size": 38,
+            "pixels": 2839,
+            "p10_ratio": 8.81,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не нужно ждать",
+            "font_size": 43,
+            "pixels": 2060,
+            "p10_ratio": 11.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "идеального продукта.",
+            "font_size": 43,
+            "pixels": 2868,
+            "p10_ratio": 14.69,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 0,
+          "y": 200,
+          "right": 1080,
+          "bottom": 283.59375,
+          "text": "Попробуй сам",
+          "class": "hd05"
+        },
+        {
+          "x": 65,
+          "y": 430,
+          "right": 1015,
+          "bottom": 628.546875,
+          "text": "Пример запроса:«Выбери вопросы из книг об отношенияхпро [деньги /",
+          "class": "wp05"
+        },
+        {
+          "x": 65,
+          "y": 900,
+          "right": 1015,
+          "bottom": 1056.3125,
+          "text": "Пиши ХОЧУ в директ — помогу собратьсвой мини-продукт с ИИ",
+          "class": "yp05"
+        }
+      ],
+      "errors": [
+        "Вне внутренних полей: Попробуй сам"
+      ],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Попробуй сам",
+            "font_size": 76,
+            "pixels": 6646,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример запроса:",
+            "font_size": 36,
+            "pixels": 1553,
+            "p10_ratio": 15.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Выбери вопросы из книг об отношениях",
+            "font_size": 36,
+            "pixels": 3738,
+            "p10_ratio": 15.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "про [деньги / ссоры / планы на жизнь]»",
+            "font_size": 36,
+            "pixels": 3257,
+            "p10_ratio": 15.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пиши",
+            "font_size": 38,
+            "pixels": 738,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ХОЧУ",
+            "font_size": 38,
+            "pixels": 1047,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ — помогу собрать",
+            "font_size": 38,
+            "pixels": 3173,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "свой мини-продукт с ИИ",
+            "font_size": 38,
+            "pixels": 2988,
+            "p10_ratio": 13.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эта карусель тоже собрана с ИИ — я наговорила голосом",
+            "font_size": 29,
+            "pixels": 2789,
+            "p10_ratio": 20.18,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

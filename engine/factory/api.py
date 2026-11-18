@@ -260,6 +260,26 @@ def _carousel_dirs() -> list[Path]:
     return sorted(PROJECTS.glob("*/carousels/*/png"))
 
 
+def _carousel_versions(d: Path) -> list[dict[str, Any]]:
+    """Прошлые версии карусели (её просьба 18.11: «покажи мне итерации этого поста до этого»): папки old*/png*, новые сверху."""
+    out = []
+    for png in [p for p in d.glob("old*/png*") if p.is_dir()]:
+        files = sorted(f.name for f in png.glob("*.png"))
+        if files:
+            out.append({"dir": f"{png.parent.name}/{png.name}", "time": png.stat().st_mtime, "slides": files})
+    return sorted(out, key=lambda v: -v["time"])
+
+
+@app.get("/api/carousels/{project}/{name}/old/{vdir}/{vpng}/{fname}")
+def carousel_old_file(project: str, name: str, vdir: str, vpng: str, fname: str) -> FileResponse:
+    from .paths import PROJECTS
+    base = (PROJECTS / project / "carousels" / name).resolve()
+    f = (base / vdir / vpng / fname).resolve()
+    if not vdir.startswith("old") or not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() != ".png":
+        raise HTTPException(404)
+    return FileResponse(f, headers={"Cache-Control": "max-age=3600"})
+
+
 @app.get("/api/carousels")
 def carousels() -> list[dict[str, Any]]:
     from .paths import PROJECTS
@@ -285,7 +305,7 @@ def carousels() -> list[dict[str, Any]]:
         if str(source.get('permalink', '')).startswith('https://www.instagram.com/reel/'):
             origin = {k: source.get(k) for k in ['permalink', 'views', 'measured', 'trial_status', 'selection']}
 
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d),
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out

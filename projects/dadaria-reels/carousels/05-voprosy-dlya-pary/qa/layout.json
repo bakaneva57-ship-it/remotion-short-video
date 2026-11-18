@@ -1,151 +1,781 @@
 {
-  "revision": "ebb770800a1e6779da73d4dab3fb50feb0b4c445e7c21822eda5700e7d5e18ac",
+  "revision": "d373f65fd977cbd25359d84ec626a6152d76d52f0abbf84c059e00ddb04b573b",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
-          "x": 70,
-          "y": 210,
-          "right": 1010,
-          "bottom": 577.140625,
-          "text": "Когда знакомишьсяс человеком, как понять:твой он или нет?Я искала",
-          "class": "hook"
+          "x": 64,
+          "y": 175,
+          "right": 1016,
+          "bottom": 456.71875,
+          "text": "Как понять,твой это человекили нет?",
+          "class": "card05 title05"
+        },
+        {
+          "x": 64,
+          "y": 1080,
+          "right": 1016,
+          "bottom": 1247.5,
+          "text": "Я искала вопросы для знакомства.Вот чего мне в них не хватало.",
+          "class": "card05 "
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как понять,",
+            "font_size": 66,
+            "pixels": 3897,
+            "p10_ratio": 15.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "твой это человек",
+            "font_size": 66,
+            "pixels": 5398,
+            "p10_ratio": 15.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "или нет?",
+            "font_size": 66,
+            "pixels": 2693,
+            "p10_ratio": 15.17,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я искала вопросы для знакомства.",
+            "font_size": 42,
+            "pixels": 4257,
+            "p10_ratio": 14.92,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот чего мне в них не хватало.",
+            "font_size": 42,
+            "pixels": 3446,
+            "p10_ratio": 14.81,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 2,
       "blocks": [
         {
-          "x": 65,
+          "x": 64,
           "y": 175,
-          "right": 1015,
-          "bottom": 257.875,
-          "text": "Сначала — сайты",
-          "class": "name"
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "Я начинала с вопросов",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 965,
-          "right": 1015,
-          "bottom": 1174.8125,
-          "text": "Я искала вопросы в интернете.А там сразу что-то про секс.Мне хоте",
-          "class": "cap"
+          "x": 64,
+          "y": 920,
+          "right": 1016,
+          "bottom": 1164.3125,
+          "text": "Хотелось сначала понять, как человексмотрит на жизнь. Искала вопр",
+          "class": "card05 "
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я начинала с вопросов",
+            "font_size": 66,
+            "pixels": 6934,
+            "p10_ratio": 14.66,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотелось сначала понять, как человек",
+            "font_size": 36,
+            "pixels": 3180,
+            "p10_ratio": 15.26,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "смотрит на жизнь. Искала вопросы",
+            "font_size": 36,
+            "pixels": 3012,
+            "p10_ratio": 15.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в интернете, а там сразу про секс.",
+            "font_size": 36,
+            "pixels": 2873,
+            "p10_ratio": 15.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Блин, давайте сначала о другом.",
+            "font_size": 36,
+            "pixels": 2897,
+            "p10_ratio": 15.04,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 3,
       "blocks": [
         {
-          "x": 65,
+          "x": 64,
           "y": 175,
-          "right": 1015,
-          "bottom": 257.875,
-          "text": "Потом — ChatGPT",
-          "class": "name"
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "Потом спросила ChatGPT",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 1010,
-          "right": 1015,
-          "bottom": 1167.359375,
-          "text": "Он тоже придумывал вопросы,которые часто к жизнивообще не соотнос",
-          "class": "cap"
+          "x": 64,
+          "y": 420,
+          "right": 326.5625,
+          "bottom": 490,
+          "text": "ChatGPT",
+          "class": "chip05"
+        },
+        {
+          "x": 64,
+          "y": 840,
+          "right": 1016,
+          "bottom": 1168.75,
+          "text": "Он тоже часто придумывал вопросы,далёкие от реальной жизни.А мне ",
+          "class": "card05 "
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Потом спросила ChatGPT",
+            "font_size": 66,
+            "pixels": 8439,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ChatGPT",
+            "font_size": 38,
+            "pixels": 1733,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он тоже часто придумывал вопросы,",
+            "font_size": 42,
+            "pixels": 4576,
+            "p10_ratio": 14.9,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "далёкие от реальной жизни.",
+            "font_size": 42,
+            "pixels": 3537,
+            "p10_ratio": 14.79,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А мне хотелось поговорить о том,",
+            "font_size": 42,
+            "pixels": 3887,
+            "p10_ratio": 14.79,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "с чем мы правда столкнёмся.",
+            "font_size": 42,
+            "pixels": 3569,
+            "p10_ratio": 14.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 4,
       "blocks": [
         {
-          "x": 65,
+          "x": 64,
           "y": 175,
-          "right": 1015,
-          "bottom": 257.875,
-          "text": "И я подумала",
-          "class": "name"
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "Например, о таком",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 965,
-          "right": 1015,
-          "bottom": 1174.8125,
-          "text": "Можно попросить ИИсобрать материалы и книги,выбрать вопросы из ис",
-          "class": "cap"
+          "x": 64,
+          "y": 410,
+          "right": 1016,
+          "bottom": 577.5,
+          "text": "Что ты делаешь, когда злишьсяна близкого человека?",
+          "class": "question05"
+        },
+        {
+          "x": 64,
+          "y": 650,
+          "right": 1016,
+          "bottom": 817.5,
+          "text": "Как бы ты предложил делитьобщие расходы?",
+          "class": "question05"
+        },
+        {
+          "x": 64,
+          "y": 890,
+          "right": 1016,
+          "bottom": 1057.5,
+          "text": "Что тебе важно обсудить,прежде чем съезжаться?",
+          "class": "question05"
+        },
+        {
+          "x": 64,
+          "y": 1130,
+          "right": 1016,
+          "bottom": 1279.59375,
+          "text": "Это примеры для разговора,не психологический тест.",
+          "class": "card05 pink05"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Например, о таком",
+            "font_size": 66,
+            "pixels": 6298,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что ты делаешь, когда злишься",
+            "font_size": 43,
+            "pixels": 3972,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "на близкого человека?",
+            "font_size": 43,
+            "pixels": 2981,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как бы ты предложил делить",
+            "font_size": 43,
+            "pixels": 3837,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "общие расходы?",
+            "font_size": 43,
+            "pixels": 2394,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что тебе важно обсудить,",
+            "font_size": 43,
+            "pixels": 3325,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "прежде чем съезжаться?",
+            "font_size": 43,
+            "pixels": 3311,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это примеры для разговора,",
+            "font_size": 35,
+            "pixels": 2420,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "не психологический тест.",
+            "font_size": 35,
+            "pixels": 1984,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 5,
       "blocks": [
         {
-          "x": 65,
+          "x": 64,
           "y": 175,
-          "right": 1015,
-          "bottom": 257.875,
-          "text": "Например, такие темы",
-          "class": "name"
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "И тут я подумала",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 935,
-          "right": 1015,
-          "bottom": 1197.265625,
-          "text": "Как человек ведёт себя в ссоре?Как договаривается о деньгах?Какой",
-          "class": "cap"
+          "x": 64,
+          "y": 340,
+          "right": 1016,
+          "bottom": 594.5,
+          "text": "Год назад мы с парнем разбиралитакие карточки на диване. А что, е",
+          "class": "card05 "
+        },
+        {
+          "x": 64,
+          "y": 1130,
+          "right": 1016,
+          "bottom": 1279.59375,
+          "text": "Такой игры у меня пока нет.Это пример, что можно сделать самой.",
+          "class": "card05 pink05"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И тут я подумала",
+            "font_size": 66,
+            "pixels": 6119,
+            "p10_ratio": 15.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Год назад мы с парнем разбирали",
+            "font_size": 38,
+            "pixels": 3534,
+            "p10_ratio": 15.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "такие карточки на диване. А что, если",
+            "font_size": 38,
+            "pixels": 3466,
+            "p10_ratio": 15.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude соберёт вопросы под тему",
+            "font_size": 38,
+            "pixels": 3477,
+            "p10_ratio": 15.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "и упакует их в колоду?",
+            "font_size": 38,
+            "pixels": 2067,
+            "p10_ratio": 14.79,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Такой игры у меня пока нет.",
+            "font_size": 35,
+            "pixels": 2125,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это пример, что можно сделать самой.",
+            "font_size": 35,
+            "pixels": 3091,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 6,
       "blocks": [
         {
-          "x": 65,
+          "x": 64,
           "y": 175,
-          "right": 1015,
-          "bottom": 257.875,
-          "text": "А это уже идея продукта",
-          "class": "name"
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "Так делают MVP за вечер",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 965,
-          "right": 1015,
-          "bottom": 1174.8125,
-          "text": "Специалист по отношениямможет собрать такую игруи дать аудитории ",
-          "class": "cap"
+          "x": 64,
+          "y": 375,
+          "right": 1016,
+          "bottom": 542.5,
+          "text": "1. Идея. Опиши, для кого онаи в какой момент нужна.",
+          "class": "card05 "
+        },
+        {
+          "x": 64,
+          "y": 610,
+          "right": 1016,
+          "bottom": 777.5,
+          "text": "2. Claude. Попроси маленькийвариант: например, пять карточек.",
+          "class": "card05 "
+        },
+        {
+          "x": 64,
+          "y": 845,
+          "right": 1016,
+          "bottom": 1012.5,
+          "text": "3. Готово. Проверь сама: что убрать,что переписать, что работает.",
+          "class": "card05 "
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Так делают MVP за вечер",
+            "font_size": 66,
+            "pixels": 8139,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1. Идея.",
+            "font_size": 42,
+            "pixels": 1546,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Опиши, для кого она",
+            "font_size": 42,
+            "pixels": 2473,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "и в какой момент нужна.",
+            "font_size": 42,
+            "pixels": 2912,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2. Claude.",
+            "font_size": 42,
+            "pixels": 1957,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попроси маленький",
+            "font_size": 42,
+            "pixels": 2652,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вариант: например, пять карточек.",
+            "font_size": 42,
+            "pixels": 4175,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3. Готово.",
+            "font_size": 42,
+            "pixels": 1823,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Проверь сама: что убрать,",
+            "font_size": 42,
+            "pixels": 3202,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "что переписать, что работает.",
+            "font_size": 42,
+            "pixels": 3467,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 7,
       "blocks": [
         {
-          "x": 65,
-          "y": 815,
-          "right": 1015,
-          "bottom": 1024.8125,
-          "text": "Мне интересно собиратьтакие полезные штуки с ИИ.Подписывайся — бу",
-          "class": "cap"
+          "x": 64,
+          "y": 175,
+          "right": 1016,
+          "bottom": 308.90625,
+          "text": "Вот как поставить задачу",
+          "class": "card05 title05"
         },
         {
-          "x": 65,
-          "y": 1236,
-          "right": 1015,
-          "bottom": 1274,
-          "text": "Подписаться",
-          "class": "lab"
+          "x": 64,
+          "y": 370,
+          "right": 1016,
+          "bottom": 941.875,
+          "text": "«Хочу сделать пять карточекдля пары, которая собирается съехаться",
+          "class": "card05 "
+        },
+        {
+          "x": 64,
+          "y": 1075,
+          "right": 1016,
+          "bottom": 1232.25,
+          "text": "Источники и результат всё равно проверь.Потом попробуй карточки в",
+          "class": "card05 yellow05"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вот как поставить задачу",
+            "font_size": 66,
+            "pixels": 8811,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Хочу сделать пять карточек",
+            "font_size": 40,
+            "pixels": 3096,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "для пары, которая собирается съехаться.",
+            "font_size": 40,
+            "pixels": 4552,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Темы: деньги, быт, личное пространство.",
+            "font_size": 40,
+            "pixels": 4323,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Предложи вопросы и коротко объясни,",
+            "font_size": 40,
+            "pixels": 4419,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "зачем каждый из них обсуждать.",
+            "font_size": 40,
+            "pixels": 3667,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если используешь книгу,",
+            "font_size": 40,
+            "pixels": 2675,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "укажи название и место в тексте.",
+            "font_size": 40,
+            "pixels": 3570,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не выдумывай источники».",
+            "font_size": 40,
+            "pixels": 3127,
+            "p10_ratio": 15.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Источники и результат всё равно проверь.",
+            "font_size": 38,
+            "pixels": 4165,
+            "p10_ratio": 13.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом попробуй карточки в разговоре.",
+            "font_size": 38,
+            "pixels": 3935,
+            "p10_ratio": 13.65,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 745,
+          "right": 1016,
+          "bottom": 872.1875,
+          "text": "Не получается?",
+          "class": "card05 title05"
+        },
+        {
+          "x": 64,
+          "y": 885,
+          "right": 1016,
+          "bottom": 1098.5625,
+          "text": "Напиши мне «ХОЧУ СВЯЗКУ» в директ.Помогу собрать первую версиютво",
+          "class": "card05 "
+        },
+        {
+          "x": 64,
+          "y": 1125,
+          "right": 1016,
+          "bottom": 1272.03125,
+          "text": "Карусель сделала нейронка.Я наговорила её голосом.",
+          "class": "card05 pink05"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Не получается?",
+            "font_size": 60,
+            "pixels": 4206,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши мне «ХОЧУ СВЯЗКУ» в директ.",
+            "font_size": 40,
+            "pixels": 4602,
+            "p10_ratio": 14.66,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Помогу собрать первую версию",
+            "font_size": 40,
+            "pixels": 3740,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "твоей идеи с Claude.",
+            "font_size": 40,
+            "pixels": 2303,
+            "p10_ratio": 14.81,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Карусель сделала нейронка.",
+            "font_size": 34,
+            "pixels": 2322,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я наговорила её голосом.",
+            "font_size": 34,
+            "pixels": 2014,
+            "p10_ratio": 12.9,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     }
   ]
 }

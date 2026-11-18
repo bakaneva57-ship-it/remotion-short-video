@@ -41,7 +41,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
     api.carouselNote(c.project, c.name, text).then(() => { setText(""); reload(); }, (e: Error) => alert(`Не сохранилось: ${e.message}`)).finally(() => setBusy(false));
   };
   return (
-    <section style={{ marginBottom: 18, background: color, borderRadius: 10, padding: color ? 12 : 0 }}>
+    <section style={{ margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -81,6 +81,12 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
       {openNotes.map((x) => <Note key={x.id} x={x} />)}
       {doneNotes.length > 0 && <button type="button" className="kit-link" onClick={() => setShowDone(!showDone)}>{showDone ? "скрыть сделанные правки" : `сделанные правки: ${doneNotes.length}`}</button>}
       {showDone && doneNotes.map((x) => <Note key={x.id} x={x} />)}
+      {(c.versions?.length ?? 0) > 0 && <details style={{ marginTop: 8 }}><summary className="muted">Прошлые версии ({c.versions!.length})</summary>
+        {c.versions!.map((v) => <div key={v.dir} style={{ marginTop: 8 }}>
+          <div className="small muted">{new Date(v.time * 1000).toLocaleString("ru", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {v.slides.length} слайдов</div>
+          <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>{v.slides.map((f) => <img key={f} loading="lazy" src={`/api/carousels/${c.project}/${c.name}/old/${v.dir}/${f}`} alt="" style={{ height: 150, width: 120, objectFit: "cover", borderRadius: 4, flex: "none" }} />)}</div>
+        </div>)}
+      </details>}
       </>}
       {big !== null && (
         <div onClick={() => setBig(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.85)", zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
