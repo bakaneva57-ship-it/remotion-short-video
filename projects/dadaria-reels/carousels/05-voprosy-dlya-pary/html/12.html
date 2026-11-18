@@ -10,24 +10,49 @@
 .lab{position:absolute;left:0;right:0;text-align:center;font-size:27px;line-height:30px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .half{position:absolute;left:0;width:1080px;height:675px;object-fit:cover}
 
-.ui05{position:absolute;inset:0;background:linear-gradient(160deg,#fbe6ef,#f2dcfa 60%,#e4e9ff)}
-.bub05{position:absolute;width:640px;padding:30px 34px;border-radius:30px;font-size:40px;line-height:1.25;color:#24222a;background:#fff}
-.him05{left:64px;top:420px;border-bottom-left-radius:6px;background:#dfe8ff}
-.her05{right:64px;top:590px;width:560px;border-bottom-right-radius:6px;background:#ffd9e8}
-.trio05{position:absolute;left:90px;top:730px;width:900px;height:420px}
-.claude05{display:none;position:absolute;left:440px;top:650px;width:200px;height:200px;border-radius:50%;background:#d97757;color:#fff;display:flex;align-items:center;justify-content:center;font:italic 120px Georgia,serif;box-shadow:0 8px 30px rgba(0,0,0,.2)}
-.lab05{position:absolute;left:64px;right:64px;top:1130px;text-align:center;font-size:44px;line-height:1.25;color:#24222a;font-weight:600}
+html,body{background:#000}
+.zone{position:absolute;left:0;top:400px;width:1080px;height:950px;overflow:hidden;background:#000}
+.zone img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{position:absolute;inset:0;display:grid;gap:6px;background:#000}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.fade{position:absolute;left:0;top:400px;width:1080px;height:300px;background:linear-gradient(#000 0,#000c 45%,#0000)}
+.tb{position:absolute;left:64px;right:64px;top:170px;font-size:40px}
+.tb h2{font-family:"PT Serif","PT Serif Caption",Georgia,serif;font-weight:700;font-size:64px;line-height:1.1;color:#ffe14d;letter-spacing:-.5px;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 3px 14px rgba(0,0,0,.6);margin-bottom:26px}
+.tb p{font-family:"Helvetica Neue","SF Pro Text",Arial,sans-serif;font-weight:600;font-size:40px;line-height:1.6;margin-top:6px}
+.tb p span{background:rgba(12,12,14,.84);color:#fff;padding:4px 16px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tb p b{background:#ffe14d;color:#111;padding:0 6px;border-radius:6px;font-weight:700}
+.logo{position:absolute;right:56px;bottom:60px;width:150px;height:150px}
+.bub{position:absolute;padding:28px 34px;border-radius:30px;font:600 40px/1.3 "Helvetica Neue",Arial,sans-serif;color:#17151c;width:640px}
+@font-face{font-family:Anticva;src:url('file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/fonts/Anticva-Regular.otf');font-weight:400}
+html,body{background:var(--paper);color:#20252b}
+.story-page{display:flex;flex-direction:column;gap:26px;height:100%;padding:160px 64px 70px}
+.story-page.cover{padding-top:70px}
+.story-page.cover .visual,.story-page.cover .zone{order:-1}
+.story-page .zone,.story-page .visual{position:relative;inset:auto;width:100%;height:auto;
+ flex:1;min-height:0;overflow:hidden;border-radius:20px;background:var(--mat)}
+.story-page .grid{background:var(--paper)}
+.story-page .fade{display:none}
+.story-page .tb{position:static;font-size:37px}
+.story-page .tb h2{font:400 60px/1.1 Anticva,Georgia,serif;color:#20252b;letter-spacing:-.6px;
+ -webkit-text-stroke:0;text-shadow:none;margin-bottom:18px}
+.story-page .tb p{font-size:37px;font-weight:500;line-height:1.52;margin-top:6px}
+.story-page .tb p span{background:#111;color:#fff;padding:4px 12px;border-radius:8px}
+.story-page .tb p b{background:none;color:inherit;padding:0}
+.story-page .tb em{color:var(--on-black);font-style:normal}
+.story-page .tb h2 em{color:var(--accent)}
+.story-page .logo{width:110px;height:110px;bottom:96px;right:90px}
+.visual img{display:block;width:100%;height:100%;object-fit:contain}
+.visual.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:6px}
+.visual.split img:first-child{object-fit:cover}
+.story-page .sample{font:500 37px/1.35 -apple-system,system-ui,sans-serif;
+ display:flex;flex-direction:column;justify-content:center;gap:26px;padding:36px}
+.sample .bubble{width:fit-content;padding:20px 26px;border-radius:20px;background:#fff9f7}
+.sample .bubble:nth-child(2){align-self:flex-end;background:#fff0e6}
 
-html,body{background:#f5eaf0;color:#24222a}
-.bg05{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
-.card05{position:absolute;left:64px;width:952px;padding:30px 34px;background:rgba(255,255,255,.97);color:#24222a;border-radius:20px;font-size:42px;line-height:1.28}
-.title05{font:italic 66px/1.12 Georgia,serif;letter-spacing:-1px}
-.pink05{background:#fce2ee}
-.yellow05{background:#fff0a5}
-.question05{position:absolute;left:64px;width:952px;background:white;color:#24222a;border-radius:20px;padding:30px 34px;font-size:43px;line-height:1.25;border-left:12px solid #e8a9c3}
-.step05{font-weight:600}
-.small05{font-size:35px}
-.half05{position:absolute;left:0;width:1080px;height:675px;object-fit:cover}
-.chip05{position:absolute;left:64px;display:flex;align-items:center;gap:14px;padding:16px 28px;border-radius:40px;background:#fff;color:#24222a;font:600 38px/1 -apple-system,"SF Pro Text",Helvetica,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.chip05 i{display:block;width:30px;height:30px;border-radius:50%;background:#10a37f}
-</style><img class="bg05" style="object-position:50% 50%" src="../assets/IMG_5838_night1118.jpg"><h1 class="card05 title05" data-block style="top:175px;font-size:66px">Как это собрать за вечер</h1><div class="card05 " data-block style="top:380px;font-size:40px"><b>1.</b> Прошу Claude провести исследование:<br>какие вопросы реально сближают.</div><div class="card05 " data-block style="top:600px;font-size:38px"><b>2.</b> Прошу упаковать результаты, говорю,<br>какой хочу интерфейс, грузу примеры<br>с Pinterest.</div><div class="card05 yellow05" data-block style="top:900px;font-size:40px"><b>3.</b> Прошу собрать.<br>Базовый MVP получается за вечер.</div>
+.story-page .tb p span{background:transparent;color:#25212a;padding:0;border-radius:0}
+.story-page .tb p em{color:var(--accent)}
+.story-page.bottom .tb{order:1}
+.story-page.bottom{padding-top:155px}
+.story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
+ padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
+:root{--paper:#fff6f4;--mat:#f5e3e5;--accent:#9a365e;--on-black:#ffc2d9}</style><section class="story-page"><div class="tb" data-block><h2>Для начала я бы взяла один вопрос</h2><p><span>Задала бы его при встрече и сама ответила. Важно услышать, что человек вкладывает в свой ответ.</span></p></div><div class="visual note-panel"><div data-block>Что для тебя значит забота в отношениях?</div></div></section>

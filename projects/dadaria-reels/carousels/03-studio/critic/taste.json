@@ -1,100 +1,99 @@
 {
- "revision": "45ecce00d9924dd06ba7e142fe379c8abf182a5a4914f6d9a469049a7857ffa7",
- "reviewer": "Независимый Критик (Claude Sonnet, не автор), все PNG просмотрены 18.11.2026 по HEARD.md, BRAND.md, BRAND-DASHA.md, RULES.md, caption, structure, review-brief",
- "viewed_slides": [
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11
- ],
- "sources": [
-  "knowledge/formats/carousels/HEARD.md",
-  "knowledge/formats/carousels/BRAND.md",
-  "knowledge/formats/carousels/BRAND-DASHA.md",
-  "knowledge/formats/carousels/RULES.md",
-  "projects/dadaria-reels/carousels/03-studio/caption.txt",
-  "projects/dadaria-reels/carousels/03-studio/structure.json",
-  "projects/dadaria-reels/carousels/03-studio/review-brief.json",
-  "projects/dadaria-reels/carousels/03-studio/png/01-11.png"
- ],
- "criteria": {
-  "clarity": {
-   "score": 86,
-   "reason": "Один заголовок на слайд, ход ясен: хук, срыв, Claude, шаг, CTA."
+  "reviewer": "Codex, отдельный агент Критик, не автор сборки",
+  "revision": "71167b8d5fe15d5ef7f8a9e4bc56e3ab93ed921dea629dd4b1a297000053af2b",
+  "brief_revision": "67165533218e4c066d7204bbd7d0381e66bb9ad176e19d03aac814f56fec9760",
+  "viewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sources": [
+    "HEARD.md (18.11 вечер)",
+    "RULES.md",
+    "BRAND-DASHA.md",
+    "projects/dadaria-reels/carousels/03-studio/review-brief.json",
+    "projects/dadaria-reels/carousels/03-studio/caption.txt",
+    "projects/dadaria-reels/carousels/03-studio/old-codex-ref04-1118/html",
+    "media/photo-pool/pool.json",
+    "04-zavod/png",
+    "/tmp/carousel03-final.R5XAXp/png"
+  ],
+  "criteria": {
+    "clarity": {
+      "score": 90,
+      "reason": "Один заголовок на карточку. Тема и обещание ясны с обложки, переход к Claude виден после конфликта."
+    },
+    "story": {
+      "score": 88,
+      "reason": "Сохранилась цепочка: интенсив, провал, пауза, решение, результат, первый шаг."
+    },
+    "interest": {
+      "score": 85,
+      "reason": "Конкретные суммы, ставки и пример запроса удерживают историю. Летний кадр передаёт настроение, но слабо связан с плойкой."
+    },
+    "voice": {
+      "score": 87,
+      "reason": "Живая личная речь. Широкое «человека можно им заменить» ограничивается контекстом переданных задач."
+    },
+    "facts": {
+      "score": 86,
+      "reason": "Содержание совпадает с исходной версией; карточка Студии реальная. Иллюстративные фото не подписаны как документальные."
+    },
+    "visual": {
+      "score": 86,
+      "reason": "Антиква и контраст читаемы, фотографии различны. На 7 крупный план поджимает портрет к нижнему краю."
+    },
+    "cta": {
+      "score": 93,
+      "reason": "Один понятный призыв: написать «СТУДИЯ» в директ."
+    }
   },
-  "story": {
-   "score": 86,
-   "reason": "Сторителлинг по голосовым: интенсив, партнёр пропал, лето, Claude, Студия."
+  "feedback": {
+    "hook-emotion": {
+      "addressed": true,
+      "evidence": "Обложку поддерживает прямой серьёзный взгляд автора; кадр иллюстративный."
+    },
+    "author-identity": {
+      "addressed": true,
+      "evidence": "Портреты идут из её пула или отмеченных авторских селфи. IMG_6288_work1118 отсутствует, посторонних лиц на новых PNG не видно."
+    },
+    "no-empty-black": {
+      "addressed": true,
+      "evidence": "На каждом кадре есть фото или реальный экран, цвет поля кремовый. На 3 — портрет, на 4 — летняя фотография."
+    },
+    "contrast-treatment": {
+      "addressed": true,
+      "evidence": "Видны Anticva на светлом поле и чёрные полоски только по строкам основного текста. На фото нет градиента сверху. Технический отчёт не выявил ошибок контраста."
+    },
+    "human-voice": {
+      "addressed": true,
+      "evidence": "Текст восьми staged HTML сверён с откатанными восемью HTML без учёта переносов: совпадает послайдово. «Меня кинул», «плойка», «операционкой» передают её речь. Утверждение о замене человека шире показанного примера, но конкретные шаги уточняют масштаб."
+    },
+    "story-utility": {
+      "addressed": true,
+      "evidence": "Цепочка от команды к трём шагам с Claude ясна. Слайд 6 показывает целую реальную карточку Студии, слайд 7 даёт запрос для пробы, слайд 8 оставляет один CTA."
+    },
+    "reference-direction": {
+      "addressed": true,
+      "evidence": "Антиква, светлый тон, крупный авторский кадр и спокойные фото по мотивам доступной 04. Отличие в чёрных плашках согласовано вечерней правкой. Точная архивная версия 04 на 02:23 отдельно не подтверждена."
+    },
+    "no-repeat-info": {
+      "addressed": true,
+      "evidence": "300–400 и 80 участников появляются только на втором слайде. Восемь исходных заголовков и их последовательность полностью сохранены; портреты различны."
+    },
+    "gallery-summer": {
+      "addressed": true,
+      "evidence": "Фактический слайд 4: IMG_9692 от 01.08.2026 по pool.json. Натюрморт из кафе даёт атмосферу, приставка на нём не показана."
+    },
+    "rejected-files": {
+      "addressed": true,
+      "evidence": "IMG_0651, IMG_6185, IMG_7851 и IMG_6288_work1118 отсутствуют в источниках staged HTML."
+    }
   },
-  "interest": {
-   "score": 80,
-   "reason": "Хук 1 сильный, но слайды 1-6 одной раскладки (чёрный верх, жёлтая антиква), лента однообразна; отзыва вставкой нет."
-  },
-  "voice": {
-   "score": 86,
-   "reason": "Живая речь: плойка, ребята, ))). Без длинных тире."
-  },
-  "facts": {
-   "score": 85,
-   "reason": "Совпадает с caption, пометка про нейронку честная, 300-400 только на слайде 3."
-  },
-  "visual": {
-   "score": 80,
-   "reason": "Читаемо, плашки по тексту; но тот же кадр-селфи из Кореи на слайдах 1, 5, 11 и в других каруселях, слайд 5 с поджатыми губами."
-  },
-  "cta": {
-   "score": 86,
-   "reason": "Один призыв СТУДИЯ, шаг на слайде 10."
-  }
- },
- "blockers": [
-  "Brief no-repeat-info: «добавить отзыв вставкой» не выполнено: на слайде 9 скрин Студии, отзыва нет."
- ],
- "fixes": [
-  "Слайд 9 или 3: добавить вставку-отзыв (реальный, не выдуманный).",
-  "Слайды 5, 11: заменить кадры с поджатыми губами/повтором из других каруселей.",
-  "Слайды 1-6: разнообразить раскладку."
- ],
- "brief_revision": "542c1f604b86b6baa0428edf6bc3e0b0d65f065d5548140ede31f9b4e8640326",
- "feedback": {
-  "hook-emotion": {
-   "addressed": true,
-   "evidence": "Слайд 1: её крупный взгляд, заголовок про безответственность."
-  },
-  "author-identity": {
-   "addressed": true,
-   "evidence": "Слайды 1-11: подтверждённые её кадры, IMG_6288 нет."
-  },
-  "no-empty-black": {
-   "addressed": true,
-   "evidence": "Слайды 3-9 с фото/коллажем/скрином."
-  },
-  "contrast-treatment": {
-   "addressed": true,
-   "evidence": "Светлый текст на тёмных локальных подложках, общего затемнения поверх лица нет."
-  },
-  "human-voice": {
-   "addressed": true,
-   "evidence": "Слайды 3-6: речь из голосовых, тире нет."
-  },
-  "story-utility": {
-   "addressed": true,
-   "evidence": "Слайд 8 шаги 1-3, слайд 9 результат, слайд 10 промпт, слайд 11 CTA."
-  },
-  "reference-direction": {
-   "addressed": true,
-   "evidence": "Она в кадре, ноутбуки на 8, скрин Студии на 9, антиква заголовков."
-  },
-  "no-repeat-info": {
-   "addressed": false,
-   "evidence": "Цифры не дублируются (слайд 3 единственный), но отзыва вставкой нет ни на одном слайде."
-  }
- }
+  "blockers": []
 }

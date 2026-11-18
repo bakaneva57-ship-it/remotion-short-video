@@ -1,0 +1,631 @@
+{
+  "revision": "957b7c1616f6d0b52f7d44be3bb16b92fee84aa97160041dcfa432e1ed39586a",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1007.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Я всегда считала девчонок неинтереснымиА потом начала чаще с ними",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я всегда считала девчонок",
+            "font_size": 60,
+            "pixels": 5823,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я всегда считала девчонок",
+            "font_size": 60,
+            "pixels": 3994,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "неинтересными",
+            "font_size": 60,
+            "pixels": 6594,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А потом начала чаще с ними видеться.",
+            "font_size": 37,
+            "pixels": 5086,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Мне казалось, я от девчонок устаюКакие-то они странные, думала я.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне казалось, я от девчонок устаю",
+            "font_size": 60,
+            "pixels": 6253,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне казалось, я от девчонок устаю",
+            "font_size": 60,
+            "pixels": 6163,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какие-то они странные, думала я. С парнями проще: и пообщаться, и дела",
+            "font_size": 37,
+            "pixels": 6008,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какие-то они странные, думала я. С парнями проще: и пообщаться, и дела",
+            "font_size": 37,
+            "pixels": 5514,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я начала больше проводить с ними времяСтала ходить на женские лек",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я начала больше проводить с ними время",
+            "font_size": 60,
+            "pixels": 6121,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я начала больше проводить с ними время",
+            "font_size": 60,
+            "pixels": 9650,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Стала ходить на женские лекции, чаще видеться и общаться. И выяснилось",
+            "font_size": 37,
+            "pixels": 6487,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Стала ходить на женские лекции, чаще видеться и общаться. И выяснилось",
+            "font_size": 37,
+            "pixels": 5920,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Стала ходить на женские лекции, чаще видеться и общаться. И выяснилось",
+            "font_size": 37,
+            "pixels": 3867,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "С ними я могу обсуждать отношенияМне не нужно долго объяснять, по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С ними я могу обсуждать отношения",
+            "font_size": 60,
+            "pixels": 5056,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С ними я могу обсуждать отношения",
+            "font_size": 60,
+            "pixels": 8995,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не нужно долго объяснять,",
+            "font_size": 37,
+            "pixels": 4216,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "почему меня это задело",
+            "font_size": 37,
+            "pixels": 2151,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "почему меня это задело",
+            "font_size": 37,
+            "pixels": 1045,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Девчонка может уловить эмоциональный контекст и помочь понять, что п",
+            "font_size": 37,
+            "pixels": 5868,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Девчонка может уловить эмоциональный контекст и помочь понять, что п",
+            "font_size": 37,
+            "pixels": 5382,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 600.9375,
+          "text": "С парнями мы часто говорим на разных языкахЯ пыталась добиться, ч",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С парнями мы часто говорим на разных языках",
+            "font_size": 60,
+            "pixels": 7391,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С парнями мы часто говорим на разных языках",
+            "font_size": 60,
+            "pixels": 7116,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С парнями мы часто говорим на разных языках",
+            "font_size": 60,
+            "pixels": 2724,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась добиться, чтобы парень понял, что именно я чувствую. А тепе",
+            "font_size": 37,
+            "pixels": 6029,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась добиться, чтобы парень понял, что именно я чувствую. А тепе",
+            "font_size": 37,
+            "pixels": 5954,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась добиться, чтобы парень понял, что именно я чувствую. А тепе",
+            "font_size": 37,
+            "pixels": 6116,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась добиться, чтобы парень понял, что именно я чувствую. А тепе",
+            "font_size": 37,
+            "pixels": 3236,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Кажется, я сама себя тоже не учитывалаКогда я говорила, что девчо",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Кажется, я сама себя тоже не учитывала",
+            "font_size": 60,
+            "pixels": 7287,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кажется, я сама себя тоже не учитывала",
+            "font_size": 60,
+            "pixels": 7064,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда я говорила, что девчонки странные, я как будто не учитывала и се",
+            "font_size": 37,
+            "pixels": 6223,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда я говорила, что девчонки странные, я как будто не учитывала и се",
+            "font_size": 37,
+            "pixels": 6682,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда я говорила, что девчонки странные, я как будто не учитывала и се",
+            "font_size": 37,
+            "pixels": 4634,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "С девчонками оказалось не так страшноМожно обсуждать отношения, р",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С девчонками оказалось не так страшно",
+            "font_size": 60,
+            "pixels": 9077,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С девчонками оказалось не так страшно",
+            "font_size": 60,
+            "pixels": 5628,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно обсуждать отношения, работу, съёмки. И чувствовать, что тебя пон",
+            "font_size": 37,
+            "pixels": 6662,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно обсуждать отношения, работу, съёмки. И чувствовать, что тебя пон",
+            "font_size": 37,
+            "pixels": 4242,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 534.9375,
+          "text": "С нейронкой иногда проще заговоритьМы часто разговариваем с Claud",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С нейронкой иногда проще заговорить",
+            "font_size": 60,
+            "pixels": 7934,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С нейронкой иногда проще заговорить",
+            "font_size": 60,
+            "pixels": 7145,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто разговариваем с Claude Code. Привыкаешь: написал ему, он сраз",
+            "font_size": 37,
+            "pixels": 5389,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто разговариваем с Claude Code. Привыкаешь: написал ему, он сраз",
+            "font_size": 37,
+            "pixels": 6232,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто разговариваем с Claude Code. Привыкаешь: написал ему, он сраз",
+            "font_size": 37,
+            "pixels": 6168,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто разговариваем с Claude Code. Привыкаешь: написал ему, он сраз",
+            "font_size": 37,
+            "pixels": 1825,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "А на самом деле ответы в людяхДля меня в людях Бог, а в нейронках",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А на самом деле ответы в людях",
+            "font_size": 60,
+            "pixels": 8874,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А на самом деле ответы в людях",
+            "font_size": 60,
+            "pixels": 2512,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для меня",
+            "font_size": 37,
+            "pixels": 1393,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в людях Бог, а в нейронках его нет",
+            "font_size": 37,
+            "pixels": 4468,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Мне помогает чаще видеться с девчонками и разговаривать с ними.",
+            "font_size": 37,
+            "pixels": 650,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Мне помогает чаще видеться с девчонками и разговаривать с ними.",
+            "font_size": 37,
+            "pixels": 5470,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Мне помогает чаще видеться с девчонками и разговаривать с ними.",
+            "font_size": 37,
+            "pixels": 3069,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "С кем ты давно хотела пообщаться?Я бы написала ей и позвала на ко",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С кем ты давно хотела пообщаться?",
+            "font_size": 60,
+            "pixels": 7820,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем ты давно хотела пообщаться?",
+            "font_size": 60,
+            "pixels": 5241,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы написала ей и позвала на кофе.",
+            "font_size": 37,
+            "pixels": 4919,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

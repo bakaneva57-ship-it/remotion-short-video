@@ -17,6 +17,20 @@
         "comments": 2,
         "total_interactions": 6
       }
+    },
+    {
+      "label": "1-й день",
+      "day": 1,
+      "time": "2026-11-18T19:31:55+00:00",
+      "metrics": {
+        "views": 194,
+        "reach": 73,
+        "saved": 1,
+        "shares": 0,
+        "likes": 5,
+        "comments": 2,
+        "total_interactions": 8
+      }
     }
   ]
 }

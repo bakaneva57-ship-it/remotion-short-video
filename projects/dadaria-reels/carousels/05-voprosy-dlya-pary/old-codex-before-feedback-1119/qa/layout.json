@@ -1,0 +1,990 @@
+{
+  "revision": "786ce5ecd3b8ded3c355513b0fcd6626a6cb608f9025c0ab5375897f60241766",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1073.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Как понять, ваш ли это человек?Я нашла способ с Claude.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как понять,",
+            "font_size": 60,
+            "pixels": 4327,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ваш ли это человек?",
+            "font_size": 60,
+            "pixels": 4024,
+            "p10_ratio": 6.36,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ваш ли это человек?",
+            "font_size": 60,
+            "pixels": 3438,
+            "p10_ratio": 6.36,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я нашла способ с Claude.",
+            "font_size": 37,
+            "pixels": 3275,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 498.234375,
+          "text": "Я общаюсь с большим количеством людей и не понимаю, мой ли это че",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я общаюсь с большим количеством людей и не понимаю, мой ли это человек",
+            "font_size": 60,
+            "pixels": 8646,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я общаюсь с большим количеством людей и не понимаю, мой ли это человек",
+            "font_size": 60,
+            "pixels": 9442,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я общаюсь с большим количеством людей и не понимаю, мой ли это человек",
+            "font_size": 60,
+            "pixels": 8062,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я общаюсь с большим количеством людей и не понимаю, мой ли это человек",
+            "font_size": 60,
+            "pixels": 3223,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какие вопросы задать, чтобы это узнать?",
+            "font_size": 37,
+            "pixels": 5372,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Время уходит впустуюНет смысла продолжать общение в романтике, по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Время уходит впустую",
+            "font_size": 60,
+            "pixels": 8313,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Нет смысла продолжать общение в романтике, пока не знаешь ответы",
+            "font_size": 37,
+            "pixels": 6470,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Нет смысла продолжать общение в романтике, пока не знаешь ответы",
+            "font_size": 37,
+            "pixels": 2949,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "на пару важных вопросов",
+            "font_size": 37,
+            "pixels": 3480,
+            "p10_ratio": 12.56,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 37,
+            "pixels": 25,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "Что за вопросы? Где их искать?Начала искать сама.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что за вопросы? Где их искать?",
+            "font_size": 60,
+            "pixels": 7932,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что за вопросы? Где их искать?",
+            "font_size": 60,
+            "pixels": 2747,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Начала искать сама.",
+            "font_size": 37,
+            "pixels": 2737,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Гуглю вопросы, а там...Сразу странные вопросы про секс. Я не хочу",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Гуглю вопросы, а там...",
+            "font_size": 60,
+            "pixels": 7426,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сразу странные вопросы про",
+            "font_size": 37,
+            "pixels": 3872,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Я не хочу такое спрашивать у человека, которого не знаю.",
+            "font_size": 37,
+            "pixels": 1214,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Я не хочу такое спрашивать у человека, которого не знаю.",
+            "font_size": 37,
+            "pixels": 6224,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 474.9375,
+          "text": "А карточки из рекламы?Мне такие присылали. Вопросы странные, не т",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А карточки из рекламы?",
+            "font_size": 60,
+            "pixels": 8371,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне такие присылали. Вопросы странные, не те, что я хочу.",
+            "font_size": 37,
+            "pixels": 6471,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне такие присылали. Вопросы странные, не те, что я хочу.",
+            "font_size": 37,
+            "pixels": 1173,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Заранее не видно, что внутри.",
+            "font_size": 37,
+            "pixels": 3986,
+            "p10_ratio": 12.56,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С тем же успехом можно просто поболтать о том о сём.",
+            "font_size": 37,
+            "pixels": 2318,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С тем же успехом можно просто поболтать о том о сём.",
+            "font_size": 37,
+            "pixels": 4705,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Такой игры у меня не былоСобрать самой нереально: время, документ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Такой игры у меня не было",
+            "font_size": 60,
+            "pixels": 7808,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Такой игры у меня не было",
+            "font_size": 60,
+            "pixels": 2082,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Собрать самой нереально: время, документация, книги, опыт других людей",
+            "font_size": 37,
+            "pixels": 6969,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Собрать самой нереально: время, документация, книги, опыт других людей",
+            "font_size": 37,
+            "pixels": 6241,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Собрать самой нереально: время, документация, книги, опыт других людей",
+            "font_size": 37,
+            "pixels": 3142,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 418.703125,
+          "text": "И тут я подумалаА что, если такую игру соберёт Claude, ровно под ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И тут я подумала",
+            "font_size": 60,
+            "pixels": 5718,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А что, если такую игру соберёт Claude, ровно под меня?",
+            "font_size": 37,
+            "pixels": 6427,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А что, если такую игру соберёт Claude, ровно под меня?",
+            "font_size": 37,
+            "pixels": 870,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пока это идея, не готовый сервис.",
+            "font_size": 37,
+            "pixels": 4444,
+            "p10_ratio": 12.56,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 310,
+          "text": "Ссора? Оба грузят свою версию",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 514.21875,
+          "right": 289.6875,
+          "bottom": 604.15625,
+          "text": "Пример",
+          "class": "bubble"
+        },
+        {
+          "x": 537.375,
+          "y": 630.15625,
+          "right": 980,
+          "bottom": 770.03125,
+          "text": "Он: я просто устал,а она сразу обижается",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 796.03125,
+          "right": 477.4375,
+          "bottom": 935.90625,
+          "text": "Она: он не слышит,что мне важно",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 961.90625,
+          "right": 539.265625,
+          "bottom": 1101.78125,
+          "text": "Claude слушает обоихи рассуждает третьим",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Ссора? Оба грузят свою версию",
+            "font_size": 60,
+            "pixels": 7938,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ссора? Оба грузят свою версию",
+            "font_size": 60,
+            "pixels": 3062,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример",
+            "font_size": 37,
+            "pixels": 1104,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он: я просто устал,",
+            "font_size": 37,
+            "pixels": 2078,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "а она сразу обижается",
+            "font_size": 37,
+            "pixels": 2730,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она: он не слышит,",
+            "font_size": 37,
+            "pixels": 2090,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "что мне важно",
+            "font_size": 37,
+            "pixels": 1647,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude слушает обоих",
+            "font_size": 37,
+            "pixels": 2730,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "и рассуждает третьим",
+            "font_size": 37,
+            "pixels": 2727,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Что скажет ClaudeПример, чтобы было понятно. Настоящих разборов п",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 628.421875,
+          "right": 980,
+          "bottom": 868.171875,
+          "text": "Вы оба хотите, чтобы вас услышали, но спорите про разное: он про ",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 894.171875,
+          "right": 980,
+          "bottom": 1034.046875,
+          "text": "Как тебе дать понять, что я тебя слышу, когда мы оба устали?",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что скажет Claude",
+            "font_size": 60,
+            "pixels": 6492,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример, чтобы было понятно.",
+            "font_size": 37,
+            "pixels": 3937,
+            "p10_ratio": 12.56,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Настоящих разборов пока нет.",
+            "font_size": 37,
+            "pixels": 1568,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Настоящих разборов пока нет.",
+            "font_size": 37,
+            "pixels": 2518,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы оба хотите, чтобы вас услышали, но спорите про разное: он про устал",
+            "font_size": 37,
+            "pixels": 5515,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы оба хотите, чтобы вас услышали, но спорите про разное: он про устал",
+            "font_size": 37,
+            "pixels": 4353,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы оба хотите, чтобы вас услышали, но спорите про разное: он про устал",
+            "font_size": 37,
+            "pixels": 5459,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы оба хотите, чтобы вас услышали, но спорите про разное: он про устал",
+            "font_size": 37,
+            "pixels": 1371,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как тебе дать понять, что я тебя слышу, когда мы оба устали?",
+            "font_size": 37,
+            "pixels": 5176,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как тебе дать понять, что я тебя слышу, когда мы оба устали?",
+            "font_size": 37,
+            "pixels": 1809,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 412.703125,
+          "text": "Точно предсказать нельзяЗато сразу видно, как человек думает и со",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Точно предсказать нельзя",
+            "font_size": 60,
+            "pixels": 9502,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зато сразу видно, как человек думает и совпадаете ли вы в важном. Это ",
+            "font_size": 37,
+            "pixels": 5263,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зато сразу видно, как человек думает и совпадаете ли вы в важном. Это ",
+            "font_size": 37,
+            "pixels": 6561,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зато сразу видно, как человек думает и совпадаете ли вы в важном. Это ",
+            "font_size": 37,
+            "pixels": 1613,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 12,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 537.171875,
+          "text": "Как это собрать за вечер1. Прошу Claude провести исследование: ка",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 743.734375,
+          "right": 438.46875,
+          "bottom": 833.671875,
+          "text": "Пример запроса",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 859.671875,
+          "right": 980,
+          "bottom": 1099.421875,
+          "text": "Предложи вопросы, которые помогут двум людям обсудить ценности и ",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как это собрать за вечер",
+            "font_size": 60,
+            "pixels": 8361,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1.",
+            "font_size": 37,
+            "pixels": 158,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прошу Claude провести исследование: какие вопросы реально сближают.",
+            "font_size": 37,
+            "pixels": 6272,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прошу Claude провести исследование: какие вопросы реально сближают.",
+            "font_size": 37,
+            "pixels": 3799,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2.",
+            "font_size": 37,
+            "pixels": 264,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прошу упаковать результаты, говорю, какой хочу интерфейс, гружу пример",
+            "font_size": 37,
+            "pixels": 6001,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прошу упаковать результаты, говорю, какой хочу интерфейс, гружу пример",
+            "font_size": 37,
+            "pixels": 5962,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3.",
+            "font_size": 37,
+            "pixels": 249,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прошу собрать базовый MVP.",
+            "font_size": 37,
+            "pixels": 4266,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример запроса",
+            "font_size": 37,
+            "pixels": 2143,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Предложи вопросы, которые помогут двум людям обсудить ценности и ожида",
+            "font_size": 37,
+            "pixels": 5353,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Предложи вопросы, которые помогут двум людям обсудить ценности и ожида",
+            "font_size": 37,
+            "pixels": 5779,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Предложи вопросы, которые помогут двум людям обсудить ценности и ожида",
+            "font_size": 37,
+            "pixels": 5292,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Предложи вопросы, которые помогут двум людям обсудить ценности и ожида",
+            "font_size": 37,
+            "pixels": 963,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 13,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
+          "text": "Есть идея, но не знаешь, с чего начать?Напиши «СТУДИЯ» в директ, ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Есть идея, но не знаешь, с чего начать?",
+            "font_size": 60,
+            "pixels": 8964,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть идея, но не знаешь, с чего начать?",
+            "font_size": 60,
+            "pixels": 4478,
+            "p10_ratio": 14.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1244,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1615,
+            "p10_ratio": 12.56,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ, помогу собрать первую версию с Claude.",
+            "font_size": 37,
+            "pixels": 3407,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ, помогу собрать первую версию с Claude.",
+            "font_size": 37,
+            "pixels": 3389,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Карусель сделала нейронка, я наговорила голосом.",
+            "font_size": 37,
+            "pixels": 5900,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Карусель сделала нейронка, я наговорила голосом.",
+            "font_size": 37,
+            "pixels": 1168,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

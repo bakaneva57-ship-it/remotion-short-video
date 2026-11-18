@@ -1,5 +1,5 @@
 {
-  "revision": "386b3596b87fd357aafe141675058af8d2f2e77e2a4aaf444e0f1b939741c65b",
+  "revision": "4ed1368e41475c50e36721534d005f9a3f5c6869044ee6e931351c8aadcfa94b",
   "technical": {
     "passed": true,
     "checks": [
@@ -89,139 +89,64 @@
         "detail": "Запрет длинных тире в видимом тексте и подписи"
       },
       {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_0079.jpg",
+        "id": "photo-not-rejected-IMG_2485.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0079.jpg: не отвергнуто пользователем"
+        "detail": "IMG_2485.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-../selfies-1118/jpg/IMG_0079.jpg",
+        "id": "photo-source-IMG_2485.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0079.jpg: есть первичный каталог"
+        "detail": "IMG_2485.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_0079.jpg",
+        "id": "photo-visible-IMG_2485.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0079.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_2485.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9427.jpg",
+        "id": "photo-not-rejected-IMG_3880.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9427.jpg: не отвергнуто пользователем"
+        "detail": "IMG_3880.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-../selfies-1118/jpg/IMG_9427.jpg",
+        "id": "photo-source-IMG_3880.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9427.jpg: есть первичный каталог"
+        "detail": "IMG_3880.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_9427.jpg",
+        "id": "photo-visible-IMG_3880.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9427.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_3880.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9619.jpg",
+        "id": "photo-not-rejected-IMG_7167.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9619.jpg: не отвергнуто пользователем"
+        "detail": "IMG_7167.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-../selfies-1118/jpg/IMG_9619.jpg",
+        "id": "photo-source-IMG_7167.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9619.jpg: есть первичный каталог"
+        "detail": "IMG_7167.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_9619.jpg",
+        "id": "photo-visible-IMG_7167.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9619.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_7167.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_0064.jpg",
+        "id": "photo-not-rejected-IMG_7934.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: не отвергнуто пользователем"
+        "detail": "IMG_7934.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0064.jpg",
+        "id": "photo-source-IMG_7934.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: есть первичный каталог"
+        "detail": "IMG_7934.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0064.jpg",
+        "id": "photo-visible-IMG_7934.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_0651.jpg",
-        "ok": true,
-        "detail": "IMG_0651.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_0651.jpg",
-        "ok": true,
-        "detail": "IMG_0651.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_0651.jpg",
-        "ok": true,
-        "detail": "IMG_0651.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_4414.jpg",
-        "ok": true,
-        "detail": "IMG_4414.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_4414.jpg",
-        "ok": true,
-        "detail": "IMG_4414.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_4414.jpg",
-        "ok": true,
-        "detail": "IMG_4414.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_7934.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "layout-version",
@@ -306,8 +231,9 @@
     ]
   },
   "taste": {
-    "revision": "386b3596b87fd357aafe141675058af8d2f2e77e2a4aaf444e0f1b939741c65b",
-    "reviewer": "Независимый Критик (Claude Sonnet, не автор), все PNG просмотрены 18.11.2026 по HEARD.md, BRAND.md, BRAND-DASHA.md, RULES.md, caption, structure, review-brief",
+    "reviewer": "Codex, отдельный агент «Проверяющий логику текста»",
+    "revision": "4ed1368e41475c50e36721534d005f9a3f5c6869044ee6e931351c8aadcfa94b",
+    "brief_revision": "e2b111cc0cfcd978374de7576b251b882e07703a666202ed42d7a9810c5029ba",
     "viewed_slides": [
       1,
       2,
@@ -324,82 +250,60 @@
       13
     ],
     "sources": [
+      "/tmp/carousel-story.L9KO2i/05/review-brief.json",
+      "/tmp/carousel-story.L9KO2i/05/caption.txt",
+      "/tmp/carousel-story.L9KO2i/05/png",
+      "ев. 19.11 00:42: ev-20261119-004225-78c9",
       "knowledge/formats/carousels/HEARD.md",
-      "knowledge/formats/carousels/BRAND.md",
-      "knowledge/formats/carousels/BRAND-DASHA.md",
-      "knowledge/formats/carousels/RULES.md",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/caption.txt",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/structure.json",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/review-brief.json",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/01-13.png"
+      "knowledge/formats/carousels/RULES.md"
     ],
     "criteria": {
       "clarity": {
-        "score": 86,
-        "reason": "Один заголовок, 13 слайдов, ход от хука до CTA понятен."
+        "score": 90,
+        "reason": "Уже на обложке названы первые свидания и Claude Code; четвёртый слайд расшифровывает, какие вопросы имеют в виду."
       },
       "story": {
-        "score": 85,
-        "reason": "Боль, поиск, карточки, идея, механика, оговорка, CTA; Claude третий в ссоре."
+        "score": 91,
+        "reason": "Свидания → цена времени и ценности → поиски вопросов → неудачные карточки → свои вопросы с Claude Code → практическое применение. Заголовок на 9 явно вводит отдельную идею для тех, кто уже вместе, 11–12 возвращают к первым встречам."
       },
       "interest": {
-        "score": 83,
-        "reason": "Моки чата с логотипом Claude (слайды 8-9) и ноутбук добавляют разнообразия."
+        "score": 90,
+        "reason": "Запрос на 8 можно взять за основу, а вопрос про заботу на 12 можно задать без всякого инструмента."
       },
       "voice": {
-        "score": 86,
-        "reason": "Её формулировки сохранены, живо; «аналитическая работа» чуть канцелярски."
+        "score": 89,
+        "reason": "Фразы про своё настоящее и будущее и желание любви и семьи держат личное намерение автора в центре."
       },
       "facts": {
-        "score": 85,
-        "reason": "Честно: «пока идея», «настоящих разборов нет», пример помечен."
+        "score": 91,
+        "reason": "Игра остаётся идеей, задания и вопросы прямо подписаны примерами; результат отношений не обещан."
       },
       "visual": {
-        "score": 74,
-        "reason": "Слайд 8: крупный план с поджатыми губами (запрещено 18.11), слайды 1, 13 крупно лицо снизу/сверху с видимой кожей; одни и те же кадры (поле, цветы, машина) в 03, 06, 07."
+        "score": 91,
+        "reason": "Реальные совместные кадры на 1–2, вместо неясной картинки на 4 — вопрос, на 3 новое фото. Текст ведёт глаз сверху и снизу, контраст проверен."
       },
       "cta": {
-        "score": 86,
-        "reason": "Один призыв СТУДИЯ, признание про голос."
+        "score": 90,
+        "reason": "Слайд 12 завершает практическую историю, 13 предлагает один способ обратиться за помощью: «СТУДИЯ» в директ."
       }
     },
-    "blockers": [
-      "Слайд 8: «утиные губы» крупным планом, прямое нарушение её правила 18.11 (RULES, «Фото»)."
-    ],
-    "fixes": [
-      "Слайд 8: заменить кадр.",
-      "Слайды 1, 13: взять кадры без крупной кожи.",
-      "Слайды 2, 3, 6: кадры повторяются в 03, 06, 07, взять разные."
-    ],
-    "brief_revision": "7b0d8c1af0f5863a473e6690d281cd55432b90ebf94781b43346acee7aeaa58a",
     "feedback": {
-      "hook": {
+      "logic": {
         "addressed": true,
-        "evidence": "Слайд 1: 7 слов, узнавание + «нашла способ с Claude», один заголовок."
+        "evidence": "Слайды 1–4 вводят свидания, время и ценности, 5–7 показывают проблему поиска, 8 предлагает инструмент и готовый запрос, 11–12 возвращают к цели и первому разговору. На 9 заголовок ясно отделяет гипотетический разбор для пары от инструмента для первых свиданий."
       },
-      "depth-and-personality": {
+      "visual": {
         "addressed": true,
-        "evidence": "13 слайдов, слайды 5-7 её голос."
+        "evidence": "На 1–2 она с мужчиной, на 3 новая фотография, на 4 вместо старого фото конкретные вопросы. Тёмный текст на светлом поле и переменная высота."
       },
-      "claude-third": {
+      "accuracy": {
         "addressed": true,
-        "evidence": "Слайды 8-9: пузыри «Он/Она» и логотип Claude, пометка про пример, без 3D-персонажа."
-      },
-      "honesty": {
-        "addressed": true,
-        "evidence": "Слайд 8 «Пока это идея», слайд 9 «Настоящих разборов пока нет»."
-      },
-      "contrast-cta": {
-        "addressed": true,
-        "evidence": "Слайды 1-13 светлый текст на тёмных подложках, слайд 13 СТУДИЯ и признание."
-      },
-      "visuals": {
-        "addressed": false,
-        "evidence": "Слайд 8 «утиные губы», слайды 1 и 13 крупная кожа, плашка слайда 13 близко к лицу."
+        "evidence": "Примеры обозначены, игра пока в замысле, знака Claude внизу нет."
       }
-    }
+    },
+    "blockers": []
   },
-  "taste_score": 83.6,
-  "allowed": false,
-  "verdict": "На доработке"
+  "taste_score": 90.3,
+  "allowed": true,
+  "verdict": "Можно смотреть"
 }

@@ -1,0 +1,748 @@
+{
+  "revision": "7c8f2ad783398c2ec7c0446f69f9a2fcc6ce998a47243f525cb5428fdac960fa",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Я всегда хейтила автоматизациюКазалось, что всё будет шаблонно, к",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я всегда хейтила автоматизацию",
+            "font_size": 60,
+            "pixels": 6064,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я всегда хейтила автоматизацию",
+            "font_size": 60,
+            "pixels": 6316,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Казалось, что всё будет шаблонно, как у всех.",
+            "font_size": 37,
+            "pixels": 5942,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Одинаковый контент меня бесит.",
+            "font_size": 37,
+            "pixels": 4528,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Десять аккаунтов, будто их ведёт один авторВидишь такую ленту и л",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 645.359375,
+          "right": 881.453125,
+          "bottom": 735.296875,
+          "text": "Иллюстрация: одинаковые советы в ленте",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Десять аккаунтов, будто их ведёт один автор",
+            "font_size": 60,
+            "pixels": 8764,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Десять аккаунтов, будто их ведёт один автор",
+            "font_size": 60,
+            "pixels": 7518,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Видишь такую ленту и листаешь дальше: глаз не за что зацепить. Это бан",
+            "font_size": 37,
+            "pixels": 6489,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Видишь такую ленту и листаешь дальше: глаз не за что зацепить. Это бан",
+            "font_size": 37,
+            "pixels": 5173,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иллюстрация: одинаковые советы в ленте",
+            "font_size": 37,
+            "pixels": 5105,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 советов для роста",
+            "font_size": 37,
+            "pixels": 2378,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 советов для роста",
+            "font_size": 37,
+            "pixels": 2421,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 советов для роста",
+            "font_size": 37,
+            "pixels": 2421,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "С детства тянуло к уникальномуМне хотелось пробивать баннерную сл",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С детства тянуло к уникальному",
+            "font_size": 60,
+            "pixels": 6357,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С детства тянуло к уникальному",
+            "font_size": 60,
+            "pixels": 5129,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хотелось пробивать баннерную слепоту, а не быть ещё одним одинаков",
+            "font_size": 37,
+            "pixels": 6593,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хотелось пробивать баннерную слепоту, а не быть ещё одним одинаков",
+            "font_size": 37,
+            "pixels": 5643,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Моя боль была с монтажомЯ люблю монтировать. Но контента нужно мн",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Моя боль была с монтажом",
+            "font_size": 60,
+            "pixels": 5763,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Моя боль была с монтажом",
+            "font_size": 60,
+            "pixels": 4353,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, а форматы получаются не ",
+            "font_size": 37,
+            "pixels": 6602,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, а форматы получаются не ",
+            "font_size": 37,
+            "pixels": 4409,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "С монтажёрами тоже непростоОдна ушла в декрет, и пришлось искать ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С монтажёрами тоже непросто",
+            "font_size": 60,
+            "pixels": 8033,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С монтажёрами тоже непросто",
+            "font_size": 60,
+            "pixels": 3717,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Одна ушла в декрет, и пришлось искать выход. Снова искать человека, об",
+            "font_size": 37,
+            "pixels": 6294,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Одна ушла в декрет, и пришлось искать выход. Снова искать человека, об",
+            "font_size": 37,
+            "pixels": 6494,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Обновились нейронки. Мне стало интересноЯ зашла посмотреть, что о",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Обновились нейронки. Мне стало интересно",
+            "font_size": 60,
+            "pixels": 9175,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Обновились нейронки. Мне стало интересно",
+            "font_size": 60,
+            "pixels": 7797,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я зашла посмотреть, что они теперь умеют, и поняла:",
+            "font_size": 37,
+            "pixels": 5806,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я зашла посмотреть, что они теперь умеют, и поняла:",
+            "font_size": 37,
+            "pixels": 1031,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "сама по себе нейронка ничего не сделает.",
+            "font_size": 37,
+            "pixels": 4433,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "сама по себе нейронка ничего не сделает.",
+            "font_size": 37,
+            "pixels": 1170,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Нужен человек, который объясняет задачуЯ объясняю, что хочу, смот",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Нужен человек, который объясняет задачу",
+            "font_size": 60,
+            "pixels": 9386,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Нужен человек, который объясняет задачу",
+            "font_size": 60,
+            "pixels": 6525,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я объясняю, что хочу, смотрю результат и прошу переделать. Теперь я то",
+            "font_size": 37,
+            "pixels": 6304,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я объясняю, что хочу, смотрю результат и прошу переделать. Теперь я то",
+            "font_size": 37,
+            "pixels": 3686,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "управляет системой",
+            "font_size": 37,
+            "pixels": 1521,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "управляет системой",
+            "font_size": 37,
+            "pixels": 1347,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 37,
+            "pixels": 25,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 474.9375,
+          "text": "До и послеДо: монтирую руками или жду монтажёра.После: я менеджер",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "До и после",
+            "font_size": 60,
+            "pixels": 3832,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "До:",
+            "font_size": 37,
+            "pixels": 670,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "монтирую руками или жду монтажёра.",
+            "font_size": 37,
+            "pixels": 5494,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "После:",
+            "font_size": 37,
+            "pixels": 1085,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, а Claude и нейронки собирают рол",
+            "font_size": 37,
+            "pixels": 5260,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, а Claude и нейронки собирают рол",
+            "font_size": 37,
+            "pixels": 5868,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, а Claude и нейронки собирают рол",
+            "font_size": 37,
+            "pixels": 1119,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 474.9375,
+          "text": "Как это выглядит у меняОбъясняю задачу голосом, смотрю версию и г",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как это выглядит у меня",
+            "font_size": 60,
+            "pixels": 8890,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Объясняю задачу голосом, смотрю версию и говорю, что поправить.",
+            "font_size": 37,
+            "pixels": 6021,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Объясняю задачу голосом, смотрю версию и говорю, что поправить.",
+            "font_size": 37,
+            "pixels": 2994,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Блендер раньше был только для тех, кто в нём умеет. Теперь я описываю,",
+            "font_size": 37,
+            "pixels": 6207,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Блендер раньше был только для тех, кто в нём умеет. Теперь я описываю,",
+            "font_size": 37,
+            "pixels": 5822,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
+          "text": "Всё идёт к автоматизацииПрофессии рано или поздно уйдут. Менять н",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Всё идёт к автоматизации",
+            "font_size": 60,
+            "pixels": 3663,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Всё идёт к автоматизации",
+            "font_size": 60,
+            "pixels": 6146,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Профессии рано или поздно уйдут. Менять нужно инструменты: монтажёр с ",
+            "font_size": 37,
+            "pixels": 6937,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Профессии рано или поздно уйдут. Менять нужно инструменты: монтажёр с ",
+            "font_size": 37,
+            "pixels": 6284,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Профессии рано или поздно уйдут. Менять нужно инструменты: монтажёр с ",
+            "font_size": 37,
+            "pixels": 4318,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как думаешь, куда мы идём?",
+            "font_size": 37,
+            "pixels": 4216,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
+          "text": "Хочешь такую же студию?Напиши в директ «СТУДИЯ», расскажу, как со",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь такую же студию?",
+            "font_size": 60,
+            "pixels": 6520,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь такую же студию?",
+            "font_size": 60,
+            "pixels": 3020,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши в директ",
+            "font_size": 37,
+            "pixels": 2491,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1578,
+            "p10_ratio": 12.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", расскажу, как собрать под твои задачи.",
+            "font_size": 37,
+            "pixels": 1911,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", расскажу, как собрать под твои задачи.",
+            "font_size": 37,
+            "pixels": 3419,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 37,
+            "pixels": 5946,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 37,
+            "pixels": 1656,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

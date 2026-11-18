@@ -1,0 +1,788 @@
+{
+  "revision": "316aa8f303dc661b3c1094d13dbdc16886a78e1731e9b1377ba7c4fbeb6bcbb9",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 951.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Представь, у тебя 100 000 подписчиков. Но ты им неинтересна.Допус",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Представь, у тебя",
+            "font_size": 60,
+            "pixels": 5938,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000 подписчиков",
+            "font_size": 60,
+            "pixels": 2402,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000 подписчиков",
+            "font_size": 60,
+            "pixels": 5782,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Но ты им неинтересна.",
+            "font_size": 60,
+            "pixels": 3402,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Но ты им неинтересна.",
+            "font_size": 60,
+            "pixels": 4987,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Допустим, они пришли из-за фото фигуры. Каково тебе, если они замечают",
+            "font_size": 37,
+            "pixels": 7066,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Допустим, они пришли из-за фото фигуры. Каково тебе, если они замечают",
+            "font_size": 37,
+            "pixels": 5781,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Большое число впечатляет. А дальше?Вот настоящая статистика моего",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Большое число впечатляет. А дальше?",
+            "font_size": 60,
+            "pixels": 5940,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Большое число впечатляет. А дальше?",
+            "font_size": 60,
+            "pixels": 7796,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот настоящая статистика моего Reels:",
+            "font_size": 37,
+            "pixels": 5315,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1,2 млн просмотров",
+            "font_size": 37,
+            "pixels": 942,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1,2 млн просмотров",
+            "font_size": 37,
+            "pixels": 1790,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". 100 000 подписчиков на обложке я привела как отдельный пример.",
+            "font_size": 37,
+            "pixels": 4794,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". 100 000 подписчиков на обложке я привела как отдельный пример.",
+            "font_size": 37,
+            "pixels": 4518,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "А теперь представь: 3 000 своих людейПод роликом тысяча просмотро",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А теперь представь:",
+            "font_size": 60,
+            "pixels": 6834,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 000 своих людей",
+            "font_size": 60,
+            "pixels": 1561,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 000 своих людей",
+            "font_size": 60,
+            "pixels": 5115,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Под роликом тысяча просмотров. Зато им интересно, что ты говоришь, и о",
+            "font_size": 37,
+            "pixels": 5723,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Под роликом тысяча просмотров. Зато им интересно, что ты говоришь, и о",
+            "font_size": 37,
+            "pixels": 6149,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "У меня ролики набирали больше миллионаВ кейсе есть 1,2, 1,1 и 1,4",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня ролики набирали больше миллиона",
+            "font_size": 60,
+            "pixels": 9121,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня ролики набирали больше миллиона",
+            "font_size": 60,
+            "pixels": 7093,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В кейсе есть",
+            "font_size": 37,
+            "pixels": 1703,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1,2, 1,1 и 1,4 млн просмотров",
+            "font_size": 37,
+            "pixels": 3537,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "на отдельных роликах. Это мой опыт. Но сами цифры не говорят, туда ли ",
+            "font_size": 37,
+            "pixels": 351,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "на отдельных роликах. Это мой опыт. Но сами цифры не говорят, туда ли ",
+            "font_size": 37,
+            "pixels": 6888,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "на отдельных роликах. Это мой опыт. Но сами цифры не говорят, туда ли ",
+            "font_size": 37,
+            "pixels": 3316,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 412.703125,
+          "text": "Вот что для меня важноПусть меня посмотрели 50, 100 или 500 челов",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 730.40625,
+          "right": 956,
+          "bottom": 988.28125,
+          "text": "А если после твоего ролика один человек поменяет что-то в своей ж",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вот что для меня важно",
+            "font_size": 60,
+            "pixels": 9095,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пусть меня посмотрели 50, 100 или 500 человек. Такой отклик для меня ц",
+            "font_size": 37,
+            "pixels": 6564,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пусть меня посмотрели 50, 100 или 500 человек. Такой отклик для меня ц",
+            "font_size": 37,
+            "pixels": 6538,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пусть меня посмотрели 50, 100 или 500 человек. Такой отклик для меня ц",
+            "font_size": 37,
+            "pixels": 5032,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А если после твоего ролика",
+            "font_size": 52,
+            "pixels": 5266,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А если после твоего ролика",
+            "font_size": 52,
+            "pixels": 2046,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "один человек",
+            "font_size": 52,
+            "pixels": 3992,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "поменяет что-то в своей жизни?",
+            "font_size": 52,
+            "pixels": 7000,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "поменяет что-то в своей жизни?",
+            "font_size": 52,
+            "pixels": 2133,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 895.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Даже ради ста зрителей я могу монтировать весь вечерМне хочется п",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Даже ради ста зрителей я могу монтировать весь вечер",
+            "font_size": 60,
+            "pixels": 8816,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже ради ста зрителей я могу монтировать весь вечер",
+            "font_size": 60,
+            "pixels": 8818,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже ради ста зрителей я могу монтировать весь вечер",
+            "font_size": 60,
+            "pixels": 2187,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется продолжать говорить с этими людьми. Но если каждый ролик о",
+            "font_size": 37,
+            "pixels": 5735,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется продолжать говорить с этими людьми. Но если каждый ролик о",
+            "font_size": 37,
+            "pixels": 6772,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется продолжать говорить с этими людьми. Но если каждый ролик о",
+            "font_size": 37,
+            "pixels": 5686,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Поэтому часть монтажа я отдаю СтудииВыбираю проект и загружаю сня",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Поэтому часть монтажа я отдаю Студии",
+            "font_size": 60,
+            "pixels": 8821,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Поэтому часть монтажа я отдаю Студии",
+            "font_size": 60,
+            "pixels": 5732,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Выбираю проект и",
+            "font_size": 37,
+            "pixels": 2680,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "загружаю снятые клипы",
+            "font_size": 37,
+            "pixels": 3279,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Так я могу продолжать вести блог и не собирать каждую версию руками.",
+            "font_size": 37,
+            "pixels": 669,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Так я могу продолжать вести блог и не собирать каждую версию руками.",
+            "font_size": 37,
+            "pixels": 6931,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Так я могу продолжать вести блог и не собирать каждую версию руками.",
+            "font_size": 37,
+            "pixels": 2304,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Я смотрю версию и оставляю правкуПерехожу к нужному моменту ролик",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я смотрю версию и оставляю правку",
+            "font_size": 60,
+            "pixels": 7298,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я смотрю версию и оставляю правку",
+            "font_size": 60,
+            "pixels": 6453,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Перехожу к нужному моменту ролика и говорю, что поменять. Правку можно",
+            "font_size": 37,
+            "pixels": 6963,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Перехожу к нужному моменту ролика и говорю, что поменять. Правку можно",
+            "font_size": 37,
+            "pixels": 3462,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "наговорить голосом",
+            "font_size": 37,
+            "pixels": 2777,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 37,
+            "pixels": 25,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "В «Готовых» скачиваю чистовикОткрываю карточку ролика. Там лежат ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "В «Готовых» скачиваю чистовик",
+            "font_size": 60,
+            "pixels": 7902,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В «Готовых» скачиваю чистовик",
+            "font_size": 60,
+            "pixels": 4010,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю карточку ролика. Там лежат финальная версия и подпись к публи",
+            "font_size": 37,
+            "pixels": 6997,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю карточку ролика. Там лежат финальная версия и подпись к публи",
+            "font_size": 37,
+            "pixels": 4463,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Если страшно начать, подумай, куда идёшьО чём ты сама хочешь гово",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Если страшно начать, подумай,",
+            "font_size": 60,
+            "pixels": 7720,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если страшно начать, подумай,",
+            "font_size": 60,
+            "pixels": 3478,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "куда идёшь",
+            "font_size": 60,
+            "pixels": 4443,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "О чём ты сама хочешь говорить? С кем хочешь общаться? Я бы начинала с ",
+            "font_size": 37,
+            "pixels": 6051,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "О чём ты сама хочешь говорить? С кем хочешь общаться? Я бы начинала с ",
+            "font_size": 37,
+            "pixels": 5686,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Хочешь свою Студию?Напиши «СТУДИЯ» в директ. Покажу, как перенест",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь свою Студию?",
+            "font_size": 60,
+            "pixels": 8318,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1246,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1634,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как перенести туда часть работы над контентом.",
+            "font_size": 37,
+            "pixels": 2939,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как перенести туда часть работы над контентом.",
+            "font_size": 37,
+            "pixels": 5987,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "revision": "becbaab502762b193face8331368f143fd258830303f60e7a50e123bac102d6d",
+  "revision": "703932cb0856c0649b520b9b5938e439e7135dd320d513f35fc09955b82e72bc",
   "technical": {
     "passed": true,
     "checks": [
@@ -79,21 +79,6 @@
         "detail": "Запрет длинных тире в видимом тексте и подписи"
       },
       {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_0077.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0077.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-../selfies-1118/jpg/IMG_0077.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0077.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_0077.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_0077.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
         "id": "photo-not-rejected-../selfies-1118/jpg/IMG_0078.jpg",
         "ok": true,
         "detail": "../selfies-1118/jpg/IMG_0078.jpg: не отвергнуто пользователем"
@@ -109,124 +94,79 @@
         "detail": "../selfies-1118/jpg/IMG_0078.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9624.jpg",
+        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9619.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9624.jpg: не отвергнуто пользователем"
+        "detail": "../selfies-1118/jpg/IMG_9619.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-../selfies-1118/jpg/IMG_9624.jpg",
+        "id": "photo-source-../selfies-1118/jpg/IMG_9619.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9624.jpg: есть первичный каталог"
+        "detail": "../selfies-1118/jpg/IMG_9619.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_9624.jpg",
+        "id": "photo-visible-../selfies-1118/jpg/IMG_9619.jpg",
         "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9624.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "../selfies-1118/jpg/IMG_9619.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_0014_work1515.jpg",
+        "id": "photo-not-rejected-IMG_2278.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: не отвергнуто пользователем"
+        "detail": "IMG_2278.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0014_work1515.jpg",
+        "id": "photo-source-IMG_2278.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: есть первичный каталог"
+        "detail": "IMG_2278.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0014_work1515.jpg",
+        "id": "photo-visible-IMG_2278.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_2278.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_0064.jpg",
+        "id": "photo-not-rejected-IMG_2416.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: не отвергнуто пользователем"
+        "detail": "IMG_2416.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0064.jpg",
+        "id": "photo-source-IMG_2416.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: есть первичный каталог"
+        "detail": "IMG_2416.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0064.jpg",
+        "id": "photo-visible-IMG_2416.jpg",
         "ok": true,
-        "detail": "IMG_0064.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_2416.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_0651.jpg",
+        "id": "photo-not-rejected-IMG_7942.jpg",
         "ok": true,
-        "detail": "IMG_0651.jpg: не отвергнуто пользователем"
+        "detail": "IMG_7942.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0651.jpg",
+        "id": "photo-source-IMG_7942.jpg",
         "ok": true,
-        "detail": "IMG_0651.jpg: есть первичный каталог"
+        "detail": "IMG_7942.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0651.jpg",
+        "id": "photo-visible-IMG_7942.jpg",
         "ok": true,
-        "detail": "IMG_0651.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_7942.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_3880.jpg",
+        "id": "photo-not-rejected-IMG_8980.jpg",
         "ok": true,
-        "detail": "IMG_3880.jpg: не отвергнуто пользователем"
+        "detail": "IMG_8980.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_3880.jpg",
+        "id": "photo-source-IMG_8980.jpg",
         "ok": true,
-        "detail": "IMG_3880.jpg: есть первичный каталог"
+        "detail": "IMG_8980.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_3880.jpg",
+        "id": "photo-visible-IMG_8980.jpg",
         "ok": true,
-        "detail": "IMG_3880.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_6185.jpg",
-        "ok": true,
-        "detail": "IMG_6185.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_7649.jpg",
-        "ok": true,
-        "detail": "IMG_7649.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "IMG_8980.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "layout-version",
@@ -301,8 +241,9 @@
     ]
   },
   "taste": {
-    "revision": "becbaab502762b193face8331368f143fd258830303f60e7a50e123bac102d6d",
-    "reviewer": "Независимый Критик (Claude Sonnet, не автор), все PNG просмотрены 18.11.2026 по HEARD.md, BRAND.md, BRAND-DASHA.md, RULES.md, caption, structure, review-brief",
+    "reviewer": "Codex, отдельный агент «Проверяющий логику текста»",
+    "revision": "703932cb0856c0649b520b9b5938e439e7135dd320d513f35fc09955b82e72bc",
+    "brief_revision": "788a5f9453cbafd80f9c5682e88d87479b8590017b9e7e758196d1d7d94c7017",
     "viewed_slides": [
       1,
       2,
@@ -317,76 +258,60 @@
       11
     ],
     "sources": [
+      "/tmp/carousel-story.L9KO2i/06/review-brief.json",
+      "/tmp/carousel-story.L9KO2i/06/caption.txt",
+      "/tmp/carousel-story.L9KO2i/06/png",
+      "ев. 19.11 00:44: ev-20261119-004402-7662",
       "knowledge/formats/carousels/HEARD.md",
-      "knowledge/formats/carousels/BRAND.md",
-      "knowledge/formats/carousels/BRAND-DASHA.md",
-      "knowledge/formats/carousels/RULES.md",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/caption.txt",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/structure.json",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/review-brief.json",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/png/01-11.png"
+      "knowledge/formats/carousels/RULES.md"
     ],
     "criteria": {
       "clarity": {
-        "score": 85,
-        "reason": "Мысль ясна: хейтила, боль с монтажом, человек управляет системой, до/после, оффер."
+        "score": 91,
+        "reason": "Узнаваема исходная проблема: ролики выглядят одинаково, а автор хочет сохранять свою манеру. Личный тезис «я всегда хейтила автоматизацию» получает объяснение уже на втором слайде."
       },
       "story": {
-        "score": 82,
-        "reason": "Ход есть, но середина (слайды 3-7) скорее перечень, чем история."
+        "score": 91,
+        "reason": "Шаблонная лента объясняет желание снимать по-своему; трудоёмкость ручного монтажа и поиск замены объясняют, зачем попробовать автоматизацию. Вывод даёт ответ на вопрос об индивидуальности."
       },
       "interest": {
-        "score": 86,
-        "reason": "Слайд 2 с лентой одинаковых карточек и слайд 8 до/после наглядны."
+        "score": 89,
+        "reason": "Сравнение до и после показывает изменившуюся роль автора, а следующий слайд показывает её конкретное действие в интерфейсе."
       },
       "voice": {
-        "score": 80,
-        "reason": "Живо, но «Профессии рано или поздно уйдут» слайд 10 звучит как лозунг."
+        "score": 90,
+        "reason": "Разговорные слова автора сохранены. Переход к инструменту остаётся частью её истории о времени, решениях и собственном стиле."
       },
       "facts": {
-        "score": 70,
-        "reason": "Слайд 7 «Одна ушла в декрет» и слайд 3 «С детства тянуло к уникальному» не найдены ни в её речи, ни в базе событий: выдуманные факты."
+        "score": 91,
+        "reason": "Отдельно показано, какие решения автор принимает, что делает Студия и как автор проверяет изменения. Два настоящих экрана поддерживают её опыт."
       },
       "visual": {
-        "score": 76,
-        "reason": "Слайд 1 с поджатыми губами; слайды 3, 7, 10 те же кадры (машина, пустыня, поле), что в других каруселях; 4 и 8 удачны."
+        "score": 90,
+        "reason": "Средний портрет, лайфстайл-коллажи, ноутбук и реальные экраны чередуются. Текст расположен по-разному, тёмные буквы на светлом поле читаемы."
       },
       "cta": {
-        "score": 85,
-        "reason": "Один призыв СТУДИЯ и пометка про голос."
+        "score": 90,
+        "reason": "Финал связывает оффер с описанным способом работы и даёт одно конкретное действие: написать «СТУДИЯ» в директ."
       }
     },
-    "blockers": [
-      "Слайд 7: «Одна ушла в декрет» нет в источниках (выдуманная биография).",
-      "Слайд 1: «утиные губы» крупным планом (RULES 18.11)."
-    ],
-    "fixes": [
-      "Слайд 7: убрать декрет или подтвердить у неё.",
-      "Слайд 3: убрать «с детства» без источника.",
-      "Слайд 1: другой кадр.",
-      "Слайд 10: смягчить «профессии уйдут»."
-    ],
-    "brief_revision": "a9da1c27f3d6e4024e0945c866e7cb5afe84b44aa462b46df3ef59d2b8241565",
     "feedback": {
-      "blur-under-text": {
+      "logic": {
         "addressed": true,
-        "evidence": "Слайды 1-11: тёмный градиент под текстом, строки читаются."
+        "evidence": "1–4 собирают цепочку от одинаковых роликов до цены времени, 5–7 объясняют решение и роль автора, 8–9 показывают процесс, 10 отвечает на исходный конфликт, 11 даёт CTA."
       },
-      "visualize-own-experience": {
+      "visual": {
         "addressed": true,
-        "evidence": "Слайд 2 баннерная слепота лентой, слайд 4 ноутбук в кафе, слайд 9 коллаж экранов."
+        "evidence": "Портреты, виды среды, коллажи и скриншоты перемежаются; текст на светлом фоне, сверху и снизу. Вся история про автоматизацию монтажа."
       },
-      "before-after": {
+      "proof": {
         "addressed": true,
-        "evidence": "Слайд 8 ДО/ПОСЛЕ, слайд 11 оффер СТУДИЯ."
-      },
-      "no-repeat": {
-        "addressed": true,
-        "evidence": "Структура другая, чем в 03-05, мысль про автоматизацию."
+        "evidence": "На 8 видна карточка готового ролика, на 9 — поле голосовой правки и последовательность проверки следующей версии."
       }
-    }
+    },
+    "blockers": []
   },
-  "taste_score": 80.6,
-  "allowed": false,
-  "verdict": "На доработке"
+  "taste_score": 90.3,
+  "allowed": true,
+  "verdict": "Можно смотреть"
 }

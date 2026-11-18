@@ -1,0 +1,647 @@
+{
+  "revision": "bc02997ec91ee444e59c0400e7f0ae1e08429f2f228996092e47a360eb4494d0",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Дружишь только с парнями?Я так жила и считала себя пацанкой. Зря.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Дружишь только с парнями?",
+            "font_size": 60,
+            "pixels": 6824,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Дружишь только с парнями?",
+            "font_size": 60,
+            "pixels": 3790,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я так жила и считала себя пацанкой. Зря. Расскажу, что поменял",
+            "font_size": 37,
+            "pixels": 5365,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я так жила и считала себя пацанкой. Зря. Расскажу, что поменял",
+            "font_size": 37,
+            "pixels": 3068,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "один разговор",
+            "font_size": 37,
+            "pixels": 2085,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 37,
+            "pixels": 25,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Если рядом почти нет подругС парнями легко, а с девочками как-то ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Если рядом почти нет подруг",
+            "font_size": 60,
+            "pixels": 8161,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если рядом почти нет подруг",
+            "font_size": 60,
+            "pixels": 2556,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С парнями легко, а с девочками как-то не складывается. Знакомо? Я была",
+            "font_size": 37,
+            "pixels": 5343,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С парнями легко, а с девочками как-то не складывается. Знакомо? Я была",
+            "font_size": 37,
+            "pixels": 5398,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Меня тянуло к парнямОни много мне дали в жизни, я их обожаю. С ни",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Меня тянуло к парням",
+            "font_size": 60,
+            "pixels": 8304,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Они много мне дали в жизни, я их обожаю. С ними мне просто казалось пр",
+            "font_size": 37,
+            "pixels": 6650,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Они много мне дали в жизни, я их обожаю. С ними мне просто казалось пр",
+            "font_size": 37,
+            "pixels": 3739,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Но чувствам нужно пониманиеГоворишь о чувствах и правилах, а чело",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Но чувствам нужно понимание",
+            "font_size": 60,
+            "pixels": 7309,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но чувствам нужно понимание",
+            "font_size": 60,
+            "pixels": 4814,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и к",
+            "font_size": 37,
+            "pixels": 6617,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говоришь о чувствах и правилах, а человек сам не знает, чего хочет и к",
+            "font_size": 37,
+            "pixels": 6062,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я думала, девочки это маникюрМне казалось, это маникюрчики и миле",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я думала, девочки это маникюр",
+            "font_size": 60,
+            "pixels": 7730,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я думала, девочки это маникюр",
+            "font_size": 60,
+            "pixels": 3777,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
+            "font_size": 37,
+            "pixels": 6153,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
+            "font_size": 37,
+            "pixels": 5975,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне казалось, это маникюрчики и миленькие штучки. А мне интересны марк",
+            "font_size": 37,
+            "pixels": 1847,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Недавно я поговорила с девчонкойИ поняла: вот это понимание я так",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Недавно я поговорила с девчонкой",
+            "font_size": 60,
+            "pixels": 9071,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Недавно я поговорила с девчонкой",
+            "font_size": 60,
+            "pixels": 4608,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И поняла:",
+            "font_size": 37,
+            "pixels": 1324,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вот это понимание",
+            "font_size": 37,
+            "pixels": 2463,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я так хотела получить от парней.",
+            "font_size": 37,
+            "pixels": 1463,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я так хотела получить от парней.",
+            "font_size": 37,
+            "pixels": 2599,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Оказалось, есть такие жеИх меньше, чем парней, но они есть. Прост",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Оказалось, есть такие же",
+            "font_size": 60,
+            "pixels": 8652,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Их меньше, чем парней, но они есть. Просто не там искала.",
+            "font_size": 37,
+            "pixels": 5980,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Их меньше, чем парней, но они есть. Просто не там искала.",
+            "font_size": 37,
+            "pixels": 1512,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Начни с одного сообщенияНапиши такой девчонке первой. Про то, что",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 764.4375,
+          "right": 491.890625,
+          "bottom": 854.375,
+          "text": "Пример сообщения",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 880.375,
+          "right": 980,
+          "bottom": 1020.25,
+          "text": "Привет! Увидела, что ты тоже снимаешь. Как ты придумываешь идеи д",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Начни с одного сообщения",
+            "font_size": 60,
+            "pixels": 5900,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Начни с одного сообщения",
+            "font_size": 60,
+            "pixels": 4954,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши такой девчонке первой.",
+            "font_size": 37,
+            "pixels": 4531,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, что вам обеим интересно: маркетинг, съёмки, крипта, бокс.",
+            "font_size": 37,
+            "pixels": 1896,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, что вам обеим интересно: маркетинг, съёмки, крипта, бокс.",
+            "font_size": 37,
+            "pixels": 6109,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, что вам обеим интересно: маркетинг, съёмки, крипта, бокс.",
+            "font_size": 37,
+            "pixels": 672,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример сообщения",
+            "font_size": 37,
+            "pixels": 2559,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Привет! Увидела, что ты тоже снимаешь. Как ты придумываешь идеи для ро",
+            "font_size": 37,
+            "pixels": 5521,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Привет! Увидела, что ты тоже снимаешь. Как ты придумываешь идеи для ро",
+            "font_size": 37,
+            "pixels": 4459,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Не бойся, что не подружитесьНе получится с одной, напишешь другой",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Не бойся, что не подружитесь",
+            "font_size": 60,
+            "pixels": 5866,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не бойся, что не подружитесь",
+            "font_size": 60,
+            "pixels": 5104,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не получится с одной, напишешь другой. Мне хватило одного разговора, ч",
+            "font_size": 37,
+            "pixels": 6190,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не получится с одной, напишешь другой. Мне хватило одного разговора, ч",
+            "font_size": 37,
+            "pixels": 5694,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не получится с одной, напишешь другой. Мне хватило одного разговора, ч",
+            "font_size": 37,
+            "pixels": 994,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 474.9375,
+          "text": "Хочешь так же?Напиши мне в директ слово СТУДИЯ, и мы познакомимся",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь так же?",
+            "font_size": 60,
+            "pixels": 5579,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши мне в директ слово",
+            "font_size": 37,
+            "pixels": 3872,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "СТУДИЯ",
+            "font_size": 37,
+            "pixels": 1475,
+            "p10_ratio": 14.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", и мы познакомимся. Давай дружить.",
+            "font_size": 37,
+            "pixels": 700,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", и мы познакомимся. Давай дружить.",
+            "font_size": 37,
+            "pixels": 4534,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 37,
+            "pixels": 5946,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 37,
+            "pixels": 1656,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

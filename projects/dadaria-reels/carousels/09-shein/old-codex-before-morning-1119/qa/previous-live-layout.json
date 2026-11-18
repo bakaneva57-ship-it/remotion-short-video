@@ -1,0 +1,897 @@
+{
+  "revision": "880e81ba2cccc2aabf20d9214f96c9ac77323bccfe88c8328b653055e3899d0d",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 951.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Заказала на Shein, а поддержка только по-вьетнамскиКак я решила э",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Заказала на Shein, а поддержка только по-вьетнамски",
+            "font_size": 60,
+            "pixels": 6286,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Заказала на Shein, а поддержка только по-вьетнамски",
+            "font_size": 60,
+            "pixels": 8279,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Заказала на Shein, а поддержка только по-вьетнамски",
+            "font_size": 60,
+            "pixels": 4751,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как я решила это без единого слова на чужом языке.",
+            "font_size": 37,
+            "pixels": 6134,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как я решила это без единого слова на чужом языке.",
+            "font_size": 37,
+            "pixels": 843,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 955.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Ты живёшь не в своей странеМир вокруг говорит на чужом языке.И в ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Ты живёшь не в своей стране",
+            "font_size": 60,
+            "pixels": 8601,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты живёшь не в своей стране",
+            "font_size": 60,
+            "pixels": 2433,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мир вокруг говорит на чужом языке.",
+            "font_size": 37,
+            "pixels": 5067,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И в какой-то момент тебе надо",
+            "font_size": 37,
+            "pixels": 4144,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "срочно решить что-то.",
+            "font_size": 37,
+            "pixels": 2488,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "срочно решить что-то.",
+            "font_size": 37,
+            "pixels": 296,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 418.703125,
+          "text": "Я во ВьетнамеЗаказ завис. Написать в поддержку надо по-вьетнамски",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я во Вьетнаме",
+            "font_size": 60,
+            "pixels": 5299,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Заказ завис. Написать в поддержку надо по-вьетнамски или по-английски.",
+            "font_size": 37,
+            "pixels": 6051,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Заказ завис. Написать в поддержку надо по-вьетнамски или по-английски.",
+            "font_size": 37,
+            "pixels": 4106,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу разбираться ни в том, ни в другом.",
+            "font_size": 37,
+            "pixels": 5816,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 949.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Google Translate помог процентов на 50Написала кое-как. Ответили.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Google Translate помог процентов на 50",
+            "font_size": 60,
+            "pixels": 8724,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Google Translate помог процентов на 50",
+            "font_size": 60,
+            "pixels": 6103,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Написала кое-как. Ответили.",
+            "font_size": 37,
+            "pixels": 3846,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прочитала и",
+            "font_size": 37,
+            "pixels": 1777,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "не поняла, что делать дальше.",
+            "font_size": 37,
+            "pixels": 3977,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Снова переводить, снова угадывать.",
+            "font_size": 37,
+            "pixels": 4975,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 484.703125,
+          "text": "Не раздражение от заказа, а от языкаМне не нужен урок вьетнамског",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Не раздражение от заказа, а от языка",
+            "font_size": 60,
+            "pixels": 8919,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Не раздражение от заказа, а от языка",
+            "font_size": 60,
+            "pixels": 3646,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не нужен урок вьетнамского. Мне нужно",
+            "font_size": 37,
+            "pixels": 6164,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "просто решить вопрос.",
+            "font_size": 37,
+            "pixels": 3050,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Почему это должно занимать час?",
+            "font_size": 37,
+            "pixels": 4576,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 955.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Уже третье письмо, а ответ снова непонятныйЧас на то, что должно ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Уже третье письмо, а ответ снова непонятный",
+            "font_size": 60,
+            "pixels": 7304,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Уже третье письмо, а ответ снова непонятный",
+            "font_size": 60,
+            "pixels": 10018,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Час на то, что должно решаться за пять минут.",
+            "font_size": 37,
+            "pixels": 5861,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И всё равно не уверена: они поняли меня правильно?",
+            "font_size": 37,
+            "pixels": 5549,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И всё равно не уверена: они поняли меня правильно?",
+            "font_size": 37,
+            "pixels": 1711,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Мысль пришлаОбъяснить по-русски. Дать скрин. Пусть сам разбираетс",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 708.765625,
+          "right": 956,
+          "bottom": 953.703125,
+          "text": "А что, если отдать это Клоду?",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мысль пришла",
+            "font_size": 60,
+            "pixels": 5592,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Объяснить по-русски. Дать скрин. Пусть сам разбирается.",
+            "font_size": 37,
+            "pixels": 5932,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Объяснить по-русски. Дать скрин. Пусть сам разбирается.",
+            "font_size": 37,
+            "pixels": 1895,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А что, если",
+            "font_size": 52,
+            "pixels": 2578,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "отдать это Клоду?",
+            "font_size": 52,
+            "pixels": 2753,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "отдать это Клоду?",
+            "font_size": 52,
+            "pixels": 1648,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "Скинула скрин и написала суть по-русскиПять шагов. Ни слова по-вь",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 546,
+          "right": 956,
+          "bottom": 1126.21875,
+          "text": "1. Скинула скрин заказа.2. Написала проблему по-русски.3. Claude ",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Скинула скрин и написала суть по-русски",
+            "font_size": 60,
+            "pixels": 9528,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Скинула скрин и написала суть по-русски",
+            "font_size": 60,
+            "pixels": 5086,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пять шагов. Ни слова по-вьетнамски.",
+            "font_size": 37,
+            "pixels": 4895,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1. Скинула скрин заказа.",
+            "font_size": 52,
+            "pixels": 5824,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2. Написала проблему по-русски.",
+            "font_size": 52,
+            "pixels": 6554,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2. Написала проблему по-русски.",
+            "font_size": 52,
+            "pixels": 1889,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3. Claude написал письмо для поддержки.",
+            "font_size": 52,
+            "pixels": 6653,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3. Claude написал письмо для поддержки.",
+            "font_size": 52,
+            "pixels": 4446,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4. Я скопировала и отправила.",
+            "font_size": 52,
+            "pixels": 4886,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4. Я скопировала и отправила.",
+            "font_size": 52,
+            "pixels": 3103,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5. Он пересказал мне ответ.",
+            "font_size": 52,
+            "pixels": 5165,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5. Он пересказал мне ответ.",
+            "font_size": 52,
+            "pixels": 1668,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1021.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Вопрос закрытПереводчик не открывала ни разу.Просто объяснила по-",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вопрос закрыт",
+            "font_size": 60,
+            "pixels": 5495,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Переводчик не открывала ни разу.",
+            "font_size": 37,
+            "pixels": 4869,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто объяснила по-русски, он написал всё остальное.",
+            "font_size": 37,
+            "pixels": 5993,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто объяснила по-русски, он написал всё остальное.",
+            "font_size": 37,
+            "pixels": 1402,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 244,
+          "text": "Как применить тебе",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 420.421875,
+          "right": 956,
+          "bottom": 1129.578125,
+          "text": "Любой чат поддержки, аренда, документы.Claude напишет вместо тебя",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как применить тебе",
+            "font_size": 60,
+            "pixels": 7529,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Любой чат поддержки, аренда, документы.",
+            "font_size": 52,
+            "pixels": 6355,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Любой чат поддержки, аренда, документы.",
+            "font_size": 52,
+            "pixels": 5281,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude напишет вместо тебя.",
+            "font_size": 52,
+            "pixels": 6696,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude напишет вместо тебя.",
+            "font_size": 52,
+            "pixels": 1336,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты объясняешь по-русски.",
+            "font_size": 52,
+            "pixels": 5525,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты объясняешь по-русски.",
+            "font_size": 52,
+            "pixels": 1889,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он формулирует на нужном языке:",
+            "font_size": 52,
+            "pixels": 5222,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он формулирует на нужном языке:",
+            "font_size": 52,
+            "pixels": 4258,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вьетнамском, английском, тайском.",
+            "font_size": 52,
+            "pixels": 3937,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вьетнамском, английском, тайском.",
+            "font_size": 52,
+            "pixels": 6073,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1011.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Он не говорит за тебя в реальном времениЭто не автомат. Ты решаеш",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Он не говорит за тебя в реальном времени",
+            "font_size": 60,
+            "pixels": 8358,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он не говорит за тебя в реальном времени",
+            "font_size": 60,
+            "pixels": 7209,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это не автомат. Ты решаешь, что отправить.",
+            "font_size": 37,
+            "pixels": 5691,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но",
+            "font_size": 37,
+            "pixels": 423,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "готовить слова",
+            "font_size": 37,
+            "pixels": 1965,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "теперь за это отвечает он.",
+            "font_size": 37,
+            "pixels": 3209,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 12,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 484.703125,
+          "text": "Хочешь научить своего Клода делать то же?Пиши «СТУДИЯ» в директ.Э",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь научить своего Клода делать то же?",
+            "font_size": 60,
+            "pixels": 8871,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь научить своего Клода делать то же?",
+            "font_size": 60,
+            "pixels": 6775,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пиши",
+            "font_size": 37,
+            "pixels": 902,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1604,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ.",
+            "font_size": 37,
+            "pixels": 1267,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель наговорила голосом. Руками не трогала.",
+            "font_size": 37,
+            "pixels": 6180,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель наговорила голосом. Руками не трогала.",
+            "font_size": 37,
+            "pixels": 1120,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

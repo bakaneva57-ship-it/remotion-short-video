@@ -1,0 +1,411 @@
+{
+  "revision": "f26e57f39fea19507f9029b10d65641040e3467de9dd0e27589a29e6923753ab",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1073.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "100 тысяч на фигуру или 3 тысячи на тебя?Какую аудиторию ты бы вы",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "100 тысяч на фигуру или",
+            "font_size": 60,
+            "pixels": 8521,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 тысячи на тебя?",
+            "font_size": 60,
+            "pixels": 278,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 тысячи на тебя?",
+            "font_size": 60,
+            "pixels": 5946,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какую аудиторию ты бы выбрала?",
+            "font_size": 37,
+            "pixels": 4879,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 418.703125,
+          "text": "Все гонятся за цифройПросмотры, подписчики, охваты. Кажется, чем ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Все гонятся за цифрой",
+            "font_size": 60,
+            "pixels": 8442,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просмотры, подписчики, охваты. Кажется, чем больше, тем лучше.",
+            "font_size": 37,
+            "pixels": 6329,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просмотры, подписчики, охваты. Кажется, чем больше, тем лучше.",
+            "font_size": 37,
+            "pixels": 2500,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но важно:",
+            "font_size": 37,
+            "pixels": 1395,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "кто именно за этой цифрой?",
+            "font_size": 37,
+            "pixels": 3874,
+            "p10_ratio": 11.7,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "100к на фигуру, и они молчатПодписались ради тела, а ты говоришь ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "100к на фигуру, и они молчат",
+            "font_size": 60,
+            "pixels": 7369,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100к на фигуру, и они молчат",
+            "font_size": 60,
+            "pixels": 2729,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Подписались ради тела, а ты говоришь про бизнес. В нужный момент не ку",
+            "font_size": 37,
+            "pixels": 5801,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Подписались ради тела, а ты говоришь про бизнес. В нужный момент не ку",
+            "font_size": 37,
+            "pixels": 6450,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Подписались ради тела, а ты говоришь про бизнес. В нужный момент не ку",
+            "font_size": 37,
+            "pixels": 1252,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Цифра висит, а движения нетТы считаешь себя крутым. Но если не вы",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 706.46875,
+          "right": 634.953125,
+          "bottom": 796.40625,
+          "text": "Вопросы для самопроверки",
+          "class": "bubble"
+        },
+        {
+          "x": 144.203125,
+          "y": 822.40625,
+          "right": 980,
+          "bottom": 912.34375,
+          "text": "На какую тему люди отвечают тебе в директ?",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 938.34375,
+          "right": 980,
+          "bottom": 1078.21875,
+          "text": "На какие посты они реагируют, когда ты говоришь о работе?",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Цифра висит, а движения нет",
+            "font_size": 60,
+            "pixels": 9819,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Цифра висит, а движения нет",
+            "font_size": 60,
+            "pixels": 1332,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты считаешь себя крутым. Но если не выходишь к людям и не общаешься, э",
+            "font_size": 37,
+            "pixels": 6572,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты считаешь себя крутым. Но если не выходишь к людям и не общаешься, э",
+            "font_size": 37,
+            "pixels": 6549,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты считаешь себя крутым. Но если не выходишь к людям и не общаешься, э",
+            "font_size": 37,
+            "pixels": 1253,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вопросы для самопроверки",
+            "font_size": 37,
+            "pixels": 3610,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На какую тему люди отвечают тебе в директ?",
+            "font_size": 37,
+            "pixels": 5345,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На какие посты они реагируют, когда ты говоришь о работе?",
+            "font_size": 37,
+            "pixels": 4686,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На какие посты они реагируют, когда ты говоришь о работе?",
+            "font_size": 37,
+            "pixels": 2483,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 474.9375,
+          "text": "Маленькая аудиторияЛюди, которые тебя знают и доверяют, это ресур",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Маленькая аудитория",
+            "font_size": 60,
+            "pixels": 8290,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Люди, которые тебя знают и доверяют",
+            "font_size": 37,
+            "pixels": 5236,
+            "p10_ratio": 11.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", это ресурс.",
+            "font_size": 37,
+            "pixels": 437,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", это ресурс.",
+            "font_size": 37,
+            "pixels": 1012,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С ними можно запустить продукт и получить отклик.",
+            "font_size": 37,
+            "pixels": 5868,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С ними можно запустить продукт и получить отклик.",
+            "font_size": 37,
+            "pixels": 972,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "А ты ради кого ведёшь блог?Напиши в комментариях.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А ты ради кого ведёшь блог?",
+            "font_size": 60,
+            "pixels": 8269,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А ты ради кого ведёшь блог?",
+            "font_size": 60,
+            "pixels": 1859,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши в комментариях.",
+            "font_size": 37,
+            "pixels": 3584,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

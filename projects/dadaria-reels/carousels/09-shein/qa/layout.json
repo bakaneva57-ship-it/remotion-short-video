@@ -1,0 +1,841 @@
+{
+  "revision": "2363781698504c87a6bc1ea39551e5dee7f34cd4a82be438542848fd1022fc2e",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "У меня проблема с Shein. В чат пошёл ClaudeА я осталась ждать, по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня проблема с",
+            "font_size": 60,
+            "pixels": 6527,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Shein",
+            "font_size": 60,
+            "pixels": 2192,
+            "p10_ratio": 7.12,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". В чат пошёл Claude",
+            "font_size": 60,
+            "pixels": 530,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". В чат пошёл Claude",
+            "font_size": 60,
+            "pixels": 6402,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А я осталась ждать, пока он расскажет мне по-русски, что там произошло",
+            "font_size": 37,
+            "pixels": 5907,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А я осталась ждать, пока он расскажет мне по-русски, что там произошло",
+            "font_size": 37,
+            "pixels": 3589,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Живу во Вьетнаме, и тут надо писать в поддержкуЯ не хочу разбират",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Живу во Вьетнаме, и тут надо писать в поддержку",
+            "font_size": 60,
+            "pixels": 8545,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Живу во Вьетнаме, и тут надо писать в поддержку",
+            "font_size": 60,
+            "pixels": 9419,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу разбираться ни во вьетнамском, ни в английском просто ради о",
+            "font_size": 37,
+            "pixels": 6217,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу разбираться ни во вьетнамском, ни в английском просто ради о",
+            "font_size": 37,
+            "pixels": 5640,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я уже представляла этот чатМне надо объяснить, что случилось с за",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я уже представляла этот чат",
+            "font_size": 60,
+            "pixels": 8603,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я уже представляла этот чат",
+            "font_size": 60,
+            "pixels": 1206,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне надо объяснить, что случилось с заказом. А дальше кто-то отвечает,",
+            "font_size": 37,
+            "pixels": 6341,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне надо объяснить, что случилось с заказом. А дальше кто-то отвечает,",
+            "font_size": 37,
+            "pixels": 6077,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне надо объяснить, что случилось с заказом. А дальше кто-то отвечает,",
+            "font_size": 37,
+            "pixels": 4212,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Мне хотелось сказать всё своими словамиВот как я бы рассказала по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне хотелось сказать всё своими словами",
+            "font_size": 60,
+            "pixels": 8905,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хотелось сказать всё своими словами",
+            "font_size": 60,
+            "pixels": 6642,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот как я бы рассказала подруге: что случилось и чего я вообще хочу от",
+            "font_size": 37,
+            "pixels": 6510,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот как я бы рассказала подруге: что случилось и чего я вообще хочу от",
+            "font_size": 37,
+            "pixels": 6140,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот как я бы рассказала подруге: что случилось и чего я вообще хочу от",
+            "font_size": 37,
+            "pixels": 4999,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я бы застряла уже на ответеДопустим, первое сообщение я переведу.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я бы застряла уже на ответе",
+            "font_size": 60,
+            "pixels": 7038,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы застряла уже на ответе",
+            "font_size": 60,
+            "pixels": 2641,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Допустим, первое сообщение я переведу. Если они спросят что-то ещё, мн",
+            "font_size": 37,
+            "pixels": 7193,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Допустим, первое сообщение я переведу. Если они спросят что-то ещё, мн",
+            "font_size": 37,
+            "pixels": 6578,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Допустим, первое сообщение я переведу. Если они спросят что-то ещё, мн",
+            "font_size": 37,
+            "pixels": 2160,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 905.0625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Мне бы просто понять, что дальшеЯ поймала себя на том, что хочу с",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне бы просто понять, что дальше",
+            "font_size": 60,
+            "pixels": 8530,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне бы просто понять, что дальше",
+            "font_size": 60,
+            "pixels": 4265,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поймала себя на том, что хочу сначала узнать, что можно сделать с за",
+            "font_size": 37,
+            "pixels": 6146,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поймала себя на том, что хочу сначала узнать, что можно сделать с за",
+            "font_size": 37,
+            "pixels": 5776,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поймала себя на том, что хочу сначала узнать, что можно сделать с за",
+            "font_size": 37,
+            "pixels": 5560,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поймала себя на том, что хочу сначала узнать, что можно сделать с за",
+            "font_size": 37,
+            "pixels": 1612,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Тут я и попробовала Claude в ChromeЯ объяснила ему по-русски, как",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 709.53125,
+          "right": 956,
+          "bottom": 1018.9375,
+          "text": "Я рассказываю, что случилось. Claude идёт в чат.",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Тут я и попробовала",
+            "font_size": 60,
+            "pixels": 7411,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude в Chrome",
+            "font_size": 60,
+            "pixels": 5927,
+            "p10_ratio": 7.12,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я объяснила ему по-русски, какая у меня проблема с Shein.",
+            "font_size": 37,
+            "pixels": 7100,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я объяснила ему по-русски, какая у меня проблема с Shein.",
+            "font_size": 37,
+            "pixels": 979,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я рассказываю, что случилось.",
+            "font_size": 52,
+            "pixels": 5146,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я рассказываю, что случилось.",
+            "font_size": 52,
+            "pixels": 2814,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude идёт в чат.",
+            "font_size": 52,
+            "pixels": 3563,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude идёт в чат.",
+            "font_size": 52,
+            "pixels": 897,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1027.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Он сам общается за меняClaude заходит в поддержку через браузер. ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Он сам общается за меня",
+            "font_size": 60,
+            "pixels": 9186,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude заходит в поддержку через браузер. Дальше он ведёт разговор, а ",
+            "font_size": 37,
+            "pixels": 6224,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude заходит в поддержку через браузер. Дальше он ведёт разговор, а ",
+            "font_size": 37,
+            "pixels": 6273,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude заходит в поддержку через браузер. Дальше он ведёт разговор, а ",
+            "font_size": 37,
+            "pixels": 3584,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 544.703125,
+          "text": "Потом Claude рассказывает мне новостиЧто ответила поддержка и пон",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Потом Claude рассказывает мне новости",
+            "font_size": 60,
+            "pixels": 5039,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом Claude рассказывает мне новости",
+            "font_size": 60,
+            "pixels": 6549,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом Claude рассказывает мне новости",
+            "font_size": 60,
+            "pixels": 3490,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что ответила поддержка и понятно ли уже, что делать дальше. Вот это мн",
+            "font_size": 37,
+            "pixels": 6119,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что ответила поддержка и понятно ли уже, что делать дальше. Вот это мн",
+            "font_size": 37,
+            "pixels": 5714,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что ответила поддержка и понятно ли уже, что делать дальше. Вот это мн",
+            "font_size": 37,
+            "pixels": 1948,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Я бы начала с одного чатаСначала объясни, чего ты хочешь добиться",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 606.359375,
+          "right": 956,
+          "bottom": 1122.109375,
+          "text": "Пример запроса«Вот что у меня случилось. Зайди в чат поддержки, о",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я бы начала с одного чата",
+            "font_size": 60,
+            "pixels": 7496,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы начала с одного чата",
+            "font_size": 60,
+            "pixels": 1575,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала объясни, чего ты хочешь добиться. Тогда Claude будет знать, ка",
+            "font_size": 37,
+            "pixels": 6519,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала объясни, чего ты хочешь добиться. Тогда Claude будет знать, ка",
+            "font_size": 37,
+            "pixels": 5466,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример запроса",
+            "font_size": 52,
+            "pixels": 4406,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 3908,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 5767,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 6123,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 6089,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 6160,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и р",
+            "font_size": 52,
+            "pixels": 2354,
+            "p10_ratio": 10.55,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Если нужно решить что-то за меняЯ бы попросила Клода сначала пере",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Если нужно решить что-то за меня",
+            "font_size": 60,
+            "pixels": 8912,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если нужно решить что-то за меня",
+            "font_size": 60,
+            "pixels": 3689,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы попросила Клода сначала пересказать варианты. Например, если подд",
+            "font_size": 37,
+            "pixels": 5988,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы попросила Клода сначала пересказать варианты. Например, если подд",
+            "font_size": 37,
+            "pixels": 7148,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы попросила Клода сначала пересказать варианты. Например, если подд",
+            "font_size": 37,
+            "pixels": 5985,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 12,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Хочешь посмотреть, как я работаю с Claude?Напиши «СТУДИЯ» в дирек",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь посмотреть, как я работаю с Claude?",
+            "font_size": 60,
+            "pixels": 9002,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь посмотреть, как я работаю с Claude?",
+            "font_size": 60,
+            "pixels": 6767,
+            "p10_ratio": 14.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1246,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1634,
+            "p10_ratio": 7.12,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Эту историю я наговорила голосом.",
+            "font_size": 37,
+            "pixels": 3256,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Эту историю я наговорила голосом.",
+            "font_size": 37,
+            "pixels": 2853,
+            "p10_ratio": 14.58,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "revision": "b3eb718234f5f141cad4546fa8ee3b85c41f202ab4b6d655e4715e3427835fe6",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Что мне дадут 100 000 подписчиков?Я тоже гналась за цифрой. Потом",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что мне дадут",
+            "font_size": 60,
+            "pixels": 4929,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000 подписчиков",
+            "font_size": 60,
+            "pixels": 2391,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000 подписчиков",
+            "font_size": 60,
+            "pixels": 5782,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 160,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я тоже гналась за цифрой. Потом задумалась, кто за ней стоит.",
+            "font_size": 37,
+            "pixels": 6852,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я тоже гналась за цифрой. Потом задумалась, кто за ней стоит.",
+            "font_size": 37,
+            "pixels": 1593,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 905.0625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "У моей знакомой было 100 000 подписчиковОна рассказывала, что люд",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У моей знакомой было",
+            "font_size": 60,
+            "pixels": 8597,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000 подписчиков",
+            "font_size": 60,
+            "pixels": 8195,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она рассказывала, что люди подписывались на сексуализированные фото. К",
+            "font_size": 37,
+            "pixels": 6476,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она рассказывала, что люди подписывались на сексуализированные фото. К",
+            "font_size": 37,
+            "pixels": 5263,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она рассказывала, что люди подписывались на сексуализированные фото. К",
+            "font_size": 37,
+            "pixels": 6564,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она рассказывала, что люди подписывались на сексуализированные фото. К",
+            "font_size": 37,
+            "pixels": 2426,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я тоже гналась за количествомУ моего аккаунта был охват 5 млн за ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я тоже гналась за количеством",
+            "font_size": 60,
+            "pixels": 5963,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я тоже гналась за количеством",
+            "font_size": 60,
+            "pixels": 5270,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У моего аккаунта был охват",
+            "font_size": 37,
+            "pixels": 3649,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 млн за месяц",
+            "font_size": 37,
+            "pixels": 2053,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Я смотрела на эту цифру, а близкого общения с людьми от этого больше",
+            "font_size": 37,
+            "pixels": 301,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Я смотрела на эту цифру, а близкого общения с людьми от этого больше",
+            "font_size": 37,
+            "pixels": 6221,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Я смотрела на эту цифру, а близкого общения с людьми от этого больше",
+            "font_size": 37,
+            "pixels": 5277,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "А теперь представь 3 000 подписчиковИ среди них есть несколько че",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А теперь представь",
+            "font_size": 60,
+            "pixels": 6815,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 000 подписчиков",
+            "font_size": 60,
+            "pixels": 1557,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 000 подписчиков",
+            "font_size": 60,
+            "pixels": 5782,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И среди них есть несколько человек, с кем тебе хочется говорить. Они о",
+            "font_size": 37,
+            "pixels": 6251,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И среди них есть несколько человек, с кем тебе хочется говорить. Они о",
+            "font_size": 37,
+            "pixels": 6768,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И среди них есть несколько человек, с кем тебе хочется говорить. Они о",
+            "font_size": 37,
+            "pixels": 6280,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "А если это поможет одному человеку?Мне хочется, чтобы кто-то посл",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А если это поможет",
+            "font_size": 60,
+            "pixels": 7123,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "одному человеку",
+            "font_size": 60,
+            "pixels": 6599,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 160,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется, чтобы кто-то после моего поста решился попробовать то, чт",
+            "font_size": 37,
+            "pixels": 5652,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется, чтобы кто-то после моего поста решился попробовать то, чт",
+            "font_size": 37,
+            "pixels": 6561,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хочется, чтобы кто-то после моего поста решился попробовать то, чт",
+            "font_size": 37,
+            "pixels": 6395,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Чтобы этот разговор продолжалсяЕсли я весь вечер собираю один рол",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы этот разговор продолжался",
+            "font_size": 60,
+            "pixels": 7495,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы этот разговор продолжался",
+            "font_size": 60,
+            "pixels": 5188,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если я весь вечер собираю один ролик, завтра я уже вряд ли сяду делать",
+            "font_size": 37,
+            "pixels": 6591,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если я весь вечер собираю один ролик, завтра я уже вряд ли сяду делать",
+            "font_size": 37,
+            "pixels": 6548,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если я весь вечер собираю один ролик, завтра я уже вряд ли сяду делать",
+            "font_size": 37,
+            "pixels": 4780,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Ролик начинается со снятых клиповЗагружаю клипы и смотрю, что соб",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Ролик начинается со снятых клипов",
+            "font_size": 60,
+            "pixels": 7897,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ролик начинается со снятых клипов",
+            "font_size": 60,
+            "pixels": 5967,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Загружаю клипы и смотрю, что собралось. Могу оставить себе силы на сле",
+            "font_size": 37,
+            "pixels": 6413,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Загружаю клипы и смотрю, что собралось. Могу оставить себе силы на сле",
+            "font_size": 37,
+            "pixels": 6449,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Загружаю клипы и смотрю, что собралось. Могу оставить себе силы на сле",
+            "font_size": 37,
+            "pixels": 3106,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Правку к ролику я наговариваюОткрываю нужный момент и говорю, что",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Правку к ролику я наговариваю",
+            "font_size": 60,
+            "pixels": 6333,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Правку к ролику я наговариваю",
+            "font_size": 60,
+            "pixels": 5348,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю нужный момент и говорю, что поменять. Потом пересматриваю вер",
+            "font_size": 37,
+            "pixels": 6854,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю нужный момент и говорю, что поменять. Потом пересматриваю вер",
+            "font_size": 37,
+            "pixels": 4387,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "С каруселью я начинаю с мыслиНаговариваю, что хочу рассказать. По",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С каруселью я начинаю с мысли",
+            "font_size": 60,
+            "pixels": 8844,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С каруселью я начинаю с мысли",
+            "font_size": 60,
+            "pixels": 2604,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Наговариваю, что хочу рассказать. Потом в Студии листаю слайды и остав",
+            "font_size": 37,
+            "pixels": 6904,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Наговариваю, что хочу рассказать. Потом в Студии листаю слайды и остав",
+            "font_size": 37,
+            "pixels": 6734,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Наговариваю, что хочу рассказать. Потом в Студии листаю слайды и остав",
+            "font_size": 37,
+            "pixels": 1781,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Когда всё сошлось, забираю файлыУ ролика это чистовик и подпись. ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Когда всё сошлось, забираю файлы",
+            "font_size": 60,
+            "pixels": 6963,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда всё сошлось, забираю файлы",
+            "font_size": 60,
+            "pixels": 5859,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У ролика это чистовик и подпись. У карусели можно скачать все слайды и",
+            "font_size": 37,
+            "pixels": 5959,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У ролика это чистовик и подпись. У карусели можно скачать все слайды и",
+            "font_size": 37,
+            "pixels": 5733,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У ролика это чистовик и подпись. У карусели можно скачать все слайды и",
+            "font_size": 37,
+            "pixels": 4170,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Хочешь посмотреть, как я это собрала?Напиши «СТУДИЯ» в директ. По",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 735.296875,
+          "right": 956,
+          "bottom": 993.171875,
+          "text": "С кем я хочу разговаривать после того, как нажму «опубликовать»?",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь посмотреть, как я это собрала?",
+            "font_size": 60,
+            "pixels": 9014,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь посмотреть, как я это собрала?",
+            "font_size": 60,
+            "pixels": 4814,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1246,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1634,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как у меня устроена работа и с роликами, и с карусел",
+            "font_size": 37,
+            "pixels": 3840,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как у меня устроена работа и с роликами, и с карусел",
+            "font_size": 37,
+            "pixels": 6424,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем я хочу разговаривать после того, как нажму «опубликовать»?",
+            "font_size": 52,
+            "pixels": 3105,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем я хочу разговаривать после того, как нажму «опубликовать»?",
+            "font_size": 52,
+            "pixels": 7035,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем я хочу разговаривать после того, как нажму «опубликовать»?",
+            "font_size": 52,
+            "pixels": 2885,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем я хочу разговаривать после того, как нажму «опубликовать»?",
+            "font_size": 52,
+            "pixels": 4288,
+            "p10_ratio": 10.76,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
