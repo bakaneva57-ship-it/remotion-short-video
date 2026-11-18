@@ -383,3 +383,8 @@ autopilot.for_you брал любой video.version_rendered. Исправлен
 
 ## 2026-11-19 — база «Фото»: как найти её лицо и забрать оригинал
 Симптом: «портреты закончились». Причины: пул собирали вручную; в Photos.sqlite персоны безымянные, оригиналы не лежат в `originals/` (оптимизация iCloud, папка пуста). Обход: её = персона с максимумом ZFACECOUNT (ZPERSON Z_PK 28579); лица в `ZDETECTEDFACE` (ZPERSONFORFACE, ZSIZE, ZPOSEYAW, ZBLURSCORE, ZISLEFT/RIGHTEYECLOSED), оценки в `ZASSET.ZOVERALLAESTHETICSCORE/ZCURATIONSCORE`; просмотр — миниатюры `resources/derivatives/<1-й символ UUID>/<UUID>_1_105_c.jpeg` (768 px); оригинал — `osascript` export `media item id "UUID/L0/001"` with using originals (~1 с/кадр). После sips HEIC→jpg остаётся EXIF-поворот: запекать PIL exif_transpose, иначе w/h расходятся. Среди её «портретов» есть AI-картинки и интим: смотреть глазами до отбора.
+
+## Пауза вылезает после резки пауз (18.11, Spoteeq)
+- Симптом: вырезал все паузы из voice_gaps, а Проверяющий находит новую (0,44 с) в другом месте.
+- Причина: порог тишины считается от громкости всего файла; после резки он сдвигается, и стык соседних кусков становится паузой.
+- Обход: резать по кругу — замерить → вырезать → замерить снова, пока пауз 0 (build_v1.py рекламы Spoteeq).
