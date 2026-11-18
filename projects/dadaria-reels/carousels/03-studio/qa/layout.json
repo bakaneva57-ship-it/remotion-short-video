@@ -1,24 +1,16 @@
 {
-  "revision": "b26fa4b9491e9651743a783fb68bab83400d7abf9e67f3b1c5e6882d0140c510",
+  "revision": "45ecce00d9924dd06ba7e142fe379c8abf182a5a4914f6d9a469049a7857ffa7",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 64,
-          "y": 830,
+          "y": 170,
           "right": 1016,
-          "bottom": 1079.390625,
-          "text": "Я устала страдатьот человеческойбезответственности.",
-          "class": "card03 title03 rose03"
-        },
-        {
-          "x": 64,
-          "y": 1110,
-          "right": 1016,
-          "bottom": 1272.9375,
-          "text": "Расскажу, как часть команды мне заменил Claude.",
-          "class": "card03 "
+          "bottom": 535.171875,
+          "text": "Я устала страдать от человеческой безответственностиРасскажу, как",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -28,42 +20,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Я устала страдать",
-            "font_size": 58,
-            "pixels": 5062,
-            "p10_ratio": 12.99,
+            "text": "Я устала страдать от человеческой безответственности",
+            "font_size": 64,
+            "pixels": 9075,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "от человеческой",
-            "font_size": 58,
-            "pixels": 3820,
-            "p10_ratio": 12.99,
+            "text": "Я устала страдать от человеческой безответственности",
+            "font_size": 64,
+            "pixels": 6730,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "безответственности.",
-            "font_size": 58,
-            "pixels": 5501,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Расскажу, как часть команды мне заменил Claude.",
-            "font_size": 41,
-            "pixels": 4921,
-            "p10_ratio": 15.25,
+            "text": "Я устала страдать от человеческой безответственности",
+            "font_size": 64,
+            "pixels": 9628,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Расскажу, как часть команды мне заменил Claude.",
-            "font_size": 41,
-            "pixels": 932,
-            "p10_ratio": 15.25,
+            "font_size": 40,
+            "pixels": 7901,
+            "p10_ratio": 19.54,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Расскажу, как часть команды мне заменил Claude.",
+            "font_size": 40,
+            "pixels": 1474,
+            "p10_ratio": 19.64,
             "bad_fraction": 0,
             "passed": true
           }
@@ -75,19 +67,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "У меня был свой интенсив",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 780,
-          "right": 1016,
-          "bottom": 1042.75,
-          "text": "Бизнес приносил 300–400 тысяч.В первый месяц пришло 80 человек,од",
-          "class": "card03 "
+          "bottom": 528.78125,
+          "text": "Ты тоже делегируешь, а всё равно тянешь сама?Договорились, оплати",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -97,42 +81,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "У меня был свой интенсив",
-            "font_size": 63,
-            "pixels": 7068,
-            "p10_ratio": 15.25,
+            "text": "Ты тоже делегируешь, а всё равно тянешь сама?",
+            "font_size": 64,
+            "pixels": 12416,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Бизнес приносил 300–400 тысяч.",
-            "font_size": 40,
-            "pixels": 3794,
-            "p10_ratio": 15.25,
+            "text": "Ты тоже делегируешь, а всё равно тянешь сама?",
+            "font_size": 64,
+            "pixels": 9564,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В первый месяц пришло 80 человек,",
+            "text": "Договорились, оплатили, а потом срыв сроков и тишина. Приходится самой",
             "font_size": 40,
-            "pixels": 4251,
-            "p10_ratio": 15.25,
+            "pixels": 7125,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "одна я не справлялась с заявками",
+            "text": "Договорились, оплатили, а потом срыв сроков и тишина. Приходится самой",
             "font_size": 40,
-            "pixels": 3787,
-            "p10_ratio": 15.25,
+            "pixels": 6851,
+            "p10_ratio": 19.66,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "и попросила друга помочь с операционкой.",
+            "text": "Договорились, оплатили, а потом срыв сроков и тишина. Приходится самой",
             "font_size": 40,
-            "pixels": 4784,
-            "p10_ratio": 15.25,
+            "pixels": 3286,
+            "p10_ratio": 19.39,
             "bad_fraction": 0,
             "passed": true
           }
@@ -144,19 +128,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "А потом всё посыпалось",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 340,
-          "right": 1016,
-          "bottom": 756.3125,
-          "text": "Первые пару месяцев было хорошо.Потом оказалось, что мы не готовы",
-          "class": "card03 rose03"
+          "bottom": 528.390625,
+          "text": "У меня был свой интенсивБизнес приносил 300–400 тысяч.В первый ме",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -166,58 +142,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "А потом всё посыпалось",
-            "font_size": 63,
-            "pixels": 6490,
-            "p10_ratio": 15.25,
+            "text": "У меня был свой интенсив",
+            "font_size": 64,
+            "pixels": 12157,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Первые пару месяцев было хорошо.",
+            "text": "Бизнес приносил 300–400 тысяч.",
             "font_size": 40,
-            "pixels": 4158,
-            "p10_ratio": 12.99,
+            "pixels": 6246,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Потом оказалось, что мы не готовы к масштабированию: система не выдерж",
+            "text": "В первый месяц пришло 80 человек. Одна я не справлялась с заявками и п",
             "font_size": 40,
-            "pixels": 3773,
-            "p10_ratio": 12.99,
+            "pixels": 8848,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Потом оказалось, что мы не готовы к масштабированию: система не выдерж",
+            "text": "В первый месяц пришло 80 человек. Одна я не справлялась с заявками и п",
             "font_size": 40,
-            "pixels": 5089,
-            "p10_ratio": 12.99,
+            "pixels": 8211,
+            "p10_ratio": 19.57,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Клиенты писали с проблемами.",
+            "text": "В первый месяц пришло 80 человек. Одна я не справлялась с заявками и п",
             "font_size": 40,
-            "pixels": 3603,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Партнёр пропадал, а потом кинул меня на деньги.",
-            "font_size": 40,
-            "pixels": 4682,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Партнёр пропадал, а потом кинул меня на деньги.",
-            "font_size": 40,
-            "pixels": 853,
-            "p10_ratio": 12.99,
+            "pixels": 4496,
+            "p10_ratio": 19.18,
             "bad_fraction": 0,
             "passed": true
           }
@@ -229,19 +189,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "И снова искать человека?",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 855,
-          "right": 1016,
-          "bottom": 1235.5,
-          "text": "Всё лето я грустила.Играла в плойку, восстанавливаласьс ребятами.",
-          "class": "card03 "
+          "bottom": 592.390625,
+          "text": "А потом всё посыпалосьПервые пару месяцев было хорошо. Потом оказ",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -251,50 +203,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И снова искать человека?",
-            "font_size": 63,
-            "pixels": 7112,
-            "p10_ratio": 15.25,
+            "text": "А потом всё посыпалось",
+            "font_size": 64,
+            "pixels": 10865,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Всё лето я грустила.",
-            "font_size": 42,
-            "pixels": 2358,
-            "p10_ratio": 15.25,
+            "text": "Первые пару месяцев было хорошо. Потом оказалось, что мы не готовы к м",
+            "font_size": 40,
+            "pixels": 8216,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Играла в плойку, восстанавливалась",
-            "font_size": 42,
-            "pixels": 4594,
-            "p10_ratio": 15.25,
+            "text": "Первые пару месяцев было хорошо. Потом оказалось, что мы не готовы к м",
+            "font_size": 40,
+            "pixels": 5114,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "с ребятами. Мне было очень тяжело.",
-            "font_size": 42,
-            "pixels": 4431,
-            "p10_ratio": 15.25,
+            "text": "Первые пару месяцев было хорошо. Потом оказалось, что мы не готовы к м",
+            "font_size": 40,
+            "pixels": 8368,
+            "p10_ratio": 19.54,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Начинать с нуля с новым человеком",
-            "font_size": 42,
-            "pixels": 4201,
-            "p10_ratio": 15.25,
+            "text": "Клиенты писали с проблемами. Партнёр пропадал, а потом кинул меня на д",
+            "font_size": 40,
+            "pixels": 7723,
+            "p10_ratio": 19.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "я просто не могла.",
-            "font_size": 42,
-            "pixels": 2098,
-            "p10_ratio": 15.25,
+            "text": "Клиенты писали с проблемами. Партнёр пропадал, а потом кинул меня на д",
+            "font_size": 40,
+            "pixels": 7414,
+            "p10_ratio": 17.56,
             "bad_fraction": 0,
             "passed": true
           }
@@ -306,19 +258,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "Часть задач отдала Claude",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 800,
-          "right": 1016,
-          "bottom": 1216.3125,
-          "text": "Я погрузилась в Claude и поняла,насколько это круто: человекаможн",
-          "class": "card03 rose03"
+          "bottom": 394.390625,
+          "text": "Всё лето я грустилаИграла в плойку, восстанавливалась с ребятами.",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -328,58 +272,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Часть задач отдала Claude",
-            "font_size": 63,
-            "pixels": 8071,
-            "p10_ratio": 15.25,
+            "text": "Всё лето я грустила",
+            "font_size": 64,
+            "pixels": 8701,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я погрузилась в Claude и поняла,",
+            "text": "Играла в плойку, восстанавливалась с ребятами. Мне было очень тяжело.",
             "font_size": 40,
-            "pixels": 3626,
-            "p10_ratio": 12.99,
+            "pixels": 7204,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "насколько это круто: человека",
+            "text": "Играла в плойку, восстанавливалась с ребятами. Мне было очень тяжело.",
             "font_size": 40,
-            "pixels": 3301,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "можно им заменить.",
-            "font_size": 40,
-            "pixels": 2269,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "1. Говорю голосом, что хочу получить.",
-            "font_size": 40,
-            "pixels": 3700,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "2. Claude собирает план и первую версию.",
-            "font_size": 40,
-            "pixels": 4756,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "3. Смотрю и говорю, что переделать.",
-            "font_size": 40,
-            "pixels": 4021,
-            "p10_ratio": 12.99,
+            "pixels": 6500,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           }
@@ -391,27 +303,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "Теперь я вижу результат",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 400,
-          "right": 1016,
-          "bottom": 847,
-          "text": "",
-          "class": "evidence03"
-        },
-        {
-          "x": 64,
-          "y": 860,
-          "right": 1016,
-          "bottom": 1079.25,
-          "text": "Открываю Студию и вижу свой ролик.Если нужно, оставляю правку гол",
-          "class": "card03 "
+          "bottom": 528.390625,
+          "text": "И снова искать человека?Начинать с нуля с новым человеком я прост",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -421,34 +317,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Теперь я вижу результат",
-            "font_size": 63,
-            "pixels": 7414,
-            "p10_ratio": 15.25,
+            "text": "И снова искать человека?",
+            "font_size": 64,
+            "pixels": 11616,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Открываю Студию и вижу свой ролик.",
-            "font_size": 42,
-            "pixels": 4784,
-            "p10_ratio": 15.25,
+            "text": "Начинать с нуля с новым человеком я просто не могла.",
+            "font_size": 40,
+            "pixels": 8201,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Если нужно, оставляю правку голосом.",
-            "font_size": 42,
-            "pixels": 4673,
-            "p10_ratio": 15.25,
+            "text": "Начинать с нуля с новым человеком я просто не могла.",
+            "font_size": 40,
+            "pixels": 1621,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Следующую версию снова смотрю сама.",
-            "font_size": 42,
-            "pixels": 5135,
-            "p10_ratio": 15.25,
+            "text": "Опять объяснять всё заново и надеяться, что не подведёт.",
+            "font_size": 40,
+            "pixels": 8164,
+            "p10_ratio": 19.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Опять объяснять всё заново и надеяться, что не подведёт.",
+            "font_size": 40,
+            "pixels": 2455,
+            "p10_ratio": 19.2,
             "bad_fraction": 0,
             "passed": true
           }
@@ -460,19 +364,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 302.296875,
-          "text": "Начни с одной своей задачи",
-          "class": "card03 title03"
-        },
-        {
-          "x": 64,
-          "y": 350,
-          "right": 1016,
-          "bottom": 891.75,
-          "text": "«Вот что я делаю: [описать задачу].Вот пример нужного результата.",
-          "class": "card03 rose03"
+          "bottom": 394.390625,
+          "text": "Часть задач отдала ClaudeЯ погрузилась в Claude и поняла, насколь",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -482,66 +378,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Начни с одной своей задачи",
-            "font_size": 63,
-            "pixels": 7767,
-            "p10_ratio": 15.25,
+            "text": "Часть задач отдала Claude",
+            "font_size": 64,
+            "pixels": 11962,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "«Вот что я делаю: [описать задачу].",
-            "font_size": 42,
-            "pixels": 4196,
-            "p10_ratio": 12.99,
+            "text": "Я погрузилась в Claude и поняла, насколько это круто: человека можно и",
+            "font_size": 40,
+            "pixels": 8088,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Вот пример нужного результата.",
-            "font_size": 42,
-            "pixels": 3998,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Разбей работу на шаги.",
-            "font_size": 42,
-            "pixels": 2920,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что из этого можно передать ИИ?",
-            "font_size": 42,
-            "pixels": 4085,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если данных не хватает, спроси».",
-            "font_size": 42,
-            "pixels": 3931,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Первый результат проверь сама.",
-            "font_size": 42,
-            "pixels": 7315,
-            "p10_ratio": 12.99,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "У меня тоже не всё выходит с первого раза.",
-            "font_size": 42,
-            "pixels": 5241,
-            "p10_ratio": 12.99,
+            "text": "Я погрузилась в Claude и поняла, насколько это круто: человека можно и",
+            "font_size": 40,
+            "pixels": 7189,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           }
@@ -553,27 +409,210 @@
       "blocks": [
         {
           "x": 64,
-          "y": 175,
+          "y": 170,
           "right": 1016,
-          "bottom": 371.59375,
-          "text": "Хочешь разобрать свою задачу?",
-          "class": "card03 title03"
-        },
+          "bottom": 470.390625,
+          "text": "Как я это делаю1. Говорю голосом, что хочу получить.2. Claude соб",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как я это делаю",
+            "font_size": 64,
+            "pixels": 7048,
+            "p10_ratio": 16.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1.",
+            "font_size": 40,
+            "pixels": 199,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говорю голосом, что хочу получить.",
+            "font_size": 40,
+            "pixels": 6196,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2.",
+            "font_size": 40,
+            "pixels": 325,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude собирает план и первую версию.",
+            "font_size": 40,
+            "pixels": 7521,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3.",
+            "font_size": 40,
+            "pixels": 305,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Смотрю и говорю, что переделать.",
+            "font_size": 40,
+            "pixels": 6257,
+            "p10_ratio": 19.54,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
         {
           "x": 64,
-          "y": 860,
+          "y": 170,
           "right": 1016,
-          "bottom": 1083.09375,
-          "text": "Напиши мне «СТУДИЯ» в директ.Помогу понять, какую часть работымож",
-          "class": "card03 rose03"
-        },
+          "bottom": 458.390625,
+          "text": "Теперь я вижу результатОткрываю Студию и вижу свой ролик. Если ну",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Теперь я вижу результат",
+            "font_size": 64,
+            "pixels": 11207,
+            "p10_ratio": 16.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю Студию и вижу свой ролик. Если нужно, оставляю правку голосом",
+            "font_size": 40,
+            "pixels": 8163,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю Студию и вижу свой ролик. Если нужно, оставляю правку голосом",
+            "font_size": 40,
+            "pixels": 8702,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Открываю Студию и вижу свой ролик. Если нужно, оставляю правку голосом",
+            "font_size": 40,
+            "pixels": 5181,
+            "p10_ratio": 19.66,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
         {
           "x": 64,
-          "y": 1110,
+          "y": 170,
           "right": 1016,
-          "bottom": 1259,
-          "text": "Карусель сделала нейронка.Я наговорила её голосом.",
-          "class": "card03 small03"
+          "bottom": 528.390625,
+          "text": "Начни с одной своей задачиНапиши Claude: «Вот что я делаю: [задач",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Начни с одной своей задачи",
+            "font_size": 64,
+            "pixels": 13232,
+            "p10_ratio": 16.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши Claude: «Вот что я делаю: [задача]. Разбей на шаги. Что можно п",
+            "font_size": 40,
+            "pixels": 8090,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши Claude: «Вот что я делаю: [задача]. Разбей на шаги. Что можно п",
+            "font_size": 40,
+            "pixels": 7947,
+            "p10_ratio": 19.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Первый результат проверь сама.",
+            "font_size": 40,
+            "pixels": 6267,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня тоже не сразу.",
+            "font_size": 40,
+            "pixels": 2244,
+            "p10_ratio": 19.54,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня тоже не сразу.",
+            "font_size": 40,
+            "pixels": 1630,
+            "p10_ratio": 19.15,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 170,
+          "right": 1016,
+          "bottom": 662.78125,
+          "text": "Хочешь разобрать свою задачу?Напиши мне «СТУДИЯ» в директ. Помогу",
+          "class": "tb"
         }
       ],
       "errors": [],
@@ -584,57 +623,57 @@
         "lines": [
           {
             "text": "Хочешь разобрать свою задачу?",
-            "font_size": 63,
-            "pixels": 6970,
-            "p10_ratio": 15.25,
+            "font_size": 64,
+            "pixels": 11507,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Хочешь разобрать свою задачу?",
-            "font_size": 63,
-            "pixels": 2413,
-            "p10_ratio": 15.25,
+            "font_size": 64,
+            "pixels": 3517,
+            "p10_ratio": 16.13,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Напиши мне «СТУДИЯ» в директ.",
-            "font_size": 43,
-            "pixels": 4477,
-            "p10_ratio": 12.99,
+            "text": "Напиши мне «СТУДИЯ» в директ. Помогу понять, какую часть работы можно ",
+            "font_size": 40,
+            "pixels": 7938,
+            "p10_ratio": 19.78,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Помогу понять, какую часть работы",
-            "font_size": 43,
-            "pixels": 4517,
-            "p10_ratio": 12.99,
+            "text": "Напиши мне «СТУДИЯ» в директ. Помогу понять, какую часть работы можно ",
+            "font_size": 40,
+            "pixels": 8159,
+            "p10_ratio": 19.76,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "можно передать ИИ.",
-            "font_size": 43,
-            "pixels": 2819,
-            "p10_ratio": 12.99,
+            "text": "Напиши мне «СТУДИЯ» в директ. Помогу понять, какую часть работы можно ",
+            "font_size": 40,
+            "pixels": 865,
+            "p10_ratio": 19.52,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Карусель сделала нейронка.",
-            "font_size": 35,
-            "pixels": 2452,
-            "p10_ratio": 15.25,
+            "text": "Карусель сделала нейронка. Я наговорила её голосом.",
+            "font_size": 40,
+            "pixels": 8745,
+            "p10_ratio": 18.96,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я наговорила её голосом.",
-            "font_size": 35,
-            "pixels": 2113,
-            "p10_ratio": 15.25,
+            "text": "Карусель сделала нейронка. Я наговорила её голосом.",
+            "font_size": 40,
+            "pixels": 1543,
+            "p10_ratio": 18,
             "bad_fraction": 0,
             "passed": true
           }
