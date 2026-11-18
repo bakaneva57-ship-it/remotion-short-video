@@ -499,6 +499,8 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
         checker = json.loads(saved.read_text())["score"] if saved.exists() else last["data"].get("checker") if last else None
     total = round(0.6 * checker + 0.4 * taste, 1) if checker is not None and taste is not None else None
     verdict = ("пользователю" if total >= 85 else "на правки") if total is not None else "ждёт Критика-вкус"
+    if total is None and checker is not None:  # 14.11 её решение: «давай пока критика уберем» — хватает Проверяющего ≥ 85
+        verdict = "пользователю" if checker >= 85 else "на правки"
     if rounds >= 3 and total is not None and total < 85:
         verdict = "пользователю после 3 кругов (порог не взят)"
     broken = [b["rule"] for b in (res.get("broken") or [])] if not no_check else []
