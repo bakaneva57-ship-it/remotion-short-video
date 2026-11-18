@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import html as html_lib
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -53,10 +54,20 @@ def check(folder: Path) -> dict[str, Any]:
             catalog = {x['file']: x for x in json.loads(pool.read_text()) if isinstance(x, dict) and 'file' in x}
         except (ValueError, TypeError):
             pass
+    rejected_file = Path(__file__).resolve().parents[2] / 'knowledge/formats/carousels/rejected-photos.json'
+    rejected = _read_object(rejected_file)
     used = set()
+    prose = []
     for html in (folder / 'html').glob('*.html'):
-        used.update(re.findall(r'photo-pool/([^"<>]+\.(?:jpg|png|jpeg))', html.read_text()))
+        markup = html.read_text()
+        used.update(re.findall(r'photo-pool/([^"<>]+\.(?:jpg|png|jpeg))', markup))
+        visible = re.sub(r'<(style|script)\b[^>]*>.*?</\1>', '', markup, flags=re.S | re.I)
+        prose.append(html_lib.unescape(re.sub(r'<[^>]+>', '', visible)))
+    if (folder / 'caption.txt').is_file():
+        prose.append((folder / 'caption.txt').read_text())
+    add('no-long-dashes', all('—' not in text for text in prose), 'Запрет длинных тире в видимом тексте и подписи')
     for name in sorted(used):
+        add('photo-not-rejected-' + name, name not in rejected, f'{name}: не отвергнуто пользователем')
         info = catalog.get(name, {})
         add('photo-source-' + name, bool(info), f'{name}: есть первичный каталог')
         try:
@@ -137,7 +148,7 @@ def status(folder: Path) -> dict[str, Any]:
     # Декодируем версию один раз, не все слайды заново при каждом запросе картинки.
     # Любое изменение файлов/отзывов/каталога инвалидирует кэш до выдачи.
     files = sorted((folder / 'html').glob('*.html')) + sorted((folder / 'png').glob('*.png'))
-    files += [folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
+    files += [Path(__file__).resolve().parents[2] / 'knowledge/formats/carousels/rejected-photos.json', folder / 'caption.txt', folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
               folder / 'review-policy.json', folder / 'review-brief.json', folder.parents[1] / 'media/photo-pool/pool.json']
     signature = []
     try:

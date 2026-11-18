@@ -25,6 +25,16 @@ class CarouselGateTest(unittest.TestCase):
         (self.folder / 'critic/taste.json').write_text(json.dumps(self.taste))
     def test_review_and_layout_allow_current_version(self):
         self.assertTrue(C.check(self.folder)['allowed'])
+    def test_long_dash_in_visible_text_blocks_current_review(self):
+        (self.folder / 'caption.txt').write_text('Мой текст — моя история')
+        self.assertFalse(C.check(self.folder)['allowed'])
+        (self.folder / 'caption.txt').write_text('Мой текст. Моя история')
+        self.assertTrue(C.check(self.folder)['allowed'])
+    def test_encoded_long_dash_is_visible_prose(self):
+        (self.folder / 'html/01.html').write_text('<h1>Мой текст &#8212; история</h1>')
+        self.layout['revision'] = self.taste['revision'] = C.revision(self.folder)
+        self.write()
+        self.assertFalse(C.check(self.folder)['allowed'])
     def test_missing_policy_does_not_skip_review(self):
         (self.folder / 'critic/taste.json').unlink()
         self.assertFalse(C.status(self.folder)['allowed'])
