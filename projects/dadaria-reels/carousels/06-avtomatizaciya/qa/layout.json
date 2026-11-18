@@ -1,143 +1,493 @@
 {
-  "revision": "003ab37e7edddb566ba842b433e1f18270e4ff826a10eafd6fb11149ec40d35a",
+  "revision": "b6198334c391d34f055d6b25c3e00a6b472709713041860655f26ba5be53f135",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
-          "x": 70,
-          "y": 210,
-          "right": 1010,
-          "bottom": 526.75,
-          "text": "Я всегда хейтилаавтоматизацию.А теперь самаей пользуюсь.",
-          "class": "hook"
+          "x": 65,
+          "y": 987.65625,
+          "right": 1015,
+          "bottom": 1265,
+          "text": "Одинаковый контент меня беситПоэтому я собрала себе студию, где с",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Одинаковый контент меня бесит",
+            "font_size": 70,
+            "pixels": 10007,
+            "p10_ratio": 14.67,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Одинаковый контент меня бесит",
+            "font_size": 70,
+            "pixels": 2356,
+            "p10_ratio": 16.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Поэтому я собрала себе студию, где сама решаю, как всё выглядит.",
+            "font_size": 42,
+            "pixels": 6339,
+            "p10_ratio": 17.12,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Поэтому я собрала себе студию, где сама решаю, как всё выглядит.",
+            "font_size": 42,
+            "pixels": 3840,
+            "p10_ratio": 17.82,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 2,
       "blocks": [
         {
           "x": 65,
-          "y": 180,
+          "y": 987.65625,
           "right": 1015,
-          "bottom": 265.109375,
-          "text": "Казалось, всё шаблонно",
-          "class": "name"
-        },
-        {
-          "x": 65,
-          "y": 990,
-          "right": 1015,
-          "bottom": 1158.328125,
-          "text": "Она казалась мне шаблонной,странной. Я думала,результат будет стр",
-          "class": "cap"
+          "bottom": 1265,
+          "text": "Автоматизация казалась стрёмнойЯ думала, что это шаблоны и повтор",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Автоматизация казалась стрёмной",
+            "font_size": 70,
+            "pixels": 9374,
+            "p10_ratio": 12.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Автоматизация казалась стрёмной",
+            "font_size": 70,
+            "pixels": 3889,
+            "p10_ratio": 13.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я думала, что это шаблоны и повторение. Мне не хотелось делать, как вс",
+            "font_size": 42,
+            "pixels": 6926,
+            "p10_ratio": 15.69,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я думала, что это шаблоны и повторение. Мне не хотелось делать, как вс",
+            "font_size": 42,
+            "pixels": 3958,
+            "p10_ratio": 17.01,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 3,
       "blocks": [
         {
           "x": 65,
-          "y": 180,
+          "y": 935.578125,
           "right": 1015,
-          "bottom": 265.109375,
-          "text": "Передать свой навык",
-          "class": "name"
-        },
-        {
-          "x": 65,
-          "y": 990,
-          "right": 1015,
-          "bottom": 1158.328125,
-          "text": "Если я могу научить человекасвоей работе, можно попробоватьобъясн",
-          "class": "cap"
+          "bottom": 1265,
+          "text": "Хотелось пробивать баннерную слепотуС детства тянуло к уникальном",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хотелось пробивать баннерную слепоту",
+            "font_size": 70,
+            "pixels": 7772,
+            "p10_ratio": 11.54,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотелось пробивать баннерную слепоту",
+            "font_size": 70,
+            "pixels": 7601,
+            "p10_ratio": 12.66,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С детства тянуло к уникальному. Когда видишь десять аккаунтов, будто и",
+            "font_size": 42,
+            "pixels": 7059,
+            "p10_ratio": 14.46,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С детства тянуло к уникальному. Когда видишь десять аккаунтов, будто и",
+            "font_size": 42,
+            "pixels": 7333,
+            "p10_ratio": 15.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С детства тянуло к уникальному. Когда видишь десять аккаунтов, будто и",
+            "font_size": 42,
+            "pixels": 2013,
+            "p10_ratio": 18.55,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 4,
       "blocks": [
         {
           "x": 65,
-          "y": 180,
+          "y": 959.09375,
           "right": 1015,
-          "bottom": 265.109375,
-          "text": "Я пробую на монтаже",
-          "class": "name"
-        },
-        {
-          "x": 65,
-          "y": 990,
-          "right": 1015,
-          "bottom": 1158.328125,
-          "text": "Монтаж я уже делаюс помощью ИИ. Потом смотрю,что получилось и что",
-          "class": "cap"
+          "bottom": 1265,
+          "text": "Моя боль была с монтажомЯ люблю монтировать. Но контента нужно мн",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Моя боль была с монтажом",
+            "font_size": 70,
+            "pixels": 9681,
+            "p10_ratio": 12.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
+            "font_size": 42,
+            "pixels": 6307,
+            "p10_ratio": 14.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
+            "font_size": 42,
+            "pixels": 6292,
+            "p10_ratio": 15.77,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
+            "font_size": 42,
+            "pixels": 6409,
+            "p10_ratio": 16.87,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
+            "font_size": 42,
+            "pixels": 5050,
+            "p10_ratio": 17.95,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 5,
       "blocks": [
         {
           "x": 65,
-          "y": 180,
+          "y": 935.578125,
           "right": 1015,
-          "bottom": 265.109375,
-          "text": "Всё равно нужен человек",
-          "class": "name"
-        },
-        {
-          "x": 65,
-          "y": 990,
-          "right": 1015,
-          "bottom": 1158.328125,
-          "text": "Кто-то всё равно долженкоординировать процессыи смотреть, что пол",
-          "class": "cap"
+          "bottom": 1265,
+          "text": "Обновились нейронки. Мне стало интересноЯ поняла: сама по себе не",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Обновились нейронки. Мне стало интересно",
+            "font_size": 70,
+            "pixels": 9772,
+            "p10_ratio": 13.64,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Обновились нейронки. Мне стало интересно",
+            "font_size": 70,
+            "pixels": 6217,
+            "p10_ratio": 17.03,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поняла: сама по себе нейронка ничего не сделает. Нужен человек, кото",
+            "font_size": 42,
+            "pixels": 6386,
+            "p10_ratio": 17.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поняла: сама по себе нейронка ничего не сделает. Нужен человек, кото",
+            "font_size": 42,
+            "pixels": 6726,
+            "p10_ratio": 18.58,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поняла: сама по себе нейронка ничего не сделает. Нужен человек, кото",
+            "font_size": 42,
+            "pixels": 4136,
+            "p10_ratio": 18.27,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 6,
       "blocks": [
         {
           "x": 65,
-          "y": 180,
+          "y": 939.09375,
           "right": 1015,
-          "bottom": 265.109375,
-          "text": "Менять инструменты",
-          "class": "name"
-        },
-        {
-          "x": 65,
-          "y": 990,
-          "right": 1015,
-          "bottom": 1158.328125,
-          "text": "Для себя я вижу один вариант:учиться работать с нимии передавать ",
-          "class": "cap"
+          "bottom": 1265,
+          "text": "До и послеДо: монтирую руками или жду монтажёра.После: я менеджер",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "До и после",
+            "font_size": 70,
+            "pixels": 3372,
+            "p10_ratio": 12.24,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "До:",
+            "font_size": 42,
+            "pixels": 799,
+            "p10_ratio": 18.74,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "монтирую руками или жду монтажёра.",
+            "font_size": 42,
+            "pixels": 6187,
+            "p10_ratio": 13.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "После:",
+            "font_size": 42,
+            "pixels": 1426,
+            "p10_ratio": 17.36,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
+            "font_size": 42,
+            "pixels": 5758,
+            "p10_ratio": 16.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
+            "font_size": 42,
+            "pixels": 6784,
+            "p10_ratio": 17.87,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
+            "font_size": 42,
+            "pixels": 2967,
+            "p10_ratio": 18.64,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     },
     {
       "slide": 7,
       "blocks": [
         {
-          "x": 70,
-          "y": 750,
-          "right": 1010,
-          "bottom": 1066.75,
-          "text": "А что ты думаешьпро будущее нейросетей?Чему сейчас стоит учиться?",
-          "class": "hook"
+          "x": 65,
+          "y": 1063.25,
+          "right": 1015,
+          "bottom": 1265,
+          "text": "Другого варианта я не вижуДаже моушен в Блендере теперь доступен ",
+          "class": "tb"
         }
       ],
-      "errors": []
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Другого варианта я не вижу",
+            "font_size": 70,
+            "pixels": 10445,
+            "p10_ratio": 13.9,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже моушен в Блендере теперь доступен без команды. Остаётся учиться с",
+            "font_size": 42,
+            "pixels": 7429,
+            "p10_ratio": 15.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже моушен в Блендере теперь доступен без команды. Остаётся учиться с",
+            "font_size": 42,
+            "pixels": 6580,
+            "p10_ratio": 17.12,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 65,
+          "y": 939.09375,
+          "right": 1015,
+          "bottom": 1265,
+          "text": "Хочешь такую же студию?Напиши в директ «СТУДИЯ», расскажу, как со",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь такую же студию?",
+            "font_size": 70,
+            "pixels": 9982,
+            "p10_ratio": 12.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши в директ",
+            "font_size": 42,
+            "pixels": 2734,
+            "p10_ratio": 14.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 42,
+            "pixels": 2453,
+            "p10_ratio": 13.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", расскажу, как собрать под твои задачи.",
+            "font_size": 42,
+            "pixels": 2143,
+            "p10_ratio": 13.66,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ", расскажу, как собрать под твои задачи.",
+            "font_size": 42,
+            "pixels": 3783,
+            "p10_ratio": 15.37,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 42,
+            "pixels": 6740,
+            "p10_ratio": 16.28,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я наговорила голосом, дальше собрал ИИ.",
+            "font_size": 42,
+            "pixels": 1857,
+            "p10_ratio": 18.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
     }
   ]
 }
