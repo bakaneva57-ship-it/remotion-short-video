@@ -6,7 +6,7 @@ import { Problem, useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
 
-const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}`;
+const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}?v=${c.review?.revision ?? "legacy"}`;
 
 function One({ c, reload }: { c: Carousel; reload: () => void }) {
   const [big, setBig] = useState<number | null>(null);
@@ -31,15 +31,24 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
     <section style={{ marginBottom: 18 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
         <h3 style={{ margin: 0 }}>{c.title} <small className="muted">{c.project} · {n} слайдов</small></h3>
-        <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
-          style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }}>Скачать все слайды (ZIP)</a>
+        {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
+          style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }}>Скачать все слайды (ZIP)</a>}
       </div>
-      <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
+      {c.review?.required && <div className="pm-card" style={{ marginBottom: 10, padding: "10px 12px" }}>
+        <b>{c.review.verdict}</b>
+        <span> · Техническая проверка: {c.review.technical_passed ? "пройдена" : "в работе"}</span>
+        {c.review.allowed && <details style={{ marginTop: 6 }}><summary>Что проверил Критик · {c.review.taste_score}/100</summary>
+          <p className="small muted">Редакторская оценка понятности, речи и оформления. Охваты не прогнозирует.</p>
+          {Object.entries(c.review.criteria ?? {}).map(([key, value]) => <p className="small" key={key}>{value.reason} · {value.score}/100</p>)}
+        </details>}
+        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Исправляю замечания перед показом. Здесь появится проверенная версия.</p>}
+      </div>}
+      {c.review?.allowed !== false && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
           <img key={f} src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
             style={{ height: 300, aspectRatio: "1080 / 1350", width: 240, objectFit: "cover", borderRadius: 6, cursor: "zoom-in", flex: "none" }} />
         ))}
-      </div>
+      </div>}
       <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "flex-start" }}>
         <VoiceTextarea value={text} rows={2} placeholder="Правка к карусели: что поменять (номер слайда и суть)" onValueChange={setText} style={{ flex: 1 }} />
         <button disabled={busy || !text.trim()} onClick={save}>Сохранить правку</button>
@@ -74,5 +83,5 @@ export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><h2>Готовые карусели</h2>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload}>Обновить карусели</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
 }

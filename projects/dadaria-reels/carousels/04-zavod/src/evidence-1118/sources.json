@@ -11,7 +11,7 @@
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:19:54.531Z"
+    "captured": "2026-11-17T19:53:24.713Z"
   },
   {
     "file": "02-topics.png",
@@ -25,7 +25,7 @@
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:19:56.112Z"
+    "captured": "2026-11-17T19:53:26.260Z"
   },
   {
     "file": "03-montage.png",
@@ -39,35 +39,21 @@
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:19:57.879Z"
+    "captured": "2026-11-17T19:53:27.918Z"
   },
   {
-    "file": "04-review.png",
+    "file": "04-check-details.png",
     "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
-    "selector": "document.querySelector('.rv-head')",
+    "selector": "document.querySelector('.tl')",
     "clip": {
       "x": 204,
-      "y": 12,
+      "y": 733.59375,
       "width": 1136,
-      "height": 160.09375,
+      "height": 182,
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:19:59.905Z"
-  },
-  {
-    "file": "05-feedback.png",
-    "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
-    "selector": "document.querySelector('.rv-compose')",
-    "clip": {
-      "x": 523.75,
-      "y": 320.59375,
-      "width": 812.25,
-      "height": 149.5,
-      "scale": 1
-    },
-    "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:20:02.331Z"
+    "captured": "2026-11-17T19:53:29.503Z"
   },
   {
     "file": "06-ready.png",
@@ -81,7 +67,7 @@
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:20:07.533Z"
+    "captured": "2026-11-17T19:53:35.394Z"
   },
   {
     "file": "07-start.png",
@@ -95,6 +81,22 @@
       "scale": 1
     },
     "deviceScaleFactor": 2,
-    "captured": "2026-11-17T19:20:09.033Z"
+    "captured": "2026-11-17T19:53:36.876Z"
+  },
+  {
+    "file": "05-feedback.png",
+    "url": "http://127.0.0.1:8765/video/video%3Adadaria-reels%2Fochki-danang",
+    "selector": "document.querySelector('.rv-compose')",
+    "clip": {
+      "x": 12,
+      "y": 1842.390625,
+      "width": 620,
+      "height": 266,
+      "scale": 1
+    },
+    "deviceScaleFactor": 2,
+    "captured": "2026-11-17T19:57:42.099Z",
+    "viewportWidth": 650,
+    "browserZoom": 1.5
   }
 ]

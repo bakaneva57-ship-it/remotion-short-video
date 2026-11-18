@@ -1,0 +1,130 @@
+"""Два этапа допуска карусели: объективный DOM/PNG и независимая рецензия, связанные с SHA256 версии."""
+from __future__ import annotations
+import hashlib
+import json
+import re
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+def _read_object(file: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(file.read_text())
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+CRITERIA = ('clarity', 'story', 'interest', 'voice', 'facts', 'visual', 'cta')
+
+def revision(folder: Path) -> str:
+    digest = hashlib.sha256()
+    for sub, ext in [('html', '*.html'), ('png', '*.png')]:
+        for file in sorted((folder / sub).glob(ext)):
+            digest.update(f'{sub}/{file.name}\0'.encode())
+            digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+def check(folder: Path) -> dict[str, Any]:
+    version = revision(folder)
+    files = sorted((folder / 'png').glob('*.png'))
+    checks: list[dict[str, Any]] = []
+    def add(id: str, ok: bool, detail: str) -> None:
+        checks.append(dict(id=id, ok=ok, detail=detail))
+    add('slides', bool(files), f'{len(files)} слайдов')
+    expected = [f'{i:02}' for i in range(1, len(files) + 1)]
+    add('sequence', [p.stem for p in files] == expected, 'Полный последовательный набор')
+    for f in files:
+        try:
+            from PIL import Image
+            with Image.open(f) as image:
+                ok = image.format == 'PNG' and image.size == (1080, 1350)
+                image.verify()
+            with Image.open(f) as image:
+                image.load()
+        except (OSError, ValueError, ImportError, SyntaxError):
+            ok = False
+        add(f'png-{f.stem}', ok, f'{f.name}: 1080×1350')
+    add('html', sorted(p.stem for p in (folder / 'html').glob('*.html')) == expected, 'HTML соответствует всем PNG')
+    catalog = {}
+    pool = folder.parents[1] / 'media/photo-pool/pool.json'
+    if pool.is_file():
+        try:
+            catalog = {x['file']: x for x in json.loads(pool.read_text()) if isinstance(x, dict) and 'file' in x}
+        except (ValueError, TypeError):
+            pass
+    used = set()
+    for html in (folder / 'html').glob('*.html'):
+        used.update(re.findall(r'photo-pool/([^"<>]+\.(?:jpg|png|jpeg))', html.read_text()))
+    for name in sorted(used):
+        info = catalog.get(name, {})
+        add('photo-source-' + name, bool(info), f'{name}: есть первичный каталог')
+        if info.get('есть_лицо'):
+            try:
+                taken = date.fromisoformat(info.get('съёмка', ''))
+                age = (date.today() - taken).days
+                fresh = 0 <= age <= 731
+            except ValueError:
+                fresh = False
+            add('portrait-date-' + name, fresh, f'{name}: портрет не старше двух лет; дата {info.get("съёмка", "неизвестна")}')
+
+    layout = _read_object(folder / 'qa/layout.json')
+    add('layout-version', layout.get('revision') == version, 'DOM проверен для текущей версии')
+    raw_slides = layout.get('slides', [])
+    slides = raw_slides if isinstance(raw_slides, list) and all(isinstance(s, dict) for s in raw_slides) else []
+    add('layout-slides', [s.get('slide') for s in slides] == list(range(1, len(files) + 1)), 'Проверены все слайды')
+    for s in slides:
+        errors = s.get('errors', ['Нет результата DOM'])
+        valid = isinstance(errors, list) and all(isinstance(e, str) for e in errors)
+        add(f'layout-{s.get("slide")}', valid and not errors, '; '.join(errors) if valid and errors else 'Поля, изображения, текст и пересечения в норме' if valid else 'Повреждён DOM отчёт')
+    technical = bool(checks) and all(c['ok'] for c in checks)
+    taste = _read_object(folder / 'critic/taste.json')
+    raw_criteria = taste.get('criteria', {})
+    criteria = raw_criteria if isinstance(raw_criteria, dict) else {}
+    complete = all(isinstance(criteria.get(k), dict) and isinstance(criteria[k].get('score'), (int, float))
+                   and 0 <= criteria[k]['score'] <= 100 and bool(criteria[k].get('reason')) for k in CRITERIA)
+    taste_ok = (taste.get('revision') == version and complete and bool(taste.get('reviewer'))
+                and taste.get('viewed_slides') == list(range(1, len(files) + 1)) and bool(taste.get('sources'))
+                and taste.get('blockers') == [] and all(criteria[k]['score'] >= 80 for k in CRITERIA))
+    score = round(sum(criteria[k]['score'] for k in CRITERIA) / len(CRITERIA), 1) if complete else None
+    allowed = technical and taste_ok and score is not None and score >= 85
+    return dict(revision=version, technical={'passed': technical, 'checks': checks}, taste=taste,
+                taste_score=score, allowed=allowed, verdict='Можно смотреть' if allowed else 'На доработке')
+
+def save(folder: Path) -> dict[str, Any]:
+    result = check(folder)
+    (folder / 'critic').mkdir(exist_ok=True)
+    (folder / 'critic/report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    return result
+
+def _status(folder: Path) -> dict[str, Any]:
+    # Исключение только для конкретной версии, прямо принятой пользователем.
+    acceptance = _read_object(folder / 'critic/acceptance.json')
+    version = revision(folder)
+    if acceptance.get('revision') == version and acceptance.get('accepted_by') == 'user' and acceptance.get('source'):
+        return {'required': False, 'revision': version, 'allowed': True, 'verdict': 'Принята тобой'}
+    result = check(folder)
+    return {'required': True, 'revision': result['revision'], 'allowed': result['allowed'],
+            'verdict': result['verdict'], 'technical_passed': result['technical']['passed'],
+            'taste_score': result['taste_score'], 'criteria': result['taste'].get('criteria', {}),
+            'blockers': result['taste'].get('blockers', []), 'reviewer': result['taste'].get('reviewer', '')}
+
+
+@lru_cache(maxsize=128)
+def _cached_status(folder: str, signature: tuple, today: str) -> dict[str, Any]:
+    return _status(Path(folder))
+
+def status(folder: Path) -> dict[str, Any]:
+    # Декодируем версию один раз, не все слайды заново при каждом запросе картинки.
+    # Любое изменение файлов/отзывов/каталога инвалидирует кэш до выдачи.
+    files = sorted((folder / 'html').glob('*.html')) + sorted((folder / 'png').glob('*.png'))
+    files += [folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
+              folder / 'review-policy.json', folder.parents[1] / 'media/photo-pool/pool.json']
+    signature = []
+    try:
+        for file in files:
+            st = file.stat() if file.exists() else None
+            signature.append((str(file), st.st_mtime_ns if st else None, st.st_size if st else None))
+    except OSError:
+        return {'required': True, 'allowed': False, 'revision': '', 'verdict': 'Слайды обновляются'}
+    return _cached_status(str(folder.resolve()), tuple(signature), date.today().isoformat())

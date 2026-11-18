@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Общая раскладка рефа Brave&Safe (tashatale, DfuZPWXjTOo) для каруселей 1080×1350: HTML → PNG через Chrome. Мерки — knowledge/research/2026-11-18-карусель-brave-safe.md."""
 from pathlib import Path
-import subprocess
+import subprocess, time, shutil
 CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .ph{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
@@ -13,7 +13,17 @@ CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;ove
 .scr{position:absolute;border-radius:28px;box-shadow:0 0 0 1px #222}
 '''
 def render(D,pages):
+    (D/"review-policy.json").write_text('{"required":true,"reason":"Новая сборка: Проверяющий и Критик до показа"}\n')
     (D/'html').mkdir(exist_ok=True);(D/'png').mkdir(exist_ok=True)
+    # Более короткая версия не наследует хвост; ничего не удаляем, переносим в архив.
+    for sub, ext in [('html', '.html'), ('png', '.png')]:
+        expected = {f'{i:02d}{ext}' for i in range(1, len(pages)+1)}
+        for stale in (D/sub).glob('*'+ext):
+            if stale.name not in expected:
+                archive = D / f'old-tail-{time.time_ns()}' / sub
+                archive.mkdir(parents=True)
+                shutil.move(str(stale), str(archive/stale.name))
+
     for i,b in enumerate(pages,1):
         f=D/'html'/f'{i:02d}.html';f.write_text('<!doctype html><meta charset="utf-8"><style>'+CSS+'</style>'+b)
         out=D/'png'/f'{i:02d}.png'

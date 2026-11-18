@@ -742,3 +742,6 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .rd-dot-red, .rd-c-red { --rdc: #e74c3c; } .rd-dot-blue, .rd-c-blue { --rdc: #3498db; } .rd-dot-purple, .rd-c-purple { --rdc: #9b59b6; }
 .rd-dot:not(.rd-dot-none) { background: var(--rdc); }
 .rd-item[class*="rd-c-"] { border-color: var(--rdc); box-shadow: inset 4px 0 0 var(--rdc); background: color-mix(in srgb, var(--rdc) 8%, transparent); }
+
+/* Панель правок должна оставаться доступной рядом с вертикальным видео на телефоне. */
+@media (max-width: 820px) { .rv-top { grid-template-columns: minmax(0, 1fr); } .rv-side { max-height: none; overflow: visible; } }

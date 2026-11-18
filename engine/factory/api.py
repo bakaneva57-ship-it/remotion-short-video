@@ -263,7 +263,7 @@ def _carousel_dirs() -> list[Path]:
 @app.get("/api/carousels")
 def carousels() -> list[dict[str, Any]]:
     from .paths import PROJECTS
-    from . import notes as N
+    from . import notes as N, carousel_critic as C
     res = N._resolutions()
     out = []
     for png in _carousel_dirs():
@@ -280,7 +280,7 @@ def carousels() -> list[dict[str, Any]]:
             if first:
                 title = first[0].lstrip("# ").strip() or title
         cid = f"carousel:{proj}/{d.name}"
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides,
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out
@@ -293,7 +293,10 @@ def carousel_file(project: str, name: str, fname: str) -> FileResponse:
     f = (base / fname).resolve()
     if not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() != ".png":
         raise HTTPException(404)
-    return FileResponse(f)
+    from . import carousel_critic as C
+    if not C.status(base.parent)["allowed"]:
+        raise HTTPException(409, "Карусель ещё проходит проверку")
+    return FileResponse(f, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/carousels/{project}/{name}/download")
@@ -307,6 +310,9 @@ def carousel_download(project: str, name: str) -> Response:
     folder = next((p for p in _carousel_dirs() if p.parent.name == name and p.parents[2].name == project), None)
     if folder is None or not folder.resolve().is_relative_to(PROJECTS.resolve()):
         raise HTTPException(404, "нет такой карусели")
+    from . import carousel_critic as C
+    if not C.status(folder.parent)["allowed"]:
+        raise HTTPException(409, "Карусель ещё проходит проверку. Скачивание появится после доработки.")
     files = sorted(p for p in folder.glob("*.png") if p.is_file() and p.resolve().is_relative_to(folder.resolve()))
     if not files:
         raise HTTPException(404, "у карусели пока нет слайдов")
@@ -2176,7 +2182,7 @@ def _approve_run(fid: str) -> None:
         # собирать… чтобы я не помнила все подряд». Исполнитель собирает карусель целиком, вопросы — только в дополнение.
         car = KNOWLEDGE.parent / "projects/dadaria-reels/carousels"
         prompt = (f"Ты исполнитель контент-завода (~/content-factory). Её одобренная карточка id={fid} в knowledge/findings.json "
-                  "(прочитай целиком, answers — её дополнения, часто голосом). ОБЯЗАТЕЛЬНО сначала knowledge/formats/carousels/RULES.md: реф целиком → разбор (шрифты, раскладка) → повтор точь-в-точь, фото только качественные без повторов. СОБЕРИ ГОТОВУЮ КАРУСЕЛЬ, не только план: "
+                  "(прочитай целиком, answers — её дополнения, часто голосом). ОБЯЗАТЕЛЬНО сначала knowledge/formats/carousels/RULES.md: реф целиком → разбор (шрифты, раскладка) → повтор точь-в-точь, фото только качественные без повторов. СОБЕРИ ГОТОВУЮ КАРУСЕЛЬ, не только план. До показа обязательны node tools/carousel_qa.mjs, независимый Критик всех PNG по .claude/agents/critic.md и tools/factory critic-carousel. Не подменяй оценку речи техническим баллом и не открывай допуск без актуальной рецензии. Используй её ответы как источник, не выдумывай сроки/готовность; портреты по дате не старше двух лет. Задание: "
                   f"папка {car}/<NN>-<коротко>/ (NN — следующий номер) по образцу 02-esli-by-ya (build.py, html, 1080×1350, png/ внутри — "
                   "так она видна в Студии). Сборка: engine/remotion/.venv/bin/python build.py. Фото только качественные: tools/photos_find.py "
                   "или бесплатный сток; скрины Студии: node tools/studio_shot.mjs <папка> /<страница>. Не выдумывать факты о ней: где "

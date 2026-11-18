@@ -11,8 +11,8 @@ const jobs=[
  ['01-overview','/ready',"document.querySelector('.rd-list')",null,650],
  ['02-topics','/instagram',"document.querySelector('.recipe-card')","document.querySelector('.recipe-card details').open=true",780],
  ['03-montage','/video/video%3Adadaria-reels%2Fochki-danang',"document.querySelector('.rv-player')",null,800],
- ['04-review','/video/video%3Adadaria-reels%2Fochki-danang',"document.querySelector('.rv-head')",null,400],
- ['05-feedback','/video/video%3Adadaria-reels%2Fochki-danang',"document.querySelector('.rv-compose')",null,500],
+ ['04-check-details','/video/video%3Adadaria-reels%2Fochki-danang',"document.querySelector('.tl')",null,300],
+ ['05-feedback','/video/video%3Adadaria-reels%2Fochki-danang',"document.querySelector('.rv-compose')","document.documentElement.style.zoom='1.5'",500],
  ['06-ready','/ready',"[...document.querySelectorAll('.rd-item')].find(x=>x.textContent.includes('Я не программист'))",null,700],
  ['07-start','/inbox',"document.querySelector('.uploader')",null,400],
 ];
@@ -27,6 +27,8 @@ try {
  await call('Emulation.setDeviceMetricsOverride',{width:1360,height:1100,deviceScaleFactor:2,mobile:false});
  const manifest=[];
  for(const [name,path,select,setup,maxHeight] of jobs){
+  const viewportWidth=name==='05-feedback'?650:1360;
+  await call('Emulation.setDeviceMetricsOverride',{width:viewportWidth,height:1100,deviceScaleFactor:2,mobile:false});
   await call('Page.navigate',{url:base+path});
   let found=false;
   for(let i=0;i<40&&!found;i++){await sleep(400);found=await evaluate(`Boolean(${select})`);}
@@ -37,7 +39,7 @@ try {
   const box=await evaluate(`(()=>{const r=(${select}).getBoundingClientRect();return {x:Math.max(0,r.left+scrollX-12),y:Math.max(0,r.top+scrollY-12),width:Math.min(1320,r.width+24),height:Math.min(${maxHeight},r.height+24),scale:1}})()`);
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:box});
   writeFileSync(join(out,name+'.png'),Buffer.from(shot.data,'base64'));
-  manifest.push({file:name+'.png',url:base+path,selector:select,clip:box,deviceScaleFactor:2,captured:new Date().toISOString()});
+  manifest.push({file:name+'.png',url:base+path,selector:select,clip:box,deviceScaleFactor:2,viewportWidth,browserZoom:name==='05-feedback'?1.5:1,captured:new Date().toISOString()});
   console.log(name,Math.round(box.width)+'×'+Math.round(box.height));
  }
  writeFileSync(join(out,'sources.json'),JSON.stringify(manifest,null,2)+'\n');ws.close();

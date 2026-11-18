@@ -340,6 +340,19 @@ def critic_cmd(video: str, ref_id: str | None, account: str, draft: bool, plan_p
     rep.done(0)
 
 
+@main.command("critic-carousel", help="Карусель: техническая проверка и отдельная рецензия Критика перед показом")
+@click.argument("folder", type=click.Path(exists=True, file_okay=False))
+@json_opt
+def critic_carousel_cmd(folder: str, as_json: bool) -> None:
+    from pathlib import Path
+    from . import carousel_critic as C
+    result = C.save(Path(folder))
+    click.echo(json.dumps(result, ensure_ascii=False, indent=2) if as_json else
+               f"{result['verdict']}: техника {'пройдена' if result['technical']['passed'] else 'не пройдена'}, Критик {result['taste_score']}")
+    if not result['allowed']:
+        raise click.exceptions.Exit(1)
+
+
 @main.command("critic-exam", help="Экзамен Проверяющего: доля её правок по форме, пойманных до неё (t-judge-exam, цель ≥ 70 %)")
 @json_opt
 def critic_exam_cmd(as_json: bool) -> None:

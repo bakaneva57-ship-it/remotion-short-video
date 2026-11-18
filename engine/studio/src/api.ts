@@ -119,7 +119,7 @@ async function req<T>(url: string, init?: RequestInit): Promise<T> {
 const post = <T,>(url: string, body: unknown) =>
   req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
-export type Carousel = { id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string }[] };
+export type Carousel = { review?: { required: boolean; allowed: boolean; revision: string; verdict: string; technical_passed?: boolean; taste_score?: number | null; criteria?: Record<string, { score: number; reason: string }>; reviewer?: string }; id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string }[] };
 export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
