@@ -54,7 +54,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
     api.carouselNote(c.project, c.name, text).then(() => { setText(""); reload(); }, (e: Error) => alert(`Не сохранилось: ${e.message}`)).finally(() => setBusy(false));
   };
   return (
-    <section style={{ margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
+    <section id={c.id} style={{ scrollMarginTop: 12, margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -165,6 +165,7 @@ function Talk() {
 export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
   const { colors, set } = useColors();
+  useEffect(() => { const h = decodeURIComponent(location.hash.slice(1)); if (data && h) document.getElementById(h)?.scrollIntoView(); }, [data]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Heard />{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;

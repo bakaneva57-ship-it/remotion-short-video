@@ -11,6 +11,11 @@ const GROUPS: [string, string][] = [["inserts", "Согласовать вста
 export default function ForYou() {
   const { data, error, reload } = useLoad(api.me);
   const vids = useLoad(api.videos);
+  // 19.11 её вопрос «почему в "Мне" не отображается»: допущенные карусели — в «Оценить черновик»; «Посмотрела» помнит ревизию в браузере.
+  const cars = useLoad(api.carousels);
+  const [carSeen, setCarSeen] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem("me-carousels-seen") || "{}"); } catch { return {}; } });
+  const seeCar = (k: string) => { const n = { ...carSeen, [k]: true }; setCarSeen(n); try { localStorage.setItem("me-carousels-seen", JSON.stringify(n)); } catch { /* без памяти */ } };
+  const carRows = (cars.data ?? []).filter((c) => c.review?.allowed && !c.published).map((c) => ({ c, k: `${c.id}@${c.review?.revision ?? ""}` })).filter((x) => !carSeen[x.k]);
   const [pick, setPick] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
   const [own, setOwn] = useState<Record<string, string>>({});
@@ -84,7 +89,17 @@ export default function ForYou() {
         <h1>Мне</h1>
         <p>Всё, где нужно ваше решение. Посмотрели — нажмите «Посмотрела», пункт уйдёт вниз в «Уже решено».</p>
       </header>
-      {data.tasks.length === 0 && <p className="me-empty">От вас сейчас ничего не нужно.</p>}
+      {carRows.length > 0 && (
+        <section className="section">
+          <h2>Оценить карусель <span className="muted small">{carRows.length}</span></h2>
+          <ul className="me-list">{carRows.map(({ c, k }) => (
+            <li key={k} className="me-row">
+              <div className="me-text"><b>Карусель «{c.title || c.name}»</b><p className="small muted">{c.slides.length} слайдов{c.review?.taste_score ? ` · Критик ${c.review.taste_score}` : ""}</p></div>
+              <div className="me-btns"><Link className="btn" to={`/carousels#${c.id}`}>Открыть</Link><button onClick={() => seeCar(k)}>Посмотрела</button></div>
+            </li>))}</ul>
+        </section>
+      )}
+      {data.tasks.length === 0 && carRows.length === 0 && <p className="me-empty">От вас сейчас ничего не нужно.</p>}
       {!!data.fixing?.length && (
         <section className="section me-fixing">
           <h2>Чинит Claude <span className="muted small">{data.fixing.length}</span></h2>
