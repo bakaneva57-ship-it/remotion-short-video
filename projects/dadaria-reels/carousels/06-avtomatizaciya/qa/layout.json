@@ -1,5 +1,5 @@
 {
-  "revision": "b6198334c391d34f055d6b25c3e00a6b472709713041860655f26ba5be53f135",
+  "revision": "38a5db944bd1e2d6c52f344d095e79b0ecdb72dae2ad1e3dd71835513b132a93",
   "slides": [
     {
       "slide": 1,
@@ -189,40 +189,40 @@
           {
             "text": "Моя боль была с монтажом",
             "font_size": 70,
-            "pixels": 9681,
-            "p10_ratio": 12.15,
+            "pixels": 9695,
+            "p10_ratio": 11.94,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
             "font_size": 42,
-            "pixels": 6307,
-            "p10_ratio": 14.1,
+            "pixels": 6320,
+            "p10_ratio": 15.18,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
             "font_size": 42,
-            "pixels": 6292,
-            "p10_ratio": 15.77,
+            "pixels": 6319,
+            "p10_ratio": 15.89,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
             "font_size": 42,
-            "pixels": 6409,
-            "p10_ratio": 16.87,
+            "pixels": 6423,
+            "p10_ratio": 17.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я люблю монтировать. Но контента нужно много, и форматы получаются не ",
             "font_size": 42,
-            "pixels": 5050,
-            "p10_ratio": 17.95,
+            "pixels": 5068,
+            "p10_ratio": 18.62,
             "bad_fraction": 0,
             "passed": true
           }
@@ -295,10 +295,18 @@
       "blocks": [
         {
           "x": 65,
-          "y": 939.09375,
+          "y": 395,
           "right": 1015,
-          "bottom": 1265,
-          "text": "До и послеДо: монтирую руками или жду монтажёра.После: я менеджер",
+          "bottom": 523.875,
+          "text": "До и послеДо: монтирую руками или жду монтажёра.",
+          "class": "tb"
+        },
+        {
+          "x": 450,
+          "y": 740,
+          "right": 1015,
+          "bottom": 987.96875,
+          "text": "После: я менеджер системы. Говорю, что хочу, Claude и нейронки со",
           "class": "tb"
         }
       ],
@@ -310,57 +318,73 @@
         "lines": [
           {
             "text": "До и после",
-            "font_size": 70,
-            "pixels": 3372,
-            "p10_ratio": 12.24,
+            "font_size": 60,
+            "pixels": 2414,
+            "p10_ratio": 6.56,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "До:",
             "font_size": 42,
-            "pixels": 799,
-            "p10_ratio": 18.74,
+            "pixels": 816,
+            "p10_ratio": 8.2,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "монтирую руками или жду монтажёра.",
             "font_size": 42,
-            "pixels": 6187,
-            "p10_ratio": 13.88,
+            "pixels": 6146,
+            "p10_ratio": 8.72,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "После:",
-            "font_size": 42,
-            "pixels": 1426,
-            "p10_ratio": 17.36,
+            "font_size": 40,
+            "pixels": 1307,
+            "p10_ratio": 19.68,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
-            "font_size": 42,
-            "pixels": 5758,
-            "p10_ratio": 16.44,
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают ролик",
+            "font_size": 40,
+            "pixels": 3035,
+            "p10_ratio": 19.68,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
-            "font_size": 42,
-            "pixels": 6784,
-            "p10_ratio": 17.87,
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают ролик",
+            "font_size": 40,
+            "pixels": 3450,
+            "p10_ratio": 19.68,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают, я пр",
-            "font_size": 42,
-            "pixels": 2967,
-            "p10_ratio": 18.64,
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают ролик",
+            "font_size": 40,
+            "pixels": 3920,
+            "p10_ratio": 19.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают ролик",
+            "font_size": 40,
+            "pixels": 3395,
+            "p10_ratio": 19.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "я менеджер системы. Говорю, что хочу, Claude и нейронки собирают ролик",
+            "font_size": 40,
+            "pixels": 2577,
+            "p10_ratio": 19.68,
             "bad_fraction": 0,
             "passed": true
           }
