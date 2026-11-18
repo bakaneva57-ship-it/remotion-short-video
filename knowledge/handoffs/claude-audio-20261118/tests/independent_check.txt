@@ -1,0 +1,9 @@
+work/1_left_only.m4a
+ c0 [Parsed_volumedetect_1 @ 0xc110609c0] mean_volume: -21.1 dB
+ c1 [Parsed_volumedetect_1 @ 0xb270409c0] mean_volume: -91.0 dB
+work/fixed_1_left_only.m4a
+ c0 [Parsed_volumedetect_1 @ 0x70b00d080] mean_volume: -21.1 dB
+ c1 [Parsed_volumedetect_1 @ 0xbd700d080] mean_volume: -21.1 dB
+work/4_stereo.m4a
+ c0 [Parsed_volumedetect_1 @ 0x73ac109c0] mean_volume: -21.1 dB
+ c1 [Parsed_volumedetect_1 @ 0x9a10509c0] mean_volume: -21.1 dB

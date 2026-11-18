@@ -1,0 +1,86 @@
+[
+  {
+    "case": "case1_left_active_right_silent.aac",
+    "desc": "Левый активный, правый тихий",
+    "expect_fix": true,
+    "actual_fix": true,
+    "passed": true,
+    "info": {
+      "l_db": -21.1,
+      "r_db": -91.0,
+      "diff": 69.9,
+      "mono_input": false,
+      "needs_fix": true,
+      "active_ch": "c0",
+      "note": "канал c0 активен (-21.1 дБ), другой мёртв (-91.0 дБ)"
+    },
+    "filter": "pan=stereo|c0=c0|c1=c0"
+  },
+  {
+    "case": "case2_left_silent_right_active.aac",
+    "desc": "Правый активный, левый тихий",
+    "expect_fix": true,
+    "actual_fix": true,
+    "passed": true,
+    "info": {
+      "l_db": -91.0,
+      "r_db": -21.1,
+      "diff": 69.9,
+      "mono_input": false,
+      "needs_fix": true,
+      "active_ch": "c1",
+      "note": "канал c1 активен (-21.1 дБ), другой мёртв (-91.0 дБ)"
+    },
+    "filter": "pan=stereo|c0=c1|c1=c1"
+  },
+  {
+    "case": "case3_true_mono.aac",
+    "desc": "Настоящее моно",
+    "expect_fix": false,
+    "actual_fix": false,
+    "passed": true,
+    "info": {
+      "l_db": null,
+      "r_db": null,
+      "diff": null,
+      "mono_input": true,
+      "needs_fix": false,
+      "note": "каналов 1, исправление неприменимо"
+    },
+    "filter": ""
+  },
+  {
+    "case": "case4_true_stereo.aac",
+    "desc": "Настоящее стерео (разные сигналы)",
+    "expect_fix": false,
+    "actual_fix": false,
+    "passed": true,
+    "info": {
+      "l_db": -21.1,
+      "r_db": -21.1,
+      "diff": 0.0,
+      "mono_input": false,
+      "needs_fix": false,
+      "active_ch": null,
+      "note": "стерео в норме (разница 0.0 дБ < 25.0 дБ)"
+    },
+    "filter": ""
+  },
+  {
+    "case": "case5_one_channel_very_quiet.aac",
+    "desc": "Один канал очень тихий (~-60 дБ)",
+    "expect_fix": true,
+    "actual_fix": true,
+    "passed": true,
+    "info": {
+      "l_db": -21.2,
+      "r_db": -80.8,
+      "diff": 59.6,
+      "mono_input": false,
+      "needs_fix": true,
+      "active_ch": "c0",
+      "note": "канал c0 активен (-21.2 дБ), другой мёртв (-80.8 дБ)"
+    },
+    "filter": "pan=stereo|c0=c0|c1=c0"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "status": "ready_for_review",
+  "reason": "Патч создан совместно с работой Codex. 5/5 базовых тестов + тест блокировки channel_swap пройдены. Охватывает 3 непокрытых пути: etot_build.py, final_render.py, critic.py. Render_deliver.sh патч — от Codex. Оригиналы не изменены.",
+  "files_changed": [
+    "engine/factory/audio_channels.py (НОВЫЙ — Codex: полный детектор с window-анализом, блокирует partial/swap)",
+    "tools/audio_check.py (НОВЫЙ — Claude Code: тонкая обёртка для tools/ конвейеров)",
+    "tools/etot_build.py (ПАТЧ — fix raw-клипа при создании base.mp4, до tighten_pauses)",
+    "tools/final_render.py (ПАТЧ — fix перед loudnorm чистовика)",
+    "engine/factory/critic.py (ПАТЧ — проверка channel_balance в Проверяющем на base.mp4)",
+    "engine/remotion/scripts/render_deliver.sh (ПАТЧ — Codex: gate проверка финала перед выдачей)"
+  ],
+  "not_covered": [
+    "engine/remotion/scripts/build_kurchanov.py",
+    "engine/remotion/scripts/build_kurchanov2.py"
+  ],
+  "tests": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "details": [
+      "case1 left_active/right_silent → fixable ✓",
+      "case2 left_silent/right_active → fixable ✓",
+      "case3 true_mono → ok (не трогать) ✓",
+      "case4 true_stereo → ok (не трогать) ✓",
+      "case5 one_channel_very_quiet → fixable ✓",
+      "work/5_alternating channel_swap → RuntimeError (blocked) ✓"
+    ]
+  },
+  "diff": "changes.diff",
+  "apply_command": "git apply knowledge/handoffs/claude-audio-20261118/changes.diff",
+  "python_for_critic": "/Users/darabakaneva/content-factory/engine/remotion/.venv/bin/python3",
+  "note_numpy": "audio_channels.py требует numpy — уже есть в engine/remotion/.venv; critic.py тоже его использует",
+  "next_step_codex": "1. git apply changes.diff; 2. проверить на реальном ролике: python3 engine/factory/audio_channels.py check <source.mp4>; 3. добавить 'одно ухо' в EXAM_FORMS critic.py; 4. опционально: build_kurchanov.py",
+  "created_by": "Claude Code (Sonnet 4.6) + Codex (audio_channels.py, render_deliver.sh)",
+  "created_at": "2026-11-18"
+}

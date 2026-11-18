@@ -5,6 +5,13 @@ import { api, type Carousel } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
+import { Collapse } from "../ui/Collapse";
+
+// 18.11 её просьба: скачанные карусели сворачиваются в одну строку (запоминается в этом браузере).
+const foldKey = (c: Carousel) => `carousel-fold:${c.id}`;
+const getFold = (c: Carousel) => { try { return localStorage.getItem(foldKey(c)) === "1"; } catch { return false; } };
+const putFold = (c: Carousel, v: boolean) => { try { localStorage.setItem(foldKey(c), v ? "1" : "0"); } catch { /* без памяти */ } };
+const STATUS: Record<string, [string, string]> = { waiting: ["ждёт исполнителя", "#b26a00"], working: ["в работе", "#1f6feb"], applied: ["сделано", "#1a7f37"], rejected: ["не делаем", "#777"] };
 
 const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}?v=${c.review?.revision ?? "legacy"}`;
 
@@ -12,7 +19,12 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
   const [big, setBig] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [fold, setFoldState] = useState(() => getFold(c));
+  const [showDone, setShowDone] = useState(false);
+  const setFold = (v: boolean) => { setFoldState(v); putFold(c, v); };
   const n = c.slides.length;
+  const openNotes = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
+  const doneNotes = c.notes.filter((x) => x.status === "applied" || x.status === "rejected");
   useEffect(() => {
     if (big === null) return;
     const k = (e: KeyboardEvent) => {
@@ -30,10 +42,19 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
   return (
     <section style={{ marginBottom: 18 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
-        <h3 style={{ margin: 0 }}>{c.title} <small className="muted">{c.project} · {n} слайдов</small></h3>
+        <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
+        <span style={{ display: "flex", gap: 8 }}>
+        <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
-          style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }}>Скачать все слайды (ZIP)</a>}
+          style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }} onClick={() => setTimeout(() => setFold(true), 300)}>Скачать все слайды (ZIP)</a>}
+        </span>
       </div>
+      {!fold && <>
+      {c.origin && <p className="small muted" style={{ margin: "0 0 10px" }}>
+        <a href={c.origin.permalink} target="_blank" rel="noreferrer">Исходный рилс ↗</a>
+        {c.origin.views != null && <> · {c.origin.views.toLocaleString("ru")} просмотров на {new Date(c.origin.measured).toLocaleDateString("ru", { day: "numeric", month: "short" })}</>}
+        {c.origin.trial_status === "unknown" && <> · статус «пробный» не подтверждён</>}
+      </p>}
       {c.review?.required && <div className="pm-card" style={{ marginBottom: 10, padding: "10px 12px" }}>
         <b>{c.review.verdict}</b>
         <span> · Техническая проверка: {c.review.technical_passed ? "пройдена" : "в работе"}</span>
@@ -53,7 +74,10 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
         <VoiceTextarea value={text} rows={2} placeholder="Правка к карусели: что поменять (номер слайда и суть)" onValueChange={setText} style={{ flex: 1 }} />
         <button disabled={busy || !text.trim()} onClick={save}>Сохранить правку</button>
       </div>
-      {c.notes.map((x) => <p key={x.id} className="muted" style={{ margin: "4px 0 0" }}>{x.time.slice(0, 16).replace("T", " ")}: {x.text}</p>)}
+      {openNotes.map((x) => <Note key={x.id} x={x} />)}
+      {doneNotes.length > 0 && <button type="button" className="kit-link" onClick={() => setShowDone(!showDone)}>{showDone ? "скрыть сделанные правки" : `сделанные правки: ${doneNotes.length}`}</button>}
+      {showDone && doneNotes.map((x) => <Note key={x.id} x={x} />)}
+      </>}
       {big !== null && (
         <div onClick={() => setBig(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.85)", zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
           <button onClick={(e) => { e.stopPropagation(); setBig(Math.max(0, big - 1)); }}>←</button>
@@ -66,6 +90,16 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
   );
 }
 
+// Правка с ходом работы: ждёт → в работе → сделано (что именно). Длинный текст свёрнут до 2 строк.
+function Note({ x }: { x: Carousel["notes"][number] }) {
+  const [label, color] = STATUS[x.status ?? "waiting"] ?? STATUS.waiting;
+  return <div style={{ margin: "6px 0 0", fontSize: 14 }}>
+    <span style={{ color, fontWeight: 600 }}>● {label}</span> <span className="muted">{x.time.slice(5, 16).replace("T", " ")}</span>
+    {x.what && <span className="muted"> · {x.what}</span>}
+    <Collapse lines={2}><span className="muted">{x.text}</span></Collapse>
+  </div>;
+}
+
 // 18.11 её слова: «разговоры про карусели перенесла в карусели… плашка, что я могу подкидывать идеи… вопросы от Клода…
 // план — 2 карусели в день». Сверху плашка-идея, ниже идеи и вопросы-интервью, ещё ниже готовые карусели.
 function Talk() {
@@ -75,7 +109,7 @@ function Talk() {
       <b>💬 Подкинуть идею или историю</b> <span className="muted">— о чём могу рассказать, что понравилось. Можно голосом 🎙. План: 2 карусели в день</span>
       <AnswerBox placeholder="Например: могу рассказать, как переехала во Вьетнам и первый заказ…" onSend={(t) => api.findingIdea(t).then(() => setK(k + 1))} />
     </div>
-    <FindingsList key={k} page="carousels" />
+    <details style={{ marginTop: 8 }}><summary className="muted">Идеи и вопросы Claude (развернуть)</summary><FindingsList key={k} page="carousels" /></details>
   </div>;
 }
 
@@ -83,5 +117,5 @@ export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload}>Обновить карусели</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} />)}</div>;
 }

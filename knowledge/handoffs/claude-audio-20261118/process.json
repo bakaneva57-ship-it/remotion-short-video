@@ -1,0 +1,11 @@
+{
+  "session": "5dc1031c-180b-4ff7-af18-2e8931269755",
+  "status": "finished",
+  "started": "2026-11-18T13:06:09.300755+07:00",
+  "task": "t-mono-audio",
+  "job": "knowledge/handoffs/claude-audio-20261118",
+  "returncode": 0,
+  "finished": "2026-11-18T13:15:58.953946+07:00",
+  "acknowledged": true,
+  "result_available": true
+}
