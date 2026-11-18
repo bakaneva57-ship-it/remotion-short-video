@@ -119,7 +119,8 @@ async function req<T>(url: string, init?: RequestInit): Promise<T> {
 const post = <T,>(url: string, body: unknown) =>
   req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
-export type Carousel = { origin?: { permalink: string; views: number | null; measured: string; trial_status: string; selection: string } | null; review?: { required: boolean; allowed: boolean; revision: string; verdict: string; technical_passed?: boolean; taste_score?: number | null; criteria?: Record<string, { score: number; reason: string }>; reviewer?: string }; id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string; status?: string; what?: string; resolved?: string | null }[] };
+export type CarouselPublished = { account: string; media_id: string; permalink: string; posted: string; measures: { label: string; day: number | null; time: string; metrics: Record<string, number> }[] };
+export type Carousel = { published?: CarouselPublished | null; origin?: { permalink: string; views: number | null; measured: string; trial_status: string; selection: string } | null; review?: { required: boolean; allowed: boolean; revision: string; verdict: string; technical_passed?: boolean; taste_score?: number | null; criteria?: Record<string, { score: number; reason: string }>; reviewer?: string }; id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string; status?: string; what?: string; resolved?: string | null }[] };
 export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
@@ -172,6 +173,7 @@ export const api = {
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   carousels: () => req<Carousel[]>("/api/carousels"),
+  carouselPublish: (project: string, name: string, permalink: string) => post<{ published: CarouselPublished }>(`/api/carousels/${project}/${name}/publish`, { permalink }),
   carouselNote: (project: string, name: string, text: string) => post<{ event: string }>(`/api/carousels/${project}/${name}/notes`, { text }),
   threads: () => req<ThreadsData>("/api/threads"),
   findingIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/findings/idea", { text }),

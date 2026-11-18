@@ -1,7 +1,7 @@
 import { VoiceTextarea } from "../ui/VoiceField";
 // «Карусели» (17.11): ленты слайдов 1080×1350 из projects/*/carousels/*/png, клик — крупно со стрелками, под каждой поле «Правка» (событие carousel.note в Базу).
 import { useEffect, useState } from "react";
-import { api, type Carousel } from "../api";
+import { api, type Carousel, type CarouselPublished } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
@@ -49,7 +49,9 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
           style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }} onClick={() => setTimeout(() => setFold(true), 300)}>Скачать все слайды (ZIP)</a>}
         </span>
       </div>
+      {c.published && <Stats p={c.published} />}
       {!fold && <>
+      {!c.published && c.review?.allowed !== false && <PublishLink c={c} reload={reload} />}
       {c.origin && <p className="small muted" style={{ margin: "0 0 10px" }}>
         <a href={c.origin.permalink} target="_blank" rel="noreferrer">Исходный рилс ↗</a>
         {c.origin.views != null && <> · {c.origin.views.toLocaleString("ru")} просмотров на {new Date(c.origin.measured).toLocaleDateString("ru", { day: "numeric", month: "short" })}</>}
@@ -88,6 +90,32 @@ function One({ c, reload }: { c: Carousel; reload: () => void }) {
       )}
     </section>
   );
+}
+
+// Выложенная карусель: замеры 1-й, 3-й, 7-й день (её решение 18.11). Служба tools/carousel_stats.py делает их сама.
+const METRICS: [string, string][] = [["views", "Просмотры"], ["reach", "Охват"], ["likes", "Лайки"], ["comments", "Комм."], ["saved", "Сохр."], ["shares", "Репосты"]];
+function Stats({ p }: { p: CarouselPublished }) {
+  const posted = new Date(p.posted);
+  const next = [1, 3, 7].find((d) => !p.measures.some((m) => m.day === d));
+  const fmt = (d: Date) => d.toLocaleString("ru", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return <div className="pm-card" style={{ marginBottom: 10, padding: "10px 12px" }}>
+    <b>Выложена</b> <span className="muted">{fmt(posted)} · <a href={p.permalink} target="_blank" rel="noreferrer">пост ↗</a> · @{p.account}</span>
+    <table style={{ marginTop: 6, fontSize: 14, borderCollapse: "collapse" }}>
+      <thead><tr><th style={{ textAlign: "left", paddingRight: 14 }}>Замер</th>{METRICS.map(([, t]) => <th key={t} style={{ paddingRight: 14 }}>{t}</th>)}</tr></thead>
+      <tbody>{p.measures.map((m) => <tr key={m.time}><td style={{ paddingRight: 14 }}>{m.label}</td>{METRICS.map(([k]) => <td key={k} style={{ textAlign: "center", paddingRight: 14 }}>{m.metrics[k] ?? "—"}</td>)}</tr>)}</tbody>
+    </table>
+    {next && <p className="small muted" style={{ margin: "6px 0 0" }}>Следующий замер — {next}-й день, {fmt(new Date(posted.getTime() + next * 86400000))}, сам.</p>}
+  </div>;
+}
+
+function PublishLink({ c, reload }: { c: Carousel; reload: () => void }) {
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const go = () => { setBusy(true); api.carouselPublish(c.project, c.name, url.trim()).then(() => { setUrl(""); reload(); }, (e: Error) => alert(`Не связалось: ${e.message}`)).finally(() => setBusy(false)); };
+  return <div style={{ display: "flex", gap: 8, margin: "0 0 8px" }}>
+    <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Выложила? Вставь ссылку на пост — буду снимать цифры 1-й, 3-й, 7-й день" style={{ flex: 1 }} />
+    <button disabled={busy || !url.includes("instagram.com/")} onClick={go}>Выложила</button>
+  </div>;
 }
 
 // Правка с ходом работы: ждёт → в работе → сделано (что именно). Длинный текст свёрнут до 2 строк.

@@ -263,7 +263,7 @@ def _carousel_dirs() -> list[Path]:
 @app.get("/api/carousels")
 def carousels() -> list[dict[str, Any]]:
     from .paths import PROJECTS
-    from . import notes as N, carousel_critic as C
+    from . import notes as N, carousel_critic as C, carousel_stats as CS
     res = N._resolutions()
     out = []
     for png in _carousel_dirs():
@@ -285,7 +285,7 @@ def carousels() -> list[dict[str, Any]]:
         if str(source.get('permalink', '')).startswith('https://www.instagram.com/reel/'):
             origin = {k: source.get(k) for k in ['permalink', 'views', 'measured', 'trial_status', 'selection']}
 
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin,
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out
@@ -340,6 +340,27 @@ def carousel_download(project: str, name: str) -> Response:
     filename = quote(f"{project}-{name}.zip", safe="")
     return Response(archive.getvalue(), media_type="application/zip",
                     headers={"Content-Disposition": f"attachment; filename*=UTF-8''{filename}", "Cache-Control": "no-store"})
+
+
+class CarouselPublishIn(BaseModel):
+    permalink: str = ""
+
+
+@app.post("/api/carousels/{project}/{name}/publish")
+def carousel_publish(project: str, name: str, body: CarouselPublishIn) -> dict[str, Any]:
+    """Она выложила карусель: связать с постом dadaria_ai и сразу сделать первый замер (дальше — 1/3/7 день по службе)."""
+    from . import carousel_stats as CS, insta
+    folder = next((p.parent for p in _carousel_dirs() if p.parent.name == name and p.parents[2].name == project), None)
+    if folder is None:
+        raise HTTPException(404, "нет такой карусели")
+    if "instagram.com/" not in body.permalink:
+        raise HTTPException(400, "нужна ссылка на пост Instagram")
+    try:
+        CS.link(folder, body.permalink.strip())
+        CS.measure(folder)
+    except insta.InstaError as e:
+        raise HTTPException(409, str(e)) from e
+    return {"published": CS.read(folder)}
 
 
 class CarouselNoteIn(BaseModel):
