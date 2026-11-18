@@ -66,6 +66,20 @@ class CarouselGateTest(unittest.TestCase):
     def test_truncated_png_blocks(self):
         p = self.folder / 'png/01.png'; p.write_bytes(p.read_bytes()[:24])
         self.assertFalse(C.check(self.folder)['allowed'])
+    def test_new_build_requires_contrast_evidence(self):
+        (self.folder / 'review-policy.json').write_text('{"contrast_required":true}')
+        self.assertFalse(C.check(self.folder)['allowed'])
+    def test_feedback_brief_must_be_reviewed_and_current(self):
+        import hashlib
+        brief = self.folder / 'review-brief.json'
+        brief.write_text(json.dumps({'items':[{'id':'hook','requirement':'Понятная причина читать'}]}))
+        self.assertFalse(C.check(self.folder)['allowed'])
+        self.taste['brief_revision'] = hashlib.sha256(brief.read_bytes()).hexdigest()
+        self.taste['feedback'] = {'hook':{'addressed':True,'evidence':'Слайд1: конкретная проблема и польза'}}
+        self.write()
+        self.assertTrue(C.check(self.folder)['allowed'])
+        brief.write_text(json.dumps({'items':[{'id':'hook','requirement':'Новое замечание пользователя'}]}))
+        self.assertFalse(C.status(self.folder)['allowed'])
     def test_wrong_dimensions_blocks(self):
         (self.folder / 'png/01.png').write_bytes(b'not png'); self.write()
         self.assertFalse(C.check(self.folder)['allowed'])

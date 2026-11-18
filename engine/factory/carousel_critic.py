@@ -59,6 +59,15 @@ def check(folder: Path) -> dict[str, Any]:
     for name in sorted(used):
         info = catalog.get(name, {})
         add('photo-source-' + name, bool(info), f'{name}: есть первичный каталог')
+        try:
+            from PIL import Image
+            with Image.open(pool.parent / name) as image:
+                spread = max(hi - lo for lo, hi in image.convert('RGB').getextrema())
+            photo_ok = spread > 3
+        except (OSError, ValueError, ImportError):
+            photo_ok = False
+        add('photo-visible-' + name, photo_ok, f'{name}: фото декодируется и не является пустым/чёрным экспортом')
+
         if info.get('есть_лицо'):
             try:
                 taken = date.fromisoformat(info.get('съёмка', ''))
@@ -77,6 +86,8 @@ def check(folder: Path) -> dict[str, Any]:
         errors = s.get('errors', ['Нет результата DOM'])
         valid = isinstance(errors, list) and all(isinstance(e, str) for e in errors)
         add(f'layout-{s.get("slide")}', valid and not errors, '; '.join(errors) if valid and errors else 'Поля, изображения, текст и пересечения в норме' if valid else 'Повреждён DOM отчёт')
+    if _read_object(folder / 'review-policy.json').get('contrast_required'):
+        add('contrast', bool(slides) and all(isinstance(s.get('contrast'), dict) and s['contrast'].get('passed') is True and bool(s['contrast'].get('lines')) for s in slides), 'Измерен контраст букв на реальном фоне всех слайдов')
     technical = bool(checks) and all(c['ok'] for c in checks)
     taste = _read_object(folder / 'critic/taste.json')
     raw_criteria = taste.get('criteria', {})
@@ -87,6 +98,14 @@ def check(folder: Path) -> dict[str, Any]:
                 and taste.get('viewed_slides') == list(range(1, len(files) + 1)) and bool(taste.get('sources'))
                 and taste.get('blockers') == [] and all(criteria[k]['score'] >= 80 for k in CRITERIA))
     score = round(sum(criteria[k]['score'] for k in CRITERIA) / len(CRITERIA), 1) if complete else None
+    brief = _read_object(folder / 'review-brief.json')
+    requirements = brief.get('items', [])
+    if requirements:
+        brief_hash = hashlib.sha256((folder / 'review-brief.json').read_bytes()).hexdigest()
+        feedback = taste.get('feedback', {})
+        covered = isinstance(feedback, dict) and all(isinstance(item, dict) and isinstance(feedback.get(item.get('id')), dict)
+                  and feedback[item['id']].get('addressed') is True and bool(feedback[item['id']].get('evidence')) for item in requirements)
+        taste_ok = taste_ok and covered and taste.get('brief_revision') == brief_hash
     allowed = technical and taste_ok and score is not None and score >= 85
     return dict(revision=version, technical={'passed': technical, 'checks': checks}, taste=taste,
                 taste_score=score, allowed=allowed, verdict='Можно смотреть' if allowed else 'На доработке')
@@ -119,7 +138,7 @@ def status(folder: Path) -> dict[str, Any]:
     # Любое изменение файлов/отзывов/каталога инвалидирует кэш до выдачи.
     files = sorted((folder / 'html').glob('*.html')) + sorted((folder / 'png').glob('*.png'))
     files += [folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
-              folder / 'review-policy.json', folder.parents[1] / 'media/photo-pool/pool.json']
+              folder / 'review-policy.json', folder / 'review-brief.json', folder.parents[1] / 'media/photo-pool/pool.json']
     signature = []
     try:
         for file in files:

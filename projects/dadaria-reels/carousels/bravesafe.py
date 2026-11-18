@@ -13,7 +13,7 @@ CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;ove
 .scr{position:absolute;border-radius:28px;box-shadow:0 0 0 1px #222}
 '''
 def render(D,pages):
-    (D/"review-policy.json").write_text('{"required":true,"reason":"Новая сборка: Проверяющий и Критик до показа"}\n')
+    (D/"review-policy.json").write_text('{"required":true,"contrast_required":true,"reason":"Новая сборка: Проверяющий и Критик до показа"}\n')
     (D/'html').mkdir(exist_ok=True);(D/'png').mkdir(exist_ok=True)
     # Более короткая версия не наследует хвост; ничего не удаляем, переносим в архив.
     for sub, ext in [('html', '.html'), ('png', '.png')]:
