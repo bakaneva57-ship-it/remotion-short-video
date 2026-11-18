@@ -2171,6 +2171,21 @@ def instagram_recipe_filmed(item_id: str, body: RecipeFilmedIn) -> dict[str, Any
         raise HTTPException(400, str(e)) from e
 
 
+class RecipeCommentIn(BaseModel):
+    text: str
+
+
+@app.post("/api/instagram/recipe/{item_id}/comment")
+def instagram_recipe_comment(item_id: str, body: RecipeCommentIn) -> dict[str, Any]:
+    from . import daily_recipe as DR
+    try:
+        row = DR.comment(item_id, body.text)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+    _save_answer("recipe", item_id, "комментарий к рефу дня", body.text)
+    return row
+
+
 @app.get("/api/instagram/recipe/{item_id}/context")
 def instagram_recipe_context(item_id: str) -> dict[str, Any]:
     from . import daily_recipe as DR

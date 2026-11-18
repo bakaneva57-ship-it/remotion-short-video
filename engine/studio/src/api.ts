@@ -132,11 +132,12 @@ export type InstaReel = { id: string; permalink: string; posted: string; caption
 export type RecipeContext = { id: string; topic: string; reference: string; author: string; mechanism: string };
 export type DailyRecipe = { date: string; measured: string; note: string; cards: {
   id: string; url: string; author: string; title: string; views: number; ratio: number; posted?: string;
-  measured: string; mechanism: string; why: string; topics: string[]; analysis: string; selected_topic: number | null;
+  measured: string; mechanism: string; why: string; topics: string[]; analysis: string; selected_topic: number | null; comments?: { time: string; text: string }[];
 }[] };
 
 export const api = {
   dailyRecipe: () => req<DailyRecipe>("/api/instagram/recipe"),
+  recipeComment: (id: string, text: string) => post<{ time: string; text: string }>(`/api/instagram/recipe/${encodeURIComponent(id)}/comment`, { text }),
   recipeFilmed: (id: string, topic: number) => post<{ ok: boolean; upload_url: string; context: RecipeContext }>(`/api/instagram/recipe/${encodeURIComponent(id)}/filmed`, { topic }),
   recipeContext: (id: string) => req<RecipeContext>(`/api/instagram/recipe/${encodeURIComponent(id)}/context`),
   insertsPlan: (id: string) => req<{ items: PlanItem[]; total: number; decided: number; exists: boolean; norm?: { duration: number; need: number | null; sample?: string } | null }>(`/api/videos/${encodeURIComponent(id)}/inserts-plan`),

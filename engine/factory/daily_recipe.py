@@ -118,3 +118,16 @@ def context(item_id: str, *, root: Path = ROOT) -> dict:
     with _locked(root) as folder:
         _, _, card = _card(folder, item_id)
         return context_from(card)
+
+
+def comment(item_id: str, text: str, *, root: Path = ROOT) -> dict:
+    """Её комментарий к рефу дня (18.11: «давать свои комментарии… неподходящие рефы»). Хранится в карточке дня."""
+    text = text.strip()
+    if not text:
+        raise ValueError('пустой комментарий')
+    with _locked(root) as folder:
+        path, data, card = _card(folder, item_id)
+        row = {'time': datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(timespec='seconds'), 'text': text}
+        card.setdefault('comments', []).append(row)
+        _save(path, data)
+        return row

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, type DailyRecipe as Recipe } from "../api";
 import { Problem, useLoad } from "./useLoad";
+import { AnswerBox } from "./AnswerBox";
 import "./daily-recipe.css";
 
 function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
@@ -11,6 +12,7 @@ function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [analysis, setAnalysis] = useState("");
+  const [comments, setComments] = useState<{ time: string; text: string }[]>(card.comments ?? []);
   const send = async () => {
     setBusy(true); setError("");
     try { const result = await api.recipeFilmed(card.id, topic); navigate(result.upload_url); }
@@ -18,7 +20,7 @@ function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
     finally { setBusy(false); }
   };
   return <article className="recipe-card">
-    <div className="recipe-metrics"><span>{card.author}</span><span>{card.views.toLocaleString("ru")} просмотров · {card.ratio.toLocaleString("ru", { maximumFractionDigits: 1 })}× медианы</span></div>
+    <div className="recipe-metrics"><span>{card.author} · {card.url.includes("youtube") ? "YouTube" : card.url.includes("tiktok") ? "TikTok" : "Instagram"}</span><span>{card.views.toLocaleString("ru")} просмотров · {card.ratio.toLocaleString("ru", { maximumFractionDigits: 1 })}× медианы</span></div>
     <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3>
     <p className="recipe-mechanism">{card.mechanism}</p>
     <details><summary>Почему выбрали и что снять</summary>
@@ -33,6 +35,8 @@ function RecipeCard({ card }: { card: Recipe["cards"][number] }) {
     </details>
     <div className="recipe-action"><button type="button" onClick={send} disabled={busy || topic < 0}>{busy ? "Сохраняю…" : card.selected_topic !== null ? "Загрузить исходник" : "Снято → в монтаж"}</button>
       <span>{topic < 0 ? "Раскрой темы и выбери снятую" : "Дальше — загрузка исходника"}</span></div>
+    <AnswerBox placeholder="Твой комментарий: подходит ли реф, что не так (можно голосом)" answers={comments}
+      onSend={(t) => api.recipeComment(card.id, t).then((r) => setComments([...comments, r]))} />
     {error && <p role="alert">{error}</p>}
   </article>;
 }
