@@ -1,24 +1,24 @@
 {
-  "revision": "a630de91b8d2349cc9fc0c577b210a534e7250e3e2ae3fbae39dbc7b1d4cb279",
+  "revision": "6afb13af2fd3de44848f4d79f36982ce72180df769086a234b6f90de1d5a97ec",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 65,
-          "y": 170,
+          "y": 825,
           "right": 1015,
-          "bottom": 463.75,
-          "text": "Я собрала своюмонтажную студию,не будучипрограммистом",
-          "class": "cvhd"
+          "bottom": 1073.9375,
+          "text": "1. Я собрала монтажнуюстудию, не будучипрограммистом",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 770,
+          "y": 1120,
           "right": 1015,
-          "bottom": 879.1875,
-          "text": "Покажу, как работаюнад роликом изнутри",
-          "class": "cvsub"
+          "bottom": 1265,
+          "text": "Покажу, почему я это сделалаи как теперь работаю с роликами.",
+          "class": "panel04"
         }
       ],
       "errors": [],
@@ -28,50 +28,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Я собрала свою",
-            "font_size": 68,
-            "pixels": 9553,
-            "p10_ratio": 18.35,
+            "text": "1. Я собрала монтажную",
+            "font_size": 61,
+            "pixels": 8893,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "монтажную студию,",
-            "font_size": 68,
-            "pixels": 11923,
-            "p10_ratio": 18.61,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "не будучи",
-            "font_size": 68,
-            "pixels": 6225,
-            "p10_ratio": 14.46,
+            "text": "студию, не будучи",
+            "font_size": 61,
+            "pixels": 6769,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "программистом",
-            "font_size": 68,
-            "pixels": 9988,
-            "p10_ratio": 13.37,
+            "font_size": 61,
+            "pixels": 6546,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Покажу, как работаю",
-            "font_size": 42,
-            "pixels": 2355,
-            "p10_ratio": 18.33,
+            "text": "Покажу, почему я это сделала",
+            "font_size": 35,
+            "pixels": 2422,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "над роликом изнутри",
-            "font_size": 42,
-            "pixels": 2478,
-            "p10_ratio": 13.62,
+            "text": "и как теперь работаю с роликами.",
+            "font_size": 35,
+            "pixels": 2735,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           }
@@ -85,25 +77,33 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 249.1875,
-          "text": "Нахожу тему",
-          "class": "hd04"
+          "bottom": 412.234375,
+          "text": "2. Я люблю монтировать.Но роликов нужно много",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 310,
-          "right": 1015,
-          "bottom": 810,
+          "y": 425,
+          "right": 505,
+          "bottom": 865,
           "text": "",
-          "class": "evb"
+          "class": "pic"
+        },
+        {
+          "x": 545,
+          "y": 425,
+          "right": 1015,
+          "bottom": 865,
+          "text": "",
+          "class": "pic"
         },
         {
           "x": 65,
-          "y": 1065,
+          "y": 935,
           "right": 1015,
-          "bottom": 1271.46875,
-          "text": "Каждое утро — варианты роликов.Выбираю то, про что мне самой есть",
-          "class": "yp"
+          "bottom": 1181.375,
+          "text": "Хотелось пробовать новые форматы.А время уходило на сам монтаж.Я ",
+          "class": "panel04"
         }
       ],
       "errors": [],
@@ -113,34 +113,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Нахожу тему",
-            "font_size": 72,
-            "pixels": 5672,
-            "p10_ratio": 14.33,
+            "text": "2. Я люблю монтировать.",
+            "font_size": 59,
+            "pixels": 8606,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Каждое утро — варианты роликов.",
-            "font_size": 38,
-            "pixels": 4110,
-            "p10_ratio": 13.23,
+            "text": "Но роликов нужно много",
+            "font_size": 59,
+            "pixels": 6977,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Выбираю то, про что мне самой есть что рассказать.",
-            "font_size": 38,
-            "pixels": 4695,
-            "p10_ratio": 13.23,
+            "text": "Но роликов нужно много",
+            "font_size": 59,
+            "pixels": 2483,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Выбираю то, про что мне самой есть что рассказать.",
-            "font_size": 38,
-            "pixels": 1404,
-            "p10_ratio": 13.23,
+            "text": "Хотелось пробовать новые форматы.",
+            "font_size": 37,
+            "pixels": 3479,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А время уходило на сам монтаж.",
+            "font_size": 37,
+            "pixels": 3056,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я решила попробовать передать эту часть ИИ.",
+            "font_size": 37,
+            "pixels": 4280,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           }
@@ -154,25 +170,25 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 249.1875,
-          "text": "Сценарий и монтаж",
-          "class": "hd04"
+          "bottom": 346.15625,
+          "text": "3. Прошу Claudeнайти удачные заходы",
+          "class": "title04"
         },
         {
-          "x": 250,
-          "y": 310,
-          "right": 830,
-          "bottom": 950,
+          "x": 65,
+          "y": 395,
+          "right": 1015,
+          "bottom": 820,
           "text": "",
           "class": "evb"
         },
         {
           "x": 65,
-          "y": 1000,
+          "y": 870,
           "right": 1015,
-          "bottom": 1198.546875,
-          "text": "Сценарий согласую голосом.Для монтажа показываю пример стиля.На э",
-          "class": "wp"
+          "bottom": 1106,
+          "text": "Прошу найти ролики в моей нише,которые набрали больше обычного у ",
+          "class": "panel04"
         }
       ],
       "errors": [],
@@ -182,34 +198,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Сценарий и монтаж",
-            "font_size": 72,
-            "pixels": 7825,
-            "p10_ratio": 20.86,
+            "text": "3. Прошу Claude",
+            "font_size": 59,
+            "pixels": 5147,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сценарий согласую голосом.",
-            "font_size": 36,
-            "pixels": 2560,
-            "p10_ratio": 14.68,
+            "text": "найти удачные заходы",
+            "font_size": 59,
+            "pixels": 8048,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Для монтажа показываю пример стиля.",
-            "font_size": 36,
-            "pixels": 3554,
-            "p10_ratio": 14.68,
+            "text": "Прошу найти ролики в моей нише,",
+            "font_size": 35,
+            "pixels": 2902,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На экране — мой готовый ролик.",
-            "font_size": 36,
-            "pixels": 2748,
-            "p10_ratio": 14.68,
+            "text": "которые набрали больше обычного у автора.",
+            "font_size": 35,
+            "pixels": 3709,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "К каждому нужны удачный заход",
+            "font_size": 35,
+            "pixels": 2703,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "и тема, которую я могу раскрыть на своём опыте.",
+            "font_size": 35,
+            "pixels": 3816,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           }
@@ -223,33 +255,33 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 249.1875,
-          "text": "Сначала автопроверка",
-          "class": "hd04"
+          "bottom": 283.4375,
+          "text": "4. Собираем сценарий",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 310,
-          "right": 1015,
-          "bottom": 466.3125,
-          "text": "До меня ролик проходит проверку.Технические ошибки ловит сам.",
-          "class": "gp"
-        },
-        {
-          "x": 65,
-          "y": 570,
-          "right": 1015,
-          "bottom": 850,
+          "y": 355,
+          "right": 495,
+          "bottom": 1025,
           "text": "",
-          "class": "evb"
+          "class": "pic"
+        },
+        {
+          "x": 535,
+          "y": 390,
+          "right": 1015,
+          "bottom": 818.375,
+          "text": "Выбираю тему.Потом голосом объясняю,что хочу сказать.Claude помог",
+          "class": "panel04"
         },
         {
           "x": 65,
-          "y": 935,
+          "y": 1120,
           "right": 1015,
-          "bottom": 1137.484375,
-          "text": "На экране — таймлайн ролика.Смотрю результат и говорю,что ещё нуж",
-          "class": "wp"
+          "bottom": 1221.375,
+          "text": "Сначала согласуем мысль.Потом я снимаю видео.",
+          "class": "body04"
         }
       ],
       "errors": [],
@@ -259,50 +291,74 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Сначала автопроверка",
-            "font_size": 72,
-            "pixels": 9172,
-            "p10_ratio": 15.19,
+            "text": "4. Собираем сценарий",
+            "font_size": 62,
+            "pixels": 8468,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "До меня ролик проходит проверку.",
-            "font_size": 38,
-            "pixels": 4544,
-            "p10_ratio": 8.81,
+            "text": "Выбираю тему.",
+            "font_size": 36,
+            "pixels": 1466,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Технические ошибки ловит сам.",
-            "font_size": 38,
-            "pixels": 3947,
-            "p10_ratio": 8.81,
+            "text": "Потом голосом объясняю,",
+            "font_size": 36,
+            "pixels": 1322,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На экране — таймлайн ролика.",
-            "font_size": 37,
-            "pixels": 2770,
-            "p10_ratio": 14.68,
+            "text": "Потом голосом объясняю,",
+            "font_size": 36,
+            "pixels": 967,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Смотрю результат и говорю,",
-            "font_size": 37,
-            "pixels": 2599,
-            "p10_ratio": 14.68,
+            "text": "что хочу сказать.",
+            "font_size": 36,
+            "pixels": 1342,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "что ещё нужно поправить.",
-            "font_size": 37,
-            "pixels": 2297,
-            "p10_ratio": 14.68,
+            "text": "Claude помогает",
+            "font_size": 36,
+            "pixels": 1539,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "собрать сценарий.",
+            "font_size": 36,
+            "pixels": 1743,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала согласуем мысль.",
+            "font_size": 39,
+            "pixels": 2757,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом я снимаю видео.",
+            "font_size": 39,
+            "pixels": 2520,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           }
@@ -316,33 +372,49 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 249.1875,
-          "text": "Правки рядом с роликом",
-          "class": "hd04"
+          "bottom": 339.4375,
+          "text": "5. Показываю пример монтажа",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 320,
+          "y": 345,
+          "right": 495,
+          "bottom": 385.109375,
+          "text": "Референс UGC",
+          "class": "label04"
+        },
+        {
+          "x": 585,
+          "y": 345,
           "right": 1015,
-          "bottom": 670,
+          "bottom": 385.109375,
+          "text": "Мой ролик",
+          "class": "label04"
+        },
+        {
+          "x": 65,
+          "y": 405,
+          "right": 495,
+          "bottom": 1095,
           "text": "",
-          "class": "evb"
+          "class": "pic"
+        },
+        {
+          "x": 585,
+          "y": 405,
+          "right": 1015,
+          "bottom": 1095,
+          "text": "",
+          "class": "pic"
         },
         {
           "x": 65,
-          "y": 790,
+          "y": 1140,
           "right": 1015,
-          "bottom": 946.3125,
-          "text": "Говорю, что поменять — голосом или текстом.Прямо под видео.",
-          "class": "yp"
-        },
-        {
-          "x": 65,
-          "y": 1080,
-          "right": 1015,
-          "bottom": 1233.65625,
-          "text": "«Здесь грустная история.Давай фото без улыбки».",
-          "class": "wp"
+          "bottom": 1228.375,
+          "text": "Беру подачу заголовка, подписей и вставок.Справа мой ролик. Други",
+          "class": "body04"
         }
       ],
       "errors": [],
@@ -352,42 +424,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Правки рядом с роликом",
-            "font_size": 72,
-            "pixels": 9465,
-            "p10_ratio": 16.02,
+            "text": "5. Показываю пример монтажа",
+            "font_size": 56,
+            "pixels": 6783,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Говорю, что поменять — голосом или текстом.",
-            "font_size": 38,
-            "pixels": 5133,
-            "p10_ratio": 13.23,
+            "text": "5. Показываю пример монтажа",
+            "font_size": 56,
+            "pixels": 3042,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Прямо под видео.",
-            "font_size": 38,
-            "pixels": 2253,
-            "p10_ratio": 13.23,
+            "text": "Референс UGC",
+            "font_size": 34,
+            "pixels": 1588,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "«Здесь грустная история.",
-            "font_size": 37,
-            "pixels": 2264,
-            "p10_ratio": 14.68,
+            "text": "Мой ролик",
+            "font_size": 34,
+            "pixels": 1098,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Давай фото без улыбки».",
-            "font_size": 37,
-            "pixels": 2340,
-            "p10_ratio": 14.68,
+            "text": "Беру подачу заголовка, подписей и вставок.",
+            "font_size": 34,
+            "pixels": 3471,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Справа мой ролик. Другие примеры есть в профиле.",
+            "font_size": 34,
+            "pixels": 4183,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           }
@@ -401,25 +481,41 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 249.1875,
-          "text": "Результат — здесь же",
-          "class": "hd04"
+          "bottom": 283.4375,
+          "text": "6. Сначала проверяем",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 310,
+          "y": 350,
           "right": 1015,
-          "bottom": 760,
+          "bottom": 650,
+          "text": "",
+          "class": "pic"
+        },
+        {
+          "x": 65,
+          "y": 690,
+          "right": 1015,
+          "bottom": 925,
           "text": "",
           "class": "evb"
         },
         {
           "x": 65,
-          "y": 895,
+          "y": 945,
           "right": 1015,
-          "bottom": 1051.3125,
-          "text": "Скачиваю ролик. Описание тоже здесь —можно скопировать.",
-          "class": "wp"
+          "bottom": 985.109375,
+          "text": "На экране таймлайн ролика",
+          "class": "label04"
+        },
+        {
+          "x": 65,
+          "y": 1030,
+          "right": 1015,
+          "bottom": 1220.5,
+          "text": "Проверяющий ищет технические ошибки.Например, паузы и подписи за ",
+          "class": "panel04"
         }
       ],
       "errors": [],
@@ -429,26 +525,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Результат — здесь же",
-            "font_size": 72,
-            "pixels": 7860,
-            "p10_ratio": 15.59,
+            "text": "6. Сначала проверяем",
+            "font_size": 62,
+            "pixels": 7996,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Скачиваю ролик. Описание тоже здесь —",
-            "font_size": 38,
-            "pixels": 4004,
-            "p10_ratio": 14.68,
+            "text": "На экране таймлайн ролика",
+            "font_size": 34,
+            "pixels": 2758,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "можно скопировать.",
-            "font_size": 38,
-            "pixels": 1980,
-            "p10_ratio": 14.68,
+            "text": "Проверяющий ищет технические ошибки.",
+            "font_size": 35,
+            "pixels": 3620,
+            "p10_ratio": 11.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, паузы и подписи за краем кадра.",
+            "font_size": 35,
+            "pixels": 3667,
+            "p10_ratio": 11.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом я сама смотрю, что получилось.",
+            "font_size": 35,
+            "pixels": 2990,
+            "p10_ratio": 11.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -462,25 +574,41 @@
           "x": 65,
           "y": 170,
           "right": 1015,
-          "bottom": 328.375,
-          "text": "Хочешь собрать такую же?",
-          "class": "hd04"
+          "bottom": 352.875,
+          "text": "7. Говорю, что поменять",
+          "class": "title04"
         },
         {
           "x": 65,
-          "y": 340,
+          "y": 375,
           "right": 1015,
-          "bottom": 496.3125,
-          "text": "Пиши в директ — расскажу,как поставить такой процесс под себя.",
-          "class": "gp"
+          "bottom": 765,
+          "text": "",
+          "class": "evb"
         },
         {
           "x": 65,
-          "y": 600,
+          "y": 805,
           "right": 1015,
-          "bottom": 756.3125,
-          "text": "Загрузи исходник, покажи пример стиля.Объясни голосом, что хочешь",
-          "class": "wp"
+          "bottom": 973.375,
+          "text": "«Здесь грустная история.Давай фото без улыбки».",
+          "class": "panel04"
+        },
+        {
+          "x": 65,
+          "y": 1000,
+          "right": 465,
+          "bottom": 1270,
+          "text": "",
+          "class": "pic"
+        },
+        {
+          "x": 495,
+          "y": 1000,
+          "right": 1015,
+          "bottom": 1186.5625,
+          "text": "Пишу или говорю голосом.Правка остаётсяпод нужным роликом.",
+          "class": "panel04"
         }
       ],
       "errors": [],
@@ -490,58 +618,252 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Хочешь собрать такую же?",
-            "font_size": 72,
-            "pixels": 9299,
-            "p10_ratio": 18.49,
+            "text": "7. Говорю, что поменять",
+            "font_size": 62,
+            "pixels": 5059,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Хочешь собрать такую же?",
-            "font_size": 72,
-            "pixels": 1423,
-            "p10_ratio": 14.14,
+            "text": "7. Говорю, что поменять",
+            "font_size": 62,
+            "pixels": 4338,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Пиши в директ — расскажу,",
+            "text": "«Здесь грустная история.",
+            "font_size": 44,
+            "pixels": 3529,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Давай фото без улыбки».",
+            "font_size": 44,
+            "pixels": 3667,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пишу или говорю голосом.",
+            "font_size": 34,
+            "pixels": 2069,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Правка остаётся",
+            "font_size": 34,
+            "pixels": 1323,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "под нужным роликом.",
+            "font_size": 34,
+            "pixels": 1712,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 65,
+          "y": 170,
+          "right": 1015,
+          "bottom": 352.875,
+          "text": "8. Забираю готовый ролик",
+          "class": "title04"
+        },
+        {
+          "x": 65,
+          "y": 380,
+          "right": 1015,
+          "bottom": 850,
+          "text": "",
+          "class": "evb"
+        },
+        {
+          "x": 65,
+          "y": 890,
+          "right": 1015,
+          "bottom": 988.78125,
+          "text": "Когда всё устраивает, скачиваю файл.Описание тоже здесь, можно ск",
+          "class": "body04"
+        },
+        {
+          "x": 65,
+          "y": 1040,
+          "right": 1015,
+          "bottom": 1260,
+          "text": "",
+          "class": "pic"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "8. Забираю готовый ролик",
+            "font_size": 62,
+            "pixels": 7665,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8. Забираю готовый ролик",
+            "font_size": 62,
+            "pixels": 2535,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда всё устраивает, скачиваю файл.",
             "font_size": 38,
-            "pixels": 3375,
-            "p10_ratio": 8.81,
+            "pixels": 3890,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "как поставить такой процесс под себя.",
+            "text": "Описание тоже здесь, можно скопировать.",
             "font_size": 38,
-            "pixels": 4738,
-            "p10_ratio": 8.81,
+            "pixels": 4264,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 65,
+          "y": 170,
+          "right": 1015,
+          "bottom": 348.375,
+          "text": "9. Хочешь собрать такую же?",
+          "class": "title04"
+        },
+        {
+          "x": 65,
+          "y": 390,
+          "right": 495,
+          "bottom": 1070,
+          "text": "",
+          "class": "pic"
+        },
+        {
+          "x": 545,
+          "y": 460,
+          "right": 1015,
+          "bottom": 810.34375,
+          "text": "Напиши в директ,какую задачу хочешьпередать ИИ.Расскажу,с чего на",
+          "class": "panel04"
+        },
+        {
+          "x": 65,
+          "y": 1115,
+          "right": 1015,
+          "bottom": 1257.375,
+          "text": "Эту карусель я тоже наговорила голосом.Собрали её с ИИ.",
+          "class": "panel04"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "9. Хочешь собрать такую же?",
+            "font_size": 60,
+            "pixels": 6432,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Загрузи исходник, покажи пример стиля.",
+            "text": "9. Хочешь собрать такую же?",
+            "font_size": 60,
+            "pixels": 3599,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши в директ,",
             "font_size": 38,
-            "pixels": 3982,
-            "p10_ratio": 14.68,
+            "pixels": 1835,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Объясни голосом, что хочешь. Дальше — ИИ.",
+            "text": "какую задачу хочешь",
             "font_size": 38,
-            "pixels": 4208,
-            "p10_ratio": 14.68,
+            "pixels": 2100,
+            "p10_ratio": 11.08,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Эта карусель тоже собрана с ИИ — я наговорила голосом",
-            "font_size": 29,
-            "pixels": 2813,
-            "p10_ratio": 16.29,
+            "text": "передать ИИ.",
+            "font_size": 38,
+            "pixels": 1451,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Расскажу,",
+            "font_size": 38,
+            "pixels": 1046,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "с чего начать.",
+            "font_size": 38,
+            "pixels": 1222,
+            "p10_ratio": 11.08,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эту карусель я тоже наговорила голосом.",
+            "font_size": 34,
+            "pixels": 3168,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Собрали её с ИИ.",
+            "font_size": 34,
+            "pixels": 1439,
+            "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           }

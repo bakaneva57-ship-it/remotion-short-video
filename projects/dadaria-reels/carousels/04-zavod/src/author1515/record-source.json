@@ -1,0 +1,62 @@
+[
+  {
+    "file": "reference-ugc.jpg",
+    "source": "projects/dadaria-reels/media/2026-11-12-исходники/94b40c6734674b57b8098939d978cda8.MP4",
+    "seconds": 0.8,
+    "native_size": [
+      720,
+      1280
+    ],
+    "note": "Реальный референс UGC, @alinasaginbayeva, knowledge/styles/yujisi.md"
+  },
+  {
+    "file": "result-ugc.jpg",
+    "source": "/Users/darabakaneva/Movies/Ролики/ЧИСТОВЫЕ/ochki-danang.mp4",
+    "seconds": 0.8,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "note": "Её реальный чистовик, style:yujisi, videos/ochki-danang/PASSPORT.md"
+  },
+  {
+    "file": "her-cover.jpg",
+    "source": "projects/dadaria-reels/media/clip-inserts/ochki-danang/01/source.mp4",
+    "seconds": 3,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "note": "Её собственный исходник IMG_0214, подтверждён паспортом"
+  },
+  {
+    "file": "her-story.jpg",
+    "source": "projects/dadaria-reels/media/clip-inserts/girl-men/01/source.mp4",
+    "seconds": 12,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "note": "Её собственный исходник IMG_0131, подтверждён паспортом"
+  },
+  {
+    "file": "her-voice.jpg",
+    "source": "projects/dadaria-reels/media/clip-inserts/girl-men/01/source.mp4",
+    "seconds": 52,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "note": "Её собственный исходник IMG_0131, другой кадр"
+  },
+  {
+    "file": "her-final.jpg",
+    "source": "projects/dadaria-reels/media/clip-inserts/ochki-danang/01/source.mp4",
+    "seconds": 30,
+    "native_size": [
+      1080,
+      1920
+    ],
+    "note": "Её собственный исходник IMG_0214, другой кадр"
+  }
+]

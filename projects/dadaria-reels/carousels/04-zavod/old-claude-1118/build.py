@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""04, правка15:03: её причина,9понятныхшагов, настоящийUGCреференс/результат, светлыефото безкислотнойзелени."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import bravesafe as B
+D=Path(__file__).resolve().parent
+F='../../../media/photo-pool/'
+A='../src/author1515/'
+S='../src/evidence-1118/'
+B.CSS+='''
+@font-face{font-family:Anticva;src:url('../src/fonts/Anticva-Regular.otf') format('opentype');font-weight:400}
+html,body{background:#FBF7F2;color:#20252B}
+.back{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;object-position:50% 38%}
+.tint{position:absolute;inset:0;background:#ECD5D8}
+.title04{position:absolute;left:65px;right:65px;font:400 62px/1.12 Anticva,Georgia,serif;letter-spacing:-.7px;padding:22px 30px;border-radius:18px;background:#FBF7F2;color:#20252B}
+.body04{position:absolute;font-size:37px;line-height:1.3;font-weight:400;letter-spacing:-.2px;color:#20252B}
+.panel04{position:absolute;background:#FBF7F2;color:#20252B;border-radius:18px;padding:27px 31px;font-size:37px;line-height:1.3}
+.evb{position:absolute;margin:0;overflow:hidden;border-radius:18px;background:#fff}
+.evb img{display:block;width:100%;height:100%;object-fit:cover}
+.pic{position:absolute;margin:0;overflow:hidden;border-radius:18px;background:#eee}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.label04{position:absolute;font-size:34px;line-height:1.18;font-weight:500;color:#20252B}
+.small04{position:absolute;font-size:34px;line-height:1.25;color:#20252B}
+'''
+def background(file,own=False,pos='50% 38%'):
+ return f'<img class="back" src="{A+file if own else F+file}" style="object-position:{pos}">'
+def title(n,t,top=170,size=62):
+ return f'<h1 class="title04" data-block style="top:{top}px;font-size:{size}px">{n}. {t}</h1>'
+def panel(t,x,y,w=950,size=37,color='#FBF7F2'):
+ return f'<div class="panel04" data-block style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;background:{color}">{t}</div>'
+def text(t,x,y,w=950,size=37):
+ return f'<div class="body04" data-block style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px">{t}</div>'
+def photo(file,x,y,w,h,own=True,pos='50% 40%'):
+ return f'<figure class="pic" data-block style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="{A+file if own else F+file}" style="object-position:{pos}"></figure>'
+def screen(file,x,y,w,h,contain=False,pos='left top'):
+ return f'<figure class="evb" data-block style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="{S+file}" style="object-fit:{"contain" if contain else "cover"};object-position:{pos}"></figure>'
+def label(t,x,y,w=430):
+ return f'<div class="label04" data-block style="left:{x}px;top:{y}px;width:{w}px">{t}</div>'
+P=[
+ # 1. Её лицо остаётся видимым; текст защищён одной светлой карточкой, фото не затемнено.
+ background('her-cover.jpg',True,'50% 38%')+
+ title(1,'Я собрала монтажную<br>студию, не будучи<br>программистом',825,61)+
+ panel('Покажу, почему я это сделала<br>и как теперь работаю с роликами.',65,1120,size=35),
+ # 2. Личная причина прежде схемы.
+ title(2,'Я люблю монтировать.<br>Но роликов нужно много',size=59)+
+ photo('her-story.jpg',65,425,440,440,pos='50% 28%')+
+ photo('IMG_4877.jpg',545,425,470,440,False)+
+ panel('Хотелось пробовать новые форматы.<br>А время уходило на сам монтаж.<br><br>Я решила попробовать передать эту часть ИИ.',65,935,size=37,color='#ECD5D8'),
+ # 3. Конкретное задание вместо абстрактного «нахожу тему».
+ title(3,'Прошу Claude<br>найти удачные заходы',size=59)+
+ screen('02-topics.png',65,395,950,515)+
+ panel('Прошу найти ролики в моей нише,<br>которые набрали больше обычного у автора.<br>К каждому нужны удачный заход<br>и тема, которую я могу раскрыть на своём опыте.',65,960,size=35),
+ # 4. Её голосом формируется смысл, а не только комментарий после рендера.
+ title(4,'Собираем сценарий',size=62)+
+ photo('her-voice.jpg',65,355,430,670,pos='50% 30%')+
+ panel('Выбираю тему.<br><br>Потом голосом объясняю,<br>что хочу сказать.<br><br>Claude помогает<br>собрать сценарий.',535,390,480,36,color='#ECD5D8')+
+ text('Сначала согласуем мысль.<br>Потом я снимаю видео.',65,1120,size=39),
+ # 5. Реальный образец и реальный её ролик, роли изображений подписаны.
+ title(5,'Показываю пример монтажа',size=56)+
+ label('Референс UGC',65,320)+label('Мой ролик',585,320)+
+ photo('reference-ugc.jpg',65,385,430,705,pos='50% 32%')+
+ photo('result-ugc.jpg',585,385,430,705,pos='50% 32%')+
+ text('Беру подачу заголовка, подписей и вставок.<br>Справа мой ролик. Другие примеры есть в профиле.',65,1140,size=34),
+ # 6. Сохраняем честное различение таймлайна и отчёта проверяющего.
+ title(6,'Сначала проверяем',size=62)+
+ photo('IMG_2416.jpg',65,350,950,265,False,pos='50% 30%')+
+ screen('04-check-details.png',65,670,950,235)+
+ label('На экране таймлайн ролика',65,935,950)+
+ panel('Проверяющий ищет технические ошибки.<br>Например, паузы и подписи за краем кадра.<br>Потом я сама смотрю, что получилось.',65,1020,size=35,color='#E8E4AD'),
+ # 7. Светлое фото + карточки, без второго слоя общего затемнения.
+ background('IMG_7756.jpg')+
+ title(7,'Говорю, что поменять',size=62)+
+ screen('05-feedback.png',65,350,950,400,True)+
+ panel('«Здесь грустная история.<br>Давай фото без улыбки».',65,830,size=44,color='#ECD5D8')+
+ panel('Пишу или говорю голосом.<br>Правка остаётся под нужным роликом.',65,1100,size=36),
+ # 8. Показан настоящий готовый файл и его описание.
+ title(8,'Забираю готовый ролик',size=62)+
+ screen('06-ready.png',65,350,950,485,True)+
+ text('Когда всё устраивает, скачиваю файл.<br>Описание тоже здесь, можно скопировать.',65,900,size=38)+
+ photo('IMG_3749.jpg',65,1060,950,200,False,pos='50% 40%'),
+ # 9. Свободнее композиция, одна просьба написать и честная пометка про ИИ.
+ title(9,'Хочешь собрать такую же?',size=60)+
+ photo('her-final.jpg',65,390,430,680,pos='50% 35%')+
+ panel('Напиши в директ,<br>какую задачу хочешь<br>передать ИИ.<br><br>Расскажу,<br>с чего начать.',545,460,470,38,color='#ECD5D8')+
+ panel('Эту карусель я тоже наговорила голосом.<br>Собрали её с ИИ.',65,1170,size=34),
+]
+if __name__=='__main__':B.render(D,P)
