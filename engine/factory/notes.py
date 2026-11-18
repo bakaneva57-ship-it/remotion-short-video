@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import os
+
 from typing import Any
 
 from . import events as E
@@ -22,14 +24,25 @@ def _order_subject(subject: str) -> str:
     return subject.removesuffix("-note").removesuffix("-all")
 
 
-def _taken(subject: str) -> bool:
-    """Есть незакрытый заказ по этой нарезке/ролику, который уже взят (этап после «requested»)."""
+def who(actor: str) -> str:
+    """Имя исполнителя для Студии (18.11 её просьба: видно, кто сейчас работает над правкой)."""
+    return "Codex" if "codex" in actor else "Claude" if actor == "claude" else "скрипт" if actor.startswith("script:") else actor
+
+
+def actor() -> str:
+    """Кто пишет событие: FACTORY_ACTOR=codex у Codex, по умолчанию claude (схема Базы: codex → script:codex)."""
+    a = os.environ.get("FACTORY_ACTOR", "claude").strip().lower()
+    return "claude" if a in ("", "claude") else f"script:{a}"
+
+
+def _taken(subject: str) -> str | None:
+    """Исполнитель незакрытого взятого заказа по этой нарезке/ролику (этап после «requested») или None."""
     for r in W.requests():
         if _order_subject(r["event"]["subject"]) != subject or not r["updates"]:
             continue
         if r["updates"][-1]["data"]["stage"] not in ("done", "failed"):
-            return True
-    return False
+            return who(r["updates"][-1]["actor"])
+    return None
 
 
 def state(note: dict[str, Any], res: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -38,8 +51,9 @@ def state(note: dict[str, Any], res: dict[str, dict[str, Any]] | None = None) ->
     r = res.get(note["id"])
     if r:
         d = r["data"]
-        return {"status": d["status"], "what": d["what"], "version": d.get("version"), "resolved": r["time"]}
-    return {"status": "working" if _taken(note["subject"]) else "waiting", "what": "", "version": None, "resolved": None}
+        return {"status": d["status"], "what": d["what"], "version": d.get("version"), "resolved": r["time"], "who": who(r["actor"])}
+    t = _taken(note["subject"])
+    return {"status": "working" if t else "waiting", "what": "", "version": None, "resolved": None, "who": t}
 
 
 def pending(source: str = "") -> list[dict[str, Any]]:
@@ -74,7 +88,7 @@ def resolve(note_id: str, status: str, what: str, version: str = "") -> dict[str
     data: dict[str, Any] = {"note": note_id, "status": status, "what": what.strip()}
     if version:
         data["version"] = version
-    ev = E.emit("note.resolved", note["subject"], data, actor="claude", source="tools/factory note")
+    ev = E.emit("note.resolved", note["subject"], data, actor=actor(), source="tools/factory note")
     return {"event": ev["id"], "subject": note["subject"], "closed": _close_orders(note["subject"], what)}
 
 

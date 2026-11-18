@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import os
+
 import time
 from datetime import datetime, timedelta
 from typing import Any
@@ -57,7 +59,7 @@ def request(subject: str, kind: str, items: list[str], note: str = "") -> dict[s
                   actor="user", source="Студия: отдать в работу")
 
 
-def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "claude",
+def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "",
            force: bool = False) -> dict[str, Any]:
     req = next((r["event"] for r in requests() if r["event"]["id"] == request_id), None)
     if not req:
@@ -71,6 +73,9 @@ def update(request_id: str, stage: str, eta_min: float | None = None, note: str 
         data["eta"] = (datetime.now().astimezone() + timedelta(minutes=eta_min)).isoformat(timespec="seconds")
     if note:
         data["note"] = note
+    if not actor:  # FACTORY_ACTOR=codex у Codex → script:codex (видно в Студии, кто работает)
+        a = os.environ.get("FACTORY_ACTOR", "claude").strip().lower()
+        actor = "claude" if a in ("", "claude") else f"script:{a}"
     ev = E.emit("work.updated", req["subject"], data, actor=actor, source="tools/factory work")
     if stage == "done":
         _follow_up(req)

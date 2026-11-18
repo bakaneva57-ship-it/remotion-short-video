@@ -122,7 +122,7 @@ function PublishLink({ c, reload }: { c: Carousel; reload: () => void }) {
 function Note({ x }: { x: Carousel["notes"][number] }) {
   const [label, color] = STATUS[x.status ?? "waiting"] ?? STATUS.waiting;
   return <div style={{ margin: "6px 0 0", fontSize: 14 }}>
-    <span style={{ color, fontWeight: 600 }}>● {label}</span> <span className="muted">{x.time.slice(5, 16).replace("T", " ")}</span>
+    <span style={{ color, fontWeight: 600 }}>● {label}{x.who && x.status !== "waiting" ? ` · ${x.who}` : ""}</span> <span className="muted">{x.time.slice(5, 16).replace("T", " ")}</span>
     {x.what && <span className="muted"> · {x.what}</span>}
     <Collapse lines={2}><span className="muted">{x.text}</span></Collapse>
   </div>;
