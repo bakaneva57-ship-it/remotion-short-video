@@ -79,14 +79,7 @@ def check(folder: Path) -> dict[str, Any]:
             photo_ok = False
         add('photo-visible-' + name, photo_ok, f'{name}: фото декодируется и не является пустым/чёрным экспортом')
 
-        if info.get('есть_лицо'):
-            try:
-                taken = date.fromisoformat(info.get('съёмка', ''))
-                age = (date.today() - taken).days
-                fresh = 0 <= age <= 731
-            except ValueError:
-                fresh = False
-            add('portrait-date-' + name, fresh, f'{name}: портрет не старше двух лет; дата {info.get("съёмка", "неизвестна")}')
+        # 19.11 её решение: «можешь использовать все мои любые фотографии… даже в этом образе, не в этом образе» — проверка «портрет не старше двух лет» снята.
 
     layout = _read_object(folder / 'qa/layout.json')
     add('layout-version', layout.get('revision') == version, 'DOM проверен для текущей версии')
