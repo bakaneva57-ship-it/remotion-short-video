@@ -364,3 +364,6 @@ autopilot.for_you брал любой video.version_rendered. Исправлен
 - Симптом: при диктовке в поле ответа — «микрофон: service-not-allowed».
 - Причина: Web Speech API браузера шлёт звук во внешний сервис, в её браузере он запрещён.
 - Обход: запись MediaRecorder → `/api/transcribe` → локальный GigaAM на CPU (`engine/remotion/scripts/voice_note.py`). CoreML-провайдер падает — только CPUExecutionProvider.
+
+## 2026-11-18 — «dadaria не подключена» (ложно)
+Симптом: insta.me() показал bak.dariya, Claude сказал ей, что доступа к dadaria нет. Причина: второй аккаунт берётся только с INSTAGRAM_ACCOUNT=dadaria_ai (ключ INSTAGRAM_TOKEN__dadaria_ai в .env). Обход: перед выводом «нет доступа» — `cut -d= -f1 .env | grep INSTAGRAM` и проверить каждый ник.
