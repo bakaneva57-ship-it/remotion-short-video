@@ -15,5 +15,17 @@
   },
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "permissions": {
+    "allow": [
+      "Edit(projects/*/carousels/*/critic/taste.json)",
+      "Bash(tools/factory critic-carousel *)"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Критик каруселей (агент или Claude) записывает свою оценку в projects/*/carousels/*/critic/taste.json и запускает tools/factory critic-carousel — пользователь явно разрешила 18.11.2026 для всех каруселей"
+    ]
   }
 }
