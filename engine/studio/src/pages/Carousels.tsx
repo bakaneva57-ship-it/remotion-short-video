@@ -14,6 +14,19 @@ const getFold = (c: Carousel) => { try { return localStorage.getItem(foldKey(c))
 const putFold = (c: Carousel, v: boolean) => { try { localStorage.setItem(foldKey(c), v ? "1" : "0"); } catch { /* без памяти */ } };
 const STATUS: Record<string, [string, string]> = { waiting: ["ждёт исполнителя", "#b26a00"], working: ["в работе", "#1f6feb"], applied: ["сделано", "#1a7f37"], rejected: ["не делаем", "#777"] };
 
+// 19.11 её просьба: «в самом этом правила написать, чтобы я понимала, что ты их услышал… вверху».
+function Heard() {
+  const [text, setText] = useState("");
+  useEffect(() => { fetch("/api/doc?path=knowledge/formats/carousels/HEARD.md").then((r) => r.ok ? r.json() : null).then((d) => d && setText(d.text)).catch(() => {}); }, []);
+  if (!text) return null;
+  const lines = text.split("\n").filter((l) => l.trim() && !l.startsWith("# "));
+  return <details open className="card" style={{ marginBottom: 12, padding: "8px 12px" }}>
+    <summary><b>Правила каруселей: что я услышал из твоих правок</b></summary>
+    {lines.map((l, i) => l.startsWith("## ") ? <h4 key={i} style={{ margin: "8px 0 2px" }}>{l.slice(3)}</h4>
+      : <div key={i} style={{ fontSize: 13, lineHeight: 1.4 }}>{l.replace(/\*\*/g, "").replace(/`/g, "")}</div>)}
+  </details>;
+}
+
 const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/png/${f}?v=${c.review?.revision ?? "legacy"}`;
 
 function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; color?: string; onColor: (v: string) => void }) {
@@ -154,5 +167,5 @@ export default function Carousels() {
   const { colors, set } = useColors();
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div>{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Heard />{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
 }
