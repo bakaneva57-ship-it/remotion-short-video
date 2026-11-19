@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run the shared repository integrity checks before committing.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+exec python3 tools/check.py
