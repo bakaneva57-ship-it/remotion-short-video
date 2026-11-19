@@ -110,7 +110,7 @@ L='assets/library/'
 INS = [dict(**{'from': round(remap(a), 2), 'to': round(remap(b2), 2), 'src': L + f}) for a, b2, f in [(10.4, 13.4, 'жизнь-работа-за-ноутом/058-ноут-печатаю-клавиатура.mp4'), (30.9, 33.9, 'экран-монтаж-звук/119-монтажёр-за-пультом.mp4')]]
 E = 'etot/ad-spoteeq/logo-'
 def PL(n, a, crop, x, y, w): t0 = round(remap(a), 2); return dict(src=E + n + '.mp4', **{'from': t0, 'to': round(t0 + 2.6, 2)}, x=x, y=y, w=w, crop=crop)
-plates = [PL('394', 2.7, [20, 780, 1040, 380], 250, 1090, 580), PL('239', 22.4, [0, 660, 1080, 590], 250, 1060, 580), PL('391', 25.6, [40, 500, 1000, 900], 320, 1000, 440)]
+plates = [PL('394', 2.7, [20, 780, 1040, 380], 250, 1090, 580), PL('239', 22.4, [0, 660, 1080, 590], 250, 990, 580), PL('391', 25.6, [40, 500, 1000, 900], 320, 900, 440)]
 def wt(sub, nth=0, after=0):
     h = [w for w in words if sub in w['text'].lower() and w['s'] >= after]; return h[nth]['s']
 tp = wt('промокоду'); t_best = wt('реально'); t_price = wt('низким')
