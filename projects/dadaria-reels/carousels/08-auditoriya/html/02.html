@@ -59,6 +59,9 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .visual.photo img {object-fit:cover;object-position:center 44%}
 .story-page .visual.studio-screen{display:grid;place-items:center;background:transparent}
 .story-page .visual.studio-screen img{min-height:0;max-height:100%;object-fit:contain}
+.story-page .visual.studio-screen.fill{display:block;overflow:hidden}
+.story-page .visual.studio-screen.fill img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:var(--pos,50% 0%);border-radius:18px}
+.story-page .visual.studio-screen.zoom img{margin:0!important;transform:none!important;position:relative;left:0;width:175%;height:auto;max-width:none;object-fit:initial}
 .story-page .visual.studio-screen.bright img{filter:brightness(1.35) contrast(1.05)}
 .story-page .visual.studio-screen.pair{grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:16px;align-content:start}
 .story-page .visual.metric strong{position:absolute;left:38px;bottom:36px;padding:14px 28px;
