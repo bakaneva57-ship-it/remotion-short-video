@@ -101,6 +101,22 @@ def check(folder: Path) -> dict[str, Any]:
         add(f'layout-{s.get("slide")}', valid and not errors, '; '.join(errors) if valid and errors else 'Поля, изображения, текст и пересечения в норме' if valid else 'Повреждён DOM отчёт')
     if _read_object(folder / 'review-policy.json').get('contrast_required'):
         add('contrast', bool(slides) and all(isinstance(s.get('contrast'), dict) and s['contrast'].get('passed') is True and bool(s['contrast'].get('lines')) for s in slides), 'Измерен контраст букв на реальном фоне всех слайдов')
+    # 20.11 её слова: «минимум 10 слайдов… ты снова это забыла» (правило 18.11; 13 прошла с 6 слайдами) — кодом, не памятью.
+    if not _read_object(folder / 'review-policy.json').get('short_ok'):
+        add('min-slides', len(files) >= 10, f'{len(files)} слайдов, нужно ≥ 10 (её правило 18.11)')
+    # 20.11 её слова: «мы почему-то не читаем мои правки»: каждая её правка к карусели должна быть внесена в review-brief.json
+    # (source_event, sources[] или items[].source) — иначе допуска нет, сколько бы ни дал Критик.
+    try:
+        from . import events as _E
+        num = folder.name.split('-')[0]
+        brief_raw = (folder / 'review-brief.json').read_text() if (folder / 'review-brief.json').is_file() else ''
+        mine = [e for e in _E.find('feedback.said', f'video:{folder.parent.parent.name}/carousel-{num}') if e.get('actor') == 'user'
+                and len((e.get('data') or {}).get('quote', '')) > 25]
+        missed = [e for e in mine if e['id'] not in brief_raw]
+        add('her-edits', not missed, ('неучтённые её правки: ' + '; '.join(f"{e['time'][:16]} «{e['data']['quote'][:70]}…» ({e['id']})" for e in missed))[:600]
+            if missed else f'все её правки ({len(mine)}) внесены в review-brief.json')
+    except Exception as exc:  # noqa: BLE001 — проверка не должна ронять Студию
+        add('her-edits', False, f'не удалось прочитать её правки: {exc}')
     technical = bool(checks) and all(c['ok'] for c in checks)
     taste = _read_object(folder / 'critic/taste.json')
     raw_criteria = taste.get('criteria', {})
@@ -129,12 +145,24 @@ def save(folder: Path) -> dict[str, Any]:
     (folder / 'critic/report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     return result
 
+def editorial_decision(folder: Path, version: str) -> str | None:
+    acceptance = _read_object(folder / 'critic/acceptance.json')
+    if acceptance.get('accepted_by') != 'user' or not acceptance.get('source'):
+        return None
+    if acceptance.get('decision') == 'taken_in_work':
+        return 'taken_in_work'
+    if acceptance.get('revision') == version:
+        return 'preview' if acceptance.get('decision') == 'preview' else 'accepted'
+    return None
+
+
 def _status(folder: Path) -> dict[str, Any]:
     # Исключение только для конкретной версии, прямо принятой пользователем.
     acceptance = _read_object(folder / 'critic/acceptance.json')
     version = revision(folder)
     if acceptance.get('revision') == version and acceptance.get('accepted_by') == 'user' and acceptance.get('source'):
-        return {'required': False, 'revision': version, 'allowed': True, 'verdict': 'Принята тобой'}
+        verdict = 'Показ по твоей просьбе' if acceptance.get('decision') == 'preview' else 'Принята тобой'
+        return {'required': False, 'revision': version, 'allowed': True, 'verdict': verdict}
     result = check(folder)
     return {'required': True, 'revision': result['revision'], 'allowed': result['allowed'],
             'verdict': result['verdict'], 'technical_passed': result['technical']['passed'],
