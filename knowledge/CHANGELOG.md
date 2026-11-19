@@ -1,3 +1,9 @@
+# 19.11.2026 — ум команды: мозг вкуса, эталоны, замер; очередь Codex
+
+- Мозг вкуса: `knowledge/cd/dasha-vision.md` → «Что она считает важным» (9 пунктов из её правок, смысл раньше визуала). Подключён к `.claude/agents/critic.md`, `formats/carousels/RULES.md`, `roles/creative-director.md`, `AGENTS.md` (Codex). Архитектура `architecture/taste-brain-v0.1.md`.
+- Код `engine/factory/taste.py`: `tools/factory taste build` (170 её «да/нет» из Базы → `cd/etalons/etalons.md`), `taste agree` (совпадение Критика с ней: 1 из 23, 4 % по старым рецензиям). Слепой экзамен Критика с мозгом на 2 старых версиях: «на правки» 2/2, её правки названы сам (`cd/etalons/exam-2026-11-19.md`). В каркас истории добавлено поле «её мысль дословно».
+- Очередь Codex: `tools/codex_queue.py` (add/list/run), задания `knowledge/queue/*.md`, лог `sessions/codex-logs/queue-*.log`, события job.* в Базу. Проверено на задании 001: ACK, итог, событие. Служба `tools/launchd-codex-queue.plist` готова, включение — её командой. Архитектура `architecture/codex-queue-v0.1.md`.
+
 # 19.11.2026 — карусели 09, 03, 05, 06 и 07, вечер Codex
 
 - 09 получила коллажи с одеждой по свежим фото Даши. Для 03, 05, 06, 07 обновлены структура и сверка всех 25 пунктов HEARD. Прежние комплекты сохранены в `old-codex-before-heard-1119/`.

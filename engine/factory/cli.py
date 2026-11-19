@@ -369,6 +369,29 @@ def critic_exam_cmd(as_json: bool) -> None:
 
 
 
+@main.group("taste", help="Мозг вкуса: эталоны её да/нет (build) и совпадение Критика с ней (agree)")
+def taste_grp() -> None:
+    pass
+
+
+@taste_grp.command("build", help="Собрать эталоны её оценок из Базы → knowledge/cd/etalons/")
+@json_opt
+def taste_build(as_json: bool) -> None:
+    from . import taste as T
+    r = T.build()
+    click.echo(json.dumps(r, ensure_ascii=False, indent=2) if as_json else f"эталонов {r['total']}: {r['themes']} → {r['file']}")
+
+
+@taste_grp.command("agree", help="Совпадение вердикта Критика каруселей с её правками (цель ≥ 80 %)")
+@json_opt
+def taste_agree(as_json: bool) -> None:
+    from . import taste as T
+    r = T.agree()
+    s = f"{r['share']:.0%}" if r["share"] is not None else "нет данных"
+    click.echo(json.dumps(r, ensure_ascii=False, indent=2) if as_json else
+               f"совпало {r['match']} из {r['judged']} ({s}); без рецензии до правки {r['nodata']} → {r['file']}")
+
+
 def _style_must(style_id: str | None, video_id: str | None = None) -> dict:
     """Состав стиля из рецепта (knowledge/recipes/<стиль>.json → must) — для проверок Проверяющего «по стилю» (14.11)."""
     from . import rules
