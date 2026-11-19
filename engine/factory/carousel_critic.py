@@ -104,6 +104,16 @@ def check(folder: Path) -> dict[str, Any]:
     # 20.11 её слова: «минимум 10 слайдов… ты снова это забыла» (правило 18.11; 13 прошла с 6 слайдами) — кодом, не памятью.
     if not _read_object(folder / 'review-policy.json').get('short_ok'):
         add('min-slides', len(files) >= 10, f'{len(files)} слайдов, нужно ≥ 10 (её правило 18.11)')
+    # 20.11 исследование «как делают другие»: хук ≤ 12 слов (заголовок 1-го слайда)
+    try:
+        import re as _re
+        first = (folder / 'html/01.html').read_text(errors='ignore') if (folder / 'html/01.html').is_file() else ''
+        m = _re.search(r'<h[12][^>]*>(.*?)</h[12]>', first, _re.S) or _re.search(r'class="[^"]*\btitle\b[^"]*"[^>]*>(.*?)</', first, _re.S)
+        if m:
+            words = len(_re.sub(r'<[^>]+>', ' ', m.group(1)).split())
+            add('hook-length', words <= 12, f'хук: {words} слов (≤ 12)')
+    except OSError:
+        pass
     # 20.11 её слова: «мы почему-то не читаем мои правки»: каждая её правка к карусели должна быть внесена в review-brief.json
     # (source_event, sources[] или items[].source) — иначе допуска нет, сколько бы ни дал Критик.
     try:
