@@ -1,0 +1,56 @@
+{
+ "folder": "10-multik-cost",
+ "photos": 7,
+ "blockers": [],
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/cover.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/reel-reference.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/reel-style.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/hero.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/end.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/sound.jpg",
+   "slides": [
+    "06"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/story.jpg",
+   "slides": [
+    "08"
+   ],
+   "problems": []
+  }
+ ]
+}

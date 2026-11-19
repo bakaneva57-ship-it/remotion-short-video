@@ -20,7 +20,7 @@ QUEUE = ROOT / "knowledge/queue"
 LOGS = ROOT / "knowledge/sessions/codex-logs"
 LOCK = ROOT / "cache/codex-queue.lock"
 CODEX = Path.home() / ".antigravity-ide/extensions/openai.chatgpt-26.1111.21308-darwin-arm64/bin/macos-aarch64/codex"
-PER_DAY = 6
+PER_DAY = 12
 HEADER = ("Ты Codex на контент-заводе. Прочитай AGENTS.md (там же вкус: knowledge/cd/dasha-vision.md и knowledge/cd/etalons/etalons.md). "
           "Первая строка ответа — «ACK — Codex принял <задание>». Свой балл не ставь. Итог: что сделано, что не вышло, файлы — "
           "в knowledge/sessions/HANDOFF-{date}-CODEX-{name}.md. Chrome у тебя нет: PNG/QA/Критика не запускай, это сделает Claude.\n\nЗадание:\n")

@@ -1,0 +1,35 @@
+{
+ "folder": "08-auditoriya",
+ "photos": 4,
+ "blockers": [],
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-video.png",
+   "slides": [
+    "07"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-edit.png",
+   "slides": [
+    "08"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-questions.png",
+   "slides": [
+    "09"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/carousels-detail.png",
+   "slides": [
+    "10"
+   ],
+   "problems": []
+  }
+ ]
+}

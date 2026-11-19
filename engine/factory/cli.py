@@ -392,6 +392,21 @@ def taste_agree(as_json: bool) -> None:
                f"совпало {r['match']} из {r['judged']} ({s}); без рецензии до правки {r['nodata']} → {r['file']}")
 
 
+@main.command("retro", help="Собрать разбор «Работа над ошибками» за период")
+@click.option("--days", type=click.IntRange(1), default=7, show_default=True, help="Число календарных дней")
+@json_opt
+def retro_cmd(days: int, as_json: bool) -> None:
+    from . import retro
+
+    result = retro.run(days)
+    if as_json:
+        click.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        for index, gap in enumerate(result["top"], 1):
+            click.echo(f"{index}. {gap}")
+        click.echo(result["file"])
+
+
 def _style_must(style_id: str | None, video_id: str | None = None) -> dict:
     """Состав стиля из рецепта (knowledge/recipes/<стиль>.json → must) — для проверок Проверяющего «по стилю» (14.11)."""
     from . import rules

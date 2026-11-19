@@ -1,0 +1,28 @@
+{
+ "folder": "03-studio",
+ "photos": 3,
+ "blockers": [],
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_6546.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/05-feedback.png",
+   "slides": [
+    "10"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/ready-card-full.png",
+   "slides": [
+    "11"
+   ],
+   "problems": []
+  }
+ ]
+}

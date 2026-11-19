@@ -10,7 +10,7 @@ from approved_layout import palette, screen
 from heardlib import build
 from story_layout import story
 
-STUDIO_SCREEN = D.parent / '03-studio/src/ready-card-full.png'
+STUDIO_SCREEN = D.parent / '04-zavod/src/evidence-1118/01-overview.png'
 
 palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
 

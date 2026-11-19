@@ -10,16 +10,28 @@ from pathlib import Path
 LIB = Path.home() / "Pictures/Photos Library.photoslibrary"
 
 
+def matching_assets(words):
+    """UUID файлов с совпадением по меткам локального поиска «Фото»."""
+    query = (
+        "select distinct a.uuid_0, a.uuid_1 from groups g "
+        "join ga on ga.groupid=g.rowid join assets a on a.rowid=ga.assetid "
+        "where g.normalized_string like ? or g.content_string like ?"
+    )
+    with sqlite3.connect((LIB / 'database/search/psi.sqlite').as_uri() + '?mode=ro', uri=True) as db:
+        return {
+            str(uuid.UUID(bytes=struct.pack('<qq', u0, u1))).upper()
+            for word in words
+            for u0, u1 in db.execute(query, (f'%{word.lower()}%', f'%{word}%'))
+        }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("word")
     ap.add_argument("--video", action="store_true")
     ap.add_argument("--limit", type=int, default=20)
     a = ap.parse_args()
-    psi = sqlite3.connect(f"file:{LIB}/database/search/psi.sqlite?mode=ro", uri=True)
-    rows = psi.execute("select distinct a.uuid_0, a.uuid_1 from groups g join ga on ga.groupid=g.rowid join assets a on a.rowid=ga.assetid "
-                       "where g.normalized_string like ? or g.content_string like ?", (f"%{a.word.lower()}%", f"%{a.word}%")).fetchall()
-    uu = [str(uuid.UUID(bytes=struct.pack("<qq", u0, u1))).upper() for u0, u1 in rows]
+    uu = sorted(matching_assets([a.word]))
     db = sqlite3.connect(f"file:{LIB}/database/Photos.sqlite?mode=ro", uri=True)
     out = []
     for i in range(0, len(uu), 500):

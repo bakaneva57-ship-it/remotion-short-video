@@ -58,6 +58,14 @@ def workflow(*steps):
             f'<ol role="list">{rows}</ol></div>')
 
 
+denim_full = (D / "src/looks-1119/denim-full.jpg").as_uri()
+# Границы прежнего кадрирования в координатах полного фото 768×1024.
+denim_portrait = (
+    f'<figure class="visual"><img src="{denim_full}" alt="" '
+    'style="object-view-box:inset(262px 224px 52px 132px)"></figure>'
+)
+
+
 items = [
     (story(screen(D / "src/looks-1119/wide-leg.jpg"),
            'У меня случилась беда с <em>Shein</em>',
@@ -65,7 +73,7 @@ items = [
     (story(screen(D / "src/looks-1119/black-sport.jpg"),
            'Перевести первое сообщение я могу',
            ['Но потом надо понять, что ответила поддержка, и написать ей снова. И так с каждым сообщением.']), 'Языковой барьер'),
-    (story(outfits("looks-1119/garment.jpg", "details-r4/chain-and-knit.jpg"),
+    (story(outfits("IMG_2944.jpg", "details-r4/chain-and-knit.jpg"),
            'Я объяснила Клоду всё по-русски',
            ['Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.']), 'Что я рассказала'),
     (story(example('Пример запроса',
@@ -89,7 +97,7 @@ items = [
                    'Что хочу спросить у поддержки'),
            'Что рассказать Клоду про заказ',
            ['Если будешь пробовать, начни с того, что ты знаешь про свой заказ.']), 'Как составить свой запрос'),
-    (story(screen(D / "src/looks-1119/denim-full-tight.jpg"),
+    (story(denim_portrait,
            'А если нужно что-то решить, я выберу сама',
            ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.']), 'Где решаю я'),
     (story(outfits("looks-1119/scarf-detail.jpg", "looks-1119/brown.jpg"),

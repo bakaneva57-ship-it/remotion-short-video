@@ -125,7 +125,8 @@ def _passed(t: dict[str, Any]) -> tuple[bool, float | None]:
     return (avg >= 85 and min(scores) >= 80 and not t.get("blockers")), avg
 
 
-def agree() -> dict[str, Any]:
+def agree(*, since: datetime | None = None, until: datetime | None = None,
+          write: bool = True) -> dict[str, Any]:
     """Её правки каруселей против последней рецензии Критика ДО правки."""
     folders = {p.name[:2]: p for p in CAROUSELS.iterdir() if p.is_dir() and p.name[:2].isdigit()}
     pairs, match, miss, nodata = [], 0, 0, 0
@@ -134,6 +135,8 @@ def agree() -> dict[str, Any]:
         if r["type"] != "feedback.said" or not m or m.group(1) not in folders or not r["time"]:
             continue
         when = datetime.fromisoformat(r["time"]).timestamp()
+        if (since is not None and when < since.timestamp()) or (until is not None and when > until.timestamp()):
+            continue
         before = [x for x in _reviews(folders[m.group(1)]) if x[0] <= when]
         row = dict(carousel=folders[m.group(1)].name, time=r["time"], her=r["sign"], quote=r["quote"][:300], id=r["id"])
         if not before:
@@ -151,6 +154,8 @@ def agree() -> dict[str, Any]:
         pairs.append(row)
     judged = match + miss
     share = match / judged if judged else None
+    if not write:
+        return dict(match=match, judged=judged, share=share, nodata=nodata)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "pairs.jsonl").write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pairs))
     lines = ["# Совпадение Критика с ней (каруселям, по вердикту)", "",
