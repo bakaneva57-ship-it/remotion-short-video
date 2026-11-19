@@ -1,6 +1,7 @@
 """Offline proof of story-layout slides, using the generated markup as copy and asset source."""
 import importlib.util
 import json
+import math
 import re
 import sys
 import tempfile
@@ -50,13 +51,16 @@ def source(uri):
     return Path(unquote(urlparse(uri).path)).resolve()
 
 
-def photo(uri, size, position, contain=False, blur=False):
+def photo(uri, size, position, contain=False, blur=False, upscale=False):
     with Image.open(source(uri)) as file:
         image = ImageOps.exif_transpose(file).convert('RGB')
     if max(hi - lo for lo, hi in image.getextrema()) < 5:
         raise ValueError(f'Empty image {uri}')
     if contain:
-        image.thumbnail(size, Image.Resampling.LANCZOS)
+        if upscale:
+            image = ImageOps.contain(image, size, Image.Resampling.LANCZOS)
+        else:
+            image.thumbnail(size, Image.Resampling.LANCZOS)
     else:
         image = ImageOps.fit(image, size, Image.Resampling.LANCZOS, centering=position)
     return image.filter(ImageFilter.GaussianBlur(18)) if blur else image
@@ -69,34 +73,65 @@ def render(directory, artwork, slide, markup, scratch):
     heading = ImageFont.truetype(str(directory.parent / '04-zavod/src/fonts/Anticva-Regular.otf'), 60)
     copy = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 37)
     panel = ImageFont.truetype(str(directory.parent / '04-zavod/src/fonts/Anticva-Regular.otf'), 49)
-    caption_blocks = [(wrap(title, heading, 952), heading, 66, '#20252b', 18)]
-    caption_blocks.extend((wrap(p, copy, 952), copy, 56, '#25212a', 6) for p in paragraphs)
+    screen = ' studio-screen' in markup
+    player = ' studio-screen player' in markup
+    text_width = 430 if player else 952
+    caption_blocks = [(wrap(title, heading, text_width), heading, 66, '#20252b', 18)]
+    caption_blocks.extend((wrap(p, copy, text_width), copy, 56, '#25212a', 6) for p in paragraphs)
     text_height = sum(len(lines) * leading + gap for lines, _, leading, _, gap in caption_blocks)
     cover = 'class="story-page cover"' in markup
-    bottom = 'class="story-page bottom"' in markup
+    bottom = 'class="story-page bottom' in markup
     visual_top = 70 if cover else 160 if bottom else 160 + text_height + 26
     text_top = 1280 - text_height if cover or bottom else 160
     visual_bottom = text_top - 26 if cover or bottom else 1280
+    if screen:
+        uri = re.search(r'<img src="([^"]+)"', markup)[1]
+        with Image.open(source(uri)) as image:
+            limit = (488, 900) if player else (952, 760)
+            scale = min(limit[0] / image.width, limit[1] / image.height)
+            height = round(image.height * scale)
+        if player:
+            visual_top = round(120 + (1160 - height) / 2)
+            text_top = round(120 + (1160 - text_height) / 2)
+        else:
+            padding_top = 155 if bottom else 160
+            top = round(padding_top + (1280 - padding_top - height - 34 - text_height) / 2)
+            visual_top = top if bottom else top + text_height + 34
+            text_top = top + height + 34 if bottom else top
+        visual_bottom = visual_top + height
     height = visual_bottom - visual_top
     assert height > 250 and text_top >= 160 and text_top + text_height <= 1280
     canvas = Image.new('RGB', (1080, 1350), paper)
     draw = ImageDraw.Draw(canvas)
-    draw.rounded_rectangle((64, visual_top, 1015, visual_bottom - 1), radius=20, fill=mat)
+    if not screen:
+        draw.rounded_rectangle((64, visual_top, 1015, visual_bottom - 1), radius=20, fill=mat)
     attrs = re.findall(r'<img ([^>]+)>', markup)
     if attrs:
         grid = 'class="grid"' in markup
-        region = Image.new('RGB', (952, height), paper if grid else mat)
+        region_width = 488 if player else 952
+        region = Image.new('RGB', (region_width, height), paper if grid or screen else mat)
         for index, attr in enumerate(attrs):
             uri = re.search(r'src="([^"]+)"', attr)[1]
             pos = re.search(r'object-position:(\d+)% (\d+)%', attr)
             pos = tuple(int(v)/100 for v in pos.groups()) if pos else (.5, .5)
             contain = 'class="visual"' in markup and not grid
-            width = (952 - 6) // 2 if grid else 952
-            pic = photo(uri, (width, height), pos, contain, 'studio-portrait' in markup)
+            width = (region_width - 6) // 2 if grid else region_width
+            pic = photo(uri, (width, height), pos, contain, 'studio-portrait' in markup, upscale=screen)
             region.paste(pic, (index * (width + 6) + (width - pic.width) // 2, (height - pic.height) // 2))
-        mask = Image.new('L', region.size)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 951, height - 1), radius=20, fill=255)
-        canvas.paste(region, (64, visual_top), mask)
+        if screen:
+            canvas.paste(region, (528 if player else 64, visual_top))
+        else:
+            mask = Image.new('L', region.size)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, 951, height - 1), radius=20, fill=255)
+            canvas.paste(region, (64, visual_top), mask)
+    if 'class="outfit-logo"' in markup:
+        x, y = 938, visual_bottom - 78
+        draw.rounded_rectangle((x - 54, y - 54, x + 54, y + 54), radius=22, fill=paper)
+        for i in range(12):
+            angle = i * math.pi / 6
+            end = 37 if i % 2 == 0 else 30
+            line = [(x + r * math.sin(angle), y - r * math.cos(angle)) for r in (12, end)]
+            draw.line(line, fill='#d97757', width=6)
 
     ranges = []
     def write(lines, font, leading, color, y, centered=False):
@@ -116,7 +151,6 @@ def render(directory, artwork, slide, markup, scratch):
 
     note = re.search(r'class="visual note-panel"><div data-block>(.*?)</div></div>', markup)
     if note and '<svg' in note[1]:
-        import math
         mid = (visual_top + visual_bottom) / 2 - 75
         for i in range(12):
             angle = i * math.pi / 6

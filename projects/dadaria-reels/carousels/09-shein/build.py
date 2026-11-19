@@ -6,7 +6,7 @@ from pathlib import Path
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D.parent))
 from heardlib import B, LOGO, build
-from approved_layout import palette
+from approved_layout import palette, screen
 from story_layout import story
 
 palette('#fcf4f4', '#f1e3e4', '#8b3456', '#ffc8de')
@@ -45,12 +45,12 @@ def example(label, *lines, claude=False):
 
 
 items = [
-    (story(outfits("looks-1119/floral.jpg", "looks-1119/black.jpg"),
-           'Как я объяснила проблему с <em>Shein</em> на другом языке',
-           ['Я живу во Вьетнаме. Когда с заказом что-то случилось, я открыла Claude в Chrome.'], order='cover'), 'Хук'),
-    (story(outfits("looks-1119/light.jpg", "looks-1119/blue.jpg"),
+    (story(screen(D / "src/looks-1119/wide-leg.jpg"),
+           'У меня случилась беда с <em>Shein</em>',
+           ['Надо было писать в поддержку, а я не хотела разбираться ни во вьетнамском, ни в английском.'], order='cover'), 'Хук'),
+    (story(outfits("IMG_1621.jpg"),
            'Перевести первое сообщение я могу',
-           ['Но поддержка ответит, и придётся переводить их ответ, свой, снова их. Я не хочу разбираться ни во вьетнамском языке, ни в английском.']), 'Языковой барьер'),
+           ['Но потом надо понять, что ответила поддержка, и написать ей снова. И так с каждым сообщением.']), 'Языковой барьер'),
     (story(outfits("looks-1119/garment.jpg", "details-r4/chain-and-knit.jpg"),
            'Я объяснила Клоду всё по-русски',
            ['Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.']), 'Что я рассказала'),
@@ -58,7 +58,7 @@ items = [
                    '«Вот что случилось с заказом. Объясни это в чате поддержки и расскажи мне по-русски, что они ответят».', claude=True),
            'Вот с чего я бы начала',
            ['Сначала описала бы, что случилось, потом попросила бы Клода написать в поддержку.']), 'Пример запроса'),
-    (story(outfits("looks-1119/pink.jpg", "looks-1119/burgundy.jpg", claude=True),
+    (story(outfits("looks-1119/pink.jpg", claude=True),
            'В поддержку пошёл <em>Claude в Chrome</em>',
            ['Он по сути заходит, сам общается за меня и рассказывает мне новости.']), 'Claude в браузере'),
     (story(example('Как идёт переписка',
@@ -67,7 +67,7 @@ items = [
                    'Claude пересказывает мне ответ по-русски', claude=True),
            'Кто с кем переписывается',
            ['Я говорю с Клодом. С поддержкой он общается сам.']), 'Как устроена переписка'),
-    (story(outfits("details-r4/woven-bag.jpg", "details-r4/sandals.jpg"),
+    (story(outfits("looks-1119/burgundy.jpg"),
            'Спрашиваю: ну что там?',
            ['Claude пересказывает мне по-русски, что ответила поддержка и о чём они сейчас говорят.']), 'Что я получила'),
     (story(example('Что добавить в свой запрос',
@@ -76,7 +76,7 @@ items = [
                    'Что хочу спросить у поддержки'),
            'Что рассказать Клоду про заказ',
            ['Если будешь пробовать, начни с того, что ты знаешь про свой заказ.']), 'Как составить свой запрос'),
-    (story(outfits("details-r4/ribbed-top.jpg", "details-r4/fleece-collar.jpg"),
+    (story(screen(D / "src/IMG_7649.jpg"),
            'А если нужно что-то решить, я выберу сама',
            ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.']), 'Где решаю я'),
     (story(outfits("looks-1119/scarf-detail.jpg", "looks-1119/brown.jpg"),
