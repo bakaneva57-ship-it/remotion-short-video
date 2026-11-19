@@ -1,0 +1,387 @@
+{
+  "revision": "14551af5cd1557332ab91bb174cfbd41136400a2465c634b869462c108e574a5",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1007.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Что будет, если дать нейронке прочитать 200 своих постов?Может ли",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что будет, если дать нейронке прочитать",
+            "font_size": 60,
+            "pixels": 6747,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что будет, если дать нейронке прочитать",
+            "font_size": 60,
+            "pixels": 8033,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "200 своих постов?",
+            "font_size": 60,
+            "pixels": 1218,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "200 своих постов?",
+            "font_size": 60,
+            "pixels": 5567,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может ли она повторить мой тон речи?",
+            "font_size": 37,
+            "pixels": 5190,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 418.703125,
+          "text": "Мне стало интересно.Потому что у нас проблема с формулировками ка",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне стало интересно.",
+            "font_size": 60,
+            "pixels": 7794,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потому что у нас проблема с формулировками каруселей.",
+            "font_size": 37,
+            "pixels": 6615,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потому что у нас проблема с формулировками каруселей.",
+            "font_size": 37,
+            "pixels": 1605,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очень мало текста. Либо он сухой, шаблонный.",
+            "font_size": 37,
+            "pixels": 6207,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 484.703125,
+          "text": "Я загрузила ей, как я формирую мысли.И она сделала первый пост. О",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я загрузила ей, как я формирую мысли.",
+            "font_size": 60,
+            "pixels": 6675,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я загрузила ей, как я формирую мысли.",
+            "font_size": 60,
+            "pixels": 6867,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И она сделала первый пост. Очень хороший.",
+            "font_size": 37,
+            "pixels": 5874,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И эта карусель тоже написана нами вместе. Я её никак не собирала, толь",
+            "font_size": 37,
+            "pixels": 6447,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И эта карусель тоже написана нами вместе. Я её никак не собирала, толь",
+            "font_size": 37,
+            "pixels": 6388,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 550.703125,
+          "text": "А ещё мне стало интересно: что если сделать ревью себя?Полностью,",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А ещё мне стало интересно: что если сделать ревью себя?",
+            "font_size": 60,
+            "pixels": 5695,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А ещё мне стало интересно: что если сделать ревью себя?",
+            "font_size": 60,
+            "pixels": 7319,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А ещё мне стало интересно: что если сделать ревью себя?",
+            "font_size": 60,
+            "pixels": 7220,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Полностью, через голосовые и посты. Там часы голосовых, всё перевели в",
+            "font_size": 37,
+            "pixels": 5925,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Полностью, через голосовые и посты. Там часы голосовых, всё перевели в",
+            "font_size": 37,
+            "pixels": 4227,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто чтобы лучше понять себя.",
+            "font_size": 37,
+            "pixels": 4405,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
+          "text": "И она нашла мои же слова.«Самое ценное, что у меня всегда было: Б",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И она нашла мои же слова.",
+            "font_size": 60,
+            "pixels": 7495,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И она нашла мои же слова.",
+            "font_size": 60,
+            "pixels": 2158,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Самое ценное, что у меня всегда было: Бог и образы в голове, творчест",
+            "font_size": 37,
+            "pixels": 5904,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Самое ценное, что у меня всегда было: Бог и образы в голове, творчест",
+            "font_size": 37,
+            "pixels": 3902,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Не понимаю как остановиться. Просто быть, не достигая.»",
+            "font_size": 37,
+            "pixels": 6240,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Не понимаю как остановиться. Просто быть, не достигая.»",
+            "font_size": 37,
+            "pixels": 1351,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
+          "text": "Думаю упаковать это в продукт в Telegram.Потому что у многих сейч",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Думаю упаковать это в продукт в Telegram.",
+            "font_size": 60,
+            "pixels": 8235,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Думаю упаковать это в продукт в Telegram.",
+            "font_size": 60,
+            "pixels": 7022,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потому что у многих сейчас нет доступа к Claude в России.",
+            "font_size": 37,
+            "pixels": 6503,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потому что у многих сейчас нет доступа к Claude в России.",
+            "font_size": 37,
+            "pixels": 1077,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Было бы вам интересно сделать полный разбор себя? Пишите в комментарии",
+            "font_size": 37,
+            "pixels": 6626,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Было бы вам интересно сделать полный разбор себя? Пишите в комментарии",
+            "font_size": 37,
+            "pixels": 4256,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

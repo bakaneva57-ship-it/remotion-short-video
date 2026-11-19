@@ -21,6 +21,9 @@ import Clips from "./pages/Clips";
 import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
 import Threads from "./pages/Threads";
+import Telegram from "./pages/Telegram";
+import PhotoPick from "./pages/PhotoPick";
+import Research from "./pages/Research";
 import Uniq from "./pages/Uniq";
 import Carousels from "./pages/Carousels";
 import Instagram from "./pages/Instagram";
@@ -38,6 +41,9 @@ const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/inbox", label: "Загрузить", help: "nav.upload" },
   { to: "/plan", label: "План", help: "nav.plan" },
   { to: "/threads", label: "Threads", help: "nav.plan" },
+  { to: "/telegram", label: "Telegram", help: "nav.plan" },
+  { to: "/photos", label: "Фото: выбери", help: "nav.plan" },
+  { to: "/research", label: "Исследования", help: "nav.plan" },
   { to: "/instagram", label: "Instagram", help: "nav.plan" },
   { to: "/carousels", label: "Карусели", help: "nav.plan" },
   { to: "/uniq", label: "Уникализация", help: "nav.plan" },
@@ -127,6 +133,9 @@ export default function App() {
           <Route path="/styles" element={<Styles />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/threads" element={<Threads />} />
+          <Route path="/telegram" element={<Telegram />} />
+          <Route path="/photos" element={<PhotoPick />} />
+          <Route path="/research" element={<Research />} />
           <Route path="/uniq" element={<Uniq />} />
           <Route path="/instagram" element={<Instagram />} />
           <Route path="/carousels" element={<Carousels />} />

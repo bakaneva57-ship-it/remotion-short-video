@@ -1,0 +1,403 @@
+{
+  "revision": "bb7915322b5635eb8e43e6fe2080faf08c0fd9671a9925374b4c2423f2175710",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1130,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "100 тысяч на фигуру или 3 тысячи на тебя?",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "100 тысяч на фигуру или 3 тысячи на тебя?",
+            "font_size": 60,
+            "pixels": 8771,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 тысяч на фигуру или 3 тысячи на тебя?",
+            "font_size": 60,
+            "pixels": 5889,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 544.703125,
+          "text": "У меня была знакомая, у которой 100 000 подписчиков.Красивые фотк",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня была знакомая, у которой 100 000 подписчиков.",
+            "font_size": 60,
+            "pixels": 8382,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня была знакомая, у которой 100 000 подписчиков.",
+            "font_size": 60,
+            "pixels": 5865,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня была знакомая, у которой 100 000 подписчиков.",
+            "font_size": 60,
+            "pixels": 5730,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Красивые фотки, но сексуализированные. Она рассказывала, что подписчик",
+            "font_size": 37,
+            "pixels": 6417,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Красивые фотки, но сексуализированные. Она рассказывала, что подписчик",
+            "font_size": 37,
+            "pixels": 6843,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Красивые фотки, но сексуализированные. Она рассказывала, что подписчик",
+            "font_size": 37,
+            "pixels": 5221,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "100 000",
+            "font_size": 190,
+            "pixels": 26997,
+            "p10_ratio": 5.69,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 40,
+            "pixels": 2643,
+            "p10_ratio": 7.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "У тебя цифра висит, ты считаешь себя крутым.Но если ты не выстраи",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У тебя цифра висит, ты считаешь себя крутым.",
+            "font_size": 60,
+            "pixels": 8083,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У тебя цифра висит, ты считаешь себя крутым.",
+            "font_size": 60,
+            "pixels": 8497,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но если ты не выстраиваешь с ними отношения, не общаешься с ними, эта ",
+            "font_size": 37,
+            "pixels": 6732,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но если ты не выстраиваешь с ними отношения, не общаешься с ними, эта ",
+            "font_size": 37,
+            "pixels": 6272,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но если ты не выстраиваешь с ними отношения, не общаешься с ними, эта ",
+            "font_size": 37,
+            "pixels": 940,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Ну, просто они мёртвые.»",
+            "font_size": 64,
+            "pixels": 6228,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Ну, просто они мёртвые.»",
+            "font_size": 64,
+            "pixels": 3948,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 310,
+          "text": "У меня аккаунт имел охват в месяц.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня аккаунт имел охват в месяц.",
+            "font_size": 60,
+            "pixels": 7322,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня аккаунт имел охват в месяц.",
+            "font_size": 60,
+            "pixels": 5201,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 млн",
+            "font_size": 190,
+            "pixels": 20846,
+            "p10_ratio": 7.61,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Но это не давало мне реальных связей.»",
+            "font_size": 64,
+            "pixels": 3875,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Но это не давало мне реальных связей.»",
+            "font_size": 64,
+            "pixels": 4850,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Но это не давало мне реальных связей.»",
+            "font_size": 64,
+            "pixels": 7301,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "А теперь представь: 3 тысячи подписчиков.Пусть даже это будет нес",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А теперь представь: 3 тысячи подписчиков.",
+            "font_size": 60,
+            "pixels": 7090,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А теперь представь: 3 тысячи подписчиков.",
+            "font_size": 60,
+            "pixels": 8747,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пусть даже это будет несколько человек, с кем ты выстраиваешь доверие.",
+            "font_size": 37,
+            "pixels": 6498,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пусть даже это будет несколько человек, с кем ты выстраиваешь доверие.",
+            "font_size": 37,
+            "pixels": 3434,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 000",
+            "font_size": 190,
+            "pixels": 17692,
+            "p10_ratio": 5.69,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 40,
+            "pixels": 2643,
+            "p10_ratio": 7.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "несколько человек, с кем доверие",
+            "font_size": 40,
+            "pixels": 6568,
+            "p10_ratio": 7.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 376,
+          "text": "Я рассказываю, как это делать и вообще, что я делаю.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я рассказываю, как это делать и вообще, что я делаю.",
+            "font_size": 60,
+            "pixels": 8140,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я рассказываю, как это делать и вообще, что я делаю.",
+            "font_size": 60,
+            "pixels": 8331,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я рассказываю, как это делать и вообще, что я делаю.",
+            "font_size": 60,
+            "pixels": 2371,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Подписывайся",
+            "font_size": 48,
+            "pixels": 4694,
+            "p10_ratio": 6.87,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

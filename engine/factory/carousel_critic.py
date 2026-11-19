@@ -159,4 +159,17 @@ def status(folder: Path) -> dict[str, Any]:
             signature.append((str(file), st.st_mtime_ns if st else None, st.st_size if st else None))
     except OSError:
         return {'required': True, 'allowed': False, 'revision': '', 'verdict': 'Слайды обновляются'}
-    return _cached_status(str(folder.resolve()), tuple(signature), date.today().isoformat())
+    # Кэш на диске (её жалоба 20.11 «очень медленно грузится студия»): проверка ~3 с на карусель, раньше пересчитывалась
+    # для всех 13 после любого рестарта/смены дня. Ключ — те же отпечатки файлов; пересчёт только у изменившейся карусели.
+    key = hashlib.sha256(repr((signature, date.today().isoformat())).encode()).hexdigest()
+    disk = folder / 'critic' / 'status-cache.json'
+    cached = _read_object(disk)
+    if cached.get('key') == key and isinstance(cached.get('status'), dict):
+        return cached['status']
+    result = _cached_status(str(folder.resolve()), tuple(signature), date.today().isoformat())
+    try:
+        disk.parent.mkdir(exist_ok=True)
+        disk.write_text(json.dumps({'key': key, 'status': result}, ensure_ascii=False))
+    except OSError:
+        pass
+    return result

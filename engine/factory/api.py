@@ -25,7 +25,7 @@ from . import index
 from . import engines as ENG
 from urllib.parse import quote
 from . import work as W
-from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, RENDERS
+from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, PROJECTS, RENDERS
 from .util import VIDEO_EXT, copy_image, in_cloud, mtime_iso, slug
 
 DIST = ENGINE.parent / "studio" / "dist"
@@ -290,6 +290,9 @@ def carousels() -> list[dict[str, Any]]:
     from .paths import PROJECTS
     from . import notes as N, carousel_critic as C, carousel_stats as CS
     res = N._resolutions()
+    said: dict[str, list] = {}
+    for ev in E.find("feedback.said"):  # один проход по Базе вместо прохода на каждую карусель
+        said.setdefault(ev["subject"], []).append(ev)
     out = []
     for png in _carousel_dirs():
         d = png.parent
@@ -312,7 +315,7 @@ def carousels() -> list[dict[str, Any]]:
 
         out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d), "manual_edits": len(_carousel_edits(d)),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
-                              for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
+                              for e in reversed(said.get(f"video:{proj}/carousel-{num}", []))]})
     return out
 
 
@@ -2788,6 +2791,218 @@ def area_file(area: str, path: str) -> FileResponse:
     return _served(SERVED[area], path)
 
 
+
+# ---------- Фото: выбери (её решение 19.11: «подбери кандидатов, а я отмечу галочками») ----------
+# Быстрый набор портретов для каруселей: её вкус решает, Claude берёт только отмеченные.
+POOL_DIR = PROJECTS / "dadaria-reels" / "media" / "photo-pool"
+PICK_FILE = KNOWLEDGE / "photo-pick.json"
+PICK_THUMBS = CACHE / "photo-pick-thumbs"
+
+
+def _pick_candidates() -> list[str]:
+    files: list[str] = []
+    for f in sorted(x for x in (POOL_DIR / "gallery-1119").glob("*.jpg") if not x.name.startswith("_")):
+        files.append(str(f.relative_to(POOL_DIR)))
+    for f in sorted((POOL_DIR.parent / "selfies-1118" / "jpg").glob("*.jpg")):
+        files.append("../selfies-1118/jpg/" + f.name)
+    try:
+        for x in json.loads((POOL_DIR / "pool.json").read_text()):
+            if isinstance(x, dict) and x.get("есть_лицо") and "мужчина" not in str(x.get("тема", "")):
+                files.append(x["file"])
+    except (OSError, ValueError):
+        pass
+    seen: set[str] = set()
+    return [f for f in files if not (f in seen or seen.add(f)) and (POOL_DIR / f).is_file()]
+
+
+def _pick_state() -> dict[str, Any]:
+    try:
+        return json.loads(PICK_FILE.read_text())
+    except (OSError, ValueError):
+        return {"picked": [], "rejected": []}
+
+
+@app.get("/api/photo-pick")
+def photo_pick_get() -> dict[str, Any]:
+    st = _pick_state()
+    return {"candidates": _pick_candidates(), "picked": st.get("picked", []), "rejected": st.get("rejected", [])}
+
+
+@app.get("/api/photo-pick/img")
+def photo_pick_img(f: str) -> FileResponse:
+    src = (POOL_DIR / f).resolve()
+    if not str(src).startswith(str(POOL_DIR.parent.resolve())) or not src.is_file():
+        raise HTTPException(404, "нет фото")
+    PICK_THUMBS.mkdir(parents=True, exist_ok=True)
+    th = PICK_THUMBS / (slug(f) + ".jpg")
+    if not th.is_file():
+        subprocess.run(["sips", "-Z", "600", str(src), "--out", str(th)], capture_output=True)
+    return FileResponse(th if th.is_file() else src, headers={"Cache-Control": "max-age=86400"})
+
+
+import threading as _threading
+_PICK_LOCK = _threading.Lock()  # 20.11: параллельные быстрые клики затирали друг друга (116 нажатий → 14 сохранено)
+
+
+class PhotoPickIn(BaseModel):
+    file: str
+    mark: str  # picked | rejected | none
+
+
+@app.post("/api/photo-pick")
+def photo_pick_set(body: PhotoPickIn) -> dict[str, Any]:
+    with _PICK_LOCK:
+        return _photo_pick_apply(body)
+
+
+def _photo_pick_apply(body: "PhotoPickIn") -> dict[str, Any]:
+    st = _pick_state()
+    picked = [x for x in st.get("picked", []) if x != body.file]
+    rejected = [x for x in st.get("rejected", []) if x != body.file]
+    if body.mark == "picked":
+        picked.append(body.file)
+    elif body.mark == "rejected":
+        rejected.append(body.file)
+    PICK_FILE.write_text(json.dumps({"picked": picked, "rejected": rejected}, ensure_ascii=False, indent=1))
+    try:
+        E.emit("decision.recorded", "project:dadaria-reels", {"kind": "photo_pick", "topic": "фото для каруселей", "quote": f"{body.mark}: {body.file}", "file": body.file, "mark": body.mark},
+               actor="user", source="Студия: Фото")
+    except Exception as e:  # noqa: BLE001
+        print(f"photo-pick: в Базу не записано: {e}")
+    return {"ok": True, "picked": len(picked)}
+
+
+# ---------- Telegram (её «да» 19.11: «папка Telegram, выкладывать туда Telegram-посты»): черновики постов канала ----------
+TG_FILE = PROJECTS / "tg-channel" / "posts.json"
+
+
+@app.get("/api/telegram")
+def telegram_get() -> dict[str, Any]:
+    try:
+        return json.loads(TG_FILE.read_text())
+    except (OSError, ValueError):
+        return {"channel": "", "posts": []}
+
+
+@app.post("/api/telegram/post/{post_id}")
+def telegram_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
+    data = telegram_get()
+    p = next((x for x in data["posts"] if x["id"] == post_id), None)
+    if not p:
+        raise HTTPException(404, f"нет поста {post_id}")
+    if body.text is not None:
+        if not body.text.strip():
+            raise HTTPException(400, "пустой текст")
+        p["text"] = body.text
+    if body.status is not None:
+        if body.status not in ("draft", "approved", "rejected", "published"):
+            raise HTTPException(400, "статус: draft / approved / rejected / published")
+        p["status"] = body.status
+    TG_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    try:
+        E.emit("decision.recorded", "project:tg-channel", {"kind": "telegram_post", "topic": "пост Telegram", "quote": f"{post_id}: {p['status']}", "post": post_id, "status": p["status"],
+               **({"text": body.text} if body.text is not None else {})}, actor="user", source="Студия: Telegram")
+    except Exception as e:  # noqa: BLE001
+        print(f"telegram: в Базу не записано: {e}")
+    return {"ok": True}
+
+
+
+# ---------- Исследования (её просьба 20.11: «группа папок реально классных исследований… открывать по кнопке… чтобы можно было переслать») ----------
+RESEARCH_DIR = KNOWLEDGE / "research"
+# «Для тебя» — бизнес-модели, рынки, продукты, чужие реализации; остальное — внутренняя кухня завода.
+RESEARCH_FOR_HER = ("рынок", "окупаем", "продукт", "воронк", "трафик", "бот", "монетиз", "голуб", "бизнес", "конкурент", "trendsee",
+                    "бушман", "дейтинг", "канал", "автопостинг", "reels", "цифровая", "подар", "телеграм", "карусел", "хуки", "триггер", "сценарист")
+RESEARCH_INNER = ("ошибк", "аудит", "кнопки студии", "проверка передачи", "логика вставок", "лимиты claude", "capcut", "голос даши")
+
+
+def _md_html(md: str) -> str:
+    """Простой Markdown → HTML без сторонних пакетов: заголовки, списки, таблицы, ссылки, жирный, код."""
+    import html as H
+    import re as R
+
+    def inline(t: str) -> str:
+        t = H.escape(t)
+        t = R.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        t = R.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+        t = R.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noreferrer">\1</a>', t)
+        t = R.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", t)
+        t = R.sub(r"(?<![\"=>])(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noreferrer">\1</a>', t)
+        return t
+    out, lst, tbl = [], None, []
+    def flush():
+        nonlocal lst, tbl
+        if lst:
+            out.append(f"</{lst}>"); lst = None
+        if tbl:
+            rows = [r for r in tbl if not R.match(r"^\|?\s*:?-{2,}", r)]
+            cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+            out.append("<table>" + "".join(("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{inline(c)}</{'th' if i == 0 else 'td'}>" for c in cells(r)) + "</tr>") for i, r in enumerate(rows)) + "</table>")
+            tbl = []
+    for line in md.splitlines():
+        m = R.match(r"^(#{1,4})\s+(.*)", line)
+        if line.strip().startswith("|"):
+            if lst: out.append(f"</{lst}>"); lst = None
+            tbl.append(line); continue
+        if tbl: flush()
+        if m:
+            flush(); n = len(m.group(1)); out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); continue
+        mu = R.match(r"^\s*[-*]\s+(.*)", line); mo = R.match(r"^\s*\d+[.)]\s+(.*)", line)
+        if mu or mo:
+            kind = "ul" if mu else "ol"
+            if lst != kind:
+                flush(); out.append(f"<{kind}>"); lst = kind
+            out.append(f"<li>{inline((mu or mo).group(1))}</li>"); continue
+        if not line.strip():
+            flush(); continue
+        if line.startswith(">"):
+            flush(); out.append(f"<blockquote>{inline(line.lstrip('> '))}</blockquote>"); continue
+        flush(); out.append(f"<p>{inline(line)}</p>")
+    flush()
+    return "\n".join(out)
+
+
+def _research_files() -> list[Path]:
+    return sorted((f for f in RESEARCH_DIR.glob("*.md") if f.name != "README.md"), key=lambda f: f.name, reverse=True)
+
+
+@app.get("/api/research")
+def research_list() -> list[dict[str, Any]]:
+    out = []
+    for f in _research_files():
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        first = next((l.lstrip("# ").strip() for l in text.splitlines() if l.startswith("#")), f.stem)
+        low = (f.name + " " + first).lower()
+        out.append({"file": f.name, "title": first, "date": f.name[:10] if f.name[:4].isdigit() else "",
+                    "words": len(text.split()), "for_her": any(k in low for k in RESEARCH_FOR_HER) and not any(k in low for k in RESEARCH_INNER)})
+    return out
+
+
+def _research_file(name: str) -> Path:
+    f = (RESEARCH_DIR / name).resolve()
+    if f.parent != RESEARCH_DIR.resolve() or f.suffix != ".md" or not f.is_file():
+        raise HTTPException(404, "нет исследования")
+    return f
+
+
+@app.get("/api/research/doc/{name}")
+def research_doc(name: str) -> dict[str, Any]:
+    f = _research_file(name)
+    return {"file": f.name, "html": _md_html(f.read_text(encoding="utf-8"))}
+
+
+@app.get("/api/research/print/{name}")
+def research_print(name: str) -> Response:
+    """Отдельная страница для пересылки: открыть → ⌘P → «Сохранить как PDF»."""
+    f = _research_file(name)
+    body = _md_html(f.read_text(encoding="utf-8"))
+    css = ("body{font:16px/1.55 -apple-system,Helvetica,Arial,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#222}"
+           "h1{font-size:28px}h2{font-size:21px;margin-top:28px}a{color:#9a365e}table{border-collapse:collapse;margin:12px 0}"
+           "td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top}blockquote{border-left:3px solid #ddd;margin:8px 0;padding-left:12px;color:#555}"
+           "code{background:#f4f4f4;padding:1px 4px;border-radius:4px}")
+    return Response(f'<!doctype html><meta charset="utf-8"><title>{f.stem}</title><style>{css}</style>{body}', media_type="text/html")
+
+
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
@@ -2801,4 +3016,3 @@ if DIST.exists():
 def serve(port: int = 8765) -> None:
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
-
