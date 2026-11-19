@@ -1,12 +1,19 @@
 {
  "folder": "10-multik-cost",
- "photos": 7,
+ "photos": 9,
  "blockers": [],
  "rows": [
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/cover.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/hero-cover-round2.jpg",
    "slides": [
     "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/IMG_2815.jpg",
+   "slides": [
+    "02"
    ],
    "problems": []
   },
@@ -47,6 +54,13 @@
   },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/story.jpg",
+   "slides": [
+    "07"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/cta-round2.jpg",
    "slides": [
     "08"
    ],

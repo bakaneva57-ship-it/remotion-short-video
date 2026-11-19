@@ -13,8 +13,12 @@ from story_layout import story
 palette('#fff8ee', '#f3e9e3', '#9c3054', '#ffd3e6')
 
 B.CSS += """
-.story-page.text-only { justify-content: center }
-.story-page.text-only h2 { font-size: 76px }
+.story-page.hero-cover {background:#fff;padding-top:164px;gap:14px}
+.story-page.hero-cover .tb h2 {font-size:86px}
+.story-page.hero-cover .visual {background:#fff;border-radius:0}
+.story-page.hero-cover .visual img {object-fit:contain;object-position:center bottom}
+.story-page .visual.track-photo {background:transparent}
+.story-page .visual.track-photo img {object-fit:cover;object-position:center 35%}
 .story-page .visual.frame-pair {
  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px
 }
@@ -34,17 +38,13 @@ def frame_pair(first, second):
     return f'<figure class="visual frame-pair">{images}</figure>'
 
 
-def text_slide(title, paragraphs):
-    return story('', title, paragraphs).replace('class="story-page"', 'class="story-page text-only"', 1)
-
-
 items = [
-    (story(frame('cover'), 'Я сделала себе мультик <em>с нейронками</em>',
-           ['Я сама его вообще не рисовала. Сколько будет стоить такой снипет, если научиться делать его самой?'],
-           order='cover'), 'Хук'),
-    (text_slide('У меня есть трек <em>«Демагогия»</em>',
-                ['Я артистка, и мой трек уже есть на всех площадках. Для снипета я взяла отрывок, который начинается с «Too slow!».']),
-     'Трек'),
+    (story(frame('hero-cover-round2'), 'Как я сделала мульт <em>без рисования</em>',
+           ['Собрала снипет под свой трек с нейронками и кодом.'])
+     .replace('class="story-page"', 'class="story-page hero-cover"', 1), 'Хук'),
+    (story(frame('IMG_2815').replace('class="visual"', 'class="visual track-photo"'),
+           'Взяла 10 секунд своей <em>«Демагогии»</em>',
+           ['Мой трек уже на площадках. Для снипета выбрала кусок, который начинается с «Too slow!».']), 'Трек'),
     (story(frame('reel-reference'), 'В Reels увидела мультик под песню',
            ['Он набирал много просмотров. Вот кадр из того Reels от @4kcarpet.',
             'Я подумала: «А круто было бы перенести это на мой трек».']), 'Поворот и исходник'),
@@ -55,15 +55,13 @@ items = [
                       ('end', 'Та же героиня в очках рядом с машиной')),
            'Героиню должно быть легко узнать',
            ['Оставила ей чёлку, очки и розовую тачку. Даже когда план меняется, видно, что это всё ещё она.']), 'Героиня'),
-    (story(frame('sound'), 'На каждую фразу — своё действие',
-           ['Я разбила отрывок по фразам. Пою про скорость — начинается погоня. Дохожу до ускорителей — у тачки появляется реактивная тяга. Слова тоже появляются под трек.'],
+    (story(frame('sound'), 'На каждую фразу своё действие',
+           ['Я разбила отрывок по фразам. Пою про скорость, и начинается погоня. Дохожу до ускорителей, и у тачки появляется реактивная тяга. Слова тоже появляются под трек.'],
            order='bottom'), 'Слова и визуал'),
-    (text_slide('Сколько это стоит?',
-                ['За эту пробу у меня нет точной суммы. Движение в ней собрали кодом.',
-                 'Если хочешь попробовать, возьми 10 секунд своего трека. Выбери одну фразу и придумай, что произойдёт в кадре под эти слова.']), 'Цена и первый шаг'),
-    # При сборке карусели для показа вместо 08.png идёт png/video-slide.mp4.
+    # Для показа вместо 07.png используется png/video-slide.mp4 со звуком.
     (story(frame('story'), 'Вот что у меня получилось',
            ['Включи звук. Это 10 секунд «Демагогии».']), 'Результат: видео со звуком'),
-    (text_slide('Хочешь так же под <em>свой трек</em>?',
-                ['Напиши <em>«СТУДИЯ»</em> в директ. Покажу, как я собираю такие снипеты кодом, или соберу тебе серию в нужном стиле.']), 'Призыв'),
+    (story(frame('cta-round2'), 'Попробуй с одной фразы своего трека',
+           ['Придумай, что произойдёт в кадре под эти слова.',
+            'Хочешь посмотреть, как я собираю такие снипеты кодом? Напиши <em>«СТУДИЯ»</em> в директ.']), 'Первый шаг и призыв'),
 ]
