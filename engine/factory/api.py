@@ -1984,7 +1984,31 @@ def video_mark(video_id: str, body: VideoMarkIn) -> dict[str, Any]:
         raise HTTPException(400, "отметка: " + " / ".join(VIDEO_MARKS))
     ev = E.emit("decision.recorded", video_id, {"topic": "оценка ролика", "quote": f"отметка: {VIDEO_MARKS[body.mark]}", "kind": "mark",
                                                 "mark": body.mark}, actor="user", source="Студия: отметка ролика")
-    return {"event": ev["id"], "mark": body.mark}
+    sent = _deliver_on_mark(video_id) if body.mark in ("best", "good", "ok") else None
+    return {"event": ev["id"], "mark": body.mark, "sent": sent}
+
+
+def _deliver_on_mark(video_id: str) -> str | None:
+    """19.11 её слова: «если я пишу ролик нормальный, значит… скинуть мне уже хорошую версию, отрендеренную, чтобы я могла отправить».
+    Последняя версия ролика (полное качество) → «Ролики/ЧИСТОВЫЕ» и iCloud «Монтаж-обмен/для-телефона»; событие в Базу."""
+    import shutil
+    from .paths import EXCHANGE, RENDERS
+    last = next((e for e in reversed(E.find("video.version_rendered", video_id)) if (e.get("data") or {}).get("path")), None)
+    src = Path(last["data"]["path"]).expanduser() if last else None
+    if not src or not src.is_file():
+        return None
+    name = f"{video_id.split('/')[-1]}-{str(last['data'].get('version', '')).split(' ')[0] or 'final'}.mp4"
+    try:
+        (RENDERS / "ЧИСТОВЫЕ").mkdir(exist_ok=True)
+        shutil.copy2(src, RENDERS / "ЧИСТОВЫЕ" / name)
+        phone = EXCHANGE / "для-телефона"
+        phone.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, phone / name)
+    except OSError:
+        return None
+    E.emit("decision.recorded", video_id, {"topic": "выдача", "quote": f"готовый файл на телефон: {name}", "kind": "delivered", "file": name},
+           actor="claude", source="Студия: отметка → выдача")
+    return name
 
 
 class VideoHideIn(BaseModel):
