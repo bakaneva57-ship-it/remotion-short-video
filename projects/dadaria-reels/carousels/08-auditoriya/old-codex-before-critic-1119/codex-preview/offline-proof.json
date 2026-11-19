@@ -1,0 +1,2111 @@
+{
+  "renderer": "Pillow offline proof, browser DOM check pending",
+  "revision": "f43163df241d2af2fe6e64693307ad23031f76168743ab9a0d1a391706b84472",
+  "slides": [
+    {
+      "slide": 1,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что",
+            "font_size": 60,
+            "pixels": 1404,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "мне",
+            "font_size": 60,
+            "pixels": 1606,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "дадут",
+            "font_size": 60,
+            "pixels": 1953,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "100",
+            "font_size": 60,
+            "pixels": 1115,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "000",
+            "font_size": 60,
+            "pixels": 1266,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 60,
+            "pixels": 5748,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 155,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Я",
+            "font_size": 37,
+            "pixels": 210,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "тоже",
+            "font_size": 37,
+            "pixels": 554,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "гналась",
+            "font_size": 37,
+            "pixels": 891,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "за",
+            "font_size": 37,
+            "pixels": 277,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "цифрой.",
+            "font_size": 37,
+            "pixels": 1016,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Потом",
+            "font_size": 37,
+            "pixels": 729,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "задумалась,",
+            "font_size": 37,
+            "pixels": 1491,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "кто",
+            "font_size": 37,
+            "pixels": 325,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "за",
+            "font_size": 37,
+            "pixels": 277,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "ней",
+            "font_size": 37,
+            "pixels": 443,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "стоит.",
+            "font_size": 37,
+            "pixels": 582,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У",
+            "font_size": 60,
+            "pixels": 303,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "моей",
+            "font_size": 60,
+            "pixels": 2223,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "знакомой",
+            "font_size": 60,
+            "pixels": 3994,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "было",
+            "font_size": 60,
+            "pixels": 2083,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "100",
+            "font_size": 60,
+            "pixels": 1115,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "000",
+            "font_size": 60,
+            "pixels": 1266,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 60,
+            "pixels": 5748,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Она",
+            "font_size": 37,
+            "pixels": 491,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "рассказывала,",
+            "font_size": 37,
+            "pixels": 1732,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 37,
+            "pixels": 318,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "люди",
+            "font_size": 37,
+            "pixels": 669,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подписывались",
+            "font_size": 37,
+            "pixels": 1813,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "на",
+            "font_size": 37,
+            "pixels": 291,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "сексуализированные",
+            "font_size": 37,
+            "pixels": 2496,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "фото.",
+            "font_size": 37,
+            "pixels": 643,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Когда",
+            "font_size": 37,
+            "pixels": 728,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "она",
+            "font_size": 37,
+            "pixels": 424,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "выкладывала",
+            "font_size": 37,
+            "pixels": 1762,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что-то",
+            "font_size": 37,
+            "pixels": 574,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "другое,",
+            "font_size": 37,
+            "pixels": 829,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "новых",
+            "font_size": 37,
+            "pixels": 727,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 37,
+            "pixels": 1417,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "не",
+            "font_size": 37,
+            "pixels": 282,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "прибавлялось.",
+            "font_size": 37,
+            "pixels": 1728,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я",
+            "font_size": 60,
+            "pixels": 542,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "тоже",
+            "font_size": 60,
+            "pixels": 2093,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "гналась",
+            "font_size": 60,
+            "pixels": 2732,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "за",
+            "font_size": 60,
+            "pixels": 630,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "количеством",
+            "font_size": 60,
+            "pixels": 5321,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "У",
+            "font_size": 37,
+            "pixels": 127,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "моего",
+            "font_size": 37,
+            "pixels": 669,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "аккаунта",
+            "font_size": 37,
+            "pixels": 1024,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "был",
+            "font_size": 37,
+            "pixels": 516,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "охват",
+            "font_size": 37,
+            "pixels": 676,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "5",
+            "font_size": 37,
+            "pixels": 168,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "млн",
+            "font_size": 37,
+            "pixels": 470,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "за",
+            "font_size": 37,
+            "pixels": 278,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "месяц",
+            "font_size": 37,
+            "pixels": 749,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 37,
+            "pixels": 9,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Я",
+            "font_size": 37,
+            "pixels": 210,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "смотрела",
+            "font_size": 37,
+            "pixels": 1138,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "на",
+            "font_size": 37,
+            "pixels": 291,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "эту",
+            "font_size": 37,
+            "pixels": 349,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "цифру,",
+            "font_size": 37,
+            "pixels": 852,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "а",
+            "font_size": 37,
+            "pixels": 161,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "близкого",
+            "font_size": 37,
+            "pixels": 1021,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "общения",
+            "font_size": 37,
+            "pixels": 1098,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "с",
+            "font_size": 37,
+            "pixels": 107,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "людьми",
+            "font_size": 37,
+            "pixels": 972,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "от",
+            "font_size": 37,
+            "pixels": 229,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "этого",
+            "font_size": 37,
+            "pixels": 556,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "больше",
+            "font_size": 37,
+            "pixels": 930,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "не",
+            "font_size": 37,
+            "pixels": 282,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "становилось.",
+            "font_size": 37,
+            "pixels": 1451,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А",
+            "font_size": 60,
+            "pixels": 364,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "теперь",
+            "font_size": 60,
+            "pixels": 2653,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "представь",
+            "font_size": 60,
+            "pixels": 3909,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "3",
+            "font_size": 60,
+            "pixels": 276,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "000",
+            "font_size": 60,
+            "pixels": 1266,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подписчиков",
+            "font_size": 60,
+            "pixels": 5748,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "И",
+            "font_size": 37,
+            "pixels": 211,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "среди",
+            "font_size": 37,
+            "pixels": 741,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "них",
+            "font_size": 37,
+            "pixels": 391,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "есть",
+            "font_size": 37,
+            "pixels": 471,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "несколько",
+            "font_size": 37,
+            "pixels": 1115,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "человек,",
+            "font_size": 37,
+            "pixels": 956,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "с",
+            "font_size": 37,
+            "pixels": 107,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "кем",
+            "font_size": 37,
+            "pixels": 435,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "тебе",
+            "font_size": 37,
+            "pixels": 586,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "хочется",
+            "font_size": 37,
+            "pixels": 842,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "говорить.",
+            "font_size": 37,
+            "pixels": 1008,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Они",
+            "font_size": 37,
+            "pixels": 471,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "отвечают,",
+            "font_size": 37,
+            "pixels": 1094,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "рассказывают",
+            "font_size": 37,
+            "pixels": 1684,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "про",
+            "font_size": 37,
+            "pixels": 393,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "себя,",
+            "font_size": 37,
+            "pixels": 606,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "со",
+            "font_size": 37,
+            "pixels": 240,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "временем",
+            "font_size": 37,
+            "pixels": 1276,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "вы",
+            "font_size": 37,
+            "pixels": 344,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "уже",
+            "font_size": 37,
+            "pixels": 448,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "знаете",
+            "font_size": 37,
+            "pixels": 807,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "друг",
+            "font_size": 37,
+            "pixels": 528,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "друга.",
+            "font_size": 37,
+            "pixels": 698,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А",
+            "font_size": 60,
+            "pixels": 364,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "если",
+            "font_size": 60,
+            "pixels": 1737,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "это",
+            "font_size": 60,
+            "pixels": 1278,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "поможет",
+            "font_size": 60,
+            "pixels": 3828,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "одному",
+            "font_size": 60,
+            "pixels": 3044,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "человеку",
+            "font_size": 60,
+            "pixels": 3586,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 155,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Мне",
+            "font_size": 37,
+            "pixels": 563,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "хочется,",
+            "font_size": 37,
+            "pixels": 858,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "чтобы",
+            "font_size": 37,
+            "pixels": 682,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "кто-то",
+            "font_size": 37,
+            "pixels": 581,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "после",
+            "font_size": 37,
+            "pixels": 654,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "моего",
+            "font_size": 37,
+            "pixels": 669,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "поста",
+            "font_size": 37,
+            "pixels": 607,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "решился",
+            "font_size": 37,
+            "pixels": 1038,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "попробовать",
+            "font_size": 37,
+            "pixels": 1494,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "то,",
+            "font_size": 37,
+            "pixels": 245,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 37,
+            "pixels": 318,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "давно",
+            "font_size": 37,
+            "pixels": 781,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "откладывал.",
+            "font_size": 37,
+            "pixels": 1495,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Ради",
+            "font_size": 37,
+            "pixels": 682,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "такого",
+            "font_size": 37,
+            "pixels": 683,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "разговора",
+            "font_size": 37,
+            "pixels": 1234,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "мне",
+            "font_size": 37,
+            "pixels": 469,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "хочется",
+            "font_size": 37,
+            "pixels": 842,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "вести",
+            "font_size": 37,
+            "pixels": 662,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "блог.",
+            "font_size": 37,
+            "pixels": 544,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы",
+            "font_size": 60,
+            "pixels": 2589,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "этот",
+            "font_size": 60,
+            "pixels": 1664,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "разговор",
+            "font_size": 60,
+            "pixels": 3365,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "продолжался",
+            "font_size": 60,
+            "pixels": 5183,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Если",
+            "font_size": 37,
+            "pixels": 622,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "я",
+            "font_size": 37,
+            "pixels": 145,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "весь",
+            "font_size": 37,
+            "pixels": 541,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "вечер",
+            "font_size": 37,
+            "pixels": 709,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "собираю",
+            "font_size": 37,
+            "pixels": 1063,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "один",
+            "font_size": 37,
+            "pixels": 595,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "ролик,",
+            "font_size": 37,
+            "pixels": 688,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "завтра",
+            "font_size": 37,
+            "pixels": 850,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "я",
+            "font_size": 37,
+            "pixels": 145,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "уже",
+            "font_size": 37,
+            "pixels": 448,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "вряд",
+            "font_size": 37,
+            "pixels": 652,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "ли",
+            "font_size": 37,
+            "pixels": 293,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "сяду",
+            "font_size": 37,
+            "pixels": 566,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "делать",
+            "font_size": 37,
+            "pixels": 868,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "следующий.",
+            "font_size": 37,
+            "pixels": 1432,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Поэтому",
+            "font_size": 37,
+            "pixels": 982,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "часть",
+            "font_size": 37,
+            "pixels": 569,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "работы",
+            "font_size": 37,
+            "pixels": 904,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "я",
+            "font_size": 37,
+            "pixels": 145,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "перенесла",
+            "font_size": 37,
+            "pixels": 1266,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "в",
+            "font_size": 37,
+            "pixels": 166,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Студию.",
+            "font_size": 37,
+            "pixels": 912,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сначала",
+            "font_size": 60,
+            "pixels": 2806,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "смотрю,",
+            "font_size": 60,
+            "pixels": 3089,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 60,
+            "pixels": 1404,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "получилось",
+            "font_size": 60,
+            "pixels": 4517,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Из",
+            "font_size": 37,
+            "pixels": 327,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "снятых",
+            "font_size": 37,
+            "pixels": 776,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "клипов",
+            "font_size": 37,
+            "pixels": 798,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "собирается",
+            "font_size": 37,
+            "pixels": 1378,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "черновик.",
+            "font_size": 37,
+            "pixels": 1066,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Открываю",
+            "font_size": 37,
+            "pixels": 1232,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "его",
+            "font_size": 37,
+            "pixels": 349,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "в",
+            "font_size": 37,
+            "pixels": 166,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Студии",
+            "font_size": 37,
+            "pixels": 859,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "смотрю,",
+            "font_size": 37,
+            "pixels": 874,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 37,
+            "pixels": 318,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "хочется",
+            "font_size": 37,
+            "pixels": 842,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "поменять.",
+            "font_size": 37,
+            "pixels": 1078,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Правлю",
+            "font_size": 60,
+            "pixels": 2982,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "конкретный",
+            "font_size": 60,
+            "pixels": 5140,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "момент",
+            "font_size": 60,
+            "pixels": 3160,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "На",
+            "font_size": 37,
+            "pixels": 341,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "таймлайне",
+            "font_size": 37,
+            "pixels": 1361,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "нахожу",
+            "font_size": 37,
+            "pixels": 840,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "нужную",
+            "font_size": 37,
+            "pixels": 864,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "секунду.",
+            "font_size": 37,
+            "pixels": 931,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Там",
+            "font_size": 37,
+            "pixels": 483,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "можно",
+            "font_size": 37,
+            "pixels": 756,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "наговорить,",
+            "font_size": 37,
+            "pixels": 1306,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 37,
+            "pixels": 318,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "поменять,",
+            "font_size": 37,
+            "pixels": 1085,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "пересмотреть",
+            "font_size": 37,
+            "pixels": 1601,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "следующую",
+            "font_size": 37,
+            "pixels": 1429,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "версию.",
+            "font_size": 37,
+            "pixels": 910,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Так",
+            "font_size": 60,
+            "pixels": 1231,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "же",
+            "font_size": 60,
+            "pixels": 1159,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "собираю",
+            "font_size": 60,
+            "pixels": 3521,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "карусели",
+            "font_size": 60,
+            "pixels": 3277,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Наговариваю",
+            "font_size": 37,
+            "pixels": 1668,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "мысль,",
+            "font_size": 37,
+            "pixels": 756,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "а",
+            "font_size": 37,
+            "pixels": 161,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "когда",
+            "font_size": 37,
+            "pixels": 645,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "появляются",
+            "font_size": 37,
+            "pixels": 1384,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "слайды,",
+            "font_size": 37,
+            "pixels": 966,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "листаю",
+            "font_size": 37,
+            "pixels": 842,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "их",
+            "font_size": 37,
+            "pixels": 261,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "говорю,",
+            "font_size": 37,
+            "pixels": 847,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "что",
+            "font_size": 37,
+            "pixels": 318,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "хочу",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "поправить.",
+            "font_size": 37,
+            "pixels": 1192,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Когда",
+            "font_size": 60,
+            "pixels": 2170,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "всё",
+            "font_size": 60,
+            "pixels": 1341,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "сошлось,",
+            "font_size": 60,
+            "pixels": 3467,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "забираю",
+            "font_size": 60,
+            "pixels": 3251,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "файлы",
+            "font_size": 60,
+            "pixels": 2625,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "У",
+            "font_size": 37,
+            "pixels": 127,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "ролика",
+            "font_size": 37,
+            "pixels": 833,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "это",
+            "font_size": 37,
+            "pixels": 359,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "чистовик",
+            "font_size": 37,
+            "pixels": 969,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "подпись.",
+            "font_size": 37,
+            "pixels": 917,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "У",
+            "font_size": 37,
+            "pixels": 127,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "карусели",
+            "font_size": 37,
+            "pixels": 1082,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "скачиваю",
+            "font_size": 37,
+            "pixels": 1106,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "все",
+            "font_size": 37,
+            "pixels": 425,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "слайды",
+            "font_size": 37,
+            "pixels": 950,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "одним",
+            "font_size": 37,
+            "pixels": 782,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "архивом.",
+            "font_size": 37,
+            "pixels": 1067,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь",
+            "font_size": 60,
+            "pixels": 3139,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "посмотреть,",
+            "font_size": 60,
+            "pixels": 4678,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "как",
+            "font_size": 60,
+            "pixels": 1328,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "я",
+            "font_size": 60,
+            "pixels": 542,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "это",
+            "font_size": 60,
+            "pixels": 1278,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "собрала?",
+            "font_size": 60,
+            "pixels": 3009,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 924,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1284,
+            "p10_ratio": 6.23,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "в",
+            "font_size": 37,
+            "pixels": 166,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "директ.",
+            "font_size": 37,
+            "pixels": 835,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "Покажу,",
+            "font_size": 37,
+            "pixels": 882,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "как",
+            "font_size": 37,
+            "pixels": 353,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "у",
+            "font_size": 37,
+            "pixels": 123,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "меня",
+            "font_size": 37,
+            "pixels": 614,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "устроена",
+            "font_size": 37,
+            "pixels": 1052,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "работа",
+            "font_size": 37,
+            "pixels": 887,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "с",
+            "font_size": 37,
+            "pixels": 107,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "роликами,",
+            "font_size": 37,
+            "pixels": 1177,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "и",
+            "font_size": 37,
+            "pixels": 141,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "с",
+            "font_size": 37,
+            "pixels": 107,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          },
+          {
+            "text": "каруселями.",
+            "font_size": 37,
+            "pixels": 1423,
+            "p10_ratio": 14.52,
+            "bad_fraction": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

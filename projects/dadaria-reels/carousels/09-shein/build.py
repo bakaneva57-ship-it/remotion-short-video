@@ -5,70 +5,63 @@ from pathlib import Path
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D.parent))
-from heardlib import build, grid, ph
+from heardlib import B, LOGO, build, grid, ph
 from approved_layout import palette
-from story_layout import note, story
+from story_layout import story
 
 palette('#fcf4f4', '#f1e3e4', '#8b3456', '#ffc8de')
-
-CLAUDE_ICON = (
-    '<svg style="width:96px;height:96px;display:block;margin:0 auto 20px" viewBox="-100 -100 200 200">'
-    + ''.join(
-        f'<line x1="0" y1="-30" x2="0" y2="{-92 if i % 2 == 0 else -74}"'
-        f' stroke="#d97757" stroke-width="15" stroke-linecap="round"'
-        f' transform="rotate({i * 30})"/>'
-        for i in range(12)
-    )
-    + '</svg>'
-)
+B.CSS += '''
+.story-page .outfit-logo { position: absolute; inset: auto 24px 24px auto;
+ width: 108px; height: 108px; border-radius: 22px; background: #fcf4f4 }
+.story-page .outfit-logo .logo { inset: 14px; width: 80px; height: 80px }
+'''
 
 
-def outfit(number, pos):
-    return ph((D / f'src/IMG_{number}.jpg').as_uri(), pos)
+def photo(number):
+    return (D / f'src/IMG_{number}.jpg').as_uri()
 
 
-def outfits(first, second):
-    return grid([((D / f'src/IMG_{number}.jpg').as_uri(), '50% 30%')
-                 for number in (first, second)])
+def outfits(*looks, logo=False):
+    """looks: (номер, позиция[, масштаб, точка масштаба]); масштаб > 1 — крупный план вещи без лица"""
+    cells = ''
+    for look in looks:
+        number, position = look[0], look[1]
+        zoom = f'transform:scale({look[2]});transform-origin:{look[3]};' if len(look) > 2 else ''
+        cells += (f'<div style="overflow:hidden;min-height:0;position:relative"><img src="{photo(number)}" '
+                  f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{position};{zoom}"></div>')
+    cols = 'minmax(0,1fr) ' * len(looks)
+    visual = (f'<div class="zone"><div class="grid" style="grid-template-columns:{cols};'
+              f'grid-template-rows:minmax(0,1fr)">{cells}</div></div><div class="fade"></div>')
+    if logo:
+        visual = visual.replace('</div></div>', f'</div><div class="outfit-logo">{LOGO}</div></div>', 1)
+    return visual
 
 
 items = [
-    (story(outfit('7742', '50% 39%'),
-           'У меня проблема с <em>Shein</em>. В чат пошёл Claude',
-           ['А я осталась ждать, пока он расскажет мне по-русски, что там произошло.'], order='cover'), 'Хук'),
-    (story(outfits('4415', '6228'),
-           'Живу во Вьетнаме, и тут надо писать в поддержку',
-           ['Я не хочу разбираться ни во вьетнамском, ни в английском просто ради одного вопроса.'], order='bottom'), 'Актуализация'),
-    (story(outfit('9150', '50% 35%'),
-           'Я уже представляла этот чат',
-           ['Мне надо объяснить, что случилось с заказом. А дальше кто-то отвечает, задаёт вопросы, и мне нужно понять, чего от меня хотят.'], order='top'), 'Ситуация'),
-    (story(outfit('6546', '50% 25%'),
-           'Мне хотелось сказать всё своими словами',
-           ['Вот как я бы рассказала подруге: что случилось и чего я вообще хочу от поддержки. По-русски я могу это объяснить за один разговор.'], order='bottom'), 'Что мне мешало'),
-    (story(outfits('0096', '1268'),
-           'Я бы застряла уже на ответе',
-           ['Допустим, первое сообщение я переведу. Если они спросят что-то ещё, мне снова надо будет вникать, что от меня хотят.'], order='top'), 'Почему одного перевода мало'),
-    (story(outfit('5870', '50% 30%'),
-           'Мне бы просто понять, что дальше',
-           ['Я поймала себя на том, что хочу сначала узнать, что можно сделать с заказом. Переписка на другом языке мне только мешала к этому добраться.'], order='bottom'), 'Что я почувствовала'),
-    (story(note(CLAUDE_ICON + 'Я рассказываю, что случилось. <em>Claude идёт в чат.</em>'),
-           'Тут я и попробовала <em>Claude в Chrome</em>',
-           ['Я объяснила ему по-русски, какая у меня проблема с Shein.'], order='top'), 'Поворот'),
-    (story(outfit('7470', '50% 32%'),
-           'Он сам общается за меня',
-           ['Claude заходит в поддержку через браузер. Дальше он ведёт разговор, а я могу спросить у него по-русски: «Ну что там?»'], order='bottom'), 'Как я сделала'),
-    (story(outfit('9522', '50% 35%'),
-           'Потом Claude рассказывает мне новости',
-           ['Что ответила поддержка и понятно ли уже, что делать дальше. Вот это мне и было нужно с самого начала.'], order='top'), 'Что получила'),
-    (story(note('Пример запроса<br><br>«Вот что у меня случилось. Зайди в чат поддержки, объясни ситуацию и расскажи мне по-русски, что они ответят».'),
-           'Я бы начала с одного чата',
-           ['Сначала объясни, чего ты хочешь добиться. Тогда Claude будет знать, какой вопрос задать.'], order='top'), 'Как применить'),
-    (story(outfit('6700', '50% 32%'),
-           'Если нужно решить что-то за меня',
-           ['Я бы попросила Клода сначала пересказать варианты. Например, если поддержка предлагает что-то поменять в заказе, я хочу выбрать сама.'], order='bottom'), 'Где решаю я'),
-    (story(outfits('2926', '9176'),
+    (story(ph(photo('7742'), '50% 46%'),
+           'Проблема с <em>Shein</em>. Как объяснить её поддержке на другом языке?',
+           ['Я живу во Вьетнаме. Когда с заказом что-то случилось, я открыла Claude в Chrome.'], order='cover'), 'Хук'),
+    (story(ph(photo('4415'), '50% 78%'),
+           'Перевести первое сообщение я могу',
+           ['Но поддержка ответит, и придётся переводить их ответ, свой, снова их. В такую переписку я лезть не хотела.'], order='bottom'), 'Языковой барьер'),
+    (story(ph(photo('9522'), '50% 76%'),
+           'Я объяснила Клоду всё по-русски',
+           ['Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.'], order='top'), 'Что я рассказала'),
+    (story(ph(photo('9118'), '50% 62%'),
+           'В поддержку пошёл <em>Claude в Chrome</em>',
+           ['Он открывает чат в браузере и сам общается за меня.'], order='bottom'), 'Claude в браузере'),
+    (story(ph(photo('7649'), '50% 62%'),
+           'Спрашиваю: ну что там?',
+           ['Claude пересказывает мне по-русски, что ответила поддержка и о чём они сейчас говорят.'], order='top'), 'Новости по-русски'),
+    (story(ph(photo('3022'), '50% 70%'),
+           'Вот с чего я бы начала',
+           ['Пример запроса: «Вот что случилось с заказом. Объясни это в чате поддержки и расскажи мне по-русски, что они ответят».'], order='bottom'), 'Пример запроса'),
+    (story(ph(photo('5513'), '50% 70%'),
+           'А если нужно что-то решить, я выберу сама',
+           ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.'], order='top'), 'Где решаю я'),
+    (story(ph(photo('1621'), '50% 50%'),
            'Хочешь посмотреть, как я работаю с Claude?',
-           ['Напиши <em>«СТУДИЯ»</em> в директ. Эту историю я наговорила голосом.'], order='top'), 'Призыв'),
+           ['Напиши <em>«СТУДИЯ»</em> в директ. Эту историю я тоже наговорила голосом.'], order='bottom'), 'Призыв'),
 ]
 
 if __name__ == '__main__':
