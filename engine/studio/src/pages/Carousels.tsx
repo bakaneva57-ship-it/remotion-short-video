@@ -206,5 +206,15 @@ export default function Carousels() {
   useEffect(() => { const h = decodeURIComponent(location.hash.slice(1)); if (data && h) document.getElementById(h)?.scrollIntoView(); }, [data]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Summary data={data} tasks={tasks} /><details><summary className="muted">Правила каруселей</summary><Heard /></details>{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Summary data={data} tasks={tasks} /><details><summary className="muted">Правила каруселей</summary><Heard /></details>{(() => {
+    // 19.11 её слова: «непонятно, какие из каруселей я могу открывать… все не прошли техническую проверку, а ты мне их показываешь».
+    const ok = (c: Carousel) => !!c.published || c.review?.allowed !== false;
+    const one = (c: Carousel) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />;
+    const ready = data.filter(ok), wip = data.filter((c) => !ok(c));
+    return <>
+      <h3 style={{ margin: "14px 0 8px" }}>Можно смотреть · {ready.length}</h3>
+      {ready.map(one)}
+      {wip.length > 0 && <details style={{ marginTop: 16 }}><summary className="muted"><b>В работе — пока не открывать · {wip.length}</b> (Claude и Codex доделывают; появятся выше, когда пройдут проверку)</summary>{wip.map(one)}</details>}
+    </>;
+  })()}</div>;
 }
