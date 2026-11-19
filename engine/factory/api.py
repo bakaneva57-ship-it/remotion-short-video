@@ -2991,6 +2991,29 @@ def research_doc(name: str) -> dict[str, Any]:
     return {"file": f.name, "html": _md_html(f.read_text(encoding="utf-8"))}
 
 
+class ResearchNoteIn(BaseModel):
+    text: str
+
+
+@app.get("/api/research/notes/{name}")
+def research_notes(name: str) -> list[dict[str, Any]]:
+    """Её ответы/вопросы к исследованию (20.11: «дай мне отвечать на исследования, в том числе голосом»)."""
+    f = _research_file(name)
+    return [{"id": e["id"], "time": e["time"], "text": e["data"].get("quote", "")}
+            for e in E.find("feedback.said", f"shelf:research/{f.name}")]
+
+
+@app.post("/api/research/notes/{name}")
+def research_note(name: str, body: ResearchNoteIn) -> dict[str, Any]:
+    f = _research_file(name)
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "пустой ответ")
+    ev = E.emit("feedback.said", f"shelf:research/{f.name}", {"quote": text, "kind": "research_question", "topic": f.name},
+                actor="user", source="Студия: Исследования")
+    return {"event": ev["id"]}
+
+
 @app.get("/api/research/print/{name}")
 def research_print(name: str) -> Response:
     """Отдельная страница для пересылки: открыть → ⌘P → «Сохранить как PDF»."""
