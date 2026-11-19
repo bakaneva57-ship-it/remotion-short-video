@@ -173,7 +173,7 @@ def for_you() -> list[dict[str, Any]]:
             continue
         if e["time"] >= cutoff and e["time"] > seen.get(vid, "") and e["time"] > her_last(vid) and judged_ok(vid, e["data"].get("version", ""), e["time"]):  # 14.11: старые черновики без Критика не всплывают
             tasks.append({"kind": "watch", "key": vid, "video": name(vid), "title": f"черновик: {e['data'].get('version', '')}",
-                          "link": f"/video/{quote(vid, safe='')}", "time": e["time"]})
+                          "link": f"/video/{quote(vid, safe='')}", "time": e["time"], "file": draft_url(vid)})
     for subj in {q["subject"] for q in E.find("question.asked")}:
         answered = {a["data"]["question"] for a in E.find("question.answered", subj)}
         for q in E.find("question.asked", subj):

@@ -236,7 +236,7 @@ export default function VideoReview() {
           {src ? <video ref={player} src={src} controls playsInline preload="auto" poster={v.cover ? img(v.cover) : undefined}
             onLoadedMetadata={(e) => setLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)} />
             : <p className="small muted">Файл ролика ещё не связан.</p>}
-          {src && <a className="btn vm-dl" href={src} download>⬇ Скачать черновик</a>}  {/* t-download-buttons, 13.11 */}
+          {src && <a className="btn vm-dl" href={src} download>⬇ Скачать ролик (MP4)</a>}  {/* t-download-buttons, 13.11 */}
         </div>
 
         <div className="rv-side">

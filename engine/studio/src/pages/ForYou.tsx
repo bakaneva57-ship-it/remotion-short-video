@@ -77,6 +77,7 @@ export default function ForYou() {
         ) : (
           <>
             <Link className="btn" to={t.link}>Открыть</Link>
+            {t.kind === "watch" && t.file && <a className="btn" href={t.file} download>⬇ Скачать MP4</a>}{/* 19.11: «мне нужна кнопка… скачать с ноутбука» */}
             <button disabled={busy === t.key} onClick={() => act(t.key, () => api.meSeen(t.key))}>Посмотрела</button>
           </>
         )}
