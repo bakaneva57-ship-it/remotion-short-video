@@ -33,9 +33,28 @@ type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boo
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
 type Word = { w: string; from: number; to: number };
 type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean; zoom?: number };  // zoom: обрезать вшитые полосы у видео во весь кадр (16.11, rule:0163)
+// 19.11 Spoteeq v8: плашка-окно (закруглённое, с тенью) с кадром из видео поверх ролика; crop = [x, y, w, h] в пикселях исходника 1080x1920
+type Plate = { src: string; from: number; to: number; x: number; y: number; w: number; crop: [number, number, number, number] };
+type Promo = { text: string; from: number; to: number; top?: number };
+const PlateView: React.FC<{ k: Plate; t: number }> = ({ k, t }) => {
+  const [cx, cy, cw, ch] = k.crop, sc = k.w / cw, e = Math.min(1, (t - k.from) / 0.18);
+  return (
+    <div style={{ position: "absolute", left: k.x, top: k.y, width: k.w, height: ch * sc, borderRadius: 40, overflow: "hidden", boxShadow: "0 14px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.4)", opacity: e, transform: `scale(${0.92 + 0.08 * e})` }}>
+      <OffthreadVideo src={staticFile(k.src)} muted style={{ position: "absolute", width: 1080 * sc, height: 1920 * sc, left: -cx * sc, top: -cy * sc }} />
+    </div>
+  );
+};
+const PromoView: React.FC<{ k: Promo; t: number }> = ({ k, t }) => {
+  const e = Math.min(1, (t - k.from) / 0.15, (k.to - t) / 0.15);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: k.top ?? 300, display: "flex", justifyContent: "center", opacity: Math.max(0, e), transform: `translateY(${(1 - Math.max(0, e)) * -14}px)` }}>
+      <div style={{ padding: "16px 44px 22px", borderRadius: 36, background: "rgba(0,0,0,0.6)", fontFamily: "UltraAnticva", fontSize: 76, lineHeight: 1, color: "#E8E4AD", letterSpacing: -1, textShadow: "0 2px 8px rgba(0,0,0,.55)", whiteSpace: "nowrap" }}>{k.text.split(/(\d+)/).map((x, i) => (i % 2 ? <span key={i} style={{ fontFamily: "Helvetica Neue, Arial, sans-serif", fontWeight: 700, fontSize: 68 }}>{x}</span> : x))}</div>
+    </div>
+  );
+};
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number } };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number }; plates?: Plate[]; promo?: Promo; sfx?: { src: string; from: number; volume: number }[] };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -132,6 +151,9 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
         return <OffthreadVideo src={staticFile(plan.video)} style={z ? { transform: `scale(${z.scale})`, transformOrigin: "50% 35%", filter: "saturate(0.65) brightness(0.88)" } : undefined} />;
       })()}
       {plan.music && <Audio src={staticFile(plan.music.src)} volume={(f) => plan.music!.volume * interpolate(f, [0, 20, etotFrames(plan) - 20, etotFrames(plan)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />}
+      {plan.sfx?.map((x, n) => <Sequence key={n} from={Math.round(x.from * fps)} layout="none"><Audio src={staticFile(x.src)} volume={x.volume} /></Sequence>)}
+      {plan.plates?.filter((k) => t >= k.from && t < k.to).map((k) => <Sequence key={k.src + k.from} from={Math.round(k.from * fps)} durationInFrames={Math.max(1, Math.round((k.to - k.from) * fps))} layout="none"><PlateView k={k} t={t} /></Sequence>)}
+      {plan.promo && t >= plan.promo.from && t < plan.promo.to && <PromoView k={plan.promo} t={t} />}
       {ins.map((i) => (
         <Sequence key={i.src + i.s} from={i.s} durationInFrames={i.e - i.s}>
           <Insert src={i.src} d={i.e - i.s} trimIn={i.trimIn ?? 0} fadeIn={i.fadeIn} fadeOut={i.fadeOut} />

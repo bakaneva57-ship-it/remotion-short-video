@@ -7,7 +7,7 @@ ENG = Path(__file__).resolve().parents[4] / 'engine/remotion'
 takes = ['1', '2', '3пол', '4', '5']
 GAP, PRE, POST = .18, .05, .07
 GAPS = [(8.54, .42), (27.46, .42), (55.44, .44), (56.98, .48)]  # (секунда, длина) из voice_gaps; плюс конец ролика
-fix = {'Clд': 'Claude', 'Clд-код,': 'Code,', 'Relsoв,': 'Reels,', 'SpotyQ.ru,': 'Spoteeq.ru,', 'Джaмиnй,': 'Gemini,', 'жamни': 'Grok',
+fix = {'Clд': 'Claude', 'Clд-код,': 'Code,', 'Relsoв,': 'Reels,', 'SpotyQ.ru,': 'Spoteeq,', 'Джaмиnй,': 'Gemini,', 'жamни': 'Grok',
        'Клота,': 'Claude,', 'жиPT-шка,': 'ChatGPT-шка,', 'SpotiFi.': 'Spotify.', 'SpotiFi,': 'Spotify,', 'нейросеткой': 'нейросетью', 'россии,': 'России,',
        'Playstore,': 'PlayStore,', 'нейросетки,': 'нейросетки,'}
 segs, words, tcur = [], [], 0.0
@@ -92,22 +92,9 @@ def at(take, text, nth=0):
     hit = [w for w in words if w['take'] == take and text.lower() in w['text'].lower()]
     return hit[nth]['s']
 G, R, S = 'Spoteeq_Edit_Footage_GPT.mov', 'Spoteeq_Edit_Footage_Roblox.mov', 'Spoteeq_Edit_Footage_Spotify.mov'
-banners = [(G, 14, 2.4, [w for w in words if 'промокоду' in w['text'].lower()][0]['s'] - .3)]   # v6: только плашка ПРОМОКОД сверху; остальные плашки заменены вставками
-banners.sort(key=lambda b: b[3])
-for i in range(len(banners) - 1):               # не наезжают друг на друга
-    f, ss, d, t = banners[i]; nt = banners[i + 1][3]
-    if t + d > nt: banners[i] = (f, ss, max(1.2, nt - t), t)
-args = ['ffmpeg', '-v', 'error', '-y', '-i', str(W / 'base0.mp4')]
-fc, prev = [], '0:v'
-for i, (f, ss, d, t) in enumerate(banners):
-    args += ['-ss', str(ss), '-t', f'{d:.2f}', '-i', str(M / f)]
-    fc.append(f'[{i+1}:v]scale=560:-1,format=rgba,setpts=PTS-STARTPTS+{t:.3f}/TB[b{i}]')
-    fc.append(f'[{prev}][b{i}]overlay=x=260:y=312:enable=\'between(t,{t:.3f},{t+d:.3f})\':eof_action=pass[p{i}]')
-    args += ['-i', str(W / 'code.png')]
-    fc.append(f"[{len(banners)+1+i}:v]scale=-1:48,format=rgba[c{i}];[p{i}][c{i}]overlay=x=260+165*0.74:y=312+210*0.74:enable='between(t,{t:.3f},{t+d:.3f})'[o{i}]")
-    prev = f'o{i}'
-subprocess.run([*args, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-map', '0:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-c:a', 'copy', str(W / 'base.mp4')], check=True)
-json.dump([dict(f=b[0], ss=b[1], d=b[2], t=round(b[3], 2)) for b in banners], open(here / 'banners.json', 'w'), indent=1)
+banners = []  # v8: своя плашка промокода (PromoView), вырезка из записи экрана убрана
+shutil.copy2(W / 'base0.mp4', W / 'base.mp4')
+json.dump([], open(here / 'banners.json', 'w'))
 # 3) план текста
 length = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(W / 'base.mp4')]))
 phrases, chunk = [], []
@@ -120,10 +107,18 @@ if chunk: phrases.append(dict(to=chunk[-1]['to'], words=chunk, **{'from': chunk[
 for p in phrases: p['to'] = min(p['to'], length)
 def A(text, t, d=2.2): return {'from': round(t, 3), 'to': round(t + d, 3), 'text': text}
 L='assets/library/'
-INS = [dict(**{'from': round(remap(a), 2), 'to': round(remap(b2), 2), 'src': ('etot/ad-spoteeq/logo-' + f[1:] + '.mp4') if f[0] == '@' else L + f}) for a, b2, f in [(2.7, 5.7, '@394'), (10.4, 13.4, 'жизнь-работа-за-ноутом/058-ноут-печатаю-клавиатура.mp4'), (22.4, 25.0, '@239'), (25.6, 28.4, '@391'), (30.9, 33.9, 'экран-монтаж-звук/119-монтажёр-за-пультом.mp4')]]
-accents = [A('Нейросети в России', 0, 2.6)]
+INS = [dict(**{'from': round(remap(a), 2), 'to': round(remap(b2), 2), 'src': L + f}) for a, b2, f in [(10.4, 13.4, 'жизнь-работа-за-ноутом/058-ноут-печатаю-клавиатура.mp4'), (30.9, 33.9, 'экран-монтаж-звук/119-монтажёр-за-пультом.mp4')]]
+E = 'etot/ad-spoteeq/logo-'
+def PL(n, a, crop, x, y, w): t0 = round(remap(a), 2); return dict(src=E + n + '.mp4', **{'from': t0, 'to': round(t0 + 2.6, 2)}, x=x, y=y, w=w, crop=crop)
+plates = [PL('394', 2.7, [20, 780, 1040, 380], 250, 1090, 580), PL('239', 22.4, [0, 660, 1080, 590], 250, 1060, 580), PL('391', 25.6, [40, 500, 1000, 900], 320, 1000, 440)]
+def wt(sub, nth=0, after=0):
+    h = [w for w in words if sub in w['text'].lower() and w['s'] >= after]; return h[nth]['s']
+tp = wt('промокоду'); t_best = wt('реально'); t_price = wt('низким')
+print('times', tp, t_best, t_price, [p['from'] for p in plates])
+accents = [A('Нейросети в России', 0, 2.6), dict(A('Лучшая нейросеть из существующих', t_best, 2.5), top=.5)]
 # остальные акценты убраны: плашки сервисов стоят там же (текст не на тексте)
-plan = dict(video='etot/ad-spoteeq/base.mp4', duration=round(length, 3), capMode='ultra', capY=.71, ultraTopSource=.71, smallSize=42, inserts=INS, music=dict(src='assets/music/mixkit-135-mono.mp3', volume=.07), capBack='dark',
+SFX = [dict(src='assets/sfx/glass-pop.mp3', **{'from': round(t_price - .05, 2)}, volume=.12), dict(src='assets/sfx/pop-whoosh.mp3', **{'from': round(tp - .3, 2)}, volume=.1)] + [dict(src='assets/sfx/swish.wav', **{'from': p['from']}, volume=.1) for p in plates]
+plan = dict(video='etot/ad-spoteeq/base.mp4', duration=round(length, 3), capMode='ultra', capY=.71, ultraTopSource=.71, smallSize=42, inserts=INS, plates=plates, promo=dict(text='ПРОМОКОД PING11', **{'from': round(tp - .3, 2), 'to': round(tp + 3.2, 2)}), sfx=SFX, music=dict(src='assets/music/mixkit-127.mp3', volume=.03), capBack='dark',
             captions=[{'from': p['from'], 'to': p['to'], 'small': '', 'big': ' '.join(x['text'] for x in p['words']), 'key': False} for p in phrases],
             ultra=dict(phrases=phrases, accents=accents, accTop=.63, color='#E8E4AD'))
 pub = ENG / 'public/etot/ad-spoteeq'; pub.mkdir(parents=True, exist_ok=True); shutil.copy2(W / 'base.mp4', pub / 'base.mp4')
