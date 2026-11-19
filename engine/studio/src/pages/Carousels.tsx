@@ -7,6 +7,7 @@ import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
 import { Collapse } from "../ui/Collapse";
 import { ColorPick, useColors } from "../ui/ColorPick";
+import { CarouselEditor } from "./CarouselEditor";
 
 // 18.11 её просьба: скачанные карусели сворачиваются в одну строку (запоминается в этом браузере).
 const foldKey = (c: Carousel) => `carousel-fold:${c.id}`;
@@ -31,6 +32,7 @@ const src = (c: Carousel, f: string) => `/api/carousels/${c.project}/${c.name}/p
 
 function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; color?: string; onColor: (v: string) => void }) {
   const [big, setBig] = useState<number | null>(null);
+  const [edit, setEdit] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [fold, setFoldState] = useState(() => getFold(c));
@@ -58,6 +60,8 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        {(c.manual_edits ?? 0) > 0 && <span className="small" style={{ color: "#b26a00", fontWeight: 600 }} title="Текст правился руками в Студии: допуск Критика снят до новой проверки">правлено вручную · {c.manual_edits}</span>}
+        <button className="small-btn" onClick={() => setEdit(0)} title="Править текст прямо на слайде и скачать PNG сразу">Править текст</button>
         <ColorPick value={color} onPick={onColor} />
         <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
@@ -101,6 +105,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
         </div>)}
       </details>}
       </>}
+      {edit !== null && <CarouselEditor c={c} start={edit} onClose={() => setEdit(null)} onSaved={reload} />}
       {big !== null && (
         <div onClick={() => setBig(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.85)", zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
           <button onClick={(e) => { e.stopPropagation(); setBig(Math.max(0, big - 1)); }}>←</button>

@@ -1,3 +1,12 @@
+# 19.11.2026 — живая правка текста карусели в Студии
+
+- Новое: `engine/factory/carousel_edit.py` (маршруты live/edit/live-png/asset, подключены в `api.py`), `engine/studio/src/pages/CarouselEditor.tsx` (кнопка «Править текст» на странице «Карусели», метка «правлено вручную»), `projects/dadaria-reels/carousels/textoverrides.py` + две строки в `bravesafe.render` (правки из `src/text-overrides.json` переживают пересборку).
+- Архитектура: `knowledge/architecture/carousel-live-editor-v0.1.md`. PNG снимает сервер (Chrome), новых npm-пакетов нет. Проверено на копии 03 (удалена); 08 и 09 не тронуты. Нужен перезапуск Студии. Карточка `t-carousel-live-editor` — статус на усмотрение после просмотра ею.
+
+# 19.11.2026 — правки 08 и 09 по Критику-вкуса
+
+- Codex подготовил 11 кадров «Аудитории» и 8 кадров «Shein». Офлайн проверены поля и контраст. Исходные версии сохранены. Браузерная сборка и допуск сверяются с параллельной работой Claude. [Передача](sessions/HANDOFF-2026-11-19-CODEX-carousels-день.md).
+
 # 19.11.2026 — утро Codex, карусели 08 и 09
 
 ### 19.11 Spoteeq v8

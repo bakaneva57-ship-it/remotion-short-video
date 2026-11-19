@@ -254,6 +254,10 @@ def insta_pull() -> dict[str, Any]:
         raise HTTPException(502, str(e)) from None
 
 
+from .carousel_edit import router as _carousel_edit_router, edits as _carousel_edits
+app.include_router(_carousel_edit_router)
+
+
 # ---- Карусели (17.11): projects/*/carousels/<NN-имя>/png/*.png ----
 def _carousel_dirs() -> list[Path]:
     from .paths import PROJECTS
@@ -305,7 +309,7 @@ def carousels() -> list[dict[str, Any]]:
         if str(source.get('permalink', '')).startswith('https://www.instagram.com/reel/'):
             origin = {k: source.get(k) for k in ['permalink', 'views', 'measured', 'trial_status', 'selection']}
 
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d),
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d), "manual_edits": len(_carousel_edits(d)),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(E.find("feedback.said", f"video:{proj}/carousel-{num}"))]})
     return out

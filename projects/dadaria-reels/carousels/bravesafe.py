@@ -2,7 +2,7 @@
 """Общая раскладка рефа Brave&Safe (tashatale, DfuZPWXjTOo) для каруселей 1080×1350: HTML → PNG через Chrome. Мерки — knowledge/research/2026-11-18-карусель-brave-safe.md."""
 from pathlib import Path
 import subprocess, time, shutil
-CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+CH='/Users/darabakaneva/content-factory/engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell'  # без иконки в Доке (19.11)
 CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .ph{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
 .shade{position:absolute;inset:0}
@@ -24,7 +24,9 @@ def render(D,pages):
                 archive.mkdir(parents=True)
                 shutil.move(str(stale), str(archive/stale.name))
 
+    import textoverrides
     for i,b in enumerate(pages,1):
+        b=textoverrides.apply_page(D,i,b)  # ручные правки из Студии (src/text-overrides.json)
         f=D/'html'/f'{i:02d}.html';f.write_text('<!doctype html><meta charset="utf-8"><style>'+CSS+'</style>'+b)
         out=D/'png'/f'{i:02d}.png'
         r=subprocess.run([CH,'--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1',f'--screenshot={out}','--window-size=1080,1350',f.as_uri()],capture_output=True,timeout=60)
