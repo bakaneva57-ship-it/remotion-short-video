@@ -141,6 +141,9 @@ EtotClip: поля plates (плашка-окно с кадром видео), pr
 # CHANGELOG завода — паспорт изменений системы
 
 
+## 2026-11-19 — логика истории из книг
+- rules/story-logic.md (чек-лист 15 пунктов + каркас), обязателен в formats/carousels/RULES.md, проверка в .claude/agents/critic.md. Свод книг: research/2026-11-19-сценаристика-и-логика.md.
+
 ## 2026-11-19 — пути к Chrome без привязки к пользователю
 - carousel_edit.py, carousel_qa.mjs, studio_shot.mjs: путь к chrome-headless-shell считается от корня дома (check.py требовал).
 
