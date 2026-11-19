@@ -47,6 +47,15 @@ def check(folder: Path) -> dict[str, Any]:
             ok = False
         add(f'png-{f.stem}', ok, f'{f.name}: 1080×1350')
     add('html', sorted(p.stem for p in (folder / 'html').glob('*.html')) == expected, 'HTML соответствует всем PNG')
+    # 19.11 t-photo-checks-code: повтор кадра (тут и в других каруселях), тёмное, мелкое, отклонённое — кодом, до Критика.
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('photo_check', Path(__file__).resolve().parents[2] / 'tools/photo_check.py')
+        pc = importlib.util.module_from_spec(spec); spec.loader.exec_module(pc)  # type: ignore[union-attr]
+        res = pc.check(folder)
+        add('photos', not res['blockers'], '; '.join(res['blockers'])[:400] or f"фото: {res['photos']}, без повторов/тёмных/мелких")
+    except ImportError:
+        pass
     catalog = {}
     pool = folder.parents[1] / 'media/photo-pool/pool.json'
     if pool.is_file():
