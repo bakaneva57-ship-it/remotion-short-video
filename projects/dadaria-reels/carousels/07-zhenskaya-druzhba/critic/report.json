@@ -1,5 +1,5 @@
 {
-  "revision": "3d5c0ffcf380667e25b31ade0e09c6c7761a699aec1b16f537cf9e617cf4a04a",
+  "revision": "a11de57b0ed630956b5d7fd0bfc0f383ecae34e330b5a8b85a2e82443cf4fc14",
   "technical": {
     "passed": true,
     "checks": [
@@ -79,19 +79,19 @@
         "detail": "Запрет длинных тире в видимом тексте и подписи"
       },
       {
-        "id": "photo-not-rejected-gallery-1119/IMG_5870.jpg",
+        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9626.jpg",
         "ok": true,
-        "detail": "gallery-1119/IMG_5870.jpg: не отвергнуто пользователем"
+        "detail": "../selfies-1118/jpg/IMG_9626.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-gallery-1119/IMG_5870.jpg",
+        "id": "photo-source-../selfies-1118/jpg/IMG_9626.jpg",
         "ok": true,
-        "detail": "gallery-1119/IMG_5870.jpg: есть первичный каталог"
+        "detail": "../selfies-1118/jpg/IMG_9626.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-gallery-1119/IMG_5870.jpg",
+        "id": "photo-visible-../selfies-1118/jpg/IMG_9626.jpg",
         "ok": true,
-        "detail": "gallery-1119/IMG_5870.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "../selfies-1118/jpg/IMG_9626.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "photo-not-rejected-gallery-1119/IMG_6021.jpg",
@@ -172,6 +172,21 @@
         "id": "contrast",
         "ok": true,
         "detail": "Измерен контраст букв на реальном фоне всех слайдов"
+      },
+      {
+        "id": "min-slides",
+        "ok": true,
+        "detail": "10 слайдов, нужно ≥ 10 (её правило 18.11)"
+      },
+      {
+        "id": "hook-length",
+        "ok": true,
+        "detail": "хук: 6 слов (≤ 12)"
+      },
+      {
+        "id": "her-edits",
+        "ok": true,
+        "detail": "все её правки (4) внесены в review-brief.json"
       }
     ]
   },
