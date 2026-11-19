@@ -38,3 +38,6 @@
 - Доска «Ключевое»: t-products-blue-ocean (research готов — дать ей), t-carousel-rebuild-heard (03/05/06 ✅, 07/09 — выше), t-viettel, t-fresh-photos-carousels (ждёт её), t-recipe-instagram (не начат), t-mic-mono-check (ждёт её пробу).
 - Новые карусели — сразу по каркасу story-logic.md; 3 темы из распаковки на доске (нейрослоп; Kling 2.5 → сейчас; ИИ к своей профессии).
 - Codex-задания дня: knowledge/sessions/HANDOFF-2026-11-19-CODEX-*.md (все выполнены).
+
+## Добавлено в конце (её вопрос про хук)
+- Stop-хук (.claude/settings.json → tools/stop_check.py) работает только в Claude Code. Сделать общим для любого исполнителя (Codex, другие): git pre-commit, запускающий `python3 tools/check.py` и блокирующий коммит при нарушениях; описать в AGENTS.md и knowledge/CHANGELOG.md. Её ответ про сторонних агентов (DeepSeek/Grok): возможно через оболочку с доступом к файлам; не подключали — нужны её «да» на установку/API, приватность фото, сначала один образец.
