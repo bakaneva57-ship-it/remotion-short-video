@@ -20,6 +20,13 @@ B.CSS += '''
 .story-page .sample.with-mark { padding-bottom:110px }
 .story-page .sample .bubble { max-width:100%;background:var(--paper) }
 .story-page .sample-label { color:var(--accent);font-size:30px;font-weight:700 }
+.story-page .workflow { display:flex;flex-direction:column;justify-content:center;
+ padding:44px 56px;color:#25212a }
+.story-page .workflow ol { list-style:none;margin:32px 0 0;padding:0;
+ font:500 38px/1.3 -apple-system,system-ui,sans-serif }
+.story-page .workflow li { display:flex;gap:22px;align-items:baseline;
+ padding:22px 0;border-top:2px solid var(--accent) }
+.story-page .workflow li span { color:var(--accent);font-weight:700 }
 '''
 
 
@@ -44,11 +51,18 @@ def example(label, *lines, claude=False):
             f'<div class="sample-label">{label}</div>{bubbles}{mark}</div>')
 
 
+def workflow(*steps):
+    rows = ''.join(f'<li><span>{index:02}</span>{step}</li>'
+                   for index, step in enumerate(steps, 1))
+    return ('<div class="visual workflow"><div class="sample-label">Схема</div>'
+            f'<ol role="list">{rows}</ol></div>')
+
+
 items = [
     (story(screen(D / "src/looks-1119/wide-leg.jpg"),
            'У меня случилась беда с <em>Shein</em>',
            ['Надо было писать в поддержку, а я не хотела разбираться ни во вьетнамском, ни в английском.'], order='cover'), 'Хук'),
-    (story(outfits("IMG_1621.jpg"),
+    (story(screen(D / "src/looks-1119/black-sport.jpg"),
            'Перевести первое сообщение я могу',
            ['Но потом надо понять, что ответила поддержка, и написать ей снова. И так с каждым сообщением.']), 'Языковой барьер'),
     (story(outfits("looks-1119/garment.jpg", "details-r4/chain-and-knit.jpg"),
@@ -61,10 +75,9 @@ items = [
     (story(outfits("looks-1119/pink.jpg", claude=True),
            'В поддержку пошёл <em>Claude в Chrome</em>',
            ['Он по сути заходит, сам общается за меня и рассказывает мне новости.']), 'Claude в браузере'),
-    (story(example('Как идёт переписка',
-                   'Я объясняю, что случилось',
-                   'Claude общается с поддержкой в Chrome',
-                   'Claude пересказывает мне ответ по-русски', claude=True),
+    (story(workflow('Я объясняю, что случилось',
+                    'Claude общается с поддержкой в Chrome',
+                    'Claude пересказывает мне ответ по-русски'),
            'Кто с кем переписывается',
            ['Я говорю с Клодом. С поддержкой он общается сам.']), 'Как устроена переписка'),
     (story(outfits("looks-1119/burgundy.jpg"),
@@ -76,7 +89,7 @@ items = [
                    'Что хочу спросить у поддержки'),
            'Что рассказать Клоду про заказ',
            ['Если будешь пробовать, начни с того, что ты знаешь про свой заказ.']), 'Как составить свой запрос'),
-    (story(screen(D / "src/IMG_7649.jpg"),
+    (story(screen(D / "src/looks-1119/denim-full-tight.jpg"),
            'А если нужно что-то решить, я выберу сама',
            ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.']), 'Где решаю я'),
     (story(outfits("looks-1119/scarf-detail.jpg", "looks-1119/brown.jpg"),

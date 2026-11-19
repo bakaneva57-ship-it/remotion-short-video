@@ -1,5 +1,5 @@
 {
-  "revision": "82e73adfbf886e6b70504758fa5b7d863eb910ef0c5b9e10c74b9efce30464fd",
+  "revision": "e90bdd7e026f4840eff33f3cb70829518ab6b226763225c9519dfa2ea2417783",
   "slides": [
     {
       "slide": 1,
@@ -341,34 +341,58 @@
             "passed": true
           },
           {
-            "text": "Как идёт переписка",
+            "text": "Схема",
             "font_size": 30,
-            "pixels": 2144,
+            "pixels": 707,
+            "p10_ratio": 6.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "01",
+            "font_size": 38,
+            "pixels": 447,
             "p10_ratio": 6.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я объясняю, что случилось",
-            "font_size": 37,
-            "pixels": 3110,
-            "p10_ratio": 14.58,
+            "font_size": 38,
+            "pixels": 3163,
+            "p10_ratio": 12.67,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "02",
+            "font_size": 38,
+            "pixels": 535,
+            "p10_ratio": 6.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Claude общается с поддержкой в Chrome",
-            "font_size": 37,
-            "pixels": 5152,
-            "p10_ratio": 14.58,
+            "font_size": 38,
+            "pixels": 5329,
+            "p10_ratio": 12.67,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "03",
+            "font_size": 38,
+            "pixels": 533,
+            "p10_ratio": 6.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Claude пересказывает мне ответ по-русски",
-            "font_size": 37,
-            "pixels": 5248,
-            "p10_ratio": 14.58,
+            "font_size": 38,
+            "pixels": 5305,
+            "p10_ratio": 12.67,
             "bad_fraction": 0,
             "passed": true
           }
