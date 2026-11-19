@@ -11,53 +11,66 @@ from approved_layout import palette, screen
 from story_layout import story
 
 palette('#f8f5f0', '#ece8df', '#954230', '#ffbca8')
-PROOF = D / 'src' / 'fix-1119'
-
-B.CSS += '''
-.story-page.text-only { justify-content: center }
-.story-page.text-only h2 { font-size: 78px }
-.story-page.studio-screen { justify-content: center; gap: 34px }
-.story-page.studio-screen .visual { flex: 0 1 auto; background: transparent;
- box-shadow: 0 0 0 2px #d9d3c6, 0 10px 30px rgba(60,40,30,.12) }
-.story-page.studio-screen .visual img { width: 100%; height: auto; max-height: 760px }
-.story-page.studio-screen.player { display: grid; grid-template-columns: 430px minmax(0, 1fr);
- align-items: center }
-'''
-
-
-def text_slide(title, copy):
-    return story('', title, [copy]).replace('class="story-page"', 'class="story-page text-only"', 1)
+B.CSS += """
+.story-page .visual.photo img {object-fit:cover;object-position:center 44%}
+.story-page .visual.studio-screen{display:grid;place-items:center;background:transparent}
+.story-page .visual.studio-screen img{min-height:0;max-height:100%;object-fit:contain}
+.story-page .visual.studio-screen.pair{grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:16px;align-content:start}
+.story-page .visual.metric strong{position:absolute;left:38px;bottom:36px;padding:14px 28px;
+ color:#fffaf1;background:#49262c;border-radius:16px;font:400 86px/1 Anticva,Georgia,serif}
+.story-page.portrait-background .tb {max-width:820px;margin:auto 0 0;
+ background:#fffaf1;padding:34px 42px;border-radius:24px;z-index:1}
+.story-page.portrait-background .visual {position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.story-page.portrait-background .visual img {object-fit:cover;object-position:center 37%}
+"""
 
 
-def studio_slide(file, title, copy, *, player=False):
-    page = story(screen(file), title, [copy])
-    classes = 'story-page studio-screen player' if player else 'story-page studio-screen'
-    return page.replace('class="story-page"', f'class="{classes}"', 1)
+def photo(name):
+    return screen(D / 'src' / f'IMG_{name}.jpg').replace('class="visual"', 'class="visual photo"')
+
+
+def studio_slide(file, title, copy, *, detail=None):
+    frames = screen(D / 'src' / file).replace('class="visual"', 'class="visual studio-screen"')
+    if detail:
+        frames = frames.replace('studio-screen"', 'studio-screen pair"').replace(
+            '</figure>', f'<img src="{(D / "src" / detail).as_uri()}" alt=""></figure>')
+    return story(frames, title, [copy])
+
+
+AUDIENCE_IMAGE = photo('9562-round3').replace('visual photo', 'visual photo metric').replace(
+    '</figure>', '<strong>100 000</strong></figure>')
 
 
 items = [
-    (text_slide('А с кем из подписчиков тебе хочется <em>разговаривать</em>?',
-                'Когда посты видит много людей, легко увлечься цифрой.'), 'Хук'),
-    (text_slide('У моей знакомой было <em>100 000 подписчиков</em>',
-                'У неё были красивые, сексуализированные фото. Она рассказывала, что люди подписывались только на такой контент, а на другой не приходили.'), 'Пример знакомой'),
-    (text_slide('У моего аккаунта был охват <em>от 5 млн в месяц</em>',
-                'Я тоже гналась за количеством. Но этот охват не давал мне реальных связей.'), 'Мой опыт'),
-    (story(screen(D / 'src/IMG_9578.jpg'), 'А теперь представь <em>3 000 подписчиков</em>', [
-        'Пусть среди них будет всего несколько человек, с которыми можно переписываться, делиться своим и со временем выстроить доверие.',
-    ]), 'Поворот: доверенный круг'),
-    (text_slide('А если мой пост поможет <em>одному человеку</em>?',
-                'Сейчас перед постом мне интереснее думать, кому он может помочь попробовать то, что давно откладывал.'), 'Что поменялось'),
-    (story(screen(D / 'src/IMG_1144.jpg'), 'Хочу, чтобы на это оставались силы', [
-        'Когда весь вечер уходит на сборку, на следующий пост сил уже мало. Поэтому часть работы я отдала Студии.',
-    ]), 'Зачем мне Студия'),
-    (studio_slide(PROOF / 'studio-video.png', 'Смотрю черновик ролика',
-                  'В Студии открываю первую сборку и смотрю, как получились монтаж и подписи.', player=True), 'Ролики: просмотр'),
-    (studio_slide(PROOF / 'studio-edit.png', 'Оставляю правку на нужной секунде',
-                  'Выбираю момент и говорю или пишу, что поменять. Правки можно отдать в работу одним заказом.'), 'Ролики: правка'),
-    (studio_slide(PROOF / 'studio-questions.png', 'Карусель начинается с вопроса',
-                  'Студия задаёт вопрос, а я отвечаю голосом. Рассказываю, как было, своими словами.'), 'Карусели: голосовой ответ'),
-    (studio_slide(D / 'src' / 'carousels-detail.png', 'Смотрю, как рассказ лёг на слайды',
-                  'Из ответа собираются слайды. Открываю их в Студии и пишу, что поправить в карусели.'), 'Карусели: слайды и правка'),
-    (text_slide('Хочешь посмотреть, как я это собрала?',
-                'Напиши <em>«СТУДИЯ»</em> в директ. Покажу, как у меня устроена работа с роликами и каруселями.'), 'Призыв'),
+    (story(photo('8400'), '<em>От 5 млн охвата в месяц.</em> А с кем я сблизилась?', [
+        'Я смотрела на цифру. Но она не отвечала на этот вопрос.',
+    ], order='cover'), 'Хук'),
+    (story(AUDIENCE_IMAGE,
+           'Люди приходили на один тип фото', [
+        'У моей знакомой было 100 000 подписчиков. Они приходили на красивые, сексуализированные фото. Она рассказывала, что на другой контент эти люди уже не приходили.',
+    ]), 'Пример знакомой'),
+    (story(photo('7099'), 'У меня была своя гонка за охватом', [
+        'Посты видело много людей. Но реальных связей у меня от этого не появлялось.',
+    ]), 'Мой опыт'),
+    (story(photo('2293'), 'А теперь представь <em>3 000 подписчиков</em>', [
+        'Пусть среди них всего несколько человек, с которыми можно переписываться, делиться своим и выстраивать доверие.',
+    ]), 'Поворот'),
+    (story(photo('9702'), 'С кем я хочу разговаривать?', [
+        'Вот о чём мне интереснее подумать перед постом.',
+    ]).replace('class="story-page"', 'class="story-page portrait-background"', 1), 'Кому я пишу'),
+    (studio_slide('studio-plan-round3.jpg', 'Вот как я работаю над постами в Студии',
+                  'Часть сборки отдаю Студии. Сама смотрю, что получилось и что поправить.'), 'Переход к Студии'),
+    (studio_slide('critic-1119/player.png', 'Открываю сборку ролика',
+                  'Смотрю монтаж и подписи. Если вижу, что поменять, перехожу к нужной секунде.'), 'Ролики: просмотр'),
+    (studio_slide('studio-timeline-round3.jpg', 'Правку привязываю к нужной секунде',
+                  'На таймлайне видно, в каком месте ролика я нахожусь. Отдельно в плане у меня стоит задача сохранять правки при выходе из черновика.',
+                  detail='studio-revision-round3.jpg'), 'Ролики: таймлайн и правки'),
+    (studio_slide('studio-carousel-task-round3.jpg', 'А для карусели сначала собираю историю',
+                  'Рассказываю голосом, как было. На доске у меня есть отдельная задача для каруселей из моих фото.'), 'Карусели: задача и история'),
+    (studio_slide('studio-carousel-cover-round3.jpg', 'Потом смотрю, как рассказ лёг на слайды',
+                  'Вот предпросмотр слайдов одной из моих каруселей.',
+                  detail='studio-carousel-preview-round3.jpg'), 'Карусели: просмотр'),
+    (story(photo('8405'), 'Хочешь посмотреть, как я это собрала?', [
+        'Напиши <em>«СТУДИЯ»</em> в директ. Покажу, как у меня устроена сборка.',
+    ]), 'Призыв'),
 ]

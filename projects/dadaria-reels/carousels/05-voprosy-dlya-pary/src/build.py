@@ -6,52 +6,84 @@ from pathlib import Path
 D = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(D.parent))
 
-from approved_layout import palette, screen
+from approved_layout import B, palette, screen
 from heardlib import build
 from story_layout import story
 
-STUDIO_SCREEN = D.parent / '04-zavod/src/evidence-1118/01-overview.png'
-
 palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual.photo img{object-fit:cover;object-position:center 33%}
+.story-page .visual.cover-preview {display:grid;place-items:center;background:transparent}
+.story-page .visual.cover-preview img{object-fit:contain}
+.story-page .visual.prompt-image img{object-position:center 28%}
+.story-page .visual.prompt-image figcaption{position:absolute;inset:auto 28px 28px;background:#fff9f4;
+ border-radius:16px;padding:25px 30px;font:500 34px/1.3 system-ui}
+.story-page .visual.prompt-image small{display:block;font-size:25px;margin-bottom:10px;color:#742646}
+.story-page .visual.game{display:grid;place-items:center;background:#e8cbbe}
+.game .deck{position:relative;isolation:isolate;box-shadow:14px 18px 0 #e3a8b8;font-size:34px;height:auto;max-height:none;overflow:visible;width:78%;padding:30px 44px;border:2px solid #a75c70;
+ border-radius:30px;background:#fffaf0;box-shadow:0 10px 25px #4d21282b;color:#49262c}
+.game .deck::before{display:none;content:'';position:absolute;inset:8px -18px -20px 12px;z-index:-1;
+ border:2px solid #a75c70;border-radius:30px;background:#fffaf0;transform:rotate(4deg)}
+.game .deck small{display:block;font:500 34px/1.2 system-ui;margin-bottom:18px;color:#742646}
+.game .deck p{font:400 52px/1.12 Anticva,Georgia,serif}
+"""
+
+
+def photo(name):
+    return screen(D / 'src' / f'IMG_{name}.jpg').replace('class="visual"', 'class="visual photo"')
+
+
+def prompt_example():
+    return photo('0157-round3').replace('visual photo', 'visual photo prompt-image').replace(
+        '</figure>',
+        '<figcaption data-block><small>Пример запроса для Claude Code</small>'
+        'Предложи вопросы для первой встречи, чтобы понять, как человек видит семью '
+        'и что для него важно в отношениях.</figcaption></figure>',
+    )
+
+
+GAME_CARD = (
+    '<figure class="visual game"><div class="deck" data-block>'
+    '<small>Пример карточки игры</small><p>Как ты представляешь себе семью?</p></div></figure>'
+)
+
 
 items = [
-    (story('', 'Как понять на свидании, <em>твой ли это человек?</em>', [
-        'Мне надоело пытаться, и я нашла выход через Claude Code.',
-    ]), 'Хук'),
-    (story(screen(D / 'src/IMG_8513.jpg'), 'Я хочу семьи, отношений', [
-        'Но каждый раз на свидании мы общаемся об одном и том же. О погоде, о том, что происходит вокруг.',
-        'А в конце понимаешь, что у человека вообще другие ценности.',
+    (story(photo('8776'), 'Как понять на свидании, <em>твой ли это человек?</em>', [
+        'Мне надоело пытаться, и я решила попробовать через Claude Code.',
+    ], order='cover'), 'Хук'),
+    (story(photo('5354-round3'), 'Я хочу семьи, отношений', [
+        'Но мы опять говорим о погоде. И только в конце понимаешь, что у человека совсем другие ценности.',
     ]), 'Точка А'),
-    (story('', 'Поэтому хочется начать с вопросов', [
-        'Но в моменте что-то важное забываешь. А если доставать список и спрашивать по порядку, как будто устраиваешь интервью.',
-    ]), 'Почему вопросы теряются'),
-    (story('', 'Я пошла искать игру', [
-        'Мне казалось, с игрой проще начать разговор. Но в интернете попадались вопросы, которые я сама бы на первых встречах не задала.',
-    ]), 'Первый поиск'),
-    (story('', 'Потом мне попались карточки в рекламе', [
-        'Мы попробовали. И там опять были вопросы, которые мне вообще не хотелось задавать.',
-    ]), 'Вторая попытка'),
-    (story(screen(D / 'src/IMG_7173.jpg'), 'Блин, у меня мегамозг в ноутбуке', [
-        'Почему бы я не собрала это сама? Мне не хватает такой игры. Попробую собрать её с Claude Code.',
+    (story(photo('6928-round3'), 'Важное вылетает из головы', [
+        'А если достать список вопросов и идти по порядку, как будто устраиваешь интервью. Поэтому я пошла искать игру.',
+    ]), 'Почему понадобилась игра'),
+    (story(photo('7757-round3'),
+           'Я попробовала чужие вопросы', [
+        'Но и в интернете, и в карточках попадались вопросы, которые мне на первых встречах вообще не хотелось задавать.',
+    ]), 'Два поиска'),
+    (story(photo('8099'), 'Блин, у меня мегамозг в ноутбуке', [
+        'Почему бы мне не собрать игру самой? Попробую с Claude Code.',
     ]), 'Поворот'),
-    (story('', 'Сначала объясню, что хочу понять', [
-        'Мне важно, как человек видит семью и что для него важно в отношениях. Попрошу Claude Code предложить вопросы и оставлю те, которые сама бы задала.',
-    ]), 'Как начну'),
-    (story('', 'Как ты представляешь себе семью?', [
-        'Вот так мог бы звучать один вопрос. Я бы тоже ответила. Мне интересно, что каждый из нас имеет в виду.',
-    ]), 'Пример вопроса'),
-    (story('', 'Так я могу собрать первую версию для себя', [
-        'Игра пока на стадии идеи. Когда будет первая версия, я хочу понять одну вещь: захочется ли кому-то ещё в неё сыграть?',
+    (story(prompt_example(),
+           'Начну с того, что мне важно', [
+        'Объясню задачу и оставлю вопросы, которые сама бы задала.',
+    ]), 'Запрос'),
+    (story(GAME_CARD,
+           'Я бы тоже ответила', [
+        'Мне интересно, что каждый из нас имеет в виду.',
+    ]), 'Один вопрос'),
+    (story(photo('1115-round3'), 'Первую версию я хочу сделать для себя', [
+        'Игра пока на стадии идеи. Хочу начать с тех разговоров, которых мне самой не хватает.',
     ]), 'Первая версия'),
-    (story('', 'А ведь так можно с любым продуктом', [
-        'Понимаешь, чего тебе самой не хватает, и делаешь для себя. Потом можно дать другим попробовать и уже дальше думать, как это продавать.',
-    ]), 'Что из этого можно взять себе'),
-    (story('', 'С чего бы вы начали?', [
-        'Вспомните одну вещь, которую вы никак не можете найти для себя. Опишите Claude Code, что в ней должно работать, чтобы вам захотелось ею пользоваться.',
+    (story(photo('6295-round3'),
+           'Что ты давно ищешь для себя?', [
+        'Опиши Claude Code одну вещь, которой тебе не хватает, и что с ней должно получаться. Если пригодится тебе, можно дать попробовать другим.',
     ]), 'Первый шаг'),
-    (story(screen(STUDIO_SCREEN), 'Я сейчас учусь вайб-кодингу', [
-        'Я уже собрала монтажную Студию. Про неё рассказала в карусели № 03 «Студия».',
-        'Теперь учусь, как это использовать и монетизировать. Если вам тоже интересно, присоединяйтесь.',
+    (story(screen(D / 'src/studio-03-cover-round3.jpg').replace('class="visual"', 'class="visual cover-preview"'),
+           'Я сейчас учусь вайб-кодингу', [
+        'Про монтажную Студию, которую я уже собрала, рассказала в карусели № 03.',
+        'Присоединяйся, если тебе тоже интересно, как это монетизировать.',
     ]), 'Призыв'),
 ]
 

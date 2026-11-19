@@ -1,47 +1,96 @@
 {
  "folder": "08-auditoriya",
- "photos": 6,
+ "photos": 13,
  "blockers": [],
  "rows": [
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_9578.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_8400.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_9562-round3.jpg",
+   "slides": [
+    "02"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_7099.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_2293.jpg",
    "slides": [
     "04"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_1144.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_9702.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-plan-round3.jpg",
    "slides": [
     "06"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-video.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/critic-1119/player.png",
    "slides": [
     "07"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-edit.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-timeline-round3.jpg",
    "slides": [
     "08"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-questions.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-revision-round3.jpg",
+   "slides": [
+    "08"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-carousel-task-round3.jpg",
    "slides": [
     "09"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/carousels-detail.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-carousel-cover-round3.jpg",
    "slides": [
     "10"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/studio-carousel-preview-round3.jpg",
+   "slides": [
+    "10"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_8405.jpg",
+   "slides": [
+    "11"
    ],
    "problems": []
   }

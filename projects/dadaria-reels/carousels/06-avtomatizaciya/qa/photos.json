@@ -1,6 +1,6 @@
 {
  "folder": "06-avtomatizaciya",
- "photos": 5,
+ "photos": 6,
  "blockers": [],
  "rows": [
   {
@@ -11,30 +11,37 @@
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_3019.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_8052.jpg",
    "slides": [
     "03"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/04-check-details.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_8543.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/studio-timeline-round2.jpg",
    "slides": [
     "06"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/04-review.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_7772.jpg",
    "slides": [
-    "07"
+    "09"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/06-ready.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_8408.jpg",
    "slides": [
-    "08"
+    "11"
    ],
    "problems": []
   }

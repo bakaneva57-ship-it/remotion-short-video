@@ -1,12 +1,12 @@
 {
-  "revision": "2eb55b59131645eea866e7a31308dd832ae6ceef078e9bb550bd09290b49c29a",
+  "revision": "9a1c3df44bb6ab08a919cdca521f29ddd67eb631e26d5eecd8da9ef65cb8fcec",
   "technical": {
     "passed": true,
     "checks": [
       {
         "id": "slides",
         "ok": true,
-        "detail": "13 слайдов"
+        "detail": "10 слайдов"
       },
       {
         "id": "sequence",
@@ -64,104 +64,19 @@
         "detail": "10.png: 1080×1350"
       },
       {
-        "id": "png-11",
-        "ok": true,
-        "detail": "11.png: 1080×1350"
-      },
-      {
-        "id": "png-12",
-        "ok": true,
-        "detail": "12.png: 1080×1350"
-      },
-      {
-        "id": "png-13",
-        "ok": true,
-        "detail": "13.png: 1080×1350"
-      },
-      {
         "id": "html",
         "ok": true,
         "detail": "HTML соответствует всем PNG"
       },
       {
+        "id": "photos",
+        "ok": true,
+        "detail": "фото: 9, без повторов/тёмных/мелких"
+      },
+      {
         "id": "no-long-dashes",
         "ok": true,
         "detail": "Запрет длинных тире в видимом тексте и подписи"
-      },
-      {
-        "id": "photo-not-rejected-IMG_2485.jpg",
-        "ok": true,
-        "detail": "IMG_2485.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_2485.jpg",
-        "ok": true,
-        "detail": "IMG_2485.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_2485.jpg",
-        "ok": true,
-        "detail": "IMG_2485.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_3880.jpg",
-        "ok": true,
-        "detail": "IMG_3880.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_3880.jpg",
-        "ok": true,
-        "detail": "IMG_3880.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_3880.jpg",
-        "ok": true,
-        "detail": "IMG_3880.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_4564.jpg",
-        "ok": true,
-        "detail": "IMG_4564.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_4564.jpg",
-        "ok": true,
-        "detail": "IMG_4564.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_4564.jpg",
-        "ok": true,
-        "detail": "IMG_4564.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_7167.jpg",
-        "ok": true,
-        "detail": "IMG_7167.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_7167.jpg",
-        "ok": true,
-        "detail": "IMG_7167.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_7167.jpg",
-        "ok": true,
-        "detail": "IMG_7167.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_7934.jpg",
-        "ok": true,
-        "detail": "IMG_7934.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_7934.jpg",
-        "ok": true,
-        "detail": "IMG_7934.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_7934.jpg",
-        "ok": true,
-        "detail": "IMG_7934.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "layout-version",
@@ -224,21 +139,6 @@
         "detail": "Поля, изображения, текст и пересечения в норме"
       },
       {
-        "id": "layout-11",
-        "ok": true,
-        "detail": "Поля, изображения, текст и пересечения в норме"
-      },
-      {
-        "id": "layout-12",
-        "ok": true,
-        "detail": "Поля, изображения, текст и пересечения в норме"
-      },
-      {
-        "id": "layout-13",
-        "ok": true,
-        "detail": "Поля, изображения, текст и пересечения в норме"
-      },
-      {
         "id": "contrast",
         "ok": true,
         "detail": "Измерен контраст букв на реальном фоне всех слайдов"
@@ -246,8 +146,9 @@
     ]
   },
   "taste": {
-    "revision": "2eb55b59131645eea866e7a31308dd832ae6ceef078e9bb550bd09290b49c29a",
-    "reviewer": "Критик-вкус (Sonnet), независимый, 19.11 после пересборки",
+    "revision": "9a1c3df44bb6ab08a919cdca521f29ddd67eb631e26d5eecd8da9ef65cb8fcec",
+    "brief_revision": "a2750b1e9551067a5a7ef5528cf926826d1f90c696a65de6ae372dbddb794708",
+    "reviewer": "Критик-вкус (Sonnet), независимый, 19.11 круг 3",
     "viewed_slides": [
       1,
       2,
@@ -258,67 +159,72 @@
       7,
       8,
       9,
-      10,
-      11,
-      12,
-      13
+      10
     ],
     "sources": [
-      "knowledge/formats/carousels/HEARD.md",
+      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/01.png..10.png",
+      "story-frame.md",
+      "review-brief.json",
+      "structure.json",
+      "critic/taste.json (прошлый)",
       "knowledge/formats/carousels/RULES.md",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/review-brief.json",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/caption.txt",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/01.png..13.png",
-      "projects/dadaria-reels/carousels/05-voprosy-dlya-pary/structure.json"
+      "knowledge/rules/carousel-critic-calibration.md"
     ],
-    "brief_revision": "e2b111cc0cfcd978374de7576b251b882e07703a666202ed42d7a9810c5029ba",
     "criteria": {
       "clarity": {
-        "score": 88,
-        "reason": "Хук на 1 прямой вопрос зрителя; каждый слайд несёт один шаг, заголовки крупные и читаются."
+        "score": 89,
+        "reason": "10 слайдов, одна мысль на слайд, хук ясен."
       },
       "story": {
-        "score": 86,
-        "reason": "Свидания, поиск вопросов, карточки, чего не хватало, Claude Code, пример, CTA идут по порядку; середина 9-10 немного растянута."
+        "score": 87,
+        "reason": "Цепочка боль, забываешь, две попытки, мегамозг, запрос, карточка, шаг, призыв; 7 и 8 близки, но связаны."
       },
       "interest": {
-        "score": 85,
-        "reason": "Польза на 12 конкретна (один вопрос на встречу); слайды 7 и 12 с пустыми карточками дают мало нового."
+        "score": 84,
+        "reason": "Реальные фото на 2–6, 8–10 дают ритм; 7 одна розовая плашка."
       },
       "voice": {
-        "score": 89,
-        "reason": "Намерение про любовь и семью и неловкие вопросы из рекламы звучат по-её, без нейросетевых оборотов."
+        "score": 85,
+        "reason": "Её фразы сохранены, личное «я» на 1–6, «ты» на 9–10."
       },
       "facts": {
         "score": 92,
-        "reason": "Вопросы и игра помечены как идея и пример; готовых разборов не обещано, значка Claude внизу нет."
+        "reason": "Запрос и карточка подписаны как примеры, готовность и продажи не заявлены."
       },
       "visual": {
         "score": 82,
-        "reason": "Фото с ней и мужчиной на 1-2, розы и сердца по смыслу, розовый фон романтичный; но 7, 11, 12 однотипные карточки с большой пустотой, а на 13 скрин плавает в пустом блоке."
+        "reason": "Все слайды с реальными кадрами, колена на 2 нет, кровати на 3 нет, запрос на 6 на экране. Слабее 9 (тёмный ноутбук) и 7 (плашка без фото, но это макет карточки по брифу). 10 — то же фото, что на обложке 03, без заголовка."
       },
       "cta": {
-        "score": 86,
-        "reason": "Один призыв с кодовым словом СТУДИЯ и фразой про голосовую, скрин Студии на последнем слайде; переход от свиданий к студии резковат."
+        "score": 85,
+        "reason": "Один призыв с отсылкой к 03 и монетизации; обложка 03 на 10 не показана как обложка."
       }
     },
     "blockers": [],
+    "fixes": [
+      "Закрыты: текстовые слайды без образа (4,6,8,9 с фото; 7 как макет карточки), посторонний на 2, кровать на 3",
+      "Желательно: 9 заменить на более выразительный кадр; 10 показать обложку 03 целиком"
+    ],
     "feedback": {
       "logic": {
         "addressed": true,
-        "evidence": "Слайды 1-2 свидания и ценности, 3-6 поиск и неудачные карточки, 7-8 чего не хватало, 9 Claude Code, 10-12 пример и польза, 13 один CTA."
+        "evidence": "слайды 2–10 по цепочке"
+      },
+      "voice": {
+        "addressed": true,
+        "evidence": "тексты слайдов 1–10 по story-frame"
       },
       "visual": {
         "addressed": true,
-        "evidence": "Слайды 1-2 она с мужчиной, фото 4 с розами и 6 заменены; высота заголовка и блока меняется; тёмный текст на светлом без плашки."
+        "evidence": "слайды 2–4, 6, 7, 8, 9: без посторонних, запрос на 6, карточка на 7; 10 — то же фото, что на 03"
       },
       "accuracy": {
         "addressed": true,
-        "evidence": "Слайд 10 'Это пример. Такую игру я пока только придумала', слайд 12 'Пример вопроса'; значка Claude внизу нет."
+        "evidence": "6 и 7 подписаны «пример»"
       }
     }
   },
-  "taste_score": 86.9,
+  "taste_score": 86.3,
   "allowed": true,
   "verdict": "Можно смотреть"
 }

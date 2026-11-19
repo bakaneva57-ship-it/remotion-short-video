@@ -1,26 +1,68 @@
 {
  "folder": "05-voprosy-dlya-pary",
- "photos": 3,
+ "photos": 9,
  "blockers": [],
  "rows": [
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_8513.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_8776.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_5354-round3.jpg",
    "slides": [
     "02"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_7173.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_6928-round3.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_7757-round3.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_8099.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_0157-round3.jpg",
    "slides": [
     "06"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/01-overview.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_1115-round3.jpg",
    "slides": [
-    "12"
+    "08"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_6295-round3.jpg",
+   "slides": [
+    "09"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/studio-03-cover-round3.jpg",
+   "slides": [
+    "10"
    ],
    "problems": []
   }

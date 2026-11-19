@@ -1,6 +1,6 @@
 {
  "folder": "03-studio",
- "photos": 5,
+ "photos": 12,
  "blockers": [],
  "rows": [
   {
@@ -11,9 +11,30 @@
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_4683.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_4684.jpg",
    "slides": [
     "02"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_2431.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_5187.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_5160.jpg",
+   "slides": [
+    "05"
    ],
    "problems": []
   },
@@ -25,16 +46,44 @@
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/05-feedback.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_0745.jpg",
+   "slides": [
+    "07"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_2534-round3.jpg",
+   "slides": [
+    "08"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_0171-round3.jpg",
+   "slides": [
+    "09"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/studio-board-round3.jpg",
    "slides": [
     "10"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/ready-card-full.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/studio-ready-round3.jpg",
    "slides": [
     "11"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_0683-round3.jpg",
+   "slides": [
+    "12"
    ],
    "problems": []
   }
