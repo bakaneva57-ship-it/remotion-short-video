@@ -38,6 +38,8 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
   const [fold, setFoldState] = useState(() => getFold(c));
   const [showDone, setShowDone] = useState(false);
   const [draft, setDraft] = useState(false);
+  const [taking, setTaking] = useState(false);
+  const [taken, setTaken] = useState(() => { try { return localStorage.getItem(`carousel-taken:${c.id}`) === "1"; } catch { return false; } });
   const setFold = (v: boolean) => { setFoldState(v); putFold(c, v); };
   const n = c.slides.length;
   const openNotes = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
@@ -59,11 +61,15 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
   return (
     <section id={c.id} style={{ scrollMarginTop: 12, margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
-        <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
+        <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {taken && "✓ "}{c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
         {(c.manual_edits ?? 0) > 0 && <span className="small" style={{ color: "#b26a00", fontWeight: 600 }} title="Текст правился руками в Студии: допуск Критика снят до новой проверки">правлено вручную · {c.manual_edits}</span>}
-                {c.review?.allowed && !c.published && <button className="small-btn" title="Уберу её из «Мне» и сверну: больше не напомню"
-          onClick={() => api.meSeen(`${c.id}@${(c.review?.revision ?? "").slice(0, 12)}`).then(() => { setFold(true); reload(); })}>Взяла / выложила</button>}
+                {c.review?.allowed && !c.published && (taken
+          ? <span className="small" style={{ color: "#1a7f37", fontWeight: 600 }} title="Убрана из «Мне», больше не напомню">✓ Взяла</span>
+          : <button className="small-btn" disabled={taking} title="Уберу её из «Мне» и сверну: больше не напомню"
+              onClick={() => { setTaking(true); api.meSeen(`${c.id}@${(c.review?.revision ?? "").slice(0, 12)}`)
+                .then(() => { try { localStorage.setItem(`carousel-taken:${c.id}`, "1"); } catch { /* без памяти */ } setTaken(true); setFold(true); },
+                      (e: Error) => alert(`Не отметилось: ${e.message}`)).finally(() => setTaking(false)); }}>{taking ? "Отмечаю…" : "Взяла / выложила"}</button>)}
         <ColorPick value={color} onPick={onColor} />
         <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
