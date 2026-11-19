@@ -1,0 +1,5 @@
+ACK
+Принята передача HANDOFF-2026-11-19-CODEX-07-каркас.md.
+Каркас записан до правки build.py. В сборке 10 слайдов.
+Проверены 10 фрагментов HTML, 9 связок, 10 JPEG, tools/check.py --quiet и git diff --check.
+PNG не рендерились. Итог записан в HANDOFF.

@@ -2,7 +2,7 @@
 """Общая раскладка рефа Brave&Safe (tashatale, DfuZPWXjTOo) для каруселей 1080×1350: HTML → PNG через Chrome. Мерки — knowledge/research/2026-11-18-карусель-brave-safe.md."""
 from pathlib import Path
 import subprocess, time, shutil
-CH='/Users/darabakaneva/content-factory/engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell'  # без иконки в Доке (19.11)
+CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 CSS='''*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .ph{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
 .shade{position:absolute;inset:0}
