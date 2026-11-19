@@ -1,5 +1,5 @@
 {
-  "revision": "7ff95c4d6ddfcf756670e3925fbb500a8c4afa23bb8b841fa64b59b331cbf7e5",
+  "revision": "3d5c0ffcf380667e25b31ade0e09c6c7761a699aec1b16f537cf9e617cf4a04a",
   "technical": {
     "passed": true,
     "checks": [
@@ -67,6 +67,11 @@
         "id": "html",
         "ok": true,
         "detail": "HTML соответствует всем PNG"
+      },
+      {
+        "id": "photos",
+        "ok": true,
+        "detail": "фото: 10, без повторов/тёмных/мелких"
       },
       {
         "id": "no-long-dashes",
