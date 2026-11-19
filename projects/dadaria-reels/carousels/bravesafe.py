@@ -24,9 +24,10 @@ def render(D,pages):
                 archive.mkdir(parents=True)
                 shutil.move(str(stale), str(archive/stale.name))
 
-    import textoverrides
+    import layoutoverrides, textoverrides
     for i,b in enumerate(pages,1):
         b=textoverrides.apply_page(D,i,b)  # ручные правки из Студии (src/text-overrides.json)
+        b=layoutoverrides.apply_page(D,i,b)
         f=D/'html'/f'{i:02d}.html';f.write_text('<!doctype html><meta charset="utf-8"><style>'+CSS+'</style>'+b)
         out=D/'png'/f'{i:02d}.png'
         r=subprocess.run([CH,'--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1',f'--screenshot={out}','--window-size=1080,1350',f.as_uri()],capture_output=True,timeout=60)
