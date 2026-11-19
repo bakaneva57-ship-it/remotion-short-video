@@ -1,5 +1,5 @@
 {
-  "revision": "c36809a79cb69142bc74dbc0d2c6563c8a0e05ab2d165e5405de2b79170606aa",
+  "revision": "d2156effad8f8e1e64298a4c7a00c9fc29975890ee4990607c3efad3e6f3a511",
   "slides": [
     {
       "slide": 1,
@@ -366,51 +366,6 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 356.46875,
-          "text": "Открываю сборку роликаСмотрю монтаж и подписи. Если вижу, что пом",
-          "class": "tb"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "Открываю сборку ролика",
-            "font_size": 60,
-            "pixels": 9439,
-            "p10_ratio": 14.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Смотрю монтаж и подписи. Если вижу, что поменять, перехожу к нужной се",
-            "font_size": 37,
-            "pixels": 5637,
-            "p10_ratio": 14.52,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Смотрю монтаж и подписи. Если вижу, что поменять, перехожу к нужной се",
-            "font_size": 37,
-            "pixels": 5241,
-            "p10_ratio": 14.52,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 8,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
           "bottom": 478.703125,
           "text": "Правку привязываю к нужной секундеНа таймлайне видно, в каком мес",
           "class": "tb"
@@ -466,7 +421,7 @@
       }
     },
     {
-      "slide": 9,
+      "slide": 8,
       "blocks": [
         {
           "x": 64,
@@ -527,7 +482,7 @@
       }
     },
     {
-      "slide": 10,
+      "slide": 9,
       "blocks": [
         {
           "x": 64,
@@ -580,7 +535,7 @@
       }
     },
     {
-      "slide": 11,
+      "slide": 10,
       "blocks": [
         {
           "x": 64,
