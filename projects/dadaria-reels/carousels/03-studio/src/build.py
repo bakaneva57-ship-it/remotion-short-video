@@ -14,6 +14,9 @@ B.CSS += """
 .story-page .tb h2,.story-page .tb p{color:#111}
 .story-page .tb p span{background:none;color:inherit;padding:0;border-radius:0}
 .story-page .visual,.story-page .zone{background:transparent}
+.story-page .visual.with-caption{display:flex;flex-direction:column;gap:8px}
+.story-page .visual.with-caption img{flex:1;min-height:0;height:auto}
+.story-page figcaption{text-align:center;font-size:26px;color:#45403d}
 .story-page.text-only{justify-content:center}
 .story-page.text-only .brand-sticker{align-self:flex-start}
 .story-page .brand-sticker{width:100px;height:100px;object-fit:contain}
@@ -23,6 +26,9 @@ MARCH_PORTRAIT = 'gallery-1119/IMG_6546.jpg'
 CLAUDE_MARK = M / 'clip-inserts/tf-content/01/claude-official.png'
 FEEDBACK = D.parent / '04-zavod/src/evidence-1118/05-feedback.png'
 READY = D / 'src/ready-card-full.png'
+LECTURE = screen(D / 'src/IMG_4683.jpg').replace(
+    'class="visual"', 'class="visual with-caption"'
+).replace('</figure>', '<figcaption>Иллюстрация: кадр с лекции</figcaption></figure>')
 
 
 def page(title, body, *, visual='', claude=False, cover=False):
@@ -40,7 +46,8 @@ items = [
           ['Поэтому я теперь работаю с Claude.'],
           visual=ph(MARCH_PORTRAIT, '50% 40%'), claude=True, cover=True), 'Хук'),
     (page('Я еле обработала 80 человек',
-          ['У меня был свой интенсив. Тогда я ещё пыталась справиться одна.']),
+          ['У меня был свой интенсив. Тогда я ещё пыталась справиться одна.'],
+          visual=LECTURE),
      'Актуализация проблемы'),
     (page('На следующий поток пришло 120',
           ['Мне нужна была команда. Я пыталась её набирать, хотя не так хорошо умею работать в команде.']),
@@ -53,7 +60,7 @@ items = [
      'Что я почувствовала'),
     (page('Осенью я открыла для себя вайб-кодинг',
           ['Начала разбираться с Claude Code. И оказалось, что я очень многое могу передать нейронкам.'],
-          claude=True),
+          visual=screen(D / 'src/IMG_8070.jpg'), claude=True),
      'Поворот'),
     (page('Я всё ещё хочу строить с людьми',
           ['Но многое из того, на чём у нас были конфликты, можно попробовать упаковать в бота.'],

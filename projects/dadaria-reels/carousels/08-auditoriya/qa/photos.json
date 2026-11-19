@@ -1,8 +1,22 @@
 {
  "folder": "08-auditoriya",
- "photos": 4,
+ "photos": 6,
  "blockers": [],
  "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_9578.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/IMG_1144.jpg",
+   "slides": [
+    "06"
+   ],
+   "problems": []
+  },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-video.png",
    "slides": [

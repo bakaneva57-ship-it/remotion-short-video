@@ -1,5 +1,5 @@
 {
-  "revision": "fedfdd6c3852aad5a28b8fad9a30f97ad109d587a662c9bb2c77d6df95b2ffbe",
+  "revision": "57aaa28697f1a17ace0dc826ac0a1c28ff8575258d12a703a4286532660fc24e",
   "slides": [
     {
       "slide": 1,
@@ -237,9 +237,9 @@
       "blocks": [
         {
           "x": 64,
-          "y": 540.84375,
+          "y": 160,
           "right": 1016,
-          "bottom": 899.140625,
+          "bottom": 478.703125,
           "text": "А теперь представь 3 000 подписчиковПусть среди них будет всего н",
           "class": "tb"
         }
@@ -252,24 +252,24 @@
         "lines": [
           {
             "text": "А теперь представь",
-            "font_size": 78,
-            "pixels": 11831,
+            "font_size": 60,
+            "pixels": 6815,
             "p10_ratio": 14.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "3 000 подписчиков",
-            "font_size": 78,
-            "pixels": 486,
+            "font_size": 60,
+            "pixels": 1557,
             "p10_ratio": 6.23,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "3 000 подписчиков",
-            "font_size": 78,
-            "pixels": 12266,
+            "font_size": 60,
+            "pixels": 5782,
             "p10_ratio": 6.23,
             "bad_fraction": 0,
             "passed": true
@@ -391,9 +391,9 @@
       "blocks": [
         {
           "x": 64,
-          "y": 540.84375,
+          "y": 160,
           "right": 1016,
-          "bottom": 899.140625,
+          "bottom": 478.703125,
           "text": "Хочу, чтобы на это оставались силыКогда весь вечер уходит на сбор",
           "class": "tb"
         }
@@ -406,16 +406,16 @@
         "lines": [
           {
             "text": "Хочу, чтобы на это оставались силы",
-            "font_size": 78,
-            "pixels": 11253,
+            "font_size": 60,
+            "pixels": 6441,
             "p10_ratio": 14.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Хочу, чтобы на это оставались силы",
-            "font_size": 78,
-            "pixels": 10940,
+            "font_size": 60,
+            "pixels": 6235,
             "p10_ratio": 14.19,
             "bad_fraction": 0,
             "passed": true

@@ -1,12 +1,26 @@
 {
  "folder": "03-studio",
- "photos": 3,
+ "photos": 5,
  "blockers": [],
  "rows": [
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_6546.jpg",
    "slides": [
     "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_4683.jpg",
+   "slides": [
+    "02"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/03-studio/src/IMG_8070.jpg",
+   "slides": [
+    "06"
    ],
    "problems": []
   },

@@ -1,5 +1,5 @@
 {
-  "revision": "28656ba8aa017441179524cfd507b1b82d3238119eaded5e430bb6a45ecd6fa5",
+  "revision": "8fa1f8456fdcc5642a33a7be74330842f9d6d0fe8b7517a44dfacbaff25ffebb",
   "slides": [
     {
       "slide": 1,
@@ -59,9 +59,9 @@
       "blocks": [
         {
           "x": 64,
-          "y": 588.765625,
+          "y": 160,
           "right": 1016,
-          "bottom": 851.234375,
+          "bottom": 422.46875,
           "text": "Я еле обработала 80 человекУ меня был свой интенсив. Тогда я ещё ",
           "class": "tb"
         }
@@ -101,6 +101,14 @@
             "font_size": 37,
             "pixels": 2400,
             "p10_ratio": 17.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иллюстрация: кадр с лекции",
+            "font_size": 26,
+            "pixels": 1251,
+            "p10_ratio": 9.59,
             "bad_fraction": 0,
             "passed": true
           }
@@ -287,9 +295,9 @@
       "blocks": [
         {
           "x": 64,
-          "y": 525.765625,
+          "y": 160,
           "right": 1016,
-          "bottom": 788.234375,
+          "bottom": 422.46875,
           "text": "Осенью я открыла для себя вайб-кодингНачала разбираться с Claude ",
           "class": "tb"
         }

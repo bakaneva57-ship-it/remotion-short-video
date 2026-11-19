@@ -1,8 +1,22 @@
 {
  "folder": "06-avtomatizaciya",
- "photos": 3,
+ "photos": 5,
  "blockers": [],
  "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_8133.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/IMG_3019.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/04-check-details.png",
    "slides": [
