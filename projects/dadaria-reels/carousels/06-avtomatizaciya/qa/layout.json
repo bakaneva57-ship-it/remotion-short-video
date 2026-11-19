@@ -1,5 +1,5 @@
 {
-  "revision": "b75ac74972b16c87c17643632d2b494181d1be6478e1251233ad95c151d4b920",
+  "revision": "336ac4960c41cf1dec55edbf4c85e0cf5a4fd17791fe485f501682d0c747ebd5",
   "slides": [
     {
       "slide": 1,
@@ -61,115 +61,6 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 544.703125,
-          "text": "Я видела одинаковые ролики в разных аккаунтахЯ листала дальше. Ес",
-          "class": "tb"
-        },
-        {
-          "x": 100,
-          "y": 706.46875,
-          "right": 881.453125,
-          "bottom": 796.40625,
-          "text": "Иллюстрация: одинаковые советы в ленте",
-          "class": "bubble"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "Я видела одинаковые ролики в разных аккаунтах",
-            "font_size": 60,
-            "pixels": 8436,
-            "p10_ratio": 14.4,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я видела одинаковые ролики в разных аккаунтах",
-            "font_size": 60,
-            "pixels": 6168,
-            "p10_ratio": 14.4,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я видела одинаковые ролики в разных аккаунтах",
-            "font_size": 60,
-            "pixels": 3677,
-            "p10_ratio": 14.4,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я листала дальше. Если всё выглядит одинаково, за что зацепиться? И ме",
-            "font_size": 37,
-            "pixels": 6835,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я листала дальше. Если всё выглядит одинаково, за что зацепиться? И ме",
-            "font_size": 37,
-            "pixels": 6392,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я листала дальше. Если всё выглядит одинаково, за что зацепиться? И ме",
-            "font_size": 37,
-            "pixels": 4170,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Иллюстрация: одинаковые советы в ленте",
-            "font_size": 37,
-            "pixels": 5105,
-            "p10_ratio": 14.8,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "5 советов для роста",
-            "font_size": 37,
-            "pixels": 2378,
-            "p10_ratio": 13.86,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "5 советов для роста",
-            "font_size": 37,
-            "pixels": 2421,
-            "p10_ratio": 14.8,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "5 советов для роста",
-            "font_size": 37,
-            "pixels": 2421,
-            "p10_ratio": 14.8,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 3,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
           "bottom": 478.703125,
           "text": "Мне самой хотелось снимать по-своемуПробовать разные форматы. Что",
           "class": "tb"
@@ -225,7 +116,7 @@
       }
     },
     {
-      "slide": 4,
+      "slide": 3,
       "blocks": [
         {
           "x": 64,
@@ -278,7 +169,7 @@
       }
     },
     {
-      "slide": 5,
+      "slide": 4,
       "blocks": [
         {
           "x": 64,
@@ -347,7 +238,7 @@
       }
     },
     {
-      "slide": 6,
+      "slide": 5,
       "blocks": [
         {
           "x": 64,
@@ -400,7 +291,7 @@
       }
     },
     {
-      "slide": 7,
+      "slide": 6,
       "blocks": [
         {
           "x": 64,
@@ -461,7 +352,7 @@
       }
     },
     {
-      "slide": 8,
+      "slide": 7,
       "blocks": [
         {
           "x": 64,
@@ -530,7 +421,7 @@
       }
     },
     {
-      "slide": 9,
+      "slide": 8,
       "blocks": [
         {
           "x": 64,
@@ -591,7 +482,7 @@
       }
     },
     {
-      "slide": 10,
+      "slide": 9,
       "blocks": [
         {
           "x": 64,
@@ -652,7 +543,7 @@
       }
     },
     {
-      "slide": 11,
+      "slide": 10,
       "blocks": [
         {
           "x": 64,
@@ -761,7 +652,7 @@
       }
     },
     {
-      "slide": 12,
+      "slide": 11,
       "blocks": [
         {
           "x": 64,

@@ -1,12 +1,12 @@
 {
-  "revision": "b75ac74972b16c87c17643632d2b494181d1be6478e1251233ad95c151d4b920",
+  "revision": "336ac4960c41cf1dec55edbf4c85e0cf5a4fd17791fe485f501682d0c747ebd5",
   "technical": {
     "passed": true,
     "checks": [
       {
         "id": "slides",
         "ok": true,
-        "detail": "12 слайдов"
+        "detail": "11 слайдов"
       },
       {
         "id": "sequence",
@@ -67,11 +67,6 @@
         "id": "png-11",
         "ok": true,
         "detail": "11.png: 1080×1350"
-      },
-      {
-        "id": "png-12",
-        "ok": true,
-        "detail": "12.png: 1080×1350"
       },
       {
         "id": "html",
@@ -239,11 +234,6 @@
         "detail": "Поля, изображения, текст и пересечения в норме"
       },
       {
-        "id": "layout-12",
-        "ok": true,
-        "detail": "Поля, изображения, текст и пересечения в норме"
-      },
-      {
         "id": "contrast",
         "ok": true,
         "detail": "Измерен контраст букв на реальном фоне всех слайдов"
@@ -251,8 +241,8 @@
     ]
   },
   "taste": {
-    "revision": "c4ca6ff6d234a639fe50f0b2bab025e393e4f6e17b06cd2c00abbbcf112a5015",
-    "reviewer": "Codex, повторный редакторский просмотр резервных PNG",
+    "revision": "336ac4960c41cf1dec55edbf4c85e0cf5a4fd17791fe485f501682d0c747ebd5",
+    "reviewer": "Критик-вкус (Sonnet), независимый, 19.11 после пересборки",
     "viewed_slides": [
       1,
       2,
@@ -264,64 +254,64 @@
       8,
       9,
       10,
-      11,
-      12
+      11
     ],
     "sources": [
       "knowledge/formats/carousels/HEARD.md",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/PASSPORT.md",
-      "projects/dadaria-reels/carousels/06-avtomatizaciya/qa/offline-proof.json"
+      "knowledge/formats/carousels/RULES.md",
+      "projects/dadaria-reels/carousels/06-avtomatizaciya/review-brief.json",
+      "projects/dadaria-reels/carousels/06-avtomatizaciya/caption.txt",
+      "projects/dadaria-reels/carousels/06-avtomatizaciya/png/01.png..11.png",
+      "projects/dadaria-reels/carousels/06-avtomatizaciya/structure.json"
     ],
     "brief_revision": "788a5f9453cbafd80f9c5682e88d87479b8590017b9e7e758196d1d7d94c7017",
     "criteria": {
       "clarity": {
         "score": 88,
-        "reason": "Опасение одинаковых роликов сформулировано конкретно."
+        "reason": "Хук 'Я всегда хейтила автоматизацию' прям и цепляет; подзаголовки поясняют боль одной фразой."
       },
       "story": {
-        "score": 86,
-        "reason": "Путь от попытки делегировать монтаж до проверки результата понятен."
+        "score": 87,
+        "reason": "От страха одинаковых роликов к нехватке времени, поиску, роли автора, экранам и применению; логика ясная, 11 слайдов."
       },
       "interest": {
         "score": 85,
-        "reason": "На 11 есть способ испытать свой процесс на одном ролике."
+        "reason": "Слайд 10 даёт применимый шаг на 15 секундах своего ролика; доказательств результата не много."
       },
       "voice": {
         "score": 88,
-        "reason": "Начальная реплика дословна; остальное адаптировано под карусель."
+        "reason": "Первая реплика дословна, дальше живо и от первого лица, без шаблонных оборотов."
       },
       "facts": {
         "score": 90,
-        "reason": "Автономный выпуск не обещан, показаны карточка и экран проверки."
+        "reason": "Автономный выпуск не обещан: 'часть сборки делает Студия', показаны реальные экраны правки."
       },
       "visual": {
-        "score": 82,
-        "reason": "Есть два фотоколлажа и реальные экраны; часть фотографий передаёт атмосферу слабее, чем напрямую иллюстрирует смысл."
+        "score": 84,
+        "reason": "Чередуются портреты, коллажи 2 и 7, ноутбук и два реальных экрана на 8-9; текст тёмный на светлом. Слабее: пейзажи на 4 и 10 только атмосфера; на 9 экран мелкий."
       },
       "cta": {
         "score": 88,
-        "reason": "Один CTA с кодовым словом и фразой о голосовой."
+        "reason": "Один призыв СТУДИЯ с фразой про голосовую, тёплое фото на финале как эхо хука."
       }
     },
-    "blockers": [
-      "carousel_qa: Chrome unavailable; просмотрены резервные PNG."
-    ],
+    "blockers": [],
     "feedback": {
       "logic": {
         "addressed": true,
-        "evidence": "2–7 страх шаблона и решения автора, 8–9 рабочие экраны, 11–12 применение и призыв."
+        "evidence": "2-3 желание своего формата и время монтажа, 4-5 поиск решения, 6 её роль, 8-9 реальные экраны, 11 CTA."
       },
       "visual": {
         "addressed": true,
-        "evidence": "Коллажи на 3 и 7, карточка и скрины, тёмный текст на светлом."
+        "evidence": "Слайды 2 и 7 коллажи, 3 ноутбук, 1,5,11 портреты, тёмный текст на светлом без плашек; про её автоматизацию, не про свидания."
       },
       "proof": {
         "addressed": true,
-        "evidence": "8–9 показывают реальные экраны; шаг 11 сформулирован как предложение."
+        "evidence": "Слайды 8 и 9 два реальных экрана Студии; утверждения про 'часть сборки' без обещаний полной автономии."
       }
     }
   },
-  "taste_score": 86.7,
-  "allowed": false,
-  "verdict": "На доработке"
+  "taste_score": 87.1,
+  "allowed": true,
+  "verdict": "Можно смотреть"
 }
