@@ -1,0 +1,703 @@
+{
+  "revision": "b189c2213fdf587082165df6e01cb15795877026bd7cec9a953264c0b450d6c8",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Глубокие отношения не обязательно с парнемЯ долго искала понимани",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Глубокие отношения",
+            "font_size": 60,
+            "pixels": 8527,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "не обязательно с парнем",
+            "font_size": 60,
+            "pixels": 1006,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "не обязательно с парнем",
+            "font_size": 60,
+            "pixels": 8210,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я долго искала понимания в романтических отношениях. А потом начала др",
+            "font_size": 37,
+            "pixels": 6056,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я долго искала понимания в романтических отношениях. А потом начала др",
+            "font_size": 37,
+            "pixels": 5246,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я долго искала понимания в романтических отношениях. А потом начала др",
+            "font_size": 37,
+            "pixels": 1839,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Я всегда хотела семью и классного парняХотелось, чтобы он проводи",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я всегда хотела семью и классного парня",
+            "font_size": 60,
+            "pixels": 8592,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я всегда хотела семью и классного парня",
+            "font_size": 60,
+            "pixels": 6279,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотелось, чтобы он проводил со мной больше времени, понимал, что я чув",
+            "font_size": 37,
+            "pixels": 6126,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотелось, чтобы он проводил со мной больше времени, понимал, что я чув",
+            "font_size": 37,
+            "pixels": 6427,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотелось, чтобы он проводил со мной больше времени, понимал, что я чув",
+            "font_size": 37,
+            "pixels": 1925,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Я стала чаще видеться с девчонкамиПошла на женские лекции, стала ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я стала чаще видеться с девчонками",
+            "font_size": 60,
+            "pixels": 8521,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я стала чаще видеться с девчонками",
+            "font_size": 60,
+            "pixels": 5037,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла на женские лекции, стала больше общаться. И заметила, как легко ",
+            "font_size": 37,
+            "pixels": 5478,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла на женские лекции, стала больше общаться. И заметила, как легко ",
+            "font_size": 37,
+            "pixels": 6008,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла на женские лекции, стала больше общаться. И заметила, как легко ",
+            "font_size": 37,
+            "pixels": 2986,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "С ними я могу обсуждать отношенияМне не нужно долго объяснять, по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С ними я могу обсуждать отношения",
+            "font_size": 60,
+            "pixels": 5056,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С ними я могу обсуждать отношения",
+            "font_size": 60,
+            "pixels": 8995,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не нужно долго объяснять,",
+            "font_size": 37,
+            "pixels": 4236,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "почему меня это задело",
+            "font_size": 37,
+            "pixels": 2197,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "почему меня это задело",
+            "font_size": 37,
+            "pixels": 1063,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Они часто понимают эмоциональный контекст и помогают мне разобраться",
+            "font_size": 37,
+            "pixels": 5132,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Они часто понимают эмоциональный контекст и помогают мне разобраться",
+            "font_size": 37,
+            "pixels": 5144,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 544.703125,
+          "text": "А у парней я пыталась добиться этого пониманияМы часто говорили н",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 828.640625,
+          "right": 956,
+          "bottom": 1022.046875,
+          "text": "Я ведь хотела, чтобы со мной просто поговорили по-доброму.",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А у парней я пыталась добиться этого понимания",
+            "font_size": 60,
+            "pixels": 7584,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А у парней я пыталась добиться этого понимания",
+            "font_size": 60,
+            "pixels": 5898,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А у парней я пыталась добиться этого понимания",
+            "font_size": 60,
+            "pixels": 4954,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто говорили на разных языках. Я злилась и обижалась. Теперь пони",
+            "font_size": 37,
+            "pixels": 6634,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто говорили на разных языках. Я злилась и обижалась. Теперь пони",
+            "font_size": 37,
+            "pixels": 6286,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мы часто говорили на разных языках. Я злилась и обижалась. Теперь пони",
+            "font_size": 37,
+            "pixels": 2487,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я ведь хотела, чтобы со мной просто поговорили по-доброму.",
+            "font_size": 52,
+            "pixels": 6090,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я ведь хотела, чтобы со мной просто поговорили по-доброму.",
+            "font_size": 52,
+            "pixels": 3855,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я ведь хотела, чтобы со мной просто поговорили по-доброму.",
+            "font_size": 52,
+            "pixels": 7075,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 905.0625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Кажется, я сама себя тоже не учитывалаЯ привыкла думать, что девч",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Кажется, я сама себя тоже не учитывала",
+            "font_size": 60,
+            "pixels": 7287,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кажется, я сама себя тоже не учитывала",
+            "font_size": 60,
+            "pixels": 7064,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я привыкла думать, что девчонки неинтересные. Как будто всё женское ме",
+            "font_size": 37,
+            "pixels": 6596,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я привыкла думать, что девчонки неинтересные. Как будто всё женское ме",
+            "font_size": 37,
+            "pixels": 6795,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я привыкла думать, что девчонки неинтересные. Как будто всё женское ме",
+            "font_size": 37,
+            "pixels": 6452,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я привыкла думать, что девчонки неинтересные. Как будто всё женское ме",
+            "font_size": 37,
+            "pixels": 5320,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 544.703125,
+          "text": "С девчонками мы можем много дать друг другуСо мной рядом люди, ко",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С девчонками мы можем много дать друг другу",
+            "font_size": 60,
+            "pixels": 6666,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С девчонками мы можем много дать друг другу",
+            "font_size": 60,
+            "pixels": 8577,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С девчонками мы можем много дать друг другу",
+            "font_size": 60,
+            "pixels": 1759,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Со мной рядом люди, которые умеют быть внимательными ко мне. И я могу ",
+            "font_size": 37,
+            "pixels": 5812,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Со мной рядом люди, которые умеют быть внимательными ко мне. И я могу ",
+            "font_size": 37,
+            "pixels": 5073,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Со мной рядом люди, которые умеют быть внимательными ко мне. И я могу ",
+            "font_size": 37,
+            "pixels": 2842,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "С нейронкой иногда проще заговоритьЧасто разговариваем с Claude C",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С нейронкой иногда проще заговорить",
+            "font_size": 60,
+            "pixels": 7934,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С нейронкой иногда проще заговорить",
+            "font_size": 60,
+            "pixels": 7145,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Часто разговариваем с Claude Code. Написала, он сразу ответил. А я зам",
+            "font_size": 37,
+            "pixels": 6759,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Часто разговариваем с Claude Code. Написала, он сразу ответил. А я зам",
+            "font_size": 37,
+            "pixels": 5763,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Часто разговариваем с Claude Code. Написала, он сразу ответил. А я зам",
+            "font_size": 37,
+            "pixels": 3994,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "А ответы для меня всё-таки в людяхМне помогает видеться с подруга",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 827.875,
+          "right": 956,
+          "bottom": 956.8125,
+          "text": "В людях Бог, а в нейронках его нет.",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А ответы для меня всё-таки в людях",
+            "font_size": 60,
+            "pixels": 8172,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А ответы для меня всё-таки в людях",
+            "font_size": 60,
+            "pixels": 4848,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне помогает видеться с подругами и разговаривать с ними. Я хочу, чтоб",
+            "font_size": 37,
+            "pixels": 5246,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне помогает видеться с подругами и разговаривать с ними. Я хочу, чтоб",
+            "font_size": 37,
+            "pixels": 6564,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне помогает видеться с подругами и разговаривать с ними. Я хочу, чтоб",
+            "font_size": 37,
+            "pixels": 3432,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В людях Бог, а в нейронках его нет.",
+            "font_size": 52,
+            "pixels": 3918,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В людях Бог, а в нейронках его нет.",
+            "font_size": 52,
+            "pixels": 5159,
+            "p10_ratio": 10.57,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1073.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "С кем ты давно хотела пообщаться?Я бы написала ей и позвала на ко",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С кем ты давно хотела пообщаться?",
+            "font_size": 60,
+            "pixels": 7820,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем ты давно хотела пообщаться?",
+            "font_size": 60,
+            "pixels": 5241,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы написала ей и позвала на кофе.",
+            "font_size": 37,
+            "pixels": 4948,
+            "p10_ratio": 14.68,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

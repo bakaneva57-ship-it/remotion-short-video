@@ -398,3 +398,8 @@ autopilot.for_you брал любой video.version_rendered. Исправлен
 - Симптом: она запретила фото, после пересборки оно снова в карусели (07, IMG_7851).
 - Причина: правка записана как «слайд 9», номера сдвигаются.
 - Обход: любое «не брать» → сразу файл в rejected-photos.json.
+
+## Codex в песочнице без Chrome → «резервные» PNG со скачущими словами (19.11)
+- Симптом: в основном тексте карусели слова разного размера; carousel_qa пишет «Chrome unavailable», critic-carousel держит «На доработке».
+- Причина: `codex exec -s workspace-write` не может запустить chrome-headless-shell, Codex рисует PNG запасным способом.
+- Обход: Codex правит только build.py/src; PNG, carousel_qa и критику запускает Claude у себя (Chrome работает). Свою оценку в taste.json Claude не пишет — только независимый Критик-агент.

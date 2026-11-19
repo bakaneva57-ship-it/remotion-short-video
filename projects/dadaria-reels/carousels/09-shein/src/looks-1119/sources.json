@@ -1,0 +1,146 @@
+{
+  "light": {
+    "file": "../selfies-1118/jpg/IMG_9624.jpg",
+    "uuid": "5FF06EDF-A25C-4441-9FA7-BE54D0A78F0F",
+    "taken": "2026-11-05",
+    "pixels": [
+      1800,
+      2400
+    ]
+  },
+  "burgundy": {
+    "file": "IMG_0301.HEIC",
+    "uuid": "2B2CFE88-612B-4F47-8A9A-D234C3A44D0E",
+    "taken": "2026-11-16 12:14:35",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "black-sport": {
+    "file": "IMG_0272.HEIC",
+    "uuid": "424C4B59-2DD1-44ED-AC12-FFB19ED015FC",
+    "taken": "2026-11-15 22:25:20",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "garment": {
+    "file": "camphoto_1804928587.jpg",
+    "uuid": "5EAD07DF-6710-4D5F-A24D-164C5D579309",
+    "taken": "2026-11-13 22:18:11",
+    "pixels": [
+      438,
+      706
+    ]
+  },
+  "pink": {
+    "file": "IMG_0085.HEIC",
+    "uuid": "6C5EF823-1DE0-4056-A0B2-DDAE1191A006",
+    "taken": "2026-11-13 14:53:13",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "scarf": {
+    "file": "IMG_9520.HEIC",
+    "uuid": "79C8CB52-C6E4-4BAC-8361-77B7E281DE56",
+    "taken": "2026-11-02 18:19:27",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "scarf-detail": {
+    "file": "IMG_9517.HEIC",
+    "uuid": "AAF01349-4ED9-45E1-9C7A-8837A4EDF4A0",
+    "taken": "2026-11-02 18:18:27",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "denim": {
+    "file": "IMG_8442.HEIC",
+    "uuid": "7C29AC30-B1EA-4C5E-B90D-9F607A2B6279",
+    "taken": "2026-10-22 13:38:47",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "denim-full": {
+    "file": "IMG_8428.HEIC",
+    "uuid": "0467B180-953C-44BC-84B2-5B77FFE742D9",
+    "taken": "2026-10-22 13:00:07",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "blue": {
+    "file": "IMG_7901.HEIC",
+    "uuid": "1A11C46E-46EE-4FBC-831F-E77EBF680A59",
+    "taken": "2026-10-14 20:54:41",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "black": {
+    "file": "IMG_7716.HEIC",
+    "uuid": "08BDD90C-87FF-435B-9373-6AB490E25D56",
+    "taken": "2026-10-11 10:57:00",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "brown": {
+    "file": "IMG_7603.HEIC",
+    "uuid": "CB4B6C9E-0970-4B61-9998-51196A3C0926",
+    "taken": "2026-10-10 10:41:12",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "wide-leg": {
+    "file": "IMG_7254.HEIC",
+    "uuid": "825D46FF-35D7-447C-8268-499A6D5FDA06",
+    "taken": "2026-10-07 16:42:36",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "floral": {
+    "file": "IMG_6847.HEIC",
+    "uuid": "F23A279B-0EAE-4ECB-A6FC-9E18C2062453",
+    "taken": "2026-10-01 18:24:42",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "graphic": {
+    "file": "IMG_7137.HEIC",
+    "uuid": "AE5C4690-A27A-4A7E-8185-75BB804BAE0B",
+    "taken": "2026-10-05 14:49:47",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "evening": {
+    "file": "IMG_6837.HEIC",
+    "uuid": "50C53875-96C2-4406-B21F-CEDCFECAD081",
+    "taken": "2026-10-01 18:22:09",
+    "pixels": [
+      768,
+      1024
+    ]
+  }
+}

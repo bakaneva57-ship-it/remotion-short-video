@@ -1,12 +1,12 @@
 {
-  "revision": "71167b8d5fe15d5ef7f8a9e4bc56e3ab93ed921dea629dd4b1a297000053af2b",
+  "revision": "ef1a5d3956485c75c2fa3ac4babbf8cdfb43701edc9fcfd60cc1e02bc08b5d11",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 64,
-          "y": 944.96875,
+          "y": 951.53125,
           "right": 1016,
           "bottom": 1280,
           "text": "Я устала страдать от человеческой безответственности.Расскажу, ка",
@@ -21,24 +21,24 @@
         "lines": [
           {
             "text": "Я устала страдать от человеческой безответственности.",
-            "font_size": 62,
-            "pixels": 7099,
+            "font_size": 60,
+            "pixels": 6599,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я устала страдать от человеческой безответственности.",
-            "font_size": 62,
-            "pixels": 5931,
+            "font_size": 60,
+            "pixels": 5631,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я устала страдать от человеческой безответственности.",
-            "font_size": 62,
-            "pixels": 8639,
+            "font_size": 60,
+            "pixels": 8078,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -69,7 +69,76 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 545.3125,
+          "bottom": 534.9375,
+          "text": "Как доверить работу ещё раз?Когда на тебе заявки и клиенты, без п",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как доверить работу ещё раз?",
+            "font_size": 60,
+            "pixels": 9272,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как доверить работу ещё раз?",
+            "font_size": 60,
+            "pixels": 1178,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда на тебе заявки и клиенты, без помощи тяжело. А если человек проп",
+            "font_size": 37,
+            "pixels": 6019,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда на тебе заявки и клиенты, без помощи тяжело. А если человек проп",
+            "font_size": 37,
+            "pixels": 6231,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда на тебе заявки и клиенты, без помощи тяжело. А если человек проп",
+            "font_size": 37,
+            "pixels": 5656,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда на тебе заявки и клиенты, без помощи тяжело. А если человек проп",
+            "font_size": 37,
+            "pixels": 1821,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 540.9375,
           "text": "У меня был свой интенсивБизнес приносил 300–400 тысяч.В первый ме",
           "class": "tb"
         }
@@ -82,16 +151,16 @@
         "lines": [
           {
             "text": "У меня был свой интенсив",
-            "font_size": 62,
-            "pixels": 6329,
+            "font_size": 60,
+            "pixels": 5988,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "У меня был свой интенсив",
-            "font_size": 62,
-            "pixels": 4255,
+            "font_size": 60,
+            "pixels": 3984,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -132,14 +201,14 @@
       }
     },
     {
-      "slide": 3,
+      "slide": 4,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 613.546875,
-          "text": "А потом всё посыпалосьПервые пару месяцев было хорошо.Потом оказа",
+          "bottom": 665.40625,
+          "text": "Потом партнёр начал пропадатьПервые пару месяцев было хорошо.Пото",
           "class": "tb"
         }
       ],
@@ -150,17 +219,17 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "А потом всё посыпалось",
-            "font_size": 62,
-            "pixels": 4606,
+            "text": "Потом партнёр начал пропадать",
+            "font_size": 60,
+            "pixels": 7771,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "А потом всё посыпалось",
-            "font_size": 62,
-            "pixels": 5027,
+            "text": "Потом партнёр начал пропадать",
+            "font_size": 60,
+            "pixels": 4009,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -198,9 +267,17 @@
             "passed": true
           },
           {
-            "text": "Партнёр пропадал, а потом кинул меня на деньги.",
+            "text": "Партнёр мог просто не выйти на связь. Ещё и кинул меня на деньги.",
             "font_size": 37,
-            "pixels": 6776,
+            "pixels": 6084,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Партнёр мог просто не выйти на связь. Ещё и кинул меня на деньги.",
+            "font_size": 37,
+            "pixels": 2927,
             "p10_ratio": 18.88,
             "bad_fraction": 0,
             "passed": true
@@ -209,13 +286,13 @@
       }
     },
     {
-      "slide": 4,
+      "slide": 5,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 607.546875,
+          "bottom": 537.171875,
           "text": "И снова искать человека?Всё лето я грустила.Играла в плойку, восс",
           "class": "tb"
         }
@@ -228,16 +305,8 @@
         "lines": [
           {
             "text": "И снова искать человека?",
-            "font_size": 62,
-            "pixels": 5927,
-            "p10_ratio": 14.47,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "И снова искать человека?",
-            "font_size": 62,
-            "pixels": 3938,
+            "font_size": 60,
+            "pixels": 9248,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -286,13 +355,82 @@
       }
     },
     {
-      "slide": 5,
+      "slide": 6,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 613.546875,
+          "bottom": 534.9375,
+          "text": "Я уже один раз позвала другаЯ позвала его, потому что одному чело",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я уже один раз позвала друга",
+            "font_size": 60,
+            "pixels": 8146,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я уже один раз позвала друга",
+            "font_size": 60,
+            "pixels": 1822,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я позвала его, потому что одному человеку не вытянуть все заявки. Посл",
+            "font_size": 37,
+            "pixels": 5978,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я позвала его, потому что одному человеку не вытянуть все заявки. Посл",
+            "font_size": 37,
+            "pixels": 6451,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я позвала его, потому что одному человеку не вытянуть все заявки. Посл",
+            "font_size": 37,
+            "pixels": 5566,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я позвала его, потому что одному человеку не вытянуть все заявки. Посл",
+            "font_size": 37,
+            "pixels": 2227,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 484.703125,
           "text": "Часть задач отдала ClaudeЯ погрузилась в Claude и поняла, насколь",
           "class": "tb"
         }
@@ -305,16 +443,16 @@
         "lines": [
           {
             "text": "Часть задач отдала Claude",
-            "font_size": 62,
-            "pixels": 6701,
+            "font_size": 60,
+            "pixels": 6362,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Часть задач отдала Claude",
-            "font_size": 62,
-            "pixels": 2637,
+            "font_size": 60,
+            "pixels": 2406,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -336,25 +474,9 @@
             "passed": true
           },
           {
-            "text": "1. Говорю голосом, что хочу получить.",
+            "text": "Стала отдавать ему часть задач по роликам.",
             "font_size": 37,
-            "pixels": 4600,
-            "p10_ratio": 18.88,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "2. Claude собирает план и первую версию.",
-            "font_size": 37,
-            "pixels": 5674,
-            "p10_ratio": 18.88,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "3. Смотрю и говорю, что переделать.",
-            "font_size": 37,
-            "pixels": 4799,
+            "pixels": 5799,
             "p10_ratio": 18.88,
             "bad_fraction": 0,
             "passed": true
@@ -363,13 +485,74 @@
       }
     },
     {
-      "slide": 6,
+      "slide": 8,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 426.890625,
+          "bottom": 478.703125,
+          "text": "Начинаю с голосовой задачиГоворю, какой ролик хочу получить. Clau",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Начинаю с голосовой задачи",
+            "font_size": 60,
+            "pixels": 8459,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Начинаю с голосовой задачи",
+            "font_size": 60,
+            "pixels": 2540,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говорю, какой ролик хочу получить. Claude собирает план и первую верси",
+            "font_size": 37,
+            "pixels": 5713,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говорю, какой ролик хочу получить. Claude собирает план и первую верси",
+            "font_size": 37,
+            "pixels": 6710,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Говорю, какой ролик хочу получить. Claude собирает план и первую верси",
+            "font_size": 37,
+            "pixels": 4228,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 424.703125,
           "text": "Теперь я вижу результатОткрываю Студию и вижу свой ролик.Если нуж",
           "class": "tb"
         }
@@ -382,8 +565,8 @@
         "lines": [
           {
             "text": "Теперь я вижу результат",
-            "font_size": 62,
-            "pixels": 9068,
+            "font_size": 60,
+            "pixels": 8449,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -416,13 +599,13 @@
       }
     },
     {
-      "slide": 7,
+      "slide": 10,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 669.78125,
+          "bottom": 603.171875,
           "text": "Начни с одной своей задачи«Вот что я делаю: [описать задачу]. Вот",
           "class": "tb"
         }
@@ -435,16 +618,16 @@
         "lines": [
           {
             "text": "Начни с одной своей задачи",
-            "font_size": 62,
-            "pixels": 8597,
+            "font_size": 60,
+            "pixels": 8134,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Начни с одной своей задачи",
-            "font_size": 62,
-            "pixels": 2658,
+            "font_size": 60,
+            "pixels": 2540,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
@@ -484,15 +667,68 @@
           {
             "text": "Первый результат проверь сама.",
             "font_size": 37,
-            "pixels": 5396,
+            "pixels": 4504,
+            "p10_ratio": 13.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "С первого раза выходит не всёИногда я несколько раз объясняю, что",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С первого раза выходит не всё",
+            "font_size": 60,
+            "pixels": 9562,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С первого раза выходит не всё",
+            "font_size": 60,
+            "pixels": 1323,
+            "p10_ratio": 14.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда я несколько раз объясняю, что надо поменять. Если я не посмотрю",
+            "font_size": 37,
+            "pixels": 5772,
             "p10_ratio": 18.88,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня тоже не всё выходит с первого раза.",
+            "text": "Иногда я несколько раз объясняю, что надо поменять. Если я не посмотрю",
             "font_size": 37,
-            "pixels": 5660,
+            "pixels": 6359,
+            "p10_ratio": 18.88,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда я несколько раз объясняю, что надо поменять. Если я не посмотрю",
+            "font_size": 37,
+            "pixels": 6413,
             "p10_ratio": 18.88,
             "bad_fraction": 0,
             "passed": true
@@ -501,13 +737,13 @@
       }
     },
     {
-      "slide": 8,
+      "slide": 12,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 545.3125,
+          "bottom": 540.9375,
           "text": "Хочешь разобрать свою задачу?Напиши мне «СТУДИЯ» в директ. Помогу",
           "class": "tb"
         }
@@ -520,16 +756,16 @@
         "lines": [
           {
             "text": "Хочешь разобрать свою задачу?",
-            "font_size": 62,
-            "pixels": 9406,
+            "font_size": 60,
+            "pixels": 8873,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Хочешь разобрать свою задачу?",
-            "font_size": 62,
-            "pixels": 2500,
+            "font_size": 60,
+            "pixels": 2395,
             "p10_ratio": 14.47,
             "bad_fraction": 0,
             "passed": true

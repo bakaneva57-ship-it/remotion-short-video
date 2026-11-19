@@ -1,0 +1,1038 @@
+{
+  "revision": "4ed1368e41475c50e36721534d005f9a3f5c6869044ee6e931351c8aadcfa94b",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 951.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Как понять на первых свиданиях, ваш ли это человек?Я бы начала с ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как понять на первых свиданиях,",
+            "font_size": 60,
+            "pixels": 8207,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как понять на первых свиданиях,",
+            "font_size": 60,
+            "pixels": 4415,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ваш ли это человек?",
+            "font_size": 60,
+            "pixels": 4024,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ваш ли это человек?",
+            "font_size": 60,
+            "pixels": 3425,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы начала с вопросов. Собрать их можно с Claude Code.",
+            "font_size": 37,
+            "pixels": 5845,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы начала с вопросов. Собрать их можно с Claude Code.",
+            "font_size": 37,
+            "pixels": 1756,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Вот вы знакомитесь и ходите на свиданияВам интересно друг с друго",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вот вы знакомитесь и ходите на свидания",
+            "font_size": 60,
+            "pixels": 8292,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот вы знакомитесь и ходите на свидания",
+            "font_size": 60,
+            "pixels": 7707,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вам интересно друг с другом. Но как понять, что вы хотите от жизни при",
+            "font_size": 37,
+            "pixels": 6452,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вам интересно друг с другом. Но как понять, что вы хотите от жизни при",
+            "font_size": 37,
+            "pixels": 6180,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Время на знакомства тоже ограниченоЕсли ты хочешь семью, всё равн",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Время на знакомства тоже ограничено",
+            "font_size": 60,
+            "pixels": 7899,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Время на знакомства тоже ограничено",
+            "font_size": 60,
+            "pixels": 6775,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты хочешь семью, всё равно придётся поговорить о том, что для вас",
+            "font_size": 37,
+            "pixels": 5765,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты хочешь семью, всё равно придётся поговорить о том, что для вас",
+            "font_size": 37,
+            "pixels": 6525,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты хочешь семью, всё равно придётся поговорить о том, что для вас",
+            "font_size": 37,
+            "pixels": 5326,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Какие вопросы стоит задать?Я хотела начать с тем, по которым мне ",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 703.0625,
+          "right": 956,
+          "bottom": 1025.40625,
+          "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступа",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Какие вопросы стоит задать?",
+            "font_size": 60,
+            "pixels": 8164,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какие вопросы стоит задать?",
+            "font_size": 60,
+            "pixels": 2400,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хотела начать с тем, по которым мне важно понять человека.",
+            "font_size": 37,
+            "pixels": 5817,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хотела начать с тем, по которым мне важно понять человека.",
+            "font_size": 37,
+            "pixels": 2233,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступаем, к",
+            "font_size": 52,
+            "pixels": 6090,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступаем, к",
+            "font_size": 52,
+            "pixels": 6539,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступаем, к",
+            "font_size": 52,
+            "pixels": 3939,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступаем, к",
+            "font_size": 52,
+            "pixels": 5389,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как мы видим семью? Что для каждого значит забота? Как мы поступаем, к",
+            "font_size": 52,
+            "pixels": 2772,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Сначала я пошла искать в интернетеНо мне попадались вопросы, кото",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сначала я пошла искать в интернете",
+            "font_size": 60,
+            "pixels": 9183,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала я пошла искать в интернете",
+            "font_size": 60,
+            "pixels": 4093,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но мне попадались вопросы, которые я сама не стала бы задавать человек",
+            "font_size": 37,
+            "pixels": 6348,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но мне попадались вопросы, которые я сама не стала бы задавать человек",
+            "font_size": 37,
+            "pixels": 6513,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Потом открыла карточки для знакомстваМне такие карточки попадалис",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Потом открыла карточки для знакомства",
+            "font_size": 60,
+            "pixels": 9533,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом открыла карточки для знакомства",
+            "font_size": 60,
+            "pixels": 5809,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне такие карточки попадались в рекламе. Мы попробовали, а там опять в",
+            "font_size": 37,
+            "pixels": 6551,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне такие карточки попадались в рекламе. Мы попробовали, а там опять в",
+            "font_size": 37,
+            "pixels": 6414,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне такие карточки попадались в рекламе. Мы попробовали, а там опять в",
+            "font_size": 37,
+            "pixels": 4001,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "И я поняла, чего мне не хваталоМне хотелось понять, сходимся ли м",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 795.640625,
+          "right": 956,
+          "bottom": 989.046875,
+          "text": "Кому я готова доверять своё настоящее и будущее?",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И я поняла, чего мне не хватало",
+            "font_size": 60,
+            "pixels": 8385,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И я поняла, чего мне не хватало",
+            "font_size": 60,
+            "pixels": 2896,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне хотелось понять,",
+            "font_size": 37,
+            "pixels": 2860,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "сходимся ли мы в важных вещах",
+            "font_size": 37,
+            "pixels": 3599,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "сходимся ли мы в важных вещах",
+            "font_size": 37,
+            "pixels": 958,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". У меня были свои вопросы, просто я ещё не собрала их в одном месте.",
+            "font_size": 37,
+            "pixels": 5734,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". У меня были свои вопросы, просто я ещё не собрала их в одном месте.",
+            "font_size": 37,
+            "pixels": 3594,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кому я готова доверять своё настоящее и будущее?",
+            "font_size": 52,
+            "pixels": 6542,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кому я готова доверять своё настоящее и будущее?",
+            "font_size": 52,
+            "pixels": 5184,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кому я готова доверять своё настоящее и будущее?",
+            "font_size": 52,
+            "pixels": 2547,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Тут я вспомнила, что у меня есть Claude CodeЯ могу описать, чего ",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 714.5,
+          "right": 658.484375,
+          "bottom": 804.4375,
+          "text": "Пример задания Claude Code",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 830.4375,
+          "right": 980,
+          "bottom": 1070.1875,
+          "text": "Помоги составить вопросы для первых встреч. Я хочу обсудить семью",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Тут я вспомнила, что у меня есть Claude Code",
+            "font_size": 60,
+            "pixels": 7759,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Тут я вспомнила, что у меня есть Claude Code",
+            "font_size": 60,
+            "pixels": 7838,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу описать, чего хочу от отношений, и попросить составить вопросы.",
+            "font_size": 37,
+            "pixels": 5330,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу описать, чего хочу от отношений, и попросить составить вопросы.",
+            "font_size": 37,
+            "pixels": 6478,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу описать, чего хочу от отношений, и попросить составить вопросы.",
+            "font_size": 37,
+            "pixels": 3497,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример задания Claude Code",
+            "font_size": 37,
+            "pixels": 3751,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Помоги составить вопросы для первых встреч. Я хочу обсудить семью, заб",
+            "font_size": 37,
+            "pixels": 5663,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Помоги составить вопросы для первых встреч. Я хочу обсудить семью, заб",
+            "font_size": 37,
+            "pixels": 4855,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Помоги составить вопросы для первых встреч. Я хочу обсудить семью, заб",
+            "font_size": 37,
+            "pixels": 5013,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Помоги составить вопросы для первых встреч. Я хочу обсудить семью, заб",
+            "font_size": 37,
+            "pixels": 2920,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Отдельная идея для тех, кто уже вместеНапример, у каждого своя ве",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 359.265625,
+          "right": 662.046875,
+          "bottom": 449.203125,
+          "text": "Если человек вам уже близок",
+          "class": "bubble"
+        },
+        {
+          "x": 314.921875,
+          "y": 475.203125,
+          "right": 980,
+          "bottom": 565.140625,
+          "text": "Вы оба описываете, что произошло.",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 591.140625,
+          "right": 980,
+          "bottom": 731.015625,
+          "text": "Claude Code помогает увидеть, о чём вы спорите и что пока не услы",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Отдельная идея для тех, кто уже вместе",
+            "font_size": 60,
+            "pixels": 8527,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Отдельная идея для тех, кто уже вместе",
+            "font_size": 60,
+            "pixels": 5530,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, у каждого своя версия одной ссоры. Можно посмотреть, какие в",
+            "font_size": 37,
+            "pixels": 6600,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, у каждого своя версия одной ссоры. Можно посмотреть, какие в",
+            "font_size": 37,
+            "pixels": 5941,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, у каждого своя версия одной ссоры. Можно посмотреть, какие в",
+            "font_size": 37,
+            "pixels": 2272,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если человек вам уже близок",
+            "font_size": 37,
+            "pixels": 3570,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы оба описываете, что произошло.",
+            "font_size": 37,
+            "pixels": 4239,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude Code помогает увидеть, о чём вы спорите и что пока не услышали.",
+            "font_size": 37,
+            "pixels": 4805,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Claude Code помогает увидеть, о чём вы спорите и что пока не услышали.",
+            "font_size": 37,
+            "pixels": 3728,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Что можно получить в ответЭто пример. Такую игру я пока только пр",
+          "class": "tb"
+        },
+        {
+          "x": 100,
+          "y": 736.328125,
+          "right": 440.34375,
+          "bottom": 826.265625,
+          "text": "Пример вопроса",
+          "class": "bubble"
+        },
+        {
+          "x": 100,
+          "y": 852.265625,
+          "right": 980,
+          "bottom": 992.140625,
+          "text": "Когда мы оба устали, как тебе дать понять, что я тебя слышу?",
+          "class": "bubble"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что можно получить в ответ",
+            "font_size": 60,
+            "pixels": 8511,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что можно получить в ответ",
+            "font_size": 60,
+            "pixels": 2223,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это пример. Такую игру я пока только придумала. Настоящих разборов ещё",
+            "font_size": 37,
+            "pixels": 6828,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это пример. Такую игру я пока только придумала. Настоящих разборов ещё",
+            "font_size": 37,
+            "pixels": 4167,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пример вопроса",
+            "font_size": 37,
+            "pixels": 2174,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда мы оба устали, как тебе дать понять, что я тебя слышу?",
+            "font_size": 37,
+            "pixels": 5428,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда мы оба устали, как тебе дать понять, что я тебя слышу?",
+            "font_size": 37,
+            "pixels": 1518,
+            "p10_ratio": 13.86,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Мне важнее всего понять человекаЯ хочу любви и семьи. Если я зара",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне важнее всего понять человека",
+            "font_size": 60,
+            "pixels": 9781,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне важнее всего понять человека",
+            "font_size": 60,
+            "pixels": 3590,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу любви и семьи. Если я заранее знаю, о чём хочу поговорить, у на",
+            "font_size": 37,
+            "pixels": 6525,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу любви и семьи. Если я заранее знаю, о чём хочу поговорить, у на",
+            "font_size": 37,
+            "pixels": 5936,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу любви и семьи. Если я заранее знаю, о чём хочу поговорить, у на",
+            "font_size": 37,
+            "pixels": 2999,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 12,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 422.46875,
+          "text": "Для начала я бы взяла один вопросЗадала бы его при встрече и сама",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 799.765625,
+          "right": 956,
+          "bottom": 928.703125,
+          "text": "Что для тебя значит забота в отношениях?",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Для начала я бы взяла один вопрос",
+            "font_size": 60,
+            "pixels": 7589,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для начала я бы взяла один вопрос",
+            "font_size": 60,
+            "pixels": 5084,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Задала бы его при встрече и сама ответила. Важно услышать, что человек",
+            "font_size": 37,
+            "pixels": 6916,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Задала бы его при встрече и сама ответила. Важно услышать, что человек",
+            "font_size": 37,
+            "pixels": 6338,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что для тебя значит забота в отношениях?",
+            "font_size": 52,
+            "pixels": 5339,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что для тебя значит забота в отношениях?",
+            "font_size": 52,
+            "pixels": 6334,
+            "p10_ratio": 10.65,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 13,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Есть идея для себя?Напиши «СТУДИЯ» в директ. Покажу, как начать с",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Есть идея для себя?",
+            "font_size": 60,
+            "pixels": 6909,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1246,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1634,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как начать собирать первую версию с Claude Code.",
+            "font_size": 37,
+            "pixels": 3812,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как начать собирать первую версию с Claude Code.",
+            "font_size": 37,
+            "pixels": 5468,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
