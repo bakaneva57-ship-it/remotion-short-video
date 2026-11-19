@@ -62,7 +62,9 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
         {(c.manual_edits ?? 0) > 0 && <span className="small" style={{ color: "#b26a00", fontWeight: 600 }} title="Текст правился руками в Студии: допуск Критика снят до новой проверки">правлено вручную · {c.manual_edits}</span>}
-                <ColorPick value={color} onPick={onColor} />
+                {c.review?.allowed && !c.published && <button className="small-btn" title="Уберу её из «Мне» и сверну: больше не напомню"
+          onClick={() => api.meSeen(`${c.id}@${(c.review?.revision ?? "").slice(0, 12)}`).then(() => { setFold(true); reload(); })}>Взяла / выложила</button>}
+        <ColorPick value={color} onPick={onColor} />
         <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
           style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }} onClick={() => setTimeout(() => setFold(true), 300)}>Скачать все слайды (ZIP)</a>}
