@@ -8,7 +8,7 @@ const dir=resolve(process.argv[2]),port=Number(process.env.CAROUSEL_QA_PORT??935
 function revision(){const h=createHash('sha256');for(const [sub,ext]of[['html','.html'],['png','.png']])for(const f of readdirSync(join(dir,sub)).filter(f=>f.endsWith(ext)).sort()){h.update(`${sub}/${f}\0`);h.update(readFileSync(join(dir,sub,f)));}return h.digest('hex');}
 const before=revision(), root=dirname(dirname(fileURLToPath(import.meta.url)));
 mkdirSync(join(dir,'qa/contrast'),{recursive:true});
-const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--disable-gpu',`--remote-debugging-port=${port}`,`--user-data-dir=/tmp/carousel-qa-${port}`,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(join(root,'engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell'),['--headless=new','--disable-gpu',`--remote-debugging-port=${port}`,`--user-data-dir=/tmp/carousel-qa-${port}`,'about:blank'],{stdio:'ignore'});
 try{
  let page;for(let i=0;i<40&&!page;i++){await sleep(250);page=(await fetch(`http://127.0.0.1:${port}/json/list`).then(r=>r.json(),()=>[])).find(x=>x.type==='page');}
  if(!page)throw Error('Chrome unavailable');const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const pending={};

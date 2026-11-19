@@ -12,7 +12,7 @@ if (!outDir || pages.length === 0) {
   console.error("node tools/studio_shot.mjs <папка> /страница[:текст кнопки] …");
   process.exit(2);
 }
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = new URL("../engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell", import.meta.url).pathname; // без иконки в Доке (19.11)
 const BASE = process.env.STUDIO ?? "http://127.0.0.1:8765";
 const PORT = 9333;
 const [W, H] = (process.env.SIZE ?? "1360x1500").split("x").map(Number);

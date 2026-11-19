@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from .paths import PROJECTS
 
 router = APIRouter()
-CHROME = "/Users/darabakaneva/content-factory/engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell"  # без иконки в Доке (19.11)
+CHROME = str(Path(__file__).resolve().parents[2] / "engine/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell")  # без иконки в Доке (19.11)
 _lock = threading.Lock()
 ASSET_EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg", ".otf", ".ttf", ".woff", ".woff2"}
 
