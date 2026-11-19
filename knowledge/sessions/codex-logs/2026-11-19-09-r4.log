@@ -1,0 +1,1320 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.0-alpha.11.1
+--------
+workdir: /Users/darabakaneva/content-factory
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1f24c-cee8-73d2-a1e8-7b9ac8b23f0a
+--------
+user
+От Claude: выполни knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md строго по пунктам. Только build.py/src, PNG не рендерить. Без трат, установок, удалений. Первая строка лога ACK.
+codex
+Прочитаю передачу и правила проекта. Правки ограничу `build.py` и `src`, PNG рендерить не буду.
+exec
+/bin/zsh -lc "cat knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md knowledge/rules/tokens.md
+git status --short
+rg -n '"'^#'"' CLAUDE.md
+ls knowledge/handoffs/codex-20261118
+rg --files | rg '("'^|/)(ROADMAP|CHANGELOG)'"\\.md"'$'"'" in /Users/darabakaneva/content-factory
+ exited 127 in 0ms:
+# Codex: 09-shein, круг 4 (от Claude, проверка глазами 19.11) — ОТКАТ НАЗАД
+В круге 3 вернулись запрещённые кадры. Жёстко:
+- ТОЛЬКО фото с чёлкой (нынешний образ, как в круге 2: лифт-зеркала, собор, тёмный топ с чокером). Сейчас без чёлки: слайд 1 справа (красный топ), 2 справа, 7 оба, 9 оба, 10 оба — заменить.
+- Белая рубашка сидя (слайд 10 справа) — убрать навсегда; добавить её номер в rejected-photos.json НЕ надо, просто не использовать в 09.
+- Лифт-зеркал ≤ 3 на всю карусель, повторов нет. Если фото с чёлкой мало — коллаж вещей/деталей одежды крупно (ткань, обувь, сумка) вместо портретов.
+- Значок Claude только на слайдах про Claude (4–6), не на каждом.
+- 10 слайдов оставить. Только build.py/src, PNG не рендерить. Итог дописать сюда.
+# Контекст, лимиты и перенос чатов — Codex и Claude Code
+
+Решения пользователя14.11 и18.11. Её новая просьба: выяснить, растёт ли расход в длинном чате, и применять общие правила к обоим исполнителям.
+
+## Что различаем
+- **Контекст** — сведения, которые модель обрабатывает для текущей работы. Большой контекст/длинная задача могут увеличивать расход. Точные расходы зависят от модели, сложности, рассуждения, инструментов, поверхности и кэширования.
+- **Сжатие** — Codex может заменить длинную историю компактным представлением и продолжить. Сам факт одного сжатия не означает исчерпанный лимит или обязательный новый чат.
+- **Лимит подписки/кредиты** — отдельный учёт доступного использования. Новый чат его НЕ обнуляет. Ни Codex, ни Claude не получают новый дневной/недельный лимит от смены чата.
+- **Кэш** — нельзя обещать одинаковые «10%цены» для всех моделей и тарифов. Не путать API/кредитные тарифы с включённым использованием подписки.
+- Прежние оценки «старт всегда50–100тыс.токенов» и «каждый ход пересылает неизменно всю историю» не использовать как измерение этого сеанса. Читаемый протокол и реальная обработка могут быть короче/сжаты, инструменты и изображения имеют разную цену.
+
+## Когда переносить
+1. Повторные сжатия/повторы без продвижения, потеря важных условий — закончить безопасный шаг и подготовить новый чат по передаче.
+2. Этап завершён и начинается большая новая тема — хороший момент начать чистый контекст.
+3. Много скриншотов/логов/рендеров: прежние ориентиры30кадров/10рендеров — повод проверить пользу переноса, а не доказанный счётчик стоимости или обязанность всё бросить.
+4. Обычное одно сжатие при нормальном прогрессе — продолжать, опираясь на файлы/доску. Не переносить каждые несколько сообщений.
+
+Перед переносом: сохранить результаты, проверить `note pending`/`work list`, записать только реально открытое и порядок. HANDOFF ссылается на задачи; не переносит уже сделанное как несделанное. Пользователю коротко сказать, зачем перенос выгоден, дать точную фразу нового чата. Самостоятельно начать новый чат пользователя или бесконечно работать после окончательной остановки платформы не обещать.
+
+## Экономия без потери результата
+- На старте: краткая передача/очередь/текущие правила, не вся база.
+- Контактные листы и нужные фрагменты вместо десятков повторных кадров.
+- Логи сохранять в файл; выводить только результат/ошибки, не гигантские JSON/ffprobe.
+- Повторяемую механику — в существующие скрипты. Не повторять успешные тесты без изменений/нового риска.
+- Не дублировать исследование, если есть актуальные источники и вывод.
+- Не выдавать модель/тариф Claude за модель/тариф Codex. Использовать доступные модели; отправляя задачу другому исполнителю, ограничить контекст, файлы и результат.
+- Пользователь разрешила ночную работу без вопросов: продолжать полезные независимые задачи, зависимые откладывать. Не расходовать токены искусственно ради самого исчерпания лимита.
+
+## Остаток и общие правила
+Точный остаток/сброс сообщать только по реальному интерфейсу/подтверждённым данным, не угадывать процент и время. Перед риском остановки заранее сохранять HANDOFF. Если Claude Code получил задачу и записал ACK, он может работать отдельным ограниченным процессом; это ещё не двусторонний автоматический диспетчер лимитов.
+
+Общий протокол в `CLAUDE.md` действует на обоих исполнителей по поручению пользователя. Для Codex автоподхват обеспечивается корневым `AGENTS.md`, который ссылается на протокол. Claude-хуки, память, выбор Sonnet/Opus и учёт лимита — отдельные механизмы; Codex не заявляет, что они у него включены автоматически. Проверки проекта выполняются явно.
+
+## Источники OpenAI, проверены18.11.2026
+- https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan — расход зависит от модели/контекста/сложности, новый чат не сбрасывает лимит; при повторяющемся сжатии без прогресса рекомендуется новый чат со сводкой.
+- https://openai.com/index/unrolling-the-codex-agent-loop/ — автоматическое сжатие контекста.
+- https://learn.chatgpt.com/docs/pricing — отдельные ставки входа/кэшированного входа/выхода, кредитные цены не определяют сами по себе включённый лимит подписки.
+- https://learn.chatgpt.com/docs/agent-configuration/agents-md — Codex читает AGENTS.md при построении цепочки инструкций.
+ M knowledge/CHANGELOG.md
+ M knowledge/ROADMAP.md
+ M knowledge/handoffs/codex-20261118/offline-carousel-preview.py
+ M knowledge/me/carousel-stats.log
+ M "knowledge/sessions/HANDOFF-2026-11-19-CODEX-03-07-\320\276\321\202\320\272\320\273\320\276\320\275\321\221\320\275\320\275\321\213\320\265.md"
+ M projects/dadaria-reels/carousels/03-studio/build.py
+ M projects/dadaria-reels/carousels/03-studio/critic/report.json
+ M projects/dadaria-reels/carousels/03-studio/html/01.html
+ M projects/dadaria-reels/carousels/03-studio/html/02.html
+ M projects/dadaria-reels/carousels/03-studio/html/03.html
+ M projects/dadaria-reels/carousels/03-studio/html/04.html
+ M projects/dadaria-reels/carousels/03-studio/html/05.html
+ M projects/dadaria-reels/carousels/03-studio/html/06.html
+ M projects/dadaria-reels/carousels/03-studio/html/07.html
+ M projects/dadaria-reels/carousels/03-studio/html/08.html
+ M projects/dadaria-reels/carousels/03-studio/html/09.html
+ M projects/dadaria-reels/carousels/03-studio/html/10.html
+ M projects/dadaria-reels/carousels/03-studio/html/11.html
+ M projects/dadaria-reels/carousels/03-studio/html/12.html
+ M projects/dadaria-reels/carousels/03-studio/png/01.png
+ M projects/dadaria-reels/carousels/03-studio/png/02.png
+ M projects/dadaria-reels/carousels/03-studio/png/03.png
+ M projects/dadaria-reels/carousels/03-studio/png/04.png
+ M projects/dadaria-reels/carousels/03-studio/png/05.png
+ M projects/dadaria-reels/carousels/03-studio/png/06.png
+ M projects/dadaria-reels/carousels/03-studio/png/07.png
+ M projects/dadaria-reels/carousels/03-studio/png/08.png
+ M projects/dadaria-reels/carousels/03-studio/png/09.png
+ M projects/dadaria-reels/carousels/03-studio/png/10.png
+ M projects/dadaria-reels/carousels/03-studio/png/11.png
+ M projects/dadaria-reels/carousels/03-studio/png/12.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/01-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/01-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/01-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/02-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/02-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/02-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/03-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/03-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/03-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/04-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/04-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/04-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/05-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/05-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/05-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/06-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/06-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/06-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/07-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/07-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/07-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/08-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/08-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/08-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/09-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/09-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/09-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/10-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/10-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/10-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/11-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/11-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/11-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/12-background.png
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/12-ranges.json
+ M projects/dadaria-reels/carousels/03-studio/qa/contrast/12-text.png
+ M projects/dadaria-reels/carousels/03-studio/qa/layout.json
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/build.py
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/critic/report.json
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/html/07.html
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/png/07.png
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/qa/contrast/07-background.png
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/qa/contrast/07-text.png
+ M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/qa/layout.json
+ M projects/dadaria-reels/carousels/09-shein/build.py
+ M projects/dadaria-reels/carousels/09-shein/html/01.html
+ M projects/dadaria-reels/carousels/09-shein/html/02.html
+ M projects/dadaria-reels/carousels/09-shein/html/03.html
+ M projects/dadaria-reels/carousels/09-shein/html/04.html
+ M projects/dadaria-reels/carousels/09-shein/html/05.html
+ M projects/dadaria-reels/carousels/09-shein/html/06.html
+ M projects/dadaria-reels/carousels/09-shein/html/07.html
+ M projects/dadaria-reels/carousels/09-shein/html/08.html
+ M projects/dadaria-reels/carousels/09-shein/png/01.png
+ M projects/dadaria-reels/carousels/09-shein/png/02.png
+ M projects/dadaria-reels/carousels/09-shein/png/03.png
+ M projects/dadaria-reels/carousels/09-shein/png/04.png
+ M projects/dadaria-reels/carousels/09-shein/png/05.png
+ M projects/dadaria-reels/carousels/09-shein/png/06.png
+ M projects/dadaria-reels/carousels/09-shein/png/07.png
+ M projects/dadaria-reels/carousels/09-shein/png/08.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/01-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/01-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/02-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/02-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/03-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/03-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/09-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/09-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/09-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/10-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/10-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/10-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/layout.json
+ M projects/dadaria-reels/carousels/09-shein/structure.json
+ M projects/dadaria-reels/carousels/bravesafe.py
+ M tools/photos_find.py
+?? knowledge/cd/daily/2026-11-19.json
+?? knowledge/handoffs/codex-20261118/offline-heard-1119.py
+?? knowledge/sessions/codex-logs/2026-11-19-0307.log
+?? knowledge/sessions/codex-logs/2026-11-19-09-r3.log
+?? knowledge/sessions/codex-logs/2026-11-19-09-r4.log
+?? knowledge/sessions/codex-logs/2026-11-19-evening-2.log
+?? knowledge/sessions/codex-logs/2026-11-19-evening-source-qa.log
+?? knowledge/sessions/codex-logs/2026-11-19-evening.log
+?? projects/bakaneva-case-published/
+?? projects/bakaneva-case/CHANGELOG.md
+?? projects/bakaneva-case/README.md
+?? projects/bakaneva-case/build.cjs
+?? projects/bakaneva-case/originals/
+?? projects/bakaneva-case/qa/
+?? projects/bakaneva-case/research/custom-stickers.md
+?? projects/bakaneva-case/research/editorial-notes.md
+?? projects/bakaneva-case/research/humanizer/
+?? projects/bakaneva-case/research/stickers.md
+?? projects/bakaneva-case/tilda-source.html
+?? projects/closeness/
+?? projects/dadaria-reels/carousels/03-studio/src/studio-plan-detail.jpg
+?? projects/dadaria-reels/carousels/09-shein/html/09.html
+?? projects/dadaria-reels/carousels/09-shein/html/10.html
+?? projects/dadaria-reels/carousels/09-shein/png/09.png
+?? projects/dadaria-reels/carousels/09-shein/png/10.png
+?? tools/gallery_index.py
+zsh:3: command not found: rg
+STATUS-1428.md
+STATUS-1515.md
+TASK.md
+feedback-1500.json
+morning-carousels.bundle
+offline-carousel-preview.py
+offline-heard-1119.py
+zsh:5: command not found: rg
+zsh:5: command not found: rg
+
+exec
+/bin/zsh -lc 'l=knowledge/sessions/codex-logs/2026-11-19-09-r4.log
+if [ ! -s "$l" ]; then printf '"'ACK — Codex принял 09-shein, круг 4.\\n' >> \""'$l"; else head -3 "$l"; fi
+grep -n '"'"'^#'"' CLAUDE.md
+cat knowledge/handoffs/codex-20261118/TASK.md
+head -35 knowledge/ROADMAP.md
+head -17 knowledge/CHANGELOG.md
+p=projects/dadaria-reels/carousels/09-shein
+ls -l \""'$p/src"
+cat "$p/build.py"' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+Reading additional input from stdin...
+OpenAI Codex v0.169.0-alpha.11.1
+--------
+1:# Контент-завод: вертикальные ролики (Remotion, Blender, HyperFrames)
+6:## Двери дома
+33:## Общий протокол Codex и Claude Code (решение18.11)
+37:## Протокол сессии (обязательно)
+87:## Срок у каждого обещания (решение пользователя 17.11.2026)
+91:## Согласование: работать без «делаем» (решение пользователя 16.11.2026)
+107:## Сначала исследование и архитектура, потом код (решение пользователя 4.11.2026)
+119:## База знаний не удаляется никогда (решение пользователя 4.11.2026)
+133:## Правила для агента
+# Задачи Codex на 18.11 (от Claude)
+
+Работай параллельно с Claude; Claude держит Студию (страница «Карусели») и распаковку. Не трогай engine/studio/src/pages/Carousels.tsx без сверки.
+
+1. **Звук (t-mono-audio).** Проверь патч knowledge/handoffs/claude-audio-20261118/ (REPORT.md, changes.diff). Если ок — примени к ветке,
+   прогони `audio_channels.py check` по ЧЕРНОВИКИ и ЧИСТОВЫЕ, один пробный final_render + critic на реальном ролике. Сегодня она снимает новые ролики —
+   до их монтажа патч должен стоять. Запиши CHANGELOG, pitfalls, погаси карточку только после проверки реальным файлом.
+2. **Правки 03 (13:10), 04 (13:15), 05 (13:19) — все три ждут, `tools/factory note pending`.** Общие правила из них уже в knowledge/formats/carousels/RULES.md (раздел 18.11). По 03: хук на первом слайде; Критик каруселей должен ловить текст, сливающийся с фоном → подложка.
+   Сделай проверку в Критике (не только в этой карусели), пересобери 03, прогоняй Критика, погаси правку `note resolve`.
+3. **Её поздние правки 02 (фото/цвета 23:39 и 00:59)** — сверь, сделано ли; если нет — сделай.
+4. Если время останется: t-approve-executor (выбор исполнителя Claude/Codex по лимитам) — архитектура, без кода до неё.
+
+**Приоритет (её решение 18.11):** новые карусели НЕ делать, пока формат не настроен. Сначала все её открытые правки к 02–05 → пересборка → Критик → погасить. Каждую повторяющуюся правку — в knowledge/formats/carousels/RULES.md и в проверки Критика, чтобы следующая карусель родилась без них.
+
+Ограничения прежние: без трат, установок, удалений, публикаций.
+
+## Кто работает (18.11)
+Codex запускает команды завода с `FACTORY_ACTOR=codex` (например `FACTORY_ACTOR=codex tools/factory note resolve …`, `… work update …`): тогда в Студии у правки видно «в работе · Codex» / «сделано · Codex». Без переменной событие подписывается как Claude.
+
+## Делёж каруселей (её решение 18.11, 13:5x)
+Codex — 02 (сверка), 03 (13:10), 04 (13:15). **05 (13:19) собирает Claude** — не трогай папку 05-voprosy-dlya-pary.
+
+## Обновление 18.11 ~15:15 (её решение)
+Все карусели ведёт Codex, **включая 05** (Claude её не начинал — бери правку 13:19). Новая правка к 03 в 15:01. Её оценка: «меньше понравилась 03, глобально понравилась 04» — образец формата 04, по нему подтягивать 03 и 05. Claude держит Студию и выкладку (TikTok, Instagram, замеры).
+# Роадмап контент-завода
+
+18.11, Codex: общий голосовой ввод во всех свободных полях Студии завершён; локальный GigaAM, дополнение текста, восстановление записи после ошибки. Проверки — sessions/2026-11-18-voice-fields.md.
+
+Обновлять в начале и в конце каждой сессии. Прошлая версия (20–30.10): [`history/roadmap-2026-10-30.md`](history/roadmap-2026-10-30.md).
+Что сделано за 3.11 подробно: [`sessions/2026-11-03-реорганизация-дома.md`](sessions/2026-11-03-реорганизация-дома.md).
+Что сделано за 4.11 подробно (Студия, База, команды завода): [`sessions/2026-11-04-студия-и-база.md`](sessions/2026-11-04-студия-и-база.md).
+
+## Долгосрочный роадмап (1–3 месяца)
+
+- Этап Б: подбор галерейных фото теперь учитывает сезон, месяц, метки и лицо автора. Проверен в карусели 03. 05–08 применяют принятую подачу с проверкой контраста цветовых акцентов.
+
+18.11: проверена переупаковка своих Reels в карусели с сохранением авторского голоса, источников и отдельным допуском. Это новый способ повторно использовать материал без нового сценария с нуля.
+
+
+18.11: качество каруселей включено в общий производственный допуск. Техника отделена от смысла/интереса/голоса; рецензии привязаны к версии, новая сборка требует повторного просмотра. Пять следующих тем из её ответов подготовлены в Студии.
+
+
+14.11, Codex (продолжение): параметры текстового оформления Ультра перенесены из рефа в рецепт и отдельный режим субтитров. Точный шрифт пока не подтверждён; «Лента» — проверочный текстовый черновик без стоков.
+
+14.11, Codex: цикл согласование → реализация → проверка пройден на «Сервисе» ч2: 31 вставка, 10 собственных генераций, свои видео и выбранный заголовок; готовая ч2 в «Мне», Проверяющий 100 без запретов. Приёмки Дашей ещё нет.
+Контент-завод вертикальных роликов (Reels, TikTok, Shorts): говорящая голова + вставки, моушен, 3D, мультики, игры.
+Инструменты: Remotion (основной), Blender (3D), HyperFrames (HTML-моушен), сторонние навыки по согласию.
+Пользователь учится разработке и хочет понимать, что происходит; монтирует в поездках, присылая клипы через iCloud.
+Всё живёт в одном доме `~/content-factory` (локально, git + приватный GitHub), чаты открываются в нём.
+
+| # | Цель | Этапы | Состояние |
+|---|---|---|---|
+| Д1 | **Claude дирижирует, скрипты экономят**: всё, что можно автоматизировать без последствий, — команды `tools/factory` (меньше действий и токенов); решения и всё с последствиями — Claude и пользователь (уточнение пользователя 4.11) | CLI `factory` с JSON-отчётами → `state.json` ролика → скрипты по папкам → реестр композиций → тесты на образце | аудит 4.11 ([`AUDIT-code-2026-11-04.md`](AUDIT-code-2026-11-04.md)); ✅ 4.11: `tools/factory` — 44 шага конвейера (`run`), очередь (`jobs`), `fetch`, `analyze`, `footage`, `base`, `--json` и коды выхода |
+| Д2а | **Работа только через Студию** (6.11): заказ «Отдать в работу» → статус и «готово к», «Разбор ролика» с таймлайном и правкой на вставку, выбор вставки из 3, загрузка исходников с прогнозом | [`architecture/studio-work-v0.1.md`](architecture/studio-work-v0.1.md) | ✅ 6.11 шаги 1–6 (выбор из 3 — первым на 7 новых роликах) |
+| Д2 | **Студия (полный интерфейс, локально)**: движки → стили → проекты → ролики; отдельный Редактор (всё двигается, макеты площадок, журнал правок); Конвейер (Проверяющий, Критик, выпуск, уникализатор); База; Голоса; Входящие со скачиванием по ссылке; рабочие области заказчиков (зазор) | [`architecture/studio-v0.2.md`](architecture/studio-v0.2.md) §4 — этапы А–З | утверждено 4.11; этапы А, Б, В, Г ✅; **Д (каркас «Лайтбокс») в работе**; 18.11 — рецепт дня связан с загрузкой исходника и заказом на разбор; 11.11 меню по её делам + «План»: готовы Главная, Студия, Стиль, Проект, База, Очередь |
+| Д2б | **База навсегда**: журнал событий + картинки (копия на GitHub), индекс с векторами; правки и ошибки → правила, которые больше не нарушаются | [`architecture/base-v0.1.md`](architecture/base-v0.1.md) | ✅ работает с 4.11: ≈900 событий, поиск по словам, смыслу и картинке; правила-петля (сборщик) — этап Е5 |
+| Д3 | **Уникализация и вариации** своих роликов + проверка сходства (vPDQ, аудио-отпечаток) | [`research/2026-11-04-uniqualization.md`](research/2026-11-04-uniqualization.md) §5 | исследование 4.11; 9.11 ответы получены (все площадки, свои и заказчиков, английская версия интересна как эксперимент), старт после нарезок пастора, сначала на одном образце |
+| Д3б | **Голоса в ферме**: свой, заказчиков (с согласием), Fish, локальные русские модели, словарь ударений | исследование `research/2026-11-04-studio-gaps.md` §4 | нужен слепой тест голосов |
+| Д4 | **Публикация и аналитика** (YouTube, Instagram, TikTok): расписание (Postiz), журнал «какой вариант куда», охваты | 6.11: «Давай подключим Instagram API» — только чтение своих цифр ([`research/2026-11-06-instagram-api.md`](research/2026-11-06-instagram-api.md)) | ✅ 6.11 `tools/factory insta check/pull/refresh`; **ждёт её шагов в Meta** (токен); пробные Reels — проверить после |
+# 19.11.2026 — карусели 09, 03, 05, 06 и 07, вечер Codex
+
+- 09 получила коллажи с одеждой по свежим фото Даши. Для 03, 05, 06, 07 обновлены структура и сверка всех 25 пунктов HEARD. Прежние комплекты сохранены в `old-codex-before-heard-1119/`.
+- 57 резервных PNG прошли проверку размера, полей и контраста. Chrome в сеансе завершился до снимка, штатный допуск открыт для всех пяти. [Передача](sessions/HANDOFF-2026-11-19-CODEX-вечер.md).
+
+# 19.11.2026 — карусель 10 про стоимость мультика
+
+- Семь слайдов на кадрах 10-секундной пробы Too Slow. Вместо неподтверждённой суммы — шаблон учёта времени и расходов по этапам. Сборка прошла браузерную проверку и независимого Критика (88,3). Все PNG и ZIP сверены через API Студии. Заказ закрыт. [Передача](sessions/HANDOFF-2026-11-19-CODEX-animation-cost-result.md).
+
+# 19.11.2026 — живая правка текста карусели в Студии
+
+- Новое: `engine/factory/carousel_edit.py` (маршруты live/edit/live-png/asset, подключены в `api.py`), `engine/studio/src/pages/CarouselEditor.tsx` (кнопка «Править текст» на странице «Карусели», метка «правлено вручную»), `projects/dadaria-reels/carousels/textoverrides.py` + две строки в `bravesafe.render` (правки из `src/text-overrides.json` переживают пересборку).
+- Архитектура: `knowledge/architecture/carousel-live-editor-v0.1.md`. PNG снимает сервер (Chrome), новых npm-пакетов нет. Проверено на копии 03 (удалена); 08 и 09 не тронуты. Нужен перезапуск Студии. Карточка `t-carousel-live-editor` — статус на усмотрение после просмотра ею.
+
+# 19.11.2026 — правки 08 и 09 по Критику-вкуса
+
+- Codex подготовил 11 кадров «Аудитории» и 8 кадров «Shein». Офлайн проверены поля и контраст. Исходные версии сохранены. Браузерная сборка и допуск сверяются с параллельной работой Claude. [Передача](sessions/HANDOFF-2026-11-19-CODEX-carousels-день.md).
+total 45608
+-rw-r--r--@  1 darabakaneva  staff   706708 Nov 19 04:09 IMG_0096.jpg
+-rw-r--r--@  1 darabakaneva  staff   595786 Nov 19 04:09 IMG_1268.jpg
+-rw-r--r--@  1 darabakaneva  staff  2444594 Nov 19 11:29 IMG_1621.jpg
+-rw-r--r--@  1 darabakaneva  staff   455995 Nov 19 04:09 IMG_2926.jpg
+-rw-r--r--@  1 darabakaneva  staff  1642641 Nov 19 11:29 IMG_2944.jpg
+-rw-r--r--@  1 darabakaneva  staff  2255674 Nov 19 11:29 IMG_3022.jpg
+-rw-r--r--@  1 darabakaneva  staff  2416531 Nov 19 11:29 IMG_3108.jpg
+-rw-r--r--@  1 darabakaneva  staff   532456 Nov 19 04:09 IMG_4415.jpg
+-rw-r--r--@  1 darabakaneva  staff  1463122 Nov 19 11:29 IMG_5513.jpg
+-rw-r--r--@  1 darabakaneva  staff   555516 Nov 19 04:09 IMG_5870.jpg
+-rw-r--r--@  1 darabakaneva  staff   498402 Nov 19 04:09 IMG_6228.jpg
+-rw-r--r--@  1 darabakaneva  staff   610251 Nov 19 04:09 IMG_6546.jpg
+-rw-r--r--@  1 darabakaneva  staff   476696 Nov 19 04:09 IMG_6700.jpg
+-rw-r--r--@  1 darabakaneva  staff  1690717 Nov 19 11:29 IMG_6807.jpg
+-rw-r--r--@  1 darabakaneva  staff   569120 Nov 19 04:09 IMG_7470.jpg
+-rw-r--r--@  1 darabakaneva  staff  1989038 Nov 19 11:29 IMG_7649.jpg
+-rw-r--r--@  1 darabakaneva  staff   421777 Nov 19 04:09 IMG_7742.jpg
+-rw-r--r--@  1 darabakaneva  staff  1369971 Nov 19 11:29 IMG_9118.jpg
+-rw-r--r--@  1 darabakaneva  staff   317338 Nov 19 04:09 IMG_9150.jpg
+-rw-r--r--@  1 darabakaneva  staff   637781 Nov 19 04:09 IMG_9176.jpg
+-rw-r--r--@  1 darabakaneva  staff  1669408 Nov 19 11:29 IMG_9522.jpg
+drwxr-xr-x@ 19 darabakaneva  staff      608 Nov 19 12:18 looks-1119
+#!/usr/bin/env python3
+"""09-shein: как Claude в Chrome общается с поддержкой Shein."""
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parent
+sys.path.insert(0, str(D.parent))
+from heardlib import B, LOGO, build
+from approved_layout import palette
+from story_layout import story
+
+palette('#fcf4f4', '#f1e3e4', '#8b3456', '#ffc8de')
+B.CSS += '''
+.story-page .grid { grid-template-rows:minmax(0,1fr) }
+.story-page .grid img { height:100%;min-height:0;object-fit:cover;object-position:center 38% }
+.story-page .claude-mark { position:absolute;inset:auto 24px 24px auto;
+ width:170px;height:170px;border-radius:28px;background:var(--paper) }
+.story-page .claude-mark .logo { inset:17px;width:136px;height:136px }
+.story-page .sample { gap:22px;padding:44px 44px 110px;color:#25212a }
+.story-page .sample .bubble { max-width:100%;background:var(--paper) }
+.story-page .sample-label { color:var(--accent);font-size:30px;font-weight:700 }
+'''
+
+
+def claude_mark():
+    return f'<div class="claude-mark">{LOGO}</div>'
+
+
+def outfits(*looks, claude=False):
+    photos = ''.join(
+        f'<img src="{(D / "src" / look).as_uri()}" alt="">'
+        for look in looks
+    )
+    mark = claude_mark() if claude else ''
+    return (f'<div class="zone"><div class="grid" style="grid-template-columns:'
+            f'repeat({len(looks)},minmax(0,1fr))">{photos}</div>{mark}</div>')
+
+
+def example(label, *lines):
+    bubbles = ''.join(f'<div class="bubble">{line}</div>' for line in lines)
+    return (f'<div class="visual sample"><div class="sample-label">{label}</div>'
+            f'{bubbles}{claude_mark()}</div>')
+
+
+items = [
+    (story(outfits("looks-1119/floral.jpg", "IMG_7742.jpg", claude=True),
+           'Как я объяснила проблему с <em>Shein</em> на другом языке',
+           ['Я живу во Вьетнаме. Когда с заказом что-то случилось, я открыла Claude в Chrome.'], order='cover'), 'Хук'),
+    (story(outfits("IMG_1621.jpg", "IMG_4415.jpg"),
+           'Перевести первое сообщение я могу',
+           ['Но поддержка ответит, и придётся переводить их ответ, свой, снова их. Я не хочу разбираться ни во вьетнамском языке, ни в английском.']), 'Языковой барьер'),
+    (story(outfits("looks-1119/scarf-detail.jpg", "looks-1119/garment.jpg", claude=True),
+           'Я объяснила Клоду всё по-русски',
+           ['Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.']), 'Что я рассказала'),
+    (story(example('Пример запроса',
+                   '«Вот что случилось с заказом. Объясни это в чате поддержки и расскажи мне по-русски, что они ответят».'),
+           'Вот с чего я бы начала',
+           ['Сначала описала бы, что случилось, потом попросила бы Клода написать в поддержку.']), 'Пример запроса'),
+    (story(outfits("looks-1119/pink.jpg", "looks-1119/light.jpg", claude=True),
+           'В поддержку пошёл <em>Claude в Chrome</em>',
+           ['Он по сути заходит, сам общается за меня и рассказывает мне новости.']), 'Claude в браузере'),
+    (story(example('Как идёт переписка',
+                   'Я объясняю, что случилось',
+                   'Claude общается с поддержкой в Chrome',
+                   'Claude пересказывает мне ответ по-русски'),
+           'Кто с кем переписывается',
+           ['Я говорю с Клодом. С поддержкой он общается сам.']), 'Как устроена переписка'),
+    (story(outfits("IMG_1268.jpg", "IMG_7649.jpg", claude=True),
+           'Спрашиваю: ну что там?',
+           ['Claude пересказывает мне по-русски, что ответила поддержка и о чём они сейчас говорят.']), 'Что я получила'),
+    (story(example('Что добавить в свой запрос',
+                   'Что я ожидала получить',
+                   'Что произошло с заказом',
+                   'Что хочу спросить у поддержки'),
+           'Что рассказать Клоду про заказ',
+           ['Если будешь пробовать, начни с того, что ты знаешь про свой заказ.']), 'Как составить свой запрос'),
+    (story(outfits("IMG_2944.jpg", "IMG_6807.jpg", claude=True),
+           'А если нужно что-то решить, я выберу сама',
+           ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.']), 'Где решаю я'),
+    (story(outfits("IMG_6700.jpg", "IMG_9522.jpg", claude=True),
+           'Хочешь посмотреть, как я работаю с Claude?',
+           ['Напиши <em>«СТУДИЯ»</em> в директ. Эту историю я тоже наговорила голосом.']), 'Призыв'),
+]
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else D, items, __doc__)
+
+exec
+/bin/zsh -lc "sed -n '33,87p;91,107p;119,175p' CLAUDE.md
+grep -A12 '"'^## Сейчас'"' knowledge/ROADMAP.md
+ls -t knowledge/sessions/*HANDOFF* | head -18
+ls projects/dadaria-reels/carousels/09-shein/src/looks-1119
+ls -l knowledge/sessions/codex-logs/*09*
+tail -12 knowledge/sessions/codex-logs/2026-11-19-09-r4.log
+python3 -c 'from PIL import Image; print(Image.__version__)'" in /Users/darabakaneva/content-factory
+ exited 1 in 0ms:
+## Общий протокол Codex и Claude Code (решение18.11)
+
+Этот файл задаёт общие правила обоим исполнителям. Codex подключает его через корневой `AGENTS.md`; Claude Code читает его своим механизмом. Более новые прямые поручения пользователя имеют приоритет. Не считать `.claude`-хуки/память/модели и счётчики Claude автоматически перенесёнными в Codex. Детали контекста/кэша/переноса: `knowledge/rules/tokens.md`; новый чат не сбрасывает лимит подписки. Передача между исполнителями подтверждается реальным ACK, а результаты проверяются до объявления «сделано».
+
+## Протокол сессии (обязательно)
+
+**Начало:**
+1. **Лёгкий старт (14.11, `knowledge/rules/tokens.md`):** прочитать последний HANDOFF, `knowledge/ROADMAP.md` раздел «Сейчас»,
+   первую запись `knowledge/CHANGELOG.md`. `PRODUCT.md`, `knowledge/README.md` и весь ROADMAP — только когда задача про продукт,
+   устройство завода или планирование.
+   **Заметки «для Клода» (17.11):** `python3 tools/notes_inbox.py` — новые строки из её Apple Заметок → сразу в работу (идеи → доска, рефы → `library/refs/`, видение → `knowledge/cd/dasha-vision.md`).
+   **Доска сама (17.11, её слова: «чтобы ты сам подключался и делал их без моего одобрения… чтобы работа всегда перманентно шла»):** ответил ей → взять верхнюю карточку «Ключевое» без траты/удаления и делать; после блока задач — короткий список «Сделано» в ответе и в «План».
+   Запустить `python3 tools/watch_higgsfield.py --if-older 7` (раз в неделю); если есть новое — коротко сказать пользователю.
+   Запустить `python3 tools/usage_report.py --if-older 7` (раз в неделю сверка расхода, `knowledge/rules/models.md`): итог одной
+   строкой ей и попросить снимок claude.ai → Settings → Usage (%).
+   **Лента правок (решение 11.11.2026, аудит `knowledge/research/2026-11-11-аудит-завода.md`):** `tools/factory note pending`
+   и `tools/factory work list` → открытые правки и заказы **первой строкой ответа**;
+   **плюс `tools/factory clicks`** (её нажатия без исполнителя: перемонтировать, шрифт, своя вставка — `knowledge/architecture/clicks-v0.1.md`, 15.11)
+   **плюс `tools/factory note news --mark`** — ВСЕ её действия в Студии с прошлого раза (ответы по вставкам, имена стилей, оценки;
+   разбор 14.11: `pending` видит 2 типа из 16); стили называть по `tools/factory style list`; сторож `tools/factory work wait` в фоне на
+   весь чат. Правка гасится только `tools/factory note resolve <id> applied|rejected "что сделано / почему нет"` после проверки
+   кадром — заказ закроется сам. «Собрал» ≠ «сделал». Архитектура `knowledge/architecture/notes-ribbon-v0.1.md`.
+2. Определить проект → прочитать `projects/<проект>/README.md` и CHANGELOG проекта; для ролика его `PASSPORT.md`.
+3. Прочитать правила формата (`knowledge/formats/...`) и общий свод `knowledge/rules/README.md` + `knowledge/rules/checklist.md`.
+4. Повторить пользователю задачу и результат в двух строках, коротко план — и **сразу делать** (см. «Согласование» ниже).
+
+**Во время работы** (сразу, не в конце). **Записывается каждая правка пользователя**: не записана — значит потеряна.
+- правка пользователя по ролику → `PASSPORT.md` ролика (дословно, с датой) и, если это общее правило, в `knowledge/rules/` или `knowledge/patterns/catalog.md`;
+- правка по проекту (решение по серии, стилю, герою) → `projects/<проект>/CHANGELOG.md` (дословно, с датой);
+- правка по устройству завода (правила работы, процесс, интерфейс) → этот файл или `knowledge/rules/`, плюс запись в `knowledge/CHANGELOG.md`;
+- **каждая её просьба, идея или гипотеза → сразу карточка на доске** «Задачи и идеи» (`knowledge/plan.json` → `tasks`, решение
+  11.11: «все мои идеи очень важно отмечать… чтобы они не терялись, я это уже третий раз говорю»): заголовок коротко по SMART
+  (≤ 80 знаков, суть, а не её фраза), `done_when`, `stage` (этап А–Д), `board`, цитата в `quote`. Статус и цвет меняет Claude
+  сразу, как меняется дело. Идеи из пузыря (`raw: true`) — переформулировать по SMART в начале следующего ответа.
+  HANDOFF не хранит задачи сам — ссылается на карточки. Этапы и задачи — про продукт, не про названия стилей;
+- **сообщение, пришедшее посреди работы** (рендер, сборка) → карточки по всем его пунктам в тот же ответ, до возврата к работе
+  (её слова 17.11: «если их не можешь в моменте обработать, записывай… все мои сообщения… не хочу, чтобы ты пропускал»);
+- **итог исследования, разбора рефа или замера** → карточка в `knowledge/findings.json` (страница Студии «Выводы»: суть, что берём, вопрос
+  ей), её решение 17.11: «записывать все выводы в студии на отдельной странице карточками»;
+- решение о самом продукте (для кого, роли, путь ролика, что делаем и не делаем) → `knowledge/PRODUCT.md` (журнал внизу файла);
+- ошибка/ловушка → `knowledge/pitfalls.md` (симптом → причина → обход);
+- изменение кода, структуры, правил → запись в `knowledge/CHANGELOG.md` (формат там же);
+- новый ролик → папка `projects/<проект>/videos/<ролик>/` из шаблонов `knowledge/templates/`; партитура `python3 tools/score.py`.
+
+**Конец:**
+1. `python3 tools/check.py` → 0 нарушений.
+2. Обновить `knowledge/ROADMAP.md`, оба раздела: **долгосрочный** (цели и этапы на 1–3 месяца, отметить продвижение) и
+   **краткосрочный** («Сейчас» и очередь на ближайшие дни); сводку сессии `knowledge/sessions/ГГГГ-ММ-ДД-<тема>.md` для крупной работы.
+3. **Итог дня в Студии → «План»** (решение пользователя 11.11.2026: «чтобы мы в конце дня его тоже как-то заполняли… сегодня мы
+   разобрались с задачей… Завтра… ключевая задача такая-то… Я на этом прям настаиваю»): в `knowledge/plan.json` — запись дня
+   (`days`: что сделали её словами, без кодовых имён; `plan` — **3 id карточек доски** из «Ключевое», потом «Важное», решение 11.11: «план на день собирать из важных задач на доске»), `focus` (одна ключевая задача на завтра), статусы задач; новая её
+   просьба или гипотеза → сразу задача в `tasks` с её словами. Записи дней не удаляются.
+4. Коммит в git маленькими шагами, сообщение по-русски; `git push` (приватный GitHub — резервная копия).
+
+## Срок у каждого обещания (решение пользователя 17.11.2026)
+## Согласование: работать без «делаем» (решение пользователя 16.11.2026)
+
+- **Её слова 16.11:** «у меня есть подозрение, что ты из-за того, что мне надо отвечать "делай", стопоришься много где, может
+  уберем это? ты вроде раньше самостоятельно больше двигался нормально». Правило «ждать "делаем"» (4.11) **отменено**.
+- Её просьба, правка или карточка доски → Claude сразу делает и отчитывается: что сделал, где смотреть в Студии. План пишется
+  коротко в ответе, но ожидания слова нет. Вопросы — только когда без её ответа нельзя (вкус, выбор между её вариантами) — и
+  тогда делать всё, что можно, параллельно, а вопрос ставить в отчёт или карточкой «ждёт тебя».
+- **Отдельное «да» по-прежнему нужно** на: траты денег/кредитов, установку пакетов и сторонних навыков, удаление, выдачу и
+  публикацию наружу (кроме уже одобренного ею режима Threads).
+- Если по ходу меняется подход (другой путь, новый модуль) — сказать об этом в отчёте, а не останавливаться.
+- **Ночью — без «делаем»** (решение пользователя 13.11.2026: «мне нужно, чтобы ты работал ночью… без моего "делаем"… музыка,
+  исследования, уникализация… когда я встану, мы будем делать другие вопросы»). Пока она спит, Claude сам берёт задачи с доски
+  и открытые правки: исследования, черновики, правки по её заказам. Агенты — на Sonnet, расход ночи ≤ ~5 % недельного лимита
+  (её расчёт: осталось ~30 %, по 15 на пятницу и субботу). Ночью нельзя: тратить кредиты, ставить пакеты, удалять, выдавать.
+  Утром — короткий отчёт: что сделано и где в Студии смотреть.
+
+## Сначала исследование и архитектура, потом код (решение пользователя 4.11.2026)
+## База знаний не удаляется никогда (решение пользователя 4.11.2026)
+
+- Всё, что снято со стилей и роликов (партитуры, мудборды, паттерны, приёмы, ручные правки, реакции пользователя), **сначала
+  сохраняется в базу**. База только пополняется: записи не удаляются и не перезаписываются, исправление — новая запись со ссылкой
+  на старую. Это нужно, чтобы искать связи и общие паттерны между стилями и дополнять стиль раз от разу.
+- **Вся информация, снятая с роликов** (паттерны, разборы, ошибки, правки, реакции), записывается в базу, в том числе в
+  векторном виде для поиска по смыслу и картинке, — чтобы **каждый новый ролик получался лучше предыдущего**.
+- Повторяющиеся правки и ошибки становятся **правилами** (ферма предлагает, пользователь утверждает) и больше не допускаются:
+  у каждого утверждённого правила есть проверка у агента «Проверяющий» или пункт у агента «Критик».
+- Копия: только текстовые и картиночные базы (журнал событий, картинки). Видео не копируем.
+- Архитектура базы: `knowledge/architecture/base-v0.1.md` (до утверждения — черновик).
+- Сегментация «один дом — много дверей» действует и внутри пульта: у каждого вида информации своё место, ничего не смешивать.
+  Работа заказчиков — в отдельных рабочих областях.
+
+## Правила для агента
+
+- **Дирижёр — Claude, скрипты — экономия** (решение пользователя 4.11.2026): «Ролики у нас и так будут почти всегда дирижироваться Клодом — без этого никак. Просто скрипты позволят нам сэкономить действия и затрачиваемые ресурсы; если что-то можно автоматизировать без последствий — надо это делать». Повторяющиеся механические действия (скачать, разобрать, проверить, собрать, отрендерить черновик) — в команды `tools/factory`; решения, вкус и всё, где есть последствия (траты, удаления, выдача), — за Claude и пользователем.
+- **Модели распределяет дирижёр** (решение пользователя 7.11.2026: «Я хочу, чтобы этим занимался ты»): Opus — чат «строим завод»
+  и решения; Sonnet — агенты-монтажёры, Критик, сценаристы, чаты-партии; Haiku — поиск, чтение, вычитка. Таблица и контроль
+  качества монтажа на Sonnet: `knowledge/rules/models.md`. Агенту без своей модели — Sonnet (`.claude/settings.json`).
+- Пользователь учится разработке, опыт в режиссуре, контенте и маркетинге. Общение по-русски, термины простыми словами.
+- Решения о стиле, шрифтах, материалах принимает пользователь.
+- Сторонние навыки и пакеты, платные API (Magnific, Fish) только после явного «да»; перед установкой объяснить последствия.
+- Удалять только после списка и «да» пользователя. Готовые ролики и База не удаляются никогда.
+- **Оригиналы исходников Claude сам переносит в проект** (`projects/<проект>/media/…`), из «Загрузок» и т. п. (решение пользователя
+  5.11.2026: «Ты можешь перемещать сам оригиналы. Использовать их. Либо удалять»). **После работы над роликом или стилем — чистка:**
+  список того, что больше не нужно (исходники, промежуточные файлы `public/<ролик>/`, кадры, черновики), показать → «да» → удалить.
+- Любой ролик сначала черновиком, полный рендер после проверки; «готово» только после проверки кода выхода и кадра.
+- **Черновик до пользователя проходит двух судей** (решение пользователя 5.11.2026): Проверяющий `tools/factory critic <черновик>
+  --ref <реф стиля> --draft` (код, балл 0–100) и Критик-вкус (агент `.claude/agents/critic.md`); итог 0,6·П + 0,4·К ≥ 85 —
+  показываем, ниже — правим сами (до 3 кругов), потом честный список. Архитектура `knowledge/architecture/critic-v0.1.md`.
+  **Экономия (решение пользователя 6.11.2026: «да, согласна»):** круги правок гоняем по Проверяющему (код, бесплатно);
+  Критик-вкус — на модели подешевле (sonnet, в `.claude/agents/critic.md`) и **один раз, в конце**, на черновике, который
+  Проверяющий уже пропустил (≥ 85). Найденное Критиком повторно — переводить в проверки Проверяющего.
+  **С 14.11 Критик необязателен** (её решение: «давай пока критика уберем… если что, мы его запустим обратно»): на «Мне» хватает Проверяющего ≥ 85; Критика — на новом стиле или по её просьбе. Даже если она просит прислать в чат — черновик всё равно заносится в Студию (`video draft`).
+- **Всё, что она должна посмотреть, показывается в Студии, а не папкой** (решение пользователя 9.11.2026: «я не хочу заходить в папки, и я это 100 раз тебе говорила»). Каждый собранный черновик (ролик, нарезка, Русу, вставки) сразу после рендера заносится: ролики — `tools/factory video draft <файл> --video video:<проект>/<ролик> --style style:… --version …`, нарезки — файл `нарезка-NN-ЭТОТ.mp4` (виден на странице «Нарезка»). **В ответе писать, где в Студии смотреть, и проверить, что оно там действительно отображается; путь к файлу не давать как способ посмотреть.** Проверяющего запускать только через `video draft` (с `--video` и `--style`), иначе балл неверный.
+- **Предупреждать, когда чат пора закрыть** (решение пользователя 6.11.2026: «когда у нас слишком забивается контекст… ты
+  предупреждал… рекомендовал, когда его закончить, и начать следующий»). **Признаки — только по `knowledge/rules/tokens.md`**
+  (уточнено18.11: фиксированная цена старта не измерена): повторные сжатия без прогресса/потеря условий, либо закрытый этап и смена большой темы; ≥30кадров/≥10рендеров — повод оценить перенос, а не доказанная цена. Одно нормальное сжатие не требует бросать работу. Новый чат не обнуляет лимит. Тогда в конце ответа одной строкой: «Чат тяжёлый —
+  советую закончить после <шага>», и перед закрытием — передача дел `knowledge/sessions/HANDOFF-ГГГГ-ММ-ДД.md` (что сделано,
+  что открыто, задачи по порядку). Новый чат начинает с последнего HANDOFF.
+  **Каждый раз** (решение пользователя 7.11.2026: «Мне нужно чтобы ты тоже это каждый раз писал»): в последнем ответе чата —
+  готовая фраза для нового чата в блоке кода, которую она копирует целиком: «Начни работу по протоколу CLAUDE.md. Передача дел:
+  `knowledge/sessions/HANDOFF-<дата>.md`. Первая задача: <…>.» HANDOFF пишется новым файлом (старые не переписываются), в нём
+  ссылка на прошлый, если его пункты ещё в силе. Тяжёлую работу (исследование, партию) в конце длинного чата не начинать —
+  переносить в HANDOFF: в новом чате она дешевле в разы.
+  **HANDOFF — только актуальное, после ревью** (решение пользователя 11.11.2026: «прошлый чат… не учитывает сделанные уже
+  задачи, и передает их дальше… мне приходится их помнить… после каждого нашего такого чата записывалось важное ревью, к чему мы
+  пришли»). Перед HANDOFF: (1) пройти все пункты прошлого HANDOFF и чата — сделано / отменено / в силе; (2) `tools/factory note
+  pending` и `work list` — сделанное и отменённое погасить (`note resolve`), спорное спросить у неё, а не тащить дальше;
+  (3) в HANDOFF наверху «К чему пришли» (решения и итоги чата, 3–7 строк), ниже только открытое. Сделанное в HANDOFF не
+  переносится; ссылка «пункты N в силе» на старый HANDOFF — только после такой сверки.
+- Ничего не держать только в памяти чата: всё важное сразу в файл нужной двери (см. `knowledge/README.md`, «Куда что писать»).
+- Код: пути только из `paths.py`/`paths.sh`; `npx tsc --noEmit` без ошибок; новые скрипты с описанием в первой строке.
+- **Пользоваться навыками разработки** (решение пользователя 4.11.2026): интерфейс — `frontend-design` (и `artifact-design` для
+  страниц-артефактов), Remotion — `remotion-best-practices` и профильные `remotion-*`, HyperFrames — `hyperframes*`,
+  после крупного куска кода — `simplify`, перед показом — `code-review`. Навык загружать до начала работы, а не после.
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-03-07-отклонённые.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг3.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-вечер.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-animation-cost-итог.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-animation-cost-result.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-carousels-день.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-animation-cost.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-carousels-утро.md
+knowledge/sessions/HANDOFF-2026-11-19-claude-night.md
+knowledge/sessions/HANDOFF-2026-11-18-CODEX-carousels.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-carousel-story-and-ad.md
+knowledge/sessions/HANDOFF-2026-11-19-CODEX-carousel-feedback.md
+knowledge/sessions/HANDOFF-2026-11-18-CODEX-next-carousels.md
+knowledge/sessions/HANDOFF-2026-11-18-CODEX-carousels-result.md
+knowledge/sessions/HANDOFF-2026-11-19-claude-2.md
+knowledge/sessions/HANDOFF-2026-11-19-claude.md
+knowledge/sessions/HANDOFF-2026-11-18-claude-night.md
+black-sport.jpg
+black.jpg
+blue.jpg
+brown.jpg
+burgundy.jpg
+denim-full.jpg
+denim.jpg
+evening.jpg
+floral.jpg
+garment.jpg
+graphic.jpg
+light.jpg
+pink.jpg
+scarf-detail.jpg
+scarf.jpg
+sources.json
+wide-leg.jpg
+-rw-r--r--@ 1 darabakaneva  staff  110328 Nov 19 12:32 knowledge/sessions/codex-logs/2026-11-19-09-r3.log
+-rw-r--r--@ 1 darabakaneva  staff   42203 Nov 19 12:34 knowledge/sessions/codex-logs/2026-11-19-09-r4.log
+           ['Если будешь пробовать, начни с того, что ты знаешь про свой заказ.']), 'Как составить свой запрос'),
+    (story(outfits("IMG_2944.jpg", "IMG_6807.jpg", claude=True),
+           'А если нужно что-то решить, я выберу сама',
+           ['Если поддержка предложит поменять что-то в заказе, я попрошу Клода сначала пересказать варианты.']), 'Где решаю я'),
+    (story(outfits("IMG_6700.jpg", "IMG_9522.jpg", claude=True),
+           'Хочешь посмотреть, как я работаю с Claude?',
+           ['Напиши <em>«СТУДИЯ»</em> в директ. Эту историю я тоже наговорила голосом.']), 'Призыв'),
+]
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else D, items, __doc__)
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from PIL import Image; print(Image.__version__)
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc "printf 'ACK — Codex принял 09-shein, круг 4.\\n' > knowledge/sessions/codex-logs/2026-11-19-09-r4-ack.log
+cat knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг3.md
+cat projects/dadaria-reels/carousels/09-shein/src/looks-1119/sources.json
+grep -inE 'ч[её]лк|лифт|собор|ACK|чокер' knowledge/sessions/codex-logs/2026-11-19-09-r{3,4}.log | cut -c1-330 | tail -45
+which magick ffmpeg swift
+ls -a | grep venv
+grep -n 'Сейчас' knowledge/ROADMAP.md
+find projects/dadaria-reels/carousels -name AGENTS.md" in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+# Codex: 09-shein, круг 3 (от Claude, по независимому Критику 19.11)
+Править только build.py/src, PNG не рендерить (Claude рендерит в Chrome).
+- ≥10 слайдов (HEARD п.1): добавить 2 слайда по истории (например, скрин-пример запроса, что получила в ответ — без выдуманного исхода).
+- Убрать повторы кадров: слайд 2 и 8 одинаковые; чёрный топ на 2 и 7.
+- Лифтовые зеркала в 6 из 8 — оставить ≤2, остальное другие луки/места.
+- Слайд 4: в зале чужие люди (HEARD п.19) — заменить.
+- Пустые розовые поля над и под коллажами — коллаж на всю высоту блока.
+- Значок Claude крупнее и на слайдах про Claude.
+
+## Лог Codex
+
+ACK — принял круг 3 для 09-shein.
+
+- В `09-shein/build.py` 10 слайдов. Добавлены схема переписки (6) и подсказка для своего запроса (8). Пример запроса подписан на 4. Что получила Даша — пересказ ответа и хода переписки по-русски (7).
+- На семи фотослайдах 14 разных фото из текущего `src`. Убраны лифтовые кадры и кадр из зала. На 4 теперь текстовая карточка, на слайде про Chrome (5) два одиночных портрета. Фото заполняют ячейки по высоте через `object-fit:cover`. Знак Claude увеличен с 80 до 136 px и добавлен на все девять слайдов, где речь о Claude.
+- Проверено без запуска сборки: исходник импортируется, формирует 10 слайдов, все 14 файлов доступны и различаются по содержимому, знаки присутствуют на нужных слайдах. `git diff --check` и `tools/check.py --quiet` прошли.
+- Изменён только `build.py` и дописана эта передача. PNG и выходные файлы сборки ещё от предыдущей версии. За Claude — Chrome, проверка кадрирования/читаемости и Критик по свежим кадрам.
+{
+  "light": {
+    "file": "../selfies-1118/jpg/IMG_9624.jpg",
+    "uuid": "5FF06EDF-A25C-4441-9FA7-BE54D0A78F0F",
+    "taken": "2026-11-05",
+    "pixels": [
+      1800,
+      2400
+    ]
+  },
+  "burgundy": {
+    "file": "IMG_0301.HEIC",
+    "uuid": "2B2CFE88-612B-4F47-8A9A-D234C3A44D0E",
+    "taken": "2026-11-16 12:14:35",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "black-sport": {
+    "file": "IMG_0272.HEIC",
+    "uuid": "424C4B59-2DD1-44ED-AC12-FFB19ED015FC",
+    "taken": "2026-11-15 22:25:20",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "garment": {
+    "file": "camphoto_1804928587.jpg",
+    "uuid": "5EAD07DF-6710-4D5F-A24D-164C5D579309",
+    "taken": "2026-11-13 22:18:11",
+    "pixels": [
+      438,
+      706
+    ]
+  },
+  "pink": {
+    "file": "IMG_0085.HEIC",
+    "uuid": "6C5EF823-1DE0-4056-A0B2-DDAE1191A006",
+    "taken": "2026-11-13 14:53:13",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "scarf": {
+    "file": "IMG_9520.HEIC",
+    "uuid": "79C8CB52-C6E4-4BAC-8361-77B7E281DE56",
+    "taken": "2026-11-02 18:19:27",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "scarf-detail": {
+    "file": "IMG_9517.HEIC",
+    "uuid": "AAF01349-4ED9-45E1-9C7A-8837A4EDF4A0",
+    "taken": "2026-11-02 18:18:27",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "denim": {
+    "file": "IMG_8442.HEIC",
+    "uuid": "7C29AC30-B1EA-4C5E-B90D-9F607A2B6279",
+    "taken": "2026-10-22 13:38:47",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "denim-full": {
+    "file": "IMG_8428.HEIC",
+    "uuid": "0467B180-953C-44BC-84B2-5B77FFE742D9",
+    "taken": "2026-10-22 13:00:07",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "blue": {
+    "file": "IMG_7901.HEIC",
+    "uuid": "1A11C46E-46EE-4FBC-831F-E77EBF680A59",
+    "taken": "2026-10-14 20:54:41",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "black": {
+    "file": "IMG_7716.HEIC",
+    "uuid": "08BDD90C-87FF-435B-9373-6AB490E25D56",
+    "taken": "2026-10-11 10:57:00",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "brown": {
+    "file": "IMG_7603.HEIC",
+    "uuid": "CB4B6C9E-0970-4B61-9998-51196A3C0926",
+    "taken": "2026-10-10 10:41:12",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "wide-leg": {
+    "file": "IMG_7254.HEIC",
+    "uuid": "825D46FF-35D7-447C-8268-499A6D5FDA06",
+    "taken": "2026-10-07 16:42:36",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "floral": {
+    "file": "IMG_6847.HEIC",
+    "uuid": "F23A279B-0EAE-4ECB-A6FC-9E18C2062453",
+    "taken": "2026-10-01 18:24:42",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "graphic": {
+    "file": "IMG_7137.HEIC",
+    "uuid": "AE5C4690-A27A-4A7E-8185-75BB804BAE0B",
+    "taken": "2026-10-05 14:49:47",
+    "pixels": [
+      768,
+      1024
+    ]
+  },
+  "evening": {
+    "file": "IMG_6837.HEIC",
+    "uuid": "50C53875-96C2-4406-B21F-CEDCFECAD081",
+    "taken": "2026-10-01 18:22:09",
+    "pixels": [
+      768,
+      1024
+    ]
+  }
+}
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:868: width:170px;height:170px;border-radius:28px;background:var(--paper) }
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:871:.story-page .sample .bubble { max-width:100%;background:var(--paper) }
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1021:- На семи фотослайдах 14 разных фото из текущего `src`. Убраны лифтовые кадры и кадр из зала. На 4 теперь текстовая карточка, на слайде про Chrome (5) два одиночных портрета. Фото заполняют ячейки по высоте через `object-fit:cover`. Знак Claude увеличен с 80 до 136 px и доб
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1032:ACK — принял круг 3 для 09-shein.
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1035:- На семи фотослайдах 14 разных фото из текущего `src`. Убраны лифтовые кадры и кадр из зала. На 4 теперь текстовая карточка, на слайде про Chrome (5) два одиночных портрета. Фото заполняют ячейки по высоте через `object-fit:cover`. Знак Claude увеличен с 80 до 136 px и доб
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1042:Подобрал 14 разных фото без лифтовых зеркал и кадра из зала. Коллажи заполняют блок по высоте. Значок Claude увеличен до 136 px и стоит на девяти слайдах.
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1044:Проверки исходника и проекта прошли. PNG не рендерил. Кадрирование и читаемость предстоит проверить в Chrome. Итог дописан в тот же файл, первая строка лога — `ACK`. [Передача Claude](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг3.m
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1049:Подобрал 14 разных фото без лифтовых зеркал и кадра из зала. Коллажи заполняют блок по высоте. Значок Claude увеличен до 136 px и стоит на девяти слайдах.
+knowledge/sessions/codex-logs/2026-11-19-09-r3.log:1051:Проверки исходника и проекта прошли. PNG не рендерил. Кадрирование и читаемость предстоит проверить в Chrome. Итог дописан в тот же файл, первая строка лога — `ACK`. [Передача Claude](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг3.m
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:14:От Claude: выполни knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md строго по пунктам. Только build.py/src, PNG не рендерить. Без трат, установок, удалений. Первая строка лога ACK.
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:26:- ТОЛЬКО фото с чёлкой (нынешний образ, как в круге 2: лифт-зеркала, собор, тёмный топ с чокером). Сейчас без чёлки: слайд 1 справа (красный топ), 2 справа, 7 оба, 9 оба, 10 оба — заменить.
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:28:- Лифт-зеркал ≤ 3 на всю карусель, повторов нет. Если фото с чёлкой мало — коллаж вещей/деталей одежды крупно (ткань, обувь, сумка) вместо портретов.
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:60:Точный остаток/сброс сообщать только по реальному интерфейсу/подтверждённым данным, не угадывать процент и время. Перед риском остановки заранее сохранять HANDOFF. Если Claude Code получил задачу и записал ACK, он может работать отдельным ограниченным процессом; это ещё не дв
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:100: M projects/dadaria-reels/carousels/03-studio/qa/contrast/01-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:103: M projects/dadaria-reels/carousels/03-studio/qa/contrast/02-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:106: M projects/dadaria-reels/carousels/03-studio/qa/contrast/03-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:109: M projects/dadaria-reels/carousels/03-studio/qa/contrast/04-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:112: M projects/dadaria-reels/carousels/03-studio/qa/contrast/05-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:115: M projects/dadaria-reels/carousels/03-studio/qa/contrast/06-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:118: M projects/dadaria-reels/carousels/03-studio/qa/contrast/07-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:121: M projects/dadaria-reels/carousels/03-studio/qa/contrast/08-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:124: M projects/dadaria-reels/carousels/03-studio/qa/contrast/09-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:127: M projects/dadaria-reels/carousels/03-studio/qa/contrast/10-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:130: M projects/dadaria-reels/carousels/03-studio/qa/contrast/11-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:133: M projects/dadaria-reels/carousels/03-studio/qa/contrast/12-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:141: M projects/dadaria-reels/carousels/07-zhenskaya-druzhba/qa/contrast/07-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:161: M projects/dadaria-reels/carousels/09-shein/qa/contrast/01-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:163: M projects/dadaria-reels/carousels/09-shein/qa/contrast/02-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:165: M projects/dadaria-reels/carousels/09-shein/qa/contrast/03-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:167: M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:170: M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:173: M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:176: M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:179: M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:182: M projects/dadaria-reels/carousels/09-shein/qa/contrast/09-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:185: M projects/dadaria-reels/carousels/09-shein/qa/contrast/10-background.png
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:222:feedback-1500.json
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:231:if [ ! -s "$l" ]; then printf '"'ACK — Codex принял 09-shein, круг 4.\\n' >> \""'$l"; else head -3 "$l"; fi
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:367: width:170px;height:170px;border-radius:28px;background:var(--paper) }
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:370:.story-page .sample .bubble { max-width:100%;background:var(--paper) }
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:449:Этот файл задаёт общие правила обоим исполнителям. Codex подключает его через корневой `AGENTS.md`; Claude Code читает его своим механизмом. Более новые прямые поручения пользователя имеют приоритет. Не считать `.claude`-хуки/память/модели и счётчики Claude автоматически пер
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:588:knowledge/sessions/HANDOFF-2026-11-19-CODEX-carousel-feedback.md
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:594:black-sport.jpg
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:595:black.jpg
+knowledge/sessions/codex-logs/2026-11-19-09-r4.log:625:Traceback (most recent call last):
+magick not found
+/opt/homebrew/bin/ffmpeg
+/usr/bin/swift
+49:### Сейчас (19.11.2026)
+295:- Краткосрочный («Сейчас»): её просмотр нарезок в Студии; заказы 12 и 13; музыка на слух; удлинить №11 и №15.
+299:- Краткосрочный («Сейчас»): её оценка «Лайфхак Opus — Подкастный»; разобрать 50 непогашенных правок (`tools/factory note pending`: tf-* 7.11, пастор 9–10.11, подкаст №1, 4, 6, 9, 11); №8 пастора «0:35 скачут кадры»; затем партия своих исходников в «Подкастном»; шаги аудита 5 (правила нарезок → Проверяющий) и 6 (чистка Студии, сначала макет).
+303:- Краткосрочный («Сейчас»): ждёт её «делаем» на шаги 1–8 и её решений: список форматов, судьба стиля Тенфолда (оставить для роликов про инструменты со штатива или закрыть). Первый шаг после «делаем» — опись всех правил с предложенным слоем. Instagram и сборку роликов ведёт другой чат.
+310:- Краткосрочный («Сейчас»): дежурный разбирает 4 заказа Тенфолда (tf-advice, tf-scripts, tf-wife, tf-trends; ответ «берём» на 0:38 уточнить); затем «Назад» с памятью, отчёт `video marks`.
+313:- Сейчас: чистовой рендер (`t-final-render`) → перерендер пастора (`t-rerender-pastor`) → музыка по формату (`t-music-rules`).
+321:### Сейчас (13.11 день)
+
+exec
+/bin/zsh -lc "sed -n '49,66p' knowledge/ROADMAP.md
+cat knowledge/sessions/HANDOFF-2026-11-19-CODEX-03-07-отклонённые.md | head -30
+p=projects/dadaria-reels/carousels/09-shein
+find \""'$p" -maxdepth 2 -type d
+find . -name rejected-photos.json
+cat > /tmp/shein-sheet.swift <<'"'EOF'
+import AppKit
+let paths = Array(CommandLine.arguments.dropFirst())
+let tileW = 148, tileH = 154
+let size = NSSize(width: tileW * 7, height: tileH * ((paths.count + 6) / 7))
+let canvas = NSImage(size: size)
+canvas.lockFocus()
+NSColor.white.setFill()
+NSRect(origin: .zero, size: size).fill()
+for (i,p) in paths.enumerated() {
+    guard let img = NSImage(contentsOfFile:p) else {continue}
+    let x = CGFloat(tileW * (i % 7)), y = size.height - CGFloat(tileH * (1 + i / 7))
+    let scale = min(140/img.size.width, 132/img.size.height)
+    img.draw(in: NSRect(x:x+(148-img.size.width*scale)/2,y:y+19,width:img.size.width*scale,height:img.size.height*scale))
+    (URL(fileURLWithPath:p).lastPathComponent as NSString).draw(at:NSPoint(x:x+4,y:y+2),withAttributes:[.font:NSFont.systemFont(ofSize:12),.foregroundColor:NSColor.black])
+}
+canvas.unlockFocus()
+try NSBitmapImageRep(data:canvas.tiffRepresentation"'!)!.representation(using:.jpeg,properties:[:])!.write(to:URL(fileURLWithPath:"/tmp/shein-sheet.jpg"))
+EOF
+CLANG_MODULE_CACHE_PATH=/tmp/shein-swift-cache swift /tmp/shein-sheet.swift "$p"/src/*.jpg "$p"/src/looks-1119/*.jpg' in /Users/darabakaneva/content-factory
+ exited 1 in 6383ms:
+### Сейчас (19.11.2026)
+
+- Вечер Codex: 09 получила свежие коллажи одежды, 03/05/06/07 пересобраны со сверкой HEARD. Резервные кадры проверены. Штатная проверка всех пяти ждёт рабочего Chrome. [Передача](sessions/HANDOFF-2026-11-19-CODEX-вечер.md).
+
+- 10 «Как посчитать стоимость мультика?»: собран пример на 10-секундной пробе Too Slow. Подтверждённой общей суммы нет, на слайде есть шаблон учёта времени и расходов. Критик 88,3. В Студии доступны просмотр и ZIP.
+
+- 08 «Аудитория» и 09 «Shein»: доработки по независимому Критику, карточка `t-carousel-08-09-critic-1119`. Резервные кадры сохранены, допуск проверяется на актуальной браузерной сборке.
+
+- 05–08 обновлены по уточнениям 00:42–00:50, логика текста и текущие ZIP проверены. Для следующих каруселей сначала редакторская сверка переходов и только реальные фото.
+
+- Правки 19.11 к 05–08 внесены. Новые версии в «Каруселях». Для дальнейших каруселей сверять фото с прошлыми сборками и чередовать автора со средой.
+
+- 03 принята. 05–08 адаптированы по принятой 03, экраны и примеры добавлены по смыслу. Результат в «Каруселях». Индекс галереи готов, поиск по летней фразе проверен на 03/4.
+
+- Карусели: BRAND.md (мозг), 04 эталон, 04–06 допущены отдельным Критиком, в «Мне». Дальше 03, 05, 07 по правкам. Студия: ход правок, версии, замеры 1/3/7. TikTok через Higgsfield подключён. Мульт Flipnote v2 → v3 по тексту трека. HANDOFF-2026-11-18-claude-evening.
+
+
+- Codex18.11: основные аудиоконвейеры защищены и испытаны реальным final_render+critic; отчёт `research/audio-audit-20261118/REPORT.md`. Редкие обходные пути остаются в работе. Приоритет03/04: свежие замечания, измеренный контраст и независимый отзыв;05ведёт Claude. Поздние02сверены, принятая версия не менялась. Архитектура двух исполнителей: `architecture/approve-executor-v0.1.md`, переключатель ещё не реализован.
+# Codex: 03 и 07 — убрать отклонённые ею фото (от Claude, 19.11)
+Техническая проверка не пропустила: в 03-studio стоит IMG_6288_work1118.jpg, в 07-zhenskaya-druzhba — IMG_7851.jpg; оба в rejected-photos.json. Заменить на её фото по смыслу слайда (не отклонённые, без повторов внутри карусели и с другими каруселями). Только build.py/src, PNG не рендерить. Итог дописать сюда.
+
+## Итог Codex
+
+- 03, слайд 11 «С первого раза выходит не всё»: `IMG_4618_night1118.jpg`, Даша за ноутбуком.
+- 07, слайд 7 «Кажется, я сама себя тоже не учитывала»: `gallery-1119/IMG_6021.jpg`, задумчивый портрет Даши.
+- Оба JPEG декодируются. В исходниках 03 и 07 нет ссылок на отклонённые фото. Каждая замена встречается один раз в исходниках 03 и 07. В актуальных HTML других каруселей совпадений по имени и идентичных копий не найдено. `tools/check.py --quiet` и `git diff --check` прошли.
+- Исправлены две указанные ссылки в `build.py`. Ранее существовавшие повторы обложек в финале 03 и 07 и общий кадр рабочего стола 06/07 остались за рамками двух замен. HTML и PNG этой правки не собирались.
+projects/dadaria-reels/carousels/09-shein
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594291220000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594291220000/png
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289950000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289950000/html
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290488000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290488000/png
+projects/dadaria-reels/carousels/09-shein/qa
+projects/dadaria-reels/carousels/09-shein/qa/contrast
+projects/dadaria-reels/carousels/09-shein/html
+projects/dadaria-reels/carousels/09-shein/__pycache__
+projects/dadaria-reels/carousels/09-shein/old-codex-before-morning-1119
+projects/dadaria-reels/carousels/09-shein/old-codex-before-morning-1119/qa
+projects/dadaria-reels/carousels/09-shein/old-codex-before-morning-1119/html
+projects/dadaria-reels/carousels/09-shein/old-codex-before-morning-1119/png
+projects/dadaria-reels/carousels/09-shein/old-codex-before-morning-1119/critic
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594291500000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594291500000/png
+projects/dadaria-reels/carousels/09-shein/old-codex-before-heard-1119
+projects/dadaria-reels/carousels/09-shein/old-codex-before-heard-1119/qa
+projects/dadaria-reels/carousels/09-shein/old-codex-before-heard-1119/html
+projects/dadaria-reels/carousels/09-shein/old-codex-before-heard-1119/png
+projects/dadaria-reels/carousels/09-shein/old-codex-before-heard-1119/critic
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289300000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289300000/html
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/codex-preview
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/qa
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/html
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/png
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/critic
+projects/dadaria-reels/carousels/09-shein/old-codex-before-critic-1119/src
+projects/dadaria-reels/carousels/09-shein/png
+projects/dadaria-reels/carousels/09-shein/critic
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290233000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290233000/html
+projects/dadaria-reels/carousels/09-shein/old-claude-before-fix-1119
+projects/dadaria-reels/carousels/09-shein/old-claude-before-fix-1119/html
+projects/dadaria-reels/carousels/09-shein/old-claude-before-fix-1119/png
+projects/dadaria-reels/carousels/09-shein/old-claude-before-fix-1119/critic
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290847000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594290847000/png
+projects/dadaria-reels/carousels/09-shein/old-heard-20261119-014912
+projects/dadaria-reels/carousels/09-shein/old-heard-20261119-014912/html
+projects/dadaria-reels/carousels/09-shein/old-heard-20261119-014912/png
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289782000
+projects/dadaria-reels/carousels/09-shein/old-tail-1795062594289782000/html
+projects/dadaria-reels/carousels/09-shein/src
+projects/dadaria-reels/carousels/09-shein/src/looks-1119
+./knowledge/formats/carousels/rejected-photos.json
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface:3085:100: error: cannot suppress '~Copyable' on generic parameter 'Self.Element' defined in outer scope
+ 3083 | }
+ 3084 | @available(anyAppleOS 27.0, *)
+ 3085 | extension Swift::BorrowingIteratorProtocol where Self : ~Copyable, Self : ~Escapable, Self.Element : ~Copyable {
+      |                                                                                                    `- error: cannot suppress '~Copyable' on generic parameter 'Self.Element' defined in outer scope
+ 3086 |   #if compiler(>=5.3) && $InoutLifetimeDependence && $LifetimeDependence
+ 3087 |   #if compiler(>=5.3) && $Lifetimes
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface:1:1: error: failed to build module 'Swift'; this SDK is not supported by the compiler (the SDK is built with 'Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.31.4 clang-2100.3.31.1)', while this compiler is 'Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)'). Please select a toolchain which matches the SDK.
+    1 | // swift-interface-format-version: 1.0
+      | `- error: failed to build module 'Swift'; this SDK is not supported by the compiler (the SDK is built with 'Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.31.4 clang-2100.3.31.1)', while this compiler is 'Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)'). Please select a toolchain which matches the SDK.
+    2 | // swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.31.4 clang-2100.3.31.1)
+    3 | // swift-module-flags: -target arm64e-apple-macosx27.0 -target-variant arm64e-apple-ios27.0-macabi -enable-objc-interop -enable-library-evolution -module-link-name swiftCore -parse-stdlib -language-mode 5 -O -library-level api -enforce-exclusivity=unchecked -target-min-inlining-version min -enable-experimental-concise-pound-file -disable-objc-attr-requires-foundation-module -enable-experimental-feature SuppressedAssociatedTypesWithDefaults -enable-experimental-feature NonescapableTypes -enable-experimental-feature LifetimeDependence -enable-experimental-feature InoutLifetimeDependence -enable-experimental-feature LifetimeDependenceMutableAccessors -enable-experimental-feature MemberImportVisibility -enable-experimental-feature TypedThrows -enable-experimental-feature Macros -enable-experimental-feature FreestandingMacros -enable-experimental-feature BitwiseCopyable -enable-experimental-feature Extern -enable-experimental-feature AllowUnsafeAttribute -enable-experimental-feature ValueGenerics -enable-experimental-feature Lifetimes -enable-experimental-feature Reparenting -enable-experimental-feature AddressableParameters -enable-experimental-feature AddressableTypes -enable-experimental-feature BorrowAndMutateAccessors -enable-experimental-feature BorrowInout -user-module-version 6.4.0.31.5 -module-name Swift
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import subprocess, concurrent.futures, tempfile
+src=Path('projects/dadaria-reels/carousels/09-shein/src')
+files=sorted(src.glob('*.jpg'))+sorted((src/'looks-1119').glob('*.jpg'))
+d=Path(tempfile.mkdtemp(prefix='shein-thumbs-'))
+def thumb(pair):
+ i,p=pair
+ subprocess.run(['ffmpeg','-loglevel','error','-i',str(p),'-vf','scale=144:135:force_original_aspect_ratio=decrease,pad=148:140:(ow-iw)/2:(oh-ih)/2:white,setsar=1','-threads','1','-frames:v','1',str(d/f'{i:02d}.jpg')],check=True)
+with concurrent.futures.ThreadPoolExecutor(6) as pool: list(pool.map(thumb,enumerate(files)))
+subprocess.run(['ffmpeg','-loglevel','error','-framerate','1','-i',str(d/'%02d.jpg'),'-vf','tile=7x6','-frames:v','1','/tmp/shein-sheet.jpg'],check=True)
+for i in range(0,len(files),7): print(' '.join(p.stem for p in files[i:i+7]))
+PY" in /Users/darabakaneva/content-factory
+ succeeded in 318ms:
+IMG_0096 IMG_1268 IMG_1621 IMG_2926 IMG_2944 IMG_3022 IMG_3108
+IMG_4415 IMG_5513 IMG_5870 IMG_6228 IMG_6546 IMG_6700 IMG_6807
+IMG_7470 IMG_7649 IMG_7742 IMG_9118 IMG_9150 IMG_9176 IMG_9522
+black-sport black blue brown burgundy denim-full denim
+evening floral garment graphic light pink scarf-detail
+scarf wide-leg
+
+exec
+/bin/zsh -lc 'cat knowledge/formats/carousels/rejected-photos.json
+head -40 knowledge/formats/carousels/RULES.md
+head -25 projects/dadaria-reels/README.md
+cat projects/dadaria-reels/carousels/story_layout.py | head -100
+p=projects/dadaria-reels/carousels/09-shein/src/looks-1119
+for f in graphic denim-full scarf-detail wide-leg black burgundy blue pink light floral garment; do sips -g pixelWidth -g pixelHeight "$p/$f.jpg"; done' in /Users/darabakaneva/content-factory
+ succeeded in 918ms:
+{
+  "IMG_6288_work1118.jpg": {
+    "reason": "Пользователь прямо сказала, что это не она. Не использовать в каруселях как её фото.",
+    "source": "ev-20261118-150120-0023",
+    "date": "2026-11-18"
+  },
+  "IMG_0651.jpg": {
+    "reason": "03 слайд 3: «это вообще не я»",
+    "source": "чат 18.11 22:40",
+    "date": "2026-11-18"
+  },
+  "IMG_7851.jpg": {
+    "reason": "07 слайд 9: «говорила эту фотку не брать вообще, ты снова её взял»",
+    "source": "чат 18.11 22:40",
+    "date": "2026-11-18"
+  },
+  "IMG_6185.jpg": {
+    "reason": "03 слайд 6: «странное лицо»",
+    "source": "чат 18.11 22:40",
+    "date": "2026-11-18"
+  }
+}# Карусели: правила (её правки, дословно и по датам)
+
+## Процесс — как с видео (18.11)
+Её слова: «работа с каруселями должна строиться как работа с видео. У нас есть референс, мы его разбираем на паттерны, мы его прям полностью смотрим, берем оттуда шрифты, берем оттуда… визуальный элемент и повторяем точь-в-точь».
+1. **Реф целиком**: скачать ВСЕ слайды рефа (не 2 скрина), положить в `library/refs/carousels/<реф>/`.
+2. **Разбор** `knowledge/research/<дата>-карусель-<реф>.md`: по каждому слайду — раскладка (сетка, отступы в px), шрифт (название, кегль, жирность, цвет; найти тот же или ближайший бесплатный), фон, плашки, элементы, ритм слайдов, хук, CTA.
+3. **Повтор точь-в-точь**: те же шрифты, раскладка, элементы. Меняется только содержание (её история, её фото).
+4. **Проверка до показа**: каждый наш слайд рядом со слайдом рефа (hstack) — раскладка и шрифт совпадают. Не совпадает — правим, не показываем.
+
+## Фото (17.11 + 18.11)
+- 17.11: «нужны только качественные, не обязательно из моей галереи, можно сток, но качество обязательно».
+- 18.11: «те же самые одинаковые фотки используются… стрёмные, где у меня на лице акне, вот такие фотки вообще лучше не брать… можно брать не только с моим лицом, в целом просто какие-то фотки».
+- Только оригиналы полного размера (≥ 2000 px; из «Фото» выгружать оригиналы, не превью ~768 px).
+- Не брать: крупные планы лица с видимой кожей/акне, «утиные губы», смазанное, тёмное, снизу вверх.
+- Не повторять фото между каруселями и внутри карусели (вести список использованных: `projects/dadaria-reels/carousels/used-photos.txt`).
+- Можно без её лица: места, предметы, атмосфера, экраны — если по смыслу.
+- Чужое лицо выдавать за неё нельзя (сток с людьми — только если явно не «я»).
+
+## Правки — сверхвнимательно (18.11)
+Её слова: «Пожалуйста, сверхвнимательно относись к тому, что я тебе там пишу… ты как будто пропускаешь». Перед сборкой — выписать ВСЕ её правки по каруселям (этот файл, PASSPORT, `tools/factory note news`) и в отчёте отметить каждую: учтена / как.
+
+## Уточнение 18.11: заголовки и речь
+Её слова: «можем другим шрифтом обозначить заголовки типа "команда"… текст более человеческим языком». Для 03–04 названия ролей: Georgia Italic, основной текст — SF Pro. Это её новое изменение к буквальному повторению шрифта рефа, не откатывать к прежнему одинаковому шрифту. Живой язык проверяется на самих слайдах: разговорные глаголы, её факты, без канцелярита и искусственной имитации речи; её собственные «операционка/на коннекте/на пульсе» допустимы в понятном контексте и без искусственных афоризмов. Редактирование caption.txt не закрывает правку текста PNG.
+
+## 18.11, карусель 04: больше наглядности и пользы
+Её прямая правка: «везде добавить скрины экрана или вставки… фон затемнить… пусть там будет больше текста… в разных местах… с подложками… более информативно». Для 04 это отменяет ограничение буквальной фото-раскладки Brave&Safe. Каждый слайд показывает настоящий экран/результат и объясняет одно действие простыми словами. Полезная выдача в конце: применимый читателем шаблон, один призыв. Снимки берём из реальной Студии, цифры сверяем с данными и подписываем, к какой версии они относятся. Не обещаем полную автономность и всеобъемлющую проверку ошибок, которых ещё нет.
+
+
+## 18.11: обязательный Критик, заголовки ниже, свежие портреты
+Её слова: «критик… работал также над каруселями… насколько понятна мысль… насколько интересный язык… не звучит как робот… используя мою стилистику речи… пул проверок перед тем, как допускать ко мне на показ».
+
+- 02 «получилась хорошо»: принята, не переделываем заодно. 03/04 снова в доработке: прежняя самопроверка не означает приёмку.
+- Сначала технический Проверяющий (все PNG/HTML, изображения, текст/поля/пересечения), затем отдельный Критик по источникам её речи и каждому PNG. Обязательные критерии: мысль, ход истории, интерес/польза, голос, достоверность, читаемость/композиция, один понятный призыв. Повтор её замечания блокирует показ при любом среднем.
+- Команда: `node tools/carousel_qa.mjs <папка>` → независимая рецензия `critic/taste.json` → `tools/factory critic-carousel <папка>`. Каждый критерий ≥80, среднее ≥85 и без блокеров; техника полностью пройдена. Субъективный балл редактора не выдаётся за замер интереса аудитории. Отчёт связан с SHA256 HTML/PNG; новая сборка требует новой проверки.
+- До допуска новые слайды и ZIP закрыты в Студии. Видны статус и затем пояснения Критика. Технический балл ролика (например95) нельзя приписывать карусели/её смыслу.
+- «Заголовки… чуть пониже»: внутренний запас сверху ≥160px, снизу ≥70px, слева/справа ≥45px при1080×1350. Дополнительно осматриваем центральную обрезку и мобильный размер; это наш запас, не универсальная гарантия сетки площадки.
+- «Более современные… внешности… ближайший год. Ну два»: в новом подборе портретов предпочитаем последний год, максимум два. Проверяем дату съёмки по первичному каталогу/метаданным, неизвестную не угадываем. Для мест/предметов возраст не ограничен, важны красота и смысл. В03 старый портрет2023 заменён атмосферой без её лица; принятую02 не трогаем. Каталог дат: media/photo-pool/pool.json.
+- Тексты сверяем с реальными голосовыми событиями и `knowledge/research/2026-11-16-описания-как-человек.md`; вопросы ассистента без её ответа не превращаем в её биографию. Будущую идею/пост не выдаём за готовый продукт/опубликованное.
+
+## Её правки 18.11 к 03–05 (общие для всех каруселей)
+# Свои рилсы @dadaria_ai (монологи «как Ната» и эксперименты)
+
+| Поле | Значение |
+|---|---|
+| Код проекта | `dadaria-reels` |
+| Формат / стиль | [разговорный](../../knowledge/formats/talking-head/PLAYBOOK.md), [как Ната](../../knowledge/styles/nata.md) |
+| Статус | идёт |
+| Исходники | iCloud `Монтаж-обмен/входящие/{Yes,Вторая ,Третья,Четвертая}`, `~/Desktop/монтаж/28-е монтаж 1 ПАРТИЯ` |
+| Код | `engine/remotion/src/nata/`, `src/free/`, планы `scripts/plans/{b1..b3,yes,v2..v5,t1..t4,free_*}.py` |
+| Готовое | `~/Movies/Ролики/НАТА ГОТОВЫЕ`, iCloud `готовые/` |
+| Документы | [batch-28/](batch-28/README.md), ролики в [videos/](videos/) |
+
+20 роликов: партия 28 (3), Yes (1), Вторая (4), Третья (4), Четвертая (5 экспериментов) + Жан «как Ната» (`~/Movies/Ролики/КАК НАТА/жан-филантроп-v3.mp4`, не оценён).
+
+Паспорт изменений проекта: [CHANGELOG.md](CHANGELOG.md). Новые ролики: `videos/<ролик>/` из `knowledge/templates/`.
+
+## Распаковка (19.11.2026): кто смотрит и с какой позиции говорим
+Полностью: `knowledge/cd/audience-2026.md` (анкеты 185 человек + её ответы голосом 18.11). Коротко для подбора тем и рефов:
+- **Кто:** 79 % — фрилансеры (маркетологи, СММ, фотографы, монтажёры), хотят первых клиентов и пошаговую систему; боятся однообразия и «чистого листа». 10 % — для себя, 9 % — предприниматели/блогеры.
+- **Позиция автора:** против нейрослопа (стиль без причины), против «научитесь — заработаете» и FOMO «делай как все». За: смысл и задумку в каждой детали; ИИ — к своей профессии, а не вместо неё; живая аудитория важнее цифры.
+- **Опора на опыт:** снимает только то, что пробовала сама (её слова 18.11 14:13); рефы — от 100 000 просмотров и по её теме.
+- **Голос:** от «я», с бедой/историей, без оправданий и выдуманных цифр.
+"""Варианты раскладки с текстом снизу и без плашки на светлом поле."""
+from approved_layout import B, slide as base_slide
+
+B.CSS += """
+.story-page .tb p span{background:transparent;color:#25212a;padding:0;border-radius:0}
+.story-page .tb p em{color:var(--accent)}
+.story-page.bottom .tb{order:1}
+.story-page.bottom{padding-top:155px}
+.story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
+ padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
+"""
+
+
+def story(visual, title, paragraphs, *, order='top'):
+    page = base_slide(visual, title, paragraphs, cover=order == 'cover')
+    if order == 'bottom':
+        page = page.replace('class="story-page"', 'class="story-page bottom"', 1)
+    return page
+
+
+def note(text):
+    return f'<div class="visual note-panel"><div data-block>{text}</div></div>'
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/graphic.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/denim-full.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/scarf-detail.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/wide-leg.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/black.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/burgundy.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/blue.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/pink.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/light.jpg
+  pixelWidth: 1800
+  pixelHeight: 2400
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/floral.jpg
+  pixelWidth: 768
+  pixelHeight: 1024
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/garment.jpg
+  pixelWidth: 438
+  pixelHeight: 706
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import subprocess, tempfile
+src=Path('projects/dadaria-reels/carousels/09-shein/src/looks-1119')
+d=Path(tempfile.mkdtemp(prefix='shein-detail-'))
+files='black blue burgundy brown scarf-detail graphic wide-leg denim-full denim black-sport evening light'.split()
+for i,name in enumerate(files):
+ subprocess.run(['ffmpeg','-loglevel','error','-i',str(src/f'{name}.jpg'),'-vf','scale=240:320:force_original_aspect_ratio=decrease,pad=240:320:(ow-iw)/2:(oh-ih)/2:white,setsar=1','-threads','1','-frames:v','1',str(d/f'{i:02d}.jpg')],check=True)
+subprocess.run(['ffmpeg','-loglevel','error','-framerate','1','-i',str(d/'%02d.jpg'),'-vf','tile=4x3','-frames:v','1','/tmp/shein-details.jpg'],check=True)
+PY
+find . -name 'IMG_6847*' -o -name 'IMG_7716*'
+head -12 projects/dadaria-reels/CHANGELOG.md" in /Users/darabakaneva/content-factory
+ succeeded in 1029ms:
+# 18.11.2026 — рекламный ролик Spoteeq (ультра UGC), черновик
+
+- Новое: `projects/dadaria-reels/videos/ad-spoteeq/` (PASSPORT с ТЗ, `build_v1.py`: нарезка 5 дублей, плашки с прозрачностью из записей экрана через ffmpeg, план текста Ультра в `Etot-Clip`), исходники перенесены в `projects/dadaria-reels/media/ad-spoteeq/` (копия; в «Загрузках» оригинал не удалён).
+- Проверяющий 83 (лучший из 3 кругов; плашки на теле и подписи на лице спорят друг с другом, плашка 900 px). Не по ТЗ: нет баннера «просьба блогера», вырезан кусок про блогеров из дубля 2 (лимит 60 с), «Gemini, Grok» и «PlayStore» угаданы. Согласовать с заказчиком перед выкладкой.
+- Код движка и Студию не трогали.
+
+# 18.11.2026 — карусели06/07из собственных Reels
+
+- По её идее перенесены две личные мысли в семь слайдов каждая: автоматизация и женская дружба. Нативная речь подтверждена исходниками; отсутствующие в ней статистики/исследования/обещания из captionне переносились.
+- Продюсер выбрал сюжеты по цельности/голосу, а не максимальным просмотрам. Trialне подтверждён, ограничение видно в Студии.14новых галерейных фото, без новых портретов и повторов активных02–05.
+- ВсеPNG, техника и независимый Критик пройдены(87,6/89,3); обе выдачиAPI/ZIPпроверены. Смотреть в Студии→Карусели→06/07.
+
+
+codex
+Сверил доступные фото по контактному листу. Оставлю три кадра из лифта, а часть портретов заменю крупными деталями одежды и аксессуаров.
+exec
+/bin/zsh -lc 'sips -Z 620 "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_3022.jpg" --out /tmp/shein-IMG_3022.jpg' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_3022.jpg
+  /private/tmp/shein-IMG_3022.jpg
+
+exec
+/bin/zsh -lc 'sips -Z 620 "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_9176.jpg" --out /tmp/shein-IMG_9176.jpg' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_9176.jpg
+  /private/tmp/shein-IMG_9176.jpg
+
+exec
+/bin/zsh -lc 'sips -Z 620 "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_3108.jpg" --out /tmp/shein-IMG_3108.jpg' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_3108.jpg
+  /private/tmp/shein-IMG_3108.jpg
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from subprocess import run
+p=Path('projects/dadaria-reels/carousels/09-shein/src')
+dst=p/'details-r4'
+dst.mkdir(exist_ok=True)
+# Crop to the item in each source photo.
+crops = {
+    'chain-and-knit': ('IMG_3108.jpg', 'iw*0.64:ih*0.34:iw*0.17:ih*0.66'),
+    'woven-bag': ('looks-1119/graphic.jpg', 'iw*0.29:ih*0.34:iw*0.69:ih*0.48'),
+    'sandals': ('looks-1119/denim-full.jpg', 'iw*0.32:ih*0.29:iw*0.35:ih*0.53'),
+    'ribbed-top': ('IMG_3022.jpg', 'iw*0.44:ih*0.27:iw*0.29:ih*0.46'),
+    'fleece-collar': ('IMG_9176.jpg', 'iw*0.38:ih*0.24:iw*0.61:ih*0.75'),
+}
+for name,(source,crop) in crops.items():
+    run(['ffmpeg','-nostdin','-loglevel','error','-n','-i',str(p/source),
+         '-vf',f'crop={crop},setsar=1','-q:v','2','-frames:v','1',str(dst/f'{name}.jpg')],check=True)
+f=p.parent/'build.py'
+s=f.read_text()
+replacements={
+'outfits(\"looks-1119/floral.jpg\", \"IMG_7742.jpg\", claude=True)': 'outfits(\"looks-1119/floral.jpg\", \"looks-1119/black.jpg\")',
+'outfits(\"IMG_1621.jpg\", \"IMG_4415.jpg\")': 'outfits(\"looks-1119/light.jpg\", \"looks-1119/blue.jpg\")',
+'outfits(\"looks-1119/scarf-detail.jpg\", \"looks-1119/garment.jpg\", claude=True)': 'outfits(\"looks-1119/garment.jpg\", \"details-r4/chain-and-knit.jpg\")',
+'outfits(\"looks-1119/pink.jpg\", \"looks-1119/light.jpg\", claude=True)': 'outfits(\"looks-1119/pink.jpg\", \"looks-1119/burgundy.jpg\", claude=True)',
+'outfits(\"IMG_1268.jpg\", \"IMG_7649.jpg\", claude=True)': 'outfits(\"details-r4/woven-bag.jpg\", \"details-r4/sandals.jpg\")',
+'outfits(\"IMG_2944.jpg\", \"IMG_6807.jpg\", claude=True)': 'outfits(\"details-r4/ribbed-top.jpg\", \"details-r4/fleece-collar.jpg\")',
+'outfits(\"IMG_6700.jpg\", \"IMG_9522.jpg\", claude=True)': 'outfits(\"looks-1119/scarf-detail.jpg\", \"looks-1119/brown.jpg\")',
+\"def example(label, *lines):\": \"def example(label, *lines, claude=False):\",
+\"\"\"    return (f'<div class=\"visual sample\"><div class=\"sample-label\">{label}</div>'
+            f'{bubbles}{claude_mark()}</div>')\"\"\": \"\"\"    mark = claude_mark() if claude else ''
+    return (f'<div class=\"visual sample{\" with-mark\" if mark else \"\"}\">'
+            f'<div class=\"sample-label\">{label}</div>{bubbles}{mark}</div>')\"\"\",
+\".story-page .sample { gap:22px;padding:44px 44px 110px;color:#25212a }\": \".story-page .sample { gap:22px;padding:44px;color:#25212a }\\n.story-page .sample.with-mark { padding-bottom:110px }\",
+\"они ответят».\"+\"'),\": \"они ответят».\"+\"', claude=True),\",
+\"пересказывает мне ответ по-русски'),\": \"пересказывает мне ответ по-русски', claude=True),\",
+}
+for a,b in replacements.items():
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+f.write_text(s)
+PY
+git diff --check -- projects/dadaria-reels/carousels/09-shein/build.py
+FACTORY_ACTOR=codex PYTHONDONTWRITEBYTECODE=1 python3 tools/check.py --quiet" in /Users/darabakaneva/content-factory
+ succeeded in 968ms:
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import subprocess,tempfile
+p=Path('projects/dadaria-reels/carousels/09-shein/src')
+files=sorted((p/'details-r4').glob('*.jpg'))+[p/'looks-1119/garment.jpg']
+d=Path(tempfile.mkdtemp(prefix='shein-crops-'))
+for i,f in enumerate(files):
+ subprocess.run(['ffmpeg','-loglevel','error','-i',str(f),'-vf','scale=220:220:force_original_aspect_ratio=decrease,pad=220:220:(ow-iw)/2:(oh-ih)/2:white,setsar=1','-threads','1','-frames:v','1',str(d/f'{i:02d}.jpg')],check=True)
+subprocess.run(['ffmpeg','-loglevel','error','-framerate','1','-i',str(d/'%02d.jpg'),'-vf','tile=3x2','-frames:v','1','/tmp/shein-crops.jpg'],check=True)
+print([f.stem for f in files])
+PY" in /Users/darabakaneva/content-factory
+ succeeded in 132ms:
+['chain-and-knit', 'fleece-collar', 'ribbed-top', 'sandals', 'woven-bag', 'garment']
+
+exec
+/bin/zsh -lc 'p=projects/dadaria-reels/carousels/09-shein
+ffmpeg -nostdin -loglevel error -y -i "$p/src/looks-1119/denim-full.jpg" -vf '"'crop=iw*0.28:ih*0.21:iw*0.34:ih*0.73,setsar=1' -q:v 2 -frames:v 1 \""'$p/src/details-r4/sandals.jpg"
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'"'PY'
+from pathlib import Path
+from urllib.parse import urlparse, unquote
+from hashlib import sha256
+import json, re, runpy, subprocess
+d=Path('projects/dadaria-reels/carousels/09-shein').resolve()
+before=subprocess.check_output(['git','diff','--name-only','--',str(d)])
+items=runpy.run_path(str(d/'build.py'))['items']
+assert len(items)==10
+bad=set(json.loads(Path('knowledge/formats/carousels/rejected-photos.json').read_text())) | {'IMG_9522.jpg','IMG_7742.jpg','IMG_4415.jpg','IMG_1268.jpg','IMG_7649.jpg','IMG_2944.jpg','IMG_6807.jpg','IMG_6700.jpg'}
+lifts={'black.jpg','blue.jpg','burgundy.jpg'}
+marks, lift_slides, hashes = [], [], set()
+for i,(html,_) in enumerate(items,1):
+    if 'class=\"claude-mark\"' in html: marks.append(i)
+    for uri in re.findall(r'<img src=\"(file:["'^"]+)"'"',html):
+        f=Path(unquote(urlparse(uri).path))
+        assert f.is_relative_to(d/'src') and f.name not in bad, f
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+        digest=sha256(f.read_bytes()).hexdigest()
+        assert digest not in hashes, f
+        hashes.add(digest)
+        if f.name in lifts: lift_slides.append(i)
+assert marks==[4,5,6] and lift_slides==[1,2,5] and len(hashes)==14
+assert before==subprocess.check_output(['git','diff','--name-only','--',str(d)])
+print('10 слайдов, 14 уникальных JPEG, зеркала: 1/2/5, значок: 4/5/6.')
+PY
+git diff --check -- \""'$p/build.py"
+FACTORY_ACTOR=codex PYTHONDONTWRITEBYTECODE=1 python3 tools/check.py --quiet
+git status --short -- "$p/src/details-r4"' in /Users/darabakaneva/content-factory
+ succeeded in 1365ms:
+10 слайдов, 14 уникальных JPEG, зеркала: 1/2/5, значок: 4/5/6.
+?? projects/dadaria-reels/carousels/09-shein/src/details-r4/
+
+exec
+/bin/zsh -lc "cat >> knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md <<'EOF'
+
+## Лог Codex
+
+ACK — Codex принял 09-shein, круг 4.
+
+- В "'`build.py` осталось 10 слайдов. Все указанные портреты без чёлки заменены. Кадр сидя в белой рубашке (`IMG_9522.jpg`) исключён из 09.
+- Три лифтовых кадра стоят на слайдах 1, 2 и 5. На обложке есть портрет у собора, на 10 — два портрета с чёлкой. На 3, 7 и 9 стоят пары деталей одежды и аксессуаров. Пять крупных планов сохранены как JPEG в `src/details-r4`.
+- Значок Claude только на слайдах 4–6. Проверены 10 слайдов, 14 разных JPEG, отсутствие запрещённых фото и точные позиции значка. `git diff --check` и `tools/check.py --quiet` прошли.
+- HTML и PNG не собирались. Итоговое кадрирование и читаемость предстоит проверить в Chrome после сборки у Claude. Отдельный лог с ACK в первой строке — `codex-logs/2026-11-19-09-r4-ack.log`.
+EOF
+printf '"'Исходники готовы. Проверки прошли. PNG не рендерились. Итог в HANDOFF.\\n' >> knowledge/sessions/codex-logs/2026-11-19-09-r4-ack.log
+head -1 knowledge/sessions/codex-logs/2026-11-19-09-r4-ack.log
+git diff --check -- knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md projects/dadaria-reels/carousels/09-shein/build.py" in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+ACK — Codex принял 09-shein, круг 4.
+
+codex
+Круг 4 для `09-shein` внесён в `build.py` и `src`. Осталось 10 слайдов. Портреты без чёлки заменены, кадр сидя в белой рубашке исключён. Три лифтовых кадра стоят на слайдах 1, 2 и 5, значок Claude — только на 4–6. На слайдах 3, 7 и 9 использованы крупные детали одежды и аксессуаров.
+
+Проверил 14 JPEG на повторы, проверки проекта прошли. PNG не рендерил. Кадрирование и читаемость остаются на проверку в Chrome.
+
+Итог дописан в передачу. Первая строка отдельного лога — `ACK`. [Передача Claude](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md) · [Лог ACK](/Users/darabakaneva/content-factory/knowledge/sessions/codex-logs/2026-11-19-09-r4-ack.log:1)
+tokens used
+72 489
+Круг 4 для `09-shein` внесён в `build.py` и `src`. Осталось 10 слайдов. Портреты без чёлки заменены, кадр сидя в белой рубашке исключён. Три лифтовых кадра стоят на слайдах 1, 2 и 5, значок Claude — только на 4–6. На слайдах 3, 7 и 9 использованы крупные детали одежды и аксессуаров.
+
+Проверил 14 JPEG на повторы, проверки проекта прошли. PNG не рендерил. Кадрирование и читаемость остаются на проверку в Chrome.
+
+Итог дописан в передачу. Первая строка отдельного лога — `ACK`. [Передача Claude](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-19-CODEX-09-круг4.md) · [Лог ACK](/Users/darabakaneva/content-factory/knowledge/sessions/codex-logs/2026-11-19-09-r4-ack.log:1)

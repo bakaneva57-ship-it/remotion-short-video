@@ -6,11 +6,16 @@ from pathlib import Path
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D.parent))
 from heardlib import build, grid, ph
-from approved_layout import palette, slide, screen
+from approved_layout import B, palette, slide, screen
 
 palette('#fbf7f2', '#efe5de', '#8a442d', '#ffcfac')
+B.CSS += """
+.story-page .tb p{line-height:1.55}
+.story-page .tb p span{padding:4px 12px;border-radius:4px;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone}
+"""
 SHOT = D / 'src/ready-card-full.png'
-VOICE = D.parent / '04-zavod/src/evidence-1118/04-check-details.png'
+PLAN = D / 'src/studio-plan-detail.jpg'
 
 items = [
     (slide(ph('../selfies-1118/jpg/IMG_0077.jpg', '50% 35%'),
@@ -38,21 +43,21 @@ items = [
            'Часть задач отдала Claude',
            ['Я погрузилась в Claude и поняла, насколько это круто: человека можно им заменить.',
             'Стала отдавать ему часть задач по роликам.'], logo=True), 'Поворот: идея'),
-    (slide(screen(VOICE), 'Начинаю с голосовой задачи',
+    (slide(screen(PLAN), 'Начинаю с голосовой задачи',
            ['Говорю, какой ролик хочу получить. Claude собирает план и первую версию. Я смотрю ролик и говорю, где надо переделать.']), 'Как я сделала'),
     (slide(screen(SHOT),
            'Теперь я вижу результат',
            ['Открываю Студию и вижу свой ролик.',
             'Если нужно, оставляю правку голосом.',
             'Следующую версию снова смотрю сама.']), 'Что получила'),
-    (slide(ph((D / 'src3/IMG_0014.jpg').as_uri(), '50% 40%'), 'Начни с одной своей задачи',
+    (slide(ph((D / 'src3/IMG_0014.jpg').as_uri(), '50% 40%'), 'Что из твоей задачи можно поручить ИИ?',
            ['«Вот что я делаю: [описать задачу]. Вот пример нужного результата.',
             'Разбей работу на шаги. Что из этого можно передать ИИ? Если данных не хватает, спроси».',
             '<em>Первый результат проверь сама.</em>',
             ]), 'Как применить'),
-    (slide(ph('gallery-1119/IMG_6657.jpg', '50% 40%'), 'С первого раза выходит не всё',
+    (slide(ph((D / 'src3/IMG_0171.jpg').as_uri(), '50% 66%'), 'С первого раза выходит не всё',
            ['Иногда я несколько раз объясняю, что надо поменять. Если я не посмотрю новую версию, за меня никто не решит, нравится ли мне результат.']), 'Честная оговорка'),
-    (slide(ph('../selfies-1118/jpg/IMG_0077.jpg', '50% 35%'), 'Хочешь разобрать свою задачу?',
+    (slide(ph((D / 'src/her2.jpg').as_uri(), '50% 40%'), 'Хочешь разобрать свою задачу?',
            ['Напиши мне «СТУДИЯ» в директ. Помогу понять, какую часть работы можно передать ИИ.',
             'Карусель сделала нейронка. Я наговорила её голосом.']), 'Призыв к действию'),
 ]

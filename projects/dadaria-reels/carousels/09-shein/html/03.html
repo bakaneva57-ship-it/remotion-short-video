@@ -56,8 +56,13 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fcf4f4;--mat:#f1e3e4;--accent:#8b3456;--on-black:#ffc8de}
-.story-page .look { height:100%;min-height:0;background:var(--mat) }
-.story-page .outfit-logo { position: absolute; inset: auto 24px 24px auto;
- width: 108px; height: 108px; border-radius: 22px; background: #fcf4f4 }
-.story-page .outfit-logo .logo { inset: 14px; width: 80px; height: 80px }
-</style><section class="story-page"><div class="tb" data-block><h2>Я объяснила Клоду всё по-русски</h2><p><span>Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.</span></p></div><div class="zone"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)"><div class="look"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/scarf-detail.jpg" style="object-fit:contain;object-position:50% 50%"></div><div class="look"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/garment.jpg" style="object-fit:contain;object-position:50% 50%"></div></div></div></section>
+.story-page .grid { grid-template-rows:minmax(0,1fr) }
+.story-page .grid img { height:100%;min-height:0;object-fit:cover;object-position:center 38% }
+.story-page .claude-mark { position:absolute;inset:auto 24px 24px auto;
+ width:170px;height:170px;border-radius:28px;background:var(--paper) }
+.story-page .claude-mark .logo { inset:17px;width:136px;height:136px }
+.story-page .sample { gap:22px;padding:44px;color:#25212a }
+.story-page .sample.with-mark { padding-bottom:110px }
+.story-page .sample .bubble { max-width:100%;background:var(--paper) }
+.story-page .sample-label { color:var(--accent);font-size:30px;font-weight:700 }
+</style><section class="story-page"><div class="tb" data-block><h2>Я объяснила Клоду всё по-русски</h2><p><span>Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.</span></p></div><div class="zone"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/garment.jpg" alt=""><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/details-r4/chain-and-knit.jpg" alt=""></div></div></section>
