@@ -42,6 +42,20 @@ def check(folder: Path) -> dict:
     rf = folder / "rejected-assets.json"
     if rf.is_file():
         rej = {Path(r.get("file", "")).stem for r in json.loads(rf.read_text()).get("rejected", [])}
+    # 20.11 баг: её ✕ из «Фото: выбери» (knowledge/photo-pick.json) лежали в 07 копиями src/IMG_0235.jpg — по имени не ловилось.
+    # Сверяем по кадру (dHash), так ловятся копии, пережатые и переименованные.
+    her_no: list[tuple[int, str]] = []
+    her_yes: set[str] = set()
+    try:
+        pool = CAROUSELS.parent / "media/photo-pool"
+        pick = json.loads((CAROUSELS.parents[2] / "knowledge/photo-pick.json").read_text())
+        her_yes = {Path(x).name for x in pick.get("picked", [])}
+        for name in pick.get("rejected", []):
+            h0 = dhash(str(pool / name))
+            if h0 is not None:
+                her_no.append((h0, name))
+    except (OSError, ValueError):
+        pass
     others: list[tuple[int, str, str]] = []
     for f in CAROUSELS.iterdir():
         if f.is_dir() and f != folder and f.name[:2].isdigit():
@@ -68,6 +82,11 @@ def check(folder: Path) -> dict:
             for h2, p2 in seen:
                 if bin(h ^ h2).count("1") <= 6:
                     r["problems"].append(f"повтор внутри карусели ({Path(p2).name})"); break
+            for h2, name in her_no:
+                if Path(p).name in her_yes:  # её ✓ на этом файле важнее похожего ✕ (кадры одной серии)
+                    break
+                if h is not None and bin(h ^ h2).count("1") <= 4:
+                    r["problems"].append(f"её ✕ в «Фото: выбери» ({name})"); break
             seen.append((h, p))
         if Path(p).stem in rej:
             r["problems"].append("отклонено ею (rejected-assets.json)")

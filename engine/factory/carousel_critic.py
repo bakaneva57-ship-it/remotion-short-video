@@ -197,6 +197,16 @@ def status(folder: Path) -> dict[str, Any]:
             signature.append((str(file), st.st_mtime_ns if st else None, st.st_size if st else None))
     except OSError:
         return {'required': True, 'allowed': False, 'revision': '', 'verdict': 'Слайды обновляются'}
+    # 20.11 баг: после смены правил проверки (≥10 слайдов, её правки) Студия показывала старое «Можно смотреть» у 04/09/10.
+    # В отпечаток — код проверки, photo_check и id её правок к этой карусели (новая правка сразу снимает допуск).
+    for code in (Path(__file__).resolve(), Path(__file__).resolve().parents[2] / 'tools/photo_check.py'):
+        signature.append((str(code), code.stat().st_mtime_ns if code.exists() else None, None))
+    try:
+        from . import events as _E
+        num = folder.name.split('-')[0]
+        signature.append(('her-edits', tuple(e['id'] for e in _E.find('feedback.said', f'video:{folder.parent.parent.name}/carousel-{num}')), None))
+    except Exception:  # noqa: BLE001
+        pass
     # Кэш на диске (её жалоба 20.11 «очень медленно грузится студия»): проверка ~3 с на карусель, раньше пересчитывалась
     # для всех 13 после любого рестарта/смены дня. Ключ — те же отпечатки файлов; пересчёт только у изменившейся карусели.
     key = hashlib.sha256(repr((signature, date.today().isoformat())).encode()).hexdigest()
