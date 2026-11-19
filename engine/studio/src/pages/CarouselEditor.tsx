@@ -25,6 +25,7 @@ export function CarouselEditor({ c, start, onClose, onSaved }: { c: Carousel; st
   const wire = () => {
     const doc = frame.current?.contentDocument;
     if (!doc) return;
+    if (doc.title === "Студия завода") { setState({ kind: "error", msg: "Студия запущена до появления правки — нужен перезапуск Студии (tools/factory studio), тогда здесь откроется сам слайд" }); doc.body.innerHTML = ""; return; }
     const leaves = [...doc.body.querySelectorAll("*")].filter(isLeaf) as HTMLElement[];
     const s = doc.createElement("style");
     s.textContent = "[data-live]{cursor:text;outline:2px dashed transparent;outline-offset:4px;transition:outline-color .12s}[data-live]:hover{outline-color:#e0457b99}[data-live]:focus{outline:2px solid #e0457b}";

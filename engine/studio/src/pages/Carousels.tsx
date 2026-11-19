@@ -61,8 +61,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
         <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
         {(c.manual_edits ?? 0) > 0 && <span className="small" style={{ color: "#b26a00", fontWeight: 600 }} title="Текст правился руками в Студии: допуск Критика снят до новой проверки">правлено вручную · {c.manual_edits}</span>}
-        <button className="small-btn" onClick={() => setEdit(0)} title="Править текст прямо на слайде и скачать PNG сразу">Править текст</button>
-        <ColorPick value={color} onPick={onColor} />
+                <ColorPick value={color} onPick={onColor} />
         <button className="small-btn" onClick={() => setFold(!fold)}>{fold ? "Развернуть" : "Свернуть"}</button>
         {c.review?.allowed !== false && <a className="small-btn" href={`/api/carousels/${encodeURIComponent(c.project)}/${encodeURIComponent(c.name)}/download`} download
           style={{ display: "inline-block", whiteSpace: "nowrap", textDecoration: "none", padding: "7px 12px", border: "1px solid var(--line)", borderRadius: 6, background: "#fff", color: "var(--ink)", fontWeight: 500 }} onClick={() => setTimeout(() => setFold(true), 300)}>Скачать все слайды (ZIP)</a>}
@@ -87,8 +86,12 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
       </div>}
       {c.review?.allowed !== false && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
-          <img key={f} src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
-            style={{ height: 300, aspectRatio: "1080 / 1350", width: 240, objectFit: "cover", borderRadius: 6, cursor: "zoom-in", flex: "none" }} />
+          <div key={f} style={{ position: "relative", flex: "none" }}>
+            <img src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
+              style={{ height: 300, aspectRatio: "1080 / 1350", width: 240, objectFit: "cover", borderRadius: 6, cursor: "zoom-in", display: "block" }} />
+            <button className="small-btn" onClick={() => setEdit(i)} title={`Править текст слайда ${i + 1}`}
+              style={{ position: "absolute", right: 6, bottom: 6, background: "#fff", boxShadow: "0 1px 4px #0004" }}>✎ {i + 1}</button>
+          </div>
         ))}
       </div>}
       <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "flex-start" }}>
@@ -111,7 +114,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
           <button onClick={(e) => { e.stopPropagation(); setBig(Math.max(0, big - 1)); }}>←</button>
           <img src={src(c, c.slides[big])} alt={`Слайд ${big + 1}`} onClick={(e) => e.stopPropagation()} style={{ maxHeight: "94vh", maxWidth: "80vw" }} />
           <button onClick={(e) => { e.stopPropagation(); setBig(Math.min(n - 1, big + 1)); }}>→</button>
-          <span style={{ position: "absolute", bottom: 10, color: "#fff" }}>{big + 1} / {n}</span>
+          <span style={{ position: "absolute", bottom: 10, color: "#fff" }}>{big + 1} / {n} <button className="small-btn" onClick={(e) => { e.stopPropagation(); setEdit(big); setBig(null); }}>✎ Править этот слайд</button></span>
         </div>
       )}
     </section>
@@ -148,7 +151,7 @@ function PublishLink({ c, reload }: { c: Carousel; reload: () => void }) {
 function Note({ x }: { x: Carousel["notes"][number] }) {
   const [label, color] = STATUS[x.status ?? "waiting"] ?? STATUS.waiting;
   return <div style={{ margin: "6px 0 0", fontSize: 14 }}>
-    <span style={{ color, fontWeight: 600 }}>● {label}{x.who && x.status !== "waiting" ? ` · ${x.who}` : ""}</span> <span className="muted">{x.time.slice(5, 16).replace("T", " ")}</span>
+    <span style={{ color, fontWeight: 600 }}>● {x.status === "applied" || x.status === "rejected" ? "отвечено" : "не отвечено"} · {label}{x.who && x.status !== "waiting" ? ` · ${x.who}` : ""}</span> <span className="muted">{x.time.slice(5, 16).replace("T", " ")}</span>
     {x.what && <span className="muted"> · {x.what}</span>}
     <Collapse lines={2}><span className="muted">{x.text}</span></Collapse>
   </div>;
@@ -167,11 +170,40 @@ function Talk() {
   </div>;
 }
 
+
+// 19.11 её слова: «непонятно, какие из них в работе… какие темы на очереди… когда будут сделаны, какие отвеченные, неотвеченные».
+type Task = { id: string; title: string; status: string; board?: string; quote?: string };
+const stateOf = (c: Carousel, tasks: Task[]): [string, string, string] => {
+  const num = c.name.slice(0, 2);
+  const her = tasks.find((t) => t.status === "ждёт тебя" && new RegExp(`арусел[а-я]* ${Number(num)}\\b|\\b${num}\\b`).test(t.title));
+  const open = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
+  if (her) return ["her", "Ждёт тебя", her.title];
+  if (open.length) return ["work", "В работе", `твоих правок: ${open.length} — ${open.some((x) => !x.status || x.status === "waiting") ? "есть ещё не взятые" : "все взяты"}`];
+  if (c.published) return ["posted", "Выложена", ""];
+  if (c.review?.allowed === false) return ["work", "В работе", "довожу до допуска Критика"];
+  return ["ready", "Готово — смотри", c.review?.taste_score ? `Критик ${c.review.taste_score}` : ""];
+};
+const GROUPS: [string, string, string][] = [["her", "Ждёт тебя", "#b3261e"], ["work", "В работе у меня", "#1f6feb"], ["ready", "Готово — смотри", "#1a7f37"], ["posted", "Выложены", "#777"]];
+function Summary({ data, tasks }: { data: Carousel[]; tasks: Task[] }) {
+  const topics = tasks.filter((t) => !["done", "dropped", "later"].includes(t.status) && (/^Карусель:/.test(t.title) || (t.id.startsWith("t-note") && /карусел/i.test(t.title))));
+  return <div className="card" style={{ marginBottom: 12, padding: "10px 12px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
+    {GROUPS.map(([key, label, color]) => {
+      const list = data.map((c) => [c, stateOf(c, tasks)] as const).filter(([, st]) => st[0] === key);
+      return <div key={key}><b style={{ color }}>{label} · {list.length}</b>
+        {list.map(([c, st]) => <div key={c.id} className="small"><a href={`#${c.id}`}>{c.title}</a>{st[2] && <span className="muted"> — {st[2]}</span>}</div>)}
+        {!list.length && <div className="small muted">пусто</div>}</div>;
+    })}
+    <div><b>Темы на очереди · {topics.length}</b>{topics.map((t) => <div key={t.id} className="small">{t.title.replace(/^Карусель:\s*/, "")}</div>)}</div>
+  </div>;
+}
+
 export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
   const { colors, set } = useColors();
+  const [tasks, setTasks] = useState<Task[]>([]);
+  useEffect(() => { fetch("/api/plan").then((r) => r.ok ? r.json() : null).then((d) => d && setTasks(d.tasks ?? [])).catch(() => {}); }, [data]);
   useEffect(() => { const h = decodeURIComponent(location.hash.slice(1)); if (data && h) document.getElementById(h)?.scrollIntoView(); }, [data]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Heard />{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
+  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Summary data={data} tasks={tasks} /><details><summary className="muted">Правила каруселей</summary><Heard /></details>{data.map((c) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />)}</div>;
 }
