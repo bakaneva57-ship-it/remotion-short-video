@@ -1,12 +1,45 @@
 import { VoiceInput } from "../ui/VoiceField";
 // «Мне»: всё, где нужно её решение (решение 11.11, rules/studio-ui.md п. 21, 32, 36). Пусто — от неё ничего не нужно.
 // «Посмотрела» гасит пункт (Базу не трогает), «Вернуть» — если нажала по ошибке. Названия роликов человеческие, вопрос целиком.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type MeTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 
 const GROUPS: [string, string][] = [["inserts", "Согласовать вставки до монтажа"], ["watch", "Оценить черновик"], ["answer", "Ответить на вопрос"], ["place", "Куда отнести файл"]];
+
+function QueueTime({ value }: { value: string }) {
+  return <time className="muted" dateTime={value.replace(" ", "T")} title={value.replace("T", " ")}>{value.slice(8, 10)}.{value.slice(5, 7)} {value.slice(11, 16)}</time>;
+}
+
+function CodexQueueStatus() {
+  const { data, error, reload } = useLoad(api.codexQueue);
+  useEffect(() => {
+    const timer = window.setInterval(reload, 30_000);
+    return () => window.clearInterval(timer);
+  }, [reload]);
+
+  return (
+    <section className="me-codex small" aria-label="Codex сейчас">
+      <strong>Codex сейчас</strong>
+      {error ? <span className="muted">Очередь недоступна</span> : !data ? <span className="muted">Загружаю очередь…</span> : (
+        <>
+          {data.running.length ? data.running.map(({ name, started }) => (
+            <span key={name}>В работе {name}{started && <> с <QueueTime value={started} /></>}</span>
+          )) : <span>Нет активного задания</span>}
+          <span>В очереди {data.queued}</span>
+          {data.recent.length > 0 && (
+            <ul aria-label="Последние завершённые задания">
+              {data.recent.map(({ name, status, finished }) => (
+                <li key={name}>{status === "done" ? "Готово" : "Ошибка"} {name} <QueueTime value={finished} /></li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
 
 export default function ForYou() {
   const { data, error, reload } = useLoad(api.me);
@@ -20,8 +53,17 @@ export default function ForYou() {
   const [busy, setBusy] = useState("");
   const [own, setOwn] = useState<Record<string, string>>({});
   const [said, setSaid] = useState<Record<string, string>>({});
-  if (error) return <Problem error={error} />;
-  if (!data) return <p className="muted">Загружаю…</p>;
+  const heading = (
+    <>
+      <header className="page-head">
+        <h1>Мне</h1>
+        <p>Всё, где нужно ваше решение. Посмотрели — нажмите «Посмотрела», пункт уйдёт вниз в «Уже решено».</p>
+      </header>
+      <CodexQueueStatus />
+    </>
+  );
+  if (error) return <>{heading}<Problem error={error} /></>;
+  if (!data) return <>{heading}<p className="muted">Загружаю…</p></>;
   const act = (key: string, f: () => Promise<unknown>) => { setBusy(key); f().then(() => { reload(); window.dispatchEvent(new Event("me-changed")); }).finally(() => setBusy("")); };
   // 12.11 её «нажимаю Ответить — ничего не происходит»: ✓ «ответ записан» видно 2,5 с, потом пункт уходит
   const answer = (t: MeTask, text: string, pick?: number) => {
@@ -86,10 +128,7 @@ export default function ForYou() {
   );
   return (
     <>
-      <header className="page-head">
-        <h1>Мне</h1>
-        <p>Всё, где нужно ваше решение. Посмотрели — нажмите «Посмотрела», пункт уйдёт вниз в «Уже решено».</p>
-      </header>
+      {heading}
       {carRows.length > 0 && (
         <section className="section">
           <h2>Оценить карусель <span className="muted small">{carRows.length}</span></h2>

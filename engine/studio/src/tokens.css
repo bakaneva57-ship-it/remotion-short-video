@@ -605,6 +605,10 @@ textarea { font: inherit; font-size: var(--t-small); padding: 8px 10px; border: 
 .nav .nav-svc a { padding: 3px 10px; }
 .nav li > a .you-badge { margin-left: 6px; font-size: 11px; }
 .me-list, .plan-list, .styles-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.me-codex, .me-codex ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+.me-codex { margin-bottom: var(--s2); padding: var(--s1) 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.me-codex ul { list-style: none; padding: 0; margin: 0; }
+.me-codex time { white-space: nowrap; }
 .me-row { display: flex; gap: var(--s3); align-items: center; background: var(--glow); border: 1px solid var(--line); border-radius: 6px; padding: var(--s2) var(--s3); }
 .me-text { flex: 1; min-width: 0; }
 .me-q { white-space: pre-line; max-width: 80ch; margin-top: var(--s1); }

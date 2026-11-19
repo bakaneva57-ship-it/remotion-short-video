@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import time
 from collections import Counter
@@ -2032,6 +2033,45 @@ def _autopilot_start() -> None:
     import threading
     from . import autopilot
     threading.Thread(target=autopilot.run_forever, daemon=True, name="autopilot").start()
+
+
+@app.get("/api/codex-queue")
+def codex_queue():
+    running = []
+    queued = 0
+    recent = []
+    for path in sorted((KNOWLEDGE / "queue").glob("*.md")):
+        try:
+            with path.open(encoding="utf-8") as job:
+                text = job.read()
+                updated = os.fstat(job.fileno()).st_mtime
+        except FileNotFoundError:
+            continue
+        if not text.startswith("---\n"):
+            continue
+        header, separator, _ = text.partition("\n---\n")
+        if not separator:
+            continue
+        meta = {
+            key.strip(): value.strip()
+            for line in header.splitlines()[1:] if ":" in line
+            for key, value in [line.split(":", 1)]
+        }
+        status = meta.get("status")
+        if status == "new":
+            queued += 1
+        elif status == "running":
+            running.append({"name": path.stem, "started": meta.get("started")})
+        elif status in {"done", "failed"}:
+            # Старые и текущие задания содержат exit, но без отметки завершения.
+            recent.append((updated, {
+                "name": path.stem,
+                "status": status,
+                "finished": datetime.fromtimestamp(updated).isoformat(timespec="seconds"),
+                "exit": meta.get("exit"),
+            }))
+    recent.sort(key=lambda item: item[0], reverse=True)
+    return {"running": running, "queued": queued, "recent": [job for _, job in recent[:3]]}
 
 
 @app.get("/api/me")

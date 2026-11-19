@@ -100,6 +100,12 @@ export type Hit = { subject: string; label?: string; snip?: string; score?: numb
 // Ответ 402: платный шаг, в очередь ничего не ушло — страница показывает кнопку подтверждения траты.
 export class SpendNeeded extends Error {}
 
+type CodexQueue = {
+  running: { name: string; started: string | null }[];
+  queued: number;
+  recent: { name: string; status: "done" | "failed"; finished: string; exit: string | null }[];
+};
+
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   // 17.11: при перезапуске Студии (секунды) запрос падал «Load failed» — чтения повторяем до 4 раз с паузой
   let r: Response | undefined;
@@ -171,6 +177,7 @@ export const api = {
   rules: (status?: string) => req<Rule[]>(`/api/rules${status ? `?status=${status}` : ""}`),
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
+  codexQueue: () => req<CodexQueue>("/api/codex-queue", { cache: "no-store" }),
   me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   carousels: () => req<Carousel[]>("/api/carousels"),
