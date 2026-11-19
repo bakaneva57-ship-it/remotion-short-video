@@ -1,0 +1,2137 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.0-alpha.11.1
+--------
+workdir: /Users/darabakaneva/content-factory
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1f4fa-363f-70d2-8b02-704f4e44675a
+--------
+user
+Ты Codex на контент-заводе. Прочитай AGENTS.md (там же вкус: knowledge/cd/dasha-vision.md и knowledge/cd/etalons/etalons.md). Первая строка ответа — «ACK — Codex принял <задание>». Свой балл не ставь. Итог: что сделано, что не вышло, файлы — в knowledge/sessions/HANDOFF-2026-11-20-CODEX-031-карусели-15-18-по-новому-правилу.md. Chrome у тебя нет: PNG/QA/Критика не запускай, это сделает Claude.
+
+Задание:
+Карусели 15-kling-bylo-stalo, 16-ii-k-svoim-navykam, 17-nachala-s-nulya, 18-sama-ili-uchitsya: переписать текст по правилу formats/carousels/RULES.md «Текст как в её канале; фото — её ✓» (20.11). Образец — 13-kanal-kto-ya (Критик 88) и пост projects/tg-channel/posts.json tg-001. Основа — её голосовые-источники из story-frame.md; стиль — корпус knowledge/cd/tg-channel-2026.jsonl; 2–4 предложения на слайд; никаких схем вместо фото. Фото: только её ✓ из knowledge/photo-pick.json, без повторов между каруселями (tools/photo_check.py → 0); если ✓ не хватает — оставь текущее фото и пометь в PASSPORT «нужны её ✓». PNG/QA/Критик — Claude.
+
+codex
+ACK — Codex принял переработку текста и подбор фото для каруселей 15–18. Сверю правила, источники и образец, затем проверю повторы фото и подготовлю передачу Claude.
+exec
+/bin/zsh -lc "git status --short
+rg --files | rg '("'^CLAUDE|AGENTS.md|ROADMAP|CHANGELOG|HANDOFF.*(030|031)|15-kling|16-ii-k|17-nachala|18-sama|13-kanal|photo_check)'"'
+cat AGENTS.md
+cat knowledge/rules/tokens.md
+cat CLAUDE.md" in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+ M knowledge/findings.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/PASSPORT.md
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/caption.txt
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/critic/report.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/critic/taste.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/01.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/02.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/03.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/04.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/05.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/06.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/07.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/08.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/09.html
+ D projects/dadaria-reels/carousels/05-voprosy-dlya-pary/html/10.html
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/01.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/02.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/03.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/04.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/05.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/06.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/07.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/08.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/09.png
+ D projects/dadaria-reels/carousels/05-voprosy-dlya-pary/png/10.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/01-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/01-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/02-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/02-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/02-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/03-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/03-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/03-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/04-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/04-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/04-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/05-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/05-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/05-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/06-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/06-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/06-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/07-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/07-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/07-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/08-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/08-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/08-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/09-background.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/09-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/09-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/10-ranges.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/contrast/10-text.png
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/layout.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/qa/photos.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/review-brief.json
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/build.py
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/story-frame.md
+ M projects/dadaria-reels/carousels/05-voprosy-dlya-pary/structure.json
+ M projects/dadaria-reels/carousels/08-auditoriya/html/01.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/02.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/03.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/04.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/05.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/06.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/07.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/08.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/09.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/10.html
+ M projects/dadaria-reels/carousels/08-auditoriya/html/11.html
+ M projects/dadaria-reels/carousels/08-auditoriya/png/06.png
+ M projects/dadaria-reels/carousels/08-auditoriya/png/08.png
+ M projects/dadaria-reels/carousels/08-auditoriya/png/10.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/06-background.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/06-text.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/08-background.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/08-text.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/10-background.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/contrast/10-text.png
+ M projects/dadaria-reels/carousels/08-auditoriya/qa/layout.json
+ M projects/dadaria-reels/carousels/08-auditoriya/src/build.py
+ M projects/dadaria-reels/carousels/09-shein/build.py
+ M projects/dadaria-reels/carousels/09-shein/caption.txt
+ M projects/dadaria-reels/carousels/09-shein/html/04.html
+ M projects/dadaria-reels/carousels/09-shein/html/05.html
+ M projects/dadaria-reels/carousels/09-shein/html/06.html
+ D projects/dadaria-reels/carousels/09-shein/html/07.html
+ D projects/dadaria-reels/carousels/09-shein/html/08.html
+ D projects/dadaria-reels/carousels/09-shein/html/09.html
+ D projects/dadaria-reels/carousels/09-shein/html/10.html
+ M projects/dadaria-reels/carousels/09-shein/png/04.png
+ M projects/dadaria-reels/carousels/09-shein/png/05.png
+ M projects/dadaria-reels/carousels/09-shein/png/06.png
+ D projects/dadaria-reels/carousels/09-shein/png/07.png
+ D projects/dadaria-reels/carousels/09-shein/png/08.png
+ D projects/dadaria-reels/carousels/09-shein/png/09.png
+ D projects/dadaria-reels/carousels/09-shein/png/10.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/04-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/05-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/06-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/07-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-background.png
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-ranges.json
+ M projects/dadaria-reels/carousels/09-shein/qa/contrast/08-text.png
+ M projects/dadaria-reels/carousels/09-shein/qa/layout.json
+ M projects/dadaria-reels/carousels/09-shein/qa/photos.json
+ M projects/dadaria-reels/carousels/09-shein/structure.json
+ M projects/dadaria-reels/carousels/bravesafe.py
+ M projects/dadaria-reels/carousels/used-photos.txt
+ M projects/mult-reels/videos/flipnote-test/PASSPORT.md
+?? cache/
+?? "knowledge/queue/030-\320\274\321\203\320\273\321\214\321\202-flipnote-\321\200\320\260\320\267\320\261\320\276\321\200-\321\200\320\265\321\204\320\260-\320\270-\321\201\321\206\320\265\320\275\321\213.md"
+?? "knowledge/queue/031-\320\272\320\260\321\200\321\203\321\201\320\265\320\273\320\270-15-18-\320\277\320\276-\320\275\320\276\320\262\320\276\320\274\321\203-\320\277\321\200\320\260\320\262\320\270\320\273\321\203.md"
+?? "knowledge/research/2026-11-20-flipnote-\321\200\320\265\321\204-\320\270-\321\201\321\206\320\265\320\275\321\213.md"
+?? "knowledge/sessions/HANDOFF-2026-11-20-CODEX-030-\320\274\321\203\320\273\321\214\321\202-flipnote-\321\200\320\260\320\267\320\261\320\276\321\200-\321\200\320\265\321\204\320\260-\320\270-\321\201\321\206\320\265\320\275\321\213.md"
+?? "knowledge/sessions/codex-logs/queue-030-\320\274\321\203\320\273\321\214\321\202-flipnote-\321\200\320\260\320\267\320\261\320\276\321\200-\321\200\320\265\321\204\320\260-\320\270-\321\201\321\206\320\265\320\275\321\213.log"
+?? "knowledge/sessions/codex-logs/queue-031-\320\272\320\260\321\200\321\203\321\201\320\265\320\273\320\270-15-18-\320\277\320\276-\320\275\320\276\320\262\320\276\320\274\321\203-\320\277\321\200\320\260\320\262\320\270\320\273\321\203.log"
+?? mirror-ai/
+?? projects/bakaneva-case-published/
+?? projects/bakaneva-case/CHANGELOG.md
+?? projects/bakaneva-case/README.md
+?? projects/bakaneva-case/build.cjs
+?? projects/bakaneva-case/originals/
+?? projects/bakaneva-case/qa/
+?? projects/bakaneva-case/research/custom-stickers.md
+?? projects/bakaneva-case/research/editorial-notes.md
+?? projects/bakaneva-case/research/humanizer/
+?? projects/bakaneva-case/research/stickers.md
+?? projects/bakaneva-case/tilda-source.html
+?? projects/closeness/
+?? projects/dadaria-reels/carousels/05-voprosy-dlya-pary/old-before-live-edit-20261119-194520/
+?? projects/dadaria-reels/carousels/05-voprosy-dlya-pary/old-before-live-edit-20261119-194620/
+?? projects/dadaria-reels/carousels/05-voprosy-dlya-pary/old-before-live-edit-20261119-194720/
+?? projects/dadaria-reels/carousels/05-voprosy-dlya-pary/old-tail-1795095023016528000/
+?? projects/dadaria-reels/carousels/05-voprosy-dlya-pary/old-tail-1795099727202864000/
+?? projects/dadaria-reels/carousels/07-zhenskaya-druzhba/manual-edits.json
+?? projects/dadaria-reels/carousels/07-zhenskaya-druzhba/old-before-live-edit-20261119-202810-1795094890315142000/
+?? projects/dadaria-reels/carousels/07-zhenskaya-druzhba/src/layout-overrides.json
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111091726753000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111091727549000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111091728572000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111091729261000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111195571612000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111195572232000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111195573041000/
+?? projects/dadaria-reels/carousels/09-shein/old-tail-1795111195573520000/
+?? projects/dadaria-reels/carousels/09-shein/qa/sheet.png
+?? projects/dadaria-reels/carousels/12-shein-claude/
+?? projects/dadaria-reels/carousels/14-neyroslop/
+?? projects/dadaria-reels/carousels/15-kling-bylo-stalo/
+?? projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/
+?? projects/dadaria-reels/carousels/17-nachala-s-nulya/
+?? projects/dadaria-reels/carousels/18-sama-ili-uchitsya/
+zsh:2: command not found: rg
+zsh:2: command not found: rg
+# Codex: общий протокол контент-завода
+
+Перед работой прочитай применимые разделы `CLAUDE.md`: это общий рабочий протокол пользователя для Codex и Claude Code, а не только для одной модели. Для лёгкого старта используй последний проверенный HANDOFF, раздел «Сейчас» ROADMAP, первую запись CHANGELOG и текущую передачу исполнителя; дальше открывай нужные правила по ссылкам в `CLAUDE.md`. При завершении этапа и передаче прочитай `knowledge/rules/session-handoff.md`, при разборе ленты и задач Студии — `knowledge/rules/studio-board.md`. Прямые более новые поручения пользователя и инструкции платформы имеют приоритет.
+
+Обязательно читай `knowledge/rules/tokens.md`: не обещай процент остатка, универсальную стоимость контекста или сброс подписки новым чатом. На границе законченного этапа подготовь актуальную передачу; не останавливай разрешённую независимую работу только потому, что пользователь не отвечает.
+
+Правила качества, База, доска, источники её речи, проверка результата до показа, сохранение чужих изменений и ограничения на траты/удаление/публикацию общие. Claude-специфические `.claude`-хуки/модели/счётчики не считаются автоматически работающими в Codex. Проверки проекта запускай явно; используй реально доступные инструменты и модели.
+
+При параллельной работе фиксируй владельцев и файлы. Сначала прочитай `knowledge/handoffs/codex-20261118/TASK.md`, если она актуальна: порядок задач и разделение со Студией нельзя игнорировать. Не коммить чужие файлы, не перекрывай активного исполнителя.
+
+При передаче Claude Code нужен реальный ACK/журнал процесса. Патч/отчёт второго агента проверяется; «передано» не означает «выполнено». Нельзя считать финансовые обещания, предположения о trial или баллы Критика доказанным результатом.
+
+## Кто работает (18.11)
+Codex запускает команды завода с `FACTORY_ACTOR=codex` (например `FACTORY_ACTOR=codex tools/factory note resolve …`, `… work update …`): тогда в Студии у правки видно «в работе · Codex» / «сделано · Codex». Без переменной событие подписывается как Claude.
+
+## Вкус (19.11)
+Любой контент (карусель, сценарий, ролик): до начала прочитай `knowledge/cd/dasha-vision.md` → «Что она считает важным» и `knowledge/cd/etalons/etalons.md` (её дословные «да/нет»). Повтор её прошлого «нет» — брак. Свой балл не ставь: судит независимый Критик.
+
+## Проверка перед коммитом
+
+В каждом клоне один раз включи общий хук командой `git config --local core.hooksPath .githooks`.
+`git hook run pre-commit` запускает ту же проверку, что и коммит: `python3 tools/check.py` в корне рабочего дерева. Нарушения блокируют коммит, предупреждения Студии выводятся отдельно.
+- Тексты её контента (карусели, Threads, сценарии) — ПРАВКА её дословной речи, не сочинение: formats/carousels/RULES.md «Текст = правка её речи» (19.11).
+# Контекст, лимиты и перенос чатов — Codex и Claude Code
+
+Решения пользователя14.11 и18.11. Её новая просьба: выяснить, растёт ли расход в длинном чате, и применять общие правила к обоим исполнителям.
+
+## Что различаем
+- **Контекст** — сведения, которые модель обрабатывает для текущей работы. Большой контекст/длинная задача могут увеличивать расход. Точные расходы зависят от модели, сложности, рассуждения, инструментов, поверхности и кэширования.
+- **Сжатие** — Codex может заменить длинную историю компактным представлением и продолжить. Сам факт одного сжатия не означает исчерпанный лимит или обязательный новый чат.
+- **Лимит подписки/кредиты** — отдельный учёт доступного использования. Новый чат его НЕ обнуляет. Ни Codex, ни Claude не получают новый дневной/недельный лимит от смены чата.
+- **Кэш** — нельзя обещать одинаковые «10%цены» для всех моделей и тарифов. Не путать API/кредитные тарифы с включённым использованием подписки.
+- Прежние оценки «старт всегда50–100тыс.токенов» и «каждый ход пересылает неизменно всю историю» не использовать как измерение этого сеанса. Читаемый протокол и реальная обработка могут быть короче/сжаты, инструменты и изображения имеют разную цену.
+
+## Когда переносить
+1. Повторные сжатия/повторы без продвижения, потеря важных условий — закончить безопасный шаг и подготовить новый чат по передаче.
+2. Этап завершён и начинается большая новая тема — хороший момент начать чистый контекст.
+3. Много скриншотов/логов/рендеров: прежние ориентиры30кадров/10рендеров — повод проверить пользу переноса, а не доказанный счётчик стоимости или обязанность всё бросить.
+4. Обычное одно сжатие при нормальном прогрессе — продолжать, опираясь на файлы/доску. Не переносить каждые несколько сообщений.
+
+Перед переносом: сохранить результаты, проверить `note pending`/`work list`, записать только реально открытое и порядок. HANDOFF ссылается на задачи; не переносит уже сделанное как несделанное. Пользователю коротко сказать, зачем перенос выгоден, дать точную фразу нового чата. Самостоятельно начать новый чат пользователя или бесконечно работать после окончательной остановки платформы не обещать.
+
+## Экономия без потери результата
+- На старте: краткая передача/очередь/текущие правила, не вся база.
+- Контактные листы и нужные фрагменты вместо десятков повторных кадров.
+- Логи сохранять в файл; выводить только результат/ошибки, не гигантские JSON/ffprobe.
+- Повторяемую механику — в существующие скрипты. Не повторять успешные тесты без изменений/нового риска.
+- Не дублировать исследование, если есть актуальные источники и вывод.
+- Не выдавать модель/тариф Claude за модель/тариф Codex. Использовать доступные модели; отправляя задачу другому исполнителю, ограничить контекст, файлы и результат.
+- Пользователь разрешила ночную работу без вопросов: продолжать полезные независимые задачи, зависимые откладывать. Не расходовать токены искусственно ради самого исчерпания лимита.
+
+## Остаток и общие правила
+Точный остаток/сброс сообщать только по реальному интерфейсу/подтверждённым данным, не угадывать процент и время. Перед риском остановки заранее сохранять HANDOFF. Если Claude Code получил задачу и записал ACK, он может работать отдельным ограниченным процессом; это ещё не двусторонний автоматический диспетчер лимитов.
+
+Общий протокол в `CLAUDE.md` действует на обоих исполнителей по поручению пользователя. Для Codex автоподхват обеспечивается корневым `AGENTS.md`, который ссылается на протокол. Claude-хуки, память, выбор Sonnet/Opus и учёт лимита — отдельные механизмы; Codex не заявляет, что они у него включены автоматически. Проверки проекта выполняются явно.
+
+## Источники OpenAI, проверены18.11.2026
+- https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan — расход зависит от модели/контекста/сложности, новый чат не сбрасывает лимит; при повторяющемся сжатии без прогресса рекомендуется новый чат со сводкой.
+- https://openai.com/index/unrolling-the-codex-agent-loop/ — автоматическое сжатие контекста.
+- https://learn.chatgpt.com/docs/pricing — отдельные ставки входа/кэшированного входа/выхода, кредитные цены не определяют сами по себе включённый лимит подписки.
+- https://learn.chatgpt.com/docs/agent-configuration/agents-md — Codex читает AGENTS.md при построении цепочки инструкций.
+# Контент-завод: вертикальные ролики (Remotion, Blender, HyperFrames)
+
+Один дом: `~/content-factory` (локально, вне iCloud, всё в git). Здесь код, документы и проекты.
+Пути в документах пишутся **от корня дома** (`knowledge/...`, `projects/...`, `engine/...`).
+
+## Двери дома
+
+| Дверь | Что открывать |
+|---|---|
+| `knowledge/` | [Оглавление знаний](knowledge/README.md), правила, форматы, исследования и история |
+| `projects/`, `games/` | [Реестр проектов](projects/README.md) и [реестр игр](games/README.md), паспорта и исходники |
+| `base/`, `library/` | База событий и [общая медиатека](library/README.md). Запись в Базу только через `tools/factory base add` |
+| `journal/`, `archive/`, `renders` | Журнал работы, архив для справки и рендеры |
+| `engine/`, `tools/`, `.claude/` | Движки, Студия, команды завода и настройки Claude Code |
+
+- Движки, команды, iCloud и расположение исходников → [карта дома](knowledge/rules/house-directory.md).
+
+**Чат открывать в папке `~/content-factory`** (VS Code: `content-factory.code-workspace`): тогда читаются этот файл, Stop-хук и память дома.
+
+## Общий протокол Codex и Claude Code (решение18.11)
+
+Этот файл задаёт общие правила обоим исполнителям. Codex подключает его через корневой `AGENTS.md`; Claude Code читает его своим механизмом. Более новые прямые поручения пользователя имеют приоритет. Не считать `.claude`-хуки/память/модели и счётчики Claude автоматически перенесёнными в Codex. Детали контекста/кэша/переноса: `knowledge/rules/tokens.md`; новый чат не сбрасывает лимит подписки. Передача между исполнителями подтверждается реальным ACK, а результаты проверяются до объявления «сделано».
+
+## Протокол сессии
+
+1. Начало (лёгкий старт 14.11). Прочитай последний проверенный HANDOFF, «Сейчас» в [ROADMAP](knowledge/ROADMAP.md) и первую запись [CHANGELOG](knowledge/CHANGELOG.md). По задаче открой паспорт проекта или ролика и правила формата. Коротко повтори задачу и ожидаемый результат, затем приступай.
+2. Работа. Сохраняй каждую правку и решение в нужном файле по мере поступления. Задачи и идеи фиксируй на доске, выводы исследований — в Студии. Изменения кода, структуры и правил записывай в CHANGELOG.
+3. Конец. Запусти `python3 tools/check.py` и добейся 0 нарушений. Обнови ROADMAP и передачу для крупной работы. Итог покажи в Студии и укажи, где его смотреть.
+
+- Подробности начала, записи правок и завершения → [протокол сессии](knowledge/rules/session-workflow.md).
+- На старте проверь ленту правок по инструкции. Карточки, «Выводы» и «План» → [доска Студии](knowledge/rules/studio-board.md).
+- Передача, условия смены чата и готовая фраза → [HANDOFF](knowledge/rules/session-handoff.md).
+
+## Самостоятельная работа и ограничения
+
+- Работай сразу по просьбе пользователя (решение 16.11.2026). Если часть задачи ждёт её решения, продолжай всё независимое. При смене подхода отметь это в отчёте. У каждого обещания есть исполнитель и срок.
+- **Не останавливаться** (её слова 19.11: «если я не отвечаю — делай след задачи… работать без остановки от лимита до лимита»): первым делом чата сторож `tools/factory work wait` в фоне; заказ из Студии старше 1 ч — раньше карточек доски; после отчёта сразу следующая карточка «Ключевое».
+- **Отдельное «да» по-прежнему нужно** на: траты денег/кредитов, установку пакетов и сторонних навыков, удаление, выдачу и
+  публикацию наружу (кроме уже одобренного ею режима Threads).
+- Пользователь учится разработке, опыт в режиссуре, контенте и маркетинге. Общение по-русски, термины простыми словами.
+- Решения о стиле, шрифтах, материалах принимает пользователь.
+- Сторонние навыки и пакеты, платные API (Magnific, Fish) только после явного «да»; перед установкой объяснить последствия.
+- Удалять только после списка и «да» пользователя. Готовые ролики и База не удаляются никогда.
+
+- База пополняется. Исправление вносится новой записью со ссылкой на старую → [работа с Базой](knowledge/rules/base-preservation.md).
+- Ночные задачи → [ночной режим](knowledge/rules/night-work.md).
+- Исследование перед разработкой нового модуля → [исследование и архитектура](knowledge/rules/research-before-code.md).
+- Распределение моделей и еженедельная сверка → [модели](knowledge/rules/models.md).
+- Автоматизация, проверки кода и выбор навыка до начала → [разработка](knowledge/rules/development-workflow.md).
+
+## Что показывать пользователю
+
+- Всё, что пользователь должна посмотреть, заноси в Студию. Проверь, что материал там отображается, и в ответе укажи страницу.
+- Перед любым контентом прочитай [видение Даши](knowledge/cd/dasha-vision.md) → «Что она считает важным» и [эталоны с её дословными «да/нет»](knowledge/cd/etalons/etalons.md). Повтор её прошлого «нет» блокирует показ. Свой балл не ставь.
+- Исходники, черновики, Проверяющий, Критик и регистрация в Студии → [проверка и показ](knowledge/rules/video-review.md).
+
+exec
+/bin/zsh -lc "cat knowledge/queue/031*; ls -t knowledge/sessions/HANDOFF* | head -5; head -35 knowledge/ROADMAP.md; head -16 knowledge/CHANGELOG.md; head -35 knowledge/handoffs/codex-20261118/TASK.md; cat knowledge/rules/session-handoff.md; sed -n '/Что она считает важным/,+24p' knowledge/cd/dasha-vision.md; cat knowledge/cd/etalons/etalons.md; sed -n '/Текст как в её канале/,+36p' formats/carousels/RULES.md; for d in projects/dadaria-reels/carousels/{13,15,16,17,18}-*; do ls \""'$d"; cat "$d/story-frame.md"; done' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+---
+from: claude
+status: running
+added: 2026-11-20 01:10
+started: 2026-11-20 01:03
+---
+Карусели 15-kling-bylo-stalo, 16-ii-k-svoim-navykam, 17-nachala-s-nulya, 18-sama-ili-uchitsya: переписать текст по правилу formats/carousels/RULES.md «Текст как в её канале; фото — её ✓» (20.11). Образец — 13-kanal-kto-ya (Критик 88) и пост projects/tg-channel/posts.json tg-001. Основа — её голосовые-источники из story-frame.md; стиль — корпус knowledge/cd/tg-channel-2026.jsonl; 2–4 предложения на слайд; никаких схем вместо фото. Фото: только её ✓ из knowledge/photo-pick.json, без повторов между каруселями (tools/photo_check.py → 0); если ✓ не хватает — оставь текущее фото и пометь в PASSPORT «нужны её ✓». PNG/QA/Критик — Claude.
+knowledge/sessions/HANDOFF-2026-11-20-CODEX-030-мульт-flipnote-разбор-рефа-и-сцены.md
+knowledge/sessions/HANDOFF-2026-11-20-ночь.md
+knowledge/sessions/HANDOFF-2026-11-20-CODEX-029-карусель-14-круг-по-критику.md
+knowledge/sessions/HANDOFF-2026-11-20-CODEX-021-карусель-neyroslop.md
+knowledge/sessions/HANDOFF-2026-11-20-CODEX-028-карусель-15-круг-по-критику.md
+# Роадмап контент-завода
+
+18.11, Codex: общий голосовой ввод во всех свободных полях Студии завершён; локальный GigaAM, дополнение текста, восстановление записи после ошибки. Проверки — sessions/2026-11-18-voice-fields.md.
+
+Обновлять в начале и в конце каждой сессии. Прошлая версия (20–30.10): [`history/roadmap-2026-10-30.md`](history/roadmap-2026-10-30.md).
+Что сделано за 3.11 подробно: [`sessions/2026-11-03-реорганизация-дома.md`](sessions/2026-11-03-реорганизация-дома.md).
+Что сделано за 4.11 подробно (Студия, База, команды завода): [`sessions/2026-11-04-студия-и-база.md`](sessions/2026-11-04-студия-и-база.md).
+
+## Долгосрочный роадмап (1–3 месяца)
+
+- Общий протокол завода разделён на короткий вход для каждого чата и подробные правила, которые читаются по задаче.
+
+- Поток каруселей: 05 прошла этап от голосовой правки к каркасу и новому сценарию. Проверка на готовых кадрах впереди.
+
+- Этап Б: подбор галерейных фото теперь учитывает сезон, месяц, метки и лицо автора. Проверен в карусели 03. 05–08 применяют принятую подачу с проверкой контраста цветовых акцентов.
+
+18.11: проверена переупаковка своих Reels в карусели с сохранением авторского голоса, источников и отдельным допуском. Это новый способ повторно использовать материал без нового сценария с нуля.
+
+
+18.11: качество каруселей включено в общий производственный допуск. Техника отделена от смысла/интереса/голоса; рецензии привязаны к версии, новая сборка требует повторного просмотра. Пять следующих тем из её ответов подготовлены в Студии.
+
+
+14.11, Codex (продолжение): параметры текстового оформления Ультра перенесены из рефа в рецепт и отдельный режим субтитров. Точный шрифт пока не подтверждён; «Лента» — проверочный текстовый черновик без стоков.
+
+14.11, Codex: цикл согласование → реализация → проверка пройден на «Сервисе» ч2: 31 вставка, 10 собственных генераций, свои видео и выбранный заголовок; готовая ч2 в «Мне», Проверяющий 100 без запретов. Приёмки Дашей ещё нет.
+Контент-завод вертикальных роликов (Reels, TikTok, Shorts): говорящая голова + вставки, моушен, 3D, мультики, игры.
+Инструменты: Remotion (основной), Blender (3D), HyperFrames (HTML-моушен), сторонние навыки по согласию.
+Пользователь учится разработке и хочет понимать, что происходит; монтирует в поездках, присылая клипы через iCloud.
+Всё живёт в одном доме `~/content-factory` (локально, git + приватный GitHub), чаты открываются в нём.
+
+| # | Цель | Этапы | Состояние |
+|---|---|---|---|
+| Д1 | **Claude дирижирует, скрипты экономят**: всё, что можно автоматизировать без последствий, — команды `tools/factory` (меньше действий и токенов); решения и всё с последствиями — Claude и пользователь (уточнение пользователя 4.11) | CLI `factory` с JSON-отчётами → `state.json` ролика → скрипты по папкам → реестр композиций → тесты на образце | аудит 4.11 ([`AUDIT-code-2026-11-04.md`](AUDIT-code-2026-11-04.md)); ✅ 4.11: `tools/factory` — 44 шага конвейера (`run`), очередь (`jobs`), `fetch`, `analyze`, `footage`, `base`, `--json` и коды выхода |
+| Д2а | **Работа только через Студию** (6.11): заказ «Отдать в работу» → статус и «готово к», «Разбор ролика» с таймлайном и правкой на вставку, выбор вставки из 3, загрузка исходников с прогнозом | [`architecture/studio-work-v0.1.md`](architecture/studio-work-v0.1.md) | ✅ 6.11 шаги 1–6 (выбор из 3 — первым на 7 новых роликах) |
+| Д2 | **Студия (полный интерфейс, локально)**: движки → стили → проекты → ролики; отдельный Редактор (всё двигается, макеты площадок, журнал правок); Конвейер (Проверяющий, Критик, выпуск, уникализатор); База; Голоса; Входящие со скачиванием по ссылке; рабочие области заказчиков (зазор) | [`architecture/studio-v0.2.md`](architecture/studio-v0.2.md) §4 — этапы А–З | утверждено 4.11; этапы А, Б, В, Г ✅; **Д (каркас «Лайтбокс») в работе**; 18.11 — рецепт дня связан с загрузкой исходника и заказом на разбор; 11.11 меню по её делам + «План»: готовы Главная, Студия, Стиль, Проект, База, Очередь |
+# 20.11.2026 — карусель 15 после замечаний Критика
+
+- 20.11 Claude: «Фото: выбери» — замок на запись (гонка параллельных кликов: из её 116 нажатий сохранилось 14), события в Базу с topic/quote; стресс-тест 20/20, тестовые события помечены поправкой ev-20261120-005702-9c02. Правило rules/studio-board.md «Её выбор в Студии = заказ». HANDOFF-2026-11-20-ночь.
+- Codex 028 уточнил переход от раскадровок в Kling 2.5 к доступности Seedance и добавил финальный вопрос из речи Даши. Для слайдов 3–5 нужен комплект свободных ✓ фото. [Передача](sessions/HANDOFF-2026-11-20-CODEX-028-карусель-15-круг-по-критику.md)
+
+# 20.11.2026 — карусель 18 про самостоятельную работу и обучение
+
+- 20.11 Claude: Студия тормозила (/api/carousels >2 мин держал весь сервер): кэш статуса карусели на диск critic/status-cache.json + один проход по Базе вместо 13 → 0,1–0,4 с. Новая страница «Исследования» (/research): полные тексты knowledge/research, полки «Для тебя»/«Для работы завода», кнопка «Переслать / PDF» (/api/research/print). PDF трёх исследований для пересылки — ~/Downloads/Исследования-для-пересылки.
+- Codex 025 сверил ролики № 2 и № 22 и собрал пять текстовых HTML-слайдов на компонентах № 05. В требуемом экспорте пока нет ✓ фото. [Передача](sessions/HANDOFF-2026-11-20-CODEX-025-карусель-sama-ili-uchitsya.md)
+
+# 20.11.2026 — карусель 17 про смену деятельности и первый месяц в ИИ
+
+- Codex 024 расшифровал ролик № 10, отдельно сверил № 9 и № 13 и собрал шесть текстовых HTML-слайдов. Сумма за первый месяц взята из № 13. В требуемом пуле пока нет ✓ фото. [Передача](sessions/HANDOFF-2026-11-20-CODEX-024-карусель-nachala-s-nulya.md)
+
+# 20.11.2026 — карусель 16 про ИИ и свои навыки
+
+# Задачи Codex на 18.11 (от Claude)
+
+Работай параллельно с Claude; Claude держит Студию (страница «Карусели») и распаковку. Не трогай engine/studio/src/pages/Carousels.tsx без сверки.
+
+1. **Звук (t-mono-audio).** Проверь патч knowledge/handoffs/claude-audio-20261118/ (REPORT.md, changes.diff). Если ок — примени к ветке,
+   прогони `audio_channels.py check` по ЧЕРНОВИКИ и ЧИСТОВЫЕ, один пробный final_render + critic на реальном ролике. Сегодня она снимает новые ролики —
+   до их монтажа патч должен стоять. Запиши CHANGELOG, pitfalls, погаси карточку только после проверки реальным файлом.
+2. **Правки 03 (13:10), 04 (13:15), 05 (13:19) — все три ждут, `tools/factory note pending`.** Общие правила из них уже в knowledge/formats/carousels/RULES.md (раздел 18.11). По 03: хук на первом слайде; Критик каруселей должен ловить текст, сливающийся с фоном → подложка.
+   Сделай проверку в Критике (не только в этой карусели), пересобери 03, прогоняй Критика, погаси правку `note resolve`.
+3. **Её поздние правки 02 (фото/цвета 23:39 и 00:59)** — сверь, сделано ли; если нет — сделай.
+4. Если время останется: t-approve-executor (выбор исполнителя Claude/Codex по лимитам) — архитектура, без кода до неё.
+
+**Приоритет (её решение 18.11):** новые карусели НЕ делать, пока формат не настроен. Сначала все её открытые правки к 02–05 → пересборка → Критик → погасить. Каждую повторяющуюся правку — в knowledge/formats/carousels/RULES.md и в проверки Критика, чтобы следующая карусель родилась без них.
+
+Ограничения прежние: без трат, установок, удалений, публикаций.
+
+## Кто работает (18.11)
+Codex запускает команды завода с `FACTORY_ACTOR=codex` (например `FACTORY_ACTOR=codex tools/factory note resolve …`, `… work update …`): тогда в Студии у правки видно «в работе · Codex» / «сделано · Codex». Без переменной событие подписывается как Claude.
+
+## Делёж каруселей (её решение 18.11, 13:5x)
+Codex — 02 (сверка), 03 (13:10), 04 (13:15). **05 (13:19) собирает Claude** — не трогай папку 05-voprosy-dlya-pary.
+
+## Обновление 18.11 ~15:15 (её решение)
+Все карусели ведёт Codex, **включая 05** (Claude её не начинал — бери правку 13:19). Новая правка к 03 в 15:01. Её оценка: «меньше понравилась 03, глобально понравилась 04» — образец формата 04, по нему подтягивать 03 и 05. Claude держит Студию и выкладку (TikTok, Instagram, замеры).
+# Передача и следующий чат
+
+При завершении этапа, передаче исполнителю или переносе в новый чат. Оценку расхода и основания для переноса брать из `tokens.md` (уточнение 18.11).
+
+- **Предупреждать, когда чат пора закрыть** (решение пользователя 6.11.2026: «когда у нас слишком забивается контекст… ты
+  предупреждал… рекомендовал, когда его закончить, и начать следующий»). **Признаки — только по `knowledge/rules/tokens.md`**
+  (уточнено18.11: фиксированная цена старта не измерена): повторные сжатия без прогресса/потеря условий, либо закрытый этап и смена большой темы; ≥30кадров/≥10рендеров — повод оценить перенос, а не доказанная цена. Одно нормальное сжатие не требует бросать работу. Новый чат не обнуляет лимит. Тогда в конце ответа одной строкой: «Чат тяжёлый —
+  советую закончить после <шага>», и перед закрытием — передача дел `knowledge/sessions/HANDOFF-ГГГГ-ММ-ДД.md` (что сделано,
+  что открыто, задачи по порядку). Новый чат начинает с последнего HANDOFF.
+  **Каждый раз** (решение пользователя 7.11.2026: «Мне нужно чтобы ты тоже это каждый раз писал»): в последнем ответе чата —
+  готовая фраза для нового чата в блоке кода, которую она копирует целиком: «Начни работу по протоколу CLAUDE.md. Передача дел:
+  `knowledge/sessions/HANDOFF-<дата>.md`. Первая задача: <…>.» HANDOFF пишется новым файлом (старые не переписываются), в нём
+  ссылка на прошлый, если его пункты ещё в силе. Тяжёлую работу (исследование, партию) в конце длинного чата не начинать —
+  переносить в HANDOFF: в новом чате она дешевле в разы.
+  **HANDOFF — только актуальное, после ревью** (решение пользователя 11.11.2026: «прошлый чат… не учитывает сделанные уже
+  задачи, и передает их дальше… мне приходится их помнить… после каждого нашего такого чата записывалось важное ревью, к чему мы
+  пришли»). Перед HANDOFF: (1) пройти все пункты прошлого HANDOFF и чата — сделано / отменено / в силе; (2) `tools/factory note
+  pending` и `work list` — сделанное и отменённое погасить (`note resolve`), спорное спросить у неё, а не тащить дальше;
+  (3) в HANDOFF наверху «К чему пришли» (решения и итоги чата, 3–7 строк), ниже только открытое. Сделанное в HANDOFF не
+  переносится; ссылка «пункты N в силе» на старый HANDOFF — только после такой сверки.
+## Что она считает важным в контенте
+**Единый мозг вкуса (с 19.11).** Читают ВСЕ: директор/продюсер до сборки, сборщик (Claude, Codex), Критик при оценке. Эталоны её «да/нет» дословно — `knowledge/cd/etalons/etalons.md` (собирает `tools/factory taste build`), замер совпадения Критика с ней — `knowledge/cd/etalons/agreement.md` (`tools/factory taste agree`; 19.11: **4 %**, Критик давал допуск 22 раза из 23, когда она правила). Свод из её слов: разбор подписок `knowledge/me/her-subs-review-2026-11-17.md`, распаковка ниже, `formats/carousels/HEARD.md`, `cd/tg-channel-review.md`.
+
+**Сначала смысл, потом визуал** (её слова 19.11: «мы более-менее настроили визуал, но не настроили смыслы»):
+1. **Одна мысль, которую передаём, — верная.** Суть послания её, а не наша («суть передана неверно… я всегда считала девчонок неинтересными, и не то чтобы меня поменял один разговор»). Не придумывать ей переломы и выводы, которых она не говорила.
+2. **Логика: каждый слайд вытекает из прошлого** («логика потеряна… нужен агент, который проверяет логику»). Каркас `rules/story-logic.md`.
+3. **Ничего не повторять дважды** — ни факт, ни фото («не повторять одну и ту же информацию… на первой и второй»; «не использовал одинаковые фотографии»).
+4. **Непонятное — пояснить, не оправдываться** («непонятно, что такое 100к на фигуру — надо пояснить»; «странное оправдание получилось — не надо оправдывать»). Конкретика вместо общих слов («нужно конкретизировать… почему я это сделала, что подвело»).
+5. **Хук на первом слайде заставляет смотреть**, и картинка — про эмоцию хука («нужна девушка, которая страдает»).
+6. **Картинки соотносятся с темой** и показывают человека, а не «красивое» («картинки соотносились с темой»; «только красота — не понять, какая она как человек»).
+7. **Фото: только удачные, живые, её нынешний образ.** Нет нейронных фото («нейронные фотки вообще не ставим»), странных, «утиных губ», акне, тёмных, старого образа; не повторять фото из прошлых каруселей (`carousels/used-photos.txt`); «это не я» — навсегда в `rejected-assets.json`.
+8. **Читаемость: одно средство** — либо подложка, либо затемнение, не оба; заголовок другим шрифтом, не сливается с текстом.
+9. **Мало текста** (не любит карусели «простынёй»), формулировки её голосом — разговорные, без пафоса и продающих «успей».
+
+**Что ей нравится (подписки 17.11):** абсурд и неожиданный поворот; образ/персонаж как сериал; простой формат «для каждого», который пересылают; косвенный сторителлинг (куда приехали, как живут); трушные открытые люди; обзор интересного + мем + кодовое слово (anarbachoo, matvei.manzali). **Не нравится:** много текста, «просто жизнь» без ниши, блог про блог, зажатость, только красота.
+
+**Правило для судьи:** её прошлое «нет» по той же теме (etalons.md) повторено — блокер. Допуск ≥ 85 не ставится, пока не проверены пункты 1–8 по каждому слайду.
+
+
+## Кто она (распаковка 18.11, голосом)
+- **До ИИ-контента:** продюсер вертикальных роликов (Reels, Shorts) на виральность, снимала для брендов в Дубае, на Бали, в Москве — «чисто чтобы зарабатывать… не то чтобы прям много». Выгорела: «мои ролики не залетали… не могла на этом конкурентном рынке найти себе место». Плюс расставание.
+- **Точка перезапуска — январь 2026:** «просто забила, сказала мне похуй, и я делаю, что мне нравится». ИИ-контент сначала решал её собственные задачи. Потом поняла, что нужен маркетинг: начала рассказывать в Instagram, о чём делает, → заявки и оплаты: «люди хотели у меня научиться. Я просто рассказывала о том, что я делаю».
+- **Кем хочет быть:** не делать контент руками — «давать вижен, и чтобы его исполняли»; ставить системы и автоматизации под чужие задачи («мне дают задачку, я вижу, как её решить, и автоматизирую… математическая задачка»). Идеал — бизнес с автопродажами (РФ и/или иностранный рынок), «работает без меня, я просто лутаю деньги… как разработчик игры». Страх: «я не разработчик».
+- **Что в ней настоящее:** христианка, миссия — благовествование, большое церковное сообщество («путь длиною в жизнь»); артистка и креатор, но очень рациональная, «структурный мозг»; сама себя обеспечивает с 18 лет, живёт в Азии, путешествует, постоянно разбирает бизнес-идеи и связки; амбиция «сделать что-то больше в мире».
+- **Люди и команда:** «мало доверяю людям… сложно в команде… люди меня расстраивают, лишают уверенности» → поэтому агенты. Продюсировать других — «не знаю».
+# Эталоны: её «да» и «нет» (собрано кодом, не править руками)
+
+Собрано `tools/factory taste build` 19.11.2026 15:03: 170 реплик (да 16, нет 154). Полный список — etalons.jsonl.
+Как читать: Критик перед оценкой находит тему своего пункта и проверяет, не повторяется ли её прошлое «нет»; продюсер — до сборки.
+Знак «да/нет» определён по словам, может ошибаться; цитата — первоисточник.
+
+## фото и внешность (38)
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-19 carousel-06: «Слушай, ну в целом прикольно выглядит, наверное. Но уже лучше, чем раньше. Мне бы хотелось, чтобы ты всё равно не использовал одинаковые фотографии в будущем, одни и те же. Вот. Плюсом, ну, было бы больше, может быть, ка»
+- **нет** 2026-11-19 carousel-05: «Слушай, ну фотография, наверное, первая и третья, я бы их поменяла. Они такие довольно странноватые. Потом на слайде номер шесть, короче, где цветы. Я бы их поменяла на более красивые цветы. Следующая т. Фотка немножко р»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+
+## логика и история (29)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-08: «Слушай, ну вот про статистику Рилз не нужно говорить, нужно. Э-э странное оправдание получилось во втором случае, что типа 1сто подпис.. 100 0ся0 я привела как отдельный пример. Да не надо оправдываться, вот. Просто напи»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «Слушай, а мы можем в целом чисто теоретически сделать такую систему, чтобы, если мне не нравится, что написано, какие-то формулировки, я бы могла их просто менять. Вот.. Потому что всё равно ты не раскрыл мысль. Я хочу, »
+
+## текст и голос (44)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 ad-spoteeq: «нужно открыть еще этот сервис и записать как он выглядит и интерфейс, показать запись экрана / и сделать ее, заголовок писала на какой изменить»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+
+## контраст и читаемость (20)
+- **нет** 2026-11-19 carousel-08: «Слушай, ну вот про статистику Рилз не нужно говорить, нужно. Э-э странное оправдание получилось во втором случае, что типа 1сто подпис.. 100 0ся0 я привела как отдельный пример. Да не надо оправдываться, вот. Просто напи»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-06: «Слушай, ну в целом прикольно выглядит, наверное. Но уже лучше, чем раньше. Мне бы хотелось, чтобы ты всё равно не использовал одинаковые фотографии в будущем, одни и те же. Вот. Плюсом, ну, было бы больше, может быть, ка»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 project:dadaria-reels: «А-а, идея такая, что у нас с тобой в одном из чатов открыто то, что, а-а, как я пытаюсь с помощью клод-кодинга и Clod в Хrmе сделать так, чтобы, короче, э-э-э решить проблему. Вот у меня возникла проблема с шайном. Я бы »
+- **нет** 2026-11-18 carousel-06: «А-а-а. Нужно под наш текст. Ну, давай попробуем, может, какой-нибудь такой блюро сделать чёрное или что-то, чтобы под текстом было затемнение. Вот. Плюс, не знаю, нам бы в идеале визуализировать. Мне нравятся фотографии,»
+- **нет** 2026-11-18 carousel-04: «Вот это уже выглядит хорошо. Только нужно конкретизировать. Я собрала студию, не будучи программистом. Следующий слайд. А-а почему я это сделала? Что меня к этому подвело? Кая мысль? Я всё это уже проговаривала. И-и-и ну»
+- **нет** 2026-11-18 carousel-03: «Хмм, смотри, я устала страдать. Первый слайд. Нужна девушка, которая страдает. Не на все, то есть нам нет смысла добавлять одновременно и подложку под текст, и затемнение фона. Мы что-то одно добавляем. Вот. У нас не дол»
+- **нет** 2026-11-18 carousel-05: «Смотри, важно, чтобы у нас тема соотносилась, ну, картинки соотносились с темой. Например, как понять, твой это человек или нет? Прикольно, что ты, ты на самом деле, хорошие подбираешь фотки, но мне бы хотелось, чтобы он»
+- **нет** 2026-11-18 carousel-04: «Смотри, у насчё самое важное, да?? У нас самое важное, что мы человека должны вначале. У нас должен быть, то есть изучи маркетинг, как преподаётся информация. У нас сначала должен быть хук. Нам нужно заинтересовать челов»
+
+## хук и обложка (23)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 carousel-07: «Опять же, если мы берём и раскидываем рилс на какие-то детали, то мы не используем скриншоты с этого рилса, а используем просто стриtйл. То есть мы берём оттуда информацию и уже подкладываем её под структуру того, как ст»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «Слушай, а мы можем в целом чисто теоретически сделать такую систему, чтобы, если мне не нравится, что написано, какие-то формулировки, я бы могла их просто менять. Вот.. Потому что всё равно ты не раскрыл мысль. Я хочу, »
+- **нет** 2026-11-18 carousel-05: «На самом деле, я не прочитала до конца, потому что тут всё равно нету смысла, получается. Типа, первый слайд, да? Как понять, твой это человек или нет? Я с большим количеством людей общаюсь, ну, типа, нету смысла продолж»
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+
+## повторы (8)
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+- **нет** 2026-11-18 carousel-07: «Также по примеру прошлого ролика нужно внести правки. Больше меня в эти, в картинки, короче, больше с человеческой стороны раскручивать, брать мой Tonof Voice. Вообще, обратись к Лоду, пусть он соберёт по мне, по моему б»
+- **нет** 2026-11-18 carousel-06: «А-а-а. Нужно под наш текст. Ну, давай попробуем, может, какой-нибудь такой блюро сделать чёрное или что-то, чтобы под текстом было затемнение. Вот. Плюс, не знаю, нам бы в идеале визуализировать. Мне нравятся фотографии,»
+- **нет** 2026-11-18 project:dadaria-reels: «А-а, слушай, меня бесит, наверное, то, когда показывают какие-то бессмысленные, то есть концепты, в которых нету смысла и непонятно для кого они. Вот. Потому что любой контент, любое произведение, то есть оно очень много»
+- **нет** 2026-11-11 tf-scripts: «0:38 вставка вообще не в тему тут антиреклама себя + где музыка? 1:05 вставки меня надо бы взять и как раз применить + "где сценарии?" слишком высоко расположено учитывай рамки инсты и выкладки видео + вставка которая 0:»
+- **нет** 2026-11-11 tf-trends: «скинула и комиков (два парня в очках) - блоггерские объединения, и манзурова (ии добавки к видео) -- можешь найти в интернете их аккаунт и выгрузить видео примеры, в загрузки чтобы вставкой вставить туда где о них говори»
+- **нет** 2026-11-07 tf-scripts: «вставка "сценарий" лишняя, музыку убрать, вставки можно делать на полный экран, не надо повторять отдельно слова в субтитрах "о чем" и в плашке написано "о чем?" -- это лишнее + во вставках с человеком ты постоянно обрез»
+- **нет** 2026-11-05 tenfold-test: «Можно добавлять просто вставки картинок, или видосов, но не повторять как бы текст как у тебя перечислением Япония, там Китай, лучше их показывать, наверное… базово сделать акцент именно на анимации и еще вот те ролики, »
+
+## вставки и монтаж (53)
+- **нет** 2026-11-19 flipnote-test: «супер но давай возьмем строку песни с "скучаю не по псу" и на 30 сек там дальше»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+- **нет** 2026-11-18 carousel-04: «тут нужно везде добавить скрины экрана или вставки на фоне (а фон затемнить) как это выглядит + так же хуманизировать текст и прогнать по всем критериям классного риса -- чтобы была понятна основная мысль и был пост все »
+- **нет** 2026-11-17 carousel-02: «поменяй мое фото на слайде -- 3,9,15 (целиком) (+ нужны только качественные, не обязательно из моей галлереи можно сток, но качество обязтальено)»
+- **нет** 2026-11-16 girl-men: «я бы в такой формат нам хотела внедрить то чтобы каждые 10-15сек у нас была вставка видео на весь экран (стоковая или из галереи)»
+- **нет** 2026-11-15 girl-club: «очень маленькие вставки если это видео они должны быть на весь экран, если фото - то вверху, но так же рядом друг с другом и больше размером, + ключевые слова которые появляются должны быть над субтитрами или рядом с ним»
+- **нет** 2026-11-15 ultra-danang: «я бы тоже затемнила нижнюю часть экрана, чтобы текст был более виден, большой плюс на такое появляение субтитров и их шрифт - отдельно запиши это в пример как и шрифт для заголовка тоже хороший, может научимся выделять к»
+- **нет** 2026-11-14 ugc-servis: «вот все равно ты не можешь до конца понять одну простую но тупую вещь -- ВЫРЕЗАТЬ ПАУЗЫ В КОНЦЕ ВИДЕО ДО ЩЕЛЧКА ДАЖЕ ЕСЛИ ЧУТЬ РЕЧЬ ПОРЕЖЕШЬ - НИЧЕГО ГЛАВНОЕ ЧТОБЫ НЕ БЫЛО ЩЕЛЧКА И КАДРЫ БЫЛИ ПРЯМ ВПРИТЫК ДРУГ К ДРУГУ, А»
+- **нет** 2026-11-14 ultra-lenta: «перемонтируем в стиле юджиси/юджиси ультра а вставки тут мои и я проще сама их добавлю тут главное ключевые слова - красивым шрифтом, и просто субтитры тоже красивым шрифтом как он появляется и тд»
+- **нет** 2026-11-14 ugc-servis: «вставок нужно больше какие-то конкретные примеры и вставка визуализация каждого предложения + можешь взять вставки видео где я показываю свой ноут и Клод и опять между кадрами нужно вырезать паузы и звук петлички! даже о»
+
+## шрифт и оформление (22)
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-05: «Слушай, ну фотография, наверное, первая и третья, я бы их поменяла. Они такие довольно странноватые. Потом на слайде номер шесть, короче, где цветы. Я бы их поменяла на более красивые цветы. Следующая т. Фотка немножко р»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 carousel-07: «Опять же, если мы берём и раскидываем рилс на какие-то детали, то мы не используем скриншоты с этого рилса, а используем просто стриtйл. То есть мы берём оттуда информацию и уже подкладываем её под структуру того, как ст»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «На самом деле, я не прочитала до конца, потому что тут всё равно нету смысла, получается. Типа, первый слайд, да? Как понять, твой это человек или нет? Я с большим количеством людей общаюсь, ну, типа, нету смысла продолж»
+- **нет** 2026-11-18 carousel-04: «Вот это уже выглядит хорошо. Только нужно конкретизировать. Я собрала студию, не будучи программистом. Следующий слайд. А-а почему я это сделала? Что меня к этому подвело? Кая мысль? Я всё это уже проговаривала. И-и-и ну»
+- **нет** 2026-11-18 carousel-04: «Смотри, у насчё самое важное, да?? У нас самое важное, что мы человека должны вначале. У нас должен быть, то есть изучи маркетинг, как преподаётся информация. У нас сначала должен быть хук. Нам нужно заинтересовать челов»
+- **нет** 2026-11-18 carousel-03: «тут в идеале если эмоция - "он оставил меня без денег" негативная то фото подбираем с похожей эмоцией - грусть, злость, + шрифт нам нужен как в оригинале + затемнение внизу небольшое на кадрах, нужно чтобы вайб фото соот»
+- **нет** 2026-11-18 carousel-02: «слушай фото после "океан" не очень подходит, выбери фото меня другое, остальное все ок: толькокажется тут суть тренда чтобы эстетическикартинки подходили по цвету и тд на 3-м кажется фото не подходит по цвету? и 7 фото н»
+
+## другое (67)
+- **нет** 2026-11-19 ad-spoteeq: «0:20 - убери лучшая нейросеть из существующих, тут подели экран на два с записью пользования этим сервисом его интерфейсом, и где надпись "промокод такой то" надпись "промокод" надо убрать»
+- **нет** 2026-11-18 project:dadaria-reels: «Это прикольно, но смотри, у нас ты на референсе говоришь: 24 000 просмотров». Я хочу, чтобы у нас были референсы от 100 000 просмотров, начинаясь с минимум. Плюс, ну, типа, это ролик про то, как устроиться в клот. Я не д»
+- **нет** 2026-11-18 project:dadaria-reels: «Слушай, а тут что имелось в виду? Мне кажется, это важно понимать, что представь, что на тебя подписываются. Ну, то есть просто все так гонятся за просмотрами, за аудиторией и так далее, но на тебя подписываются, потому »
+- **нет** 2026-11-17 carousel-02: «я тебе сказалла - у нас разрешение картинок должно быть 720-1080 минимум! и сказала где поменять фотки ты не поменял вообще, и последнюю тоже поменяй вообще всю»
+- **нет** 2026-11-17 project:dadaria-reels: «Немножко не поняла, о чём ты. Но я бы здесь карусель про завод, типа, да, рассказала бы, okay, виртуальными персонажами. Можно подключить кодекс, чтобы он, например, нарисовал, но не в шаблонном стиле, бля, какой-нибудь »
+- **нет** 2026-11-17 project:dadaria-reels: «не сейчас пока»
+- **нет** 2026-11-17 project:dadaria-reels: «не поняла о чем речь»
+- **нет** 2026-11-17 project:dadaria-reels: «да поставь его делаться на ночь»
+- **нет** 2026-11-17 project:dadaria-reels: «он сможет тогда правки делать в моменте тоже? это Клод код или только Клод чат?»
+- **да** 2026-11-17 project:dadaria-reels: «все уже ок»
+- **нет** 2026-11-17 project:dadaria-reels: «ставь и на батарее норм»
+- **нет** 2026-11-17 project:dadaria-reels: «да, не поняла что за 10, наверное не дописывай или объясни»
+sed: formats/carousels/RULES.md: No such file or directory
+caption.txt
+critic
+html
+old-heard-20261119-232620
+png
+qa
+review-policy.json
+src
+structure.json
+cat: projects/dadaria-reels/carousels/13-kanal-kto-ya/story-frame.md: No such file or directory
+PASSPORT.md
+critic
+html
+old-codex-before-critic-1120
+png
+qa
+src
+story-frame.md
+structure.json
+# Полгода от раскадровок в Kling 2.5 до Seedance
+
+**Логлайн.** Когда Даша начинала, команда страдала с раскадровками в Kling 2.5. Потом появился Seedance, и Дашу удивило, как быстро инструмент стал доступнее и как быстро стали решаться проблемы. За полгода она увидела, как много маркетологов вокруг неё в Азии занялись ИИ-видео.
+
+**Её мысль.** «Я не верила, что, наверное, это станет так повсеместно». Ответ на `q-int-1118-5`, карточка `t-unpack-6905`.
+
+**Для кого.** Для тех, кто пробовал ИИ-видео на старте или хочет освоить его сейчас. Раскадровки показывают, как было. Доступность Seedance показывает, что изменилось. Наблюдение о маркетологах даёт пример из окружения Даши. Финал приглашает читателя поделиться своим опытом.
+
+| Слайд | Один шаг | Связка |
+|---|---|---|
+| 01 | Не ожидала, что ИИ-видео станет настолько привычным | Поэтому вспоминает, как тяжело было начинать |
+| 02 | Команда мучилась с раскадровками в Kling 2.5 | Но появился Seedance |
+| 03 | Seedance стал доступнее, а проблемы — решаемыми | Даша заметила перемены и среди маркетологов вокруг неё |
+| 04 | За полгода ИИ вошёл в работу маркетологов вокруг неё | Поэтому она видит шанс для тех, кто только осваивает технологию |
+| 05 | Окно для тех, кто хочет освоить новые технологии | «А у вас как идет?» |
+
+## Дословная опора
+
+Основной текст взят из `data.quote` первичного события в Базе. Написание Kling 2.5 и Seedance нормализовано в слайдах. Финальный вопрос взят из корпуса речи.
+
+1. **01. Ожидания.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > Я не верила, что, наверное, это станет так повсеместно. Типа, что это, что так быстро развивьётся технология и что так быстро вещи, которые, ну, какие-то проблемы, да, там, они станут решаемы.
+2. **02. Раскадровки.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > Потому что я, когда начинала, ну, мы делали раскадровки в клиng 2,5. Э-э-э, вообще страдали
+3. **03. Seedance.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > потом появился сиденс
+   >
+   > И я не думала, что он станет, ну, таким дешёвым, например. И что это будет всем доступно, всем, кто хочет.
+   >
+   > что так быстро вещи, которые, ну, какие-то проблемы, да, там, они станут решаемы.
+4. **04. Полгода спустя.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > И вот это я не верила, что это будет так-так быстро, потому что прошло буквально та. Полгода. И всё изменилось.
+   >
+   > То есть у меня в Азии очень много кто из маркетологов, кто это берёт, занимается. Я знаю, что это в мире, наверное, не так сильно, но вокруг меня очень много этого.
+5. **05. Новое окно.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > То есть тут новое окно для тех, кто хочет осваивать новые технологии и всё остальное, что столько всего стало доступно.
+
+   Вопрос из `p-003` · [Корпус речи](../../../../knowledge/cd/voice-corpus.jsonl#L576)
+   > а у вас как идет?
+PASSPORT.md
+critic
+html
+png
+qa
+src
+story-frame.md
+structure.json
+# Как добавить ИИ к навыкам, которые уже есть
+
+**Логлайн.** Обещания научить ИИшкам звучат мимо тех, кто пришёл просто понять, что происходит на рынке. Даша предлагает подумать, как использовать ИИ с навыками, которые уже есть.
+
+**Главная мысль.** Глубина знакомства с ИИ зависит от того, зачем он тебе.  
+**Зритель.** Человек со своей работой и навыками, который хочет понять, сколько внимания уделять ИИ.  
+**Ситуация и осложнение.** Курсы обещают научить ИИшкам, а у части людей нет времени разбираться глубоко.  
+**Поворот.** В её примере запрос на курс был про ориентир на рынке. Получение новой профессии или заработок понадобились бы для другой цели.  
+**Ответ и действие.** Примерить навык к своей жизни и задать себе её вопрос из финала. В источнике есть опыт с курса и открытый вопрос, поэтому финал оставлен вопросом.
+
+## 01 · Обещания
+
+«Вот, вы научитесь ИИшкам». Меня бесят такие приукрашивания. Может быть, большинству людей нужно тупо знать, что они вообще есть. У них даже времени нет разбираться суперглубоко.
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> Меня бесят какие-то, ну, нереалистичные, наверное, а-а, приукрашивания этого всего, когда человек говорит:«Вот, вы научитесь там, яишки», Но большинство людей, может быть, просто базово научиться, да, нужно, Да, ну, тупо знать, может быть, Ччто такое имеется, то есть, ну, не суперглубоко, потому что у них на это даже времени нет.
+
+Связка 01 → 02. **Поэтому** у Даши на курсе частью запроса могло быть просто понимание рынка.
+
+## 02 · Зачем приходили на курс
+
+У меня часто люди не проходили курс, потому что не было времени. Хотели просто быть на волне, чтобы им базово объяснили, что происходит на рынке. Не всем нужно на этом зарабатывать, не всем нужно этим заниматься.
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> Меня часто кто-то не проходил курс, что у него не было времени, просто он хотел, типа, ну, быть на волне, чтобы ему базово объяснили, что происходит на рынке. Но не всем нужно на этом зарабатывать, не всем нужно этим заниматься,
+
+Связка 02 → 03. **Поэтому** если хочется применять ИИ, стоит примерить его к тому, что уже умеешь.
+
+## 03 · Свои ключевые навыки
+
+Можно просто получить навык и понять, как интегрировать его в свою жизнь. Как использовать ИИ с твоими ключевыми навыками?
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> И если ты, ну, ты должен просто, ну, как бы навык получить и понять, как его интегрировать в свою жизнь. Нкак тебе сменить Полностью всё. А как с твоими уже ключевыми навыками вот это всё использовать?
+
+Ритм сверялся с Telegram Даши (`knowledge/cd/tg-channel-2026.jsonl`, посты от 06.01 и 19.01). В текст слайдов вошла речь из ответа в Студии. «яишки» исправлено на «ИИшкам», в эпизоде про курс восстановлена грамматика. Оборванная фраза перед финальным вопросом опущена.
+PASSPORT.md
+critic
+html
+png
+qa
+src
+story-frame.md
+structure.json
+transcript-10.md
+# 17 · Сменила деятельность, уехала и начала с нуля
+
+Логлайн. Даша выгорела на прежней работе, улетела на Бали с деньгами на месяц жизни, начала делать работы в ИИ и показывать их в блоге, а в первый месяц получила платные заказы.
+
+Главная мысль. Первые недели ушли на учёбу и свои работы. Результат первого месяца можно назвать отдельно от дальнейших заказов и обучения.
+
+Её слова о теме · `ev-20261118-005006-731d` в `base/events/2026-11.jsonl`.
+
+> Ну вот этот ролик, который про то, что вот я бросила свою прошлую деятельность, переехала в незнакомую страну, начала заниматься новой нишей, вот сколько я заработала.
+
+Ситуация и осложнение. Переезд после выгорания, запас денег на месяц, незнакомая ниша. Вопрос зрителя — как она дошла от первых проб до денег? Поворот — начала показывать свои работы публично уже во время учёбы, даже когда примеры для брендов игнорировали. «До» — свои сэмплы и отсутствие заказов. «После» — первый платный фотосет и итог первого месяца.
+
+Связки. 01 → 02 «поэтому» пришлось учиться. 02 → 03 «поэтому» в блоге уже было что показывать. 03 → 04 «но» подписчики появились раньше, чем пришли заказы от брендов. 04 → 05 «но» к 14-му дню челленджа уже был первый платный заказ. 05 → 06 «поэтому» можно подвести денежный итог первого месяца. Применимый шаг из истории — показывать свои пробы по ходу учёбы, как делала Даша.
+
+Период. Первый месяц челленджа в ИИ, с 14 января до середины февраля 2026. Первые две-три недели учёбы пересекаются с первым платным заказом на 14-й день. Старт указан в её посте от 15.01.2026 22:45:38 UTC+07:00 в `knowledge/cd/tg-channel-2026.jsonl`: «Начала 14-ого января. Финиш будет через месяц.» Начальные эпизоды из № 10 относятся к выходу в новую нишу. Финальные эпизоды № 10 про поток заявок, команду и интенсив оставлены за границей истории. Фразы про запас денег передают её рассказ в № 10.
+
+## 01 · Запас на месяц
+
+**Текст.** У меня осталось денег на месяц жизни. Я выгорела с прошлой работы, у меня было расставание. Я улетела на Бали и начала заниматься ИИшкой с нуля.
+
+**Источник** · `projects/bakaneva-case/media/old-reels/copy_9BEA885E-BFD7-4CCF-A67D-5376A2B1D66C (1).mov` · 00:00–00:09.
+
+> У меня осталось денег на месяц жизни, и я начала заниматься ИИшкой на Бали в другой стране. Я выгорела с прошлой работы, у меня было расставание, я улетела за границу начинать всё с нуля.
+
+## 02 · Первые работы
+
+**Текст.** Я ничего не умела делать в ИИ, поэтому пришлось учиться. Первые две-три недели я училась делать разные сэмплы, реализовывать стили, воплощать свои безумные идеи. Так у меня появились первые работы и понимание сложности всего процесса.
+
+**Источник** · `projects/bakaneva-case/media/old-reels/copy_9BEA885E-BFD7-4CCF-A67D-5376A2B1D66C (1).mov` · 00:13–00:26.
+
+> Ну, во-первых, я ничего не умела делать в ИИ, поэтому мне пришлось учиться. Первые две-три недели я потратила на то, чтобы обучаться делать разные сэмплы, реализовывать стили, воплощать свои безумные идеи. Так у меня появились первые работы и понимание сложности всего процесса.
+
+## 03 · Блог
+
+**Текст.** Я сразу начала писать о своих успехах. Писала в Телеграме, вела Threads, в Инстаграме немножко об этом болтала. Так у моего Телеграм-канала появились подписчики, а сам канал резко поменял тематику в сторону ИИшки.
+
+**Источник** · `projects/bakaneva-case/media/old-reels/copy_9BEA885E-BFD7-4CCF-A67D-5376A2B1D66C (1).mov` · 00:26–00:35.
+
+> Я сразу же начала писать о своих успехах в Телеграме, вести Threads, и в Инстаграме немножко об этом болтать. И так у меня появились подписчики моего Telegram-канала, который резко поменял свою тематику в сторону ИИшки.
+
+## 04 · Тишина от брендов
+
+**Текст.** Первое время у меня никто ничего не заказывал. Я была уверена, что всё-таки умру. Примеры, которые я делала для брендов, они тупо игнорировали.
+
+**Источник** · `projects/bakaneva-case/media/old-reels/copy_9BEA885E-BFD7-4CCF-A67D-5376A2B1D66C (1).mov` · 00:43–00:50.
+
+> Первое время я была уверена в том, что я всё-таки умру, потому что у меня никто ничего не заказывал. Примеры, которые я делала для брендов, они тупо игнорировали.
+
+## 05 · Первый платный заказ
+
+**Текст.** На 14-й день я сделала первый платный заказ на нейрофотосессию. Удалось примерить четыре образа. Поняла, что нужно повышать чек. В ИИ я могу бесконечно сидеть улучшать и экспериментировать.
+
+**Источник** · `knowledge/cd/tg-channel-2026.jsonl` · пост «ИИ АВАТАРЫ и провал теста нейронки», 27.01.2026 23:39:19 UTC+07:00.
+
+> у нас экватор месяца! 14 день как я ежедневно делаю публичный отчет о находках в ИИ😻
+>
+> 1) сегодня я сделала первый платный заказ на нейро фотосессию. Удалось примерить 4 образа
+>
+> поняла, что нужно повышать чек, потому что что касается ИИ я могу бесконечно сидеть улучшать 🤣 и экспериментировать
+
+## 06 · Первый месяц
+
+**Текст.** На руках у меня было 30 000 за первый месяц. О том, как проходил каждый день моего челленджа, я писала в своём Телеграм-канале.
+
+**Источник** · `projects/bakaneva-case/media/old-reels/copy_DB4B1AFD-1F79-4F26-BDAD-6D86769E15F5 (1).mov` · 01:18–01:22 и 01:33–01:37.
+
+> Если так говорить, то на руках у меня 30 000 со всего этого за месяц.
+
+> О том, как проходил каждый день моего месячного челленджа, я писала в своём Telegram-канале.
+
+## Сверка периода
+
+- **№ 9** · `projects/bakaneva-case/media/old-reels/copy_171FC701-933F-433C-AC09-A6B8F28B8AE1 (1).mov` · распознан отдельно. Рамка про первый месяц ИИ ведёт к воспоминанию «Когда мне было 18 лет, я прилетела на Бали без денег». Эпизоды про NFT, бабушкин заём и крипту относятся к прежней истории.
+- **№ 10** · [дословная рабочая расшифровка](transcript-10.md). 200–300 тыс. звучат во фразе «выйти на привычный доход» в начале ролика. Рассказ про большой поток заказов и анонс интенсива выходит за выбранный срез.
+- **№ 13** · отдельно распознан оригинал. Дата создания копии в метаданных 14.02.2026 UTC согласуется с постом о начале 14 января. Сумма «на руках» передаёт личный отчёт за месяц. В обсуждении заказов часть проектов ещё открыта. Цены за ролики и потенциальные сделки в итог не добавлены.
+- **Telegram** · пост 27.01 фиксирует первый платный заказ по ходу челленджа. Более поздний ретроспективный пост «БЛОНДИНКА В КЛОД КОДЕ» описывает январь–февраль целиком, с обучением и другой суммой. Запас «на месяц жизни» на обложке передаёт версию № 10.
+- Последний слайд отсылает к дневнику челленджа. В период и текст карусели не входит история интенсива из № 03.
+PASSPORT.md
+critic
+html
+png
+qa
+src
+story-frame.md
+structure.json
+transcript-02.md
+# Что можно сделать самой, а чему нужно учиться
+
+**Логлайн.** Можно самой сделать картинку и оживить её. Дальше Даша показывает, чему учиться, чтобы персонаж оставался собой от кадра к кадру, а зритель не перелистывал ролик.
+
+**Сверка.** В [локальном разборе № 2](../../../../knowledge/me/old-reels.md#по-роликам) вопрос про самостоятельную работу и обучение стоит в хуке. Первичное видео № 2 (`projects/bakaneva-case/media/old-reels/0304(5).mp4`) раскрывает его через простой промпт, анимацию и режиссёрское видение. [Расшифровка № 22](../../../bakaneva-case/research/old-reels-21-25/22.txt) даёт конкретные признаки из двух показанных в ролике примеров: похож ли герой на себя в каждом кадре, есть ли хук и как расставлены кадры. Эти примеры не связываются с результатом конкретного ученика. Суммы из рилса в слайды не вынесены.
+
+**Источники брифа.** `ev-20261118-005006-731d`, `f-carousel-next-learn-or-diy-1118`, `f-oldreels-money-1117`. Письменный голос сверялся с `knowledge/cd/tg-channel-2026.jsonl`, в частности с постом от 20.01.2026 23:13 про консистентность генераций. Короткие выводы соседствуют с конкретными деталями процесса.
+
+| Слайд | Шаг | Связка |
+|---|---|---|
+| 01 | Самостоятельно можно получить первый кадр | Но готовый кадр ещё нужно оживить. |
+| 02 | Самостоятельно можно собрать простую анимацию | Но когда движение должно быть конкретным, приходится искать технологию. |
+| 03 | Сложное движение требует отдельного навыка | Но даже удачное движение не удержит сходство героя во всех кадрах. |
+| 04 | Консистентность видна по одному герою в разных кадрах | Но сходства героя мало, если зритель перелистывает в начале. |
+| 05 | Сценарий и монтаж держат внимание | Поэтому финал возвращает к тому, как мыслит автор ролика. |
+
+**Поворот.** В № 22 персонаж в одном примере скачет от кадра к кадру, в другом похож сам на себя. Практический шаг для читателя — сравнить соседние кадры своего ролика и проверить сходство героя. Финал опирается на вывод Даши из № 22. Вопрос «Персонаж похож сам на себя?» служит проверкой для своего ролика.
+
+## 01 · Своя картинка
+
+Как понять, что в ИИ можно сделать самой, а чему надо учиться?
+
+Самостоятельно можно придумать промпт, загрузить его в Gemini и получить картинку от Nano Banana. Получится что-то среднее по больнице.
+
+**Дословно.** `ev-20261118-005006-731d`, `base/events/2026-11.jsonl:5612`
+
+> Вот вот это или был ролик, что вы можете сделать сами, а что с помощью нейронки, что, точнее, обучаясь, а что можете сделать сами.
+
+**Дословно по распознаванию.** [№ 2, первые 10 секунд](transcript-02.md)
+
+> Самостоятельно вы можете придумать пронт, загрузить его в джимини. Получить картинку от нано-банана, и получится что-то шаблонное, среднее по больнице.
+
+## 02 · Простое движение
+
+Картинку можно оживить самой.
+
+Можно зайти в Kling, анимировать свою картинку и кое-как смонтировать в CapCut. Это будут максимально простые движения.
+
+**Дословно по распознаванию.** [№ 2, около 23–33 с](transcript-02.md)
+
+> Самостоятельно вы можете зайти в клинк и анимировать любую ва ...вашу созданную на не банальне картинку. Ну и кое-как смонтировать в капкатики. Это будут максимально простые движения анимации
+
+## 03 · Нужное движение
+
+Но сложным анимациям нужно учиться.
+
+Например, кадр для нашего заказчика мы делали очень долго. Искали, как сделать нужную анимацию.
+
+**Дословно по распознаванию.** [№ 2, около 56–64 с](transcript-02.md)
+
+> Учиться нужно сложным анимациям. Например, вот этот кадр для нашего заказчика мы делали очень долго и находили технологию, как сделать нужную анимацию.
+
+## 04 · Тот же персонаж
+
+Персонаж похож сам на себя?
+
+В одном ролике консистентность персонажа скачет от кадра к кадру. В другом персонаж консистентный в каждом кадре, то есть он похож сам на себя.
+
+**Дословно.** [№ 22, `IMG_5358.MOV`](../../../bakaneva-case/research/old-reels-21-25/22.txt)
+
+> Консистентность персонажа скачет от кадра к кадру.
+
+> Во-первых, персонаж консистентный в каждом кадре, то есть он похож сам на себя.
+
+## 05 · Как автор держит внимание
+
+Зритель скучает уже в самом начале и перелистывает.
+
+Нет хука, интересного продолжения. Когда умеешь грамотно расставить кадры, ты продумываешь каждую секунду. Разница между роликами не в нейронке, а в голове того, кто делает ролик.
+
+**Дословно.** [№ 22, `IMG_5358.MOV`](../../../bakaneva-case/research/old-reels-21-25/22.txt)
+
+> Сценарий не цепляющий, нету какого-то хука, интересного продолжения. Зритель скучает уже в самом начале и перелистывает.
+
+> Конечно, монтаж, когда ты умеешь грамотно по динамике, подбить, расставить кадры, ты продумываешь каждую секунду. Разница между роликом в 5 050 не в нейронке, а в голове того, кто делает этот ролик.
+
+exec
+/bin/zsh -lc "grep -A22 'Текст как в её канале' formats/carousels/RULES.md; cat knowledge/cd/etalons/etalons.md; grep -A10 '"'^## Сейчас'"' knowledge/ROADMAP.md; head -35 knowledge/sessions/HANDOFF*030*md; for d in projects/dadaria-reels/carousels/{13,15,16,17,18}-*; do echo \""'$d"; ls "$d"/src; head -32 "$d"/structure.json; grep -nE '"'фото|Фото|build' \""'$d"/PASSPORT.md | head -14; done; head -80 tools/photo_check.py; head -c 1100 knowledge/photo-pick.json' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+grep: formats/carousels/RULES.md: No such file or directory
+# Эталоны: её «да» и «нет» (собрано кодом, не править руками)
+
+Собрано `tools/factory taste build` 19.11.2026 15:03: 170 реплик (да 16, нет 154). Полный список — etalons.jsonl.
+Как читать: Критик перед оценкой находит тему своего пункта и проверяет, не повторяется ли её прошлое «нет»; продюсер — до сборки.
+Знак «да/нет» определён по словам, может ошибаться; цитата — первоисточник.
+
+## фото и внешность (38)
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-19 carousel-06: «Слушай, ну в целом прикольно выглядит, наверное. Но уже лучше, чем раньше. Мне бы хотелось, чтобы ты всё равно не использовал одинаковые фотографии в будущем, одни и те же. Вот. Плюсом, ну, было бы больше, может быть, ка»
+- **нет** 2026-11-19 carousel-05: «Слушай, ну фотография, наверное, первая и третья, я бы их поменяла. Они такие довольно странноватые. Потом на слайде номер шесть, короче, где цветы. Я бы их поменяла на более красивые цветы. Следующая т. Фотка немножко р»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+
+## логика и история (29)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-08: «Слушай, ну вот про статистику Рилз не нужно говорить, нужно. Э-э странное оправдание получилось во втором случае, что типа 1сто подпис.. 100 0ся0 я привела как отдельный пример. Да не надо оправдываться, вот. Просто напи»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «Слушай, а мы можем в целом чисто теоретически сделать такую систему, чтобы, если мне не нравится, что написано, какие-то формулировки, я бы могла их просто менять. Вот.. Потому что всё равно ты не раскрыл мысль. Я хочу, »
+
+## текст и голос (44)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 ad-spoteeq: «нужно открыть еще этот сервис и записать как он выглядит и интерфейс, показать запись экрана / и сделать ее, заголовок писала на какой изменить»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «То есть у нас получается, нету логики текста. Нам нужно логику текста построить. И уже потом, если что, ну да, визуально тоже разнообразить, чтобы у нас не выглядели одинаковые кадры.»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+
+## контраст и читаемость (20)
+- **нет** 2026-11-19 carousel-08: «Слушай, ну вот про статистику Рилз не нужно говорить, нужно. Э-э странное оправдание получилось во втором случае, что типа 1сто подпис.. 100 0ся0 я привела как отдельный пример. Да не надо оправдываться, вот. Просто напи»
+- **нет** 2026-11-19 carousel-08: «Смотри, первую фотку давай менять, потому что она нейронная, мы нейронные фотки вообще не будем ставить. Затем те же самые правки, что и прошлым этим, что если у нас ты на фон ставишь фотографию, то да, под тексто может »
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-06: «Слушай, ну в целом прикольно выглядит, наверное. Но уже лучше, чем раньше. Мне бы хотелось, чтобы ты всё равно не использовал одинаковые фотографии в будущем, одни и те же. Вот. Плюсом, ну, было бы больше, может быть, ка»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 project:dadaria-reels: «А-а, идея такая, что у нас с тобой в одном из чатов открыто то, что, а-а, как я пытаюсь с помощью клод-кодинга и Clod в Хrmе сделать так, чтобы, короче, э-э-э решить проблему. Вот у меня возникла проблема с шайном. Я бы »
+- **нет** 2026-11-18 carousel-06: «А-а-а. Нужно под наш текст. Ну, давай попробуем, может, какой-нибудь такой блюро сделать чёрное или что-то, чтобы под текстом было затемнение. Вот. Плюс, не знаю, нам бы в идеале визуализировать. Мне нравятся фотографии,»
+- **нет** 2026-11-18 carousel-04: «Вот это уже выглядит хорошо. Только нужно конкретизировать. Я собрала студию, не будучи программистом. Следующий слайд. А-а почему я это сделала? Что меня к этому подвело? Кая мысль? Я всё это уже проговаривала. И-и-и ну»
+- **нет** 2026-11-18 carousel-03: «Хмм, смотри, я устала страдать. Первый слайд. Нужна девушка, которая страдает. Не на все, то есть нам нет смысла добавлять одновременно и подложку под текст, и затемнение фона. Мы что-то одно добавляем. Вот. У нас не дол»
+- **нет** 2026-11-18 carousel-05: «Смотри, важно, чтобы у нас тема соотносилась, ну, картинки соотносились с темой. Например, как понять, твой это человек или нет? Прикольно, что ты, ты на самом деле, хорошие подбираешь фотки, но мне бы хотелось, чтобы он»
+- **нет** 2026-11-18 carousel-04: «Смотри, у насчё самое важное, да?? У нас самое важное, что мы человека должны вначале. У нас должен быть, то есть изучи маркетинг, как преподаётся информация. У нас сначала должен быть хук. Нам нужно заинтересовать челов»
+
+## хук и обложка (23)
+- **нет** 2026-11-19 carousel-05: «Смотри, первый слайд. Вот, мне кажется, окay, мы сейчас более-менее настроили визуал, но мы с тобой не настроили смыслы. Вот этого нам очень сильно сейчас не хватает, потому что, смотри, первый слайд. Как понять на свида»
+- **нет** 2026-11-19 carousel-03: «Смотри, почему-то здесь у нас мы с тобой не ввели правки. Хотя я тебе говорила, пожалуйста, посмотри на примерах других каруселей и переделай эту. В целом оно хорошо, но мне не нравится именно подложка под текстом. Её мо»
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-06: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-05: «Ну, смотри, логика потеряна немножко текста. Да? нам нужен какой-то агент, который будет проверять логику текста. Типа, как понять, ваш ли это человек? Тут должна быть какая-то пара, где-то, где я с мужчиной. Не знаю, чт»
+- **нет** 2026-11-19 carousel-08: «Ну, тут непонятно, что такое 100к на фигуру. Тут надо пояснить, типа, представь, на тебя, у тебя там 100 000 подписчиков, но чтобы они пришли, и как бы кажется остальным, что это круто, если ты им скажешь. А потом они по»
+- **нет** 2026-11-19 carousel-07: «Ну, мне кажется, суть послания передана неверно, что глобально, ну, первый слайд я бы назвала, наверное, я всегда считала девчонок неинтересными. И не то чтобыменя поменял один разговор. Просто я начала .больше проводить»
+- **нет** 2026-11-18 carousel-07: «Опять же, если мы берём и раскидываем рилс на какие-то детали, то мы не используем скриншоты с этого рилса, а используем просто стриtйл. То есть мы берём оттуда информацию и уже подкладываем её под структуру того, как ст»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «Слушай, а мы можем в целом чисто теоретически сделать такую систему, чтобы, если мне не нравится, что написано, какие-то формулировки, я бы могла их просто менять. Вот.. Потому что всё равно ты не раскрыл мысль. Я хочу, »
+- **нет** 2026-11-18 carousel-05: «На самом деле, я не прочитала до конца, потому что тут всё равно нету смысла, получается. Типа, первый слайд, да? Как понять, твой это человек или нет? Я с большим количеством людей общаюсь, ну, типа, нету смысла продолж»
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+
+## повторы (8)
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+- **нет** 2026-11-18 carousel-07: «Также по примеру прошлого ролика нужно внести правки. Больше меня в эти, в картинки, короче, больше с человеческой стороны раскручивать, брать мой Tonof Voice. Вообще, обратись к Лоду, пусть он соберёт по мне, по моему б»
+- **нет** 2026-11-18 carousel-06: «А-а-а. Нужно под наш текст. Ну, давай попробуем, может, какой-нибудь такой блюро сделать чёрное или что-то, чтобы под текстом было затемнение. Вот. Плюс, не знаю, нам бы в идеале визуализировать. Мне нравятся фотографии,»
+- **нет** 2026-11-18 project:dadaria-reels: «А-а, слушай, меня бесит, наверное, то, когда показывают какие-то бессмысленные, то есть концепты, в которых нету смысла и непонятно для кого они. Вот. Потому что любой контент, любое произведение, то есть оно очень много»
+- **нет** 2026-11-11 tf-scripts: «0:38 вставка вообще не в тему тут антиреклама себя + где музыка? 1:05 вставки меня надо бы взять и как раз применить + "где сценарии?" слишком высоко расположено учитывай рамки инсты и выкладки видео + вставка которая 0:»
+- **нет** 2026-11-11 tf-trends: «скинула и комиков (два парня в очках) - блоггерские объединения, и манзурова (ии добавки к видео) -- можешь найти в интернете их аккаунт и выгрузить видео примеры, в загрузки чтобы вставкой вставить туда где о них говори»
+- **нет** 2026-11-07 tf-scripts: «вставка "сценарий" лишняя, музыку убрать, вставки можно делать на полный экран, не надо повторять отдельно слова в субтитрах "о чем" и в плашке написано "о чем?" -- это лишнее + во вставках с человеком ты постоянно обрез»
+- **нет** 2026-11-05 tenfold-test: «Можно добавлять просто вставки картинок, или видосов, но не повторять как бы текст как у тебя перечислением Япония, там Китай, лучше их показывать, наверное… базово сделать акцент именно на анимации и еще вот те ролики, »
+
+## вставки и монтаж (53)
+- **нет** 2026-11-19 flipnote-test: «супер но давай возьмем строку песни с "скучаю не по псу" и на 30 сек там дальше»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+- **нет** 2026-11-18 carousel-03: «Слушай, нам желательно, короче, не повторять одну и ту же информацию дважды. Например, в первом, на первой картинке и на второй мы одну и ту же информацию. Бизнес приносил 300—400 000, потом всё посыпалось. Это одна и та»
+- **нет** 2026-11-18 carousel-04: «тут нужно везде добавить скрины экрана или вставки на фоне (а фон затемнить) как это выглядит + так же хуманизировать текст и прогнать по всем критериям классного риса -- чтобы была понятна основная мысль и был пост все »
+- **нет** 2026-11-17 carousel-02: «поменяй мое фото на слайде -- 3,9,15 (целиком) (+ нужны только качественные, не обязательно из моей галлереи можно сток, но качество обязтальено)»
+- **нет** 2026-11-16 girl-men: «я бы в такой формат нам хотела внедрить то чтобы каждые 10-15сек у нас была вставка видео на весь экран (стоковая или из галереи)»
+- **нет** 2026-11-15 girl-club: «очень маленькие вставки если это видео они должны быть на весь экран, если фото - то вверху, но так же рядом друг с другом и больше размером, + ключевые слова которые появляются должны быть над субтитрами или рядом с ним»
+- **нет** 2026-11-15 ultra-danang: «я бы тоже затемнила нижнюю часть экрана, чтобы текст был более виден, большой плюс на такое появляение субтитров и их шрифт - отдельно запиши это в пример как и шрифт для заголовка тоже хороший, может научимся выделять к»
+- **нет** 2026-11-14 ugc-servis: «вот все равно ты не можешь до конца понять одну простую но тупую вещь -- ВЫРЕЗАТЬ ПАУЗЫ В КОНЦЕ ВИДЕО ДО ЩЕЛЧКА ДАЖЕ ЕСЛИ ЧУТЬ РЕЧЬ ПОРЕЖЕШЬ - НИЧЕГО ГЛАВНОЕ ЧТОБЫ НЕ БЫЛО ЩЕЛЧКА И КАДРЫ БЫЛИ ПРЯМ ВПРИТЫК ДРУГ К ДРУГУ, А»
+- **нет** 2026-11-14 ultra-lenta: «перемонтируем в стиле юджиси/юджиси ультра а вставки тут мои и я проще сама их добавлю тут главное ключевые слова - красивым шрифтом, и просто субтитры тоже красивым шрифтом как он появляется и тд»
+- **нет** 2026-11-14 ugc-servis: «вставок нужно больше какие-то конкретные примеры и вставка визуализация каждого предложения + можешь взять вставки видео где я показываю свой ноут и Клод и опять между кадрами нужно вырезать паузы и звук петлички! даже о»
+
+## шрифт и оформление (22)
+- **нет** 2026-11-19 carousel-07: «Слушай, глоб Глобально прикольно. Но я бы первую фотку поменяла, потому что она яичная всё-таки. И добавила какую-то из последних, где мы на женской лекции сидим. Потом хм фотку с этим, с кофе и хот-догом бы тоже убрала,»
+- **нет** 2026-11-19 carousel-05: «Слушай, ну фотография, наверное, первая и третья, я бы их поменяла. Они такие довольно странноватые. Потом на слайде номер шесть, короче, где цветы. Я бы их поменяла на более красивые цветы. Следующая т. Фотка немножко р»
+- **нет** 2026-11-18 ad-spoteeq: «музыка у нас очень громкая и шумная + у нас фото-плашки должны появляться на видео + звучки "по самым низким ценам" и нужно промокод нормально вверху отобразить а то там какая то вставка стремная + шрифт вставки стремный»
+- **нет** 2026-11-18 ad-spoteeq: «когда перечисление "Клод" "джипити и тд" мы показываем логотипы + вставки работы с ноутом или "я артист" как я записываю музыку + давай не использовать их плашки а важно подписать еще мой промокод вверху он есть тоже в п»
+- **нет** 2026-11-18 carousel-06: «А-а, опять же, то, что у нас заголовок и текст тут сливаются, что у нас заголовок должен быть другим шрифтом. И всё это вообще текст в целом чуть повыше пусть будет. Когда у нас говорится о чём-то, типа автоматизации, на»
+- **нет** 2026-11-18 carousel-07: «Опять же, если мы берём и раскидываем рилс на какие-то детали, то мы не используем скриншоты с этого рилса, а используем просто стриtйл. То есть мы берём оттуда информацию и уже подкладываем её под структуру того, как ст»
+- **нет** 2026-11-18 carousel-03: «В общем, что я говорю? Что третья фотография мне не нравится вообще. Нам нужно ввести момент в целом, не только к этой,, карусели, но я в целом хочу ввести правила. Что мы выбираем только успешные фотографии. Как мы это »
+- **нет** 2026-11-18 carousel-05: «На самом деле, я не прочитала до конца, потому что тут всё равно нету смысла, получается. Типа, первый слайд, да? Как понять, твой это человек или нет? Я с большим количеством людей общаюсь, ну, типа, нету смысла продолж»
+- **нет** 2026-11-18 carousel-04: «Вот это уже выглядит хорошо. Только нужно конкретизировать. Я собрала студию, не будучи программистом. Следующий слайд. А-а почему я это сделала? Что меня к этому подвело? Кая мысль? Я всё это уже проговаривала. И-и-и ну»
+- **нет** 2026-11-18 carousel-04: «Смотри, у насчё самое важное, да?? У нас самое важное, что мы человека должны вначале. У нас должен быть, то есть изучи маркетинг, как преподаётся информация. У нас сначала должен быть хук. Нам нужно заинтересовать челов»
+- **нет** 2026-11-18 carousel-03: «тут в идеале если эмоция - "он оставил меня без денег" негативная то фото подбираем с похожей эмоцией - грусть, злость, + шрифт нам нужен как в оригинале + затемнение внизу небольшое на кадрах, нужно чтобы вайб фото соот»
+- **нет** 2026-11-18 carousel-02: «слушай фото после "океан" не очень подходит, выбери фото меня другое, остальное все ок: толькокажется тут суть тренда чтобы эстетическикартинки подходили по цвету и тд на 3-м кажется фото не подходит по цвету? и 7 фото н»
+
+## другое (67)
+- **нет** 2026-11-19 ad-spoteeq: «0:20 - убери лучшая нейросеть из существующих, тут подели экран на два с записью пользования этим сервисом его интерфейсом, и где надпись "промокод такой то" надпись "промокод" надо убрать»
+- **нет** 2026-11-18 project:dadaria-reels: «Это прикольно, но смотри, у нас ты на референсе говоришь: 24 000 просмотров». Я хочу, чтобы у нас были референсы от 100 000 просмотров, начинаясь с минимум. Плюс, ну, типа, это ролик про то, как устроиться в клот. Я не д»
+- **нет** 2026-11-18 project:dadaria-reels: «Слушай, а тут что имелось в виду? Мне кажется, это важно понимать, что представь, что на тебя подписываются. Ну, то есть просто все так гонятся за просмотрами, за аудиторией и так далее, но на тебя подписываются, потому »
+- **нет** 2026-11-17 carousel-02: «я тебе сказалла - у нас разрешение картинок должно быть 720-1080 минимум! и сказала где поменять фотки ты не поменял вообще, и последнюю тоже поменяй вообще всю»
+- **нет** 2026-11-17 project:dadaria-reels: «Немножко не поняла, о чём ты. Но я бы здесь карусель про завод, типа, да, рассказала бы, okay, виртуальными персонажами. Можно подключить кодекс, чтобы он, например, нарисовал, но не в шаблонном стиле, бля, какой-нибудь »
+- **нет** 2026-11-17 project:dadaria-reels: «не сейчас пока»
+- **нет** 2026-11-17 project:dadaria-reels: «не поняла о чем речь»
+- **нет** 2026-11-17 project:dadaria-reels: «да поставь его делаться на ночь»
+- **нет** 2026-11-17 project:dadaria-reels: «он сможет тогда правки делать в моменте тоже? это Клод код или только Клод чат?»
+- **да** 2026-11-17 project:dadaria-reels: «все уже ок»
+- **нет** 2026-11-17 project:dadaria-reels: «ставь и на батарее норм»
+- **нет** 2026-11-17 project:dadaria-reels: «да, не поняла что за 10, наверное не дописывай или объясни»
+# Передача Codex 030 — flipnote-test, 20.11.2026
+
+## К чему пришли
+
+- Заказ `ev-20261119-193023-656c` прочитан целиком. Локальный оригинал DefXWG7Swby разобран по 28 кадрам с шагом 0,5 с и по 16 дополнительным кадрам. Зафиксированы визуальная связь со строками, интервалы и работа рисунка, цвета, движения и букв.
+- Сценарный план v6 разбит по репликам на исходной и монтажной шкалах. Он покрывает весь список Даши, включая свидание, кровать и финал, которые целиком не помещаются в окно v5.
+- «Please don’t…» исключено из титров в плане. Для расчёта взят условный вырез 21,50–23,16 с из WAV. С ним все сцены занимают около 34,20 с, границы нужно сверить на слух. Для 30 с нужно её решение о сокращениях или новая длительность.
+- v6 остаётся планом. Рендер, экспорт PNG, QA и Критик относятся к этапу Claude. Кредитов потрачено 0. Заказ остаётся открытым до готового ролика. ACK Claude на сборку пока не получен.
+
+## Файлы
+
+- [Паспорт flipnote-test](../../projects/mult-reels/videos/flipnote-test/PASSPORT.md) — вывод референса и полная таблица v6.
+- [Исследование](../research/2026-11-20-flipnote-реф-и-сцены.md) — развёрнутый покадровый разбор, сравнение с v5, таблица и команда ffmpeg для воспроизведения выборки в JPEG.
+- [Карточка в «Выводах»](../findings.json) — `f-flipnote-ref-v6-1120`.
+
+## Открыто
+
+1. Даша выбирает полную длину или сокращения до 30 с. В таблице отмечены спорные сцены: кто на пьедестале, какие слова во что превращаются, что показать на «мурашки», кто стреляет на «подмога», какие детали одежды показать.
+2. Claude проверяет исходный WAV `~/Desktop/DASH BASH - TO SLOW d1.wav` и стык английской строки, уточняет пословный синхрон, собирает рисунки и рендер. Сначала можно сделать черновые сцены с однозначным действием, пока открыты решения. Для проверки v5 лежит в `~/Movies/Ролики/ЧЕРНОВИКИ/flipnote-test-v5.mp4`.
+3. После рендера Claude проводит QA и независимую оценку, затем сверяет, какие правки можно закрыть.
+
+`python3 tools/check.py` прошёл без нарушений, с шестью предупреждениями Студии, включая открытый заказ flipnote-test. Таблицы v6 в паспорте и исследовании совпадают. Запись добавлена в «Выводы», отображение в Студии не подтвердилось: локальный API на порту 8765 был недоступен.
+projects/dadaria-reels/carousels/13-kanal-kto-ya
+build-v1.py
+build.py
+{
+ "slides": [
+  {
+   "file": "01.png",
+   "step": "Хук"
+  },
+  {
+   "file": "02.png",
+   "step": "Проблема"
+  },
+  {
+   "file": "03.png",
+   "step": "Что сделала"
+  },
+  {
+   "file": "04.png",
+   "step": "Ревью себя"
+  },
+  {
+   "file": "05.png",
+   "step": "Что нашла"
+  },
+  {
+   "file": "06.png",
+   "step": "Призыв"
+  }
+ ]
+}
+grep: projects/dadaria-reels/carousels/13-kanal-kto-ya/PASSPORT.md: No such file or directory
+projects/dadaria-reels/carousels/15-kling-bylo-stalo
+build.py
+{
+ "slides": [
+  {
+   "file": "01.png",
+   "step": "Ожидания"
+  },
+  {
+   "file": "02.png",
+   "step": "Было: раскадровки в Kling 2.5"
+  },
+  {
+   "file": "03.png",
+   "step": "Стало: Seedance стал доступнее"
+  },
+  {
+   "file": "04.png",
+   "step": "Полгода спустя"
+  },
+  {
+   "file": "05.png",
+   "step": "Вопрос читателю"
+  }
+ ]
+}
+7:Раскладка на общих компонентах 05. Фото из `projects/dadaria-reels/media/photo-pool/export-1119/jpg`. Даты по EXIF.
+9:| Слайд | Фото | Зачем |
+17:Открыто — **нужны ✓ фото на 3,4,5**. Критик отметил на 03 чужой YouTube, на 04 колени и еду, на 05 тёмный экран. Из пяти отмеченных ✓ четыре уже есть в `used-photos.txt`. Одного свободного кадра `IMG_9431.jpg` недостаточно для замены всех трёх, поэтому сохранён текущий набор.
+19:На 02 фото служит иллюстрацией к работе с раскадровками. Текущие PNG, QA и отчёт Критика относятся к предыдущей версии. Новый рендер, визуальную проверку и независимую рецензию проводит Claude.
+22:python3 projects/dadaria-reels/carousels/15-kling-bylo-stalo/src/build.py --html-only
+projects/dadaria-reels/carousels/16-ii-k-svoim-navykam
+build.py
+{
+ "slides": [
+  {
+   "file": "01.png",
+   "step": "Обещания"
+  },
+  {
+   "file": "02.png",
+   "step": "Зачем приходили на курс"
+  },
+  {
+   "file": "03.png",
+   "step": "Свои ключевые навыки"
+  }
+ ]
+}
+3:20.11.2026 · Codex 023 · Три текстовых HTML-слайда. **Статус: нужно больше ✓ фото.**
+13:Нужны три разных фото Даши без посторонних из `projects/dadaria-reels/media/photo-pool/export-1119/jpg` с её ✓. Из пяти отметок в `knowledge/photo-pick.json` две указывают на файлы в корне пула, три ведут в `selfies-1118/jpg`. Ни одного отмеченного файла в требуемой папке. По `used-photos.txt` четыре кадра уже встречались. Пятый, `IMG_9431.jpg`, есть в исходнике карусели 13.
+15:Раскладка собрана на общих компонентах 05. В текстовом HTML пока 0 фото и 0 блокеров по `photo_check.py`. Проверку надо повторить на HTML с тремя фото. PNG, визуальный QA и независимая рецензия ожидают Claude после появления подходящих ✓.
+18:python3 projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/src/build.py --html-only
+projects/dadaria-reels/carousels/17-nachala-s-nulya
+build.py
+{
+ "slides": [
+  {
+   "file": "01.png",
+   "step": "Запас на месяц"
+  },
+  {
+   "file": "02.png",
+   "step": "Первые работы"
+  },
+  {
+   "file": "03.png",
+   "step": "Блог"
+  },
+  {
+   "file": "04.png",
+   "step": "Тишина от брендов"
+  },
+  {
+   "file": "05.png",
+   "step": "Первый платный заказ"
+  },
+  {
+   "file": "06.png",
+   "step": "Первый месяц"
+  }
+ ]
+}
+3:20.11.2026 · Codex 024 · HTML-черновик. **Статус: нужно больше ✓ фото.**
+16:## Фото и сборка
+18:Нужны шесть разных ✓ фото Даши без посторонних из `projects/dadaria-reels/media/photo-pool/export-1119/jpg`. На момент проверки из пяти ✓ в `knowledge/photo-pick.json` два ведут в корень пула, три — в папку селфи. В указанной папке ни одного из них нет. Сверены имена в `used-photos.txt`; четыре из пяти уже встречаются в реестре. HTML сейчас текстовый. `photo_check.py` прочитал 0 фото и вернул 0 блокеров. Нужен повторный прогон после добавления фото.
+23:python3 projects/dadaria-reels/carousels/17-nachala-s-nulya/src/build.py --html-only
+projects/dadaria-reels/carousels/18-sama-ili-uchitsya
+build.py
+{
+ "slides": [
+  {
+   "file": "01.png",
+   "step": "Своя картинка"
+  },
+  {
+   "file": "02.png",
+   "step": "Простое движение"
+  },
+  {
+   "file": "03.png",
+   "step": "Нужное движение"
+  },
+  {
+   "file": "04.png",
+   "step": "Тот же персонаж"
+  },
+  {
+   "file": "05.png",
+   "step": "Как автор держит внимание"
+  }
+ ]
+}
+3:20.11.2026 · Codex 025 · HTML-черновик. **Статус — нужно больше ✓ фото.**
+15:## Фото и сборка
+17:В `knowledge/photo-pick.json` пять ✓. В `projects/dadaria-reels/media/photo-pool/export-1119/jpg` совпадений по путям и именам нет. Четыре имени уже есть в `used-photos.txt`: IMG_7689, IMG_0325_night1118, IMG_9702 и IMG_9626. Для пяти слайдов нужны пять разных ✓ фото Даши без посторонних из указанного экспорта. Текущий HTML содержит только текст. `photo_check.py` прочитал 0 фото и вернул 0 блокеров. После добавления фото нужен повторный прогон.
+19:[Сборка](src/build.py) использует те же компоненты раскладки, что № 05. Письменный ритм сверялся с её Telegram. Текст каждого слайда содержит 2–4 предложения, включая заголовок. Расшифровка № 2 машинная, фрагменты требуют сверки на слух. PNG, визуальный QA и независимая рецензия — этап Claude.
+22:python3 projects/dadaria-reels/carousels/18-sama-ili-uchitsya/src/build.py --html-only
+"""Проверка фото карусели кодом (t-photo-checks-code): повтор кадра (в этой и в других каруселях), тёмное, мелкое, отклонённое.
+Запуск: engine/remotion/.venv/bin/python tools/photo_check.py <папка карусели> [--json]   → qa/photos.json, код 1 при блокерах.
+Картинки берутся из html/*.html (src="file://…"), шрифты и svg пропускаются. Хэш — dHash 8×8, повтор при расстоянии ≤ 6.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageStat
+
+CAROUSELS = Path(__file__).resolve().parent.parent / "projects/dadaria-reels/carousels"
+IMG = re.compile(r'(?:src="|url\([\'"]?)file://([^"\')]+\.(?:jpe?g|png|webp|heic|avif))', re.I)
+SKIP = ("/fonts/", "claude", "logo", "icon", "sticker")
+
+
+def images(folder: Path) -> dict[str, list[str]]:
+    """{путь картинки: [слайды]} по html текущей сборки."""
+    out: dict[str, list[str]] = {}
+    for h in sorted((folder / "html").glob("*.html")):
+        for p in IMG.findall(h.read_text(errors="ignore")):
+            if not any(s in p.lower() for s in SKIP):
+                out.setdefault(p, []).append(h.stem)
+    return out
+
+
+def dhash(p: str) -> int | None:
+    try:
+        im = Image.open(p).convert("L").resize((9, 8))
+    except Exception:
+        return None
+    px = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
+    return sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
+
+
+def check(folder: Path) -> dict:
+    folder = Path(folder).resolve()
+    mine = images(folder)
+    rej = set()
+    rf = folder / "rejected-assets.json"
+    if rf.is_file():
+        rej = {Path(r.get("file", "")).stem for r in json.loads(rf.read_text()).get("rejected", [])}
+    others: list[tuple[int, str, str]] = []
+    for f in CAROUSELS.iterdir():
+        if f.is_dir() and f != folder and f.name[:2].isdigit():
+            for p in images(f):
+                h = dhash(p)
+                if h is not None:
+                    others.append((h, f.name, p))
+    rows, blockers, seen = [], [], []
+    for p, slides in mine.items():
+        r = dict(file=p, slides=slides, problems=[])
+        h = dhash(p) if Path(p).is_file() else None
+        if not Path(p).is_file():
+            r["warn"] = "файла нет (исходники убраны после выдачи?)"
+        else:
+            im = Image.open(p)
+            lum = ImageStat.Stat(im.convert("L")).mean[0]
+            if lum < 55:
+                r["problems"].append(f"тёмное (яркость {lum:.0f}/255)")
+            if max(im.size) < 1000:
+                r["problems"].append(f"мелкое {im.size[0]}×{im.size[1]}")
+            for h2, name, p2 in others:
+                if bin(h ^ h2).count("1") <= 6:
+                    r["problems"].append(f"повтор кадра из {name} ({Path(p2).name})"); break
+            for h2, p2 in seen:
+                if bin(h ^ h2).count("1") <= 6:
+                    r["problems"].append(f"повтор внутри карусели ({Path(p2).name})"); break
+            seen.append((h, p))
+        if Path(p).stem in rej:
+            r["problems"].append("отклонено ею (rejected-assets.json)")
+        if len(slides) > 1:
+            r["problems"].append(f"на нескольких слайдах: {', '.join(slides)}")
+        rows.append(r)
+        blockers += [f"слайд {','.join(slides)}: {x}" for x in r["problems"]]
+    res = dict(folder=folder.name, photos=len(rows), blockers=blockers, rows=rows)
+    (folder / "qa").mkdir(exist_ok=True)
+    (folder / "qa/photos.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+{
+ "picked": [
+  "IMG_7689.jpg",
+  "IMG_0325_night1118.jpg",
+  "../selfies-1118/jpg/IMG_9702.jpg",
+  "../selfies-1118/jpg/IMG_9626.jpg",
+  "../selfies-1118/jpg/IMG_9431.jpg"
+ ],
+ "rejected": [
+  "IMG_7649.jpg",
+  "IMG_7851.jpg",
+  "IMG_6288_work1118.jpg",
+  "../selfies-1118/jpg/IMG_9619.jpg",
+  "../selfies-1118/jpg/IMG_9621.jpg",
+  "../selfies-1118/jpg/IMG_9623.jpg",
+  "../selfies-1118/jpg/IMG_9429.jpg",
+  "gallery-1119/_contact_01.jpg",
+  "gallery-1119/_contact_00.jpg"
+ ]
+}
+exec
+/bin/zsh -lc "grep -A16 'Текст как в её канале' knowledge/formats/carousels/RULES.md; cat projects/dadaria-reels/carousels/{15,16}-*/story-frame.md; for d in projects/dadaria-reels/carousels/{13,15,16,17,18}-*; do echo \""'$d"; cat "$d/src/build.py"; done' in /Users/darabakaneva/content-factory
+ succeeded in 0ms:
+## Текст как в её канале, больше слов; фото — её ✓ (её слова 20.11)
+- «Тебе в целом на всех каруселях очень мало текста. Либо он сухой, шаблонный». Пишем **тем же способом, что посты Telegram**: корпус её канала `knowledge/cd/tg-channel-2026.jsonl` + её голосовая/сообщение по теме. 2–4 предложения на слайд, мысль доносится словами, а не кадром.
+- Основа — её наговоренный текст (пример: её черновик карусели 13 от 20.11 — «Что будет, если дать нейронке прочитать… Мне стало интересно, потому что…»). Правка минимальная.
+- Фото: только из её отметок ✓ на странице Студии «Фото: выбери» (`knowledge/photo-pick.json`). Её ✓ важнее правил Критика про «крупно/губы»: 20.11 она сама отметила живые смешные селфи.
+# Полгода от раскадровок в Kling 2.5 до Seedance
+
+**Логлайн.** Когда Даша начинала, команда страдала с раскадровками в Kling 2.5. Потом появился Seedance, и Дашу удивило, как быстро инструмент стал доступнее и как быстро стали решаться проблемы. За полгода она увидела, как много маркетологов вокруг неё в Азии занялись ИИ-видео.
+
+**Её мысль.** «Я не верила, что, наверное, это станет так повсеместно». Ответ на `q-int-1118-5`, карточка `t-unpack-6905`.
+
+**Для кого.** Для тех, кто пробовал ИИ-видео на старте или хочет освоить его сейчас. Раскадровки показывают, как было. Доступность Seedance показывает, что изменилось. Наблюдение о маркетологах даёт пример из окружения Даши. Финал приглашает читателя поделиться своим опытом.
+
+| Слайд | Один шаг | Связка |
+|---|---|---|
+| 01 | Не ожидала, что ИИ-видео станет настолько привычным | Поэтому вспоминает, как тяжело было начинать |
+| 02 | Команда мучилась с раскадровками в Kling 2.5 | Но появился Seedance |
+| 03 | Seedance стал доступнее, а проблемы — решаемыми | Даша заметила перемены и среди маркетологов вокруг неё |
+| 04 | За полгода ИИ вошёл в работу маркетологов вокруг неё | Поэтому она видит шанс для тех, кто только осваивает технологию |
+| 05 | Окно для тех, кто хочет освоить новые технологии | «А у вас как идет?» |
+
+## Дословная опора
+
+Основной текст взят из `data.quote` первичного события в Базе. Написание Kling 2.5 и Seedance нормализовано в слайдах. Финальный вопрос взят из корпуса речи.
+
+1. **01. Ожидания.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > Я не верила, что, наверное, это станет так повсеместно. Типа, что это, что так быстро развивьётся технология и что так быстро вещи, которые, ну, какие-то проблемы, да, там, они станут решаемы.
+2. **02. Раскадровки.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > Потому что я, когда начинала, ну, мы делали раскадровки в клиng 2,5. Э-э-э, вообще страдали
+3. **03. Seedance.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > потом появился сиденс
+   >
+   > И я не думала, что он станет, ну, таким дешёвым, например. И что это будет всем доступно, всем, кто хочет.
+   >
+   > что так быстро вещи, которые, ну, какие-то проблемы, да, там, они станут решаемы.
+4. **04. Полгода спустя.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > И вот это я не верила, что это будет так-так быстро, потому что прошло буквально та. Полгода. И всё изменилось.
+   >
+   > То есть у меня в Азии очень много кто из маркетологов, кто это берёт, занимается. Я знаю, что это в мире, наверное, не так сильно, но вокруг меня очень много этого.
+5. **05. Новое окно.** `ev-20261118-133257-6c56` · [База](../../../../base/events/2026-11.jsonl#L5645)
+   > То есть тут новое окно для тех, кто хочет осваивать новые технологии и всё остальное, что столько всего стало доступно.
+
+   Вопрос из `p-003` · [Корпус речи](../../../../knowledge/cd/voice-corpus.jsonl#L576)
+   > а у вас как идет?
+# Как добавить ИИ к навыкам, которые уже есть
+
+**Логлайн.** Обещания научить ИИшкам звучат мимо тех, кто пришёл просто понять, что происходит на рынке. Даша предлагает подумать, как использовать ИИ с навыками, которые уже есть.
+
+**Главная мысль.** Глубина знакомства с ИИ зависит от того, зачем он тебе.  
+**Зритель.** Человек со своей работой и навыками, который хочет понять, сколько внимания уделять ИИ.  
+**Ситуация и осложнение.** Курсы обещают научить ИИшкам, а у части людей нет времени разбираться глубоко.  
+**Поворот.** В её примере запрос на курс был про ориентир на рынке. Получение новой профессии или заработок понадобились бы для другой цели.  
+**Ответ и действие.** Примерить навык к своей жизни и задать себе её вопрос из финала. В источнике есть опыт с курса и открытый вопрос, поэтому финал оставлен вопросом.
+
+## 01 · Обещания
+
+«Вот, вы научитесь ИИшкам». Меня бесят такие приукрашивания. Может быть, большинству людей нужно тупо знать, что они вообще есть. У них даже времени нет разбираться суперглубоко.
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> Меня бесят какие-то, ну, нереалистичные, наверное, а-а, приукрашивания этого всего, когда человек говорит:«Вот, вы научитесь там, яишки», Но большинство людей, может быть, просто базово научиться, да, нужно, Да, ну, тупо знать, может быть, Ччто такое имеется, то есть, ну, не суперглубоко, потому что у них на это даже времени нет.
+
+Связка 01 → 02. **Поэтому** у Даши на курсе частью запроса могло быть просто понимание рынка.
+
+## 02 · Зачем приходили на курс
+
+У меня часто люди не проходили курс, потому что не было времени. Хотели просто быть на волне, чтобы им базово объяснили, что происходит на рынке. Не всем нужно на этом зарабатывать, не всем нужно этим заниматься.
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> Меня часто кто-то не проходил курс, что у него не было времени, просто он хотел, типа, ну, быть на волне, чтобы ему базово объяснили, что происходит на рынке. Но не всем нужно на этом зарабатывать, не всем нужно этим заниматься,
+
+Связка 02 → 03. **Поэтому** если хочется применять ИИ, стоит примерить его к тому, что уже умеешь.
+
+## 03 · Свои ключевые навыки
+
+Можно просто получить навык и понять, как интегрировать его в свою жизнь. Как использовать ИИ с твоими ключевыми навыками?
+
+Источник `base/events/2026-11.jsonl`, `ev-20261118-133126-cc91` (`q-int-1118-7`).
+
+> И если ты, ну, ты должен просто, ну, как бы навык получить и понять, как его интегрировать в свою жизнь. Нкак тебе сменить Полностью всё. А как с твоими уже ключевыми навыками вот это всё использовать?
+
+Ритм сверялся с Telegram Даши (`knowledge/cd/tg-channel-2026.jsonl`, посты от 06.01 и 19.01). В текст слайдов вошла речь из ответа в Студии. «яишки» исправлено на «ИИшкам», в эпизоде про курс восстановлена грамматика. Оборванная фраза перед финальным вопросом опущена.
+projects/dadaria-reels/carousels/13-kanal-kto-ya
+#!/usr/bin/env python3
+"""13: нейронка прочитала мой канал за год. Быстрая карусель: портреты + её фразы из канала."""
+import sys
+from pathlib import Path
+D = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(D.parent))
+from approved_layout import B, palette, screen
+from heardlib import build
+from story_layout import story
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual{flex:1 1 0;min-height:0;overflow:hidden}
+.story-page .visual.photo img{object-fit:cover;object-position:center 30%}
+"""
+G = D.parent.parent / 'media/photo-pool'
+def p(n):
+    return screen(G / n).replace('class="visual"', 'class="visual photo"')
+S = [
+ (p('../selfies-1118/jpg/IMG_9702.jpg'), 'Что будет, если дать нейронке прочитать <em>200 своих постов?</em>',
+  ['Может ли она повторить мой тон речи?'], 'cover', 'Хук'),
+ (p('../selfies-1118/jpg/IMG_9431.jpg'), 'Мне стало интересно.',
+  ['Потому что у нас проблема с формулировками каруселей.',
+   'Очень мало текста. Либо он сухой, шаблонный.'], 'top', 'Проблема'),
+ (p('gallery-1119/IMG_0409.jpg'), 'Я загрузила ей, как я формирую мысли.',
+  ['И она сделала первый пост. Очень хороший.',
+   'И эта карусель тоже написана нами вместе. Я её никак не собирала, только голосом наговорила.'], 'top', 'Что сделала'),
+ (p('IMG_7689.jpg'), 'А ещё мне стало интересно: что если сделать ревью себя?',
+  ['Полностью, через голосовые и посты. Там часы голосовых, всё перевели в текст.',
+   'Просто чтобы лучше понять себя.'], 'top', 'Ревью себя'),
+ (p('../selfies-1118/jpg/IMG_9626.jpg'), 'И она нашла мои же слова.',
+  ['«Самое ценное, что у меня всегда было: Бог и образы в голове, творчество.»',
+   '«Не понимаю как остановиться. Просто быть, не достигая.»'], 'top', 'Что нашла'),
+ (p('gallery-1119/IMG_0587.jpg'), 'Думаю упаковать это в продукт в Telegram.',
+  ['Потому что у многих сейчас нет доступа к Claude в России.',
+   'Было бы вам интересно сделать полный разбор себя? Пишите в комментарии.'], 'top', 'Призыв'),
+]
+if __name__ == '__main__':
+    build(D, [(story(v, t, ps, order=o), step) for v, t, ps, o, step in S], __doc__)
+projects/dadaria-reels/carousels/15-kling-bylo-stalo
+#!/usr/bin/env python3
+"""15. Полгода от раскадровок в Kling 2.5 до Seedance."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(D.parent))
+
+from approved_layout import B, palette, screen
+from heardlib import build
+from story_layout import story
+
+POOL = D.parent.parent / 'media/photo-pool/export-1119/jpg'
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual img{object-fit:cover}
+.story-page.cover{padding-top:160px}
+"""
+
+
+def photo(name, position):
+    return screen(POOL / name).replace(
+        '<img ', f'<img style="object-position:{position}" ', 1,
+    )
+
+
+items = [
+    (story(photo('IMG_8100.jpg', 'center 45%'),
+           'Я не верила, что <em>ИИ-видео</em> станет так повсеместно.', [],
+           order='cover'), 'Ожидания'),
+    (story(photo('IMG_9618.jpg', 'center 55%'),
+           'Когда я начинала, мы делали раскадровки в <em>Kling 2.5</em>.', [
+               'Вообще страдали.',
+           ]), 'Было: раскадровки в Kling 2.5'),
+    (story(photo('IMG_9824.jpg', 'center 58%'),
+           'Потом появился <em>Seedance</em>.', [
+               'Я не думала, что он станет таким дешёвым и что это будет доступно всем, кто хочет.',
+               'И что так быстро проблемы станут решаемы.',
+           ], order='bottom'), 'Стало: Seedance стал доступнее'),
+    (story(photo('IMG_8717.jpg', 'center 55%'),
+           'Прошло буквально <em>полгода.</em> И всё изменилось.', [
+               'В Азии вокруг меня очень много маркетологов занимаются этим.',
+           ]), 'Полгода спустя'),
+    (story(photo('IMG_6296.jpg', 'center 42%'),
+           'Тут новое окно для тех, кто хочет осваивать <em>новые технологии.</em>', [
+               'А у вас как идет?',
+           ], order='bottom'), 'Вопрос читателю'),
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path, default=D)
+    parser.add_argument('--html-only', action='store_true')
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if not args.html_only:
+        build(output, items, __doc__)
+        return
+
+    html_dir = output / 'html'
+    html_dir.mkdir(parents=True, exist_ok=True)
+    structure = []
+    for i, (page, step) in enumerate(items, 1):
+        (html_dir / f'{i:02d}.html').write_text(
+            '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
+            encoding='utf-8',
+        )
+        structure.append({'file': f'{i:02d}.png', 'step': step})
+    (output / 'structure.json').write_text(
+        json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8',
+    )
+
+
+if __name__ == '__main__':
+    main()
+projects/dadaria-reels/carousels/16-ii-k-svoim-navykam
+#!/usr/bin/env python3
+"""16. Как добавить ИИ к навыкам, которые уже есть."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(D.parent))
+
+from approved_layout import B, palette, screen
+from heardlib import build
+from story_layout import story
+
+POOL = D.parent.parent / 'media/photo-pool/export-1119/jpg'
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual img{object-fit:cover}
+.story-page.cover,.story-page.bottom{padding-top:160px}
+"""
+
+# Заполнить именами файлов из export-1119/jpg после отметок ✓ Даши.
+PHOTOS = {}
+
+SLIDES = [
+    ('«Вот, вы научитесь ИИшкам».', [
+        'Меня бесят такие приукрашивания. Может быть, большинству людей нужно тупо знать, что они вообще есть.',
+        'У них даже времени нет разбираться суперглубоко.',
+    ], 'cover', 'Обещания'),
+    ('У меня часто люди не проходили курс, потому что не было времени.', [
+        'Хотели просто быть на волне, чтобы им базово объяснили, <em>что происходит на рынке</em>.',
+        'Не всем нужно на этом зарабатывать, не всем нужно этим заниматься.',
+    ], 'bottom', 'Зачем приходили на курс'),
+    ('Можно просто получить навык и понять, как интегрировать его в свою жизнь.', [
+        'Как использовать ИИ с твоими <em>ключевыми навыками</em>?',
+    ], 'top', 'Свои ключевые навыки'),
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path, default=D)
+    parser.add_argument('--html-only', action='store_true')
+    args = parser.parse_args()
+    output = args.output.resolve()
+
+    items = []
+    for number, (title, paragraphs, order, step) in enumerate(SLIDES, 1):
+        photo = PHOTOS.get(number)
+        visual = screen(POOL / photo) if photo else ''
+        items.append((story(visual, title, paragraphs, order=order), step))
+
+    if not args.html_only:
+        if any(not PHOTOS.get(number) for number in range(1, len(SLIDES) + 1)):
+            parser.error('Нужно больше ✓ фото. См. PASSPORT.md.')
+        build(output, items, __doc__)
+        return
+
+    html_dir = output / 'html'
+    html_dir.mkdir(parents=True, exist_ok=True)
+    structure = []
+    for number, (page, step) in enumerate(items, 1):
+        (html_dir / f'{number:02d}.html').write_text(
+            '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
+            encoding='utf-8',
+        )
+        structure.append({'file': f'{number:02d}.png', 'step': step})
+    (output / 'structure.json').write_text(
+        json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8',
+    )
+
+
+if __name__ == '__main__':
+    main()
+projects/dadaria-reels/carousels/17-nachala-s-nulya
+#!/usr/bin/env python3
+"""17. Сменила деятельность, уехала и начала с нуля."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(D.parent))
+
+from approved_layout import B, palette, screen
+from heardlib import build
+from story_layout import story
+
+POOL = D.parent.parent / 'media/photo-pool/export-1119/jpg'
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual img{object-fit:cover}
+.story-page.cover,.story-page.bottom{padding-top:160px}
+"""
+
+# Заполнить именами файлов из export-1119/jpg после отметок ✓ Даши.
+PHOTOS = {}
+
+SLIDES = [
+    ('У меня осталось денег на месяц жизни.', [
+        'Я выгорела с прошлой работы, у меня было расставание.',
+        'Я улетела на Бали и начала заниматься ИИшкой с нуля.',
+    ], 'cover', 'Запас на месяц'),
+    ('Я ничего не умела делать в ИИ, поэтому пришлось учиться.', [
+        'Первые две-три недели я училась делать разные сэмплы, реализовывать стили, воплощать свои безумные идеи.',
+        'Так у меня появились первые работы и понимание сложности всего процесса.',
+    ], 'top', 'Первые работы'),
+    ('Я сразу начала писать о своих успехах.', [
+        'Писала в Телеграме, вела Threads, в Инстаграме немножко об этом болтала.',
+        'Так у моего Телеграм-канала появились подписчики, а сам канал резко поменял тематику в сторону ИИшки.',
+    ], 'bottom', 'Блог'),
+    ('Первое время у меня никто ничего не заказывал.', [
+        'Я была уверена, что всё-таки умру.',
+        'Примеры, которые я делала для брендов, они тупо игнорировали.',
+    ], 'top', 'Тишина от брендов'),
+    ('На 14-й день я сделала первый платный заказ на нейрофотосессию.', [
+        'Удалось примерить четыре образа.',
+        'Поняла, что нужно повышать чек.',
+        'В ИИ я могу бесконечно сидеть улучшать и экспериментировать.',
+    ], 'bottom', 'Первый платный заказ'),
+    ('На руках у меня было 30 000 за первый месяц.', [
+        'О том, как проходил каждый день моего челленджа, я писала в своём Телеграм-канале.',
+    ], 'top', 'Первый месяц'),
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path, default=D)
+    parser.add_argument('--html-only', action='store_true')
+    args = parser.parse_args()
+    output = args.output.resolve()
+
+    items = []
+    for number, (title, paragraphs, order, step) in enumerate(SLIDES, 1):
+        photo = PHOTOS.get(number)
+        visual = screen(POOL / photo) if photo else ''
+        items.append((story(visual, title, paragraphs, order=order), step))
+
+    if not args.html_only:
+        if any(not PHOTOS.get(number) for number in range(1, len(SLIDES) + 1)):
+            parser.error('Нужно больше ✓ фото. См. PASSPORT.md.')
+        build(output, items, __doc__)
+        return
+
+    html_dir = output / 'html'
+    html_dir.mkdir(parents=True, exist_ok=True)
+    structure = []
+    for number, (page, step) in enumerate(items, 1):
+        (html_dir / f'{number:02d}.html').write_text(
+            '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
+            encoding='utf-8',
+        )
+        structure.append({'file': f'{number:02d}.png', 'step': step})
+    (output / 'structure.json').write_text(
+        json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8',
+    )
+
+
+if __name__ == '__main__':
+    main()
+projects/dadaria-reels/carousels/18-sama-ili-uchitsya
+#!/usr/bin/env python3
+"""18. Что можно сделать самой, а чему нужно учиться."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(D.parent))
+
+from approved_layout import B, palette, screen
+from heardlib import build
+from story_layout import story
+
+POOL = D.parent.parent / 'media/photo-pool'
+EXPORT = POOL / 'export-1119/jpg'
+PICKS = D.parents[3] / 'knowledge/photo-pick.json'
+
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+B.CSS += """
+.story-page .visual img{object-fit:cover}
+.story-page.cover,.story-page.bottom{padding-top:160px}
+"""
+
+# Имена пяти разных файлов из EXPORT после отметок ✓ Даши.
+PHOTOS = {}
+
+SLIDES = [
+    ('Как понять, что в ИИ можно сделать самой, а чему надо учиться?', [
+        'Самостоятельно можно придумать промпт, загрузить его в Gemini и получить картинку от Nano Banana.',
+        'Получится что-то среднее по больнице.',
+    ], 'cover', 'Своя картинка'),
+    ('Картинку можно оживить самой.', [
+        'Можно зайти в Kling, анимировать свою картинку и кое-как смонтировать в CapCut.',
+        'Это будут максимально простые движения.',
+    ], 'top', 'Простое движение'),
+    ('Но сложным анимациям нужно учиться.', [
+        'Например, кадр для нашего заказчика мы делали очень долго.',
+        'Искали, как сделать нужную анимацию.',
+    ], 'bottom', 'Нужное движение'),
+    ('Персонаж похож сам на себя?', [
+        'В одном ролике консистентность персонажа скачет от кадра к кадру.',
+        'В другом персонаж консистентный в каждом кадре, то есть он похож сам на себя.',
+    ], 'top', 'Тот же персонаж'),
+    ('Зритель скучает уже в самом начале и перелистывает.', [
+        'Нет хука, интересного продолжения.',
+        'Когда умеешь грамотно расставить кадры, ты продумываешь каждую секунду.',
+        'Разница между роликами не в нейронке, а в голове того, кто делает ролик.',
+    ], 'bottom', 'Как автор держит внимание'),
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path, default=D)
+    parser.add_argument('--html-only', action='store_true')
+    args = parser.parse_args()
+    output = args.output.resolve()
+
+    approved = {
+        (POOL / path).resolve()
+        for path in json.loads(PICKS.read_text(encoding='utf-8'))['picked']
+    }
+    items = []
+    for number, (title, paragraphs, order, step) in enumerate(SLIDES, 1):
+        name = PHOTOS.get(number)
+        visual = ''
+        if name:
+            photo = (EXPORT / name).resolve()
+            if photo.parent != EXPORT.resolve() or photo not in approved or not photo.is_file():
+                parser.error(f'Фото слайда {number} должно быть в export-1119/jpg и иметь ✓ Даши.')
+            visual = screen(photo)
+        items.append((story(visual, title, paragraphs, order=order), step))
+
+    if not args.html_only:
+        if any(not PHOTOS.get(number) for number in range(1, len(SLIDES) + 1)):
+            parser.error('Нужно больше ✓ фото. См. PASSPORT.md.')
+        build(output, items, __doc__)
+        return
+
+    html_dir = output / 'html'
+    html_dir.mkdir(parents=True, exist_ok=True)
+    structure = []
+    for number, (page, step) in enumerate(items, 1):
+        (html_dir / f'{number:02d}.html').write_text(
+            '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
+            encoding='utf-8',
+        )
+        structure.append({'file': f'{number:02d}.png', 'step': step})
+    (output / 'structure.json').write_text(
+        json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8',
+    )
+
+
+if __name__ == '__main__':
+    main()
+
+exec
+/bin/zsh -lc "sed -n '80,125p' tools/photo_check.py
+grep -A13 -B2 '\"tg-001\"' projects/tg-channel/posts.json | head -20
+head -c 5000 knowledge/cd/tg-channel-2026.jsonl
+ls engine/remotion/.venv/bin/python
+for f in knowledge/rules/studio-board.md projects/dadaria-reels/carousels/15-*/PASSPORT.md; do head -35 \""'$f"; done
+grep -n '"'Сейчас' knowledge/ROADMAP.md
+for p in IMG_7689 IMG_0325_night1118 IMG_9702 IMG_9626 IMG_9431; do find projects/dadaria-reels/media -iname \""'$p.jpg" | head -6; grep -l "$p" projects/dadaria-reels/carousels/[0-9]*/html/*.html | cut -d/ -f4 | sort -u; done
+python3 -c '"'import PIL'" in /Users/darabakaneva/content-factory
+ exited 1 in 491ms:
+    (folder / "qa/photos.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    return res
+
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1]).resolve()
+    res = check(folder)
+    if "--json" in sys.argv:
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+    else:
+        print(f"{res['folder']}: фото {res['photos']}, блокеров {len(res['blockers'])}")
+        for b in res["blockers"]:
+            print(" -", b)
+    sys.exit(1 if res["blockers"] else 0)
+ "posts": [
+  {
+   "id": "tg-001",
+   "date": "19.11.2026",
+   "title": "Выход Anthropic на биржу",
+   "status": "approved",
+   "text": "АНТРОПИК ВЫШЕЛ НА БИРЖУ. НЕПЛОХО ЖИВЕМ 🤣\n\nприкиньте, компания, в которой я каждый день сижу в клод коде и собираю себе студию, сегодня стоит 1,5 триллиона долларов\n\n1) их оценили в $83 за акцию, это выше, чем сами планировали (было 70-78)\n2) это второе по размеру IPO в истории. первое было в июне, SpaceX (карл, в одном году!)\n3) триллионных компаний в мире сейчас больше десятка. в 2017 не было ни одной\n\nа теперь сравните. Кока-Коле 140 лет, ее знает каждая бабушка в моем маленьком городе\nАнтропику 5 лет. и про него моя мама до сих пор не слышала\n\nи вот это меня прям будоражит. нейронки все больше и больше проникают в нашу жизнь, тихо так, через ноутбук, через телефон, через «спроси у чата»\nрасстановка сил скоро может поменяться. мастодонты прошлых времен продавали газировку и бургеры, а новые продают мозги в аренду\n\nне знаю, куплю ли я их акции (я не финансист, не советую, сама думаю), но то, что мы живем внутри этого сдвига литосферной плиты, это факттс\n\nа вы бы купили? 👇🏻\n\nps: пока я писала этот пост, клод исправлял мне карусель. символично",
+   "sources": [
+    "https://fortune.com/2026/11/18/anthropic-prices-ipo-83-per-share-1-5-trillion/",
+    "https://www.cnbc.com/2026/11/16/anthropic-ipo-date-price-range.html",
+    "https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo",
+    "https://officechai.com/stories/from-having-no-trillion-dollar-companies-in-2017-there-are-now-17-in-2026/"
+   ],
+   "note": "Факты проверены 19.11. Строки «моя мама не слышала» и «пока я писала, клод исправлял карусель» придуманы для живости — поправь, если не так."
+  },
+  {
+{"date": "02.01.2026 03:19:37 UTC+07:00", "text": "🎙️Создаем свой дейтинг?😁"}
+{"date": "04.01.2026 03:59:34 UTC+07:00", "text": "Пришел мой генетический тест ШОК😱 \n\nПодарила его себе пол года назад на день рождения в надежде увидеть какие-нибудь интересные корни (желательно не русские, в идеале еврейские)\n\nНо, к сожалению, я на 95% русская \n\nпомимо этого дали предсказания по нарушению здоровья, 12-20% вероятности возникновения заболеваний (не оч интересно)\n\nсказали что я предок неандертальцев и мои гены похожи на гены боксеров и лыжников\n\nКак бы…да…\n\nДолжны были сделать за 90 дней, в итоге пришел он только в этом году, поэтому я разочаровалась еще месяц назад из-за долгого ожидания 😹\n\nпоэтому неприятно мне было в целом не так сильно. Купила по рекомендации Топлеса, будто бы себя не оправдало, в следующий раз подумаю дважды и почитаю отзывы заранее\n\nСтоили эти пару секунд разочарования 10к₽ 🤠🤑 если не знаете где найти причину для неудомения в этом году - пользуйтесь"}
+{"date": "04.01.2026 23:40:56 UTC+07:00", "text": "Никогда бы не могла подумать что так сильно буду любить Москву.\n\nЭто реально слом во мне, никогда не понимала этот город, а сейчас столько людей/воспоминаний тут накопилось, что мне трудно его отпускать 💔\n\nИ в очередной раз сталкиваюсь лицом к лицу с решением: улетать или нет?"}
+{"date": "05.01.2026 04:40:29 UTC+07:00", "text": "трудологизм в январе 2026\n\nчто думаете на этот счет? \n\nобщаюсь с чатом на тему трудоголизма и гипперактивности. \n\nвижу как многие люди вокруг выбрали работать с ранних чисел января, вместо отдыха, и я с начала года на таком же вайбе\n\nно не потому что хочу, а потому что не понимаю как остановиться. просто быть, не достигая. просто ничего не делать. не суетиться и не решать задачи. мне кажется я жестко отстану от остальных\n\nпоследний месяц мне сложнее засыпать, отдыхать и это рождает ряд сложностей: тревогу, перегруз, внутреннюю критику\n\nя взялась работать над этим: купила часы для отслеживания фаз и качества сна, начала читать книгу про легкий дофамин, поставила ограничения на соцсети (которое успешно игнорирую) и по ночам обсуждаю эту тему с чатом \n\nно пока только формирую новый график жизни и мысли в голове, чтобы себя не съесть\n\nв идеале:\n- ограничить и почистить соц сети, никого не читать и не смотреть\n- уехать в природу и провести время там одной\n- убрать телефон и пожить без него пару дней вообще\n\nпосмотрим насколько это осуществимо..."}
+{"date": "06.01.2026 01:21:37 UTC+07:00", "text": "4 вывода о клубах по подписке \n\nЯ состою сейчас в 3-х:\n- Кешью (по рилсам) от Тимочко \n- Аномалия от Гребенюка\n- NeuroCity club по нейронкам от Беляка (выхожу)\n(и вышла из Рилсгарда)\n\n1) Всегда смотри аналоги. И покупай у того, чьи результаты стиля/съемки/вайба тебе нравятся\n\nэкономить в этом плане - хреновое дело\n\nесли человек сфокусированно делает один формат, а ты хочешь чтобы он научил тебя д�engine/remotion/.venv/bin/python
+# Доска, лента правок и план в Студии
+
+При разборе ленты Студии, работе с карточками, записи выводов и подведении итогов дня.
+
+   **Доска сама (17.11, её слова: «чтобы ты сам подключался и делал их без моего одобрения… чтобы работа всегда перманентно шла»):** ответил ей → взять верхнюю карточку «Ключевое» без траты/удаления и делать; после блока задач — короткий список «Сделано» в ответе и в «План».
+
+   **Лента правок (решение 11.11.2026, аудит `knowledge/research/2026-11-11-аудит-завода.md`):** `tools/factory note pending`
+   и `tools/factory work list` → открытые правки и заказы **первой строкой ответа**;
+   **плюс `tools/factory clicks`** (её нажатия без исполнителя: перемонтировать, шрифт, своя вставка — `knowledge/architecture/clicks-v0.1.md`, 15.11)
+   **плюс `tools/factory note news --mark`** — ВСЕ её действия в Студии с прошлого раза (ответы по вставкам, имена стилей, оценки;
+   разбор 14.11: `pending` видит 2 типа из 16); стили называть по `tools/factory style list`; сторож `tools/factory work wait` в фоне на
+   весь чат. Правка гасится только `tools/factory note resolve <id> applied|rejected "что сделано / почему нет"` после проверки
+   кадром — заказ закроется сам. «Собрал» ≠ «сделал». Архитектура `knowledge/architecture/notes-ribbon-v0.1.md`.
+
+- **каждая её просьба, идея или гипотеза → сразу карточка на доске** «Задачи и идеи» (`knowledge/plan.json` → `tasks`, решение
+  11.11: «все мои идеи очень важно отмечать… чтобы они не терялись, я это уже третий раз говорю»): заголовок коротко по SMART
+  (≤ 80 знаков, суть, а не её фраза), `done_when`, `stage` (этап А–Д), `board`, цитата в `quote`. Статус и цвет меняет Claude
+  сразу, как меняется дело. Идеи из пузыря (`raw: true`) — переформулировать по SMART в начале следующего ответа.
+  HANDOFF не хранит задачи сам — ссылается на карточки. Этапы и задачи — про продукт, не про названия стилей;
+- **сообщение, пришедшее посреди работы** (рендер, сборка) → карточки по всем его пунктам в тот же ответ, до возврата к работе
+  (её слова 17.11: «если их не можешь в моменте обработать, записывай… все мои сообщения… не хочу, чтобы ты пропускал»);
+- **итог исследования, разбора рефа или замера** → карточка в `knowledge/findings.json` (страница Студии «Выводы»: суть, что берём, вопрос
+  ей), её решение 17.11: «записывать все выводы в студии на отдельной странице карточками»;
+
+3. **Итог дня в Студии → «План»** (решение пользователя 11.11.2026: «чтобы мы в конце дня его тоже как-то заполняли… сегодня мы
+   разобрались с задачей… Завтра… ключевая задача такая-то… Я на этом прям настаиваю»): в `knowledge/plan.json` — запись дня
+   (`days`: что сделали её словами, без кодовых имён; `plan` — **3 id карточек доски** из «Ключевое», потом «Важное», решение 11.11: «план на день собирать из важных задач на доске»), `focus` (одна ключевая задача на завтра), статусы задач; новая её
+   просьба или гипотеза → сразу задача в `tasks` с её словами. Записи дней не удаляются.
+
+## Её выбор в Студии = заказ, без её сообщения (её слова 20.11)
+«Если ты мне даёшь возможность выбирать, мои ответы сразу автоматически должны подгружаться к тебе… не должно быть такого, что я тебе писала: всё, готово».
+- Каждый шаг работы начинать с чтения её отметок: `knowledge/photo-pick.json` (фото ✓/✕), `projects/tg-channel/posts.json` и `knowledge/threads.json` (одобрено/правка), `tools/factory clicks`, `tools/factory note`. Новое — брать в работу сразу.
+- Каждая новая кнопка выбора в Студии: сохранять под замком (параллельные клики), писать событие в Базу с `topic` и `quote`, проверять стресс-тестом 20 параллельных нажатий до показа ей. 20.11 из её 116 нажатий в «Фото: выбери» сохранилось 14 — так больше нельзя.
+# Карусель 15 «Полгода от раскадровок в Kling 2.5 до Seedance»
+
+20.11.2026 · Codex 028 · После правок по Критику обновлены исходник и пять HTML-слайдов. Архив предыдущей версии — [old-codex-before-critic-1120/](old-codex-before-critic-1120/).
+
+Первичное событие `ev-20261118-133257-6c56` отвечает на `q-int-1118-5`. Карточка Студии `t-unpack-6905`. [Раскадровка с дословной опорой по слайдам](story-frame.md). Прежде команда страдала с раскадровками в Kling 2.5. С появлением Seedance Даша говорит о доступности и о том, как быстро проблемы станут решаемы. В финале — её вопрос из записи `p-003`.
+
+Раскладка на общих компонентах 05. Фото из `projects/dadaria-reels/media/photo-pool/export-1119/jpg`. Даты по EXIF.
+
+| Слайд | Фото | Зачем |
+|---|---|---|
+| 01 | IMG_8100, 17.10.2026 | Даша в зеркале за рабочим ноутбуком, личная точка входа |
+| 02 | IMG_9618, 05.11.2026 | Ноутбук на кровати, иллюстрация к началу работы над раскадровками |
+| 03 | IMG_9824, 08.11.2026 | Видео на экране ноутбука, иллюстрация к смене инструмента |
+| 04 | IMG_8717, 26.10.2026 | Работа за ноутбуком в быту, иллюстрация к наблюдению о повседневности |
+| 05 | IMG_6296, 28.09.2026 | Ноутбук у окна, визуальная рифма с её «новым окном» |
+
+Открыто — **нужны ✓ фото на 3,4,5**. Критик отметил на 03 чужой YouTube, на 04 колени и еду, на 05 тёмный экран. Из пяти отмеченных ✓ четыре уже есть в `used-photos.txt`. Одного свободного кадра `IMG_9431.jpg` недостаточно для замены всех трёх, поэтому сохранён текущий набор.
+
+На 02 фото служит иллюстрацией к работе с раскадровками. Текущие PNG, QA и отчёт Критика относятся к предыдущей версии. Новый рендер, визуальную проверку и независимую рецензию проводит Claude.
+
+```sh
+python3 projects/dadaria-reels/carousels/15-kling-bylo-stalo/src/build.py --html-only
+```
+53:### Сейчас (19.11.2026)
+333:- Краткосрочный («Сейчас»): её просмотр нарезок в Студии; заказы 12 и 13; музыка на слух; удлинить №11 и №15.
+337:- Краткосрочный («Сейчас»): её оценка «Лайфхак Opus — Подкастный»; разобрать 50 непогашенных правок (`tools/factory note pending`: tf-* 7.11, пастор 9–10.11, подкаст №1, 4, 6, 9, 11); №8 пастора «0:35 скачут кадры»; затем партия своих исходников в «Подкастном»; шаги аудита 5 (правила нарезок → Проверяющий) и 6 (чистка Студии, сначала макет).
+341:- Краткосрочный («Сейчас»): ждёт её «делаем» на шаги 1–8 и её решений: список форматов, судьба стиля Тенфолда (оставить для роликов про инструменты со штатива или закрыть). Первый шаг после «делаем» — опись всех правил с предложенным слоем. Instagram и сборку роликов ведёт другой чат.
+348:- Краткосрочный («Сейчас»): дежурный разбирает 4 заказа Тенфолда (tf-advice, tf-scripts, tf-wife, tf-trends; ответ «берём» на 0:38 уточнить); затем «Назад» с памятью, отчёт `video marks`.
+351:- Сейчас: чистовой рендер (`t-final-render`) → перерендер пастора (`t-rerender-pastor`) → музыка по формату (`t-music-rules`).
+359:### Сейчас (13.11 день)
+projects/dadaria-reels/media/photo-pool/IMG_7689.jpg
+13-kanal-kto-ya
+projects/dadaria-reels/media/photo-pool/IMG_0325_night1118.jpg
+projects/dadaria-reels/media/selfies-1118/jpg/IMG_9702.jpg
+08-auditoriya
+13-kanal-kto-ya
+projects/dadaria-reels/media/selfies-1118/jpg/IMG_9626.jpg
+13-kanal-kto-ya
+projects/dadaria-reels/media/selfies-1118/jpg/IMG_9431.jpg
+13-kanal-kto-ya
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import PIL
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/zsh -lc "sed -n '53,68p' knowledge/ROADMAP.md
+engine/remotion/.venv/bin/python -c 'import PIL'
+for op in 'note pending' 'work list' clicks; do FACTORY_ACTOR=codex tools/factory "'${=op} 2>&1 | head -6; done
+git config --local core.hooksPath .githooks
+engine/remotion/.venv/bin/python - <<'"'PY'
+import sys,json
+from PIL import Image,ImageStat
+sys.path.insert(0,'tools')
+import photo_check as p
+root=p.CAROUSELS.parent/'media/photo-pool'
+others=[(d.name,f,p.dhash(f)) for d in p.CAROUSELS.glob('[0-9]*') for f in p.images(d)]
+for n in json.load(open('knowledge/photo-pick.json'))['picked']:
+ f=(root/n).resolve(); im=Image.open(f); h=p.dhash(str(f)); print(n, im.size,ImageStat.Stat(im.convert('L')).mean[0],[(d,x.rsplit('/',1)[-1]) for d,x,y in others if y is not None and (h"'^y).bit_count()<=6])
+print([(f,ImageStat.Stat(Image.open(f).convert('"'L')).mean[0]) for f in p.images(next(p.CAROUSELS.glob('15-*'))) if p.Path(f).is_file()])
+PY" in /Users/darabakaneva/content-factory
+ succeeded in 4905ms:
+### Сейчас (19.11.2026)
+
+- Codex 025: для карусели 18 готовы сверка роликов № 2 и № 22, исходники и текстовый HTML. Открыты ✓ фото, PNG, визуальный QA и независимая рецензия. [Передача](sessions/HANDOFF-2026-11-20-CODEX-025-карусель-sama-ili-uchitsya.md)
+
+- Codex 024: для карусели 17 готовы расшифровка, источники и текстовый HTML. Открыты ✓ фото, PNG, визуальный QA и независимая рецензия. [Передача](sessions/HANDOFF-2026-11-20-CODEX-024-карусель-nachala-s-nulya.md)
+
+- Codex 018: редактор карусели умеет сохранять и сбрасывать положение блоков. Claude перезапускает Студию и проверяет перетаскивание на кадре. [Передача](sessions/HANDOFF-2026-11-19-CODEX-018-задача-18.md).
+
+- Codex 017: строка «Codex сейчас» на странице «Мне» собрана. Claude перезапускает Студию и проверяет её на снимке. [Передача](sessions/HANDOFF-2026-11-19-CODEX-017-задача-17.md).
+
+- Codex 013: третий круг 03, 05 и 08 готов в исходниках. Для Claude открыты сборка, проверка кадров и независимый Критик. [Передача](sessions/HANDOFF-2026-11-19-CODEX-013-карусели-третий-круг.md).
+
+- Codex 012: второй круг 03, 05, 06, 08 и 10 подготовлен в исходниках. Claude проверяет кадры и добавляет недостающие экраны. [Передача](sessions/HANDOFF-2026-11-19-CODEX-012-карусели-второй-круг-по-критику.md).
+
+- Codex 011: восемь фото из пула добавлены в исходники 03, 05, 06 и 08. Для 10 по-прежнему нужна обложка «Демагогии» или экран релиза. Проверка фото дала 0 блокеров во всех пяти. [Передача](sessions/HANDOFF-2026-11-19-CODEX-011-фото-по-каруселям-из-пула.md).
+
+ev-20261114-232340-9dd4  11-14T23:23  video:closeness/love-later  [waiting]  90 секунд — слишком много; проба выглядит как презентация и не подходит. YouTube нужен отдельной видимой вкладкой: оригинал и результат рядом, не в разговорных роликах.
+ev-20261117-183610-6315  11-17T18:36  project:dadaria-reels  [working]  не сейчас пока
+ev-20261117-184957-5099  11-17T18:49  project:dadaria-reels  [working]  тест ответа, проверка
+ev-20261118-141150-ee4a  11-18T14:11  project:dadaria-reels  [working]  ес вообще не подходит, он непонятная тема, непонятно зачем. Я это не могу снять, потому что мне нужно снимать как обзор и-ии непонятна суть, короче. Поэтому не берём, вообще, убираем. акие рефы не берём. Это никак не связано вообще даже с темой моей.
+ev-20261118-141306-6010  11-18T14:13  project:dadaria-reels  [working]  Это прикольно, но смотри, у нас ты на референсе говоришь: 24 000 просмотров». Я хочу, чтобы у нас были референсы от 100 000 просмотров, начинаясь с минимум. Плюс, ну, типа, это ролик про то, как устроиться в клот. Я не думаю, что кто-то вообще об этом думает.
+ev-20261118-141334-fdf0  11-18T14:13  project:dadaria-reels  [working]  Это очень полезно попробовать будет. Я бы даже, возможно, нам в доску записала, попробовать этот сервис с поиском, ну, извлённости, да, системы нашей. Но я могу как будто снимать только про то, что я пробовала сама, и понимаю целевую аудиторию. Ну, наверное, нужно будет сначала я сейчас пойду распаковку произведу, мы поймём целевую аудиторию. И-и-и уже потом, наверное, будем смотреть, че снимать.
+ev-20261113-132425-481f  11-13T13:24  video:dadaria-reels/tf-ref3-boardgames  rework  → waiting
+ev-20261115-000726-fd40  11-15T00:07  shelf:youtube  patterns  → waiting
+ev-20261118-133939-ccbe  11-18T13:39  project:dadaria-reels  auto  → plan
+ev-20261119-014202-2283  11-19T01:42  project:dadaria-reels  auto  → plan
+ev-20261119-193023-656c  11-19T19:30  video:mult-reels/flipnote-test  rework  → requested
+11-16T15:11  video:dadaria-reels/tf-ultra-photos  перемонтировать ролик
+неотработанных нажатий: 1
+error: could not lock config file .git/config: Operation not permitted
+IMG_7689.jpg (2250, 3000) 158.63775125925926 [('13-kanal-kto-ya', 'IMG_7689.jpg')]
+IMG_0325_night1118.jpg (2250, 3000) 147.01458044444445 [('07-zhenskaya-druzhba', 'friends-indoors.jpg')]
+../selfies-1118/jpg/IMG_9702.jpg (2400, 1800) 83.23234027777778 [('13-kanal-kto-ya', 'IMG_9702.jpg')]
+../selfies-1118/jpg/IMG_9626.jpg (2400, 1800) 116.98540277777778 [('13-kanal-kto-ya', 'IMG_9626.jpg')]
+../selfies-1118/jpg/IMG_9431.jpg (2400, 1800) 169.09005370370372 [('13-kanal-kto-ya', 'IMG_9431.jpg')]
+[('/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_8100.jpg', 100.49643), ('/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_9618.jpg', 132.35758033333335), ('/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_9824.jpg', 124.28906233333333), ('/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_8717.jpg', 131.51836066666667), ('/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_6296.jpg', 81.15606466666667)]
+
+codex
+Все пять ✓ уже заняты. Последний кадр совпадает по хэшу с фото из карусели 07. Оставлю текущие фото в 15, а в 16–18 сохраню текстовые слайды до новых ✓. В паспортах укажу, какие кадры нужны.
+exec
+/bin/zsh -lc "cat > /tmp/codex031.py <<'PY'
+from pathlib import Path
+root = Path('projects/dadaria-reels/carousels')
+slides = {
+15: [
+('Когда я начинала делать <em>ИИ-видео</em>, мы делали раскадровки в Kling 2.5.', ['Вообще страдали. Я тогда не верила, что всё так быстро разовьётся.'], 'cover', 'Раскадровки в Kling 2.5'),
+('Потом появился <em>Seedance</em>.', ['Я не думала, что он станет таким дешёвым.', 'Что он будет доступен всем, кто хочет.'], 'top', 'Появился Seedance'),
+('И я не думала, что так быстро начнут решаться проблемы, с которыми мы возились.', ['Прошло буквально <em>полгода</em>. И всё изменилось.'], 'bottom', 'Полгода спустя'),
+('У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-видео.', ['В мире, наверное, это пока не так сильно заметно. Но вокруг меня этого очень много.'], 'top', 'Что заметила в Азии'),
+('Тут новое окно для тех, кто хочет осваивать <em>новые технологии</em>.', ['Столько всего стало доступно. А у вас как идёт?'], 'bottom', 'Вопрос читателю'),
+],
+16: [
+('Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ИИшкам».', ['Может быть, большинству людей нужно тупо знать, что такое вообще есть.', 'У них даже времени нет разбираться суперглубоко.'], 'cover', 'Обещания'),
+('У меня на курсе часто так и было: у человека не было времени его пройти.', ['Он просто хотел быть на волне, чтобы ему базово объяснили, <em>что происходит на рынке</em>. Не всем же нужно на этом зарабатывать.'], 'bottom', 'Зачем приходили на курс'),
+('Можно просто получить навык и понять, как его интегрировать в свою жизнь.', ['Зачем тебе полностью всё менять? Как с твоими уже <em>ключевыми навыками</em> вот это всё использовать?'], 'top', 'Свои ключевые навыки'),
+],
+17: [
+('У меня осталось денег на <em>месяц жизни</em>.', ['Я выгорела с прошлой работы, у меня было расставание.', 'Я улетела на Бали начинать всё с нуля и занялась ИИшкой.'], 'cover', 'Запас на месяц'),
+('Я ничего не умела делать в ИИ.', ['Первые две-три недели училась делать сэмплы, пробовала разные стили и воплощала свои безумные идеи.', 'Так у меня появились первые работы, и я стала понимать, насколько это всё сложно.'], 'top', 'Первые работы'),
+('И я сразу же начала писать о своих успехах.', ['Писала в Телеграме, вела Threads и в Инстаграме немножко об этом болтала.', 'Так у моего канала появились подписчики, а сам он резко ушёл в сторону ИИшки.'], 'bottom', 'Блог'),
+('Первое время я была уверена, что всё-таки умру.', ['У меня никто ничего не заказывал. Я делала примеры для брендов, а они их тупо игнорировали.'], 'top', 'Тишина от брендов'),
+('На 14-й день челленджа я сделала <em>первый платный заказ</em> на нейрофотосессию.', ['Удалось примерить четыре образа.', 'Поняла, что нужно повышать чек, потому что в ИИ я могу бесконечно сидеть, улучшать и экспериментировать.'], 'bottom', 'Первый платный заказ'),
+('На руках у меня со всего этого было <em>30 000 за месяц</em>.', ['О том, как проходил каждый день челленджа, я писала в своём Телеграме.'], 'top', 'Первый месяц'),
+],
+18: [
+('Что можно сделать самой в ИИ, а чему надо учиться?', ['Можно самой придумать промпт, загрузить его в Gemini и получить картинку от Nano Banana.', 'Получится что-то шаблонное, среднее по больнице.'], 'cover', 'Своя картинка'),
+('С этой картинкой можно зайти в Kling и оживить её.', ['Ну и кое-как смонтировать в CapCut. Это будут максимально простые движения.'], 'top', 'Простое движение'),
+('А если тебе нужно конкретное движение?', ['Мы один кадр для заказчика делали очень долго. Искали, как вообще сделать нужную анимацию.'], 'bottom', 'Нужное движение'),
+('А теперь посмотри на персонажа в соседних кадрах.', ['В одном ролике он скачет от кадра к кадру.', 'В другом он похож сам на себя в каждом кадре. Вот это и есть <em>консистентность</em>.'], 'top', 'Тот же персонаж'),
+('Нет хука, нет интересного продолжения, и зритель уже в самом начале скучает и перелистывает.', ['Когда умеешь расставить кадры по динамике, ты продумываешь каждую секунду.', 'Разница между роликами не в нейронке, а в голове того, кто делает ролик.'], 'bottom', 'Как автор держит внимание'),
+]}
+photos = [('IMG_8100.jpg','center 45%'),('IMG_9618.jpg','center 55%'),('IMG_9824.jpg','center 58%'),('IMG_8717.jpg','center 55%'),('IMG_6296.jpg','center 42%')]
+for number, rows in slides.items():
+    folder = next(root.glob(f'{number}-*'))
+    build = folder / 'src/build.py'
+    old = build.read_text()
+    lines = []
+    for index, (title, body, order, step) in enumerate(rows):
+        if number == 15:
+            name, pos = photos[index]
+            lines.append(f'    (story(photo({name"'!r}, {pos!r}),'"')
+            lines.append(f'           {title"'!r}, ['"')
+            lines.extend(f'               {s"'!r},'"' for s in body)
+            lines.append(f'           ], order={order"'!r}), {step!r}),'"')
+        else:
+            lines.append(f'    ({title"'!r}, ['"')
+            lines.extend(f'        {s"'!r},'"' for s in body)
+            lines.append(f'    ], {order"'!r}, {step!r}),'"')
+    start = 'items = [' if number == 15 else 'SLIDES = ['
+    begin = old.index(start) + len(start)
+    end = old.index('\\n]', begin)
+    build.write_text(old[:begin] + '\\n' + '\\n'.join(lines) + old[end:])
+    frame = folder / 'story-frame.md'
+    s = frame.read_text()
+    section = '\\n\\n## Редакция 20.11 · Текст слайдов\\n\\n'
+    for index, (title, body, _, step) in enumerate(rows, 1):
+        section += f'### {index:02d} · {step}\\n\\n' + '\\n\\n'.join([title, *body]).replace('<em>', '').replace('</em>', '') + '\\n\\n'
+    if number == 15:
+        section += 'Дословная опора финала сохранилась. Реплики о скорости перемен перенесены на слайд 03, наблюдение о маркетологах осталось на 04.\\n'
+    frame.write_text(s.rstrip() + section.rstrip() + '\\n')
+    passport = folder / 'PASSPORT.md'
+    s = passport.read_text()
+    if number == 15:
+        begin = s.index('Открыто —')
+        end = s.index('\\n"'```sh'"', begin)
+        s = s[:begin] + ('**Нужны её ✓ на слайды 01–05.** Сохранены текущие пять кадров из таблицы. '
+            'Все пять отметок в текущем выборе конфликтуют с фото других каруселей.\\n\\n'
+            'Codex 031 обновил текст и HTML. PNG, визуальный QA и Критик относятся к этапу Claude.\\n') + s[end:]
+    else:
+        begin = s.index('\\n', s.index('20.11.2026'))
+        intro = s[:s.index('20.11.2026')] + '20.11.2026 · Codex 031 · Обновлённый текстовый HTML.'
+        photo_start = s.index('Нужны три разных фото' if number == 16 else ('Нужны шесть разных' if number == 17 else 'В "'`knowledge/photo-pick.json`'"'))
+        photo_end = s.index('\\n"'```sh'"', photo_start)
+        listen = ' Фрагменты машинной расшифровки № 2 требуют сверки на слух.' if number == 18 else ''
+        s = intro + s[begin:photo_start] + (f'**Нужны её ✓ на все {len(rows)} слайдов.** Все пять отмеченных кадров конфликтуют с фото других каруселей. '
+            'Сохранён текстовый HTML без фото и схем. '
+            f'PNG, визуальный QA и Критик относятся к этапу Claude.{listen}\\n') + s[photo_end:]
+    passport.write_text(s)
+PY
+python3 /tmp/codex031.py
+for d in projects/dadaria-reels/carousels/{15,16,17,18}-*; do python3 \""'$d/src/build.py" --html-only || exit; done
+python3 tools/check.py' in /Users/darabakaneva/content-factory
+ succeeded in 3068ms:
+Целостность Студии: 6 предупреждений (не нарушения)
+ ~ рендер без записи в Базе: ad-spoteeq-v7-телефон.mp4
+ ~ заказ без движения > 2 ч: video:dadaria-reels/tf-ref3-boardgames (waiting, с 2026-11-13T17:58)
+ ~ заказ без движения > 2 ч: shelf:youtube (waiting, с 2026-11-16T13:36)
+ ~ заказ без движения > 2 ч: project:dadaria-reels (plan, с 2026-11-19T20:14)
+ ~ заказ без движения > 2 ч: project:dadaria-reels (plan, с 2026-11-19T20:14)
+ ~ заказ без движения > 2 ч: video:mult-reels/flipnote-test (requested, с 2026-11-19T19:30)
+Проверка дома: всё в порядке
+
+exec
+/bin/zsh -lc "engine/remotion/.venv/bin/python - <<'PY'
+import sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,'tools')
+import photo_check
+failed=False
+for number in range(15,19):
+    folder=next(photo_check.CAROUSELS.glob(f'{number}-*'))
+    with patch.object(Path, 'write_text'):
+        report=photo_check.check(folder)
+    print(folder.name, report['photos'], 'фото,', len(report['blockers']), 'блокеров', report['blockers'])
+    failed |= bool(report['blockers'])
+sys.exit(failed)
+PY
+for d in projects/dadaria-reels/carousels/{15,16,17,18}-*; do ls \""'$d/html"; grep -n '"'Нужны её' \""'$d/PASSPORT.md"; done' in /Users/darabakaneva/content-factory
+ succeeded in 5896ms:
+15-kling-bylo-stalo 5 фото, 0 блокеров []
+16-ii-k-svoim-navykam 0 фото, 0 блокеров []
+17-nachala-s-nulya 0 фото, 0 блокеров []
+18-sama-ili-uchitsya 0 фото, 0 блокеров []
+01.html
+02.html
+03.html
+04.html
+05.html
+17:**Нужны её ✓ на слайды 01–05.** Сохранены текущие пять кадров из таблицы. Все пять отметок в текущем выборе конфликтуют с фото других каруселей.
+01.html
+02.html
+03.html
+13:**Нужны её ✓ на все 3 слайдов.** Все пять отмеченных кадров конфликтуют с фото других каруселей. Сохранён текстовый HTML без фото и схем. PNG, визуальный QA и Критик относятся к этапу Claude.
+01.html
+02.html
+03.html
+04.html
+05.html
+06.html
+18:**Нужны её ✓ на все 6 слайдов.** Все пять отмеченных кадров конфликтуют с фото других каруселей. Сохранён текстовый HTML без фото и схем. PNG, визуальный QA и Критик относятся к этапу Claude.
+01.html
+02.html
+03.html
+04.html
+05.html
+17:**Нужны её ✓ на все 5 слайдов.** Все пять отмеченных кадров конфликтуют с фото других каруселей. Сохранён текстовый HTML без фото и схем. PNG, визуальный QA и Критик относятся к этапу Claude. Фрагменты машинной расшифровки № 2 требуют сверки на слух.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+for n, old, new in [
+    (15, 'В мире, наверное, это пока не так сильно заметно. Но вокруг меня этого очень много.', 'Не знаю, насколько это повсеместно в мире, но я вокруг себя вижу этого очень много.'),
+    (16, 'тупо знать, что такое вообще есть.', 'тупо знать, что ИИ вообще есть.'),
+]:
+    folder=next(Path('projects/dadaria-reels/carousels').glob(f'{n}-*'))
+    for f in ('src/build.py','story-frame.md'):
+        p=folder/f
+        p.write_text(p.read_text().replace(old,new))
+PY
+for d in projects/dadaria-reels/carousels/{15,16,17,18}-*; do python3 \""'$d/src/build.py" --html-only || exit; done
+cat > knowledge/sessions/HANDOFF-2026-11-20-CODEX-031-карусели-15-18-по-новому-правилу.md <<'"'EOF'
+# Передача Codex 031 · Карусели 15–18 · 20.11.2026
+
+## К чему пришли
+
+- Переписаны 19 слайдов по голосовым источникам из "'`story-frame.md`. Для ритма сверены карусель 13, пост `tg-001` и корпус Telegram Даши. На слайдах по 2–4 предложения. Актуальный текст записан в конце каждого `story-frame.md`.
+- Собран HTML. В 15 оставлены пять текущих фото по условию задания. В 16–18 исходный HTML был текстовым и таким остался. Схем нет. В каждом паспорте указано «нужны её ✓».
+- Свободных ✓ нет. `IMG_7689.jpg`, `IMG_9702.jpg`, `IMG_9626.jpg` и `IMG_9431.jpg` уже стоят в 13. `IMG_0325_night1118.jpg` совпадает по dHash с `friends-indoors.jpg` в 07.
+- `tools/photo_check.py` вернул 0 блокеров во всех четырёх каруселях. Для 15 проверено 5 кадров, для 16–18 фото пока нет. Проверка выполнена без перезаписи старых QA-отчётов. `python3 tools/check.py` прошёл без нарушений, с шестью предупреждениями Студии по имеющимся заказам и рендеру.
+- PNG, визуальный QA и Критик ждут Claude. В 15 имеющиеся отчёты и PNG относятся к прежнему тексту. ACK Claude на этот этап пока не получен.
+
+## Файлы
+
+| Карусель | Исходник | Текст и источники | Паспорт |
+|---|---|---|---|
+| 15 · Kling и Seedance | [src/build.py](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/src/build.py) | [story-frame.md](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/story-frame.md) | [PASSPORT.md](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/PASSPORT.md) |
+| 16 · ИИ к своим навыкам | [src/build.py](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/src/build.py) | [story-frame.md](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/story-frame.md) | [PASSPORT.md](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/PASSPORT.md) |
+| 17 · Начала с нуля | [src/build.py](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/src/build.py) | [story-frame.md](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/story-frame.md) | [PASSPORT.md](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/PASSPORT.md) |
+| 18 · Сама или учиться | [src/build.py](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/src/build.py) | [story-frame.md](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/story-frame.md) | [PASSPORT.md](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/PASSPORT.md) |
+
+Рядом с каждым паспортом обновлены `html/*.html` и пересобран `structure.json`. Исходники фото остались на прежних путях.
+
+## Открыто
+
+1. Нужны новые ✓ Даши для 19 слайдов (5, 3, 6 и 5). При подборе сверить все карусели по `tools/photo_check.py`. Если новые отметки снова укажут на файлы вне `export-1119/jpg`, учесть фактический путь из `knowledge/photo-pick.json` в сборке.
+2. Claude собирает PNG и проверяет читаемость более длинного текста. Для 18 по возможности сверить машинную расшифровку № 2 на слух. Затем визуальный QA и независимый Критик.
+EOF
+python3 - <<'"'PY'
+from pathlib import Path
+p=Path('knowledge/ROADMAP.md')
+s=p.read_text()
+h='### Сейчас (19.11.2026)\\n'
+entry='\\n- Codex 031: текст 19 слайдов каруселей 15–18 обновлён, HTML собран. Свободных ✓ нет. PNG, визуальный QA и независимая рецензия — этап Claude. [Передача](sessions/HANDOFF-2026-11-20-CODEX-031-карусели-15-18-по-новому-правилу.md)\\n'
+p.write_text(s.replace(h,h+entry,1))
+PY
+python3 tools/check.py" in /Users/darabakaneva/content-factory
+ succeeded in 2013ms:
+Целостность Студии: 6 предупреждений (не нарушения)
+ ~ рендер без записи в Базе: ad-spoteeq-v7-телефон.mp4
+ ~ заказ без движения > 2 ч: video:dadaria-reels/tf-ref3-boardgames (waiting, с 2026-11-13T17:58)
+ ~ заказ без движения > 2 ч: shelf:youtube (waiting, с 2026-11-16T13:36)
+ ~ заказ без движения > 2 ч: project:dadaria-reels (plan, с 2026-11-19T20:14)
+ ~ заказ без движения > 2 ч: project:dadaria-reels (plan, с 2026-11-19T20:14)
+ ~ заказ без движения > 2 ч: video:mult-reels/flipnote-test (requested, с 2026-11-19T19:30)
+Проверка дома: всё в порядке
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json,re,runpy,sys
+from pathlib import Path
+root=Path('projects/dadaria-reels/carousels')
+for n,count in [(15,5),(16,3),(17,6),(18,5)]:
+    d=next(root.glob(f'{n}-*'))
+    meta=json.loads((d/'structure.json').read_text())
+    assert len(meta['slides'])==count
+    files=sorted((d/'html').glob('*.html'))
+    assert len(files)==count
+    for f in files:
+        s=f.read_text().split('</style>',1)[1]
+        assert '<svg' not in s and ('<img ' in s)==(n==15),f
+        body=re.sub('<["'^>]+>'"',' ',s)
+        sentences=len(re.findall(r'[."'!?](?!'"\\d)',body))
+        assert 2<=sentences<=4,(f,sentences,body)
+    print(n,count,'слайдов · 2–4 предложения')
+PY
+git diff --check" in /Users/darabakaneva/content-factory
+ succeeded in 466ms:
+15 5 слайдов · 2–4 предложения
+16 3 слайдов · 2–4 предложения
+17 6 слайдов · 2–4 предложения
+18 5 слайдов · 2–4 предложения
+
+codex
+ACK — Codex принял переработку каруселей 15–18.
+
+Переписал 19 слайдов по голосовым источникам Даши и собрал HTML. На каждом слайде 2–4 предложения. Схем нет.
+
+Свободных ✓ не нашлось. В 15 остались пять текущих фото, в 16–18 пока только текст. Во всех паспортах отмечено «нужны её ✓». `photo_check.py` вернул 0 блокеров. В 16–18 проверять фото пока нечего.
+
+PNG, визуальный QA и Критик остаются за Claude. Итог и список файлов — в [передаче Codex 031](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-20-CODEX-031-карусели-15-18-по-новому-правилу.md).
+tokens used
+56 087
+ACK — Codex принял переработку каруселей 15–18.
+
+Переписал 19 слайдов по голосовым источникам Даши и собрал HTML. На каждом слайде 2–4 предложения. Схем нет.
+
+Свободных ✓ не нашлось. В 15 остались пять текущих фото, в 16–18 пока только текст. Во всех паспортах отмечено «нужны её ✓». `photo_check.py` вернул 0 блокеров. В 16–18 проверять фото пока нечего.
+
+PNG, визуальный QA и Критик остаются за Claude. Итог и список файлов — в [передаче Codex 031](/Users/darabakaneva/content-factory/knowledge/sessions/HANDOFF-2026-11-20-CODEX-031-карусели-15-18-по-новому-правилу.md).

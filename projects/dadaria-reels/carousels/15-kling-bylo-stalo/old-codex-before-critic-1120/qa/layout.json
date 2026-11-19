@@ -1,0 +1,278 @@
+{
+  "revision": "cfc804c29caa6775aef9651c1ab7888e5efab86602e55f4bee8a42e0f1bdccd8",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1130,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Я не верила, что ИИ-видео станет так повсеместно.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я не верила, что",
+            "font_size": 60,
+            "pixels": 5531,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ИИ-видео",
+            "font_size": 60,
+            "pixels": 3838,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "станет так повсеместно.",
+            "font_size": 60,
+            "pixels": 8887,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 432.234375,
+          "text": "Когда я начинала, мы делали раскадровки в Kling 2.5.Вообще страда",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Когда я начинала, мы делали раскадровки в",
+            "font_size": 60,
+            "pixels": 7683,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда я начинала, мы делали раскадровки в",
+            "font_size": 60,
+            "pixels": 7993,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Kling 2.5",
+            "font_size": 60,
+            "pixels": 2779,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 60,
+            "pixels": 10,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вообще страдали.",
+            "font_size": 37,
+            "pixels": 2737,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1130,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Потом появился Seedance.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Потом появился",
+            "font_size": 60,
+            "pixels": 6668,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Seedance",
+            "font_size": 60,
+            "pixels": 3425,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ".",
+            "font_size": 60,
+            "pixels": 12,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 488.46875,
+          "text": "Прошло буквально полгода. И всё изменилось.В Азии вокруг меня оче",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Прошло буквально",
+            "font_size": 60,
+            "pixels": 7270,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "полгода.",
+            "font_size": 60,
+            "pixels": 3197,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И всё изменилось.",
+            "font_size": 60,
+            "pixels": 1928,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И всё изменилось.",
+            "font_size": 60,
+            "pixels": 4733,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В Азии вокруг меня очень много маркетологов занимаются этим.",
+            "font_size": 37,
+            "pixels": 6394,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В Азии вокруг меня очень много маркетологов занимаются этим.",
+            "font_size": 37,
+            "pixels": 2484,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Столько всего стало доступно.Тут новое окно для тех, кто хочет ос",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Столько всего стало",
+            "font_size": 60,
+            "pixels": 7223,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "доступно.",
+            "font_size": 60,
+            "pixels": 3730,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Тут новое окно для тех, кто хочет осваивать новые технологии.",
+            "font_size": 37,
+            "pixels": 6406,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Тут новое окно для тех, кто хочет осваивать новые технологии.",
+            "font_size": 37,
+            "pixels": 1581,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

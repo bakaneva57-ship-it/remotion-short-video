@@ -1,5 +1,5 @@
 {
-  "revision": "68e46b2cee2556a158a2bd8950d0e9274b977f6b7fe626893d2069bc774bbcf0",
+  "revision": "bf91b380c80b5cf848915ef63982e11813fe23729851efd3045798e4f3ad86d5",
   "slides": [
     {
       "slide": 1,
@@ -167,83 +167,6 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 356.46875,
-          "text": "Вот с чего я бы началаСначала описала бы, что случилось, потом по",
-          "class": "tb"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "Вот с чего я бы начала",
-            "font_size": 60,
-            "pixels": 7714,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Сначала описала бы, что случилось, потом попросила бы Клода написать в",
-            "font_size": 37,
-            "pixels": 5529,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Сначала описала бы, что случилось, потом попросила бы Клода написать в",
-            "font_size": 37,
-            "pixels": 6123,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Пример запроса",
-            "font_size": 30,
-            "pixels": 1881,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "«Вот что случилось с заказом. Объясни это в чате поддержки и расскажи ",
-            "font_size": 37,
-            "pixels": 5055,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "«Вот что случилось с заказом. Объясни это в чате поддержки и расскажи ",
-            "font_size": 37,
-            "pixels": 5217,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "«Вот что случилось с заказом. Объясни это в чате поддержки и расскажи ",
-            "font_size": 37,
-            "pixels": 1795,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 5,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
           "bottom": 422.46875,
           "text": "В поддержку пошёл Claude в ChromeОн по сути заходит, сам общается",
           "class": "tb"
@@ -291,116 +214,7 @@
       }
     },
     {
-      "slide": 6,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
-          "text": "Кто с кем переписываетсяЯ говорю с Клодом. С поддержкой он общает",
-          "class": "tb"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "Кто с кем переписывается",
-            "font_size": 60,
-            "pixels": 3270,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Кто с кем переписывается",
-            "font_size": 60,
-            "pixels": 6526,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я говорю с Клодом. С поддержкой он общается сам.",
-            "font_size": 37,
-            "pixels": 6660,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я говорю с Клодом. С поддержкой он общается сам.",
-            "font_size": 37,
-            "pixels": 560,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Схема",
-            "font_size": 30,
-            "pixels": 707,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "01",
-            "font_size": 38,
-            "pixels": 447,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я объясняю, что случилось",
-            "font_size": 38,
-            "pixels": 3163,
-            "p10_ratio": 12.67,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "02",
-            "font_size": 38,
-            "pixels": 535,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Claude общается с поддержкой в Chrome",
-            "font_size": 38,
-            "pixels": 5329,
-            "p10_ratio": 12.67,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "03",
-            "font_size": 38,
-            "pixels": 533,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Claude пересказывает мне ответ по-русски",
-            "font_size": 38,
-            "pixels": 5305,
-            "p10_ratio": 12.67,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 7,
+      "slide": 5,
       "blocks": [
         {
           "x": 64,
@@ -445,159 +259,13 @@
       }
     },
     {
-      "slide": 8,
+      "slide": 6,
       "blocks": [
         {
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 422.46875,
-          "text": "Что рассказать Клоду про заказЕсли будешь пробовать, начни с того",
-          "class": "tb"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "Что рассказать Клоду про заказ",
-            "font_size": 60,
-            "pixels": 8761,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что рассказать Клоду про заказ",
-            "font_size": 60,
-            "pixels": 1743,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если будешь пробовать, начни с того, что ты знаешь про свой заказ.",
-            "font_size": 37,
-            "pixels": 5754,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если будешь пробовать, начни с того, что ты знаешь про свой заказ.",
-            "font_size": 37,
-            "pixels": 3070,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что добавить в свой запрос",
-            "font_size": 30,
-            "pixels": 2844,
-            "p10_ratio": 6.19,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что я ожидала получить",
-            "font_size": 37,
-            "pixels": 2832,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что произошло с заказом",
-            "font_size": 37,
-            "pixels": 2975,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что хочу спросить у поддержки",
-            "font_size": 37,
-            "pixels": 3768,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 9,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 478.703125,
-          "text": "А если нужно что-то решить, я выберу самаЕсли поддержка предложит",
-          "class": "tb"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "А если нужно что-то решить, я выберу сама",
-            "font_size": 60,
-            "pixels": 7106,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "А если нужно что-то решить, я выберу сама",
-            "font_size": 60,
-            "pixels": 8097,
-            "p10_ratio": 14.24,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если поддержка предложит поменять что-то в заказе, я попрошу Клода сна",
-            "font_size": 37,
-            "pixels": 6367,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если поддержка предложит поменять что-то в заказе, я попрошу Клода сна",
-            "font_size": 37,
-            "pixels": 6238,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Если поддержка предложит поменять что-то в заказе, я попрошу Клода сна",
-            "font_size": 37,
-            "pixels": 1432,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 10,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "bottom": 366.234375,
           "text": "Хочешь посмотреть, как я работаю с Claude?Напиши «СТУДИЯ» в дирек",
           "class": "tb"
         }
@@ -641,17 +309,9 @@
             "passed": true
           },
           {
-            "text": "в директ. Эту историю я тоже наговорила голосом.",
+            "text": "в директ.",
             "font_size": 37,
-            "pixels": 3914,
-            "p10_ratio": 14.58,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "в директ. Эту историю я тоже наговорила голосом.",
-            "font_size": 37,
-            "pixels": 2853,
+            "pixels": 1286,
             "p10_ratio": 14.58,
             "bad_fraction": 0,
             "passed": true

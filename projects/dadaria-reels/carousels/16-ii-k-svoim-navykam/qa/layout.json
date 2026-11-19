@@ -1,0 +1,268 @@
+{
+  "revision": "0f7f322885132ef5bbf45339af53c33134d9758758a439a5d435e2e39e61d092",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 672.9375,
+          "text": "Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ИИшка",
+            "font_size": 60,
+            "pixels": 5601,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ИИшка",
+            "font_size": 60,
+            "pixels": 9334,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ИИшка",
+            "font_size": 60,
+            "pixels": 5955,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Меня бесят эти приукрашивания, когда говорят: «Вот, вы научитесь ИИшка",
+            "font_size": 60,
+            "pixels": 7430,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, большинству людей нужно тупо знать, что ИИ вообще есть.",
+            "font_size": 37,
+            "pixels": 6185,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, большинству людей нужно тупо знать, что ИИ вообще есть.",
+            "font_size": 37,
+            "pixels": 3453,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них даже времени нет разбираться суперглубоко.",
+            "font_size": 37,
+            "pixels": 5123,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них даже времени нет разбираться суперглубоко.",
+            "font_size": 37,
+            "pixels": 1983,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 544.703125,
+          "text": "У меня на курсе часто так и было: у человека не было времени его ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня на курсе часто так и было: у человека не было времени его пройт",
+            "font_size": 60,
+            "pixels": 7378,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня на курсе часто так и было: у человека не было времени его пройт",
+            "font_size": 60,
+            "pixels": 8784,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня на курсе часто так и было: у человека не было времени его пройт",
+            "font_size": 60,
+            "pixels": 9967,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он просто хотел быть на волне, чтобы ему базово объяснили,",
+            "font_size": 37,
+            "pixels": 6387,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он просто хотел быть на волне, чтобы ему базово объяснили,",
+            "font_size": 37,
+            "pixels": 1588,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "что происходит на рынке",
+            "font_size": 37,
+            "pixels": 3393,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Не всем же нужно на этом зарабатывать.",
+            "font_size": 37,
+            "pixels": 1545,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": ". Не всем же нужно на этом зарабатывать.",
+            "font_size": 37,
+            "pixels": 3936,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 610.703125,
+          "text": "Можно просто получить навык и понять, как его интегрировать в сво",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Можно просто получить навык и понять, как его интегрировать в свою жиз",
+            "font_size": 60,
+            "pixels": 9371,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно просто получить навык и понять, как его интегрировать в свою жиз",
+            "font_size": 60,
+            "pixels": 8882,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно просто получить навык и понять, как его интегрировать в свою жиз",
+            "font_size": 60,
+            "pixels": 8613,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно просто получить навык и понять, как его интегрировать в свою жиз",
+            "font_size": 60,
+            "pixels": 2589,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зачем тебе полностью всё менять? Как с твоими уже",
+            "font_size": 37,
+            "pixels": 6389,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зачем тебе полностью всё менять? Как с твоими уже",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "ключевыми навыками",
+            "font_size": 37,
+            "pixels": 3226,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вот это всё использовать?",
+            "font_size": 37,
+            "pixels": 1372,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "вот это всё использовать?",
+            "font_size": 37,
+            "pixels": 2000,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

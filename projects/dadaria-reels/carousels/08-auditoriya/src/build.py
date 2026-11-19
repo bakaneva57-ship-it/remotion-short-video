@@ -15,6 +15,7 @@ B.CSS += """
 .story-page .visual.photo img {object-fit:cover;object-position:center 44%}
 .story-page .visual.studio-screen{display:grid;place-items:center;background:transparent}
 .story-page .visual.studio-screen img{min-height:0;max-height:100%;object-fit:contain}
+.story-page .visual.studio-screen.bright img{filter:brightness(1.35) contrast(1.05)}
 .story-page .visual.studio-screen.pair{grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:16px;align-content:start}
 .story-page .visual.metric strong{position:absolute;left:38px;bottom:36px;padding:14px 28px;
  color:#fffaf1;background:#49262c;border-radius:16px;font:400 86px/1 Anticva,Georgia,serif}
@@ -30,7 +31,7 @@ def photo(name):
 
 
 def studio_slide(file, title, copy, *, detail=None):
-    frames = screen(D / 'src' / file).replace('class="visual"', 'class="visual studio-screen"')
+    frames = screen(D / 'src' / file).replace('class="visual"', 'class="visual studio-screen' + (' bright' if 'plan' in file else '') + '"')
     if detail:
         frames = frames.replace('studio-screen"', 'studio-screen pair"').replace(
             '</figure>', f'<img src="{(D / "src" / detail).as_uri()}" alt=""></figure>')
