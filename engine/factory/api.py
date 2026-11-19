@@ -2005,6 +2005,9 @@ def _deliver_on_mark(video_id: str) -> str | None:
         return None
     E.emit("decision.recorded", video_id, {"topic": "выдача", "quote": f"готовый файл в ЧИСТОВЫЕ: {name}", "kind": "delivered", "file": name},
            actor="claude", source="Студия: отметка → выдача")
+    # 19.11 её слова: «реклама ушла из "мне"… его вообще нигде нет» — «Готовые» показывают только чистовую версию
+    E.emit("video.version_rendered", video_id, {"version": str(last["data"].get("version", "")), "path": str(RENDERS / "ЧИСТОВЫЕ" / name),
+           "kind": "final", "plan_path": str(last["data"].get("plan_path", "")), "note": "чистовая по её отметке"}, actor="claude", source="Студия: отметка → Готовые")
     return name
 
 
