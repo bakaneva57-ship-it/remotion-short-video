@@ -37,6 +37,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
   const [busy, setBusy] = useState(false);
   const [fold, setFoldState] = useState(() => getFold(c));
   const [showDone, setShowDone] = useState(false);
+  const [draft, setDraft] = useState(false);
   const setFold = (v: boolean) => { setFoldState(v); putFold(c, v); };
   const n = c.slides.length;
   const openNotes = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
@@ -82,9 +83,9 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
           <p className="small muted">Редакторская оценка понятности, речи и оформления. Охваты не прогнозирует.</p>
           {Object.entries(c.review.criteria ?? {}).map(([key, value]) => <p className="small" key={key}>{value.reason} · {value.score}/100</p>)}
         </details>}
-        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Исправляю замечания перед показом. Здесь появится проверенная версия.</p>}
+        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Исправляю замечания перед показом. Здесь появится проверенная версия. <button className="small-btn" onClick={() => setDraft(!draft)}>{draft ? "Скрыть черновик" : "Показать черновик (ещё не проверен)"}</button></p>}
       </div>}
-      {c.review?.allowed !== false && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
+      {(c.review?.allowed !== false || draft) && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
           <div key={f} style={{ position: "relative", flex: "none" }}>
             <img src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}
@@ -177,13 +178,13 @@ const stateOf = (c: Carousel, tasks: Task[]): [string, string, string] => {
   const num = c.name.slice(0, 2);
   const her = tasks.find((t) => t.status === "ждёт тебя" && new RegExp(`арусел[а-я]* ${Number(num)}\\b|\\b${num}\\b`).test(t.title));
   const open = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
-  if (her) return ["her", "Ждёт тебя", her.title];
+  if (her) return ["her", "Нужно от тебя", (her.title.split(":").slice(1).join(":").trim() || her.title) + " — смотреть пока нечего, см. список в карусели"];
   if (open.length) return ["work", "В работе", `твоих правок: ${open.length} — ${open.some((x) => !x.status || x.status === "waiting") ? "есть ещё не взятые" : "все взяты"}`];
   if (c.published) return ["posted", "Выложена", ""];
   if (c.review?.allowed === false) return ["work", "В работе", "довожу до допуска Критика"];
   return ["ready", "Готово — смотри", c.review?.taste_score ? `Критик ${c.review.taste_score}` : ""];
 };
-const GROUPS: [string, string, string][] = [["her", "Ждёт тебя", "#b3261e"], ["work", "В работе у меня", "#1f6feb"], ["ready", "Готово — смотри", "#1a7f37"], ["posted", "Выложены", "#777"]];
+const GROUPS: [string, string, string][] = [["her", "Нужно от тебя (не смотреть)", "#b3261e"], ["work", "В работе у меня", "#1f6feb"], ["ready", "Готово — смотри", "#1a7f37"], ["posted", "Выложены", "#777"]];
 function Summary({ data, tasks }: { data: Carousel[]; tasks: Task[] }) {
   const topics = tasks.filter((t) => !["done", "dropped", "later"].includes(t.status) && (/^Карусель:/.test(t.title) || (t.id.startsWith("t-note") && /карусел/i.test(t.title))));
   return <div className="card" style={{ marginBottom: 12, padding: "10px 12px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
