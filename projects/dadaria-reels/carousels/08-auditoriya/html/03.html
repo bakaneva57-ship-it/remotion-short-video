@@ -56,13 +56,12 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#f8f5f0;--mat:#ece8df;--accent:#954230;--on-black:#ffbca8}
-.story-page .visual { background: transparent; border-radius: 0 }
+.story-page.text-only { justify-content: center }
+.story-page.text-only h2 { font-size: 78px }
 .story-page.studio-screen { justify-content: center; gap: 34px }
-.story-page.studio-screen .visual { flex: 0 1 auto; border-radius: 22px;
+.story-page.studio-screen .visual { flex: 0 1 auto; background: transparent;
  box-shadow: 0 0 0 2px #d9d3c6, 0 10px 30px rgba(60,40,30,.12) }
-.story-page.studio-screen .visual img { width: 100%; height: auto; max-height: 820px }
-.story-page.studio-screen.player { display: grid; grid-template-columns: 430px 1fr;
- align-items: center; padding-top: 120px }
-.story-page.studio-screen.player .visual img { max-height: 960px }
-.studio-portrait img { filter: blur(18px); transform: scale(1.08) }
-</style><section class="story-page"><div class="tb" data-block><h2>Я тоже гналась за количеством</h2><p><span>У моего аккаунта был охват <em>5 млн за месяц</em>. Я смотрела на эту цифру, а близкого общения с людьми от этого больше не становилось.</span></p></div><div class="zone"><img class="ph" src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/author1515/her-cover.jpg" style="object-position:50% 32%;"></div><div class="fade"></div></section>
+.story-page.studio-screen .visual img { width: 100%; height: auto; max-height: 760px }
+.story-page.studio-screen.player { display: grid; grid-template-columns: 430px minmax(0, 1fr);
+ align-items: center }
+</style><section class="story-page text-only"><div class="tb" data-block><h2>У моего аккаунта был охват <em>от 5 млн в месяц</em></h2><p><span>Я тоже гналась за количеством. Но этот охват не давал мне реальных связей.</span></p></div></section>

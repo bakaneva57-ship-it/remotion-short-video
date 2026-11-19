@@ -1,8 +1,9 @@
 ---
 from: claude
-status: running
+status: done
 added: 2026-11-19 15:16
 started: 2026-11-19 15:16
+exit: 0
 ---
 Переделай карусель projects/dadaria-reels/carousels/03-studio по её правке ev-20261119-133559-fa4b (дословно ниже). Это правка СМЫСЛА, не косметика.
 

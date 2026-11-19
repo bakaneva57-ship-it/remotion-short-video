@@ -56,9 +56,10 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff8ee;--mat:#f3e9e3;--accent:#9c3054;--on-black:#ffd3e6}
-.story-page .budget{display:grid;align-content:center;padding:38px}
-.budget table{width:100%;border-collapse:collapse;font-size:36px;text-align:left}
-.budget th,.budget td{padding:22px 12px;border-bottom:2px solid #d5bdb5}
-.budget th{color:#9c3054}
-.budget td:not(:first-child){text-align:center;color:#615052}
-</style><section class="story-page bottom"><div class="tb" data-block><h2>После анимации остаётся монтаж</h2><p><span>В Too Slow слова появляются под трек. Я бы заложила в смету и время на то, чтобы увязать движение, звук и надписи.</span></p></div><figure class="visual"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/sound.jpg" alt=""></figure></section>
+.story-page.text-only { justify-content: center }
+.story-page.text-only h2 { font-size: 76px }
+.story-page .visual.frame-pair {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px
+}
+.story-page .visual.frame-pair img { min-height: 0 }
+</style><section class="story-page"><div class="tb" data-block><h2>Героиню должно быть легко узнать</h2><p><span>Оставила ей чёлку, очки и розовую тачку. Даже когда план меняется, видно, что это всё ещё она.</span></p></div><figure class="visual frame-pair"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/hero.jpg" alt="Героиня в розовой машине во время погони"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/end.jpg" alt="Та же героиня в очках рядом с машиной"></figure></section>

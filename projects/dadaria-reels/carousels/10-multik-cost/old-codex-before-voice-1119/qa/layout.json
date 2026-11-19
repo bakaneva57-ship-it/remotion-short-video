@@ -1,0 +1,584 @@
+{
+  "revision": "cf64caa9067dfcf3fb1dca0cc2429690b58789445780f4ad8619fe616159bfb8",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Как посчитать стоимость мультика?На 10-секундной пробе Too Slow п",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как посчитать стоимость",
+            "font_size": 60,
+            "pixels": 5399,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как посчитать стоимость",
+            "font_size": 60,
+            "pixels": 4198,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "мультика",
+            "font_size": 60,
+            "pixels": 3568,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 160,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На 10-секундной пробе Too Slow покажу, из чего я бы собрала смету.",
+            "font_size": 37,
+            "pixels": 6631,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На 10-секундной пробе Too Slow покажу, из чего я бы собрала смету.",
+            "font_size": 37,
+            "pixels": 2483,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Сначала я выбрала кусок трекаВ черновике Too Slow фраза про скоро",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сначала я выбрала кусок трека",
+            "font_size": 60,
+            "pixels": 8696,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала я выбрала кусок трека",
+            "font_size": 60,
+            "pixels": 1991,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "font_size": 37,
+            "pixels": 6555,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "font_size": 37,
+            "pixels": 6268,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "font_size": 37,
+            "pixels": 2093,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Героиню надо узнать в каждом кадреОчки, чёлка, розовая тачка. Есл",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Героиню надо узнать в каждом кадре",
+            "font_size": 60,
+            "pixels": 8339,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Героиню надо узнать в каждом кадре",
+            "font_size": 60,
+            "pixels": 5271,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "font_size": 37,
+            "pixels": 6397,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "font_size": 37,
+            "pixels": 6533,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "font_size": 37,
+            "pixels": 2079,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 534.9375,
+          "text": "Я бы считала все попыткиЕсли делать сцены через генератор, в смет",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я бы считала все попытки",
+            "font_size": 60,
+            "pixels": 5887,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы считала все попытки",
+            "font_size": 60,
+            "pixels": 3814,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "font_size": 37,
+            "pixels": 6805,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "font_size": 37,
+            "pixels": 6721,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "font_size": 37,
+            "pixels": 6897,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "font_size": 37,
+            "pixels": 2309,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "После анимации остаётся монтажВ Too Slow слова появляются под тре",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "После анимации остаётся монтаж",
+            "font_size": 60,
+            "pixels": 6465,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "После анимации остаётся монтаж",
+            "font_size": 60,
+            "pixels": 6482,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
+            "font_size": 37,
+            "pixels": 5974,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
+            "font_size": 37,
+            "pixels": 6135,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
+            "font_size": 37,
+            "pixels": 3746,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 478.703125,
+          "text": "Что записать перед стартомДля каждой строки сделай две колонки: с",
+          "class": "tb"
+        },
+        {
+          "x": 102,
+          "y": 669.84375,
+          "right": 978,
+          "bottom": 1114.84375,
+          "text": "ЭтапВремяДеньгиСценарий и рефы······Персонаж и кадры······Попытки",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что записать перед стартом",
+            "font_size": 60,
+            "pixels": 6903,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что записать перед стартом",
+            "font_size": 60,
+            "pixels": 3003,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "font_size": 37,
+            "pixels": 6765,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "font_size": 37,
+            "pixels": 6501,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "font_size": 37,
+            "pixels": 2620,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Этап",
+            "font_size": 36,
+            "pixels": 777,
+            "p10_ratio": 5.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Время",
+            "font_size": 36,
+            "pixels": 1189,
+            "p10_ratio": 5.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Деньги",
+            "font_size": 36,
+            "pixels": 1278,
+            "p10_ratio": 5.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сценарий и рефы",
+            "font_size": 36,
+            "pixels": 1621,
+            "p10_ratio": 12.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Персонаж и кадры",
+            "font_size": 36,
+            "pixels": 1730,
+            "p10_ratio": 12.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попытки и анимация",
+            "font_size": 36,
+            "pixels": 1943,
+            "p10_ratio": 12.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Звук и монтаж",
+            "font_size": 36,
+            "pixels": 1288,
+            "p10_ratio": 12.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "···",
+            "font_size": 36,
+            "pixels": 24,
+            "p10_ratio": 6.33,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 961.296875,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Сначала посчитай 10 секундСохрани список и попробуй на одной сцен",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сначала посчитай",
+            "font_size": 60,
+            "pixels": 6715,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 секунд",
+            "font_size": 60,
+            "pixels": 681,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 секунд",
+            "font_size": 60,
+            "pixels": 2600,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "font_size": 37,
+            "pixels": 6034,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "font_size": 37,
+            "pixels": 6306,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "font_size": 37,
+            "pixels": 5667,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

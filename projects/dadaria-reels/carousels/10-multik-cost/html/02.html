@@ -56,9 +56,10 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff8ee;--mat:#f3e9e3;--accent:#9c3054;--on-black:#ffd3e6}
-.story-page .budget{display:grid;align-content:center;padding:38px}
-.budget table{width:100%;border-collapse:collapse;font-size:36px;text-align:left}
-.budget th,.budget td{padding:22px 12px;border-bottom:2px solid #d5bdb5}
-.budget th{color:#9c3054}
-.budget td:not(:first-child){text-align:center;color:#615052}
-</style><section class="story-page"><div class="tb" data-block><h2>Сначала я выбрала кусок трека</h2><p><span>В черновике Too Slow фраза про скорость стала погоней, а строчка про ускорители подсказала кадр с ракетой.</span></p></div><figure class="visual"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/story.jpg" alt=""></figure></section>
+.story-page.text-only { justify-content: center }
+.story-page.text-only h2 { font-size: 76px }
+.story-page .visual.frame-pair {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px
+}
+.story-page .visual.frame-pair img { min-height: 0 }
+</style><section class="story-page text-only"><div class="tb" data-block><h2>У меня есть трек <em>«Демагогия»</em></h2><p><span>Я артистка, и мой трек уже есть на всех площадках. Для снипета я взяла отрывок, который начинается с «Too slow!».</span></p></div></section>

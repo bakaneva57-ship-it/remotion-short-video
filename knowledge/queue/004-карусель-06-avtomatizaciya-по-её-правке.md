@@ -1,7 +1,9 @@
 ---
 from: claude
-status: new
+status: done
 added: 2026-11-19 15:16
+started: 2026-11-19 15:26
+exit: 0
 ---
 Переделай карусель projects/dadaria-reels/carousels/06-avtomatizaciya по её правке ev-20261119-151333-592a (дословно ниже). Это правка СМЫСЛА, не косметика.
 

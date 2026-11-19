@@ -1,15 +1,15 @@
 {
-  "revision": "cf64caa9067dfcf3fb1dca0cc2429690b58789445780f4ad8619fe616159bfb8",
+  "revision": "e22593282e5942678e8e32dab6bc356ea9490817a67fb1fd752ee9b983cbab58",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 64,
-          "y": 1017.53125,
+          "y": 961.296875,
           "right": 1016,
           "bottom": 1280,
-          "text": "Как посчитать стоимость мультика?На 10-секундной пробе Too Slow п",
+          "text": "Я сделала себе мультик с нейронкамиЯ сама его вообще не рисовала.",
           "class": "tb"
         }
       ],
@@ -20,49 +20,49 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Как посчитать стоимость",
+            "text": "Я сделала себе мультик",
             "font_size": 60,
-            "pixels": 5399,
+            "pixels": 8028,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Как посчитать стоимость",
+            "text": "с нейронками",
             "font_size": 60,
-            "pixels": 4198,
-            "p10_ratio": 14.63,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "мультика",
-            "font_size": 60,
-            "pixels": 3568,
+            "pixels": 353,
             "p10_ratio": 6.72,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "?",
+            "text": "с нейронками",
             "font_size": 60,
-            "pixels": 160,
-            "p10_ratio": 14.63,
+            "pixels": 5156,
+            "p10_ratio": 6.72,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На 10-секундной пробе Too Slow покажу, из чего я бы собрала смету.",
+            "text": "Я сама его вообще не рисовала. Сколько будет стоить такой снипет, если",
             "font_size": 37,
-            "pixels": 6631,
+            "pixels": 6360,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На 10-секундной пробе Too Slow покажу, из чего я бы собрала смету.",
+            "text": "Я сама его вообще не рисовала. Сколько будет стоить такой снипет, если",
             "font_size": 37,
-            "pixels": 2483,
+            "pixels": 6129,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я сама его вообще не рисовала. Сколько будет стоить такой снипет, если",
+            "font_size": 37,
+            "pixels": 1047,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
@@ -75,10 +75,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 543.046875,
           "right": 1016,
-          "bottom": 478.703125,
-          "text": "Сначала я выбрала кусок трекаВ черновике Too Slow фраза про скоро",
+          "bottom": 896.9375,
+          "text": "У меня есть трек «Демагогия»Я артистка, и мой трек уже есть на вс",
           "class": "tb"
         }
       ],
@@ -89,41 +89,41 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Сначала я выбрала кусок трека",
-            "font_size": 60,
-            "pixels": 8696,
+            "text": "У меня есть трек",
+            "font_size": 76,
+            "pixels": 9302,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сначала я выбрала кусок трека",
-            "font_size": 60,
-            "pixels": 1991,
-            "p10_ratio": 14.63,
+            "text": "«Демагогия»",
+            "font_size": 76,
+            "pixels": 6961,
+            "p10_ratio": 6.72,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "text": "Я артистка, и мой трек уже есть на всех площадках. Для снипета я взяла",
             "font_size": 37,
-            "pixels": 6555,
+            "pixels": 5092,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "text": "Я артистка, и мой трек уже есть на всех площадках. Для снипета я взяла",
             "font_size": 37,
-            "pixels": 6268,
+            "pixels": 7082,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В черновике Too Slow фраза про скорость стала погоней, а строчка про у",
+            "text": "Я артистка, и мой трек уже есть на всех площадках. Для снипета я взяла",
             "font_size": 37,
-            "pixels": 2093,
+            "pixels": 3037,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
@@ -136,10 +136,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 961.296875,
+          "y": 160,
           "right": 1016,
-          "bottom": 1280,
-          "text": "Героиню надо узнать в каждом кадреОчки, чёлка, розовая тачка. Есл",
+          "bottom": 540.9375,
+          "text": "В Reels увидела мультик под песнюОн набирал много просмотров. Вот",
           "class": "tb"
         }
       ],
@@ -150,41 +150,49 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Героиню надо узнать в каждом кадре",
+            "text": "В Reels увидела мультик под песню",
             "font_size": 60,
-            "pixels": 8339,
+            "pixels": 8676,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Героиню надо узнать в каждом кадре",
+            "text": "В Reels увидела мультик под песню",
             "font_size": 60,
-            "pixels": 5271,
+            "pixels": 4231,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "text": "Он набирал много просмотров. Вот кадр из того Reels от @4kcarpet.",
             "font_size": 37,
-            "pixels": 6397,
+            "pixels": 6518,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "text": "Он набирал много просмотров. Вот кадр из того Reels от @4kcarpet.",
             "font_size": 37,
-            "pixels": 6533,
+            "pixels": 2585,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Очки, чёлка, розовая тачка. Если переделывать героиню в каждом плане, ",
+            "text": "Я подумала: «А круто было бы перенести это на мой трек».",
             "font_size": 37,
-            "pixels": 2079,
+            "pixels": 6264,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я подумала: «А круто было бы перенести это на мой трек».",
+            "font_size": 37,
+            "pixels": 1328,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
@@ -197,10 +205,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 971.0625,
           "right": 1016,
-          "bottom": 534.9375,
-          "text": "Я бы считала все попыткиЕсли делать сцены через генератор, в смет",
+          "bottom": 1280,
+          "text": "Что за стилёк?Я сама не знала, пока не скинула пример нейронке. Р",
           "class": "tb"
         }
       ],
@@ -211,49 +219,57 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Я бы считала все попытки",
+            "text": "Что за",
             "font_size": 60,
-            "pixels": 5887,
+            "pixels": 2024,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я бы считала все попытки",
+            "text": "стилёк",
             "font_size": 60,
-            "pixels": 3814,
+            "pixels": 2598,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 60,
+            "pixels": 161,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "text": "Я сама не знала, пока не скинула пример нейронке. Разобрали, из чего с",
             "font_size": 37,
-            "pixels": 6805,
+            "pixels": 5462,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "text": "Я сама не знала, пока не скинула пример нейронке. Разобрали, из чего с",
             "font_size": 37,
-            "pixels": 6721,
+            "pixels": 6726,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "text": "Я сама не знала, пока не скинула пример нейронке. Разобрали, из чего с",
             "font_size": 37,
-            "pixels": 6897,
+            "pixels": 6800,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Если делать сцены через генератор, в смету идут и отбракованные дубли.",
+            "text": "Я сама не знала, пока не скинула пример нейронке. Разобрали, из чего с",
             "font_size": 37,
-            "pixels": 2309,
+            "pixels": 5287,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
@@ -266,10 +282,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 961.296875,
+          "y": 160,
           "right": 1016,
-          "bottom": 1280,
-          "text": "После анимации остаётся монтажВ Too Slow слова появляются под тре",
+          "bottom": 422.46875,
+          "text": "Героиню должно быть легко узнатьОставила ей чёлку, очки и розовую",
           "class": "tb"
         }
       ],
@@ -280,41 +296,33 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "После анимации остаётся монтаж",
+            "text": "Героиню должно быть легко узнать",
             "font_size": 60,
-            "pixels": 6465,
+            "pixels": 8718,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "После анимации остаётся монтаж",
+            "text": "Героиню должно быть легко узнать",
             "font_size": 60,
-            "pixels": 6482,
+            "pixels": 4399,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
+            "text": "Оставила ей чёлку, очки и розовую тачку. Даже когда план меняется, вид",
             "font_size": 37,
-            "pixels": 5974,
+            "pixels": 6314,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
+            "text": "Оставила ей чёлку, очки и розовую тачку. Даже когда план меняется, вид",
             "font_size": 37,
-            "pixels": 6135,
-            "p10_ratio": 14.98,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "В Too Slow слова появляются под трек. Я бы заложила в смету и время на",
-            "font_size": 37,
-            "pixels": 3746,
+            "pixels": 6446,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
@@ -327,19 +335,11 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 905.0625,
           "right": 1016,
-          "bottom": 478.703125,
-          "text": "Что записать перед стартомДля каждой строки сделай две колонки: с",
+          "bottom": 1280,
+          "text": "На каждую фразу — своё действиеЯ разбила отрывок по фразам. Пою п",
           "class": "tb"
-        },
-        {
-          "x": 102,
-          "y": 669.84375,
-          "right": 978,
-          "bottom": 1114.84375,
-          "text": "ЭтапВремяДеньгиСценарий и рефы······Персонаж и кадры······Попытки",
-          "class": ""
         }
       ],
       "errors": [],
@@ -349,162 +349,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Что записать перед стартом",
+            "text": "На каждую фразу — своё действие",
             "font_size": 60,
-            "pixels": 6903,
+            "pixels": 7948,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что записать перед стартом",
+            "text": "На каждую фразу — своё действие",
             "font_size": 60,
-            "pixels": 3003,
+            "pixels": 3750,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "text": "Я разбила отрывок по фразам. Пою про скорость — начинается погоня. Дох",
             "font_size": 37,
-            "pixels": 6765,
+            "pixels": 6753,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "text": "Я разбила отрывок по фразам. Пою про скорость — начинается погоня. Дох",
             "font_size": 37,
-            "pixels": 6501,
+            "pixels": 6327,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Для каждой строки сделай две колонки: сколько ушло времени и сколько т",
+            "text": "Я разбила отрывок по фразам. Пою про скорость — начинается погоня. Дох",
             "font_size": 37,
-            "pixels": 2620,
+            "pixels": 6182,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Этап",
-            "font_size": 36,
-            "pixels": 777,
-            "p10_ratio": 5.93,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Время",
-            "font_size": 36,
-            "pixels": 1189,
-            "p10_ratio": 5.93,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Деньги",
-            "font_size": 36,
-            "pixels": 1278,
-            "p10_ratio": 5.93,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Сценарий и рефы",
-            "font_size": 36,
-            "pixels": 1621,
-            "p10_ratio": 12.91,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Персонаж и кадры",
-            "font_size": 36,
-            "pixels": 1730,
-            "p10_ratio": 12.91,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Попытки и анимация",
-            "font_size": 36,
-            "pixels": 1943,
-            "p10_ratio": 12.91,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Звук и монтаж",
-            "font_size": 36,
-            "pixels": 1288,
-            "p10_ratio": 12.91,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "···",
-            "font_size": 36,
-            "pixels": 24,
-            "p10_ratio": 6.33,
+            "text": "Я разбила отрывок по фразам. Пою про скорость — начинается погоня. Дох",
+            "font_size": 37,
+            "pixels": 2881,
+            "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           }
@@ -516,10 +404,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 961.296875,
+          "y": 525.609375,
           "right": 1016,
-          "bottom": 1280,
-          "text": "Сначала посчитай 10 секундСохрани список и попробуй на одной сцен",
+          "bottom": 914.375,
+          "text": "Сколько это стоит?За эту пробу у меня нет точной суммы. Движение ",
           "class": "tb"
         }
       ],
@@ -530,49 +418,179 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Сначала посчитай",
-            "font_size": 60,
-            "pixels": 6715,
+            "text": "Сколько это стоит?",
+            "font_size": 76,
+            "pixels": 11422,
             "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "10 секунд",
-            "font_size": 60,
-            "pixels": 681,
-            "p10_ratio": 6.72,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "10 секунд",
-            "font_size": 60,
-            "pixels": 2600,
-            "p10_ratio": 6.72,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "text": "За эту пробу у меня нет точной суммы. Движение в ней собрали кодом.",
             "font_size": 37,
-            "pixels": 6034,
+            "pixels": 6993,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "text": "За эту пробу у меня нет точной суммы. Движение в ней собрали кодом.",
             "font_size": 37,
-            "pixels": 6306,
+            "pixels": 2843,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сохрани список и попробуй на одной сцене, которую тебе правда хочется ",
+            "text": "Если хочешь попробовать, возьми 10 секунд своего трека. Выбери одну фр",
             "font_size": 37,
-            "pixels": 5667,
+            "pixels": 6116,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если хочешь попробовать, возьми 10 секунд своего трека. Выбери одну фр",
+            "font_size": 37,
+            "pixels": 7033,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если хочешь попробовать, возьми 10 секунд своего трека. Выбери одну фр",
+            "font_size": 37,
+            "pixels": 4778,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "Вот что у меня получилосьВключи звук. Это 10 секунд «Демагогии».",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вот что у меня получилось",
+            "font_size": 60,
+            "pixels": 5273,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот что у меня получилось",
+            "font_size": 60,
+            "pixels": 4495,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Включи звук. Это 10 секунд «Демагогии».",
+            "font_size": 37,
+            "pixels": 5550,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 543.046875,
+          "right": 1016,
+          "bottom": 896.9375,
+          "text": "Хочешь так же под свой трек?Напиши «СТУДИЯ» в директ. Покажу, как",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочешь так же под",
+            "font_size": 76,
+            "pixels": 11438,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "свой трек",
+            "font_size": 76,
+            "pixels": 6155,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "?",
+            "font_size": 76,
+            "pixels": 271,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Напиши",
+            "font_size": 37,
+            "pixels": 1246,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«СТУДИЯ»",
+            "font_size": 37,
+            "pixels": 1629,
+            "p10_ratio": 6.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как я собираю такие снипеты кодом, или соберу тебе с",
+            "font_size": 37,
+            "pixels": 3095,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как я собираю такие снипеты кодом, или соберу тебе с",
+            "font_size": 37,
+            "pixels": 6539,
+            "p10_ratio": 14.98,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "в директ. Покажу, как я собираю такие снипеты кодом, или соберу тебе с",
+            "font_size": 37,
+            "pixels": 3055,
             "p10_ratio": 14.98,
             "bad_fraction": 0,
             "passed": true
