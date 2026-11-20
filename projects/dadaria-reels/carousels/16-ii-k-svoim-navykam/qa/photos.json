@@ -1,6 +1,21 @@
 {
  "folder": "16-ii-k-svoim-navykam",
- "photos": 0,
+ "photos": 2,
  "blockers": [],
- "rows": []
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_4417.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_6772.jpg",
+   "slides": [
+    "02"
+   ],
+   "problems": []
+  }
+ ]
 }

@@ -1,5 +1,5 @@
 {
-  "revision": "8381ae1405d24dff83610752a0c4d6c0c623de91eff39ce89f52847f0e42116f",
+  "revision": "66ec13a9cea70ba14b18a212087dbaf258572069bbc91ec7063612490e16b5be",
   "technical": {
     "passed": true,
     "checks": [
@@ -76,7 +76,7 @@
       {
         "id": "photos",
         "ok": true,
-        "detail": "фото: 5, без повторов/тёмных/мелких"
+        "detail": "фото: 2, без повторов/тёмных/мелких"
       },
       {
         "id": "no-long-dashes",
@@ -152,6 +152,21 @@
         "id": "contrast",
         "ok": true,
         "detail": "Измерен контраст букв на реальном фоне всех слайдов"
+      },
+      {
+        "id": "min-slides",
+        "ok": true,
+        "detail": "11 слайдов, нужно ≥ 10 (её правило 18.11)"
+      },
+      {
+        "id": "hook-length",
+        "ok": true,
+        "detail": "хук: 5 слов (≤ 12)"
+      },
+      {
+        "id": "her-edits",
+        "ok": true,
+        "detail": "все её правки (6) внесены в review-brief.json"
       }
     ]
   },
@@ -250,6 +265,9 @@
     }
   },
   "taste_score": 73.4,
+  "editorial_blockers": [
+    "Голос: нужна подтверждённая сверка с Telegram Даши и паспортом её речи"
+  ],
   "allowed": false,
   "verdict": "На доработке"
 }

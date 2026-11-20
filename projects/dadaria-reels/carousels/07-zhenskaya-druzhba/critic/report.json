@@ -1,5 +1,5 @@
 {
-  "revision": "76926a6743c5645316b28d0880746c2bd72ec4e5a77600dd496c3654274a26a5",
+  "revision": "c5805b7718afe1ab09f24a25c19a7fd5886aace2969db91ddde125d0fc87e43c",
   "technical": {
     "passed": true,
     "checks": [
@@ -71,87 +71,12 @@
       {
         "id": "photos",
         "ok": true,
-        "detail": "фото: 10, без повторов/тёмных/мелких"
+        "detail": "фото: 0, без повторов/тёмных/мелких"
       },
       {
         "id": "no-long-dashes",
         "ok": true,
         "detail": "Запрет длинных тире в видимом тексте и подписи"
-      },
-      {
-        "id": "photo-not-rejected-../selfies-1118/jpg/IMG_9626.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9626.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-../selfies-1118/jpg/IMG_9626.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9626.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-../selfies-1118/jpg/IMG_9626.jpg",
-        "ok": true,
-        "detail": "../selfies-1118/jpg/IMG_9626.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-gallery-1119/IMG_2800.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_2800.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-gallery-1119/IMG_2800.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_2800.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-gallery-1119/IMG_2800.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_2800.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-gallery-1119/IMG_6021.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6021.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-gallery-1119/IMG_6021.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6021.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-gallery-1119/IMG_6021.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6021.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-gallery-1119/IMG_6807.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6807.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-gallery-1119/IMG_6807.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6807.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-gallery-1119/IMG_6807.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_6807.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-gallery-1119/IMG_9803.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_9803.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-gallery-1119/IMG_9803.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_9803.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-gallery-1119/IMG_9803.jpg",
-        "ok": true,
-        "detail": "gallery-1119/IMG_9803.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "layout-version",
@@ -226,12 +151,12 @@
       {
         "id": "hook-length",
         "ok": true,
-        "detail": "хук: 6 слов (≤ 12)"
+        "detail": "хук: 5 слов (≤ 12)"
       },
       {
         "id": "her-edits",
         "ok": true,
-        "detail": "все её правки (4) внесены в review-brief.json"
+        "detail": "все её правки (5) внесены в review-brief.json"
       }
     ]
   },
@@ -333,6 +258,9 @@
     ]
   },
   "taste_score": 85.0,
-  "allowed": true,
-  "verdict": "Можно смотреть"
+  "editorial_blockers": [
+    "Голос: нужна подтверждённая сверка с Telegram Даши и паспортом её речи"
+  ],
+  "allowed": false,
+  "verdict": "На доработке"
 }

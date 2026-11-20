@@ -1,0 +1,727 @@
+{
+  "revision": "db59e3329a5bca5ff0e61fd5c69eaf2f9f72348a31dfc6c0177a713fcee73dff",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 453.046875,
+          "right": 992,
+          "bottom": 946.953125,
+          "text": "Я купила продукт за 10 тысячУ неё была охуенная воронка. Я купила",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я купила продукт за 10 тысяч",
+            "font_size": 96,
+            "pixels": 8641,
+            "p10_ratio": 5.64,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я купила продукт за 10 тысяч",
+            "font_size": 96,
+            "pixels": 12017,
+            "p10_ratio": 5.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я купила продукт за 10 тысяч",
+            "font_size": 96,
+            "pixels": 6516,
+            "p10_ratio": 5.81,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У неё была охуенная воронка. Я купила сразу.",
+            "font_size": 46,
+            "pixels": 8485,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У неё была охуенная воронка. Я купила сразу.",
+            "font_size": 46,
+            "pixels": 1310,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 400,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 568,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Мне нравятся мини-продуктыЯ как-то покупала у девчонки, которая с",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне нравятся мини-продукты",
+            "font_size": 94,
+            "pixels": 13788,
+            "p10_ratio": 5.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравятся мини-продукты",
+            "font_size": 94,
+            "pixels": 6384,
+            "p10_ratio": 5.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравятся мини-продукты",
+            "font_size": 94,
+            "pixels": 9901,
+            "p10_ratio": 5.77,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я как-то покупала у девчонки, которая снимала на YouTube. Она очень мн",
+            "font_size": 46,
+            "pixels": 7954,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я как-то покупала у девчонки, которая снимала на YouTube. Она очень мн",
+            "font_size": 46,
+            "pixels": 7876,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я как-то покупала у девчонки, которая снимала на YouTube. Она очень мн",
+            "font_size": 46,
+            "pixels": 7507,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я как-то покупала у девчонки, которая снимала на YouTube. Она очень мн",
+            "font_size": 46,
+            "pixels": 2710,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
+          "text": "Евгения БушманОна снимала про анализ целевой аудитории. Я даже не",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Евгения Бушман",
+            "font_size": 94,
+            "pixels": 8863,
+            "p10_ratio": 5.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Евгения Бушман",
+            "font_size": 94,
+            "pixels": 8325,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она снимала про анализ целевой аудитории. Я даже не знаю, снимает ли о",
+            "font_size": 46,
+            "pixels": 7347,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она снимала про анализ целевой аудитории. Я даже не знаю, снимает ли о",
+            "font_size": 46,
+            "pixels": 7973,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она снимала про анализ целевой аудитории. Я даже не знаю, снимает ли о",
+            "font_size": 46,
+            "pixels": 2906,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 443,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "У них были прикольные подаркиПо соцсетям, по ДФ. Вот такое мне бы",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У них были прикольные подарки",
+            "font_size": 94,
+            "pixels": 10377,
+            "p10_ratio": 5.69,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них были прикольные подарки",
+            "font_size": 94,
+            "pixels": 13183,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них были прикольные подарки",
+            "font_size": 94,
+            "pixels": 9046,
+            "p10_ratio": 5.87,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По соцсетям, по ДФ. Вот такое мне бы хотелось выстроить.",
+            "font_size": 46,
+            "pixels": 8080,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По соцсетям, по ДФ. Вот такое мне бы хотелось выстроить.",
+            "font_size": 46,
+            "pixels": 4180,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 438,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 520.921875,
+          "right": 992,
+          "bottom": 879.078125,
+          "text": "Это её бизнесОна несколько лет снимала про соцсети. Про Instagram",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Это её бизнес",
+            "font_size": 94,
+            "pixels": 12727,
+            "p10_ratio": 5.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она несколько лет снимала про соцсети. Про Instagram, про продвижение.",
+            "font_size": 46,
+            "pixels": 6742,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она несколько лет снимала про соцсети. Про Instagram, про продвижение.",
+            "font_size": 46,
+            "pixels": 5987,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она несколько лет снимала про соцсети. Про Instagram, про продвижение.",
+            "font_size": 46,
+            "pixels": 3324,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 456,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Мне нужна аналитикаЯ бы хотела изучить её ролики на YouTube. Чтоб",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне нужна аналитика",
+            "font_size": 94,
+            "pixels": 10745,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужна аналитика",
+            "font_size": 94,
+            "pixels": 10715,
+            "p10_ratio": 5.78,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы хотела изучить её ролики на YouTube. Чтобы выстроить такое у себя",
+            "font_size": 46,
+            "pixels": 7144,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы хотела изучить её ролики на YouTube. Чтобы выстроить такое у себя",
+            "font_size": 46,
+            "pixels": 6988,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы хотела изучить её ролики на YouTube. Чтобы выстроить такое у себя",
+            "font_size": 46,
+            "pixels": 1127,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 479,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Может быть, мне не нужен большой блогМожно иметь блог супер мален",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Может быть, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 12164,
+            "p10_ratio": 5.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 13579,
+            "p10_ratio": 5.55,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 14464,
+            "p10_ratio": 5.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 8094,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 8069,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 4467,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 400,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Запусками, консультациями, продажамиНеважно как. Большой блог хот",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Запусками, консультациями, продажами",
+            "font_size": 94,
+            "pixels": 10326,
+            "p10_ratio": 5.68,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Запусками, консультациями, продажами",
+            "font_size": 94,
+            "pixels": 17504,
+            "p10_ratio": 5.64,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Запусками, консультациями, продажами",
+            "font_size": 94,
+            "pixels": 12187,
+            "p10_ratio": 5.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Неважно как. Большой блог хотелось бы, конечно. Мне грустно, что так в",
+            "font_size": 46,
+            "pixels": 7973,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Неважно как. Большой блог хотелось бы, конечно. Мне грустно, что так в",
+            "font_size": 46,
+            "pixels": 7394,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Неважно как. Большой блог хотелось бы, конечно. Мне грустно, что так в",
+            "font_size": 46,
+            "pixels": 2585,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 485,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "Чтобы можно было следить в разных соцсетяхМне нужно занишеваться.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 14471,
+            "p10_ratio": 5.46,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 14533,
+            "p10_ratio": 5.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 6895,
+            "p10_ratio": 5.77,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 9162,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться. Чтобы люди знали, что я всё время этим занимаю",
+            "font_size": 46,
+            "pixels": 8479,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться. Чтобы люди знали, что я всё время этим занимаю",
+            "font_size": 46,
+            "pixels": 8363,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться. Чтобы люди знали, что я всё время этим занимаю",
+            "font_size": 46,
+            "pixels": 3845,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 479,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 466.1875,
+          "right": 992,
+          "bottom": 933.8125,
+          "text": "За какой мини-продукт ты сама заплатила?",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "За какой мини-продукт ты сама заплатила?",
+            "font_size": 96,
+            "pixels": 15184,
+            "p10_ratio": 5.47,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какой мини-продукт ты сама заплатила?",
+            "font_size": 96,
+            "pixels": 11277,
+            "p10_ratio": 5.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какой мини-продукт ты сама заплатила?",
+            "font_size": 96,
+            "pixels": 4666,
+            "p10_ratio": 5.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какой мини-продукт ты сама заплатила?",
+            "font_size": 96,
+            "pixels": 10235,
+            "p10_ratio": 5.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 556,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

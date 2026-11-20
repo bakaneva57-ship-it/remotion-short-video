@@ -1,15 +1,15 @@
 {
-  "revision": "7d0508ffe4c603c11276be5e3d3d942eb57e406746291cb7e272ec32377edbae",
+  "revision": "b5a7fb1347101dea3a7b78d470e36f95a6ed4739185ac50a696871f7bcea5a53",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 64,
-          "y": 951.53125,
+          "y": 1130,
           "right": 1016,
           "bottom": 1280,
-          "text": "Когда я начинала делать ИИ-видео, мы делали раскадровки в Kling 2",
+          "text": "Полгода. И всё изменилось",
           "class": "tb"
         }
       ],
@@ -20,50 +20,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Когда я начинала делать",
+            "text": "Полгода. И всё изменилось",
             "font_size": 60,
-            "pixels": 8717,
+            "pixels": 5081,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "ИИ-видео",
+            "text": "Полгода. И всё изменилось",
             "font_size": 60,
-            "pixels": 3862,
+            "pixels": 4723,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ", мы делали раскадровки в Kling 2.5.",
-            "font_size": 60,
-            "pixels": 3863,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ", мы делали раскадровки в Kling 2.5.",
-            "font_size": 60,
-            "pixels": 8241,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Вообще страдали. Я тогда не верила, что всё так быстро разовьётся.",
-            "font_size": 37,
-            "pixels": 6559,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Вообще страдали. Я тогда не верила, что всё так быстро разовьётся.",
-            "font_size": 37,
-            "pixels": 2647,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -77,8 +53,8 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 428.46875,
-          "text": "Потом появился Seedance.Я не думала, что он станет таким дешёвым.",
+          "bottom": 300.234375,
+          "text": "Когда я начиналаМы делали раскадровки в Kling 2.5.",
           "class": "tb"
         }
       ],
@@ -89,42 +65,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Потом появился",
+            "text": "Когда я начинала",
             "font_size": 60,
-            "pixels": 6668,
+            "pixels": 6361,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Seedance",
-            "font_size": 60,
-            "pixels": 3425,
+            "text": "Мы делали раскадровки в Kling 2.5.",
+            "font_size": 37,
+            "pixels": 5115,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ".",
-            "font_size": 60,
-            "pixels": 12,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я не думала, что он станет таким дешёвым.",
-            "font_size": 37,
-            "pixels": 5786,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Что он будет доступен всем, кто хочет.",
-            "font_size": 37,
-            "pixels": 4928,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -135,11 +95,11 @@
       "slide": 3,
       "blocks": [
         {
-          "x": 64,
-          "y": 941.765625,
-          "right": 1016,
-          "bottom": 1280,
-          "text": "И я не думала, что так быстро начнут решаться проблемы, с которым",
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Вообще страдалиЯ тогда не верила, что технология так быстро разов",
           "class": "tb"
         }
       ],
@@ -150,58 +110,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И я не думала, что так быстро начнут решаться проблемы, с которыми мы ",
-            "font_size": 60,
-            "pixels": 7143,
-            "p10_ratio": 14.51,
+            "text": "Вообще страдали",
+            "font_size": 94,
+            "pixels": 8969,
+            "p10_ratio": 6.35,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И я не думала, что так быстро начнут решаться проблемы, с которыми мы ",
-            "font_size": 60,
-            "pixels": 9152,
-            "p10_ratio": 14.51,
+            "text": "Вообще страдали",
+            "font_size": 94,
+            "pixels": 8622,
+            "p10_ratio": 6.39,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И я не думала, что так быстро начнут решаться проблемы, с которыми мы ",
-            "font_size": 60,
-            "pixels": 8636,
-            "p10_ratio": 14.51,
+            "text": "Я тогда не верила, что технология так быстро разовьётся.",
+            "font_size": 46,
+            "pixels": 7647,
+            "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И я не думала, что так быстро начнут решаться проблемы, с которыми мы ",
-            "font_size": 60,
-            "pixels": 5002,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Прошло буквально",
-            "font_size": 37,
-            "pixels": 2733,
+            "text": "Я тогда не верила, что технология так быстро разовьётся.",
+            "font_size": 46,
+            "pixels": 4258,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "полгода",
+            "text": "3 / 10",
             "font_size": 37,
-            "pixels": 1176,
+            "pixels": 455,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ". И всё изменилось.",
-            "font_size": 37,
-            "pixels": 2511,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -212,11 +156,11 @@
       "slide": 4,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 554.46875,
-          "text": "У меня в Азии вокруг очень много маркетологов, которые уже делают",
+          "x": 88,
+          "y": 487.140625,
+          "right": 992,
+          "bottom": 912.859375,
+          "text": "Раскадровки собирали рукамиТогда работали в Kling 2.5.",
           "class": "tb"
         }
       ],
@@ -227,50 +171,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-в",
-            "font_size": 60,
-            "pixels": 7351,
-            "p10_ratio": 14.51,
+            "text": "Раскадровки собирали руками",
+            "font_size": 94,
+            "pixels": 13108,
+            "p10_ratio": 6.06,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-в",
-            "font_size": 60,
-            "pixels": 4982,
-            "p10_ratio": 14.51,
+            "text": "Раскадровки собирали руками",
+            "font_size": 94,
+            "pixels": 9691,
+            "p10_ratio": 6.2,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-в",
-            "font_size": 60,
-            "pixels": 8918,
-            "p10_ratio": 14.51,
+            "text": "Раскадровки собирали руками",
+            "font_size": 94,
+            "pixels": 7348,
+            "p10_ratio": 6.31,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-в",
-            "font_size": 60,
-            "pixels": 8009,
-            "p10_ratio": 14.51,
+            "text": "Тогда работали в Kling 2.5.",
+            "font_size": 46,
+            "pixels": 5805,
+            "p10_ratio": 14.5,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Не знаю, насколько это повсеместно в мире, но я вокруг себя вижу этого",
+            "text": "4 / 10",
             "font_size": 37,
-            "pixels": 6284,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Не знаю, насколько это повсеместно в мире, но я вокруг себя вижу этого",
-            "font_size": 37,
-            "pixels": 4665,
-            "p10_ratio": 14.85,
+            "pixels": 446,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -281,11 +217,11 @@
       "slide": 5,
       "blocks": [
         {
-          "x": 64,
-          "y": 1007.765625,
-          "right": 1016,
-          "bottom": 1280,
-          "text": "Тут новое окно для тех, кто хочет осваивать новые технологии.Стол",
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Потом появился SeedanceЯ не думала, что он станет таким дешёвым. ",
           "class": "tb"
         }
       ],
@@ -296,42 +232,347 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Тут новое окно для тех, кто хочет осваивать",
-            "font_size": 60,
-            "pixels": 8275,
-            "p10_ratio": 14.51,
+            "text": "Потом появился Seedance",
+            "font_size": 94,
+            "pixels": 7032,
+            "p10_ratio": 6.21,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Тут новое окно для тех, кто хочет осваивать",
-            "font_size": 60,
-            "pixels": 7670,
-            "p10_ratio": 14.51,
+            "text": "Потом появился Seedance",
+            "font_size": 94,
+            "pixels": 10569,
+            "p10_ratio": 6.16,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "новые технологии",
-            "font_size": 60,
-            "pixels": 7469,
+            "text": "Потом появился Seedance",
+            "font_size": 94,
+            "pixels": 8994,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не думала, что он станет таким дешёвым. Что это будет доступно всем,",
+            "font_size": 46,
+            "pixels": 6698,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не думала, что он станет таким дешёвым. Что это будет доступно всем,",
+            "font_size": 46,
+            "pixels": 7275,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не думала, что он станет таким дешёвым. Что это будет доступно всем,",
+            "font_size": 46,
+            "pixels": 3014,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
             "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
-          },
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Мне дали безлим на HiggsfieldЯ неделю по 13 часов там сижу. Делаю",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
           {
-            "text": ".",
+            "text": "Мне дали безлим на Higgsfield",
             "font_size": 60,
-            "pixels": 12,
+            "pixels": 7019,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Столько всего стало доступно. А у вас как идёт?",
+            "text": "Мне дали безлим на Higgsfield",
+            "font_size": 60,
+            "pixels": 3738,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я неделю по 13 часов там сижу. Делаю две работы, которыми горжусь.",
             "font_size": 37,
-            "pixels": 6152,
+            "pixels": 5794,
             "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я неделю по 13 часов там сижу. Делаю две работы, которыми горжусь.",
+            "font_size": 37,
+            "pixels": 3708,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 441.9375,
+          "right": 992,
+          "bottom": 958.0625,
+          "text": "Две работы по семь минутИ экономлю 1500 долларов на безлиме. Тогд",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Две работы по семь минут",
+            "font_size": 94,
+            "pixels": 13993,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Две работы по семь минут",
+            "font_size": 94,
+            "pixels": 11307,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И экономлю 1500 долларов на безлиме. Тогда всё стало проще, понятнее и",
+            "font_size": 46,
+            "pixels": 6742,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И экономлю 1500 долларов на безлиме. Тогда всё стало проще, понятнее и",
+            "font_size": 46,
+            "pixels": 6944,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И экономлю 1500 долларов на безлиме. Тогда всё стало проще, понятнее и",
+            "font_size": 46,
+            "pixels": 7124,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И экономлю 1500 долларов на безлиме. Тогда всё стало проще, понятнее и",
+            "font_size": 46,
+            "pixels": 1477,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Что я заметила в АзииВокруг меня много маркетологов, которые этим",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что я заметила в Азии",
+            "font_size": 94,
+            "pixels": 13939,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что я заметила в Азии",
+            "font_size": 94,
+            "pixels": 6191,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вокруг меня много маркетологов, которые этим занимаются.",
+            "font_size": 46,
+            "pixels": 7381,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вокруг меня много маркетологов, которые этим занимаются.",
+            "font_size": 46,
+            "pixels": 5721,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 356.46875,
+          "text": "Тут новое окноДля тех, кто хочет осваивать новые технологии. Стол",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Тут новое окно",
+            "font_size": 60,
+            "pixels": 5773,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для тех, кто хочет осваивать новые технологии. Столько всего стало дос",
+            "font_size": 37,
+            "pixels": 6173,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для тех, кто хочет осваивать новые технологии. Столько всего стало дос",
+            "font_size": 37,
+            "pixels": 3963,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1196,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "А у вас как идёт?",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А у вас как идёт?",
+            "font_size": 60,
+            "pixels": 5262,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }

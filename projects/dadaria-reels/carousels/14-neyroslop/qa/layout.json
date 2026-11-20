@@ -1,0 +1,887 @@
+{
+  "revision": "06c01e92d5283e89b4699f7c3687e1c5df3473ed677fc9246da4226a11ff6a68",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 502,
+          "right": 992,
+          "bottom": 898,
+          "text": "Меня бесит нейрослопПоказывают какие-то бессмысленные концепты. И",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Меня бесит",
+            "font_size": 96,
+            "pixels": 11930,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "нейрослоп",
+            "font_size": 96,
+            "pixels": 11780,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Показывают какие-то бессмысленные концепты. И непонятно, для кого они.",
+            "font_size": 46,
+            "pixels": 8207,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Показывают какие-то бессмысленные концепты. И непонятно, для кого они.",
+            "font_size": 46,
+            "pixels": 7552,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 460.90625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "«Вот десять работ моих учеников»Читала пост одного креатора. Он т",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "«Вот десять работ моих учеников»",
+            "font_size": 94,
+            "pixels": 10590,
+            "p10_ratio": 6.02,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот десять работ моих учеников»",
+            "font_size": 94,
+            "pixels": 11325,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот десять работ моих учеников»",
+            "font_size": 94,
+            "pixels": 10351,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Читала пост одного креатора. Он такой: «Вот десять работ моих учеников",
+            "font_size": 46,
+            "pixels": 6914,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Читала пост одного креатора. Он такой: «Вот десять работ моих учеников",
+            "font_size": 46,
+            "pixels": 6462,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Читала пост одного креатора. Он такой: «Вот десять работ моих учеников",
+            "font_size": 46,
+            "pixels": 6920,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И все такие: «Ой, как классно, как классно!»",
+            "font_size": 46,
+            "pixels": 6758,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И все такие: «Ой, как классно, как классно!»",
+            "font_size": 46,
+            "pixels": 2001,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 357.34375,
+          "right": 992,
+          "bottom": 1042.65625,
+          "text": "В чём грёбаный смысл?Да, ты можешь сделать красивое. Ты можешь сд",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "В чём грёбаный смысл?",
+            "font_size": 94,
+            "pixels": 15664,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В чём грёбаный смысл?",
+            "font_size": 94,
+            "pixels": 6615,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Да, ты можешь сделать красивое. Ты можешь сделать прикольный техническ",
+            "font_size": 46,
+            "pixels": 7941,
+            "p10_ratio": 13.96,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Да, ты можешь сделать красивое. Ты можешь сделать прикольный техническ",
+            "font_size": 46,
+            "pixels": 6660,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Да, ты можешь сделать красивое. Ты можешь сделать прикольный техническ",
+            "font_size": 46,
+            "pixels": 4535,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но этот видос ничего человеку не даёт. Эмоций не вызывает. Кому он нах",
+            "font_size": 46,
+            "pixels": 6939,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но этот видос ничего человеку не даёт. Эмоций не вызывает. Кому он нах",
+            "font_size": 46,
+            "pixels": 7652,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но этот видос ничего человеку не даёт. Эмоций не вызывает. Кому он нах",
+            "font_size": 46,
+            "pixels": 3029,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 556.78125,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Приёмы ради приёмовУчителя учат приёмам только ради приёмов.И люд",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Приёмы ради приёмов",
+            "font_size": 94,
+            "pixels": 13476,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Приёмы ради приёмов",
+            "font_size": 94,
+            "pixels": 9694,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Учителя учат приёмам только ради приёмов.",
+            "font_size": 46,
+            "pixels": 7605,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Учителя учат приёмам только ради приёмов.",
+            "font_size": 46,
+            "pixels": 2178,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И люди эти приёмы делают, и им кажется, что ценность уже есть в этих п",
+            "font_size": 46,
+            "pixels": 7064,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И люди эти приёмы делают, и им кажется, что ценность уже есть в этих п",
+            "font_size": 46,
+            "pixels": 7473,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И люди эти приёмы делают, и им кажется, что ценность уже есть в этих п",
+            "font_size": 46,
+            "pixels": 2136,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 309.40625,
+          "right": 992,
+          "bottom": 1090.59375,
+          "text": "Каждая деталь имеет значениеЛюбое произведение очень много в себя",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Каждая деталь имеет значение",
+            "font_size": 94,
+            "pixels": 13974,
+            "p10_ratio": 5.87,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Каждая деталь имеет значение",
+            "font_size": 94,
+            "pixels": 6469,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Каждая деталь имеет значение",
+            "font_size": 94,
+            "pixels": 9632,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Любое произведение очень много в себя смыслов включает. И визуально, и",
+            "font_size": 46,
+            "pixels": 7981,
+            "p10_ratio": 14.05,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Любое произведение очень много в себя смыслов включает. И визуально, и",
+            "font_size": 46,
+            "pixels": 8114,
+            "p10_ratio": 14.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Любое произведение очень много в себя смыслов включает. И визуально, и",
+            "font_size": 46,
+            "pixels": 4409,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А когда ты отдаёшь нейронке решать важные элементы, стиль выбирается б",
+            "font_size": 46,
+            "pixels": 7906,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А когда ты отдаёшь нейронке решать важные элементы, стиль выбирается б",
+            "font_size": 46,
+            "pixels": 7980,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А когда ты отдаёшь нейронке решать важные элементы, стиль выбирается б",
+            "font_size": 46,
+            "pixels": 2891,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 398.8125,
+          "right": 992,
+          "bottom": 1180,
+          "text": "А бывает, задумка банальнаяКуча кино, где переснято одно и то же.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А бывает, задумка банальная",
+            "font_size": 94,
+            "pixels": 8461,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А бывает, задумка банальная",
+            "font_size": 94,
+            "pixels": 7604,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А бывает, задумка банальная",
+            "font_size": 94,
+            "pixels": 10628,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Куча кино, где переснято одно и то же. Одни и те же герои, неинтересно",
+            "font_size": 46,
+            "pixels": 7795,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Куча кино, где переснято одно и то же. Одни и те же герои, неинтересно",
+            "font_size": 46,
+            "pixels": 7028,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Куча кино, где переснято одно и то же. Одни и те же герои, неинтересно",
+            "font_size": 46,
+            "pixels": 2033,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, я, конечно, не ЦА. Но хочется чего-то оригинального, чего ",
+            "font_size": 46,
+            "pixels": 6887,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, я, конечно, не ЦА. Но хочется чего-то оригинального, чего ",
+            "font_size": 46,
+            "pixels": 7210,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, я, конечно, не ЦА. Но хочется чего-то оригинального, чего ",
+            "font_size": 46,
+            "pixels": 3036,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 309.40625,
+          "right": 992,
+          "bottom": 1090.59375,
+          "text": "«Даш, Seedance уже релизнули»У меня есть знакомый, который постоя",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "«Даш, Seedance уже релизнули»",
+            "font_size": 94,
+            "pixels": 13467,
+            "p10_ratio": 5.87,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Даш, Seedance уже релизнули»",
+            "font_size": 94,
+            "pixels": 3809,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Даш, Seedance уже релизнули»",
+            "font_size": 94,
+            "pixels": 10194,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня есть знакомый, который постоянно ко мне подходит такой: «Даш, S",
+            "font_size": 46,
+            "pixels": 6698,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня есть знакомый, который постоянно ко мне подходит такой: «Даш, S",
+            "font_size": 46,
+            "pixels": 7122,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня есть знакомый, который постоянно ко мне подходит такой: «Даш, S",
+            "font_size": 46,
+            "pixels": 7777,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня есть знакомый, который постоянно ко мне подходит такой: «Даш, S",
+            "font_size": 46,
+            "pixels": 5775,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какой бы нейронкой ты ни пользовался, без смысла?",
+            "font_size": 46,
+            "pixels": 5762,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какой бы нейронкой ты ни пользовался, без смысла?",
+            "font_size": 46,
+            "pixels": 5613,
+            "p10_ratio": 14.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 460.90625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Чтобы откликалось у зрителяДаже если это вообще на бумаге нарисов",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы откликалось у зрителя",
+            "font_size": 94,
+            "pixels": 6653,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы откликалось у зрителя",
+            "font_size": 94,
+            "pixels": 13706,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы откликалось у зрителя",
+            "font_size": 94,
+            "pixels": 7770,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже если это вообще на бумаге нарисовано. Сделать, чтобы это цепляло.",
+            "font_size": 46,
+            "pixels": 7362,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже если это вообще на бумаге нарисовано. Сделать, чтобы это цепляло.",
+            "font_size": 46,
+            "pixels": 6694,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже если это вообще на бумаге нарисовано. Сделать, чтобы это цепляло.",
+            "font_size": 46,
+            "pixels": 1898,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Куда это идёт? Кому это помогает? Кого это меняет?",
+            "font_size": 46,
+            "pixels": 7399,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Куда это идёт? Кому это помогает? Кого это меняет?",
+            "font_size": 46,
+            "pixels": 3466,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 388.390625,
+          "right": 992,
+          "bottom": 1011.609375,
+          "text": "О чём она? Для кого она?Ты сделал работу и не можешь объяснить, п",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "О чём она? Для кого она?",
+            "font_size": 94,
+            "pixels": 13246,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "О чём она? Для кого она?",
+            "font_size": 94,
+            "pixels": 9250,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты сделал работу и не можешь объяснить, почему выбрал то или иное реше",
+            "font_size": 46,
+            "pixels": 6622,
+            "p10_ratio": 14.09,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты сделал работу и не можешь объяснить, почему выбрал то или иное реше",
+            "font_size": 46,
+            "pixels": 8261,
+            "p10_ratio": 14.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты сделал работу и не можешь объяснить, почему выбрал то или иное реше",
+            "font_size": 46,
+            "pixels": 7269,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для этого нужна насмотренность. Нужно наблюдать за рынком.",
+            "font_size": 46,
+            "pixels": 7244,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Для этого нужна насмотренность. Нужно наблюдать за рынком.",
+            "font_size": 46,
+            "pixels": 6351,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 448.453125,
+          "right": 992,
+          "bottom": 951.546875,
+          "text": "Пишите в директЕсли у вас есть какая-то задача, пишите, что вы хо",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Пишите в директ",
+            "font_size": 96,
+            "pixels": 10636,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пишите в директ",
+            "font_size": 96,
+            "pixels": 7394,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если у вас есть какая-то задача, пишите, что вы хотите.",
+            "font_size": 46,
+            "pixels": 6566,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если у вас есть какая-то задача, пишите, что вы хотите.",
+            "font_size": 46,
+            "pixels": 4491,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Расскажу, покажу.",
+            "font_size": 46,
+            "pixels": 3944,
+            "p10_ratio": 14.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

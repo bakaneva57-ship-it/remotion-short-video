@@ -1,0 +1,735 @@
+{
+  "revision": "77f8791bc46edfe5e12c670a1615d6ee7df62a25ccc1639087725d351246ef7c",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 342,
+          "right": 992,
+          "bottom": 1058,
+          "text": "За какую помощь с контентом я бы заплатилаЕсли бы мне полгода наз",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "За какую помощь с контентом я бы заплатила",
+            "font_size": 96,
+            "pixels": 8410,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какую помощь с контентом я бы заплатила",
+            "font_size": 96,
+            "pixels": 10693,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какую помощь с контентом я бы заплатила",
+            "font_size": 96,
+            "pixels": 13674,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "За какую помощь с контентом я бы заплатила",
+            "font_size": 96,
+            "pixels": 12984,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы мне полгода назад продавали такую систему, я бы хотела тратить",
+            "font_size": 46,
+            "pixels": 8721,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы мне полгода назад продавали такую систему, я бы хотела тратить",
+            "font_size": 46,
+            "pixels": 7161,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы мне полгода назад продавали такую систему, я бы хотела тратить",
+            "font_size": 46,
+            "pixels": 7653,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы мне полгода назад продавали такую систему, я бы хотела тратить",
+            "font_size": 46,
+            "pixels": 1924,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я бы не париласьКонтент был бы качественный, классный. И всё боль",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я бы не парилась",
+            "font_size": 94,
+            "pixels": 6981,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы не парилась",
+            "font_size": 94,
+            "pixels": 8999,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Контент был бы качественный, классный. И всё большей частью автоматизи",
+            "font_size": 46,
+            "pixels": 6549,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Контент был бы качественный, классный. И всё большей частью автоматизи",
+            "font_size": 46,
+            "pixels": 7147,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Контент был бы качественный, классный. И всё большей частью автоматизи",
+            "font_size": 46,
+            "pixels": 4350,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Результат тот же или большеПросто меньше времени тратить. Либо ре",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Результат тот же или больше",
+            "font_size": 94,
+            "pixels": 11982,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Результат тот же или больше",
+            "font_size": 94,
+            "pixels": 15209,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто меньше времени тратить. Либо результат даже больше.",
+            "font_size": 46,
+            "pixels": 8471,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто меньше времени тратить. Либо результат даже больше.",
+            "font_size": 46,
+            "pixels": 5302,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Монтаж и помощь с идеямиМне осталось бы вкладываться в съёмку. Сн",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Монтаж и помощь с идеями",
+            "font_size": 94,
+            "pixels": 9932,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Монтаж и помощь с идеями",
+            "font_size": 94,
+            "pixels": 10406,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Монтаж и помощь с идеями",
+            "font_size": 94,
+            "pixels": 8536,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне осталось бы вкладываться в съёмку. Снимать и брейнштормить по тема",
+            "font_size": 46,
+            "pixels": 7193,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне осталось бы вкладываться в съёмку. Снимать и брейнштормить по тема",
+            "font_size": 46,
+            "pixels": 8326,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне осталось бы вкладываться в съёмку. Снимать и брейнштормить по тема",
+            "font_size": 46,
+            "pixels": 1482,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 441.9375,
+          "right": 992,
+          "bottom": 958.0625,
+          "text": "Мой второй мозгАналитика по моим роликам, конкурентам, ролевым мо",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мой второй мозг",
+            "font_size": 94,
+            "pixels": 12592,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мой второй мозг",
+            "font_size": 94,
+            "pixels": 4641,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аналитика по моим роликам, конкурентам, ролевым моделям, рынку. Вот за",
+            "font_size": 46,
+            "pixels": 6426,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аналитика по моим роликам, конкурентам, ролевым моделям, рынку. Вот за",
+            "font_size": 46,
+            "pixels": 7443,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аналитика по моим роликам, конкурентам, ролевым моделям, рынку. Вот за",
+            "font_size": 46,
+            "pixels": 7944,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аналитика по моим роликам, конкурентам, ролевым моделям, рынку. Вот за",
+            "font_size": 46,
+            "pixels": 2287,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Сначала тест-драйвПотом мне сказали бы: это стоит, не знаю, может",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сначала тест-драйв",
+            "font_size": 94,
+            "pixels": 11664,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сначала тест-драйв",
+            "font_size": 94,
+            "pixels": 6173,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом мне сказали бы: это стоит, не знаю, может, тысячу.",
+            "font_size": 46,
+            "pixels": 7252,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Потом мне сказали бы: это стоит, не знаю, может, тысячу.",
+            "font_size": 46,
+            "pixels": 4177,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Если бы я хотела больше функцийЧтобы они создавались лично под ме",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Если бы я хотела больше функций",
+            "font_size": 94,
+            "pixels": 8975,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы я хотела больше функций",
+            "font_size": 94,
+            "pixels": 14568,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если бы я хотела больше функций",
+            "font_size": 94,
+            "pixels": 9754,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы они создавались лично под меня. Вот там уже дороже.",
+            "font_size": 46,
+            "pixels": 7327,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы они создавались лично под меня. Вот там уже дороже.",
+            "font_size": 46,
+            "pixels": 5686,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Сколько это приносит и почему?Я хочу чётко понимать результат. Ес",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сколько это приносит и почему?",
+            "font_size": 94,
+            "pixels": 11810,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сколько это приносит и почему?",
+            "font_size": 94,
+            "pixels": 12065,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сколько это приносит и почему?",
+            "font_size": 94,
+            "pixels": 8150,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу чётко понимать результат. Если с ролика продам на 30 тысяч, отд",
+            "font_size": 46,
+            "pixels": 8065,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу чётко понимать результат. Если с ролика продам на 30 тысяч, отд",
+            "font_size": 46,
+            "pixels": 7615,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу чётко понимать результат. Если с ролика продам на 30 тысяч, отд",
+            "font_size": 46,
+            "pixels": 4915,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 394,
+          "right": 992,
+          "bottom": 1006,
+          "text": "Если у человека уже всё настроеноВозможно, мне стоит внедрять это",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Если у человека уже всё настроено",
+            "font_size": 94,
+            "pixels": 5375,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если у человека уже всё настроено",
+            "font_size": 94,
+            "pixels": 13349,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если у человека уже всё настроено",
+            "font_size": 94,
+            "pixels": 14288,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, мне стоит внедрять это тем, у кого уже всё настроено. Просто",
+            "font_size": 46,
+            "pixels": 8281,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, мне стоит внедрять это тем, у кого уже всё настроено. Просто",
+            "font_size": 46,
+            "pixels": 6816,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, мне стоит внедрять это тем, у кого уже всё настроено. Просто",
+            "font_size": 46,
+            "pixels": 7646,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, мне стоит внедрять это тем, у кого уже всё настроено. Просто",
+            "font_size": 46,
+            "pixels": 1943,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 502,
+          "right": 992,
+          "bottom": 898,
+          "text": "Почему бы и нет?Человек на моих ресурсах зарабатывает. Я зарабаты",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Почему бы и нет?",
+            "font_size": 96,
+            "pixels": 12639,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Почему бы и нет?",
+            "font_size": 96,
+            "pixels": 4116,
+            "p10_ratio": 6.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Человек на моих ресурсах зарабатывает. Я зарабатываю.",
+            "font_size": 46,
+            "pixels": 5729,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Человек на моих ресурсах зарабатывает. Я зарабатываю.",
+            "font_size": 46,
+            "pixels": 6964,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

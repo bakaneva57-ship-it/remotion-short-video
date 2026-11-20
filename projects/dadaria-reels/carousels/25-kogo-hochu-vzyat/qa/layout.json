@@ -1,0 +1,703 @@
+{
+  "revision": "afbd7c780cb587d0ae9f997bea273ab0bb256846ea302bef8c7f1cedfbfb9e2a",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 324.09375,
+          "right": 992,
+          "bottom": 1075.90625,
+          "text": "На чьём проекте я хочу попробовать ClaudeБыло бы прикольно потест",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "На чьём проекте я хочу попробовать Claude",
+            "font_size": 96,
+            "pixels": 7766,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На чьём проекте я хочу попробовать Claude",
+            "font_size": 96,
+            "pixels": 10134,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На чьём проекте я хочу попробовать Claude",
+            "font_size": 96,
+            "pixels": 4586,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На чьём проекте я хочу попробовать Claude",
+            "font_size": 96,
+            "pixels": 14332,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На чьём проекте я хочу попробовать Claude",
+            "font_size": 96,
+            "pixels": 6501,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Было бы прикольно потестить, как Claude работает на чужих проектах. По",
+            "font_size": 46,
+            "pixels": 7254,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Было бы прикольно потестить, как Claude работает на чужих проектах. По",
+            "font_size": 46,
+            "pixels": 7622,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Было бы прикольно потестить, как Claude работает на чужих проектах. По",
+            "font_size": 46,
+            "pixels": 5099,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Эксперты с классным посланиемОни крутые. У них прикольный месседж",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Эксперты с классным посланием",
+            "font_size": 94,
+            "pixels": 10384,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эксперты с классным посланием",
+            "font_size": 94,
+            "pixels": 9847,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Эксперты с классным посланием",
+            "font_size": 94,
+            "pixels": 11564,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Они крутые. У них прикольный месседж, и они ни в чём не хотят разбират",
+            "font_size": 46,
+            "pixels": 6626,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Они крутые. У них прикольный месседж, и они ни в чём не хотят разбират",
+            "font_size": 46,
+            "pixels": 6745,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Они крутые. У них прикольный месседж, и они ни в чём не хотят разбират",
+            "font_size": 46,
+            "pixels": 3052,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Можно делать кучу контентаАвтоматизировать это. И продавать какой",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Можно делать кучу контента",
+            "font_size": 94,
+            "pixels": 14137,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно делать кучу контента",
+            "font_size": 94,
+            "pixels": 13797,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Автоматизировать это. И продавать какой-то продукт.",
+            "font_size": 46,
+            "pixels": 7898,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Автоматизировать это. И продавать какой-то продукт.",
+            "font_size": 46,
+            "pixels": 3737,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "В сфере, где много спросаКруто, я имею в виду много людей. И день",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "В сфере, где много спроса",
+            "font_size": 94,
+            "pixels": 10305,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В сфере, где много спроса",
+            "font_size": 94,
+            "pixels": 13679,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Круто, я имею в виду много людей. И деньги.",
+            "font_size": 46,
+            "pixels": 7997,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Круто, я имею в виду много людей. И деньги.",
+            "font_size": 46,
+            "pixels": 1605,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "У меня друг так делаетУ них трейдинг. Они запустили клуб по трейд",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня друг так делает",
+            "font_size": 94,
+            "pixels": 13567,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня друг так делает",
+            "font_size": 94,
+            "pixels": 6326,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них трейдинг. Они запустили клуб по трейдингу.",
+            "font_size": 46,
+            "pixels": 8151,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У них трейдинг. Они запустили клуб по трейдингу.",
+            "font_size": 46,
+            "pixels": 2520,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "А что я реально готова продавать?Могу обучать людей вообще, с кай",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А что я реально готова продавать?",
+            "font_size": 94,
+            "pixels": 14002,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А что я реально готова продавать?",
+            "font_size": 94,
+            "pixels": 7083,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А что я реально готова продавать?",
+            "font_size": 94,
+            "pixels": 10978,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Могу обучать людей вообще, с кайфом. Услуги.",
+            "font_size": 46,
+            "pixels": 6729,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Могу обучать людей вообще, с кайфом. Услуги.",
+            "font_size": 46,
+            "pixels": 3594,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Покупали только интенсивИнтенсив по ИИ-контенту. Я тогда толкала ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Покупали только интенсив",
+            "font_size": 94,
+            "pixels": 10092,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупали только интенсив",
+            "font_size": 94,
+            "pixels": 7111,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупали только интенсив",
+            "font_size": 94,
+            "pixels": 10488,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Интенсив по ИИ-контенту. Я тогда толкала режиссуру.",
+            "font_size": 46,
+            "pixels": 7337,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Интенсив по ИИ-контенту. Я тогда толкала режиссуру.",
+            "font_size": 46,
+            "pixels": 4306,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Сейчас я толкаю меньше заёбаМне нравится общаться с нейронками. О",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сейчас я толкаю меньше заёба",
+            "font_size": 94,
+            "pixels": 8260,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сейчас я толкаю меньше заёба",
+            "font_size": 94,
+            "pixels": 7708,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сейчас я толкаю меньше заёба",
+            "font_size": 94,
+            "pixels": 13771,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравится общаться с нейронками. Операционка мне не нравится.",
+            "font_size": 46,
+            "pixels": 8595,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравится общаться с нейронками. Операционка мне не нравится.",
+            "font_size": 46,
+            "pixels": 6677,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я пытаюсь её убратьИ передать нейронкам полностью. Вот это моя ис",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я пытаюсь её убрать",
+            "font_size": 94,
+            "pixels": 13017,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пытаюсь её убрать",
+            "font_size": 94,
+            "pixels": 6112,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И передать нейронкам полностью. Вот это моя история.",
+            "font_size": 46,
+            "pixels": 8508,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И передать нейронкам полностью. Вот это моя история.",
+            "font_size": 46,
+            "pixels": 3478,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 422,
+          "right": 992,
+          "bottom": 978,
+          "text": "Может, об этом больше рассказыватьПро то, как Claude работает на ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Может, об этом больше рассказывать",
+            "font_size": 96,
+            "pixels": 10118,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может, об этом больше рассказывать",
+            "font_size": 96,
+            "pixels": 13549,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может, об этом больше рассказывать",
+            "font_size": 96,
+            "pixels": 13454,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, как Claude работает на чужих проектах. Возможно, об этом стоил",
+            "font_size": 46,
+            "pixels": 7854,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, как Claude работает на чужих проектах. Возможно, об этом стоил",
+            "font_size": 46,
+            "pixels": 7719,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Про то, как Claude работает на чужих проектах. Возможно, об этом стоил",
+            "font_size": 46,
+            "pixels": 2169,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

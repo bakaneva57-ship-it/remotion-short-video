@@ -1,0 +1,695 @@
+{
+  "revision": "a4da58e48be73e09528e693969ec9acfe79e86fa803167c2d89bfe2827031d96",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 404.09375,
+          "right": 992,
+          "bottom": 995.90625,
+          "text": "У меня возникла проблема с SheinХочу рассказать, как я пыталась е",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня возникла проблема с Shein",
+            "font_size": 96,
+            "pixels": 6624,
+            "p10_ratio": 6.17,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня возникла проблема с Shein",
+            "font_size": 96,
+            "pixels": 10070,
+            "p10_ratio": 6.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня возникла проблема с Shein",
+            "font_size": 96,
+            "pixels": 11074,
+            "p10_ratio": 6.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня возникла проблема с Shein",
+            "font_size": 96,
+            "pixels": 5840,
+            "p10_ratio": 6.43,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу рассказать, как я пыталась её решить.",
+            "font_size": 46,
+            "pixels": 7201,
+            "p10_ratio": 14.32,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу рассказать, как я пыталась её решить.",
+            "font_size": 46,
+            "pixels": 1742,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 596.3125,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Мне нужно было обратиться в поддержкуЯ не хотела разбираться ни в",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне нужно было обратиться в поддержку",
+            "font_size": 94,
+            "pixels": 11265,
+            "p10_ratio": 6.13,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно было обратиться в поддержку",
+            "font_size": 94,
+            "pixels": 5414,
+            "p10_ratio": 6.43,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно было обратиться в поддержку",
+            "font_size": 94,
+            "pixels": 13032,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно было обратиться в поддержку",
+            "font_size": 94,
+            "pixels": 11425,
+            "p10_ratio": 6.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хотела разбираться ни во вьетнамском, ни в английском.",
+            "font_size": 46,
+            "pixels": 6488,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хотела разбираться ни во вьетнамском, ни в английском.",
+            "font_size": 46,
+            "pixels": 6702,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "У нас с тобой уже был открыт чатЯ пробовала решить проблему с пом",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У нас с тобой уже был открыт чат",
+            "font_size": 94,
+            "pixels": 11867,
+            "p10_ratio": 5.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У нас с тобой уже был открыт чат",
+            "font_size": 94,
+            "pixels": 7737,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У нас с тобой уже был открыт чат",
+            "font_size": 94,
+            "pixels": 10662,
+            "p10_ratio": 6.17,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пробовала решить проблему с помощью Claude Code.",
+            "font_size": 46,
+            "pixels": 7274,
+            "p10_ratio": 14.32,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пробовала решить проблему с помощью Claude Code.",
+            "font_size": 46,
+            "pixels": 5144,
+            "p10_ratio": 14.67,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "И ещё через Claude в ChromeЯ пыталась сделать так, чтобы он сам з",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И ещё через Claude в Chrome",
+            "font_size": 94,
+            "pixels": 11502,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И ещё через Claude в Chrome",
+            "font_size": 94,
+            "pixels": 7709,
+            "p10_ratio": 6.38,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И ещё через Claude в Chrome",
+            "font_size": 94,
+            "pixels": 7704,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась сделать так, чтобы он сам зашёл в Shein.",
+            "font_size": 46,
+            "pixels": 7591,
+            "p10_ratio": 14.67,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась сделать так, чтобы он сам зашёл в Shein.",
+            "font_size": 46,
+            "pixels": 3078,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Он сам общается за меняМне не нужно самой писать на этих языках.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Он сам общается за меня",
+            "font_size": 94,
+            "pixels": 6428,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он сам общается за меня",
+            "font_size": 94,
+            "pixels": 12210,
+            "p10_ratio": 6.07,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он сам общается за меня",
+            "font_size": 94,
+            "pixels": 5675,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не нужно самой писать на этих языках.",
+            "font_size": 46,
+            "pixels": 7430,
+            "p10_ratio": 14.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не нужно самой писать на этих языках.",
+            "font_size": 46,
+            "pixels": 1632,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я узнаю, что произошлоОн рассказывает мне новости после общения с",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я узнаю, что произошло",
+            "font_size": 94,
+            "pixels": 11099,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я узнаю, что произошло",
+            "font_size": 94,
+            "pixels": 12246,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он рассказывает мне новости после общения с поддержкой.",
+            "font_size": 46,
+            "pixels": 7822,
+            "p10_ratio": 14.7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он рассказывает мне новости после общения с поддержкой.",
+            "font_size": 46,
+            "pixels": 5518,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 244,
+          "text": "Что я поручила Claude",
+          "class": "tb"
+        },
+        {
+          "x": 124,
+          "y": 646.0625,
+          "right": 956,
+          "bottom": 903.9375,
+          "text": "Схема по моему рассказуShein → поддержка → что произошло",
+          "class": ""
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что я поручила Claude",
+            "font_size": 60,
+            "pixels": 7945,
+            "p10_ratio": 14.59,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Схема по моему рассказу",
+            "font_size": 52,
+            "pixels": 4312,
+            "p10_ratio": 10.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Схема по моему рассказу",
+            "font_size": 52,
+            "pixels": 2176,
+            "p10_ratio": 10.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Shein → поддержка → что произошло",
+            "font_size": 52,
+            "pixels": 6187,
+            "p10_ratio": 10.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Shein → поддержка → что произошло",
+            "font_size": 52,
+            "pixels": 3515,
+            "p10_ratio": 10.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я просто переоформила заказНа этом история с заказом и закончилас",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я просто переоформила заказ",
+            "font_size": 94,
+            "pixels": 8700,
+            "p10_ratio": 6.28,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я просто переоформила заказ",
+            "font_size": 94,
+            "pixels": 15325,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я просто переоформила заказ",
+            "font_size": 94,
+            "pixels": 4675,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На этом история с заказом и закончилась.",
+            "font_size": 46,
+            "pixels": 6039,
+            "p10_ratio": 14.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "На этом история с заказом и закончилась.",
+            "font_size": 46,
+            "pixels": 2741,
+            "p10_ratio": 14.93,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Мне интересен сам факт, что так можноЕсли не хочешь сама разбират",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне интересен сам факт, что так можно",
+            "font_size": 94,
+            "pixels": 15048,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне интересен сам факт, что так можно",
+            "font_size": 94,
+            "pixels": 12088,
+            "p10_ratio": 6.02,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне интересен сам факт, что так можно",
+            "font_size": 94,
+            "pixels": 11049,
+            "p10_ratio": 6.17,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если не хочешь сама разбираться, можно поручить ему разговор.",
+            "font_size": 46,
+            "pixels": 7527,
+            "p10_ratio": 14.23,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если не хочешь сама разбираться, можно поручить ему разговор.",
+            "font_size": 46,
+            "pixels": 6567,
+            "p10_ratio": 14.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 490,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 515.140625,
+          "right": 992,
+          "bottom": 884.859375,
+          "text": "Что бы ты поручила Claude?",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что бы ты поручила Claude?",
+            "font_size": 96,
+            "pixels": 9796,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что бы ты поручила Claude?",
+            "font_size": 96,
+            "pixels": 9708,
+            "p10_ratio": 6.22,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что бы ты поручила Claude?",
+            "font_size": 96,
+            "pixels": 6962,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.49,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

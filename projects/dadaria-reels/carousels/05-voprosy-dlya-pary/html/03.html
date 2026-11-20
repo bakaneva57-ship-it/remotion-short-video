@@ -53,13 +53,19 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .tb p em{color:var(--accent)}
 .story-page.bottom .tb{order:1}
 .story-page.bottom{padding-top:155px}
+.story-page.type{
+ justify-content:center;padding:160px 88px 110px;
+ background:radial-gradient(ellipse at 100% 0%,var(--mat),transparent 65%),var(--paper)
+}
+.story-page.type .tb{border-top:4px solid var(--accent);padding-top:38px}
+.story-page.type .tb h2{font-size:94px;line-height:1.02;color:var(--accent);margin-bottom:34px}
+.story-page.type .tb p{font-size:46px;line-height:1.35}
+.story-page.type .tb p+p{border-top:1px solid var(--accent);padding-top:22px;margin-top:22px}
+.story-page.type.cover .tb h2{font-size:96px}
+.story-page.type.bottom{justify-content:flex-end;padding-bottom:170px}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff6f4;--mat:#f5e3e5;--accent:#9a365e;--on-black:#ffc2d9}
-.story-page .visual{flex:1 1 0;min-height:0;overflow:hidden}
-.story-page .visual.photo img{object-fit:cover}
-.story-page .visual.studio-preview{background:transparent}
-.story-page .visual.studio-preview img{object-fit:contain}
-.story-page .quote p span{background:#fff9f4;color:#49262c;padding:6px 14px;border-radius:12px;
- -webkit-box-decoration-break:clone;box-decoration-break:clone}
-</style><section class="story-page"><div class="tb" data-block><h2>И в конце ты понимаешь, что у человека абсолютно другие ценности.</h2><p><span>Значит, имеет смысл начинать с вопросов.</span></p></div><figure class="visual photo"><img style="object-position:center 53%" src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_0155.jpg" alt=""></figure></section>
+.story-page.cover{padding-top:160px;padding-bottom:80px}
+.story-page .visual img{object-fit:contain}
+</style><section class="story-page type"><div class="tb" data-block><h2>И только в конце ты понимаешь, что у человека совсем другие ценности.</h2><p><span>Вот я и подумала, что имеет смысл начинать с вопросов.</span></p></div></section>

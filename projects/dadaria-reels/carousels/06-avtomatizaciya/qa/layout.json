@@ -1,14 +1,14 @@
 {
-  "revision": "d85007313c534889fb4a5767890f9283ffd65fea0e147111dedccbf3e0eb25eb",
+  "revision": "66ec13a9cea70ba14b18a212087dbaf258572069bbc91ec7063612490e16b5be",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
-          "x": 64,
-          "y": 1073.765625,
-          "right": 1016,
-          "bottom": 1280,
+          "x": 88,
+          "y": 453.046875,
+          "right": 992,
+          "bottom": 946.953125,
           "text": "Честно, я всегда хейтила автоматизацииБоялась, что и мой ролик по",
           "class": "tb"
         }
@@ -21,24 +21,40 @@
         "lines": [
           {
             "text": "Честно, я всегда хейтила автоматизации",
-            "font_size": 60,
-            "pixels": 8805,
-            "p10_ratio": 14.4,
+            "font_size": 96,
+            "pixels": 8929,
+            "p10_ratio": 7.17,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Честно, я всегда хейтила автоматизации",
-            "font_size": 60,
-            "pixels": 6146,
-            "p10_ratio": 14.4,
+            "font_size": 96,
+            "pixels": 15131,
+            "p10_ratio": 7.05,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Честно, я всегда хейтила автоматизации",
+            "font_size": 96,
+            "pixels": 16902,
+            "p10_ratio": 7.11,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Боялась, что и мой ролик получится как у всех.",
-            "font_size": 37,
-            "pixels": 6106,
+            "font_size": 46,
+            "pixels": 7536,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Боялась, что и мой ролик получится как у всех.",
+            "font_size": 46,
+            "pixels": 2058,
             "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
@@ -50,10 +66,10 @@
       "slide": 2,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "x": 88,
+          "y": 340.453125,
+          "right": 992,
+          "bottom": 1059.546875,
           "text": "Когда ролики как под копиркуВот что меня бесит в шаблонах: меняет",
           "class": "tb"
         }
@@ -66,73 +82,65 @@
         "lines": [
           {
             "text": "Когда ролики как под копирку",
-            "font_size": 60,
-            "pixels": 8042,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 13487,
+            "p10_ratio": 6.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Когда ролики как под копирку",
-            "font_size": 60,
-            "pixels": 3351,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 7633,
+            "p10_ratio": 7.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда ролики как под копирку",
+            "font_size": 94,
+            "pixels": 8877,
+            "p10_ratio": 7.24,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Вот что меня бесит в шаблонах: меняется тема, а у ролика всё та же фор",
-            "font_size": 37,
-            "pixels": 6555,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 6658,
+            "p10_ratio": 14.21,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Вот что меня бесит в шаблонах: меняется тема, а у ролика всё та же фор",
-            "font_size": 37,
-            "pixels": 3375,
+            "font_size": 46,
+            "pixels": 7386,
+            "p10_ratio": 14.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот что меня бесит в шаблонах: меняется тема, а у ролика всё та же фор",
+            "font_size": 46,
+            "pixels": 1852,
             "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Один ролик",
-            "font_size": 48,
-            "pixels": 2739,
-            "p10_ratio": 12.78,
+            "text": "Одни и те же склейки. Другой текст, те же титры.",
+            "font_size": 46,
+            "pixels": 8179,
+            "p10_ratio": 14.45,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Одни и те же склейки",
-            "font_size": 36,
-            "pixels": 1926,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Другой ролик",
-            "font_size": 48,
-            "pixels": 3036,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Другой текст, те же титры",
-            "font_size": 36,
-            "pixels": 1630,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Другой текст, те же титры",
-            "font_size": 36,
-            "pixels": 541,
-            "p10_ratio": 12.78,
+            "text": "Одни и те же склейки. Другой текст, те же титры.",
+            "font_size": 46,
+            "pixels": 1942,
+            "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
           }
@@ -143,11 +151,11 @@
       "slide": 3,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 412.703125,
-          "text": "Я люблю монтироватьНо когда собираю всё руками, на пробы других ф",
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
+          "text": "Моя боль была с монтажомЯ люблю монтировать, но контента надо вып",
           "class": "tb"
         }
       ],
@@ -158,34 +166,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Я люблю монтировать",
-            "font_size": 60,
-            "pixels": 8597,
-            "p10_ratio": 14.4,
+            "text": "Моя боль была с монтажом",
+            "font_size": 94,
+            "pixels": 14143,
+            "p10_ratio": 7.04,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Но когда собираю всё руками, на пробы других форматов уже меньше сил. ",
-            "font_size": 37,
-            "pixels": 6576,
-            "p10_ratio": 14.74,
+            "text": "Моя боль была с монтажом",
+            "font_size": 94,
+            "pixels": 12377,
+            "p10_ratio": 7.11,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Но когда собираю всё руками, на пробы других форматов уже меньше сил. ",
-            "font_size": 37,
-            "pixels": 6816,
-            "p10_ratio": 14.74,
+            "text": "Я люблю монтировать, но контента надо выпускать много. Не всегда удаёт",
+            "font_size": 46,
+            "pixels": 7475,
+            "p10_ratio": 14.21,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Но когда собираю всё руками, на пробы других форматов уже меньше сил. ",
-            "font_size": 37,
-            "pixels": 2439,
-            "p10_ratio": 14.74,
+            "text": "Я люблю монтировать, но контента надо выпускать много. Не всегда удаёт",
+            "font_size": 46,
+            "pixels": 7051,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я люблю монтировать, но контента надо выпускать много. Не всегда удаёт",
+            "font_size": 46,
+            "pixels": 8580,
+            "p10_ratio": 14.34,
             "bad_fraction": 0,
             "passed": true
           }
@@ -196,10 +212,10 @@
       "slide": 4,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
           "text": "Задачи и файлы отправляла в TelegramНо монтажёрка ушла в декрет. ",
           "class": "tb"
         }
@@ -212,33 +228,49 @@
         "lines": [
           {
             "text": "Задачи и файлы отправляла в Telegram",
-            "font_size": 60,
-            "pixels": 5797,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 15229,
+            "p10_ratio": 6.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Задачи и файлы отправляла в Telegram",
-            "font_size": 60,
-            "pixels": 8379,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 12871,
+            "p10_ratio": 7.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Задачи и файлы отправляла в Telegram",
+            "font_size": 94,
+            "pixels": 9062,
+            "p10_ratio": 7.24,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Но монтажёрка ушла в декрет. Пришлось бы искать человека и объяснять в",
-            "font_size": 37,
-            "pixels": 6165,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 6734,
+            "p10_ratio": 14.34,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Но монтажёрка ушла в декрет. Пришлось бы искать человека и объяснять в",
-            "font_size": 37,
-            "pixels": 5323,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 6948,
+            "p10_ratio": 14.36,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но монтажёрка ушла в декрет. Пришлось бы искать человека и объяснять в",
+            "font_size": 46,
+            "pixels": 4743,
+            "p10_ratio": 14.61,
             "bad_fraction": 0,
             "passed": true
           }
@@ -249,11 +281,11 @@
       "slide": 5,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 478.703125,
-          "text": "С Claude Code я попробовала ещё разПолгода назад я уже пробовала ",
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Обновились нейронки. А что сейчас будет?Я поняла, что тут всё рав",
           "class": "tb"
         }
       ],
@@ -264,42 +296,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "С Claude Code я попробовала ещё раз",
-            "font_size": 60,
-            "pixels": 5095,
-            "p10_ratio": 14.4,
+            "text": "Обновились нейронки. А что сейчас будет?",
+            "font_size": 94,
+            "pixels": 13163,
+            "p10_ratio": 7.05,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "С Claude Code я попробовала ещё раз",
-            "font_size": 60,
-            "pixels": 8041,
-            "p10_ratio": 14.4,
+            "text": "Обновились нейронки. А что сейчас будет?",
+            "font_size": 94,
+            "pixels": 15626,
+            "p10_ratio": 7.04,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Полгода назад я уже пробовала нейронки. В этот раз дошла до того, что ",
-            "font_size": 37,
-            "pixels": 6788,
-            "p10_ratio": 14.74,
+            "text": "Обновились нейронки. А что сейчас будет?",
+            "font_size": 94,
+            "pixels": 12579,
+            "p10_ratio": 7.11,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Полгода назад я уже пробовала нейронки. В этот раз дошла до того, что ",
-            "font_size": 37,
-            "pixels": 5636,
-            "p10_ratio": 14.74,
+            "text": "Я поняла, что тут всё равно нужен человек. Я решила сама создавать эту",
+            "font_size": 46,
+            "pixels": 6957,
+            "p10_ratio": 14.24,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Полгода назад я уже пробовала нейронки. В этот раз дошла до того, что ",
-            "font_size": 37,
-            "pixels": 2210,
-            "p10_ratio": 14.74,
+            "text": "Я поняла, что тут всё равно нужен человек. Я решила сама создавать эту",
+            "font_size": 46,
+            "pixels": 8247,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я поняла, что тут всё равно нужен человек. Я решила сама создавать эту",
+            "font_size": 46,
+            "pixels": 5096,
+            "p10_ratio": 14.61,
             "bad_fraction": 0,
             "passed": true
           }
@@ -311,10 +351,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 440.96875,
           "right": 1016,
-          "bottom": 422.46875,
-          "text": "Здесь видна дорожка с кадрамиОтдаю Студии часть монтажа. Здесь мо",
+          "bottom": 699.03125,
+          "text": "Я отдала Студии часть монтажаОтдаю Студии часть монтажа. Здесь мо",
           "class": "tb"
         }
       ],
@@ -325,17 +365,17 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Здесь видна дорожка с кадрами",
-            "font_size": 60,
-            "pixels": 8293,
+            "text": "Я отдала Студии часть монтажа",
+            "font_size": 58,
+            "pixels": 7059,
             "p10_ratio": 14.4,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Здесь видна дорожка с кадрами",
-            "font_size": 60,
-            "pixels": 3287,
+            "text": "Я отдала Студии часть монтажа",
+            "font_size": 58,
+            "pixels": 3270,
             "p10_ratio": 14.4,
             "bad_fraction": 0,
             "passed": true
@@ -364,10 +404,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 352.859375,
           "right": 1016,
-          "bottom": 356.46875,
-          "text": "От задачи до правкиТак я могу сказать, что оставить, а что пересо",
+          "bottom": 547.125,
+          "text": "От задачи до правкиОбъясняю задачу голосом, смотрю первую версию ",
           "class": "tb"
         }
       ],
@@ -379,73 +419,25 @@
         "lines": [
           {
             "text": "От задачи до правки",
-            "font_size": 60,
-            "pixels": 7366,
+            "font_size": 58,
+            "pixels": 6771,
             "p10_ratio": 14.4,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Так я могу сказать, что оставить, а что пересобрать.",
+            "text": "Объясняю задачу голосом, смотрю первую версию и говорю, что поправить.",
             "font_size": 37,
-            "pixels": 4602,
+            "pixels": 7014,
             "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Так я могу сказать, что оставить, а что пересобрать.",
+            "text": "Объясняю задачу голосом, смотрю первую версию и говорю, что поправить.",
             "font_size": 37,
-            "pixels": 1880,
+            "pixels": 3181,
             "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "1.",
-            "font_size": 42,
-            "pixels": 186,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Объясняю задачу голосом",
-            "font_size": 42,
-            "pixels": 4512,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "2.",
-            "font_size": 42,
-            "pixels": 273,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Смотрю первую версию",
-            "font_size": 42,
-            "pixels": 4229,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "3.",
-            "font_size": 42,
-            "pixels": 220,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Говорю, что поправить",
-            "font_size": 42,
-            "pixels": 4063,
-            "p10_ratio": 10.89,
             "bad_fraction": 0,
             "passed": true
           }
@@ -456,11 +448,11 @@
       "slide": 8,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 310,
-          "text": "Первая сборка появляется быстрее",
+          "x": 88,
+          "y": 371.5,
+          "right": 992,
+          "bottom": 1028.5,
+          "text": "Первая сборка появляется быстрееРаньше сама собирала первую верси",
           "class": "tb"
         }
       ],
@@ -472,89 +464,57 @@
         "lines": [
           {
             "text": "Первая сборка появляется быстрее",
-            "font_size": 60,
-            "pixels": 10185,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 14323,
+            "p10_ratio": 6.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Первая сборка появляется быстрее",
-            "font_size": 60,
-            "pixels": 3102,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 12489,
+            "p10_ratio": 7.1,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Раньше",
-            "font_size": 48,
-            "pixels": 1799,
-            "p10_ratio": 12.78,
+            "text": "Первая сборка появляется быстрее",
+            "font_size": 94,
+            "pixels": 8200,
+            "p10_ratio": 7.25,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сама собирала первую версию или ждала монтажёрку.",
-            "font_size": 36,
-            "pixels": 2265,
-            "p10_ratio": 12.78,
+            "text": "Раньше сама собирала первую версию или ждала монтажёрку.",
+            "font_size": 46,
+            "pixels": 8771,
+            "p10_ratio": 14.09,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сама собирала первую версию или ждала монтажёрку.",
-            "font_size": 36,
-            "pixels": 1758,
-            "p10_ratio": 12.78,
+            "text": "Раньше сама собирала первую версию или ждала монтажёрку.",
+            "font_size": 46,
+            "pixels": 5425,
+            "p10_ratio": 14.46,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сама собирала первую версию или ждала монтажёрку.",
-            "font_size": 36,
-            "pixels": 1187,
-            "p10_ratio": 12.78,
+            "text": "Сейчас получаю первую сборку куска от Студии и могу сразу её посмотрет",
+            "font_size": 46,
+            "pixels": 8287,
+            "p10_ratio": 14.36,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сейчас",
-            "font_size": 48,
-            "pixels": 1569,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получаю первую сборку куска от Студии и могу сразу её посмотреть.",
-            "font_size": 36,
-            "pixels": 1566,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получаю первую сборку куска от Студии и могу сразу её посмотреть.",
-            "font_size": 36,
-            "pixels": 2120,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получаю первую сборку куска от Студии и могу сразу её посмотреть.",
-            "font_size": 36,
-            "pixels": 1334,
-            "p10_ratio": 12.78,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получаю первую сборку куска от Студии и могу сразу её посмотреть.",
-            "font_size": 36,
-            "pixels": 1108,
-            "p10_ratio": 12.78,
+            "text": "Сейчас получаю первую сборку куска от Студии и могу сразу её посмотрет",
+            "font_size": 46,
+            "pixels": 7998,
+            "p10_ratio": 14.45,
             "bad_fraction": 0,
             "passed": true
           }
@@ -565,10 +525,10 @@
       "slide": 9,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
           "text": "Время на сборке экономлюА силы пока не всегда. Систему всё ещё пр",
           "class": "tb"
         }
@@ -581,33 +541,41 @@
         "lines": [
           {
             "text": "Время на сборке экономлю",
-            "font_size": 60,
-            "pixels": 6081,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 8986,
+            "p10_ratio": 7.17,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Время на сборке экономлю",
-            "font_size": 60,
-            "pixels": 4260,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 7014,
+            "p10_ratio": 7.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Время на сборке экономлю",
+            "font_size": 94,
+            "pixels": 11162,
+            "p10_ratio": 7.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "А силы пока не всегда. Систему всё ещё приходится настраивать.",
-            "font_size": 37,
-            "pixels": 5245,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 7461,
+            "p10_ratio": 14.34,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "А силы пока не всегда. Систему всё ещё приходится настраивать.",
-            "font_size": 37,
-            "pixels": 3484,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 6473,
+            "p10_ratio": 14.46,
             "bad_fraction": 0,
             "passed": true
           }
@@ -618,20 +586,12 @@
       "slide": 10,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 597.171875,
-          "text": "Попробуй на одном куске речиОткрой Claude Code в проекте, где уже",
+          "x": 88,
+          "y": 255.859375,
+          "right": 992,
+          "bottom": 1144.140625,
+          "text": "Попробуй на одном куске речиВ проекте с настроенной нарезкой дай ",
           "class": "tb"
-        },
-        {
-          "x": 124,
-          "y": 790.40625,
-          "right": 956,
-          "bottom": 1112.75,
-          "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы,",
-          "class": ""
         }
       ],
       "errors": [],
@@ -642,97 +602,81 @@
         "lines": [
           {
             "text": "Попробуй на одном куске речи",
-            "font_size": 60,
-            "pixels": 7644,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 13055,
+            "p10_ratio": 6.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Попробуй на одном куске речи",
-            "font_size": 60,
-            "pixels": 3933,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 12536,
+            "p10_ratio": 6.99,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Открой Claude Code в проекте, где уже настроена нарезка видео. Дай пут",
-            "font_size": 37,
-            "pixels": 6694,
+            "text": "Попробуй на одном куске речи",
+            "font_size": 94,
+            "pixels": 4933,
+            "p10_ratio": 7.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В проекте с настроенной нарезкой дай Claude Code путь к короткому виде",
+            "font_size": 46,
+            "pixels": 8593,
+            "p10_ratio": 13.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В проекте с настроенной нарезкой дай Claude Code путь к короткому виде",
+            "font_size": 46,
+            "pixels": 7950,
+            "p10_ratio": 14.09,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Убери длинные паузы. Сохрани порядок фраз и паузы по смыслу. Собери ч",
+            "font_size": 46,
+            "pixels": 7103,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Убери длинные паузы. Сохрани порядок фраз и паузы по смыслу. Собери ч",
+            "font_size": 46,
+            "pixels": 7239,
+            "p10_ratio": 14.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Убери длинные паузы. Сохрани порядок фраз и паузы по смыслу. Собери ч",
+            "font_size": 46,
+            "pixels": 4143,
             "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Открой Claude Code в проекте, где уже настроена нарезка видео. Дай пут",
-            "font_size": 37,
-            "pixels": 6278,
-            "p10_ratio": 14.74,
+            "text": "Послушай склейки. Если фраза звучит обрубленно, попроси вернуть паузу.",
+            "font_size": 46,
+            "pixels": 8649,
+            "p10_ratio": 14.49,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Открой Claude Code в проекте, где уже настроена нарезка видео. Дай пут",
-            "font_size": 37,
-            "pixels": 2677,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Послушай склейки. Если фраза звучит обрубленно, попроси вернуть паузу ",
-            "font_size": 37,
-            "pixels": 5411,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Послушай склейки. Если фраза звучит обрубленно, попроси вернуть паузу ",
-            "font_size": 37,
-            "pixels": 6592,
-            "p10_ratio": 14.74,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, кото",
-            "font_size": 52,
-            "pixels": 6604,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, кото",
-            "font_size": 52,
-            "pixels": 5849,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, кото",
-            "font_size": 52,
-            "pixels": 5827,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, кото",
-            "font_size": 52,
-            "pixels": 5482,
-            "p10_ratio": 10.89,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, кото",
-            "font_size": 52,
-            "pixels": 7003,
-            "p10_ratio": 10.89,
+            "text": "Послушай склейки. Если фраза звучит обрубленно, попроси вернуть паузу.",
+            "font_size": 46,
+            "pixels": 7864,
+            "p10_ratio": 14.61,
             "bad_fraction": 0,
             "passed": true
           }
@@ -743,10 +687,10 @@
       "slide": 11,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "x": 88,
+          "y": 408.15625,
+          "right": 992,
+          "bottom": 991.84375,
           "text": "Хочешь посмотреть, как у меня это работает?Напиши в директ «СТУДИ",
           "class": "tb"
         }
@@ -759,49 +703,65 @@
         "lines": [
           {
             "text": "Хочешь посмотреть, как у меня это работает?",
-            "font_size": 60,
-            "pixels": 9014,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 8075,
+            "p10_ratio": 7.19,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Хочешь посмотреть, как у меня это работает?",
-            "font_size": 60,
-            "pixels": 7151,
-            "p10_ratio": 14.4,
+            "font_size": 94,
+            "pixels": 12191,
+            "p10_ratio": 7.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь посмотреть, как у меня это работает?",
+            "font_size": 94,
+            "pixels": 13278,
+            "p10_ratio": 7.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочешь посмотреть, как у меня это работает?",
+            "font_size": 94,
+            "pixels": 9158,
+            "p10_ratio": 7.3,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Напиши в директ",
-            "font_size": 37,
-            "pixels": 2498,
+            "font_size": 46,
+            "pixels": 4017,
             "p10_ratio": 14.74,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "«СТУДИЯ»",
-            "font_size": 37,
-            "pixels": 1603,
-            "p10_ratio": 7.44,
+            "font_size": 46,
+            "pixels": 2638,
+            "p10_ratio": 7.3,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": ". Покажу, как отдаю ей часть монтажа.",
-            "font_size": 37,
-            "pixels": 2984,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 1888,
+            "p10_ratio": 14.33,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": ". Покажу, как отдаю ей часть монтажа.",
-            "font_size": 37,
-            "pixels": 2001,
-            "p10_ratio": 14.74,
+            "font_size": 46,
+            "pixels": 5953,
+            "p10_ratio": 14.49,
             "bad_fraction": 0,
             "passed": true
           }

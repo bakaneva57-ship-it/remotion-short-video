@@ -1,0 +1,639 @@
+{
+  "revision": "d3bea70c68c5585e2962614128ddd6a747f3bac5d37b105b39f1f0aedad4430c",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 404.09375,
+          "right": 992,
+          "bottom": 995.90625,
+          "text": "Мне в кайф снимать говорящую головуДома, наверное. Могу озвучиват",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне в кайф снимать говорящую голову",
+            "font_size": 96,
+            "pixels": 11410,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне в кайф снимать говорящую голову",
+            "font_size": 96,
+            "pixels": 8976,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне в кайф снимать говорящую голову",
+            "font_size": 96,
+            "pixels": 13157,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне в кайф снимать говорящую голову",
+            "font_size": 96,
+            "pixels": 7014,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Дома, наверное. Могу озвучивать поверх видосов.",
+            "font_size": 46,
+            "pixels": 7591,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Дома, наверное. Могу озвучивать поверх видосов.",
+            "font_size": 46,
+            "pixels": 3720,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Что мне интересно сниматьЧто у меня получается, что я вижу. Лайфх",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что мне интересно снимать",
+            "font_size": 94,
+            "pixels": 7865,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что мне интересно снимать",
+            "font_size": 94,
+            "pixels": 11129,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что мне интересно снимать",
+            "font_size": 94,
+            "pixels": 8681,
+            "p10_ratio": 6.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что у меня получается, что я вижу. Лайфхаки, советы.",
+            "font_size": 46,
+            "pixels": 6767,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что у меня получается, что я вижу. Лайфхаки, советы.",
+            "font_size": 46,
+            "pixels": 4205,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 551.96875,
+          "right": 992,
+          "bottom": 848.03125,
+          "text": "Моё мнениеОтносительно всего. Какой-то мой вижен.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Моё мнение",
+            "font_size": 94,
+            "pixels": 12597,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Относительно всего. Какой-то мой вижен.",
+            "font_size": 46,
+            "pixels": 7164,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Относительно всего. Какой-то мой вижен.",
+            "font_size": 46,
+            "pixels": 1537,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Что снимать бесит?Бесит снимать туториалы. Но это всё можно, наве",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что снимать бесит?",
+            "font_size": 94,
+            "pixels": 12286,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что снимать бесит?",
+            "font_size": 94,
+            "pixels": 6287,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Бесит снимать туториалы. Но это всё можно, наверное, сделать с помощью",
+            "font_size": 46,
+            "pixels": 7599,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Бесит снимать туториалы. Но это всё можно, наверное, сделать с помощью",
+            "font_size": 46,
+            "pixels": 8171,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Бесит снимать туториалы. Но это всё можно, наверное, сделать с помощью",
+            "font_size": 46,
+            "pixels": 2276,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 439.203125,
+          "right": 992,
+          "bottom": 960.796875,
+          "text": "Сколько нужно, столько и снимуНету лимитов.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сколько нужно, столько и сниму",
+            "font_size": 94,
+            "pixels": 8443,
+            "p10_ratio": 6.16,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сколько нужно, столько и сниму",
+            "font_size": 94,
+            "pixels": 7118,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сколько нужно, столько и сниму",
+            "font_size": 94,
+            "pixels": 9637,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сколько нужно, столько и сниму",
+            "font_size": 94,
+            "pixels": 6444,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Нету лимитов.",
+            "font_size": 46,
+            "pixels": 3058,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 946.03125,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Из техникиПетличка есть, iPhone 16 Pro.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Из техники",
+            "font_size": 94,
+            "pixels": 11312,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Петличка есть, iPhone 16 Pro.",
+            "font_size": 46,
+            "pixels": 5833,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я её просто включаюУ меня DJI Mini. Я там не выбираю какие-то кан",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я её просто включаю",
+            "font_size": 94,
+            "pixels": 10985,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я её просто включаю",
+            "font_size": 94,
+            "pixels": 9895,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня DJI Mini. Я там не выбираю какие-то каналы.",
+            "font_size": 46,
+            "pixels": 7413,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня DJI Mini. Я там не выбираю какие-то каналы.",
+            "font_size": 46,
+            "pixels": 3577,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Мне ещё нужен агентКоторый будет учиться на роликах, которые я ем",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне ещё нужен агент",
+            "font_size": 94,
+            "pixels": 15658,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне ещё нужен агент",
+            "font_size": 94,
+            "pixels": 5349,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Который будет учиться на роликах, которые я ему кидаю.",
+            "font_size": 46,
+            "pixels": 7581,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Который будет учиться на роликах, которые я ему кидаю.",
+            "font_size": 46,
+            "pixels": 4581,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я не хочу заёбыватьсяМне нравится общаться с нейронками. Операцио",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я не хочу заёбываться",
+            "font_size": 94,
+            "pixels": 8502,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу заёбываться",
+            "font_size": 94,
+            "pixels": 12623,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравится общаться с нейронками. Операционка мне не нравится.",
+            "font_size": 46,
+            "pixels": 8595,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравится общаться с нейронками. Операционка мне не нравится.",
+            "font_size": 46,
+            "pixels": 6677,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 435.140625,
+          "right": 992,
+          "bottom": 964.859375,
+          "text": "Операционку пытаюсь передать нейронкамПолностью. Вот это моя исто",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Операционку пытаюсь передать нейронкам",
+            "font_size": 96,
+            "pixels": 14469,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Операционку пытаюсь передать нейронкам",
+            "font_size": 96,
+            "pixels": 9581,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Операционку пытаюсь передать нейронкам",
+            "font_size": 96,
+            "pixels": 9227,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Операционку пытаюсь передать нейронкам",
+            "font_size": 96,
+            "pixels": 12406,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Полностью. Вот это моя история.",
+            "font_size": 46,
+            "pixels": 6696,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -18,6 +18,66 @@ def _read_object(file: Path) -> dict[str, Any]:
 
 CRITERIA = ('clarity', 'story', 'interest', 'voice', 'facts', 'visual', 'cta')
 
+ROOT = Path(__file__).resolve().parents[2]
+TELEGRAM = ROOT / 'knowledge/cd/tg-channel-2026.jsonl'
+VOICE_GUIDE = ROOT / 'knowledge/cd/her-voice.md'
+STRUCTURE_RULES = ROOT / 'projects/dadaria-reels/carousels/RULES.md'
+STRUCTURES = ('story', 'mistake', 'myth')
+
+
+def _phrase(text: Any) -> str:
+    return ' '.join(text.casefold().split()) if isinstance(text, str) else ''
+
+
+@lru_cache(maxsize=2)
+def _telegram_posts(mtime_ns: int, size: int) -> tuple[str, ...]:
+    with TELEGRAM.open() as source:
+        return tuple(_phrase(json.loads(line).get('text')) for line in source if line.strip())
+
+
+def telegram_voice_matches(taste: dict[str, Any], slides: dict[int, str]) -> bool:
+    review = taste.get('telegram_voice')
+    if not isinstance(review, dict) or review.get('matches') is not True:
+        return False
+    if sorted(slides) != review.get('reviewed_slides') or not slides:
+        return False
+    comparisons = review.get('comparisons')
+    if not isinstance(comparisons, list) or not comparisons:
+        return False
+    try:
+        guide = _phrase(VOICE_GUIDE.read_text())
+        stat = TELEGRAM.stat()
+        posts = _telegram_posts(stat.st_mtime_ns, stat.st_size)
+    except (OSError, ValueError, AttributeError):
+        return False
+    for item in comparisons:
+        if not isinstance(item, dict) or type(item.get('slide')) is not int:
+            return False
+        slide = _phrase(slides.get(item['slide']))
+        slide_quote = _phrase(item.get('slide_quote'))
+        telegram_quote = _phrase(item.get('telegram_quote'))
+        guide_quote = _phrase(item.get('guide_quote'))
+        if not (slide_quote and slide_quote in slide and telegram_quote
+                and any(telegram_quote in post for post in posts)
+                and guide_quote and guide_quote in guide and _phrase(item.get('reason'))):
+            return False
+    return True
+
+
+def structure_matches(structure: Any, taste: dict[str, Any], slide_numbers: list[int]) -> bool:
+    if structure not in STRUCTURES or slide_numbers != list(range(1, 11)):
+        return False
+    review = taste.get('structure_review')
+    if not isinstance(review, dict) or review.get('structure') != structure:
+        return False
+    rows = review.get('slides')
+    return isinstance(rows, list) and len(rows) == len(slide_numbers) and all(
+        isinstance(row, dict) and type(row.get('slide')) is int and row['slide'] == number
+        and row.get('matches') is True and _phrase(row.get('reason'))
+        for number, row in zip(slide_numbers, rows)
+    )
+
+
 def revision(folder: Path) -> str:
     digest = hashlib.sha256()
     for sub, ext in [('html', '*.html'), ('png', '*.png')]:
@@ -67,11 +127,15 @@ def check(folder: Path) -> dict[str, Any]:
     rejected = _read_object(rejected_file)
     used = set()
     prose = []
+    slide_texts = {}
     for html in (folder / 'html').glob('*.html'):
         markup = html.read_text()
-        used.update(re.findall(r'photo-pool/([^"<>]+\.(?:jpg|png|jpeg))', markup))
+        from urllib.parse import unquote
+        used.update(unquote(m) for m in re.findall(r'photo-pool/([^"<>]+\.(?:jpg|png|jpeg))', markup))
         visible = re.sub(r'<(style|script)\b[^>]*>.*?</\1>', '', markup, flags=re.S | re.I)
         prose.append(html_lib.unescape(re.sub(r'<[^>]+>', '', visible)))
+        if html.stem in expected:
+            slide_texts[int(html.stem)] = html_lib.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<head\b[^>]*>.*?</head>', '', visible, flags=re.S | re.I)))
     if (folder / 'caption.txt').is_file():
         prose.append((folder / 'caption.txt').read_text())
     add('no-long-dashes', all('—' not in text for text in prose), 'Запрет длинных тире в видимом тексте и подписи')
@@ -138,16 +202,29 @@ def check(folder: Path) -> dict[str, Any]:
                 and taste.get('blockers') == [] and all(criteria[k]['score'] >= 80 for k in CRITERIA))
     score = round(sum(criteria[k]['score'] for k in CRITERIA) / len(CRITERIA), 1) if complete else None
     brief = _read_object(folder / 'review-brief.json')
+    editorial_blockers = []
+    if not telegram_voice_matches(taste, slide_texts):
+        editorial_blockers.append('Голос: нужна подтверждённая сверка с Telegram Даши и паспортом её речи')
+    structure = brief.get('structure')
+    if structure is not None and not structure_matches(structure, taste, list(range(1, len(files) + 1))):
+        editorial_blockers.append('Структура: нет подтверждения всех 10 шагов выбранной структуры')
     requirements = brief.get('items', [])
-    if requirements:
+    if requirements or structure is not None:
         brief_hash = hashlib.sha256((folder / 'review-brief.json').read_bytes()).hexdigest()
         feedback = taste.get('feedback', {})
-        covered = isinstance(feedback, dict) and all(isinstance(item, dict) and isinstance(feedback.get(item.get('id')), dict)
-                  and feedback[item['id']].get('addressed') is True and bool(feedback[item['id']].get('evidence')) for item in requirements)
-        taste_ok = taste_ok and covered and taste.get('brief_revision') == brief_hash
-    allowed = technical and taste_ok and score is not None and score >= 85
+        covered = isinstance(requirements, list) and isinstance(feedback, dict) and all(
+            isinstance(item, dict) and isinstance(item.get('id'), str)
+            and isinstance(feedback.get(item['id']), dict)
+            and feedback[item['id']].get('addressed') is True and bool(feedback[item['id']].get('evidence'))
+            for item in requirements
+        )
+        current = taste.get('brief_revision') == brief_hash
+        taste_ok = taste_ok and covered and current
+        if structure is not None and not current:
+            editorial_blockers.append('Структура: рецензия должна ссылаться на текущий review-brief.json')
+    allowed = technical and taste_ok and not editorial_blockers and score is not None and score >= 85
     return dict(revision=version, technical={'passed': technical, 'checks': checks}, taste=taste,
-                taste_score=score, allowed=allowed, verdict='Можно смотреть' if allowed else 'На доработке')
+                taste_score=score, editorial_blockers=editorial_blockers, allowed=allowed, verdict='Можно смотреть' if allowed else 'На доработке')
 
 def save(folder: Path) -> dict[str, Any]:
     result = check(folder)
@@ -174,10 +251,13 @@ def _status(folder: Path) -> dict[str, Any]:
         verdict = 'Показ по твоей просьбе' if acceptance.get('decision') == 'preview' else 'Принята тобой'
         return {'required': False, 'revision': version, 'allowed': True, 'verdict': verdict}
     result = check(folder)
+    taste_blockers = result['taste'].get('blockers')
+    if not isinstance(taste_blockers, list):
+        taste_blockers = []
     return {'required': True, 'revision': result['revision'], 'allowed': result['allowed'],
             'verdict': result['verdict'], 'technical_passed': result['technical']['passed'],
             'taste_score': result['taste_score'], 'criteria': result['taste'].get('criteria', {}),
-            'blockers': result['taste'].get('blockers', []), 'reviewer': result['taste'].get('reviewer', '')}
+            'blockers': [*result['editorial_blockers'], *taste_blockers], 'reviewer': result['taste'].get('reviewer', '')}
 
 
 @lru_cache(maxsize=128)
@@ -190,6 +270,7 @@ def status(folder: Path) -> dict[str, Any]:
     files = sorted((folder / 'html').glob('*.html')) + sorted((folder / 'png').glob('*.png'))
     files += [Path(__file__).resolve().parents[2] / 'knowledge/formats/carousels/rejected-photos.json', folder / 'caption.txt', folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
               folder / 'review-policy.json', folder / 'review-brief.json', folder.parents[1] / 'media/photo-pool/pool.json']
+    files += [TELEGRAM, VOICE_GUIDE, STRUCTURE_RULES]
     signature = []
     try:
         for file in files:

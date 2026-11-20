@@ -1,28 +1,54 @@
 {
- "slides": [
-  {
-   "file": "01.png",
-   "step": "Запас на месяц"
-  },
-  {
-   "file": "02.png",
-   "step": "Первые работы"
-  },
-  {
-   "file": "03.png",
-   "step": "Блог"
-  },
-  {
-   "file": "04.png",
-   "step": "Тишина от брендов"
-  },
-  {
-   "file": "05.png",
-   "step": "Первый платный заказ"
-  },
-  {
-   "file": "06.png",
-   "step": "Первый месяц"
-  }
- ]
+  "slides": [
+    {
+      "file": "01.png",
+      "step": "Хук",
+      "layout": "type"
+    },
+    {
+      "file": "02.png",
+      "step": "Где я была",
+      "layout": "type"
+    },
+    {
+      "file": "03.png",
+      "step": "Что болело",
+      "layout": "bottom"
+    },
+    {
+      "file": "04.png",
+      "step": "Что пробовала и не вышло",
+      "layout": "top"
+    },
+    {
+      "file": "05.png",
+      "step": "Поворот",
+      "layout": "type"
+    },
+    {
+      "file": "06.png",
+      "step": "Как сделала",
+      "layout": "type"
+    },
+    {
+      "file": "07.png",
+      "step": "Доказательство",
+      "layout": "type"
+    },
+    {
+      "file": "08.png",
+      "step": "Что стало",
+      "layout": "type"
+    },
+    {
+      "file": "09.png",
+      "step": "Неожиданное / вывод",
+      "layout": "type"
+    },
+    {
+      "file": "10.png",
+      "step": "Призыв",
+      "layout": "cover"
+    }
+  ]
 }

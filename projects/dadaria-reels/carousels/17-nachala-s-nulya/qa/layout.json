@@ -1,15 +1,15 @@
 {
-  "revision": "9636d29794aca61aa1f3cec94284330a1bd756ecbade06f2b2131d180057aa26",
+  "revision": "84685c7daff388a86dcf67d4031f78a675b7ab1b6258e639b18fbfad5d61ca79",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 540.9375,
-          "text": "У меня осталось денег на месяц жизни.Я выгорела с прошлой работы,",
+          "x": 88,
+          "y": 466.1875,
+          "right": 992,
+          "bottom": 933.8125,
+          "text": "У меня осталось денег на месяц жизни",
           "class": "tb"
         }
       ],
@@ -21,57 +21,49 @@
         "lines": [
           {
             "text": "У меня осталось денег на",
-            "font_size": 60,
-            "pixels": 8817,
-            "p10_ratio": 14.51,
+            "font_size": 96,
+            "pixels": 6618,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня осталось денег на",
+            "font_size": 96,
+            "pixels": 9089,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня осталось денег на",
+            "font_size": 96,
+            "pixels": 8405,
+            "p10_ratio": 6.25,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "месяц жизни",
-            "font_size": 60,
-            "pixels": 5256,
+            "font_size": 96,
+            "pixels": 6751,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "месяц жизни",
+            "font_size": 96,
+            "pixels": 7443,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ".",
-            "font_size": 60,
-            "pixels": 12,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я выгорела с прошлой работы, у меня было расставание.",
-            "font_size": 37,
-            "pixels": 5888,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я выгорела с прошлой работы, у меня было расставание.",
-            "font_size": 37,
-            "pixels": 1808,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я улетела на Бали начинать всё с нуля и занялась ИИшкой.",
-            "font_size": 37,
-            "pixels": 6555,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Я улетела на Бали начинать всё с нуля и занялась ИИшкой.",
-            "font_size": 37,
-            "pixels": 1411,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -82,11 +74,11 @@
       "slide": 2,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 597.171875,
-          "text": "Я ничего не умела делать в ИИ.Первые две-три недели училась делат",
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я улетела на БалиЯ выгорела с прошлой работы. У меня было расстав",
           "class": "tb"
         }
       ],
@@ -97,58 +89,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Я ничего не умела делать в ИИ.",
-            "font_size": 60,
-            "pixels": 8820,
-            "p10_ratio": 14.51,
+            "text": "Я улетела на Бали",
+            "font_size": 94,
+            "pixels": 10721,
+            "p10_ratio": 6.06,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я ничего не умела делать в ИИ.",
-            "font_size": 60,
-            "pixels": 1753,
-            "p10_ratio": 14.51,
+            "text": "Я улетела на Бали",
+            "font_size": 94,
+            "pixels": 4736,
+            "p10_ratio": 6.39,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Первые две-три недели училась делать сэмплы, пробовала разные стили и ",
+            "text": "Я выгорела с прошлой работы. У меня было расставание.",
+            "font_size": 46,
+            "pixels": 8120,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я выгорела с прошлой работы. У меня было расставание.",
+            "font_size": 46,
+            "pixels": 4064,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
             "font_size": 37,
-            "pixels": 6596,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Первые две-три недели училась делать сэмплы, пробовала разные стили и ",
-            "font_size": 37,
-            "pixels": 6036,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Первые две-три недели училась делать сэмплы, пробовала разные стили и ",
-            "font_size": 37,
-            "pixels": 2303,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Так у меня появились первые работы, и я стала понимать, насколько это ",
-            "font_size": 37,
-            "pixels": 6166,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Так у меня появились первые работы, и я стала понимать, насколько это ",
-            "font_size": 37,
-            "pixels": 4763,
-            "p10_ratio": 14.85,
+            "pixels": 453,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -160,10 +136,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 1139.765625,
           "right": 1016,
-          "bottom": 540.9375,
-          "text": "И я сразу же начала писать о своих успехах.Писала в Телеграме, ве",
+          "bottom": 1280,
+          "text": "В ИИ я ничего не умелаПоэтому мне пришлось учиться.",
           "class": "tb"
         }
       ],
@@ -174,50 +150,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И я сразу же начала писать о своих успехах.",
+            "text": "В ИИ я ничего не умела",
             "font_size": 60,
-            "pixels": 6399,
+            "pixels": 8222,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И я сразу же начала писать о своих успехах.",
-            "font_size": 60,
-            "pixels": 8412,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Писала в Телеграме, вела Threads и в Инстаграме немножко об этом болта",
+            "text": "Поэтому мне пришлось учиться.",
             "font_size": 37,
-            "pixels": 6788,
+            "pixels": 4294,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Писала в Телеграме, вела Threads и в Инстаграме немножко об этом болта",
+            "text": "3 / 10",
             "font_size": 37,
-            "pixels": 3728,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Так у моего канала появились подписчики, а сам он резко ушёл в сторону",
-            "font_size": 37,
-            "pixels": 6438,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Так у моего канала появились подписчики, а сам он резко ушёл в сторону",
-            "font_size": 37,
-            "pixels": 4373,
-            "p10_ratio": 14.85,
+            "pixels": 455,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -231,8 +183,8 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 544.703125,
-          "text": "Первое время я была уверена, что всё-таки умру.У меня никто ничег",
+          "bottom": 422.46875,
+          "text": "Бренды игнорировали мои примерыПоначалу заказов не было. Я была у",
           "class": "tb"
         }
       ],
@@ -243,50 +195,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Первое время я была уверена, что всё-таки умру.",
+            "text": "Бренды игнорировали мои примеры",
             "font_size": 60,
-            "pixels": 7726,
+            "pixels": 8790,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Первое время я была уверена, что всё-таки умру.",
+            "text": "Бренды игнорировали мои примеры",
             "font_size": 60,
-            "pixels": 7546,
+            "pixels": 5436,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Первое время я была уверена, что всё-таки умру.",
-            "font_size": 60,
-            "pixels": 1618,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "У меня никто ничего не заказывал. Я делала примеры для брендов, а они ",
+            "text": "Поначалу заказов не было. Я была уверена, что умру.",
             "font_size": 37,
-            "pixels": 5903,
+            "pixels": 6381,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня никто ничего не заказывал. Я делала примеры для брендов, а они ",
+            "text": "Поначалу заказов не было. Я была уверена, что умру.",
             "font_size": 37,
-            "pixels": 5064,
+            "pixels": 806,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "У меня никто ничего не заказывал. Я делала примеры для брендов, а они ",
+            "text": "4 / 10",
             "font_size": 37,
-            "pixels": 2132,
-            "p10_ratio": 14.85,
+            "pixels": 446,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -297,11 +241,11 @@
       "slide": 5,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 672.9375,
-          "text": "На 14-й день челленджа я сделала первый платный заказ на нейрофот",
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Я сразу начала писать о своих успехахВела Threads, в Инстаграме н",
           "class": "tb"
         }
       ],
@@ -312,82 +256,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "На 14-й день челленджа я сделала",
-            "font_size": 60,
-            "pixels": 8644,
-            "p10_ratio": 14.51,
+            "text": "Я сразу начала писать о своих успехах",
+            "font_size": 94,
+            "pixels": 12410,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На 14-й день челленджа я сделала",
-            "font_size": 60,
-            "pixels": 2652,
-            "p10_ratio": 14.51,
+            "text": "Я сразу начала писать о своих успехах",
+            "font_size": 94,
+            "pixels": 14817,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "первый платный заказ",
-            "font_size": 60,
-            "pixels": 6783,
+            "text": "Я сразу начала писать о своих успехах",
+            "font_size": 94,
+            "pixels": 7346,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вела Threads, в Инстаграме немножко об этом болтала.",
+            "font_size": 46,
+            "pixels": 8563,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вела Threads, в Инстаграме немножко об этом болтала.",
+            "font_size": 46,
+            "pixels": 3577,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "первый платный заказ",
-            "font_size": 60,
-            "pixels": 1776,
-            "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "на нейрофотосессию.",
-            "font_size": 60,
-            "pixels": 918,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "на нейрофотосессию.",
-            "font_size": 60,
-            "pixels": 7416,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Удалось примерить четыре образа.",
-            "font_size": 37,
-            "pixels": 4868,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Поняла, что нужно повышать чек, потому что в ИИ я могу бесконечно сиде",
-            "font_size": 37,
-            "pixels": 6515,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Поняла, что нужно повышать чек, потому что в ИИ я могу бесконечно сиде",
-            "font_size": 37,
-            "pixels": 4900,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Поняла, что нужно повышать чек, потому что в ИИ я могу бесконечно сиде",
-            "font_size": 37,
-            "pixels": 3095,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -398,11 +310,11 @@
       "slide": 6,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 488.46875,
-          "text": "На руках у меня со всего этого было 30 000 за месяц.О том, как пр",
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Первые две-три неделиУчилась делать сэмплы. Так появились первые ",
           "class": "tb"
         }
       ],
@@ -413,58 +325,310 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "На руках у меня со всего этого было",
-            "font_size": 60,
-            "pixels": 8333,
-            "p10_ratio": 14.51,
+            "text": "Первые две-три недели",
+            "font_size": 94,
+            "pixels": 15299,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "На руках у меня со всего этого было",
-            "font_size": 60,
-            "pixels": 4210,
-            "p10_ratio": 14.51,
+            "text": "Первые две-три недели",
+            "font_size": 94,
+            "pixels": 7387,
+            "p10_ratio": 6.29,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "30 000 за месяц",
-            "font_size": 60,
-            "pixels": 2628,
+            "text": "Училась делать сэмплы. Так появились первые работы.",
+            "font_size": 46,
+            "pixels": 5947,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Училась делать сэмплы. Так появились первые работы.",
+            "font_size": 46,
+            "pixels": 5902,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Первый платный заказ на 14-й деньСделала нейрофотосессию. Удалось",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Первый платный заказ на 14-й день",
+            "font_size": 94,
+            "pixels": 8376,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Первый платный заказ на 14-й день",
+            "font_size": 94,
+            "pixels": 13957,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Первый платный заказ на 14-й день",
+            "font_size": 94,
+            "pixels": 10623,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сделала нейрофотосессию. Удалось примерить четыре образа.",
+            "font_size": 46,
+            "pixels": 8421,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сделала нейрофотосессию. Удалось примерить четыре образа.",
+            "font_size": 46,
+            "pixels": 5858,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "30 000 за первый месяцЯ стала писать про ИИ в Telegram. Так пришл",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "30 000 за первый месяц",
+            "font_size": 94,
+            "pixels": 6895,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "30 000 за первый месяц",
+            "font_size": 94,
+            "pixels": 14917,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я стала писать про ИИ в Telegram. Так пришли подписчики.",
+            "font_size": 46,
+            "pixels": 8050,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я стала писать про ИИ в Telegram. Так пришли подписчики.",
+            "font_size": 46,
+            "pixels": 4771,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Поняла, что надо повышать чекВ ИИ я могу бесконечно сидеть, улучш",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Поняла, что надо повышать чек",
+            "font_size": 94,
+            "pixels": 11455,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Поняла, что надо повышать чек",
+            "font_size": 94,
+            "pixels": 16378,
+            "p10_ratio": 6.02,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Поняла, что надо повышать чек",
+            "font_size": 94,
+            "pixels": 3591,
             "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "30 000 за месяц",
+            "text": "В ИИ я могу бесконечно сидеть, улучшать и экспериментировать.",
+            "font_size": 46,
+            "pixels": 6968,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В ИИ я могу бесконечно сидеть, улучшать и экспериментировать.",
+            "font_size": 46,
+            "pixels": 7169,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1073.765625,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Как проходил каждый день челленджаОб этом я писала в своём Телегр",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как проходил каждый день челленджа",
             "font_size": 60,
-            "pixels": 2472,
+            "pixels": 8464,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как проходил каждый день челленджа",
+            "font_size": 60,
+            "pixels": 5918,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Об этом я писала в своём",
+            "font_size": 37,
+            "pixels": 3443,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Телеграме",
+            "font_size": 37,
+            "pixels": 1538,
             "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": ".",
-            "font_size": 60,
-            "pixels": 12,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "О том, как проходил каждый день челленджа, я писала в своём Телеграме.",
             "font_size": 37,
-            "pixels": 6507,
+            "pixels": 25,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "О том, как проходил каждый день челленджа, я писала в своём Телеграме.",
+            "text": "10 / 10",
             "font_size": 37,
-            "pixels": 3634,
-            "p10_ratio": 14.85,
+            "pixels": 564,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }

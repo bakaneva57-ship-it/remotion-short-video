@@ -1,0 +1,719 @@
+{
+  "revision": "4ebdd27539f4bc234bce4f5cd09d3452187e2d1dd67de32b655f1224eea17739",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 404.09375,
+          "right": 992,
+          "bottom": 995.90625,
+          "text": "Зачем ко мне приходили учиться нейронкамЯ помню тех, кто у меня б",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Зачем ко мне приходили учиться нейронкам",
+            "font_size": 96,
+            "pixels": 12914,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зачем ко мне приходили учиться нейронкам",
+            "font_size": 96,
+            "pixels": 12150,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зачем ко мне приходили учиться нейронкам",
+            "font_size": 96,
+            "pixels": 8370,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зачем ко мне приходили учиться нейронкам",
+            "font_size": 96,
+            "pixels": 12392,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я помню тех, кто у меня был в наставничестве.",
+            "font_size": 46,
+            "pixels": 5965,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я помню тех, кто у меня был в наставничестве.",
+            "font_size": 46,
+            "pixels": 3505,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Она, по-моему, вязала игрушкиХотела подрабатывать. Или сделать ак",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Она, по-моему, вязала игрушки",
+            "font_size": 94,
+            "pixels": 13635,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она, по-моему, вязала игрушки",
+            "font_size": 94,
+            "pixels": 15771,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотела подрабатывать. Или сделать аккаунт своего бренда.",
+            "font_size": 46,
+            "pixels": 8020,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотела подрабатывать. Или сделать аккаунт своего бренда.",
+            "font_size": 46,
+            "pixels": 5022,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 394,
+          "right": 992,
+          "bottom": 1006,
+          "text": "Другая работала барберомПошла обучаться, чтобы уйти из профессии.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Другая работала барбером",
+            "font_size": 94,
+            "pixels": 6265,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Другая работала барбером",
+            "font_size": 94,
+            "pixels": 8575,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Другая работала барбером",
+            "font_size": 94,
+            "pixels": 9729,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла обучаться, чтобы уйти из профессии. Хотела больше времени уделят",
+            "font_size": 46,
+            "pixels": 6640,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла обучаться, чтобы уйти из профессии. Хотела больше времени уделят",
+            "font_size": 46,
+            "pixels": 8207,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла обучаться, чтобы уйти из профессии. Хотела больше времени уделят",
+            "font_size": 46,
+            "pixels": 8011,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пошла обучаться, чтобы уйти из профессии. Хотела больше времени уделят",
+            "font_size": 46,
+            "pixels": 2246,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "У кого-то уже был опытОна даже обучала меня довольно давно. Потом",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У кого-то уже был опыт",
+            "font_size": 94,
+            "pixels": 12186,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У кого-то уже был опыт",
+            "font_size": 94,
+            "pixels": 9639,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она даже обучала меня довольно давно. Потом я продвинулась, и она у ме",
+            "font_size": 46,
+            "pixels": 7621,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она даже обучала меня довольно давно. Потом я продвинулась, и она у ме",
+            "font_size": 46,
+            "pixels": 8006,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Она даже обучала меня довольно давно. Потом я продвинулась, и она у ме",
+            "font_size": 46,
+            "pixels": 2981,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 408.15625,
+          "right": 992,
+          "bottom": 991.84375,
+          "text": "Какую-то онлайн-профессию приобрестиВроде они для этого изучали. ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Какую-то онлайн-профессию приобрести",
+            "font_size": 94,
+            "pixels": 8951,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какую-то онлайн-профессию приобрести",
+            "font_size": 94,
+            "pixels": 8005,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какую-то онлайн-профессию приобрести",
+            "font_size": 94,
+            "pixels": 12163,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какую-то онлайн-профессию приобрести",
+            "font_size": 94,
+            "pixels": 12359,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вроде они для этого изучали. Кто ещё был, я уже не помню.",
+            "font_size": 46,
+            "pixels": 8158,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вроде они для этого изучали. Кто ещё был, я уже не помню.",
+            "font_size": 46,
+            "pixels": 4206,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "А сейчас моя аудитория такая же?Возможно, похожая. Но я изменилас",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А сейчас моя аудитория такая же?",
+            "font_size": 94,
+            "pixels": 12207,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А сейчас моя аудитория такая же?",
+            "font_size": 94,
+            "pixels": 10921,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А сейчас моя аудитория такая же?",
+            "font_size": 94,
+            "pixels": 9070,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, похожая. Но я изменилась чуть-чуть, и продукт изменился.",
+            "font_size": 46,
+            "pixels": 8276,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Возможно, похожая. Но я изменилась чуть-чуть, и продукт изменился.",
+            "font_size": 46,
+            "pixels": 6431,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 441.9375,
+          "right": 992,
+          "bottom": 958.0625,
+          "text": "Мне интересны кейсыКогда собираются два человека и делают какой-т",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне интересны кейсы",
+            "font_size": 94,
+            "pixels": 15700,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне интересны кейсы",
+            "font_size": 94,
+            "pixels": 6736,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда собираются два человека и делают какой-то смешной продукт. И они",
+            "font_size": 46,
+            "pixels": 7570,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда собираются два человека и делают какой-то смешной продукт. И они",
+            "font_size": 46,
+            "pixels": 8027,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда собираются два человека и делают какой-то смешной продукт. И они",
+            "font_size": 46,
+            "pixels": 6981,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда собираются два человека и делают какой-то смешной продукт. И они",
+            "font_size": 46,
+            "pixels": 1751,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "С кем приятно работатьПрикольно работать с теми, у кого есть опыт",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С кем приятно работать",
+            "font_size": 94,
+            "pixels": 14326,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С кем приятно работать",
+            "font_size": 94,
+            "pixels": 8734,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прикольно работать с теми, у кого есть опыт. Вы можете дополнить друг ",
+            "font_size": 46,
+            "pixels": 8106,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прикольно работать с теми, у кого есть опыт. Вы можете дополнить друг ",
+            "font_size": 46,
+            "pixels": 7132,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Прикольно работать с теми, у кого есть опыт. Вы можете дополнить друг ",
+            "font_size": 46,
+            "pixels": 1443,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Вы понимаете ценность друг другаВести блог с нуля и создавать про",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Вы понимаете ценность друг друга",
+            "font_size": 94,
+            "pixels": 14919,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы понимаете ценность друг друга",
+            "font_size": 94,
+            "pixels": 13704,
+            "p10_ratio": 6.04,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вы понимаете ценность друг друга",
+            "font_size": 94,
+            "pixels": 4867,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вести блог с нуля и создавать продукт тоже было приятно. Но я не знаю,",
+            "font_size": 46,
+            "pixels": 8215,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вести блог с нуля и создавать продукт тоже было приятно. Но я не знаю,",
+            "font_size": 46,
+            "pixels": 7737,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вести блог с нуля и создавать продукт тоже было приятно. Но я не знаю,",
+            "font_size": 46,
+            "pixels": 5748,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 533.046875,
+          "right": 992,
+          "bottom": 866.953125,
+          "text": "Кому я хочу продавать?Бля, не знаю. Тут надо раскапывать.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Кому я хочу продавать?",
+            "font_size": 96,
+            "pixels": 11412,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кому я хочу продавать?",
+            "font_size": 96,
+            "pixels": 11270,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Бля, не знаю. Тут надо раскапывать.",
+            "font_size": 46,
+            "pixels": 7471,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

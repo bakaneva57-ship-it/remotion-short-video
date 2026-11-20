@@ -1,15 +1,15 @@
 {
-  "revision": "29d93d0b9ade41d48a9776333073caba4cc1e20aab59f9edc9ffea56cbb20875",
+  "revision": "d5c5849c785b980a7dc82eb7bf7957f57b87dabd28a6bf613f22a5842ba0c7ee",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 1130,
           "right": 1016,
-          "bottom": 606.9375,
-          "text": "Что можно сделать самой в ИИ, а чему надо учиться?Можно самой при",
+          "bottom": 1280,
+          "text": "Что в ИИ можно сделать самой?",
           "class": "tb"
         }
       ],
@@ -20,58 +20,26 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Что можно сделать самой в ИИ, а чему надо учиться?",
+            "text": "Что в ИИ можно сделать самой?",
             "font_size": 60,
-            "pixels": 7112,
+            "pixels": 8864,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что можно сделать самой в ИИ, а чему надо учиться?",
+            "text": "Что в ИИ можно сделать самой?",
             "font_size": 60,
-            "pixels": 8367,
+            "pixels": 2668,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что можно сделать самой в ИИ, а чему надо учиться?",
-            "font_size": 60,
-            "pixels": 3199,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Можно самой придумать промпт, загрузить его в Gemini и получить картин",
+            "text": "1 / 10",
             "font_size": 37,
-            "pixels": 6772,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Можно самой придумать промпт, загрузить его в Gemini и получить картин",
-            "font_size": 37,
-            "pixels": 5836,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получится что-то шаблонное, среднее по больнице.",
-            "font_size": 37,
-            "pixels": 5450,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Получится что-то шаблонное, среднее по больнице.",
-            "font_size": 37,
-            "pixels": 1431,
-            "p10_ratio": 14.85,
+            "pixels": 407,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -85,8 +53,8 @@
           "x": 64,
           "y": 160,
           "right": 1016,
-          "bottom": 488.46875,
-          "text": "С этой картинкой можно зайти в Kling и оживить её.Ну и кое-как см",
+          "bottom": 422.46875,
+          "text": "Можно самой придумать промптЗагрузить его в Gemini и получить кар",
           "class": "tb"
         }
       ],
@@ -97,42 +65,42 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "С этой картинкой можно зайти в Kling и оживить её.",
+            "text": "Можно самой придумать промпт",
             "font_size": 60,
-            "pixels": 9637,
+            "pixels": 9581,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "С этой картинкой можно зайти в Kling и оживить её.",
+            "text": "Можно самой придумать промпт",
             "font_size": 60,
-            "pixels": 9180,
+            "pixels": 3016,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "С этой картинкой можно зайти в Kling и оживить её.",
-            "font_size": 60,
-            "pixels": 860,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Ну и кое-как смонтировать в CapCut. Это будут максимально простые движ",
+            "text": "Загрузить его в Gemini и получить картинку от Nano Banana.",
             "font_size": 37,
-            "pixels": 6322,
+            "pixels": 6778,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Ну и кое-как смонтировать в CapCut. Это будут максимально простые движ",
+            "text": "Загрузить его в Gemini и получить картинку от Nano Banana.",
             "font_size": 37,
-            "pixels": 4634,
+            "pixels": 1151,
             "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -144,10 +112,10 @@
       "blocks": [
         {
           "x": 64,
-          "y": 160,
+          "y": 1073.765625,
           "right": 1016,
-          "bottom": 422.46875,
-          "text": "А если тебе нужно конкретное движение?Мы один кадр для заказчика ",
+          "bottom": 1280,
+          "text": "Получится что-то среднее по больницеЧто-то шаблонное.",
           "class": "tb"
         }
       ],
@@ -158,34 +126,34 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "А если тебе нужно конкретное движение?",
+            "text": "Получится что-то среднее по больнице",
             "font_size": 60,
-            "pixels": 6429,
+            "pixels": 6427,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "А если тебе нужно конкретное движение?",
+            "text": "Получится что-то среднее по больнице",
             "font_size": 60,
-            "pixels": 9206,
+            "pixels": 8059,
             "p10_ratio": 14.51,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Мы один кадр для заказчика делали очень долго. Искали, как вообще сдел",
+            "text": "Что-то шаблонное.",
             "font_size": 37,
-            "pixels": 6910,
+            "pixels": 2414,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Мы один кадр для заказчика делали очень долго. Искали, как вообще сдел",
+            "text": "3 / 10",
             "font_size": 37,
-            "pixels": 6746,
-            "p10_ratio": 14.85,
+            "pixels": 455,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }
@@ -196,11 +164,11 @@
       "slide": 4,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 550.703125,
-          "text": "А теперь посмотри на персонажа в соседних кадрах.В одном ролике о",
+          "x": 88,
+          "y": 456.09375,
+          "right": 992,
+          "bottom": 943.90625,
+          "text": "Пробую простую анимациюЗайти в Kling и кое-как смонтировать в Cap",
           "class": "tb"
         }
       ],
@@ -211,66 +179,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "А теперь посмотри на персонажа в соседних кадрах.",
-            "font_size": 60,
-            "pixels": 7872,
-            "p10_ratio": 14.51,
+            "text": "Пробую простую анимацию",
+            "font_size": 94,
+            "pixels": 8081,
+            "p10_ratio": 6.2,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "А теперь посмотри на персонажа в соседних кадрах.",
-            "font_size": 60,
-            "pixels": 8469,
-            "p10_ratio": 14.51,
+            "text": "Пробую простую анимацию",
+            "font_size": 94,
+            "pixels": 8700,
+            "p10_ratio": 6.2,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "А теперь посмотри на персонажа в соседних кадрах.",
-            "font_size": 60,
-            "pixels": 2440,
-            "p10_ratio": 14.51,
+            "text": "Пробую простую анимацию",
+            "font_size": 94,
+            "pixels": 11703,
+            "p10_ratio": 6.2,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В одном ролике он скачет от кадра к кадру.",
-            "font_size": 37,
-            "pixels": 5909,
+            "text": "Зайти в Kling и кое-как смонтировать в CapCut.",
+            "font_size": 46,
+            "pixels": 8332,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зайти в Kling и кое-как смонтировать в CapCut.",
+            "font_size": 46,
+            "pixels": 1775,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "В другом он похож сам на себя в каждом кадре. Вот это и есть",
+            "text": "4 / 10",
             "font_size": 37,
-            "pixels": 6544,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "В другом он похож сам на себя в каждом кадре. Вот это и есть",
-            "font_size": 37,
-            "pixels": 1776,
-            "p10_ratio": 14.85,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "консистентность",
-            "font_size": 37,
-            "pixels": 2241,
+            "pixels": 446,
             "p10_ratio": 6.44,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": ".",
-            "font_size": 37,
-            "pixels": 20,
-            "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           }
@@ -281,11 +233,11 @@
       "slide": 5,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 738.9375,
-          "text": "Нет хука, нет интересного продолжения, и зритель уже в самом нача",
+          "x": 88,
+          "y": 487.140625,
+          "right": 992,
+          "bottom": 912.859375,
+          "text": "А если нужно конкретное движение?Сложным анимациям нужно учиться.",
           "class": "tb"
         }
       ],
@@ -296,74 +248,403 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Нет хука, нет интересного продолжения, и зритель уже в самом начале ск",
-            "font_size": 60,
-            "pixels": 4201,
-            "p10_ratio": 14.51,
+            "text": "А если нужно конкретное движение?",
+            "font_size": 94,
+            "pixels": 12559,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Нет хука, нет интересного продолжения, и зритель уже в самом начале ск",
-            "font_size": 60,
-            "pixels": 5053,
-            "p10_ratio": 14.51,
+            "text": "А если нужно конкретное движение?",
+            "font_size": 94,
+            "pixels": 12579,
+            "p10_ratio": 6.15,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Нет хука, нет интересного продолжения, и зритель уже в самом начале ск",
-            "font_size": 60,
-            "pixels": 9094,
-            "p10_ratio": 14.51,
+            "text": "А если нужно конкретное движение?",
+            "font_size": 94,
+            "pixels": 11766,
+            "p10_ratio": 6.25,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Нет хука, нет интересного продолжения, и зритель уже в самом начале ск",
-            "font_size": 60,
-            "pixels": 7009,
-            "p10_ratio": 14.51,
+            "text": "Сложным анимациям нужно учиться.",
+            "font_size": 46,
+            "pixels": 8105,
+            "p10_ratio": 14.3,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Нет хука, нет интересного продолжения, и зритель уже в самом начале ск",
-            "font_size": 60,
-            "pixels": 9150,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "Когда умеешь расставить кадры по динамике, ты продумываешь каждую секу",
+            "text": "5 / 10",
             "font_size": 37,
-            "pixels": 6839,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Один кадр для заказчикаДолго искали, как сделать нужную анимацию.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Один кадр для заказчика",
+            "font_size": 94,
+            "pixels": 13587,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Один кадр для заказчика",
+            "font_size": 94,
+            "pixels": 9799,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Долго искали, как сделать нужную анимацию.",
+            "font_size": 46,
+            "pixels": 7517,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Долго искали, как сделать нужную анимацию.",
+            "font_size": 46,
+            "pixels": 2561,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Когда умеешь расставить кадры по динамике, ты продумываешь каждую секу",
+            "text": "6 / 10",
             "font_size": 37,
-            "pixels": 4752,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 394,
+          "right": 992,
+          "bottom": 1006,
+          "text": "Персонаж похож сам на себя?В одном ролике консистентность скачет ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Персонаж похож сам на себя?",
+            "font_size": 94,
+            "pixels": 10292,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Персонаж похож сам на себя?",
+            "font_size": 94,
+            "pixels": 13208,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Персонаж похож сам на себя?",
+            "font_size": 94,
+            "pixels": 5180,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В одном ролике консистентность скачет от кадра к кадру. В другом персо",
+            "font_size": 46,
+            "pixels": 7185,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В одном ролике консистентность скачет от кадра к кадру. В другом персо",
+            "font_size": 46,
+            "pixels": 7282,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В одном ролике консистентность скачет от кадра к кадру. В другом персо",
+            "font_size": 46,
+            "pixels": 8357,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "В одном ролике консистентность скачет от кадра к кадру. В другом персо",
+            "font_size": 46,
+            "pixels": 1556,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Разница между роликами не в нейронке, а в голове того, кто делает роли",
+            "text": "7 / 10",
             "font_size": 37,
-            "pixels": 6999,
-            "p10_ratio": 14.85,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 487.140625,
+          "right": 992,
+          "bottom": 912.859375,
+          "text": "Зритель скучает уже в началеНет хука, и он перелистывает.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Зритель скучает уже в начале",
+            "font_size": 94,
+            "pixels": 7473,
+            "p10_ratio": 6.25,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Разница между роликами не в нейронке, а в голове того, кто делает роли",
+            "text": "Зритель скучает уже в начале",
+            "font_size": 94,
+            "pixels": 12520,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Зритель скучает уже в начале",
+            "font_size": 94,
+            "pixels": 6734,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Нет хука, и он перелистывает.",
+            "font_size": 46,
+            "pixels": 6131,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
             "font_size": 37,
-            "pixels": 2903,
-            "p10_ratio": 14.85,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "Ты продумываешь каждую секундуКогда умеешь грамотно расставлять к",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Ты продумываешь каждую секунду",
+            "font_size": 94,
+            "pixels": 2737,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты продумываешь каждую секунду",
+            "font_size": 94,
+            "pixels": 16142,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты продумываешь каждую секунду",
+            "font_size": 94,
+            "pixels": 8174,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты продумываешь каждую секунду",
+            "font_size": 94,
+            "pixels": 7676,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда умеешь грамотно расставлять кадры по динамике. Разница между рол",
+            "font_size": 46,
+            "pixels": 8065,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда умеешь грамотно расставлять кадры по динамике. Разница между рол",
+            "font_size": 46,
+            "pixels": 8250,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда умеешь грамотно расставлять кадры по динамике. Разница между рол",
+            "font_size": 46,
+            "pixels": 7944,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 435.140625,
+          "right": 992,
+          "bottom": 964.859375,
+          "text": "Посмотри на персонажа в соседних кадрахОн похож сам на себя?",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Посмотри на персонажа в соседних кадрах",
+            "font_size": 96,
+            "pixels": 13380,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Посмотри на персонажа в соседних кадрах",
+            "font_size": 96,
+            "pixels": 13041,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Посмотри на персонажа в соседних кадрах",
+            "font_size": 96,
+            "pixels": 9939,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Посмотри на персонажа в соседних кадрах",
+            "font_size": 96,
+            "pixels": 6643,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Он похож сам на себя?",
+            "font_size": 46,
+            "pixels": 4851,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
             "bad_fraction": 0,
             "passed": true
           }

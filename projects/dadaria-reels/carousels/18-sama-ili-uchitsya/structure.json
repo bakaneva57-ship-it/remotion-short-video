@@ -1,24 +1,54 @@
 {
- "slides": [
-  {
-   "file": "01.png",
-   "step": "Своя картинка"
-  },
-  {
-   "file": "02.png",
-   "step": "Простое движение"
-  },
-  {
-   "file": "03.png",
-   "step": "Нужное движение"
-  },
-  {
-   "file": "04.png",
-   "step": "Тот же персонаж"
-  },
-  {
-   "file": "05.png",
-   "step": "Как автор держит внимание"
-  }
- ]
+  "slides": [
+    {
+      "file": "01.png",
+      "step": "Хук",
+      "layout": "cover"
+    },
+    {
+      "file": "02.png",
+      "step": "Где я была",
+      "layout": "top"
+    },
+    {
+      "file": "03.png",
+      "step": "Что болело",
+      "layout": "bottom"
+    },
+    {
+      "file": "04.png",
+      "step": "Что пробовала и не вышло",
+      "layout": "type"
+    },
+    {
+      "file": "05.png",
+      "step": "Поворот",
+      "layout": "type"
+    },
+    {
+      "file": "06.png",
+      "step": "Как сделала",
+      "layout": "type"
+    },
+    {
+      "file": "07.png",
+      "step": "Доказательство",
+      "layout": "type"
+    },
+    {
+      "file": "08.png",
+      "step": "Что стало",
+      "layout": "type"
+    },
+    {
+      "file": "09.png",
+      "step": "Неожиданное / вывод",
+      "layout": "type"
+    },
+    {
+      "file": "10.png",
+      "step": "Призыв",
+      "layout": "type"
+    }
+  ]
 }

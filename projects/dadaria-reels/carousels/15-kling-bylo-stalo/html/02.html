@@ -53,9 +53,24 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .tb p em{color:var(--accent)}
 .story-page.bottom .tb{order:1}
 .story-page.bottom{padding-top:155px}
+.story-page.type{
+ justify-content:center;padding:160px 88px 110px;
+ background:radial-gradient(ellipse at 100% 0%,var(--mat),transparent 65%),var(--paper)
+}
+.story-page.type .tb{border-top:4px solid var(--accent);padding-top:38px}
+.story-page.type .tb h2{font-size:94px;line-height:1.02;color:var(--accent);margin-bottom:34px}
+.story-page.type .tb p{font-size:46px;line-height:1.35}
+.story-page.type .tb p+p{border-top:1px solid var(--accent);padding-top:22px;margin-top:22px}
+.story-page.type.cover .tb h2{font-size:96px}
+.story-page.type.bottom{justify-content:flex-end;padding-bottom:170px}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff6f4;--mat:#f5e3e5;--accent:#9a365e;--on-black:#ffc2d9}
-.story-page .visual img{object-fit:cover}
-.story-page.cover{padding-top:160px}
-</style><section class="story-page"><div class="tb" data-block><h2>Потом появился <em>Seedance</em>.</h2><p><span>Я не думала, что он станет таким дешёвым.</span></p><p><span>Что он будет доступен всем, кто хочет.</span></p></div><figure class="visual"><img style="object-position:center 55%" src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/export-1119/jpg/IMG_9618.jpg" alt=""></figure></section>
+.story-page .photo img{object-fit:cover;object-position:center 34%}
+.story-page.cover .photo img{object-fit:contain}
+.story-page.bg .photo{position:absolute;inset:0;height:100%;border-radius:0}
+.story-page.bg .tb{position:relative;margin-top:auto;background:var(--paper);
+ padding:26px 36px;border-radius:20px}
+.story-page .count{position:absolute;right:64px;bottom:20px;color:var(--accent);
+ background:var(--paper);border-radius:10px;padding:4px 14px;font-size:37px}
+</style><section class="story-page"><div class="tb" data-block><h2>Когда я начинала</h2><p><span>Мы делали раскадровки в Kling 2.5.</span></p></div><figure class="visual photo"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_0294.jpg" alt=""></figure><span class="count">2 / 10</span></section>

@@ -1,0 +1,791 @@
+{
+  "revision": "61cfd37e1b361646a1b6e8cea04fef7912157ec50934312101332c029cca4f10",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 373.046875,
+          "right": 992,
+          "bottom": 1026.953125,
+          "text": "Я хочу, чтобы деньги приходили каждый месяцХочу, чтобы у меня был",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я хочу, чтобы деньги приходили каждый месяц",
+            "font_size": 96,
+            "pixels": 13063,
+            "p10_ratio": 6.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу, чтобы деньги приходили каждый месяц",
+            "font_size": 96,
+            "pixels": 7571,
+            "p10_ratio": 7.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу, чтобы деньги приходили каждый месяц",
+            "font_size": 96,
+            "pixels": 12271,
+            "p10_ratio": 6.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я хочу, чтобы деньги приходили каждый месяц",
+            "font_size": 96,
+            "pixels": 15843,
+            "p10_ratio": 6.89,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу, чтобы у меня была подписка. Чтобы я была стабильно уверена, что ",
+            "font_size": 46,
+            "pixels": 7298,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу, чтобы у меня была подписка. Чтобы я была стабильно уверена, что ",
+            "font_size": 46,
+            "pixels": 7845,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу, чтобы у меня была подписка. Чтобы я была стабильно уверена, что ",
+            "font_size": 46,
+            "pixels": 4689,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 409,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я состояла в трёх клубахКешью по рилсам, Аномалия и NeuroCity. Из",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я состояла в трёх клубах",
+            "font_size": 94,
+            "pixels": 11924,
+            "p10_ratio": 7.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я состояла в трёх клубах",
+            "font_size": 94,
+            "pixels": 10493,
+            "p10_ratio": 7.17,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кешью по рилсам, Аномалия и NeuroCity. Из Рилсгарда я вышла.",
+            "font_size": 46,
+            "pixels": 6685,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кешью по рилсам, Аномалия и NeuroCity. Из Рилсгарда я вышла.",
+            "font_size": 46,
+            "pixels": 7402,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 458,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 441.9375,
+          "right": 992,
+          "bottom": 958.0625,
+          "text": "Всегда смотри аналогиПокупай у того, чьи результаты стиля, съёмки",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Всегда смотри аналоги",
+            "font_size": 94,
+            "pixels": 14068,
+            "p10_ratio": 6.74,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Всегда смотри аналоги",
+            "font_size": 94,
+            "pixels": 8303,
+            "p10_ratio": 7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупай у того, чьи результаты стиля, съёмки, вайба тебе нравятся. Эко",
+            "font_size": 46,
+            "pixels": 7683,
+            "p10_ratio": 14.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупай у того, чьи результаты стиля, съёмки, вайба тебе нравятся. Эко",
+            "font_size": 46,
+            "pixels": 6428,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупай у того, чьи результаты стиля, съёмки, вайба тебе нравятся. Эко",
+            "font_size": 46,
+            "pixels": 7382,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Покупай у того, чьи результаты стиля, съёмки, вайба тебе нравятся. Эко",
+            "font_size": 46,
+            "pixels": 1214,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 457,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Кто ходит на эфиры?Кто смотрит этого человека, отвечает, подписан",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Кто ходит на эфиры?",
+            "font_size": 94,
+            "pixels": 12322,
+            "p10_ratio": 7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кто ходит на эфиры?",
+            "font_size": 94,
+            "pixels": 7394,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кто смотрит этого человека, отвечает, подписан? Какие это люди и какие",
+            "font_size": 46,
+            "pixels": 7687,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кто смотрит этого человека, отвечает, подписан? Какие это люди и какие",
+            "font_size": 46,
+            "pixels": 7782,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кто смотрит этого человека, отвечает, подписан? Какие это люди и какие",
+            "font_size": 46,
+            "pixels": 2209,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 448,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 346.0625,
+          "right": 992,
+          "bottom": 1053.9375,
+          "text": "Основная аудитория похожа на владельцаИногда может казаться, что ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Основная аудитория похожа на владельца",
+            "font_size": 94,
+            "pixels": 10548,
+            "p10_ratio": 6.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Основная аудитория похожа на владельца",
+            "font_size": 94,
+            "pixels": 10975,
+            "p10_ratio": 6.89,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Основная аудитория похожа на владельца",
+            "font_size": 94,
+            "pixels": 10725,
+            "p10_ratio": 6.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Основная аудитория похожа на владельца",
+            "font_size": 94,
+            "pixels": 10050,
+            "p10_ratio": 7.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда может казаться, что можно закрыть запросы нескольких аудиторий.",
+            "font_size": 46,
+            "pixels": 7278,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда может казаться, что можно закрыть запросы нескольких аудиторий.",
+            "font_size": 46,
+            "pixels": 6226,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда может казаться, что можно закрыть запросы нескольких аудиторий.",
+            "font_size": 46,
+            "pixels": 8203,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Иногда может казаться, что можно закрыть запросы нескольких аудиторий.",
+            "font_size": 46,
+            "pixels": 2138,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 481,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 759.75,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Маленький чекЛюди за маленький чек будут @бать тебе мозг конкретн",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Маленький чек",
+            "font_size": 94,
+            "pixels": 15439,
+            "p10_ratio": 7,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Люди за маленький чек будут @бать тебе мозг конкретно. Они что-то опре",
+            "font_size": 46,
+            "pixels": 8034,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Люди за маленький чек будут @бать тебе мозг конкретно. Они что-то опре",
+            "font_size": 46,
+            "pixels": 6468,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Люди за маленький чек будут @бать тебе мозг конкретно. Они что-то опре",
+            "font_size": 46,
+            "pixels": 7585,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Люди за маленький чек будут @бать тебе мозг конкретно. Они что-то опре",
+            "font_size": 46,
+            "pixels": 6675,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 494,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 394,
+          "right": 992,
+          "bottom": 1006,
+          "text": "Что они хотят за эту стоимость?Главное ещё на входе понимать, что",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Что они хотят за эту стоимость?",
+            "font_size": 94,
+            "pixels": 13980,
+            "p10_ratio": 6.73,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что они хотят за эту стоимость?",
+            "font_size": 94,
+            "pixels": 4450,
+            "p10_ratio": 7.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что они хотят за эту стоимость?",
+            "font_size": 94,
+            "pixels": 11517,
+            "p10_ratio": 6.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Главное ещё на входе понимать, что люди хотят за такую малую стоимость",
+            "font_size": 46,
+            "pixels": 7640,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Главное ещё на входе понимать, что люди хотят за такую малую стоимость",
+            "font_size": 46,
+            "pixels": 7904,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Главное ещё на входе понимать, что люди хотят за такую малую стоимость",
+            "font_size": 46,
+            "pixels": 8045,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Главное ещё на входе понимать, что люди хотят за такую малую стоимость",
+            "font_size": 46,
+            "pixels": 7562,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 424,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 568,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Клуб держится на активных мемберахЕсли ты не создаёшь движ, конку",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Клуб держится на активных мемберах",
+            "font_size": 94,
+            "pixels": 14430,
+            "p10_ratio": 6.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Клуб держится на активных мемберах",
+            "font_size": 94,
+            "pixels": 13043,
+            "p10_ratio": 6.95,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Клуб держится на активных мемберах",
+            "font_size": 94,
+            "pixels": 9800,
+            "p10_ratio": 7.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты не создаёшь движ, конкурсы, не разгоняешь всех двигаться, он п",
+            "font_size": 46,
+            "pixels": 8153,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты не создаёшь движ, конкурсы, не разгоняешь всех двигаться, он п",
+            "font_size": 46,
+            "pixels": 7030,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты не создаёшь движ, конкурсы, не разгоняешь всех двигаться, он п",
+            "font_size": 46,
+            "pixels": 6588,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если ты не создаёшь движ, конкурсы, не разгоняешь всех двигаться, он п",
+            "font_size": 46,
+            "pixels": 7674,
+            "p10_ratio": 14.76,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 498,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 489.875,
+          "right": 992,
+          "bottom": 910.125,
+          "text": "Как у бегуновИзучать бег круто. Но давайте вместе бегать и общать",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как у бегунов",
+            "font_size": 94,
+            "pixels": 12767,
+            "p10_ratio": 6.79,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Изучать бег круто. Но давайте вместе бегать и общаться, обсуждать марш",
+            "font_size": 46,
+            "pixels": 8034,
+            "p10_ratio": 14.05,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Изучать бег круто. Но давайте вместе бегать и общаться, обсуждать марш",
+            "font_size": 46,
+            "pixels": 6531,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Изучать бег круто. Но давайте вместе бегать и общаться, обсуждать марш",
+            "font_size": 46,
+            "pixels": 6881,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Изучать бег круто. Но давайте вместе бегать и общаться, обсуждать марш",
+            "font_size": 46,
+            "pixels": 1406,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 494,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 342,
+          "right": 992,
+          "bottom": 1058,
+          "text": "Перед покупкой посмотри, кто в клубеПо инфе в клубах обычно база.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Перед покупкой посмотри, кто в клубе",
+            "font_size": 96,
+            "pixels": 6064,
+            "p10_ratio": 7.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Перед покупкой посмотри, кто в клубе",
+            "font_size": 96,
+            "pixels": 11200,
+            "p10_ratio": 6.89,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Перед покупкой посмотри, кто в клубе",
+            "font_size": 96,
+            "pixels": 14809,
+            "p10_ratio": 6.8,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Перед покупкой посмотри, кто в клубе",
+            "font_size": 96,
+            "pixels": 6973,
+            "p10_ratio": 7.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По инфе в клубах обычно база. Ключевое отличие: поддержка и обратная с",
+            "font_size": 46,
+            "pixels": 6752,
+            "p10_ratio": 14.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По инфе в клубах обычно база. Ключевое отличие: поддержка и обратная с",
+            "font_size": 46,
+            "pixels": 7254,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По инфе в клубах обычно база. Ключевое отличие: поддержка и обратная с",
+            "font_size": 46,
+            "pixels": 8055,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "По инфе в клубах обычно база. Ключевое отличие: поддержка и обратная с",
+            "font_size": 46,
+            "pixels": 1861,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 569,
+            "p10_ratio": 7.28,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

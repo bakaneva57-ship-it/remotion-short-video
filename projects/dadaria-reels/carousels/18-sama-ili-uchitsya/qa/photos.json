@@ -1,6 +1,28 @@
 {
  "folder": "18-sama-ili-uchitsya",
- "photos": 0,
+ "photos": 3,
  "blockers": [],
- "rows": []
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9625.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9703.jpg",
+   "slides": [
+    "02"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9704.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  }
+ ]
 }

@@ -1,0 +1,711 @@
+{
+  "revision": "920d23828a865c3c974a0c89d33195c1a66c99c12cd2256c783d1e137f03300d",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 453.046875,
+          "right": 992,
+          "bottom": 946.953125,
+          "text": "У меня сейчас пересборка лютаяОчень много поменялось за последнее",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня сейчас пересборка лютая",
+            "font_size": 96,
+            "pixels": 13658,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня сейчас пересборка лютая",
+            "font_size": 96,
+            "pixels": 11914,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня сейчас пересборка лютая",
+            "font_size": 96,
+            "pixels": 6568,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очень много поменялось за последнее время. Хочу понять, кто я сейчас.",
+            "font_size": 46,
+            "pixels": 8240,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Очень много поменялось за последнее время. Хочу понять, кто я сейчас.",
+            "font_size": 46,
+            "pixels": 6582,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 821.84375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я сама артистЯ довольно креативный человек. И в то же время я оче",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я сама артист",
+            "font_size": 94,
+            "pixels": 12381,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я довольно креативный человек. И в то же время я очень рациональная, у",
+            "font_size": 46,
+            "pixels": 7961,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я довольно креативный человек. И в то же время я очень рациональная, у",
+            "font_size": 46,
+            "pixels": 7742,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я довольно креативный человек. И в то же время я очень рациональная, у",
+            "font_size": 46,
+            "pixels": 5128,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Сама себя обеспечиваю с 18 летЯ живу в Азии. Путешествую, зарабат",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сама себя обеспечиваю с 18 лет",
+            "font_size": 94,
+            "pixels": 9283,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сама себя обеспечиваю с 18 лет",
+            "font_size": 94,
+            "pixels": 15442,
+            "p10_ratio": 6.02,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сама себя обеспечиваю с 18 лет",
+            "font_size": 94,
+            "pixels": 4623,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я живу в Азии. Путешествую, зарабатываю, постоянно анализирую бизнес-и",
+            "font_size": 46,
+            "pixels": 6290,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я живу в Азии. Путешествую, зарабатываю, постоянно анализирую бизнес-и",
+            "font_size": 46,
+            "pixels": 8179,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я живу в Азии. Путешествую, зарабатываю, постоянно анализирую бизнес-и",
+            "font_size": 46,
+            "pixels": 5136,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 821.84375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Блог для меняЭто возможность собрать единомышленников вокруг себя",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Блог для меня",
+            "font_size": 94,
+            "pixels": 13603,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это возможность собрать единомышленников вокруг себя. Мне бы так хотел",
+            "font_size": 46,
+            "pixels": 5557,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это возможность собрать единомышленников вокруг себя. Мне бы так хотел",
+            "font_size": 46,
+            "pixels": 8493,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Это возможность собрать единомышленников вокруг себя. Мне бы так хотел",
+            "font_size": 46,
+            "pixels": 3281,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Кого мне интересно читатьРебят, которые открывают новые горизонты",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Кого мне интересно читать",
+            "font_size": 94,
+            "pixels": 9216,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кого мне интересно читать",
+            "font_size": 94,
+            "pixels": 11130,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Кого мне интересно читать",
+            "font_size": 94,
+            "pixels": 6800,
+            "p10_ratio": 6.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ребят, которые открывают новые горизонты, делают новые вызовы. Они про",
+            "font_size": 46,
+            "pixels": 7099,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ребят, которые открывают новые горизонты, делают новые вызовы. Они про",
+            "font_size": 46,
+            "pixels": 8160,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ребят, которые открывают новые горизонты, делают новые вызовы. Они про",
+            "font_size": 46,
+            "pixels": 5047,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 692.1875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Когда люди начинают читать о тебеКогда ты что-то сделал реально. ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Когда люди начинают читать о тебе",
+            "font_size": 94,
+            "pixels": 11428,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда люди начинают читать о тебе",
+            "font_size": 94,
+            "pixels": 10759,
+            "p10_ratio": 6.31,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда люди начинают читать о тебе",
+            "font_size": 94,
+            "pixels": 12736,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда ты что-то сделал реально. Либо каким-то образом удивил их.",
+            "font_size": 46,
+            "pixels": 7905,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда ты что-то сделал реально. Либо каким-то образом удивил их.",
+            "font_size": 46,
+            "pixels": 6422,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
+          "text": "Я чувствую усталостьЯ менее серьёзно отношусь к блогу. Не хочу св",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я чувствую усталость",
+            "font_size": 94,
+            "pixels": 10952,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я чувствую усталость",
+            "font_size": 94,
+            "pixels": 9082,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я менее серьёзно отношусь к блогу. Не хочу своими силами вкладываться,",
+            "font_size": 46,
+            "pixels": 8155,
+            "p10_ratio": 14.09,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я менее серьёзно отношусь к блогу. Не хочу своими силами вкладываться,",
+            "font_size": 46,
+            "pixels": 7818,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я менее серьёзно отношусь к блогу. Не хочу своими силами вкладываться,",
+            "font_size": 46,
+            "pixels": 7024,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 500.4375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Хочется, чтобы результат занимал меньше времениИ меньше ресурсов,",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хочется, чтобы результат занимал меньше времени",
+            "font_size": 94,
+            "pixels": 14833,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочется, чтобы результат занимал меньше времени",
+            "font_size": 94,
+            "pixels": 8607,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочется, чтобы результат занимал меньше времени",
+            "font_size": 94,
+            "pixels": 8256,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочется, чтобы результат занимал меньше времени",
+            "font_size": 94,
+            "pixels": 8719,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочется, чтобы результат занимал меньше времени",
+            "font_size": 94,
+            "pixels": 9263,
+            "p10_ratio": 6.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И меньше ресурсов, чем раньше. Чтобы результат был классный.",
+            "font_size": 46,
+            "pixels": 7029,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И меньше ресурсов, чем раньше. Чтобы результат был классный.",
+            "font_size": 46,
+            "pixels": 6645,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я листаю галереюХочу понять, какая я. Какой у меня образ, вайб.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я листаю галерею",
+            "font_size": 94,
+            "pixels": 8854,
+            "p10_ratio": 6.16,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я листаю галерею",
+            "font_size": 94,
+            "pixels": 8144,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу понять, какая я. Какой у меня образ, вайб.",
+            "font_size": 46,
+            "pixels": 7145,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу понять, какая я. Какой у меня образ, вайб.",
+            "font_size": 46,
+            "pixels": 2746,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 404.09375,
+          "right": 992,
+          "bottom": 995.90625,
+          "text": "Чем я занимаюсь и на чём зарабатываюХочу сама понять, кто я в это",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чем я занимаюсь и на чём зарабатываю",
+            "font_size": 96,
+            "pixels": 5557,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чем я занимаюсь и на чём зарабатываю",
+            "font_size": 96,
+            "pixels": 13472,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чем я занимаюсь и на чём зарабатываю",
+            "font_size": 96,
+            "pixels": 6614,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чем я занимаюсь и на чём зарабатываю",
+            "font_size": 96,
+            "pixels": 13563,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу сама понять, кто я в этом новом промежутке жизни.",
+            "font_size": 46,
+            "pixels": 7456,
+            "p10_ratio": 14.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу сама понять, кто я в этом новом промежутке жизни.",
+            "font_size": 46,
+            "pixels": 4237,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

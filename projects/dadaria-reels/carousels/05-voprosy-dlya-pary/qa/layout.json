@@ -1,14 +1,14 @@
 {
-  "revision": "22d26510b7dbaa4d4ae974c56c658081aa718fb77d6b441edc7f28d3adfd7dae",
+  "revision": "17d8006cacb039a413283505c3e72284c4b1e1b9da2a8e991791d05086b1f60a",
   "slides": [
     {
       "slide": 1,
       "blocks": [
         {
-          "x": 64,
-          "y": 1017.53125,
-          "right": 1016,
-          "bottom": 1280,
+          "x": 88,
+          "y": 419.09375,
+          "right": 992,
+          "bottom": 1010.90625,
           "text": "Как понять на свидании, твой ли это человек?Мне надоело пытаться,",
           "class": "tb"
         }
@@ -21,33 +21,57 @@
         "lines": [
           {
             "text": "Как понять на свидании,",
-            "font_size": 60,
-            "pixels": 9298,
-            "p10_ratio": 14.51,
+            "font_size": 96,
+            "pixels": 14371,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как понять на свидании,",
+            "font_size": 96,
+            "pixels": 11070,
+            "p10_ratio": 6.15,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "твой ли это человек?",
-            "font_size": 60,
-            "pixels": 7726,
-            "p10_ratio": 6.44,
+            "font_size": 96,
+            "pixels": 5651,
+            "p10_ratio": 5.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Мне надоело пытаться, и я нашла выход через Claude Code. Кстати, я воо",
-            "font_size": 37,
-            "pixels": 6305,
-            "p10_ratio": 14.85,
+            "text": "твой ли это человек?",
+            "font_size": 96,
+            "pixels": 6161,
+            "p10_ratio": 6.31,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Мне надоело пытаться, и я нашла выход через Claude Code. Кстати, я воо",
-            "font_size": 37,
-            "pixels": 6397,
-            "p10_ratio": 14.85,
+            "text": "твой ли это человек?",
+            "font_size": 96,
+            "pixels": 9159,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне надоело пытаться, и я нашла выход через Claude Code.",
+            "font_size": 46,
+            "pixels": 7083,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне надоело пытаться, и я нашла выход через Claude Code.",
+            "font_size": 46,
+            "pixels": 5653,
+            "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           }
@@ -58,10 +82,10 @@
       "slide": 2,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
           "text": "Я хочу семью, отношения.Но каждый раз хожу на свидания, и мы обща",
           "class": "tb"
         }
@@ -74,33 +98,41 @@
         "lines": [
           {
             "text": "Я хочу семью, отношения.",
-            "font_size": 60,
-            "pixels": 4814,
-            "p10_ratio": 14.51,
+            "font_size": 94,
+            "pixels": 12806,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Я хочу семью, отношения.",
-            "font_size": 60,
-            "pixels": 5022,
-            "p10_ratio": 14.51,
+            "font_size": 94,
+            "pixels": 13184,
+            "p10_ratio": 6.11,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Но каждый раз хожу на свидания, и мы общаемся об одном и том же. А мне",
-            "font_size": 37,
-            "pixels": 6898,
-            "p10_ratio": 14.85,
+            "font_size": 46,
+            "pixels": 7875,
+            "p10_ratio": 14.18,
             "bad_fraction": 0,
             "passed": true
           },
           {
             "text": "Но каждый раз хожу на свидания, и мы общаемся об одном и том же. А мне",
-            "font_size": 37,
-            "pixels": 6295,
-            "p10_ratio": 14.85,
+            "font_size": 46,
+            "pixels": 8479,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но каждый раз хожу на свидания, и мы общаемся об одном и том же. А мне",
+            "font_size": 46,
+            "pixels": 4757,
+            "p10_ratio": 14.63,
             "bad_fraction": 0,
             "passed": true
           }
@@ -111,11 +143,11 @@
       "slide": 3,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 498.234375,
-          "text": "И в конце ты понимаешь, что у человека абсолютно другие ценности.",
+          "x": 88,
+          "y": 312.28125,
+          "right": 992,
+          "bottom": 1087.71875,
+          "text": "И только в конце ты понимаешь, что у человека совсем другие ценно",
           "class": "tb"
         }
       ],
@@ -126,41 +158,65 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И в конце ты понимаешь, что у человека абсолютно другие ценности.",
-            "font_size": 60,
-            "pixels": 9750,
-            "p10_ratio": 14.51,
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 10115,
+            "p10_ratio": 6.02,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И в конце ты понимаешь, что у человека абсолютно другие ценности.",
-            "font_size": 60,
-            "pixels": 5279,
-            "p10_ratio": 14.51,
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 9481,
+            "p10_ratio": 6.1,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И в конце ты понимаешь, что у человека абсолютно другие ценности.",
-            "font_size": 60,
-            "pixels": 6837,
-            "p10_ratio": 14.51,
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 13111,
+            "p10_ratio": 6.1,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "И в конце ты понимаешь, что у человека абсолютно другие ценности.",
-            "font_size": 60,
-            "pixels": 3969,
-            "p10_ratio": 14.51,
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 13908,
+            "p10_ratio": 6.06,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Значит, имеет смысл начинать с вопросов.",
-            "font_size": 37,
-            "pixels": 5574,
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 14007,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И только в конце ты понимаешь, что у человека совсем другие ценности.",
+            "font_size": 94,
+            "pixels": 10351,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот я и подумала, что имеет смысл начинать с вопросов.",
+            "font_size": 46,
+            "pixels": 7253,
+            "p10_ratio": 14.5,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Вот я и подумала, что имеет смысл начинать с вопросов.",
+            "font_size": 46,
+            "pixels": 4441,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
@@ -172,11 +228,11 @@
       "slide": 4,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 478.703125,
-          "text": "Важные вопросы теряются.Что-то важное ты забываешь в моменте. И н",
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Но важные вопросы часто теряются.Что-то забываешь в моменте, да и",
           "class": "tb"
         }
       ],
@@ -187,42 +243,50 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Важные вопросы теряются.",
-            "font_size": 60,
-            "pixels": 6899,
-            "p10_ratio": 14.51,
+            "text": "Но важные вопросы часто теряются.",
+            "font_size": 94,
+            "pixels": 11534,
+            "p10_ratio": 6.06,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Важные вопросы теряются.",
-            "font_size": 60,
-            "pixels": 3754,
-            "p10_ratio": 14.51,
+            "text": "Но важные вопросы часто теряются.",
+            "font_size": 94,
+            "pixels": 14955,
+            "p10_ratio": 6.01,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что-то важное ты забываешь в моменте. И не хочется устраивать как будт",
-            "font_size": 37,
-            "pixels": 5920,
-            "p10_ratio": 14.85,
+            "text": "Но важные вопросы часто теряются.",
+            "font_size": 94,
+            "pixels": 9903,
+            "p10_ratio": 6.21,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что-то важное ты забываешь в моменте. И не хочется устраивать как будт",
-            "font_size": 37,
-            "pixels": 6702,
-            "p10_ratio": 14.85,
+            "text": "Что-то забываешь в моменте, да и устраивать интервью не хочется. Поэто",
+            "font_size": 46,
+            "pixels": 7125,
+            "p10_ratio": 14.27,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Что-то важное ты забываешь в моменте. И не хочется устраивать как будт",
-            "font_size": 37,
-            "pixels": 2910,
-            "p10_ratio": 14.85,
+            "text": "Что-то забываешь в моменте, да и устраивать интервью не хочется. Поэто",
+            "font_size": 46,
+            "pixels": 6904,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Что-то забываешь в моменте, да и устраивать интервью не хочется. Поэто",
+            "font_size": 46,
+            "pixels": 6475,
+            "p10_ratio": 14.5,
             "bad_fraction": 0,
             "passed": true
           }
@@ -233,11 +297,11 @@
       "slide": 5,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 300.234375,
-          "text": "И я пыталась найти игру.С первого раза не получилось.",
+          "x": 88,
+          "y": 394,
+          "right": 992,
+          "bottom": 1006,
+          "text": "Я искала вопросы на сайтах.Попадались какие-то стрёмные вопросы. ",
           "class": "tb"
         }
       ],
@@ -248,17 +312,57 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И я пыталась найти игру.",
-            "font_size": 60,
-            "pixels": 8766,
-            "p10_ratio": 14.51,
+            "text": "Я искала вопросы на сайтах.",
+            "font_size": 94,
+            "pixels": 8084,
+            "p10_ratio": 6.15,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "С первого раза не получилось.",
-            "font_size": 37,
-            "pixels": 3962,
+            "text": "Я искала вопросы на сайтах.",
+            "font_size": 94,
+            "pixels": 11932,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я искала вопросы на сайтах.",
+            "font_size": 94,
+            "pixels": 6521,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попадались какие-то стрёмные вопросы. «Сколько тебе раз в неделю норма",
+            "font_size": 46,
+            "pixels": 6891,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попадались какие-то стрёмные вопросы. «Сколько тебе раз в неделю норма",
+            "font_size": 46,
+            "pixels": 7794,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попадались какие-то стрёмные вопросы. «Сколько тебе раз в неделю норма",
+            "font_size": 46,
+            "pixels": 7896,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Попадались какие-то стрёмные вопросы. «Сколько тебе раз в неделю норма",
+            "font_size": 46,
+            "pixels": 2063,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
@@ -270,56 +374,11 @@
       "slide": 6,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 356.46875,
-          "text": "И я подумала:«Блин, у меня мегамозг в ноутбуке. Почему бы я не со",
-          "class": "tb quote"
-        }
-      ],
-      "errors": [],
-      "contrast": {
-        "passed": true,
-        "threshold": 4.5,
-        "max_bad_fraction": 0.15,
-        "lines": [
-          {
-            "text": "И я подумала:",
-            "font_size": 60,
-            "pixels": 4722,
-            "p10_ratio": 14.51,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "«Блин, у меня мегамозг в ноутбуке. Почему бы я не собрала это сама?»",
-            "font_size": 37,
-            "pixels": 6663,
-            "p10_ratio": 12.59,
-            "bad_fraction": 0,
-            "passed": true
-          },
-          {
-            "text": "«Блин, у меня мегамозг в ноутбуке. Почему бы я не собрала это сама?»",
-            "font_size": 37,
-            "pixels": 2606,
-            "p10_ratio": 12.59,
-            "bad_fraction": 0,
-            "passed": true
-          }
-        ]
-      }
-    },
-    {
-      "slide": 7,
-      "blocks": [
-        {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 356.46875,
-          "text": "И вот так рождается MVP.Мне этого не хватает, я его соберу. Хотит",
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Мне прислали карточки на рекламу.Я заранее не могла посмотреть, к",
           "class": "tb"
         }
       ],
@@ -330,25 +389,118 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "И вот так рождается MVP.",
-            "font_size": 60,
-            "pixels": 8779,
-            "p10_ratio": 14.51,
+            "text": "Мне прислали карточки на рекламу.",
+            "font_size": 94,
+            "pixels": 13676,
+            "p10_ratio": 5.97,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Мне этого не хватает, я его соберу. Хотите его получить?",
-            "font_size": 37,
-            "pixels": 5813,
+            "text": "Мне прислали карточки на рекламу.",
+            "font_size": 94,
+            "pixels": 12100,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне прислали карточки на рекламу.",
+            "font_size": 94,
+            "pixels": 7785,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я заранее не могла посмотреть, какие там вопросы. А мне было важно сов",
+            "font_size": 46,
+            "pixels": 8033,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я заранее не могла посмотреть, какие там вопросы. А мне было важно сов",
+            "font_size": 46,
+            "pixels": 6764,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я заранее не могла посмотреть, какие там вопросы. А мне было важно сов",
+            "font_size": 46,
+            "pixels": 3299,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 408.15625,
+          "right": 992,
+          "bottom": 991.84375,
+          "text": "И я подумала: блин, у меня мегамозг в ноутбуке.Почему бы мне не с",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И я подумала: блин, у меня мегамозг в ноутбуке.",
+            "font_size": 94,
+            "pixels": 12553,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
           },
           {
-            "text": "Мне этого не хватает, я его соберу. Хотите его получить?",
-            "font_size": 37,
-            "pixels": 1388,
+            "text": "И я подумала: блин, у меня мегамозг в ноутбуке.",
+            "font_size": 94,
+            "pixels": 11812,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И я подумала: блин, у меня мегамозг в ноутбуке.",
+            "font_size": 94,
+            "pixels": 10654,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И я подумала: блин, у меня мегамозг в ноутбуке.",
+            "font_size": 94,
+            "pixels": 9207,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Почему бы мне не собрать такую игру самой?",
+            "font_size": 46,
+            "pixels": 8067,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Почему бы мне не собрать такую игру самой?",
+            "font_size": 46,
+            "pixels": 1743,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
@@ -360,11 +512,11 @@
       "slide": 8,
       "blocks": [
         {
-          "x": 64,
-          "y": 160,
-          "right": 1016,
-          "bottom": 422.46875,
-          "text": "Понять, что у вас такая боль.Сделать для себя, потом продать друг",
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "Мне самой этого не хватает, я и соберу.Я могу попросить Claude пр",
           "class": "tb"
         }
       ],
@@ -375,33 +527,57 @@
         "max_bad_fraction": 0.15,
         "lines": [
           {
-            "text": "Понять, что у вас такая боль.",
-            "font_size": 60,
-            "pixels": 8059,
-            "p10_ratio": 14.51,
+            "text": "Мне самой этого не хватает, я и соберу.",
+            "font_size": 94,
+            "pixels": 10845,
+            "p10_ratio": 6.02,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Понять, что у вас такая боль.",
-            "font_size": 60,
-            "pixels": 1808,
-            "p10_ratio": 14.51,
+            "text": "Мне самой этого не хватает, я и соберу.",
+            "font_size": 94,
+            "pixels": 8230,
+            "p10_ratio": 6.15,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сделать для себя, потом продать другим. И вы так можете делать с любым",
-            "font_size": 37,
-            "pixels": 6850,
-            "p10_ratio": 14.85,
+            "text": "Мне самой этого не хватает, я и соберу.",
+            "font_size": 94,
+            "pixels": 10457,
+            "p10_ratio": 6.15,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Сделать для себя, потом продать другим. И вы так можете делать с любым",
-            "font_size": 37,
-            "pixels": 4936,
+            "text": "Мне самой этого не хватает, я и соберу.",
+            "font_size": 94,
+            "pixels": 6565,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу попросить Claude провести исследование и собрать первую версию ",
+            "font_size": 46,
+            "pixels": 7438,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу попросить Claude провести исследование и собрать первую версию ",
+            "font_size": 46,
+            "pixels": 7215,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я могу попросить Claude провести исследование и собрать первую версию ",
+            "font_size": 46,
+            "pixels": 3790,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
@@ -413,11 +589,234 @@
       "slide": 9,
       "blocks": [
         {
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "Я бы показала Claude, какой интерфейс хочу.Например, загрузила бы",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я бы показала Claude, какой интерфейс хочу.",
+            "font_size": 94,
+            "pixels": 13184,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы показала Claude, какой интерфейс хочу.",
+            "font_size": 94,
+            "pixels": 13027,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы показала Claude, какой интерфейс хочу.",
+            "font_size": 94,
+            "pixels": 11418,
+            "p10_ratio": 6.16,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я бы показала Claude, какой интерфейс хочу.",
+            "font_size": 94,
+            "pixels": 4483,
+            "p10_ratio": 6.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, загрузила бы референсы с Pinterest и попросила упаковать рез",
+            "font_size": 46,
+            "pixels": 8704,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, загрузила бы референсы с Pinterest и попросила упаковать рез",
+            "font_size": 46,
+            "pixels": 7000,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Например, загрузила бы референсы с Pinterest и попросила упаковать рез",
+            "font_size": 46,
+            "pixels": 5889,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 419.4375,
+          "right": 992,
+          "bottom": 980.5625,
+          "text": "А если мы поссоримся?Можно загрузить оба взгляда на ситуацию.«Вот",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "А если мы поссоримся?",
+            "font_size": 94,
+            "pixels": 8920,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "А если мы поссоримся?",
+            "font_size": 94,
+            "pixels": 13264,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно загрузить оба взгляда на ситуацию.",
+            "font_size": 46,
+            "pixels": 7069,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно загрузить оба взгляда на ситуацию.",
+            "font_size": 46,
+            "pixels": 2212,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот мой взгляд на ситуацию, а вот его. Помоги нам понять друг друга».",
+            "font_size": 46,
+            "pixels": 7330,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот мой взгляд на ситуацию, а вот его. Помоги нам понять друг друга».",
+            "font_size": 46,
+            "pixels": 7470,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 11,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "И вы так можете делать с любым продуктом.Понять, чего вам самим н",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "И вы так можете делать с любым продуктом.",
+            "font_size": 94,
+            "pixels": 8000,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И вы так можете делать с любым продуктом.",
+            "font_size": 94,
+            "pixels": 14470,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И вы так можете делать с любым продуктом.",
+            "font_size": 94,
+            "pixels": 8595,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И вы так можете делать с любым продуктом.",
+            "font_size": 94,
+            "pixels": 11264,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Понять, чего вам самим не хватает, сделать для себя, а потом продать д",
+            "font_size": 46,
+            "pixels": 7192,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Понять, чего вам самим не хватает, сделать для себя, а потом продать д",
+            "font_size": 46,
+            "pixels": 7353,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Понять, чего вам самим не хватает, сделать для себя, а потом продать д",
+            "font_size": 46,
+            "pixels": 1864,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 12,
+      "blocks": [
+        {
           "x": 64,
           "y": 160,
           "right": 1016,
           "bottom": 422.46875,
-          "text": "Я сейчас учусь вайб-кодингу.Я монтажную Студию создала, про неё в",
+          "text": "Я сейчас учусь вайб-кодингу.Вот я монтажную Студию создала. Про н",
           "class": "tb"
         }
       ],
@@ -444,17 +843,94 @@
             "passed": true
           },
           {
-            "text": "Я монтажную Студию создала, про неё в карусели № 03.",
+            "text": "Вот я монтажную Студию создала. Про неё рассказала в карусели № 03.",
             "font_size": 37,
-            "pixels": 6911,
+            "pixels": 5886,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true
           },
           {
-            "text": "Я монтажную Студию создала, про неё в карусели № 03.",
+            "text": "Вот я монтажную Студию создала. Про неё рассказала в карусели № 03.",
             "font_size": 37,
-            "pixels": 796,
+            "pixels": 3937,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 13,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 377.109375,
+          "right": 992,
+          "bottom": 1022.890625,
+          "text": "Сейчас я учусь это использовать и продавать.Если теряетесь и у ва",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Сейчас я учусь это использовать и продавать.",
+            "font_size": 94,
+            "pixels": 13149,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сейчас я учусь это использовать и продавать.",
+            "font_size": 94,
+            "pixels": 3348,
+            "p10_ratio": 6.35,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сейчас я учусь это использовать и продавать.",
+            "font_size": 94,
+            "pixels": 15589,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Сейчас я учусь это использовать и продавать.",
+            "font_size": 94,
+            "pixels": 10586,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если теряетесь и у вас не работает, напишите мне в директ «ХОЧУ СВЯЗКУ",
+            "font_size": 46,
+            "pixels": 7324,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если теряетесь и у вас не работает, напишите мне в директ «ХОЧУ СВЯЗКУ",
+            "font_size": 46,
+            "pixels": 6592,
+            "p10_ratio": 14.49,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Если теряетесь и у вас не работает, напишите мне в директ «ХОЧУ СВЯЗКУ",
+            "font_size": 46,
+            "pixels": 2403,
             "p10_ratio": 14.85,
             "bad_fraction": 0,
             "passed": true

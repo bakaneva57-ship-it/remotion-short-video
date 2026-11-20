@@ -1,0 +1,687 @@
+{
+  "revision": "2ed61ab93e1f854f3a5c19f02a4f6cc017a02ad5de20256278db33342514ab61",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 422,
+          "right": 992,
+          "bottom": 978,
+          "text": "Я не хочу руками делать контентХочу давать вижен, и чтобы его исп",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я не хочу руками делать контент",
+            "font_size": 96,
+            "pixels": 8667,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу руками делать контент",
+            "font_size": 96,
+            "pixels": 14009,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не хочу руками делать контент",
+            "font_size": 96,
+            "pixels": 9022,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу давать вижен, и чтобы его исполняли. Вот это всегда мне хотелось.",
+            "font_size": 46,
+            "pixels": 6604,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу давать вижен, и чтобы его исполняли. Вот это всегда мне хотелось.",
+            "font_size": 46,
+            "pixels": 6505,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хочу давать вижен, и чтобы его исполняли. Вот это всегда мне хотелось.",
+            "font_size": 46,
+            "pixels": 1899,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Чего мне не хваталоКакого-нибудь поддерживающего агента. Или того",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чего мне не хватало",
+            "font_size": 94,
+            "pixels": 11431,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чего мне не хватало",
+            "font_size": 94,
+            "pixels": 7668,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какого-нибудь поддерживающего агента. Или того, кто может помогать со ",
+            "font_size": 46,
+            "pixels": 8138,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какого-нибудь поддерживающего агента. Или того, кто может помогать со ",
+            "font_size": 46,
+            "pixels": 7338,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Какого-нибудь поддерживающего агента. Или того, кто может помогать со ",
+            "font_size": 46,
+            "pixels": 3390,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
+          "text": "Рутинная работаМне не хватало того, кто может выполнять рутинную ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Рутинная работа",
+            "font_size": 94,
+            "pixels": 9760,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Рутинная работа",
+            "font_size": 94,
+            "pixels": 6652,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не хватало того, кто может выполнять рутинную работу. Например, пр",
+            "font_size": 46,
+            "pixels": 6338,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не хватало того, кто может выполнять рутинную работу. Например, пр",
+            "font_size": 46,
+            "pixels": 6220,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне не хватало того, кто может выполнять рутинную работу. Например, пр",
+            "font_size": 46,
+            "pixels": 7275,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "С агентами я это воплощаюЯ даю команды, управляю. Они делают саму",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С агентами я это воплощаю",
+            "font_size": 94,
+            "pixels": 11913,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С агентами я это воплощаю",
+            "font_size": 94,
+            "pixels": 15356,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я даю команды, управляю. Они делают саму работу. Вот это мне нравится.",
+            "font_size": 46,
+            "pixels": 6918,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я даю команды, управляю. Они делают саму работу. Вот это мне нравится.",
+            "font_size": 46,
+            "pixels": 6961,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я даю команды, управляю. Они делают саму работу. Вот это мне нравится.",
+            "font_size": 46,
+            "pixels": 2208,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 504.03125,
+          "right": 992,
+          "bottom": 895.96875,
+          "text": "Я пока на этом не зарабатываюНо в идеале мне дают задачку. Я вижу",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я пока на этом не зарабатываю",
+            "font_size": 94,
+            "pixels": 14082,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пока на этом не зарабатываю",
+            "font_size": 94,
+            "pixels": 15628,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но в идеале мне дают задачку. Я вижу, как её решить, и автоматизирую.",
+            "font_size": 46,
+            "pixels": 8477,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Но в идеале мне дают задачку. Я вижу, как её решить, и автоматизирую.",
+            "font_size": 46,
+            "pixels": 6995,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 725.96875,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Математическая задачкаПросто нахожу решение этой математической з",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Математическая задачка",
+            "font_size": 94,
+            "pixels": 16814,
+            "p10_ratio": 6.14,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Математическая задачка",
+            "font_size": 94,
+            "pixels": 7257,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто нахожу решение этой математической задачки. Не знаю, как это на",
+            "font_size": 46,
+            "pixels": 6377,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто нахожу решение этой математической задачки. Не знаю, как это на",
+            "font_size": 46,
+            "pixels": 8274,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Просто нахожу решение этой математической задачки. Не знаю, как это на",
+            "font_size": 46,
+            "pixels": 3247,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Как разработчик игрыТы создал игру, потом просто на этом сидишь. ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как разработчик игры",
+            "font_size": 94,
+            "pixels": 3489,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как разработчик игры",
+            "font_size": 94,
+            "pixels": 12459,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как разработчик игры",
+            "font_size": 94,
+            "pixels": 5212,
+            "p10_ratio": 6.39,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты создал игру, потом просто на этом сидишь. Вот мне такое прикольно с",
+            "font_size": 46,
+            "pixels": 7721,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты создал игру, потом просто на этом сидишь. Вот мне такое прикольно с",
+            "font_size": 46,
+            "pixels": 7197,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Ты создал игру, потом просто на этом сидишь. Вот мне такое прикольно с",
+            "font_size": 46,
+            "pixels": 1549,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 883.9375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Мне страшноЯ не разработчик. У меня до этого не было опыта в коди",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне страшно",
+            "font_size": 94,
+            "pixels": 13251,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не разработчик. У меня до этого не было опыта в кодинге.",
+            "font_size": 46,
+            "pixels": 7615,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не разработчик. У меня до этого не было опыта в кодинге.",
+            "font_size": 46,
+            "pixels": 4704,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Уже есть вся механика действийЕсть скрипты, по которым всё движет",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Уже есть вся механика действий",
+            "font_size": 94,
+            "pixels": 11694,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Уже есть вся механика действий",
+            "font_size": 94,
+            "pixels": 10113,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Уже есть вся механика действий",
+            "font_size": 94,
+            "pixels": 10433,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть скрипты, по которым всё движется. В идеале оно всё работает без м",
+            "font_size": 46,
+            "pixels": 6251,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть скрипты, по которым всё движется. В идеале оно всё работает без м",
+            "font_size": 46,
+            "pixels": 8250,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть скрипты, по которым всё движется. В идеале оно всё работает без м",
+            "font_size": 46,
+            "pixels": 2076,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 502,
+          "right": 992,
+          "bottom": 898,
+          "text": "Бизнес с автопродажамиМожет быть, на иностранный рынок, может, на",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Бизнес с автопродажами",
+            "font_size": 96,
+            "pixels": 8290,
+            "p10_ratio": 6.21,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Бизнес с автопродажами",
+            "font_size": 96,
+            "pixels": 17596,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, на иностранный рынок, может, на русский. Может, несколько.",
+            "font_size": 46,
+            "pixels": 7853,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может быть, на иностранный рынок, может, на русский. Может, несколько.",
+            "font_size": 46,
+            "pixels": 7863,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

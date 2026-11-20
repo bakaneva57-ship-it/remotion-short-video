@@ -1,6 +1,28 @@
 {
  "folder": "17-nachala-s-nulya",
- "photos": 0,
+ "photos": 3,
  "blockers": [],
- "rows": []
+ "rows": [
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9430.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9622.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/selfies-1118/jpg/IMG_9624.jpg",
+   "slides": [
+    "10"
+   ],
+   "problems": []
+  }
+ ]
 }

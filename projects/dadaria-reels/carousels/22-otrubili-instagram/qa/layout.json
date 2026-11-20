@@ -1,0 +1,743 @@
+{
+  "revision": "ef8dab2099672c5e9a7a3143c2520c8a1384f3331b2451fdf0854fc9cbd6649c",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 502,
+          "right": 992,
+          "bottom": 898,
+          "text": "Мне отрубили InstagramМне нравилось, чем я занималась. Это коротк",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Мне отрубили Instagram",
+            "font_size": 96,
+            "pixels": 14261,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне отрубили Instagram",
+            "font_size": 96,
+            "pixels": 10327,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравилось, чем я занималась. Это короткий лор, как всё закончилось",
+            "font_size": 46,
+            "pixels": 8287,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нравилось, чем я занималась. Это короткий лор, как всё закончилось",
+            "font_size": 46,
+            "pixels": 7491,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "1 / 10",
+            "font_size": 37,
+            "pixels": 407,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 788.0625,
+          "right": 992,
+          "bottom": 1180,
+          "text": "У меня шли автопродажиЯ снимаю контентик, рассказываю о жизни, об",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У меня шли автопродажи",
+            "font_size": 94,
+            "pixels": 11149,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня шли автопродажи",
+            "font_size": 94,
+            "pixels": 14329,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я снимаю контентик, рассказываю о жизни, образ создаю. Люди покупают.",
+            "font_size": 46,
+            "pixels": 7844,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я снимаю контентик, рассказываю о жизни, образ создаю. Люди покупают.",
+            "font_size": 46,
+            "pixels": 8276,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "2 / 10",
+            "font_size": 37,
+            "pixels": 453,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 472.984375,
+          "right": 992,
+          "bottom": 927.015625,
+          "text": "У тебя записан продуктМожно попасть чётко в боли аудитории и собр",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "У тебя записан продукт",
+            "font_size": 94,
+            "pixels": 13747,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У тебя записан продукт",
+            "font_size": 94,
+            "pixels": 8177,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно попасть чётко в боли аудитории и собрать лидов. Продать что-то, ",
+            "font_size": 46,
+            "pixels": 6046,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно попасть чётко в боли аудитории и собрать лидов. Продать что-то, ",
+            "font_size": 46,
+            "pixels": 8376,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно попасть чётко в боли аудитории и собрать лидов. Продать что-то, ",
+            "font_size": 46,
+            "pixels": 7273,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "3 / 10",
+            "font_size": 37,
+            "pixels": 455,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Я пыталась создать ещё InstagramАккаунта четыре после этого забло",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Я пыталась создать ещё Instagram",
+            "font_size": 94,
+            "pixels": 10586,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась создать ещё Instagram",
+            "font_size": 94,
+            "pixels": 11934,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я пыталась создать ещё Instagram",
+            "font_size": 94,
+            "pixels": 10041,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аккаунта четыре после этого заблокировали. Как только они начинали лет",
+            "font_size": 46,
+            "pixels": 5892,
+            "p10_ratio": 14.63,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аккаунта четыре после этого заблокировали. Как только они начинали лет",
+            "font_size": 46,
+            "pixels": 6811,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Аккаунта четыре после этого заблокировали. Как только они начинали лет",
+            "font_size": 46,
+            "pixels": 3554,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "4 / 10",
+            "font_size": 37,
+            "pixels": 446,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 408.15625,
+          "right": 992,
+          "bottom": 991.84375,
+          "text": "Как только начну разгоняться, меня уберутЕсть такой страх. Их бло",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Как только начну разгоняться, меня уберут",
+            "font_size": 94,
+            "pixels": 10601,
+            "p10_ratio": 6.06,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как только начну разгоняться, меня уберут",
+            "font_size": 94,
+            "pixels": 5949,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как только начну разгоняться, меня уберут",
+            "font_size": 94,
+            "pixels": 12282,
+            "p10_ratio": 6.11,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Как только начну разгоняться, меня уберут",
+            "font_size": 94,
+            "pixels": 11685,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть такой страх. Их блокировали и тоже не возвращали.",
+            "font_size": 46,
+            "pixels": 7679,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Есть такой страх. Их блокировали и тоже не возвращали.",
+            "font_size": 46,
+            "pixels": 4613,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "5 / 10",
+            "font_size": 37,
+            "pixels": 465,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 6,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 630.09375,
+          "right": 992,
+          "bottom": 1180,
+          "text": "С YouTube и TikTok у меня этого нетУ меня нет системы стабильного",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "С YouTube и TikTok у меня этого нет",
+            "font_size": 94,
+            "pixels": 10464,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С YouTube и TikTok у меня этого нет",
+            "font_size": 94,
+            "pixels": 12820,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "С YouTube и TikTok у меня этого нет",
+            "font_size": 94,
+            "pixels": 9226,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня нет системы стабильного трафика для такой механики. Она была, о",
+            "font_size": 46,
+            "pixels": 6721,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня нет системы стабильного трафика для такой механики. Она была, о",
+            "font_size": 46,
+            "pixels": 7606,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "У меня нет системы стабильного трафика для такой механики. Она была, о",
+            "font_size": 46,
+            "pixels": 5537,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "6 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 7,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Пробовала разные вариантыЯ не нашла связки, мне было грустненько.",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Пробовала разные варианты",
+            "font_size": 94,
+            "pixels": 10900,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пробовала разные варианты",
+            "font_size": 94,
+            "pixels": 7034,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Пробовала разные варианты",
+            "font_size": 94,
+            "pixels": 10251,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не нашла связки, мне было грустненько. Тогда я ушла в работу с заказ",
+            "font_size": 46,
+            "pixels": 6143,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не нашла связки, мне было грустненько. Тогда я ушла в работу с заказ",
+            "font_size": 46,
+            "pixels": 7510,
+            "p10_ratio": 14.3,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Я не нашла связки, мне было грустненько. Тогда я ушла в работу с заказ",
+            "font_size": 46,
+            "pixels": 2928,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "7 / 10",
+            "font_size": 37,
+            "pixels": 408,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 8,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 376.25,
+          "right": 992,
+          "bottom": 1180,
+          "text": "Чтобы за мной можно было следить в разных соцсетяхМне нужно заниш",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы за мной можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 14501,
+            "p10_ratio": 5.91,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы за мной можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 13243,
+            "p10_ratio": 6.04,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы за мной можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 9214,
+            "p10_ratio": 6.2,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы за мной можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 6932,
+            "p10_ratio": 6.34,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Чтобы за мной можно было следить в разных соцсетях",
+            "font_size": 94,
+            "pixels": 9199,
+            "p10_ratio": 6.29,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться, чтобы люди знали, чем я занимаюсь. Чтобы я всё",
+            "font_size": 46,
+            "pixels": 8376,
+            "p10_ratio": 14.4,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться, чтобы люди знали, чем я занимаюсь. Чтобы я всё",
+            "font_size": 46,
+            "pixels": 7660,
+            "p10_ratio": 14.53,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться, чтобы люди знали, чем я занимаюсь. Чтобы я всё",
+            "font_size": 46,
+            "pixels": 7670,
+            "p10_ratio": 14.72,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне нужно занишеваться, чтобы люди знали, чем я занимаюсь. Чтобы я всё",
+            "font_size": 46,
+            "pixels": 1359,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "8 / 10",
+            "font_size": 37,
+            "pixels": 495,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 9,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 425.046875,
+          "right": 992,
+          "bottom": 974.953125,
+          "text": "Может, мне не нужен большой блогМожно иметь блог супер маленький,",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Может, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 13963,
+            "p10_ratio": 5.97,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 6799,
+            "p10_ratio": 6.25,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Может, мне не нужен большой блог",
+            "font_size": 94,
+            "pixels": 14535,
+            "p10_ratio": 6.1,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 8094,
+            "p10_ratio": 14.19,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 8069,
+            "p10_ratio": 14.27,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можно иметь блог супер маленький, зато мега целевой. И продавать с нег",
+            "font_size": 46,
+            "pixels": 4467,
+            "p10_ratio": 14.75,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "9 / 10",
+            "font_size": 37,
+            "pixels": 488,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 10,
+      "blocks": [
+        {
+          "x": 88,
+          "y": 502,
+          "right": 992,
+          "bottom": 898,
+          "text": "Хотя хотелось бы, конечноМне грустно, что так всё получилось. Я н",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Хотя хотелось бы, конечно",
+            "font_size": 96,
+            "pixels": 14261,
+            "p10_ratio": 6.01,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Хотя хотелось бы, конечно",
+            "font_size": 96,
+            "pixels": 12917,
+            "p10_ratio": 6.15,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне грустно, что так всё получилось. Я не смогла его вернуть.",
+            "font_size": 46,
+            "pixels": 7934,
+            "p10_ratio": 14.18,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Мне грустно, что так всё получилось. Я не смогла его вернуть.",
+            "font_size": 46,
+            "pixels": 4548,
+            "p10_ratio": 14.62,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "10 / 10",
+            "font_size": 37,
+            "pixels": 564,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
