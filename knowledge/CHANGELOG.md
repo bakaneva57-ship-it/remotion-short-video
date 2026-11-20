@@ -1,3 +1,7 @@
+# 20.11.2026 — диск: 0,4 ГБ свободно, скрипт чистки кэшей
+
+- tools/disk_clean.sh: чистит только пересоздаваемые кэши (huggingface, uv, npm, pip, Library/Caches выборочно, старые scratchpad), пишет в Logs/content-factory/disk.log. Её разрешение 20.11 «удаляй кэши сам»; Claude Code блокирует rm и правку разрешений — правило в settings ей добавить вручную. Список тяжёлого (Фото 31 ГБ, projects 21, Ролики 18, Загрузки 17) — в ответе ей. Реф каруселей alice.merash в knowledge/refs/carousels/. Codex 044–046.
+
 # 20.11.2026 — утро: будильник Claude, сводка в 9:00, tokendoctor
 
 - Будильник Claude (её «да»): launchd local.content-factory.claude-wake, раз в 30 мин tools/claude_wake.sh — если чата нет, а Codex закончил задания, запускает claude -p доделать хвосты. Сводка находок: local.content-factory.digest в 9:00 кладёт Codex задание → knowledge/digest/<дата>.md. tokendoctor установлен (код проверен: в сеть только за документацией Claude). Выжимка Потапова research/2026-11-20-потапов-хуки-структуры-подача.md. Codex 039–043: Gumroad/США, Facebook, ВК, аккаунты из галереи, структуры каруселей в Студии.
