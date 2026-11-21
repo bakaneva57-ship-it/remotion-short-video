@@ -1,5 +1,6 @@
 #!/bin/bash
 # ЮДЖИСИ №1–4: плотность вставок до стиля (21.11). Ждёт конца yujisi_batch.sh, чтобы рендеры не шли вместе.
+echo "отключено 21.11: стоковая добивка без проверки смысла — сначала пилот новой схемы вставок"; exit 0
 cd ~/content-factory
 LOG=$HOME/Library/Logs/content-factory/yujisi-batch.log
 R=$HOME/Movies/"Ролики"

@@ -395,9 +395,7 @@ def carousel_file(project: str, name: str, fname: str) -> FileResponse:
     f = (base / fname).resolve()
     if not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() != ".png":
         raise HTTPException(404)
-    from . import carousel_critic as C
-    if not C.status(base.parent)["allowed"]:
-        raise HTTPException(409, "Карусель ещё проходит проверку")
+    # 21.11: смотреть можно всегда (замок Критика прятал фото у всех 27 — она не видела ничего); замок остаётся на скачивании и выкладке
     return FileResponse(f, headers={"Cache-Control": "no-cache"})
 
 

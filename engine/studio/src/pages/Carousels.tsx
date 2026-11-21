@@ -1,13 +1,18 @@
 import { VoiceTextarea } from "../ui/VoiceField";
 // «Карусели» (17.11): ленты слайдов 1080×1350 из projects/*/carousels/*/png, клик — крупно со стрелками, под каждой поле «Правка» (событие carousel.note в Базу).
 import { useEffect, useState } from "react";
-import { api, type Carousel, type CarouselPublished } from "../api";
+import { Link, useLocation } from "react-router-dom";
+import PhotoPick from "./PhotoPick";
+import { Questions } from "./VideoReview";
+import { WaitingMark } from "../ui/ReplyStatus";
+import { api, type Carousel, type CarouselPublished, type PlanTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import { FindingsList } from "./Findings";
 import { AnswerBox } from "../ui/AnswerBox";
 import { Collapse } from "../ui/Collapse";
 import { ColorPick, useColors } from "../ui/ColorPick";
 import { CarouselEditor } from "./CarouselEditor";
+import "./carousels.css";
 
 // 18.11 её просьба: скачанные карусели сворачиваются в одну строку (запоминается в этом браузере).
 const foldKey = (c: Carousel) => `carousel-fold:${c.id}`;
@@ -37,7 +42,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
   const [busy, setBusy] = useState(false);
   const [fold, setFoldState] = useState(() => getFold(c));
   const [showDone, setShowDone] = useState(false);
-  const [draft, setDraft] = useState(false);
+  const [draft, setDraft] = useState(true);
   const [taking, setTaking] = useState(false);
   const [taken, setTaken] = useState(() => { try { return localStorage.getItem(`carousel-taken:${c.id}`) === "1"; } catch { return false; } });
   const setFold = (v: boolean) => { setFoldState(v); putFold(c, v); };
@@ -59,9 +64,9 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
     api.carouselNote(c.project, c.name, text).then(() => { setText(""); reload(); }, (e: Error) => alert(`Не сохранилось: ${e.message}`)).finally(() => setBusy(false));
   };
   return (
-    <section id={c.id} style={{ scrollMarginTop: 12, margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
+    <section id="carousel-detail" style={{ scrollMarginTop: 12, margin: "0 0 22px", padding: "16px 14px", background: color || "var(--card, #fff)", border: "1px solid var(--line, #ddd)", borderLeft: "5px solid #e0457b", borderRadius: 10, boxShadow: "0 1px 3px rgba(0,0,0,.06)" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
-        <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {taken && "✓ "}{c.title} <small className="muted">{c.project} · {n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
+        <h3 style={{ margin: 0, cursor: "pointer" }} onClick={() => setFold(!fold)}>{fold ? "▸" : "▾"} {taken && "✓ "}{c.title} <small className="muted">{n} слайдов{fold && openNotes.length ? ` · правок в работе: ${openNotes.length}` : ""}</small></h3>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
         {(c.manual_edits ?? 0) > 0 && <span className="small" style={{ color: "#b26a00", fontWeight: 600 }} title="Текст правился руками в Студии: допуск Критика снят до новой проверки">правлено вручную · {c.manual_edits}</span>}
                 {c.review?.allowed && !c.published && (taken
@@ -77,6 +82,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
         </span>
       </div>
       {c.published && <Stats p={c.published} />}
+      {!!c.questions?.length && <Questions videoId={c.id} items={c.questions} onAnswered={reload} />}
       {!fold && <>
       {!c.published && c.review?.allowed !== false && <PublishLink c={c} reload={reload} />}
       {c.origin && <p className="small muted" style={{ margin: "0 0 10px" }}>
@@ -91,7 +97,10 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
           <p className="small muted">Редакторская оценка понятности, речи и оформления. Охваты не прогнозирует.</p>
           {Object.entries(c.review.criteria ?? {}).map(([key, value]) => <p className="small" key={key}>{value.reason} · {value.score}/100</p>)}
         </details>}
-        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Исправляю замечания перед показом. Здесь появится проверенная версия. <button className="small-btn" onClick={() => setDraft(!draft)}>{draft ? "Скрыть черновик" : "Показать черновик (ещё не проверен)"}</button></p>}
+        {!c.review.allowed && !!c.review.blockers?.length && <ul className="small">
+          {c.review.blockers.map((blocker, index) => <li key={index}>{blocker}</li>)}
+        </ul>}
+        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Критик ещё не смотрел — слайды ниже черновые. <button className="small-btn" onClick={() => setDraft(!draft)}>{draft ? "Скрыть черновик" : "Показать черновик (ещё не проверен)"}</button></p>}
       </div>}
       {(c.review?.allowed !== false || draft) && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
@@ -168,61 +177,74 @@ function Note({ x }: { x: Carousel["notes"][number] }) {
 
 // 18.11 её слова: «разговоры про карусели перенесла в карусели… плашка, что я могу подкидывать идеи… вопросы от Клода…
 // план — 2 карусели в день». Сверху плашка-идея, ниже идеи и вопросы-интервью, ещё ниже готовые карусели.
-function Talk() {
+function Talk({ count }: { count: number }) {
   const [k, setK] = useState(0);
-  return <div style={{ marginBottom: 18 }}>
-    <div className="pm-card" style={{ borderLeft: "4px solid #e0457b", padding: "10px 12px" }}>
-      <b>💬 Подкинуть идею или историю</b> <span className="muted">— о чём могу рассказать, что понравилось. Можно голосом 🎙. План: 2 карусели в день</span>
-      <AnswerBox placeholder="Например: могу рассказать, как переехала во Вьетнам и первый заказ…" onSend={(t) => api.findingIdea(t).then(() => setK(k + 1))} />
-    </div>
-    <details style={{ marginTop: 8 }}><summary className="muted">Идеи и вопросы Claude (развернуть)</summary><FindingsList key={k} page="carousels" /></details>
-  </div>;
+  return <details className="carousel-fold" open={location.hash.startsWith("#finding-") || undefined}>
+    <summary>Идеи и вопросы Claude {count > 0 && <WaitingMark count={count} />}</summary>
+    <AnswerBox placeholder="Подкинуть идею или историю" onSend={(text) => api.findingIdea(text).then(() => setK(k + 1))} />
+    <FindingsList key={k} page="carousels" />
+  </details>;
 }
 
-
-// 19.11 её слова: «непонятно, какие из них в работе… какие темы на очереди… когда будут сделаны, какие отвеченные, неотвеченные».
-type Task = { id: string; title: string; status: string; board?: string; quote?: string };
-const stateOf = (c: Carousel, tasks: Task[]): [string, string, string] => {
-  const num = c.name.slice(0, 2);
-  const her = tasks.find((t) => t.status === "ждёт тебя" && new RegExp(`арусел[а-я]* ${Number(num)}\\b|\\b${num}\\b`).test(t.title));
-  const open = c.notes.filter((x) => x.status !== "applied" && x.status !== "rejected");
-  if (her) return ["her", "Нужно от тебя", (her.title.split(":").slice(1).join(":").trim() || her.title) + " — смотреть пока нечего, см. список в карусели"];
-  if (open.length) return ["work", "В работе", `твоих правок: ${open.length} — ${open.some((x) => !x.status || x.status === "waiting") ? "есть ещё не взятые" : "все взяты"}`];
-  if (c.published) return ["posted", "Выложена", ""];
-  if (c.review?.allowed === false) return ["work", "В работе", "довожу до допуска Критика"];
-  return ["ready", "Готово — смотри", c.review?.taste_score ? `Критик ${c.review.taste_score}` : ""];
+const LABELS = { ready: "Готово смотреть", her: "Ждёт тебя", work: "В работе", posted: "Выложена" };
+const waitingTask = (c: Carousel, tasks: PlanTask[]) => {
+  const number = Number(c.name.split("-")[0]);
+  return tasks.find((t) => t.status === "wait" && new RegExp(`карусел[а-я]*\\s+0?${number}\\b`, "i").test(t.title));
 };
-const GROUPS: [string, string, string][] = [["her", "Нужно от тебя (не смотреть)", "#b3261e"], ["work", "В работе у меня", "#1f6feb"], ["ready", "Готово — смотри", "#1a7f37"], ["posted", "Выложены", "#777"]];
-function Summary({ data, tasks }: { data: Carousel[]; tasks: Task[] }) {
-  const topics = tasks.filter((t) => !["done", "dropped", "later"].includes(t.status) && (/^Карусель:/.test(t.title) || (t.id.startsWith("t-note") && /карусел/i.test(t.title))));
-  return <div className="card" style={{ marginBottom: 12, padding: "10px 12px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
-    {GROUPS.map(([key, label, color]) => {
-      const list = data.map((c) => [c, stateOf(c, tasks)] as const).filter(([, st]) => st[0] === key);
-      return <div key={key}><b style={{ color }}>{label} · {list.length}</b>
-        {list.map(([c, st]) => <div key={c.id} className="small"><a href={`#${c.id}`}>{c.title}</a>{st[2] && <span className="muted"> — {st[2]}</span>}</div>)}
-        {!list.length && <div className="small muted">пусто</div>}</div>;
-    })}
-    <div><b>Темы на очереди · {topics.length}</b>{topics.map((t) => <div key={t.id} className="small">{t.title.replace(/^Карусель:\s*/, "")}</div>)}</div>
-  </div>;
+function stateOf(c: Carousel, tasks: PlanTask[]): keyof typeof LABELS {
+  if (c.questions?.some((q) => q.answer == null) || waitingTask(c, tasks)) return "her";
+  if (c.published) return "posted";
+  if (c.editorial_decision === "taken_in_work" || c.review?.allowed !== true
+      || c.notes.some((n) => n.status !== "applied" && n.status !== "rejected")) return "work";
+  return "ready";
 }
 
 export default function Carousels() {
   const { data, error, reload } = useLoad(api.carousels);
+  const { data: plan, reload: reloadPlan } = useLoad(api.plan);
+  const { data: findings, reload: reloadFindings } = useLoad(api.findings);
   const { colors, set } = useColors();
-  const [tasks, setTasks] = useState<Task[]>([]);
-  useEffect(() => { fetch("/api/plan").then((r) => r.ok ? r.json() : null).then((d) => d && setTasks(d.tasks ?? [])).catch(() => {}); }, [data]);
-  useEffect(() => { const h = decodeURIComponent(location.hash.slice(1)); if (data && h) document.getElementById(h)?.scrollIntoView(); }, [data]);
-  if (error) return <Problem error={error} />;
-  if (!data) return <p className="muted">Загружаю…</p>;
-  return <div><Talk /><div className="title-row"><h2>Карусели</h2><button className="small-btn" onClick={reload} title="Перечитать с диска: новые слайды и статусы правок без перезагрузки страницы">Обновить список</button></div><Summary data={data} tasks={tasks} /><details><summary className="muted">Правила каруселей</summary><Heard /></details>{(() => {
-    // 19.11 её слова: «непонятно, какие из каруселей я могу открывать… все не прошли техническую проверку, а ты мне их показываешь».
-    const ok = (c: Carousel) => !!c.published || c.review?.allowed !== false;
-    const one = (c: Carousel) => <One key={c.id} c={c} reload={reload} color={colors[c.id]} onColor={(v) => set(c.id, v)} />;
-    const ready = data.filter(ok), wip = data.filter((c) => !ok(c));
-    return <>
-      <h3 style={{ margin: "14px 0 8px" }}>Можно смотреть · {ready.length}</h3>
-      {ready.map(one)}
-      {wip.length > 0 && <details style={{ marginTop: 16 }}><summary className="muted"><b>В работе — пока не открывать · {wip.length}</b> (Claude и Codex доделывают; появятся выше, когда пройдут проверку)</summary>{wip.map(one)}</details>}
-    </>;
-  })()}</div>;
+  const { hash } = useLocation();
+  const selected = data?.find((c) => `#${c.id}` === hash);
+  useEffect(() => {
+    const refresh = () => { reloadPlan(); reloadFindings(); };
+    window.addEventListener("me-changed", refresh);
+    return () => window.removeEventListener("me-changed", refresh);
+  }, [reloadPlan, reloadFindings]);
+  useEffect(() => {
+    if (selected) document.getElementById("carousel-detail")?.scrollIntoView({ block: "start" });
+  }, [selected?.id]);
+  const tasks = plan?.tasks ?? [];
+  const topics = tasks.filter((t) => ["queue", "work"].includes(t.status) && /^Карусель:/.test(t.title));
+  const waitCount = findings?.items.filter((f) => f.page === "carousels" && f.waiting_for_answer).length ?? 0;
+  return <div>
+    <header className="page-head title-row"><h1>Карусели</h1><button className="small-btn" onClick={reload}>Обновить список</button></header>
+    <div className="carousel-tools">
+      <PhotoPick />
+      <Talk count={waitCount} />
+      <details className="carousel-fold"><summary>Правила каруселей</summary><Heard /></details>
+    </div>
+    {error && <Problem error={error} />}
+    {!error && !data && <p className="muted">Загружаю…</p>}
+    {selected && <>
+      <div className="carousel-detail-top"><Link to="/carousels#carousel-list">К списку</Link>
+        {waitingTask(selected, tasks) && <Link to={`/board#${waitingTask(selected, tasks)!.id}`}><WaitingMark text="Ответить на вопрос" /></Link>}
+      </div>
+      <One key={selected.id} c={selected} reload={reload} color={colors[selected.id]} onColor={(value) => set(selected.id, value)} />
+    </>}
+    <div className="carousel-index" id="carousel-list">
+      {data?.map((c) => ({ c, state: stateOf(c, tasks) }))
+        .sort((a, b) => Object.keys(LABELS).indexOf(a.state) - Object.keys(LABELS).indexOf(b.state))
+        .map(({ c, state }) => <article className="carousel-entry" key={c.id} style={{ background: colors[c.id] }}>
+          <Link className="carousel-tile" to={`#${c.id}`}>
+            <img src={src(c, c.slides[0])} loading="lazy" alt="" width={56} height={70} />
+            <div><b>{c.title}</b><span className={`reply-badge carousel-${state}`}>{LABELS[state]}</span></div>
+          </Link>
+          <ColorPick value={colors[c.id]} onPick={(value) => set(c.id, value)} />
+        </article>)}
+    </div>
+    {topics.length > 0 && <details className="carousel-fold"><summary>Темы на очереди · {topics.length}</summary>
+      <ul>{topics.map((t) => <li key={t.id}><Link to={`/board#${t.id}`}>{t.title.replace(/^Карусель:\s*/, "")}</Link></li>)}</ul>
+    </details>}
+  </div>;
 }
