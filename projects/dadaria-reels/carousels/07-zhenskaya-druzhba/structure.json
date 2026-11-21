@@ -3,7 +3,7 @@
     {
       "file": "01.png",
       "step": "Хук",
-      "layout": "type"
+      "layout": "cover"
     },
     {
       "file": "02.png",
@@ -13,7 +13,7 @@
     {
       "file": "03.png",
       "step": "Что болело",
-      "layout": "type"
+      "layout": "top"
     },
     {
       "file": "04.png",
@@ -23,17 +23,17 @@
     {
       "file": "05.png",
       "step": "Поворот",
-      "layout": "type"
+      "layout": "top"
     },
     {
       "file": "06.png",
       "step": "Как сделала",
-      "layout": "type"
+      "layout": "bottom"
     },
     {
       "file": "07.png",
       "step": "Доказательство",
-      "layout": "type"
+      "layout": "top"
     },
     {
       "file": "08.png",

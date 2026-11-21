@@ -1,0 +1,310 @@
+{
+  "revision": "e7d325a3664aa5270afef23073f9e919e76f12100412ebb18904f823a653357e",
+  "slides": [
+    {
+      "slide": 1,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Меня бесит, когда стиль выбирают без причины.Показывают концепты,",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Меня бесит, когда",
+            "font_size": 60,
+            "pixels": 6532,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "стиль выбирают без причины.",
+            "font_size": 60,
+            "pixels": 2123,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "стиль выбирают без причины.",
+            "font_size": 60,
+            "pixels": 9332,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Показывают концепты, в которых нет смысла и непонятно, для кого они.",
+            "font_size": 37,
+            "pixels": 6083,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Показывают концепты, в которых нет смысла и непонятно, для кого они.",
+            "font_size": 37,
+            "pixels": 3117,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 2,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 550.703125,
+          "text": "«Вот десять работ моих учеников, смотрите, как классно!»Читала по",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "«Вот десять работ моих учеников, смотрите, как классно!»",
+            "font_size": 60,
+            "pixels": 8269,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот десять работ моих учеников, смотрите, как классно!»",
+            "font_size": 60,
+            "pixels": 8892,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "«Вот десять работ моих учеников, смотрите, как классно!»",
+            "font_size": 60,
+            "pixels": 3133,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Читала пост одного креатора, у которого есть ученики.",
+            "font_size": 37,
+            "pixels": 5859,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Читала пост одного креатора, у которого есть ученики.",
+            "font_size": 37,
+            "pixels": 1229,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "И у меня один глобальный вопрос: в чём смысл?",
+            "font_size": 37,
+            "pixels": 6497,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 3,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Каждая деталь имеет значение.Когда ты отдаёшь нейронке решать важ",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Каждая",
+            "font_size": 60,
+            "pixels": 2936,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "деталь",
+            "font_size": 60,
+            "pixels": 2394,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "имеет значение.",
+            "font_size": 60,
+            "pixels": 2415,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "имеет значение.",
+            "font_size": 60,
+            "pixels": 3624,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда ты отдаёшь нейронке решать важные элементы, авторской задумки не",
+            "font_size": 37,
+            "pixels": 6055,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Когда ты отдаёшь нейронке решать важные элементы, авторской задумки не",
+            "font_size": 37,
+            "pixels": 4748,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 4,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 160,
+          "right": 1016,
+          "bottom": 366.234375,
+          "text": "Чтобы это откликалось в сердце зрителя.Даже если это вообще на бу",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Чтобы это",
+            "font_size": 60,
+            "pixels": 3804,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "откликалось в сердце зрителя.",
+            "font_size": 60,
+            "pixels": 5501,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "откликалось в сердце зрителя.",
+            "font_size": 60,
+            "pixels": 5547,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Даже если это вообще на бумаге нарисовано.",
+            "font_size": 37,
+            "pixels": 6309,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "slide": 5,
+      "blocks": [
+        {
+          "x": 64,
+          "y": 1017.53125,
+          "right": 1016,
+          "bottom": 1280,
+          "text": "Ты сделал работу. Можешь объяснить?О чём она? Для кого она? Почем",
+          "class": "tb"
+        }
+      ],
+      "errors": [],
+      "contrast": {
+        "passed": true,
+        "threshold": 4.5,
+        "max_bad_fraction": 0.15,
+        "lines": [
+          {
+            "text": "Ты сделал работу.",
+            "font_size": 60,
+            "pixels": 5814,
+            "p10_ratio": 14.51,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "Можешь объяснить?",
+            "font_size": 60,
+            "pixels": 8222,
+            "p10_ratio": 6.44,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "О чём она? Для кого она? Почему ты выбрал то или иное решение?",
+            "font_size": 37,
+            "pixels": 6729,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          },
+          {
+            "text": "О чём она? Для кого она? Почему ты выбрал то или иное решение?",
+            "font_size": 37,
+            "pixels": 2121,
+            "p10_ratio": 14.85,
+            "bad_fraction": 0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
