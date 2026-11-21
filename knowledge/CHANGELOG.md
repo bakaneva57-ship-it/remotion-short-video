@@ -1,3 +1,10 @@
+# 21.11.2026 — ЮДЖИСИ №1: черновик мемы «Отношения убивают женский прайм»
+
+- `projects/dadaria-reels/media/clip-inserts/yuj1/03/` — переделка по схеме пилота yuj2/03. 20 наклеек на мысль фразы (17 мемов Tenor + 3 стоковые jpg как fallback). Для каждой `why` — «фраза → что на картинке», без повторов, смысловая привязка к субтитру.
+- Мемы искались по 20 английским запросам (shrug, backpack couple travel, stonks, this is fine, uno reverse, boyfriend gift, emotional damage, hustle laptop, scrooge mcduck, headache, pandora box, empty battery, brain overload, bros handshake, couple walking path, girls friends squad, typing cat, candle going out), по 5 кандидатов на запрос. Контактные листы → `knowledge/scratch/yuj1-03-memes/sheet-*.png`, выбор глазами. Fallback-jpg: `puzzle.jpg` («отношения непросто»), `believe.jpg` («хочется верить»), `girls.jpg` («девочки у кого получилось») — по этим мыслям пригодных мемов не нашлось.
+- Её заметка к ролику (2026-11-20 15:43): шрифт заменён на `comfortaa` (девчачий), стикеров 20 (сгруппированные пары дают 23 показа — ощущение «побольше вставок»). Резку речи и концовку не трогал — это тема другого круга.
+- Черновик: `~/Movies/Ролики/ЧЕРНОВИКИ/юджиси-1-отношения-черновик-мемы.mp4` (124,5 с, 9,2 МБ, ETOT_DRAFT scale 0.5). Проверяющий 96, 1 soft `style_density` (23 показа против эталонных ~39 — ждём её оценку по смыслу, не по количеству). В Студии: стиль ЮДЖИСИ → «Мои ролики».
+
 # 21.11.2026 — Бриф монтажёру: её правки доходят сами
 
 - `tools/montage_brief.py <video> <style>` → `knowledge/briefs/<ролик>.md`: правила вставок (схема пилота), её правки к стилю из `styles/<стиль>.md`, все её заметки к ролику из Базы, 40 её выборов insert_pick. Любое задание монтажёру начинается с брифа.
