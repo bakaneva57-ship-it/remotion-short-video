@@ -6,25 +6,36 @@
 """
 from __future__ import annotations
 
+import fcntl
+import hashlib
 import json
 import os
+import re
 import subprocess
 import time
+import threading
+from functools import lru_cache
+from secrets import token_hex
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
+from anyio import CapacityLimiter, to_thread
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
+
+from .storage import append_line, atomic_bytes, atomic_text, file_lock, replacement, serialized
 
 from . import events as E
 from . import index
 from . import engines as ENG
 from urllib.parse import quote
 from . import work as W
+from . import notes as N
 from .paths import BASE, CACHE, ENGINE, EXCHANGE, FACTORY, KNOWLEDGE, LIBRARY, PROJECTS, RENDERS
 from .util import VIDEO_EXT, copy_image, in_cloud, mtime_iso, slug
 
@@ -39,17 +50,27 @@ SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders"
 app = FastAPI(title="Студия контент-завода")
 
 
+@app.exception_handler(json.JSONDecodeError)
+async def invalid_stored_json(request: Request, error: json.JSONDecodeError) -> JSONResponse:
+    return JSONResponse({"detail": "Файл данных временно недоступен или повреждён"}, status_code=503)
+
+
 def _rows(sql: str, *args: Any) -> list[dict[str, Any]]:
     with index.connect() as c:
         return [dict(r) for r in c.execute(sql, args)]
 
 
+_INDEX_REFRESH = threading.Lock()
+_MEDIA_LIMITER = CapacityLimiter(4)
+
+
 def _fresh() -> None:
     """Пересобрать индекс, если журнал менялся (команды в терминале пишут в Базу параллельно со Студией)."""
-    sig = json.dumps(E.journal().signature())
-    if getattr(_fresh, "sig", None) != sig:
-        index.rebuild()
-        _fresh.sig = sig  # type: ignore[attr-defined]
+    with _INDEX_REFRESH:
+        sig = E.journal().signature()
+        if getattr(_fresh, "sig", None) != sig:
+            index.rebuild()
+            _fresh.sig = sig
 
 
 def _keyframes(ref_ids: list[str], limit: int) -> list[dict[str, Any]]:
@@ -108,10 +129,17 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     if src:
         # Новая версия ролика должна получать собственную обложку, включая URL для кэша браузера.
         dst = BASE / "images" / "covers" / f"{slug(v['id'].removeprefix('video:'), 80)}-{src.stat().st_mtime_ns}.jpg"
-        if not dst.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1", "-vf", "scale=320:-2", "-y", str(dst)],
-                           capture_output=True, timeout=30)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with file_lock(dst):
+            if not dst.exists():
+                try:
+                    with replacement(dst) as tmp:
+                        subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.5", "-i", str(src), "-frames:v", "1",
+                                        "-vf", "scale=320:-2", "-y", str(tmp)], capture_output=True, timeout=15, check=True)
+                        if not tmp.stat().st_size:
+                            raise OSError("пустая обложка")
+                except (OSError, subprocess.SubprocessError):
+                    pass
         cover = f"images/covers/{dst.name}" if dst.exists() else None
     decisions = E.find("decision.recorded", v["id"])
     font = next((e["data"] for e in reversed(decisions) if e["data"].get("kind") == "font"), None)
@@ -151,13 +179,40 @@ def _judges(video_id: str) -> dict[str, Any] | None:
     return {k: ev["data"].get(k) for k in ("version", "checker", "taste", "total", "verdict", "rounds", "notes")} if ev else None
 
 
-def _questions(video_id: str) -> list[dict[str, Any]]:
-    """Вопросы Claude по ролику и ответы пользователя (question.asked / question.answered)."""
+def _reply_work(ids: set[str]) -> dict[str, dict[str, Any]]:
+    """Только заказ, содержащий ID этого ответа, подтверждает исполнителя."""
+    owners = {}
+    for order in W.requests() if ids else []:
+        if not order["updates"]:
+            continue
+        update = order["updates"][-1]
+        for item in ids.intersection(order["event"]["data"].get("items", [])):
+            owners[item] = {"state": update["data"]["stage"], "owner": N.who(update["actor"])}
+    resolutions = N._resolutions() if ids else {}
+    for item in ids.intersection(resolutions):
+        resolution = resolutions[item]
+        owners[item] = {"state": resolution["data"]["status"], "owner": N.who(resolution["actor"])}
+    return owners
+
+
+def _questions(video_id: str | None = None) -> list[dict[str, Any]]:
+    """Вопросы и ответы из Базы, с исполнителем по связанному заказу."""
     answers = {e["data"]["question"]: e for e in E.find("question.answered", video_id)}
-    return [{"id": q["id"], "text": q["data"]["text"], "time": q["time"], "at": q["data"].get("at"), "to": q["data"].get("to"),
-             "kind": q["data"].get("kind", "text"), "choices": q["data"].get("choices", []), "options": [{**o, "url": _public_url(o.get("src", ""))} for o in q["data"].get("options", [])],
-             "answer": answers[q["id"]]["data"]["text"] if q["id"] in answers else None,
-             "pick": answers[q["id"]]["data"].get("pick") if q["id"] in answers else None} for q in E.find("question.asked", video_id)]
+    owners = _reply_work({e["id"] for e in answers.values()})
+    out = []
+    for q in E.find("question.asked", video_id):
+        data = q["data"]
+        answer = answers.get(q["id"])
+        out.append({
+            "id": q["id"], "subject": q["subject"], "text": data["text"], "time": q["time"],
+            "at": data.get("at"), "to": data.get("to"), "kind": data.get("kind", "text"),
+            "choices": data.get("choices", []),
+            "options": [{**o, "url": _public_url(o.get("src", ""))} for o in data.get("options", [])],
+            "answer": answer["data"]["text"] if answer else None,
+            "pick": answer["data"].get("pick") if answer else None,
+            "reply_status": owners.get(answer["id"]) if answer else None,
+        })
+    return out
 
 
 def _public_url(src: str) -> str | None:
@@ -175,6 +230,10 @@ def build_id() -> dict[str, str]:
 
 
 @app.get("/api/desk")
+async def desk_route() -> dict[str, Any]:
+    return await to_thread.run_sync(desk, limiter=_MEDIA_LIMITER)
+
+
 def desk() -> dict[str, Any]:
     """Стол: ролики в работе, что ждёт решения пользователя, что делает завод — без служебных подробностей."""
     from . import queue
@@ -286,6 +345,10 @@ def carousel_old_file(project: str, name: str, vdir: str, vpng: str, fname: str)
 
 
 @app.get("/api/carousels")
+async def carousels_route() -> list[dict[str, Any]]:
+    return await to_thread.run_sync(carousels, limiter=_MEDIA_LIMITER)
+
+
 def carousels() -> list[dict[str, Any]]:
     from .paths import PROJECTS
     from . import notes as N, carousel_critic as C, carousel_stats as CS
@@ -293,6 +356,9 @@ def carousels() -> list[dict[str, Any]]:
     said: dict[str, list] = {}
     for ev in E.find("feedback.said"):  # один проход по Базе вместо прохода на каждую карусель
         said.setdefault(ev["subject"], []).append(ev)
+    questions: dict[str, list] = {}
+    for q in _questions():
+        questions.setdefault(q["subject"], []).append(q)
     out = []
     for png in _carousel_dirs():
         d = png.parent
@@ -313,7 +379,10 @@ def carousels() -> list[dict[str, Any]]:
         if str(source.get('permalink', '')).startswith('https://www.instagram.com/reel/'):
             origin = {k: source.get(k) for k in ['permalink', 'views', 'measured', 'trial_status', 'selection']}
 
-        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": C.status(d), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d), "manual_edits": len(_carousel_edits(d)),
+        review = C.status(d)
+        out.append({"id": cid, "project": proj, "name": d.name, "title": title, "slides": slides, "review": review,
+                    "editorial_decision": C.editorial_decision(d, review["revision"]), "origin": origin, "published": CS.read(d), "versions": _carousel_versions(d), "manual_edits": len(_carousel_edits(d)),
+                    "questions": questions.get(cid, []) + questions.get(f"video:{proj}/carousel-{num}", []),
                     "notes": [{"id": e["id"], "text": e["data"]["quote"], "time": e["time"], **N.state(e, res)}
                               for e in reversed(said.get(f"video:{proj}/carousel-{num}", []))]})
     return out
@@ -333,6 +402,10 @@ def carousel_file(project: str, name: str, fname: str) -> FileResponse:
 
 
 @app.get("/api/carousels/{project}/{name}/download")
+async def carousel_download_route(project: str, name: str) -> Response:
+    return await to_thread.run_sync(carousel_download, project, name, limiter=_MEDIA_LIMITER)
+
+
 def carousel_download(project: str, name: str) -> Response:
     """Все актуальные PNG карусели одним ZIP, без пережатия и служебных файлов."""
     import io
@@ -401,7 +474,7 @@ def carousel_note(project: str, name: str, body: CarouselNoteIn) -> dict[str, An
     if not text:
         raise HTTPException(400, "пустая правка")
     cid = f"carousel:{project}/{name}"
-    if not any(c["id"] == cid for c in carousels()):
+    if not any(f"carousel:{p.parents[2].name}/{p.parent.name}" == cid for p in _carousel_dirs()):
         raise HTTPException(404, "нет такой карусели")
     # 17.11: тип carousel.note не входил в схему Базы → правка не сохранялась; пишем обычной правкой к ролику-карусели
     vid = f"video:{project}/carousel-{name.split('-')[0]}"
@@ -419,6 +492,10 @@ def download(path: str) -> FileResponse:
 
 
 @app.get("/api/videos")
+async def videos_route() -> list[dict[str, Any]]:
+    return await to_thread.run_sync(videos, limiter=_MEDIA_LIMITER)
+
+
 def videos() -> list[dict[str, Any]]:
     """Ролики по проектам (проекты без роликов — в конце, одной группой)."""
     _fresh()
@@ -596,6 +673,10 @@ def _avg_numbers(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 @app.get("/api/styles/{style_id}")
+async def style_route(style_id: str) -> dict[str, Any]:
+    return await to_thread.run_sync(style, style_id, limiter=_MEDIA_LIMITER)
+
+
 def style(style_id: str) -> dict[str, Any]:
     """Стиль: рецепт, цифры разбора рефов, рефы с плёнкой, паттерны, правила, ролики в этом стиле."""
     _fresh()
@@ -652,6 +733,7 @@ def color_style(style_id: str, body: ColorIn) -> dict[str, Any]:
 
 
 @app.post("/api/styles/{style_id}/name")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "style-names")
 def rename_style(style_id: str, body: NameIn) -> dict[str, Any]:
     """Пользователь переименовал стиль → style.renamed в Базе и строка в knowledge/styles/README.md (чтобы Claude видел новое имя)."""
     _fresh()
@@ -671,7 +753,7 @@ def rename_style(style_id: str, body: NameIn) -> dict[str, Any]:
     text = doc.read_text()
     line = f"- {datetime.now():%d.%m.%Y}: «{st['name']}» → «{new}» (`{style_id}`)\n"
     mark = "\n## Шаблон карточки стиля"
-    doc.write_text(text.replace(mark, line + mark, 1) if mark in text else text + line)
+    atomic_text(doc, text.replace(mark, line + mark, 1) if mark in text else text + line)
     _fresh()
     return {"name": new}
 
@@ -956,6 +1038,10 @@ def _shelf() -> list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]]:
 
 
 @app.get("/api/youtube")
+async def youtube_shelf_route() -> dict[str, Any]:
+    return await to_thread.run_sync(youtube_shelf, limiter=_MEDIA_LIMITER)
+
+
 def youtube_shelf() -> dict[str, Any]:
     """Полка YouTube: ролики с цифрами монтажа (склейки, средний план, лицо, камера, текст в кадре) и загрузки в работе."""
     _fresh()
@@ -1035,6 +1121,10 @@ def _clips() -> list[dict[str, Any]]:
 
 
 @app.get("/api/clips")
+async def clips_route() -> dict[str, Any]:
+    return await to_thread.run_sync(clips, limiter=_MEDIA_LIMITER)
+
+
 def clips() -> dict[str, Any]:
     """Страница «Нарезка»: источники и их кандидаты с последним решением; заказ «Отдать в работу» по источнику."""
     _fresh()
@@ -1117,6 +1207,7 @@ class StageIn(BaseModel):
 
 
 @app.post("/api/clips/{source_id}/{n}/stage")
+@serialized(lambda *args, **kwargs: CACHE / "clip-stage")
 def clip_stage(source_id: str, n: int, body: StageIn) -> dict[str, Any]:
     """Подтвердить (или снять подтверждение) этапа ролика: текст → вставки → сборка. Этап открыт, только если подтверждён предыдущий."""
     clip = f"clip:{source_id.lower()}-{n:02d}"
@@ -1158,7 +1249,7 @@ async def clip_insert_upload(source_id: str, n: int, request: Request, name: str
     data = await request.body()
     if not data:
         raise HTTPException(400, "пустой файл")
-    (d / safe).write_bytes(data)
+    await run_in_threadpool(atomic_bytes, d / safe, data)
     return {"file": safe}
 
 
@@ -1179,16 +1270,18 @@ def clip_montage(source_id: str, n: int) -> dict[str, Any]:
 
 
 @app.put("/api/clips/{source_id}/{n}/montage")
+@serialized(lambda *args, **kwargs: CACHE / "clip-montage")
 def clip_montage_save(source_id: str, n: int, body: MontageIn) -> dict[str, Any]:
     d = _insert_dir(source_id, n)
     d.mkdir(parents=True, exist_ok=True)
     f = d / "montage.json"
     cur = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
-    f.write_text(json.dumps({**cur, **body.model_dump()}, ensure_ascii=False, indent=1), encoding="utf-8")  # слиянием: стили (cap_mode, stickers…) не теряются
+    atomic_text(f, json.dumps({**cur, **body.model_dump()}, ensure_ascii=False, indent=1), encoding="utf-8")  # слиянием: стили (cap_mode, stickers…) не теряются
     return {"ok": True}
 
 
 @app.post("/api/clips/{source_id}/{n}/render")
+@serialized(lambda *args, **kwargs: CACHE / "clip-render")
 def clip_render(source_id: str, n: int) -> dict[str, Any]:
     """Пересобрать нарезку «ЭТОТ» (фоном: tools/etot_build.py). Один рендер за раз."""
     d = _insert_dir(source_id, n)
@@ -1199,7 +1292,7 @@ def clip_render(source_id: str, n: int) -> dict[str, Any]:
     if not c:
         raise HTTPException(404, "нет такого момента")
     d.mkdir(parents=True, exist_ok=True)
-    stf.write_text(json.dumps({"state": "run", "text": "запуск", "pct": 1}), encoding="utf-8")
+    atomic_text(stf, json.dumps({"state": "run", "text": "запуск", "pct": 1}))
     subprocess.Popen(["python3", str(FACTORY / "tools" / "etot_build.py"), source_id, str(n), str(c["t_from"]), str(c["t_to"])],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     return {"started": True}
@@ -1245,7 +1338,7 @@ def clip_transcript_save(source_id: str, n: int, body: TranscriptIn) -> dict[str
         raise HTTPException(400, "число слов должно совпадать; склеивать и делить слова нельзя, только править текст")
     words = [t.strip() for t in body.words]
     changed = [{"i": i, "was": w["text"].strip(), "now": t} for i, (w, t) in enumerate(zip(raw, words)) if w["text"].strip() != t]
-    (d / "words.edited.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+    atomic_text(d / "words.edited.json", json.dumps(words, ensure_ascii=False), encoding="utf-8")
     ev = E.emit("clip.transcript_edit", f"clip:{source_id.lower()}-{n:02d}", {"changed": changed[:200], "count": len(changed)},
                 actor="user", source="Студия: Нарезка")
     return {"event": ev["id"], "changed": len(changed)}
@@ -1287,10 +1380,11 @@ def clips_note_all(source_id: str, body: NoteIn) -> dict[str, Any]:
     subj = f"clip:{source_id.lower()}"
     ev = E.emit("clip.note", subj, {"text": text, "scope": "all"}, actor="user", source="Студия: Нарезка")
     rules = KNOWLEDGE / "rules" / "clips-general.md"
-    if not rules.is_file():
-        rules.write_text("# Общие правки к нарезкам (её слова из Студии, применяются ко всем роликам)\n\nДобавляется сверху вниз, старое не стирается.\n\n", encoding="utf-8")
-    with rules.open("a", encoding="utf-8") as f:
-        f.write(f"- {datetime.now():%d.%m.%Y} ({source_id}): {text}\n")
+    with file_lock(rules):
+        if not rules.is_file():
+            atomic_text(rules, "# Общие правки к нарезкам (её слова из Студии, применяются ко всем роликам)\n\nДобавляется сверху вниз, старое не стирается.\n\n", encoding="utf-8")
+        with rules.open("a", encoding="utf-8") as f:
+            f.write(f"- {datetime.now():%d.%m.%Y} ({source_id}): {text}\n")
     cur = W.status(f"{subj}-all")
     if not cur or cur["stage"] != "requested":
         W.request(f"{subj}-all", "clip", [subj], note=text)
@@ -1360,6 +1454,7 @@ INSERT_NAMES = {"card": "окно", "fan": "веер", "beforeafter": "до/по
                 "comment": "комментарий", "screen": "скрин", "full": "на весь экран"}
 
 
+@serialized(lambda *args, **kwargs: CACHE / "video-overrides")
 def _auto_rebuild(video_id: str, patch: dict[str, Any], event_id: str, what: str) -> str:
     """Выбор пользователя (шрифт, вставка из вариантов) применяется скриптом без Claude (решение 6.11 «меньше токенов»):
     <план>.overrides.json ← patch, заказ kind auto сразу взят скриптом (сторож чата не будит Claude), в очередь — rebuild."""
@@ -1373,7 +1468,7 @@ def _auto_rebuild(video_id: str, patch: dict[str, Any], event_id: str, what: str
         ov["font"] = patch["font"]
     for k, v in (patch.get("inserts") or {}).items():
         ov.setdefault("inserts", {})[str(k)] = v
-    ov_file.write_text(json.dumps(ov, ensure_ascii=False, indent=1))
+    atomic_text(ov_file, json.dumps(ov, ensure_ascii=False, indent=1))
     cur = W.status(video_id)
     if cur and cur["stage"] not in ("done", "failed"):
         return "выбор записан; войдёт в текущую переделку"
@@ -1415,6 +1510,7 @@ class PickIn(BaseModel):
 
 
 @app.post("/api/videos/{video_id:path}/inserts-plan/{item_id}")
+@serialized(lambda *args, **kwargs: CACHE / "inserts-plan")
 def inserts_pick(video_id: str, item_id: str, body: PickIn) -> dict[str, Any]:
     """Её ответ на предложение вставки → план и База (decision.recorded kind insert_pick: фраза → что хотела)."""
     if body.verdict not in ("yes", "no", "own"):
@@ -1427,7 +1523,7 @@ def inserts_pick(video_id: str, item_id: str, body: PickIn) -> dict[str, Any]:
     if not it:
         raise HTTPException(404, "нет такой вставки")
     it["verdict"], it["own"] = body.verdict, body.text.strip()
-    (d / "inserts.plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_text(d / "inserts.plan.json", json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     E.emit("decision.recorded", video_id, {"topic": "вставка к фразе", "quote": f"«{it.get('phrase', '')}» → " + ({"yes": "беру: ", "no": "убрать: ", "own": "своя: "}[body.verdict]) + (it["own"] or it.get("scene", "")), "kind": "insert_pick", "phrase": it.get("phrase", ""), "context": it.get("context", ""),
                                             "scene": it.get("scene", ""), "verdict": body.verdict, "own": it["own"], "item": item_id},
            actor="user", source="Студия: вставки")
@@ -1450,14 +1546,22 @@ def video_package(video_id: str) -> dict[str, Any]:
 
 
 # ---------- «Готовые»: чистовик и описания под площадки (ревизия 16.11, исследование «как строятся студии» п. 1) ----------
-PLATFORMS = {"instagram": "Instagram", "tiktok": "TikTok", "shorts": "YouTube Shorts"}
+PLATFORMS = {
+    "instagram": "Instagram", "tiktok": "TikTok", "shorts": "YouTube Shorts",
+    "linkedin": "LinkedIn", "vk": "ВК", "facebook": "Facebook",
+}
+
+
+@lru_cache(maxsize=1)
+def _flow_rows(signature: tuple) -> list[dict[str, Any]]:
+    from .flow import rows
+    return rows()
 
 
 @app.get("/api/flow")
 def flow() -> dict[str, Any]:
     """Поток одной строкой для Студии (ревизия 16.11): сколько принято, сколько часов до «нормальный», сколько в норме. Считает `video flow`."""
-    r = subprocess.run([str(FACTORY / "tools" / "factory"), "video", "flow", "--json"], capture_output=True, text=True, cwd=FACTORY)
-    rows = json.loads(r.stdout or "[]")
+    rows = _flow_rows(E.journal().signature())
     done = sorted(x["to_ok_h"] for x in rows if x["to_ok_h"] is not None)
     return {"total": len(rows), "accepted": len(done), "median_h": done[len(done) // 2] if done else None,
             "in_norm": sum(1 for x in rows if x["to_ok_h"] is not None and not x["over"]),
@@ -1465,6 +1569,10 @@ def flow() -> dict[str, Any]:
 
 
 @app.get("/api/shipped")
+async def shipped_route() -> dict[str, Any]:
+    return await to_thread.run_sync(shipped, limiter=_MEDIA_LIMITER)
+
+
 def shipped() -> dict[str, Any]:
     """Ролики с чистовиком и её оценкой «нормальный» и выше: скачать и описание под каждую площадку (package.json → captions)."""
     _fresh()
@@ -1533,6 +1641,7 @@ class CapIn(BaseModel):
 
 
 @app.post("/api/videos/{video_id:path}/captions")
+@serialized(lambda *args, **kwargs: CACHE / "captions")
 def captions_set(video_id: str, body: CapIn) -> dict[str, Any]:
     """Сохранить размер/шрифт в montage.json (слиянием) и пересобрать черновик фоном (tools/reel_make.py build)."""
     if body.font not in CAP_FONTS or not 20 <= body.size <= 120:
@@ -1549,9 +1658,9 @@ def captions_set(video_id: str, body: CapIn) -> dict[str, Any]:
         if not 8 <= body.y <= 85:
             raise HTTPException(400, "высота подписи 8–85 % от верха")
         m["capY"] = round(body.y / 100, 3)
-    f.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_text(f, json.dumps(m, ensure_ascii=False, indent=1))
     E.emit("decision.recorded", video_id, {"topic": "субтитры", "quote": f"размер {round(body.size)}, шрифт {CAP_FONTS[body.font]}" + (f", высота {round(body.y)} %" if body.y is not None else ""), "kind": "captions", "size": round(body.size), "font": body.font}, actor="user", source="Студия: субтитры")
-    (d / "status.json").write_text(json.dumps({"state": "run", "text": "пересборка с новыми субтитрами", "pct": 1}, ensure_ascii=False), encoding="utf-8")
+    atomic_text(d / "status.json", json.dumps({"state": "run", "text": "пересборка с новыми субтитрами", "pct": 1}, ensure_ascii=False))
     name = video_id.split("/", 1)[-1]
     subprocess.Popen(["python3", str(FACTORY / "tools" / "reel_make.py"), "build", name, "--version",
                       f"субтитры {round(body.size)} {CAP_FONTS[body.font]}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -1569,9 +1678,7 @@ def timeline(video_id: str) -> dict[str, Any]:
     out: dict[str, Any] = {"version": (ev or {}).get("data", {}).get("version"), "has_plan": bool(plan), "duration": None,
                            "captions": [], "inserts": [], "windows": [], "music": None}
     if f:
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
-                           capture_output=True, text=True, timeout=20)
-        out["duration"] = float(r.stdout.strip() or 0) or None
+        out["duration"] = _probe_seconds(f) or None
     if plan:
         out["duration"] = out["duration"] or plan["duration"] + plan.get("end", {}).get("hold", 0)
         out["captions"] = [{"from": p["from"], "to": p["to"], "accent": p["accent"], "text": " ".join(w["text"] for w in p["words"])}
@@ -1589,24 +1696,35 @@ def timeline(video_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/videos/{video_id:path}/strip")
+async def strip_route(video_id: str, n: int = 48) -> FileResponse:
+    return await to_thread.run_sync(strip, video_id, n, limiter=_MEDIA_LIMITER)
+
+
 def strip(video_id: str, n: int = 48) -> FileResponse:
     """Лента кадров ролика одной картинкой (n кадров по 90 px в высоту, равномерно), кэш .cache/strips/ по файлу и его времени."""
-    import hashlib
     f, _ = _latest_render(video_id)
     if not f:
         raise HTTPException(404, "у ролика нет файла")
     n = max(8, min(n, 120))
     key = hashlib.sha1(f"{f}|{f.stat().st_mtime}|{n}".encode()).hexdigest()[:16]
     dst = CACHE / "strips" / f"{key}.jpg"
-    if not dst.exists():
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
-                           capture_output=True, text=True, timeout=20)
-        dur = float(r.stdout.strip() or 1)
-        subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vf", f"fps={n / dur},scale=-2:90,tile={n}x1", "-frames:v", "1", "-q:v", "5",
-                        "-y", str(dst)], capture_output=True, timeout=120)
-    if not dst.exists():
-        raise HTTPException(500, "не удалось собрать ленту кадров")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with file_lock(dst):
+        if not dst.exists():
+            try:
+                dur = _probe_seconds(f)
+                if dur <= 0:
+                    raise HTTPException(422, "не удалось определить длительность ролика")
+                with replacement(dst) as tmp:
+                    subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vf",
+                                    f"fps={n / dur},scale=-2:90,tile={n}x1", "-frames:v", "1", "-q:v", "5",
+                                    "-y", str(tmp)], capture_output=True, timeout=120, check=True)
+                    if not tmp.stat().st_size:
+                        raise HTTPException(502, "не удалось собрать ленту кадров")
+            except subprocess.TimeoutExpired as e:
+                raise HTTPException(504, "истекло время сборки ленты кадров") from e
+            except (OSError, subprocess.CalledProcessError) as e:
+                raise HTTPException(502, "не удалось собрать ленту кадров") from e
     return FileResponse(dst)
 
 
@@ -1617,6 +1735,10 @@ def work_status(video_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/videos/{video_id:path}")
+async def video_route(video_id: str) -> dict[str, Any]:
+    return await to_thread.run_sync(video, video_id, limiter=_MEDIA_LIMITER)
+
+
 def video(video_id: str) -> dict[str, Any]:
     """Ролик: версии с файлами (только из папки «Ролики»), комментарии и правки."""
     _fresh()
@@ -1640,6 +1762,7 @@ class CommentIn(BaseModel):
     target: dict[str, Any] | None = None  # к чему правка: {kind: insert|caption|window, n?, from, to, label}
 
 
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "video-passports")
 def _passport_note(video_id: str, quote: str, timecode: str) -> None:
     """Комментарий из Студии — строкой в таблицу «Правки пользователя» паспорта ролика (дословно, с датой): правило CLAUDE.md."""
     from .paths import PROJECTS
@@ -1659,7 +1782,7 @@ def _passport_note(video_id: str, quote: str, timecode: str) -> None:
         while end < len(lines) and lines[end].startswith("|"):  # до конца таблицы
             end += 1
         lines.insert(end, row)
-    passport.write_text("\n".join(lines))
+    atomic_text(passport, "\n".join(lines))
 
 
 @app.post("/api/videos/{video_id:path}/comments")
@@ -1694,12 +1817,16 @@ class AnswerIn(BaseModel):
 
 
 @app.post("/api/videos/{video_id:path}/answers")
+@serialized(lambda *args, **kwargs: E.EVENTS_DIR / "question-answers")
 def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ пользователя на вопрос Claude по ролику → question.answered в Базе + строка в паспорте ролика."""
     _fresh()
     q = next((q for q in E.find("question.asked", video_id) if q["id"] == body.question), None)
     if not q:
         raise HTTPException(404, "нет такого вопроса")
+    prior = next((e for e in E.find("question.answered", video_id) if e["data"]["question"] == body.question), None)
+    if prior:
+        raise HTTPException(409, "На этот вопрос уже ответили")
     opts = q["data"].get("options", [])
     if body.pick is not None and not (body.pick == -1 or 0 <= body.pick < len(opts)):
         raise HTTPException(400, "нет такого варианта")
@@ -1718,19 +1845,19 @@ def answer_question(video_id: str, body: AnswerIn) -> dict[str, Any]:
         _fresh()
         return {"event": ev["id"], "message": msg}
     try:  # 12.11: ответ уже в Базе — сбой заказа не должен давать 500 (иначе она видит «ничего не происходит»)
-        msg = _to_work(video_id, "answer")
+        msg = _to_work(video_id, "answer", (ev["id"],))
     except Exception as e:  # noqa: BLE001
         msg = f"записан, но в работу не ушёл: {e}"
     _fresh()
     return {"event": ev["id"], "message": f"ответ {msg}"}
 
 
-def _to_work(video_id: str, kind: str) -> str:
+def _to_work(video_id: str, kind: str, include: tuple[str, ...] = ()) -> str:
     """11.11 п. 39: каждое нажатие уходит в работу. Нет заказа — новый заказ со всеми новыми правками и ответами;
     ролик в работе — ляжет в следующий, который откроется сам, когда текущий закончат (work.update → done)."""
-    if W.open_order(video_id):  # заказ уже открыт: он берёт все непогашенные правки ролика (work.brief), второй не плодим
+    items = list(dict.fromkeys([*_unsent(video_id), *include]))
+    if W.request_if_idle(video_id, "rework" if kind == "answer" else kind, items) is None:
         return "добавлен к открытому заказу по этому ролику"
-    W.request(video_id, kind, _unsent(video_id))
     return "отдан в работу"
 
 
@@ -1747,10 +1874,9 @@ def give_work(video_id: str, body: WorkIn) -> dict[str, Any]:
     items = _unsent(video_id)
     if not items and not body.note.strip():
         raise HTTPException(400, "нет новых правок: напишите правку или ответьте на вопрос")
-    cur = W.status(video_id)
-    if cur and cur["stage"] not in ("done", "failed"):
+    ev = W.request_if_idle(video_id, "rework", items, body.note.strip())
+    if ev is None:
         raise HTTPException(409, "ролик уже в работе — новые правки уйдут следующим заказом")
-    ev = W.request(video_id, "rework", items, body.note.strip())
     return {"event": ev["id"], "work": W.status(video_id)}
 
 
@@ -1784,32 +1910,53 @@ async def upload(request: Request, project: str, name: str, batch: str = "", rec
     batch = batch or f"{datetime.now():%Y-%m-%d}-исходники"
     folder = _batch_dir(project, batch)
     context_path = folder / "recipe-context.json"
-    if context_path.exists() and recipe_context and json.loads(context_path.read_text())["id"] != recipe:
-        raise HTTPException(409, "эта партия уже относится к другой теме")
     safe = Path(name).name
     if Path(safe).suffix.lower() not in UPLOAD_EXT:
         raise HTTPException(400, f"этот тип файла не принимаю: {safe}")
     folder.mkdir(parents=True, exist_ok=True)
     dst = folder / safe
-    tmp = dst.with_suffix(dst.suffix + ".part")
     size = 0
-    with tmp.open("wb") as f:
-        async for chunk in request.stream():
-            f.write(chunk)
-            size += len(chunk)
-    tmp.rename(dst)
-    if recipe_context:
-        context_path.write_text(json.dumps(recipe_context, ensure_ascii=False, indent=2) + "\n")
+    # Поток пишет в свой временный файл. Замок нужен только при фиксации партии.
+    import tempfile
+    fd, name = tempfile.mkstemp(dir=folder, prefix=f".{safe}-", suffix=".part")
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            async for chunk in request.stream():
+                await run_in_threadpool(handle.write, chunk)
+                size += len(chunk)
+        await run_in_threadpool(_commit_upload, tmp, dst, context_path, recipe_context)
+    finally:
+        tmp.unlink(missing_ok=True)
     return {"batch": batch, "file": safe, "size": size}
 
 
+def _commit_upload(tmp: Path, dst: Path, context: Path, recipe: dict[str, Any] | None) -> None:
+    with file_lock(context):
+        if recipe:
+            try:
+                old = json.loads(context.read_text())
+            except FileNotFoundError:
+                atomic_text(context, json.dumps(recipe, ensure_ascii=False, indent=2) + "\n")
+            else:
+                if old["id"] != recipe["id"]:
+                    raise HTTPException(409, "эта партия уже относится к другой теме")
+        tmp.replace(dst)
+
+
 def _probe_seconds(f: Path) -> float:
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
-                       capture_output=True, text=True, timeout=20)
     try:
-        return float(r.stdout.strip())
-    except ValueError:
+        stat = f.stat()
+        return _probe_cached(f, stat.st_mtime_ns, stat.st_size)
+    except (OSError, ValueError, subprocess.SubprocessError):
         return 0.0
+
+
+@lru_cache(maxsize=256)
+def _probe_cached(f: Path, mtime_ns: int, size: int) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                       capture_output=True, text=True, timeout=20, check=True)
+    return float(r.stdout.strip())
 
 
 def _avg_job(step: str) -> float | None:
@@ -1818,6 +1965,10 @@ def _avg_job(step: str) -> float | None:
 
 
 @app.get("/api/uploads")
+async def uploads_route(project: str) -> dict[str, Any]:
+    return await to_thread.run_sync(uploads, project, limiter=_MEDIA_LIMITER)
+
+
 def uploads(project: str) -> dict[str, Any]:
     """Партии исходников проекта: файлы, длительность, шаги разбора (очередь/идёт/готово) и к какому времени всё будет готово."""
     from datetime import timedelta
@@ -2077,37 +2228,76 @@ def codex_queue():
     return {"running": running, "queued": queued, "recent": [job for _, job in recent[:3]]}
 
 
-@app.get("/api/me")
-def me_tasks() -> dict[str, Any]:
-    """Очередь «Тебе»: что ждёт её (черновики на просмотр, вопросы, неузнанные файлы, застрявшие заказы)."""
+def _me_waiting(inserts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    questions = [q for q in _questions() if q["answer"] is None]
+    titles = {e["subject"]: e["data"].get("title") for e in E.find("video.created")}
+    carousel_links = {}
+    for png in _carousel_dirs() if questions else []:
+        folder = png.parent
+        project = folder.parents[1].name
+        number = folder.name.split("-")[0]
+        cid = f"carousel:{project}/{folder.name}"
+        link = (titles.get(f"video:{project}/carousel-{number}") or "Карусель", f"/carousels#{cid}")
+        carousel_links[cid] = carousel_links[f"video:{project}/carousel-{number}"] = link
+    tasks = list(inserts)
+    for q in questions:
+        subject = q["subject"]
+        title, link = carousel_links.get(subject, (titles.get(subject), f"/video/{quote(subject, safe='')}"))
+        tasks.append({**q, "key": q["id"], "video": title, "title": q["text"], "link": link, "kind": "answer"})
+    for f in findings_get()["items"]:
+        if f["waiting_for_answer"]:
+            page = f.get("page", "plan")
+            tasks.append({"kind": "finding", "key": f["id"], "video": f["title"], "title": f["ask"],
+                          "link": f"/{page}#finding-{f['id']}", "time": f["date"]})
+    for t in plan()["tasks"]:
+        if t["status"] == "wait":
+            tasks.append({"kind": "plan", "key": t["id"], "video": t["title"], "title": t.get("ask") or "",
+                          "link": f"/board#{t['id']}", "time": t.get("said", "")})
+    return _recent_waiting(tasks)
+
+
+WAIT_DAYS = 3  # её слова 21.11: старое (Пусан, Тенфолд…) в «Ждёт ответа» не нужно; вопросы остаются в Базе
+
+
+def _recent_waiting(tasks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Только вопросы за последние WAIT_DAYS дней; без даты — оставляем."""
+    edge = (datetime.now() - timedelta(days=WAIT_DAYS)).strftime("%Y-%m-%d")
+    return [t for t in tasks if not t.get("time") or str(t["time"])[:10] >= edge]
+
+
+@app.get("/api/me/waiting")
+def me_waiting() -> dict[str, Any]:
+    """Счётчик и вопросы доступны до загрузки допусков готовых каруселей."""
     from . import autopilot
-    tasks = autopilot.for_you()
-    # 18.11 её слова: «почему у нас не отображается в "Мне" никакие задачи… непонятно, о чём речь» — карусели, прошедшие
-    # Критика и ещё не принятые ею, тоже ждут её взгляда (раньше были видны только на странице «Карусели»).
+
+    tasks = _me_waiting([t for t in autopilot.for_you() if t["kind"] == "inserts"])
+    return {"waiting": len(tasks), "tasks": tasks}
+
+
+@app.get("/api/me")
+async def me_route() -> dict[str, Any]:
+    return await to_thread.run_sync(me_tasks, limiter=_MEDIA_LIMITER)
+
+
+def me_tasks() -> dict[str, Any]:
+    """Готовое к просмотру и вопросы, на которые ещё нужен ответ."""
+    from . import autopilot
+
+    incoming = autopilot.for_you()
+    waiting = _me_waiting([t for t in incoming if t["kind"] == "inserts"])
+    tasks = [t for t in incoming if t["kind"] == "watch"]
     seen = autopilot._load(autopilot.SEEN)
     for c in carousels():
-        r = c.get("review") or {}
+        r = c["review"]
         key = f"{c['id']}@{r.get('revision', '')[:12]}"
-        if r.get("allowed") and not str(r.get("verdict", "")).startswith("Принята") and key not in seen:
-            tasks.append({"kind": "watch", "key": key, "video": c["title"], "title": "карусель: можно смотреть",
-                          "link": "/carousels", "time": ""})
-    return {"count": len(tasks), "tasks": tasks, "done": autopilot.seen_recent(), "fixing": _fixing()}
-
-
-def _fixing() -> list[dict[str, Any]]:
-    """Ролики, которые сейчас чинит Claude (ревизия 16.11, Г2): «Мне» не пустая, когда работа идёт, — видно что и почему."""
-    out = []
-    for subj in dict.fromkeys(r["event"]["subject"] for r in W.requests() if r["event"]["subject"].startswith("video:")):
-        w = W.status(subj)
-        if not w or w["stage"] in ("done", "failed", "waiting"):  # отложенное её словом не «чинится»
-            continue
-        cr = next((e["data"] for e in reversed(E.find("analysis.done", subj)) if e["data"].get("kind") == "critic"), None)
-        ver = next((str(e["data"].get("version", "")).split(" — ")[0] for e in reversed(E.find("video.version_rendered", subj))), "")
-        why = w.get("note") or (cr or {}).get("verdict") or ""
-        title = next((v["title"] for v in _rows("SELECT title FROM videos WHERE id = ?", subj)), subj.split("/")[-1])
-        out.append({"subject": subj, "video": title, "stage": w["stage_name"], "version": ver, "why": why,
-                    "link": f"/video/{quote(subj, safe='')}"})
-    return out
+        if (r.get("allowed") and not c["published"] and c.get("editorial_decision") not in ("accepted", "taken_in_work")
+                and not str(r.get("verdict", "")).startswith("Принята") and key not in seen
+                and all(q["answer"] is not None for q in c["questions"])
+                and not any(n["status"] in ("waiting", "working") for n in c["notes"])):
+            tasks.append({"kind": "watch", "key": key, "video": c["title"], "title": "Карусель",
+                          "link": f"/carousels#{c['id']}", "time": ""})
+    done = [t for t in autopilot.seen_recent() if t["what"] != "вопрос"]
+    return {"count": len(tasks) + len(waiting), "waiting": len(waiting), "tasks": tasks + waiting, "done": done}
 
 
 class SeenIn(BaseModel):
@@ -2132,18 +2322,25 @@ def plan() -> dict[str, Any]:
     data.setdefault("columns", PLAN_COLUMNS)
     # 16.11 (ревизия Г4): карточки, записанные именем колонки или старым статусом, были не видны на доске — читаем оба написания
     names = {c["name"]: c["id"] for c in data["columns"]} | {"ideas": "idea"}
-    olds = {"todo": "queue", "doing": "work", "idea": "queue", "review": "wait"}
+    olds = {"todo": "queue", "doing": "work", "idea": "queue", "review": "wait", "in_progress": "work",
+            "в работе": "work", "ждёт тебя": "wait", "ждёт": "queue"}
+    names["Идеи"] = "idea"
+    replies = {e["data"]["task"]: e["id"] for e in E.find("feedback.said") if e["data"].get("task")}
+    owners = _reply_work(set(replies.values()))
     for t in data.get("tasks", []):
         t["board"] = names.get(t.get("board"), t.get("board") or "later")
         t["status"] = olds.get(t.get("status"), t.get("status"))
+        t["reply_status"] = owners.get(replies.get(t["id"]))
     return data
 
 
 class PlanStatusIn(BaseModel):
     status: str
+    closed_where: str = ""
 
 
 @app.post("/api/plan/task/{task_id}")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     """Она меняет статус задачи кнопкой: файл плана + событие в Базе (решение не теряется)."""
     if body.status not in PLAN_STATUSES:
@@ -2155,8 +2352,12 @@ def plan_task(task_id: str, body: PlanStatusIn) -> dict[str, Any]:
     task["status"] = body.status
     if body.status == "done" and not task.get("done_at"):
         task["done_at"] = datetime.now().date().isoformat()  # 17.11: день, когда сделано — для недели на «Плане»
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    E.emit("decision.recorded", "ws:factory", {"topic": "статус задачи в плане", "quote": f"{task['title']}: {body.status}", "kind": "plan"},
+    where = body.closed_where.strip()
+    if body.status == "done" and where:
+        task["closed_where"] = where
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    event_quote = f"{task['title']}: {body.status}" + (f" — {where}" if where else "")
+    E.emit("decision.recorded", "ws:factory", {"topic": "статус задачи в плане", "quote": event_quote, "kind": "plan"},
            actor="user", source="studio:plan")
     return {"ok": True}
 
@@ -2168,6 +2369,7 @@ class WeekIn(BaseModel):
 
 
 @app.post("/api/plan/week")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_week(body: WeekIn) -> dict[str, Any]:
     """Вид «Неделя» на «Плане»: отметка «достигнута», что сделала она, ключевая задача дня, итог недели. Хранится в plan.json → week."""
     if body.kind not in ("reached", "you", "key", "summary"):
@@ -2178,7 +2380,7 @@ def plan_week(body: WeekIn) -> dict[str, Any]:
         w.setdefault("summary", {})[body.key] = str(body.value or "")
     else:
         w.setdefault("marks", {}).setdefault(body.key, {})[body.kind] = body.value
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     return {"ok": True}
 
 
@@ -2190,23 +2392,23 @@ CD_STATE = {"busy": False}
 
 
 def _cd_msgs() -> list[dict[str, Any]]:
-    return [json.loads(l) for l in CD_LOG.read_text().splitlines() if l.strip()] if CD_LOG.is_file() else []
+    with file_lock(CD_LOG, flags=fcntl.LOCK_SH):
+        return [json.loads(l) for l in CD_LOG.read_text().splitlines() if l.strip()] if CD_LOG.is_file() else []
 
 
 def _cd_add(m: dict[str, Any]) -> None:
-    with CD_LOG.open("a") as f:
-        f.write(json.dumps(m, ensure_ascii=False) + "\n")
+    append_line(CD_LOG, json.dumps(m, ensure_ascii=False) + "\n")
 
 
 def _cd_run(text: str) -> None:
     import subprocess, threading
     def work() -> None:
-        sid = next((m["session"] for m in reversed(_cd_msgs()) if m.get("session")), None)
-        role = (KNOWLEDGE / "roles/creative-director.md").read_text()
-        cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json", "--append-system-prompt", role,
-               "--allowedTools", f"Read Grep Glob WebSearch WebFetch Edit(/{KNOWLEDGE}/findings.json) Edit(/{KNOWLEDGE}/plan.json)",
-               "--permission-mode", "dontAsk"] + (["--resume", sid] if sid else [])
         try:
+            sid = next((m["session"] for m in reversed(_cd_msgs()) if m.get("session")), None)
+            role = (KNOWLEDGE / "roles/creative-director.md").read_text()
+            cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json", "--append-system-prompt", role,
+                   "--allowedTools", f"Read Grep Glob WebSearch WebFetch Edit(/{KNOWLEDGE}/findings.json) Edit(/{KNOWLEDGE}/plan.json)",
+                   "--permission-mode", "dontAsk"] + (["--resume", sid] if sid else [])
             r = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=str(KNOWLEDGE.parent), timeout=900)
             d = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
             _cd_add({"who": "cd", "text": d.get("result") or ("Ошибка: " + (r.stderr or r.stdout)[-400:]), "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -2217,6 +2419,9 @@ def _cd_run(text: str) -> None:
             CD_STATE["busy"] = False
     CD_STATE["busy"] = True
     threading.Thread(target=work, daemon=True).start()
+
+
+_CD_SEND_LOCK = threading.Lock()
 
 
 class CdIn(BaseModel):
@@ -2234,19 +2439,118 @@ def cd_chat_post(body: CdIn) -> dict[str, Any]:
     t = body.text.strip()
     if not t:
         raise HTTPException(400, "пустое сообщение")
-    if CD_STATE["busy"]:
-        raise HTTPException(409, "креативный директор ещё отвечает")
-    _cd_add({"who": "me", "text": t, "time": time.strftime("%Y-%m-%dT%H:%M:%S"), **({"card": body.card} if body.card else {})})
-    E.emit("decision.recorded", "project:dadaria-reels", {"topic": "чат креативного директора", "quote": t, "kind": "cd_chat", **({"card": body.card} if body.card else {})}, actor="user", source="studio")
-    _cd_run((f"[Ответ на вопрос карточки «{body.card}»] " if body.card else "") + t)
+    with _CD_SEND_LOCK:
+        if CD_STATE["busy"]:
+            raise HTTPException(409, "креативный директор ещё отвечает")
+        _cd_add({"who": "me", "text": t, "time": time.strftime("%Y-%m-%dT%H:%M:%S"), **({"card": body.card} if body.card else {})})
+        E.emit("decision.recorded", "project:dadaria-reels", {"topic": "чат креативного директора", "quote": t, "kind": "cd_chat", **({"card": body.card} if body.card else {})}, actor="user", source="studio")
+        _cd_run((f"[Ответ на вопрос карточки «{body.card}»] " if body.card else "") + t)
     return {"ok": True}
+
+
+_CAROUSEL_STRUCTURE_LABELS = {"story": "История", "mistake": "Типичная ошибка", "myth": "Миф"}
+
+
+def _carousel_finding_brief(fid: str) -> Path:
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", fid):
+        raise HTTPException(404, "нет карточки карусели")
+    return KNOWLEDGE / "carousel-briefs" / fid / "review-brief.json"
+
+
+def _carousel_finding(item: dict[str, Any]) -> bool:
+    if item.get("page") != "carousels":
+        return False
+    section = item.get("section")
+    return section in ("mine", "carousel", "questions") or (
+        section is None and "карусел" in item.get("kind", "").lower()
+    )
+
+
+def _read_carousel_finding_brief(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+class CarouselStructureIn(BaseModel):
+    structure: Literal["story", "mistake", "myth"]
+
+
+@app.post("/api/findings/{fid}/structure")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "findings.json")
+def findings_structure(fid: str, body: CarouselStructureIn) -> dict[str, Any]:
+    path = _carousel_finding_brief(fid)
+    items = json.loads((KNOWLEDGE / "findings.json").read_text())["items"]
+    item = next((x for x in items if x["id"] == fid and _carousel_finding(x)), None)
+    if item is None:
+        raise HTTPException(404, "нет карточки карусели")
+    if item.get("approved") or item.get("running") or item.get("result"):
+        raise HTTPException(409, "сборка по карточке уже началась")
+    brief = _read_carousel_finding_brief(path)
+    subject = "project:dadaria-reels"
+    topic = "структура карусели"
+    previous = next((event for event in reversed(E.find("decision.recorded", subject))
+                     if event["data"].get("card") == fid and event["data"].get("topic") == topic), None)
+    # Журнал пишется первым. Если снимок не сохранился, повтор запроса восстанавливает его без дубля.
+    if previous is None or previous["data"].get("structure") != body.structure:
+        previous = E.emit("decision.recorded", subject,
+                          {"topic": topic, "quote": _CAROUSEL_STRUCTURE_LABELS[body.structure],
+                           "card": fid, "structure": body.structure}, actor="user", source="studio")
+    brief.update(structure=body.structure, structure_event=previous["id"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_text(path, json.dumps(brief, ensure_ascii=False, indent=2) + "\n")
+    return {"ok": True, "structure": body.structure}
+
+
+def digest_issues(directory: Path) -> list[dict[str, str]]:
+    items = []
+    for path in sorted(directory.glob("*.md"), reverse=True):
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", path.stem) or path.is_symlink():
+            continue
+        try:
+            date = datetime.strptime(path.stem, "%Y-%m-%d").date()
+            body = path.read_text(encoding="utf-8").strip()
+        except (ValueError, FileNotFoundError, IsADirectoryError):
+            continue
+        if body:
+            items.append({"date": date.isoformat(), "text": body})
+    return items
+
+
+@app.get("/api/digest")
+def digest_get() -> dict[str, Any]:
+    """Утренние и еженедельные сводки, от свежих к старым."""
+    directory = KNOWLEDGE / "digest"
+    return {"items": digest_issues(directory), "weekly": digest_issues(directory / "weekly")}
 
 
 @app.get("/api/findings")
 def findings_get() -> dict[str, Any]:
     """Страница «Выводы» (её решение 17.11): итоги исследований и разборов карточками. Источник knowledge/findings.json."""
     f = KNOWLEDGE / "findings.json"
-    return {"items": json.loads(f.read_text()).get("items", []) if f.is_file() else []}
+    items = json.loads(f.read_text()).get("items", []) if f.is_file() else []
+    feedback = {e["data"]["answer_to"]: e for e in E.find("feedback.said")
+                if e["data"].get("answer_to", "").startswith("finding:")}
+    owners = _reply_work({e["id"] for e in feedback.values()})
+    for item in items:
+        if _carousel_finding(item) and re.fullmatch(r"[a-zA-Z0-9_-]+", item["id"]):
+            item["structure"] = _read_carousel_finding_brief(_carousel_finding_brief(item["id"])).get("structure")
+        answer = feedback.get(f"finding:{item['id']}")
+        stored = item.get("answers") or []
+        # Ответ относится к конкретной формулировке. Старые ответы без неё читаются как прежде.
+        previous_ask = stored[-1].get("ask", item.get("ask")) if stored else None
+        if answer:
+            previous_ask = answer["data"].get("ask", item.get("ask"))
+        item["waiting_for_answer"] = bool(item.get("ask") and previous_ask != item["ask"])
+        item["reply_status"] = owners.get(answer["id"]) if answer and not item["waiting_for_answer"] else None
+        if answer and (not stored or stored[-1]["text"] != answer["data"]["quote"]):
+            item["answers"] = [*stored, {"time": answer["time"], "text": answer["data"]["quote"]}]
+    return {"items": items}
+
+
+@app.get("/api/instagram/shoot")
+def instagram_shoot() -> dict[str, Any]:
+    """Съёмочные карточки дня: последний knowledge/cd/shoot/*.json."""
+    files = sorted((KNOWLEDGE / "cd" / "shoot").glob("*.json")) if (KNOWLEDGE / "cd" / "shoot").is_dir() else []
+    return json.loads(files[-1].read_text()) if files else {}
 
 
 @app.get("/api/instagram/recipe")
@@ -2299,17 +2603,19 @@ class AnswerIn(BaseModel):
     text: str
 
 
-def _save_answer(kind: str, item_id: str, title: str, text: str) -> dict[str, Any]:
+def _save_answer(kind: str, item_id: str, title: str, text: str, *, require_base: bool = False, ask: str | None = None) -> dict[str, Any]:
     """Её ответ на вопрос Студии (17.11, t-ui-answer-fields): в Базу как feedback.said — его видит `tools/factory note news`."""
     text = text.strip()
     if not text:
         raise HTTPException(400, "пустой ответ")
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     try:
-        E.emit("feedback.said", "project:dadaria-reels", {"quote": text, "kind": "note", "answer_to": f"{kind}:{item_id}", "task_title": title},
+        E.emit("feedback.said", "project:dadaria-reels", {"topic": title, "quote": text, "kind": "note", "answer_to": f"{kind}:{item_id}", "task_title": title, "ask": ask},
                actor="user", source="Студия: ответ на вопрос")
-    except Exception as e:  # noqa: BLE001 — ответ уже сохранён в файле
+    except Exception as e:  # noqa: BLE001 — часть вызовов сохраняет ответ в карточке и при сбое Базы
         print(f"answer: в Базу не записано: {e}")
+        if require_base:
+            raise HTTPException(503, "Не удалось записать ответ в Базу") from e
     return {"time": now, "text": text}
 
 
@@ -2330,6 +2636,9 @@ def _approve_run(fid: str) -> None:
                   "не хватает её истории — бери безопасный вариант и задай 2–4 вопроса. Проверь каждый PNG глазами. caption.txt — подпись "
                   "без длинных тире. Затем в findings.json у карточки: result (что собрано, где смотреть: Студия → «Карусели»), ask "
                   "(вопросы, если есть). Деньги не тратить, ничего не публиковать, не удалять, не коммитить.")
+        prompt += (" Перед сборкой прочитай projects/dadaria-reels/carousels/RULES.md. "
+                   f"Если есть knowledge/carousel-briefs/{fid}/review-brief.json, перенеси structure и structure_event "
+                   "в review-brief.json папки сборки, сохранив существующие поля. Собери слайды в порядке выбранной структуры.")
         cmd = ["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--output-format", "json",
                "--allowedTools", f"Read Grep Glob Write(/{car}/**) Edit(/{car}/**) Edit(/{f}) Bash(engine/remotion/.venv/bin/python:*) "
                "Bash(python3:*) Bash(node tools/studio_shot.mjs:*) Bash(curl:*) Bash(ls:*) Bash(mkdir:*) Bash(cp:*) Bash(cd:*)",
@@ -2340,13 +2649,14 @@ def _approve_run(fid: str) -> None:
         except Exception as e:  # noqa: BLE001
             ok, r = False, None
             print(f"approve: исполнитель не запустился: {e}")
-        d = json.loads(f.read_text())
-        it = next((x for x in d["items"] if x["id"] == fid), None)
-        if it is not None:
-            it["running"] = False
-            if not ok and not it.get("result"):
-                it["result"] = "Исполнитель не справился — Claude доделает в ближайшем чате."
-            f.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+        with file_lock(f):
+            d = json.loads(f.read_text())
+            it = next((x for x in d["items"] if x["id"] == fid), None)
+            if it is not None:
+                it["running"] = False
+                if not ok and not it.get("result"):
+                    it["result"] = "Исполнитель не справился — Claude доделает в ближайшем чате."
+                atomic_text(f, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     threading.Thread(target=work, daemon=True).start()
 
 
@@ -2355,6 +2665,7 @@ class ApproveIn(BaseModel):
 
 
 @app.post("/api/findings/{fid}/approve")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "findings.json")
 def findings_approve(fid: str, body: ApproveIn | None = None) -> dict[str, Any]:
     """17.11 её слова: «если я жму approve, то он идёт их и делает… кодексу или тебе, у кого больше лимитов».
     Одобрение идеи → заказ work.requested (kind auto) на проект; исполнителя выбирает дежурный."""
@@ -2372,12 +2683,13 @@ def findings_approve(fid: str, body: ApproveIn | None = None) -> dict[str, Any]:
                    note=f"Одобрено: «{it['title']}» — сделать по карточке; исполнитель Claude или Кодекс (у кого больше лимитов)")
     it["approved"] = ev["id"]
     it["running"] = True
-    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(f, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     _approve_run(fid)
     return {"ok": True, "work": ev["id"]}
 
 
 @app.post("/api/findings/idea")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "findings.json")
 def findings_idea(body: AnswerIn) -> dict[str, Any]:
     """18.11 её слова: «плашка, что я могу подкидывать идеи, про что я могу рассказать» — новая карточка на странице «Карусели»."""
     t = body.text.strip()
@@ -2385,10 +2697,10 @@ def findings_idea(body: AnswerIn) -> dict[str, Any]:
         raise HTTPException(400, "пустая идея")
     f = KNOWLEDGE / "findings.json"
     data = json.loads(f.read_text())
-    fid = "idea-" + time.strftime("%m%d-%H%M%S")
+    fid = "idea-" + time.strftime("%m%d-%H%M%S") + "-" + token_hex(3)
     data["items"].insert(0, {"id": fid, "date": time.strftime("%Y-%m-%d"), "kind": "Моя идея", "page": "carousels", "section": "mine",
                              "title": t[:90] + ("…" if len(t) > 90 else ""), "points": [t]})
-    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(f, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     _save_answer("finding", fid, "идея для карусели", t)
     return {"ok": True, "id": fid}
 
@@ -2426,14 +2738,19 @@ def _voice_dir(sid: str) -> Path:
 @app.post("/api/voice/{sid}/chunk")
 async def voice_chunk(sid: str, request: Request, seq: int, page: str = "", field: str = "") -> dict[str, Any]:
     """Кусок записи каждые 3 с: её слова 18.11 «даже если я закрою, резко вырубится интернет… бэкапалось»."""
-    d = _voice_dir(sid); d.mkdir(parents=True, exist_ok=True)
-    data = await request.body()
-    if data:
-        (d / f"{seq:05d}.part").write_bytes(data)
-    meta = d / "meta.json"
-    if not meta.exists():
-        meta.write_text(json.dumps({"sid": sid, "page": page, "field": field, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False))
+    await run_in_threadpool(_store_voice_chunk, _voice_dir(sid), seq, await request.body(), sid, page, field)
     return {"ok": True}
+
+
+def _store_voice_chunk(d: Path, seq: int, data: bytes, sid: str, page: str, field: str) -> None:
+    d.mkdir(parents=True, exist_ok=True)
+    meta = d / "meta.json"
+    with file_lock(meta):
+        if data:
+            atomic_bytes(d / f"{seq:05d}.part", data)
+        if not meta.exists():
+            atomic_text(meta, json.dumps({"sid": sid, "page": page, "field": field,
+                                          "started": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False))
 
 
 @app.get("/api/voice/pending")
@@ -2442,11 +2759,11 @@ def voice_pending(page: str = "") -> list[dict[str, Any]]:
     out = []
     for d in sorted(VOICE_DRAFTS.glob("*/meta.json")) if VOICE_DRAFTS.is_dir() else []:
         m = json.loads(d.read_text())
-        if (d.parent / "done").exists() or not list(d.parent.glob("*.part")):
+        if (d.parent / "done").exists() or not any(not p.name.startswith(".") for p in d.parent.glob("*.part")):
             continue
         if page and m.get("page") != page:
             continue
-        m["parts"] = len(list(d.parent.glob("*.part")))
+        m["parts"] = sum(not p.name.startswith(".") for p in d.parent.glob("*.part"))
         out.append(m)
     return out
 
@@ -2454,22 +2771,37 @@ def voice_pending(page: str = "") -> list[dict[str, Any]]:
 @app.post("/api/voice/{sid}/transcribe")
 async def voice_transcribe(sid: str) -> dict[str, Any]:
     """Склеить куски (один MediaRecorder → кусочки одного файла) и распознать."""
-    import subprocess, tempfile
-    d = _voice_dir(sid)
-    parts = sorted(d.glob("*.part"))
-    if not parts:
+    return await to_thread.run_sync(_recognize_voice, _voice_dir(sid), limiter=_MEDIA_LIMITER)
+
+
+def _recognize_voice(d: Path) -> dict[str, Any]:
+    import shutil
+    import tempfile
+
+    if not d.is_dir():
         raise HTTPException(404, "кусков нет")
-    blob = b"".join(p.read_bytes() for p in parts)
-    rem = KNOWLEDGE.parent / "engine/remotion"
-    with tempfile.NamedTemporaryFile(suffix=".webm") as t:
-        t.write(blob); t.flush()
-        from starlette.concurrency import run_in_threadpool
-        r = await run_in_threadpool(subprocess.run, [str(rem / ".venv/bin/python"), "scripts/voice_note.py", t.name], cwd=rem, capture_output=True, text=True, timeout=300)
-    if r.returncode:
-        raise HTTPException(500, "не распозналось: " + r.stderr[-300:])
-    text = r.stdout.strip()
-    (d / "text.txt").write_text(text)
-    return {"text": text}
+    with file_lock(d / "text.txt"):
+        parts = sorted(p for p in d.glob("*.part") if not p.name.startswith("."))
+        if not parts:
+            raise HTTPException(404, "кусков нет")
+        rem = KNOWLEDGE.parent / "engine/remotion"
+        with tempfile.NamedTemporaryFile(suffix=".webm") as target:
+            for part in parts:
+                with part.open("rb") as source:
+                    shutil.copyfileobj(source, target)
+            target.flush()
+            try:
+                result = subprocess.run([str(rem / ".venv/bin/python"), "scripts/voice_note.py", target.name],
+                                        cwd=rem, capture_output=True, text=True, timeout=300)
+            except subprocess.TimeoutExpired as e:
+                raise HTTPException(504, "истекло время распознавания") from e
+            except OSError as e:
+                raise HTTPException(503, "распознавание сейчас недоступно") from e
+        text = result.stdout.strip()
+        if result.returncode or not text:
+            raise HTTPException(422, result.stderr.strip()[-400:] or "не удалось распознать запись")
+        atomic_text(d / "text.txt", text)
+        return {"text": text}
 
 
 @app.post("/api/voice/{sid}/done")
@@ -2477,7 +2809,7 @@ def voice_done(sid: str) -> dict[str, Any]:
     """Текст попал в поле — запись закрыта (файлы не удаляются)."""
     d = _voice_dir(sid)
     if d.is_dir():
-        (d / "done").write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
+        atomic_text(d / "done", time.strftime("%Y-%m-%dT%H:%M:%S"))
     return {"ok": True}
 
 
@@ -2489,14 +2821,17 @@ async def voice_text_draft(request: Request) -> dict[str, Any]:
         m = json.loads(raw)
     except ValueError:
         raise HTTPException(400, "не JSON")
+    if not isinstance(m, dict):
+        raise HTTPException(400, "нужен объект JSON")
     if str(m.get("text", "")).strip():
         VOICE_DRAFTS.mkdir(parents=True, exist_ok=True)
-        with (VOICE_DRAFTS / "text-drafts.jsonl").open("a") as f:
-            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), **m}, ensure_ascii=False) + "\n")
+        await run_in_threadpool(append_line, VOICE_DRAFTS / "text-drafts.jsonl",
+                                json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), **m}, ensure_ascii=False) + "\n")
     return {"ok": True}
 
 
 @app.post("/api/findings/{fid}/answer")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "findings.json")
 def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
     """Ответ на вопрос в карточке «Выводов»: сохраняется в findings.json (answers) и в Базе."""
     f = KNOWLEDGE / "findings.json"
@@ -2504,8 +2839,8 @@ def findings_answer(fid: str, body: AnswerIn) -> dict[str, Any]:
     it = next((x for x in data["items"] if x["id"] == fid), None)
     if not it:
         raise HTTPException(404, f"нет карточки {fid}")
-    it.setdefault("answers", []).append(_save_answer("finding", fid, it["title"], body.text))
-    f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    it.setdefault("answers", []).append(_save_answer("finding", fid, it["title"], body.text, require_base=True, ask=it.get("ask")) | {"ask": it.get("ask")})
+    atomic_text(f, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     return {"ok": True}
 
 
@@ -2534,6 +2869,7 @@ class CardColorIn(BaseModel):
 
 
 @app.post("/api/colors")
+@serialized(lambda *args, **kwargs: COLORS_FILE)
 def colors_set(body: CardColorIn) -> dict[str, Any]:
     import re as _re
     if body.color and not _re.fullmatch(r"#[0-9a-fA-F]{6}", body.color):
@@ -2543,7 +2879,7 @@ def colors_set(body: CardColorIn) -> dict[str, Any]:
         data[body.key] = body.color.lower()
     else:
         data.pop(body.key, None)
-    COLORS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    atomic_text(COLORS_FILE, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     try:
         E.emit("decision.recorded", "project:dadaria-reels", {"topic": "цвет карточки", "quote": f"{body.key}: {body.color or 'снят'}", "kind": "card_color2"},
                actor="user", source="Студия")
@@ -2576,15 +2912,18 @@ class UniqMarkIn(BaseModel):
 
 
 @app.post("/api/uniq/mark")
+@serialized(lambda *args, **kwargs: KNOWLEDGE / "uniq")
 def uniq_mark(body: UniqMarkIn) -> dict[str, Any]:
     """Цвет плашки версии (её решение 17.11: «цветами выбирала… выложила или нет»)."""
     if body.mark not in ("posted", "skip", "maybe", ""):
         raise HTTPException(400, "mark: posted | skip | maybe")
     f = KNOWLEDGE / "uniq.json"
     data = json.loads(f.read_text())
-    v = data["videos"][body.video]["variants"][body.variant]
+    v = data.get("videos", {}).get(body.video, {}).get("variants", {}).get(body.variant)
+    if v is None:
+        raise HTTPException(404, "нет такой версии")
     v["mark"] = body.mark
-    f.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    atomic_text(f, json.dumps(data, ensure_ascii=False, indent=1))
     E.emit("decision.recorded", "project:dadaria-reels", {"topic": "уникализация: отметка версии", "quote": f"{body.video}/{body.variant}: {body.mark or 'снята'}", "kind": "uniq_mark"}, actor="user", source="Студия: уникализация")
     return {"ok": True}
 
@@ -2605,6 +2944,7 @@ class ThreadsPostIn(BaseModel):
 
 
 @app.post("/api/threads/post/{post_id}")
+@serialized(lambda *args, **kwargs: THREADS_FILE)
 def threads_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
     """Её решение по посту: одобрить / вернуть в черновик / отклонить, правка текста (≤ 500 знаков). Опубликованные не меняются."""
     data = json.loads(THREADS_FILE.read_text())
@@ -2623,7 +2963,7 @@ def threads_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
         if body.status not in THREADS_STATUSES:
             raise HTTPException(400, "статус: draft / approved / rejected")
         p["status"] = body.status
-    THREADS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    atomic_text(THREADS_FILE, json.dumps(data, ensure_ascii=False, indent=1))
     try:
         E.emit("decision.recorded", "project:dadaria-reels", {"kind": "threads_post", "post": post_id, "status": p["status"],
                **({"text": body.text} if body.text is not None else {})}, actor="user", source="Студия: Threads")
@@ -2637,6 +2977,7 @@ class PlanAnswerIn(BaseModel):
 
 
 @app.post("/api/plan/task/{task_id}/answer")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_answer(task_id: str, body: PlanAnswerIn) -> dict[str, Any]:
     """Её ответ на карточку «ждёт тебя» (16.11: «возможность мне ответить на вопрос или убрать его»): ответ в карточку и в Ленту правок,
     карточка возвращается Claude в очередь."""
@@ -2651,9 +2992,9 @@ def plan_answer(task_id: str, body: PlanAnswerIn) -> dict[str, Any]:
     # 16.11 ловушка: тема «task:…» Базой не принимается → 500 после записи, ответ казался потерянным. Сначала План, База — не роняет ответ.
     task.setdefault("answers", []).append({"time": now, "text": text})
     task["status"] = "queue"
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2))
     try:
-        E.emit("feedback.said", "project:dadaria-reels", {"quote": text, "kind": "note", "task": task_id, "task_title": task["title"]},
+        E.emit("feedback.said", "project:dadaria-reels", {"quote": text, "kind": "note", "task": task_id, "topic": task["title"], "task_title": task["title"]},
                actor="user", source="Студия: ответ на карточку")
     except Exception as e:  # noqa: BLE001 — ответ уже сохранён в плане
         print(f"plan_answer: в Базу не записано: {e}")
@@ -2677,6 +3018,7 @@ class PlanColumnsIn(BaseModel):
 
 
 @app.post("/api/plan/columns")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_columns(body: PlanColumnsIn) -> dict[str, Any]:
     """Она создала, переименовала, перекрасила или переставила колонки доски: весь список целиком. Колонку с задачами удалить нельзя."""
     cols = [{"id": c["id"], "name": c.get("name", "").strip() or "Без названия", "sub": c.get("sub", ""), "color": c.get("color", "#eef0f3")}
@@ -2689,13 +3031,14 @@ def plan_columns(body: PlanColumnsIn) -> dict[str, Any]:
     if lost:
         raise HTTPException(400, f"в колонке есть задачи: {lost[0]}")
     data["columns"] = cols
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     E.emit("decision.recorded", "ws:factory", {"topic": "колонки доски", "quote": ", ".join(c["name"] for c in cols), "kind": "plan"},
            actor="user", source="studio:board")
     return {"ok": True}
 
 
 @app.post("/api/plan/task/{task_id}/board")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_task_board(task_id: str, body: PlanBoardIn) -> dict[str, Any]:
     """Она перетащила карточку в другую колонку доски (studio-ui п. 60): файл плана + событие в Базе."""
     data = json.loads(PLAN_FILE.read_text())
@@ -2706,7 +3049,7 @@ def plan_task_board(task_id: str, body: PlanBoardIn) -> dict[str, Any]:
     if not task:
         raise HTTPException(404, f"нет задачи {task_id}")
     task["board"] = body.board
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     E.emit("decision.recorded", "ws:factory", {"topic": "колонка задачи на доске", "quote": f"{task['title']}: {body.board}", "kind": "plan"},
            actor="user", source="studio:board")
     return {"ok": True}
@@ -2717,16 +3060,17 @@ class PlanIdeaIn(BaseModel):
 
 
 @app.post("/api/plan/idea")
+@serialized(lambda *args, **kwargs: PLAN_FILE)
 def plan_idea(body: PlanIdeaIn) -> dict[str, Any]:
     """Она записала идею в пузыре «Твои идеи»: карточка в колонке «Идеи», цитата целиком; Claude потом формулирует по SMART."""
     text = body.text.strip()
     if not text:
         raise HTTPException(400, "пустая идея")
     data = json.loads(PLAN_FILE.read_text())
-    tid = "i-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+    tid = "i-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + token_hex(3)
     data["tasks"].append({"id": tid, "title": text[:80] + ("…" if len(text) > 80 else ""), "said": datetime.now().strftime("%d.%m"),
                           "quote": text, "status": "queue", "kind": "idea", "board": "idea", "raw": True})
-    PLAN_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    atomic_text(PLAN_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     E.emit("decision.recorded", "ws:factory", {"topic": "её идея", "quote": text, "kind": "plan"}, actor="user", source="studio:idea")
     return {"ok": True, "id": tid}
 
@@ -2818,7 +3162,7 @@ def _pick_candidates() -> list[str]:
 def _pick_state() -> dict[str, Any]:
     try:
         return json.loads(PICK_FILE.read_text())
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return {"picked": [], "rejected": []}
 
 
@@ -2829,19 +3173,28 @@ def photo_pick_get() -> dict[str, Any]:
 
 
 @app.get("/api/photo-pick/img")
+async def photo_pick_img_route(f: str) -> FileResponse:
+    return await to_thread.run_sync(photo_pick_img, f, limiter=_MEDIA_LIMITER)
+
+
 def photo_pick_img(f: str) -> FileResponse:
     src = (POOL_DIR / f).resolve()
-    if not str(src).startswith(str(POOL_DIR.parent.resolve())) or not src.is_file():
+    if not src.is_relative_to(POOL_DIR.parent.resolve()) or not src.is_file():
         raise HTTPException(404, "нет фото")
     PICK_THUMBS.mkdir(parents=True, exist_ok=True)
-    th = PICK_THUMBS / (slug(f) + ".jpg")
-    if not th.is_file():
-        subprocess.run(["sips", "-Z", "600", str(src), "--out", str(th)], capture_output=True)
+    key = hashlib.sha256(f"{src}:{src.stat().st_mtime_ns}".encode()).hexdigest()[:24]
+    th = PICK_THUMBS / f"{key}.jpg"
+    with file_lock(th):
+        if not th.is_file():
+            try:
+                with replacement(th) as tmp:
+                    subprocess.run(["sips", "-Z", "600", str(src), "--out", str(tmp)],
+                                   capture_output=True, timeout=15, check=True)
+                    if not tmp.stat().st_size:
+                        raise OSError("пустая миниатюра")
+            except (OSError, subprocess.SubprocessError):
+                return FileResponse(src)
     return FileResponse(th if th.is_file() else src, headers={"Cache-Control": "max-age=86400"})
-
-
-import threading as _threading
-_PICK_LOCK = _threading.Lock()  # 20.11: параллельные быстрые клики затирали друг друга (116 нажатий → 14 сохранено)
 
 
 class PhotoPickIn(BaseModel):
@@ -2850,12 +3203,10 @@ class PhotoPickIn(BaseModel):
 
 
 @app.post("/api/photo-pick")
+@serialized(lambda *args, **kwargs: PICK_FILE)
 def photo_pick_set(body: PhotoPickIn) -> dict[str, Any]:
-    with _PICK_LOCK:
-        return _photo_pick_apply(body)
-
-
-def _photo_pick_apply(body: "PhotoPickIn") -> dict[str, Any]:
+    if body.mark not in {"picked", "rejected", "none"}:
+        raise HTTPException(400, "неизвестная отметка фото")
     st = _pick_state()
     picked = [x for x in st.get("picked", []) if x != body.file]
     rejected = [x for x in st.get("rejected", []) if x != body.file]
@@ -2863,7 +3214,7 @@ def _photo_pick_apply(body: "PhotoPickIn") -> dict[str, Any]:
         picked.append(body.file)
     elif body.mark == "rejected":
         rejected.append(body.file)
-    PICK_FILE.write_text(json.dumps({"picked": picked, "rejected": rejected}, ensure_ascii=False, indent=1))
+    atomic_text(PICK_FILE, json.dumps({"picked": picked, "rejected": rejected}, ensure_ascii=False, indent=1))
     try:
         E.emit("decision.recorded", "project:dadaria-reels", {"kind": "photo_pick", "topic": "фото для каруселей", "quote": f"{body.mark}: {body.file}", "file": body.file, "mark": body.mark},
                actor="user", source="Студия: Фото")
@@ -2880,32 +3231,63 @@ TG_FILE = PROJECTS / "tg-channel" / "posts.json"
 def telegram_get() -> dict[str, Any]:
     try:
         return json.loads(TG_FILE.read_text())
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return {"channel": "", "posts": []}
 
 
+class TelegramPostIn(ThreadsPostIn):
+    note: str | None = None
+    before: str | None = None
+
+
 @app.post("/api/telegram/post/{post_id}")
-def telegram_post_set(post_id: str, body: ThreadsPostIn) -> dict[str, Any]:
+@serialized(lambda *args, **kwargs: TG_FILE)
+def telegram_post_set(post_id: str, body: TelegramPostIn) -> dict[str, Any]:
+    from difflib import unified_diff
+
     data = telegram_get()
     p = next((x for x in data["posts"] if x["id"] == post_id), None)
     if not p:
         raise HTTPException(404, f"нет поста {post_id}")
-    if body.text is not None:
-        if not body.text.strip():
-            raise HTTPException(400, "пустой текст")
-        p["text"] = body.text
-    if body.status is not None:
-        if body.status not in ("draft", "approved", "rejected", "published"):
-            raise HTTPException(400, "статус: draft / approved / rejected / published")
-        p["status"] = body.status
-    TG_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    try:
-        E.emit("decision.recorded", "project:tg-channel", {"kind": "telegram_post", "topic": "пост Telegram", "quote": f"{post_id}: {p['status']}", "post": post_id, "status": p["status"],
-               **({"text": body.text} if body.text is not None else {})}, actor="user", source="Студия: Telegram")
-    except Exception as e:  # noqa: BLE001
-        print(f"telegram: в Базу не записано: {e}")
-    return {"ok": True}
+    before = p["text"]
+    after = body.text if body.text is not None else before
+    note = body.note.strip() if body.note is not None else None
+    status = body.status if body.status is not None else p["status"]
+    if not after.strip() or note == "":
+        raise HTTPException(400, "пустой текст")
+    if body.status is not None and status not in ("draft", "approved", "rejected", "published"):
+        raise HTTPException(400, "статус: draft / approved / rejected / published")
+    if body.before is not None and before != body.before and before != after:
+        raise HTTPException(409, "Текст поста уже изменился. Скопируй свою версию и обнови страницу.")
 
+    changed = before != after
+    save = changed or status != p["status"]
+    if not save and not note:
+        return {"ok": True, "event": None, "post": p}
+
+    title = p.get("title") or post_id
+    event_data = {"post": post_id, "topic": f"Telegram: {title}", "status": status}
+    if changed or note:
+        diff = "\n".join(unified_diff(before.split("\n"), after.split("\n"), "до", "после", lineterm=""))
+        event_type = "feedback.said"
+        event_data.update(kind="fix" if changed else "note", quote=note or after,
+                          before=before, after=after, diff=diff)
+    else:
+        event_type = "decision.recorded"
+        event_data.update(kind="telegram_post", quote=f"{post_id}: {status}")
+
+    def record():
+        return E.emit(event_type, "project:tg-channel", event_data, actor="user", source="Студия: Telegram")
+
+    if save:
+        p.update(text=after, status=status)
+        # Снимок подготавливается до записи в Базу и становится виден только после неё.
+        with replacement(TG_FILE) as tmp:
+            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            event = record()
+    else:
+        event = record()
+    return {"ok": True, "event": event["id"], "post": p}
 
 
 # ---------- Исследования (её просьба 20.11: «группа папок реально классных исследований… открывать по кнопке… чтобы можно было переслать») ----------
@@ -3009,7 +3391,7 @@ def research_note(name: str, body: ResearchNoteIn) -> dict[str, Any]:
     text = body.text.strip()
     if not text:
         raise HTTPException(400, "пустой ответ")
-    ev = E.emit("feedback.said", f"shelf:research/{f.name}", {"quote": text, "kind": "research_question", "topic": f.name},
+    ev = E.emit("feedback.said", f"shelf:research/{f.name}", {"quote": text, "kind": "note", "topic": f.name},
                 actor="user", source="Студия: Исследования")
     return {"event": ev["id"]}
 
@@ -3030,10 +3412,16 @@ if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
     @app.get("/{full:path}")
-    def spa(full: str) -> FileResponse:
+    def spa(full: str) -> Response:
         """Любой адрес страницы отдаёт интерфейс (маршруты внутри React). index.html не кэшируется — иначе после сборки
         браузер показывает прежнюю версию; файлы сборки с хешем в имени кэшировать можно."""
-        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
+        if full == "api" or full.startswith("api/"):
+            raise HTTPException(404, "нет такого адреса API")
+        try:
+            html = (DIST / "index.html").read_bytes()
+        except FileNotFoundError as e:
+            raise HTTPException(503, "интерфейс Студии обновляется", headers={"Retry-After": "2"}) from e
+        return Response(html, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 def serve(port: int = 8765) -> None:
