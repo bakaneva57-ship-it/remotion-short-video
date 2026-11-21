@@ -203,6 +203,12 @@ def check(folder: Path) -> dict[str, Any]:
     score = round(sum(criteria[k]['score'] for k in CRITERIA) / len(CRITERIA), 1) if complete else None
     brief = _read_object(folder / 'review-brief.json')
     editorial_blockers = []
+    # 21.11 её слова к 21/22: «у нас должен быть ответ перед каждой каруселью: какая её цель? Кого она приведёт и какое целевое действие?»
+    # — без purpose.json {goal, audience, action} карусель не одобряется.
+    purpose = _read_object(folder / 'purpose.json')
+    missing_purpose = [k for k in ('goal', 'audience', 'action') if not isinstance(purpose.get(k), str) or not purpose[k].strip()]
+    if missing_purpose:
+        editorial_blockers.append(f'Цель: нет purpose.json с {", ".join(missing_purpose)}')
     if not telegram_voice_matches(taste, slide_texts):
         editorial_blockers.append('Голос: нужна подтверждённая сверка с Telegram Даши и паспортом её речи')
     structure = brief.get('structure')
@@ -269,7 +275,7 @@ def status(folder: Path) -> dict[str, Any]:
     # Любое изменение файлов/отзывов/каталога инвалидирует кэш до выдачи.
     files = sorted((folder / 'html').glob('*.html')) + sorted((folder / 'png').glob('*.png'))
     files += [Path(__file__).resolve().parents[2] / 'knowledge/formats/carousels/rejected-photos.json', folder / 'caption.txt', folder / 'qa/layout.json', folder / 'critic/taste.json', folder / 'critic/acceptance.json',
-              folder / 'review-policy.json', folder / 'review-brief.json', folder.parents[1] / 'media/photo-pool/pool.json']
+              folder / 'review-policy.json', folder / 'review-brief.json', folder / 'purpose.json', folder.parents[1] / 'media/photo-pool/pool.json']
     files += [TELEGRAM, VOICE_GUIDE, STRUCTURE_RULES]
     signature = []
     try:
