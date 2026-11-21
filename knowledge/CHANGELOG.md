@@ -1,3 +1,9 @@
+# 21.11.2026 — Бриф монтажёру: её правки доходят сами
+
+- `tools/montage_brief.py <video> <style>` → `knowledge/briefs/<ролик>.md`: правила вставок (схема пилота), её правки к стилю из `styles/<стиль>.md`, все её заметки к ролику из Базы, 40 её выборов insert_pick. Любое задание монтажёру начинается с брифа.
+- `tools/yujisi_redo.sh`: переделка вставок ЮДЖИСИ №1, 3–10 по брифу и образцу yuj2/03, по одному `claude -p`, лог `~/Library/Logs/content-factory/yujisi-redo.log`, готовое помечается `.redo-done`. Запущен 21.11 13:34.
+- №9 «Сервис знает всё» смонтирован старой партией (13:04), переделывается последним.
+
 # 21.11.2026 — ЮДЖИСИ №9: черновик 1 «Сервис, который знает о тебе всё»
 
 - `projects/dadaria-reels/videos/yujisi-9-сервис-знает-всё/` (PASSPORT, SCORE) и `media/clip-inserts/yuj9/01/montage.json` + 18 стикеров из стока yuj3/yuj8 (brain, bulb, chart, manwoman, circle, calendar, phone, argue, heart, mentor, quality, comments, lock, robot, code, map, edit, rocket). Исходник один дубль `IMG_0778.MOV` (57,85 с), `etot_build.py` срезал 3,6 с пауз (до 54,3 с, voice_gaps = 0). Хук антиквой «сервис, который знает о тебе *всё*», подстрочник «буквально как твоя мама».
