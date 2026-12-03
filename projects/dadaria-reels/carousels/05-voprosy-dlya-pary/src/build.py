@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """05: от разговоров о погоде к идее своей игры с Claude Code."""
 import argparse
-from html import escape
 import json
-import shutil
 import sys
-import time
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
@@ -17,65 +14,67 @@ from story_layout import story
 
 palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
 B.CSS += """
-.story-page .visual{flex:1 1 0;min-height:0;overflow:hidden}
-.story-page .visual.photo img{object-fit:cover}
-.story-page .visual.studio-preview{background:transparent}
-.story-page .visual.studio-preview img{object-fit:contain}
-.topic-cards{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:72px;background:#f5e3e5;border-radius:28px;color:#49262c}
-.different-values{display:flex;align-items:center;justify-content:center;gap:34px;background:#f5e3e5;border-radius:28px}
-.different-values span{position:relative;width:32%;height:24%;border:4px solid #9a365e;border-radius:28px;background:#fff9f4}
-.different-values span:first-child{align-self:center;transform:translateY(-32%)}
-.different-values span:last-child{transform:translateY(32%);background:#ffc2d9}
-.topic-cards small{font-size:34px}
-.topic-cards strong{font-size:52px;padding:30px;background:#fff9f4;border-radius:18px}
-.story-page .quote p span{background:#fff9f4;color:#49262c;padding:6px 14px;border-radius:12px;
- -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.story-page.cover{padding-top:160px;padding-bottom:80px}
+.story-page .visual img{object-fit:contain}
 """
 
-POOL = D.parent.parent / 'media/photo-pool'
-STUDIO = POOL / 'studio-screens/05-studio-card-full.png'
+ASSETS = {
+    1: D / 'src' / 'IMG_8776.jpg',
+    12: D / 'src' / 'studio-03-cover-round3.jpg',
+}
 
-
-def photo(name, position='center 33%'):
-    return screen(D / 'src' / name).replace('class="visual"', 'class="visual photo"').replace(
-        '<img ', f'<img style="object-position:{position}" ', 1,
-    )
-
-
-def question_cards(first, second, *, label):
-    return (f'<figure class="visual topic-cards"><small>{escape(label)}</small>'
-            f'<strong>{escape(first)}</strong><strong>{escape(second)}</strong></figure>')
-
-
-items = [
-    (story(photo('IMG_8776.jpg'), 'Как понять на свидании, <em>твой ли это человек?</em>', [
-        'Мне надоело пытаться, и я нашла выход через Claude Code. Кстати, я вообще не программист.',
-    ], order='cover'), 'Хук'),
-    (story(photo('IMG_5354-round3.jpg'), 'Я хочу семью, отношения.', [
-        'Но каждый раз хожу на свидания, и мы общаемся об одном и том же. А мне неинтересно о погоде.',
-    ]), 'Точка А'),
-    (story('<figure class="visual different-values" aria-hidden="true"><span></span><span></span></figure>', 'И в конце ты понимаешь, что у человека абсолютно другие ценности.', [
-        'Значит, имеет смысл начинать с вопросов.',
-    ]), 'Разные ценности'),
-    (story(question_cards('О погоде', 'О ценностях', label='Темы разговора'), 'Важные вопросы теряются.', [
-        'Что-то важное ты забываешь в моменте. И не хочется устраивать как будто интервью. Поэтому круто, когда есть игра.',
-    ]), 'Зачем игра'),
-    (story(photo('IMG_8099.jpg'), 'И я пыталась найти игру.', [
-        'С первого раза не получилось.',
-    ]), 'Первая попытка'),
-    (story(question_cards('Claude Code', 'Идея игры', label='Схема работы'), 'И я подумала:', [
-        '«Блин, у меня мегамозг в ноутбуке. Почему бы я не собрала это сама?»',
-    ]).replace('class="tb"', 'class="tb quote"', 1), 'Поворот'),
-    (story(question_cards('Вопросы для пары', 'С чего начать разговор?', label='Макет карточки'), 'И вот так рождается MVP.', [
-        'Мне этого не хватает, я его соберу. Хотите его получить?',
-    ]), 'Первая версия'),
-    (story(screen(STUDIO).replace('class="visual"', 'class="visual studio-preview"'), 'Понять, что у вас такая боль.', [
-        'Сделать для себя, потом продать другим. И вы так можете делать с любым продуктом.',
-    ]), 'От своей боли к продукту'),
-    (story('', 'Я сейчас учусь вайб-кодингу.', [
-        'Я монтажную Студию создала, про неё в карусели № 03.',
-    ]), 'Отсылка к Студии'),
+SLIDES = [
+    ('Хук', 'Как понять на свидании, <em>твой ли это человек?</em>', [
+        'Мне надоело пытаться. Я нашла выход через Claude Code.',
+    ]),
+    ('Где я была', 'Я хочу семью, отношения.', [
+        'Но каждый раз хожу на свидания — и мы общаемся об одном и том же. Мне неинтересно о погоде.',
+    ]),
+    ('Боль', 'И только в конце понимаешь: у него абсолютно другие ценности.', [
+        'Соответственно, имеет смысл начинать с вопросов.',
+    ]),
+    ('Зачем игра', 'Но важные вопросы — типа, что-то теряется в моменте.', [
+        'Вспомнить не можешь, а устраивать интервью не хочется. Поэтому и нужна игра.',
+    ]),
+    ('Что я пробовала', 'Начала искать игры на сайтах.', [
+        'Попадались какие-то стрёмные вопросы. «Сколько тебе раз в неделю нормально?» Я вообще не хочу с этого начинать.',
+    ]),
+    ('Что не подошло', 'Прислали карточки на рекламу. Я не могла заранее посмотреть, какие вопросы.', [
+        'А мне было важно совсем другое: понять, совпадают ли ценности.',
+    ]),
+    ('Поворот', 'Блин, у меня мегамозг в ноутбуке.', [
+        'Почему бы не собрать такую игру самой?',
+    ]),
+    ('MVP', 'Мне этого не хватает — значит, я это соберу.', [
+        'И вот так рождается MVP. Сначала для себя, потом отдаёшь другим.',
+    ]),
+    ('Как работает', 'Я описала Клоду, что мне нужно.', [
+        'Вопросы, которые выявляют ценности. Не светская болтовня, а то, что реально важно.',
+        'Он помог структурировать игру.',
+    ]),
+    ('Пример', 'Вопрос из игры: «Кто принимает финансовые решения в отношениях?»', [
+        'И сразу видно, у кого какие установки.',
+        'Не интервью. Игра. Расслабляет.',
+    ]),
+    ('Вывод', 'И ты так можешь делать с любым продуктом.', [
+        'Чувствуешь, чего тебе не хватает — делаешь для себя.',
+        'А потом отдаёшь другим. Вот такой мир.',
+    ]),
+    ('Мой пример', 'Вот я монтажную Студию создала.', [
+        'Тоже началось с личной боли — не могла нормально монтировать.',
+        'Теперь это работает и для других.',
+    ]),
+    ('Призыв', 'Я рассказываю, как учусь вайб-кодингу и что у меня получается.', [
+        'Присоединяйся, смотри.',
+    ]),
 ]
+
+
+def pages():
+    for number, (step, title, paragraphs) in enumerate(SLIDES, 1):
+        asset = ASSETS.get(number)
+        visual = screen(asset.resolve(strict=True)) if asset else None
+        yield story(visual, title, paragraphs, order='cover' if number == 1 else 'top'), step
 
 
 def main():
@@ -84,6 +83,7 @@ def main():
     parser.add_argument('--html-only', action='store_true')
     args = parser.parse_args()
     output = args.output.resolve()
+    items = list(pages())
     if not args.html_only:
         build(output, items, __doc__)
         return
@@ -96,12 +96,12 @@ def main():
             '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
             encoding='utf-8',
         )
-        structure.append({'file': f'{i:02d}.png', 'step': step})
-    stale = html_dir / '10.html'
-    if stale.exists():
-        archive = output / f'old-tail-{time.time_ns()}' / 'html'
-        archive.mkdir(parents=True)
-        shutil.move(stale, archive / stale.name)
+        entry = {'file': f'{i:02d}.png', 'step': step}
+        if i in ASSETS:
+            entry['photo'] = ASSETS[i].name
+        else:
+            entry['layout'] = 'type'
+        structure.append(entry)
     (output / 'structure.json').write_text(
         json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
         encoding='utf-8',

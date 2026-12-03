@@ -53,28 +53,19 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .tb p em{color:var(--accent)}
 .story-page.bottom .tb{order:1}
 .story-page.bottom{padding-top:155px}
+.story-page.type{
+ justify-content:center;padding:160px 88px 110px;
+ background:radial-gradient(ellipse at 100% 0%,var(--mat),transparent 65%),var(--paper)
+}
+.story-page.type .tb{border-top:4px solid var(--accent);padding-top:38px}
+.story-page.type .tb h2{font-size:94px;line-height:1.02;color:var(--accent);margin-bottom:34px}
+.story-page.type .tb p{font-size:46px;line-height:1.35}
+.story-page.type .tb p+p{border-top:1px solid var(--accent);padding-top:22px;margin-top:22px}
+.story-page.type.cover .tb h2{font-size:96px}
+.story-page.type.bottom{justify-content:flex-end;padding-bottom:170px}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff7f3;--mat:#eee1de;--accent:#923d60;--on-black:#ffc2d9}
-.story-page .visual{flex:1 1 0;min-height:0;overflow:hidden}
 .story-page .visual img{object-fit:cover;object-position:center 38%}
-.story-page.copy-only .tb{margin:auto 0}
-.visual.art{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:34px;
- background:#f6e6e8;border-radius:28px;padding:60px;font-family:"Helvetica Neue",Arial,sans-serif;color:#2b1d24}
-.art .big{font:400 190px/1 Anticva,Georgia,serif;color:#923d60;letter-spacing:-4px}
-.art .lbl{font-size:40px;font-weight:600;color:#5a434b}
-.art .row{display:flex;gap:28px;width:100%}
-.art .stat{flex:1;background:#fffaf6;border-radius:24px;padding:34px 30px;text-align:center}
-.art .stat b{display:block;font:400 92px/1.05 Anticva,Georgia,serif;color:#923d60}
-.art .stat span{font-size:32px;font-weight:600;color:#5a434b}
-.art .stat.zero b{color:#6e565d}
-.art .dots{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;width:100%}
-.art .dots i{aspect-ratio:1;border-radius:50%;background:#dcc3c9}
-.art .dots i.on{background:#923d60;box-shadow:0 0 0 6px #ffc2d9}
-.art .quote{background:#fffaf6;border-radius:28px;padding:50px 54px;font:400 64px/1.2 Anticva,Georgia,serif;color:#5a2a3e;text-align:center}
-.visual.art.dark{background:#5a2a3e}
-.art.dark .dots i{background:#7c4a5e}
-.art .dots.dead i{opacity:1}
-.art.dark .quote{background:#fff3f6}
-.art .cta{background:#923d60;color:#fff;border-radius:999px;padding:30px 60px;font-size:48px;font-weight:700}
-</style><section class="story-page"><div class="tb" data-block><h2>Я рассказываю, как это делать и вообще, что я делаю.</h2></div><figure class="visual art"><div class="dots"><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="cta">Подписывайся</div></figure></section>
+.story-page .photo-slot{display:grid;place-items:center;font-size:34px;color:#49262c}
+</style><section class="story-page"><div class="tb" data-block><h2>Вот что я поняла:</h2><p><span>Если люди тебя считывают и доверяют тебе — это главное.</span></p><p><span>Неважно, сколько подписчиков. Важно, верят ли они тебе.</span></p></div><figure class="visual photo-slot" data-photo-status="нужно ✓">нужно ✓</figure></section>

@@ -554,10 +554,16 @@ def video_draft_cmd(file: str, video_id: str, title: str | None, style_id: str |
     pend = [n for n in N.pending() if N._order_subject(n["subject"]) == video_id]
     head = f"{version}: Проверяющий {checker}, итог {total} → {verdict}"
     if order:
-        if pend:
+        # 25.11 её «исправь в коде»: если критик вернул «на правки» — закрываем заказ сразу, даже если есть непогашенные правки;
+        # они войдут в следующий заказ перемонтажа и не должны блокировать перемонтаж
+        if pend and not verdict.startswith("на правки"):
             W.update(order, "checker", note=f"{head}; сверить по кадрам правок: {len(pend)}", force=True)
         else:
             W.update(order, "done", note=head, force=True)
+    # 25.11 её «исправь в коде»: verdict «на правки» → перемонтаж идёт сам
+    # (W.update("done") вызвал _follow_up; если _follow_up не открыл заказ — открываем сами)
+    if verdict.startswith("на правки") and not W.open_order(video_id):
+        W.request(video_id, "rework", [], note=f"автоперемонтаж: {verdict}")
     for n in pend:
         rep.say(f"  правка ждёт сверки кадром → note resolve {n['id']}: {n['data'].get('quote', '')[:90]}")
     rep.data["pending_notes"] = [n["id"] for n in pend]
@@ -1035,32 +1041,9 @@ def video_marks_cmd(as_json: bool) -> None:
 @video_grp.command("flow", help="Метрики потока (t-flow-metrics, research/2026-11-15-как-строятся-студии.md): часы до первого черновика и до её «нормальный+», черновики, её правки; норма ≤48 ч и 2 круга")
 @click.option("--json", "as_json", is_flag=True, help="отчёт в JSON")
 def video_flow_cmd(as_json: bool) -> None:
-    from datetime import datetime
-    hrs = lambda a, b: round((datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() / 3600, 1)  # noqa: E731
-    rows: dict[str, dict[str, Any]] = {}
-    for e in ev_mod.find("video.created"):
-        rows[e["subject"]] = {"start": e["time"], "drafts": 0, "first_draft": None, "ok": None, "fixes": 0}
-    for e in ev_mod.find("video.version_rendered"):
-        r = rows.setdefault(e["subject"], {"start": e["time"], "drafts": 0, "first_draft": None, "ok": None, "fixes": 0})
-        if e["data"].get("kind") == "draft":
-            r["drafts"] += 1
-            r["first_draft"] = r["first_draft"] or e["time"]
-    for e in ev_mod.find(("feedback.said", "clip.note")):
-        if e["subject"] in rows:
-            rows[e["subject"]]["fixes"] += 1
-    for e in ev_mod.find("decision.recorded"):
-        d = e["data"]
-        if d.get("kind") == "mark" and e["subject"] in rows and d.get("mark") in ("best", "good", "ok") and not rows[e["subject"]]["ok"]:
-            rows[e["subject"]]["ok"] = e["time"]
-    out = []
-    for subj, r in rows.items():
-        if not r["drafts"]:
-            continue
-        to_ok = hrs(r["start"], r["ok"]) if r["ok"] else None
-        over = [w for w, bad in (("дольше 48 ч", to_ok is not None and to_ok > 48), ("больше 2 кругов", r["drafts"] > 3)) if bad]
-        out.append({"video": subj, "to_draft_h": hrs(r["start"], r["first_draft"]), "to_ok_h": to_ok, "drafts": r["drafts"],
-                    "fixes": r["fixes"], "over": over})
-    out.sort(key=lambda x: (x["to_ok_h"] is None, -(x["to_ok_h"] or 0)))
+    from .flow import rows
+
+    out = rows()
     if as_json:
         click.echo(json.dumps(out, ensure_ascii=False, indent=1))
         return
@@ -1143,8 +1126,16 @@ def video_finals_cmd(loop: bool, dry: bool) -> None:
             if e["data"]["mark"] not in ("best", "good", "ok") or vid in failed or not vid.startswith("video:dadaria-reels/"):
                 continue
             name = vid.split("/", 1)[1]
+            src, num = name, "1"
             props = clips / name / "01/props.json"
-            drafts = [x["time"] for x in ev_mod.find("video.version_rendered", vid) if x["data"].get("kind") != "final"]
+            dev = [x for x in ev_mod.find("video.version_rendered", vid) if x["data"].get("kind") != "final"]
+            drafts = [x["time"] for x in dev]
+            if not props.is_file() and dev:  # 24.11: папка нарезки ≠ имя ролика (партия shoot-24-11-tN → s24-NN-…) — берём из пути черновика
+                import re as _re
+                m = _re.search(r"нарезка-(.+)-(\d\d)-ЭТОТ", Path(dev[-1]["data"].get("path", "")).name)
+                if m and (clips / m.group(1) / m.group(2) / "props.json").is_file():
+                    src, num = m.group(1), str(int(m.group(2)))
+                    props = clips / src / m.group(2) / "props.json"
             finals = [x["time"] for x in ev_mod.find("video.version_rendered", vid) if x["data"].get("kind") == "final"
                       and Path(x["data"]["path"]).expanduser().is_file()]
             if not props.is_file() or (finals and max(finals) >= max(drafts or [""])):
@@ -1152,7 +1143,7 @@ def video_finals_cmd(loop: bool, dry: bool) -> None:
             click.echo(f"чистовик: {vid} (отметка {e['data']['mark']})")
             if dry:
                 continue
-            r = subprocess.run([str(py), str(home / "tools/final_render.py"), name, "1", "--video", vid, "--name", name], cwd=home)
+            r = subprocess.run(["nice", "-n", "15", str(py), str(home / "tools/final_render.py"), src, num, "--video", vid, "--name", name], cwd=home)
             if r.returncode:
                 failed.add(vid)
                 click.echo(f"  не собрался (код {r.returncode}) — повторять не буду до перезапуска сторожа")

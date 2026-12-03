@@ -23,7 +23,7 @@
     {
       "file": "05.png",
       "step": "Поворот",
-      "layout": "type"
+      "layout": "top"
     },
     {
       "file": "06.png",
@@ -33,7 +33,7 @@
     {
       "file": "07.png",
       "step": "Доказательство",
-      "layout": "top"
+      "layout": "type"
     },
     {
       "file": "08.png",

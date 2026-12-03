@@ -1,12 +1,12 @@
 {
-  "revision": "f81550bd4c1089128365054424d7030097c34814edd2105f96c41b71dedd6467",
+  "revision": "760aa59d9435e3867cda976c0da0277f7c8dd036844b923318c9b2f9c16380c5",
   "technical": {
-    "passed": true,
+    "passed": false,
     "checks": [
       {
         "id": "slides",
         "ok": true,
-        "detail": "9 слайдов"
+        "detail": "10 слайдов"
       },
       {
         "id": "sequence",
@@ -59,9 +59,19 @@
         "detail": "09.png: 1080×1350"
       },
       {
+        "id": "png-10",
+        "ok": true,
+        "detail": "10.png: 1080×1350"
+      },
+      {
         "id": "html",
         "ok": true,
         "detail": "HTML соответствует всем PNG"
+      },
+      {
+        "id": "photos",
+        "ok": true,
+        "detail": "фото: 9, без повторов/тёмных/мелких"
       },
       {
         "id": "no-long-dashes",
@@ -69,83 +79,38 @@
         "detail": "Запрет длинных тире в видимом тексте и подписи"
       },
       {
-        "id": "photo-not-rejected-IMG_0014_work1515.jpg",
+        "id": "photo-not-rejected-gallery-1119/IMG_0405.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: не отвергнуто пользователем"
+        "detail": "gallery-1119/IMG_0405.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0014_work1515.jpg",
+        "id": "photo-source-gallery-1119/IMG_0405.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: есть первичный каталог"
+        "detail": "gallery-1119/IMG_0405.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0014_work1515.jpg",
+        "id": "photo-visible-gallery-1119/IMG_0405.jpg",
         "ok": true,
-        "detail": "IMG_0014_work1515.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "gallery-1119/IMG_0405.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
-        "id": "photo-not-rejected-IMG_0654.jpg",
+        "id": "photo-not-rejected-gallery-1119/IMG_0409.jpg",
         "ok": true,
-        "detail": "IMG_0654.jpg: не отвергнуто пользователем"
+        "detail": "gallery-1119/IMG_0409.jpg: не отвергнуто пользователем"
       },
       {
-        "id": "photo-source-IMG_0654.jpg",
+        "id": "photo-source-gallery-1119/IMG_0409.jpg",
         "ok": true,
-        "detail": "IMG_0654.jpg: есть первичный каталог"
+        "detail": "gallery-1119/IMG_0409.jpg: есть первичный каталог"
       },
       {
-        "id": "photo-visible-IMG_0654.jpg",
+        "id": "photo-visible-gallery-1119/IMG_0409.jpg",
         "ok": true,
-        "detail": "IMG_0654.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_4597.jpg",
-        "ok": true,
-        "detail": "IMG_4597.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_4877.jpg",
-        "ok": true,
-        "detail": "IMG_4877.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_4877.jpg",
-        "ok": true,
-        "detail": "IMG_4877.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_4877.jpg",
-        "ok": true,
-        "detail": "IMG_4877.jpg: фото декодируется и не является пустым/чёрным экспортом"
-      },
-      {
-        "id": "photo-not-rejected-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: не отвергнуто пользователем"
-      },
-      {
-        "id": "photo-source-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: есть первичный каталог"
-      },
-      {
-        "id": "photo-visible-IMG_9192.jpg",
-        "ok": true,
-        "detail": "IMG_9192.jpg: фото декодируется и не является пустым/чёрным экспортом"
+        "detail": "gallery-1119/IMG_0409.jpg: фото декодируется и не является пустым/чёрным экспортом"
       },
       {
         "id": "layout-version",
-        "ok": true,
+        "ok": false,
         "detail": "DOM проверен для текущей версии"
       },
       {
@@ -199,9 +164,29 @@
         "detail": "Поля, изображения, текст и пересечения в норме"
       },
       {
+        "id": "layout-10",
+        "ok": true,
+        "detail": "Поля, изображения, текст и пересечения в норме"
+      },
+      {
         "id": "contrast",
         "ok": true,
         "detail": "Измерен контраст букв на реальном фоне всех слайдов"
+      },
+      {
+        "id": "min-slides",
+        "ok": true,
+        "detail": "10 слайдов, нужно ≥ 10 (её правило 18.11)"
+      },
+      {
+        "id": "hook-length",
+        "ok": true,
+        "detail": "хук: 6 слов (≤ 12)"
+      },
+      {
+        "id": "her-edits",
+        "ok": true,
+        "detail": "все её правки (5) внесены в review-brief.json"
       }
     ]
   },
@@ -310,6 +295,10 @@
     ]
   },
   "taste_score": 86.9,
-  "allowed": true,
-  "verdict": "Можно смотреть"
+  "editorial_blockers": [
+    "Цель: нет purpose.json с goal, audience, action",
+    "Голос: нужна подтверждённая сверка с Telegram Даши и паспортом её речи"
+  ],
+  "allowed": false,
+  "verdict": "На доработке"
 }

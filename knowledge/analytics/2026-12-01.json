@@ -1,0 +1,100 @@
+{
+  "brand_id": 8241890,
+  "start": "2026-11-25",
+  "end": "2026-12-01",
+  "measured_at": "2026-12-01T15:16:00+07:00",
+  "networks": {
+    "instagram": {
+      "name": "Instagram Reels",
+      "source": "пауза с 28.11 до разрешения Даши",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "Instagram на паузе с 28.11.2026 — ничего не выходило и не планируется.",
+      "top3": []
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "source": "Metricool MCP (connector: posts, TKPO07)",
+      "posts": 18,
+      "views": 4691,
+      "interactions": 228,
+      "note": "Медиана 322 просм./ролик. Аномальный провал: «Топ ошибок 100→100к» — 4 просм. (29.11). Три лучших — все с 25.11, дальше спад 27–29.11. 30.11 — небольшой отскок (429 просм.). Прострелов (×3=966) нет.",
+      "top3": [
+        {
+          "title": "Нашла сервис, который знает о тебе всё",
+          "url": "https://www.tiktok.com/@bak_dar",
+          "views": 649,
+          "interactions": 33,
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Очень уязвима — у меня начали заканчиваться деньги",
+          "url": "https://www.tiktok.com/@bak_dar",
+          "views": 450,
+          "interactions": 34,
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Ищем звёзд на продвижение",
+          "url": "https://www.tiktok.com/@bak_dar",
+          "views": 443,
+          "interactions": 10,
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    "youtube": {
+      "name": "YouTube",
+      "source": "не измерялось в этом запуске",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "Данные YouTube не запрошены в этом запуске Выкладчика.",
+      "top3": []
+    },
+    "facebook": {
+      "name": "Facebook Reels",
+      "source": "не измерялось в этом запуске",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "Данные Facebook не запрошены в этом запуске Выкладчика.",
+      "top3": []
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "source": "только текстовые посты на английском",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "LinkedIn: только английские текстовые посты, одобренные в Студии. Сейчас одобренных постов нет — платформа пропускается.",
+      "top3": []
+    },
+    "vk": {
+      "name": "ВКонтакте",
+      "source": "Postmypost тариф истёк",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "ВК: Postmypost тариф истёк (с 28.11). Клипы не выкладываются. Нужно продлить подписку.",
+      "top3": []
+    },
+    "threads": {
+      "name": "Threads",
+      "source": "tools/threads_queue.py",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "Threads ведёт отдельный скрипт threads_queue.py, не Выкладчик.",
+      "top3": []
+    }
+  },
+  "schedule_status": {
+    "note": "Выкладчик 15:00 · 01.12.2026",
+    "today": "01.12: 3 поста TT+YT+FB (10:17✅, 12:33✅, 15:00 pending)",
+    "tomorrow": "02.12: 3 поста TT+YT+FB ✅",
+    "day_after": "03.12: 2 из 3 (нужен 1 на 15:00). 04.12: 0 постов (нужны 3)",
+    "blockers": "s24-04 не проходит субтитровый тест (опечатка «кодингукодинга» — нужен перерендер). UGC 2 и 3 ещё черновики (draft4)."
+  }
+}

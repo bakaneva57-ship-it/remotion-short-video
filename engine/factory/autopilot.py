@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import time
 from datetime import datetime, timedelta
@@ -14,6 +15,7 @@ from urllib.parse import quote
 from typing import Any
 
 from . import events as E, work as W
+from .storage import atomic_text, serialized
 from .paths import CACHE, ENGINE, KNOWLEDGE, PROJECTS, RENDERS
 
 SEEN = CACHE / "user_seen.json"
@@ -22,6 +24,19 @@ WATCH = [RENDERS / "ЧЕРНОВИКИ", RENDERS / "готовые"]
 STUCK_H = 2
 FRESH_DAYS = 3
 _TAIL = re.compile(r"(-?(черновик|draft|круг|v|ч)?-?\d*)+$")
+
+
+def judged_ok(vid: str, version: str, version_time: str = "") -> bool:
+    """12.11 её правка: только прошедший судей черновик идёт в «Мне» (итог ≥ 85 или «пользователю»).
+    Вынесено из for_you() — 25.11, чтобы me_tasks() в api.py тоже мог фильтровать черновики."""
+    a = [x["data"] for x in E.find("analysis.done", vid) if x["data"].get("kind") == "critic" and x["data"].get("version") == version]
+    if a and str(a[-1].get("verdict", "")).startswith("на правки"):
+        return False
+    made = E.find("video.created", vid)
+    rf = KNOWLEDGE / "recipes" / f"{str((made[-1]['data'].get('style') if made else '') or '').removeprefix('style:')}.json"
+    if a and rf.is_file() and json.loads(rf.read_text(encoding="utf-8")).get("critic") and version_time >= "2026-11-14T16" and a[-1].get("taste") is None:
+        return False
+    return bool(a) and ((a[-1].get("total") or (a[-1].get("checker") if version_time >= "2026-11-13T22" else 0) or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
 
 
 def _load(p: Path) -> dict[str, Any]:
@@ -33,7 +48,7 @@ def _load(p: Path) -> dict[str, Any]:
 
 def _save(p: Path, d: dict[str, Any]) -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    atomic_text(p, json.dumps(d, ensure_ascii=False, indent=1))
 
 
 def _base(stem: str) -> str:
@@ -58,6 +73,7 @@ def _registered_paths() -> set[str]:
     return {e["data"].get("path") for e in E.find("video.version_rendered")}
 
 
+@serialized(lambda *args, **kwargs: FILES)
 def scan(register: bool = True) -> dict[str, list[str]]:
     """Шаг 1. Новые файлы в папках черновиков: узнанные заносятся как версия, неузнанные ждут её ответа («Тебе»).
     Первый запуск только запоминает то, что уже лежит, чтобы не завалить Студию старьём."""
@@ -94,6 +110,7 @@ def scan(register: bool = True) -> dict[str, list[str]]:
     return {"added": added, "unknown": unknown}
 
 
+@serialized(lambda *args, **kwargs: FILES)
 def resolve_unmatched(path: str, video_id: str) -> None:
     """Она ответила «куда отнести?»: файл заносится версией выбранного ролика."""
     seen = _load(FILES)
@@ -104,6 +121,7 @@ def resolve_unmatched(path: str, video_id: str) -> None:
                                                 "note": "отнесён вручную из «Тебе»"}, actor="user", source="Студия: Тебе")
 
 
+@serialized(lambda *args, **kwargs: SEEN)
 def mark_seen(key: str) -> None:
     s = _load(SEEN)
     s[key] = E.now_iso()
@@ -154,17 +172,6 @@ def for_you() -> list[dict[str, Any]]:
         kinds = ("feedback.said", "question.answered", "decision.recorded", "work.requested") if answers else ("feedback.said", "decision.recorded")
         return max((x["time"] for x in E.find(kinds, vid)
                     if x["actor"] == "user"), default="")
-
-    def judged_ok(vid: str, version: str, version_time: str = "") -> bool:  # её правка 12.11: «уходят ролики на просмотр в "мне" даже тогда когда они не готовы» — только прошедший судей (итог ≥ 85 или «пользователю»)
-        a = [x["data"] for x in E.find("analysis.done", vid) if x["data"].get("kind") == "critic" and x["data"].get("version") == version]
-        # 14.11 её решение: «давай пока критика уберем… если что, мы его запустим обратно» — хватает Проверяющего ≥ 85
-        if a and str(a[-1].get("verdict", "")).startswith("на правки"):  # 14.11 аудит: «Сервис» ушёл к ней с нарушенным запретом, потому что балл 94 ≥ 85
-            return False
-        made = E.find("video.created", vid)  # 14.11 её «давай включать»: Критик обязателен там, где рецепт стиля говорит critic: true (новый стиль, пока не пойдёт без её правок)
-        rf = KNOWLEDGE / "recipes" / f"{str((made[-1]['data'].get('style') if made else '') or '').removeprefix('style:')}.json"
-        if a and rf.is_file() and json.loads(rf.read_text(encoding="utf-8")).get("critic") and version_time >= "2026-11-14T16" and a[-1].get("taste") is None:
-            return False
-        return bool(a) and ((a[-1].get("total") or (a[-1].get("checker") if version_time >= "2026-11-13T22" else 0) or 0) >= 85 or str(a[-1].get("verdict", "")).startswith("пользователю"))
 
     from . import notes as _N  # 18.11 её слова: «почему мне попадает то, что ещё не готово… только то, что реально могу посмотреть»
     open_notes = {n["subject"] for n in _N.pending()}  # есть её непогашенная правка — черновик не готов, ей не показываем
@@ -221,6 +228,26 @@ def for_you() -> list[dict[str, Any]]:
             continue
         tasks.append({"kind": "watch", "key": cid, "video": f"Нарезка {int(m[2])}" + (f" · {ti}" if ti else ""), "title": "новая версия нарезки",
                       "link": "/clips", "time": t, "file": f"/files/renders/{f.relative_to(RENDERS)}"})
+    # Уникализация: показать в «Мне» если есть новые отрендеренные варианты без отметки (23.11)
+    try:
+        uniq_f = KNOWLEDGE / "uniq.json"
+        if False and uniq_f.is_file():  # 25.11 её решение: уникализации больше не выкладываем, в «Мне» не показывать
+            uniq_data = json.loads(uniq_f.read_text())
+            for vname, vrec in uniq_data.get("videos", {}).items():
+                has_new = False
+                for _vid, vdata in vrec.get("variants", {}).items():
+                    path = Path(vdata.get("file", ""))
+                    if path.is_file() and not vdata.get("mark"):
+                        mtime = datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+                        key = f"uniq:{vname}"
+                        if seen.get(key, "") < mtime:
+                            has_new = True
+                            break
+                if has_new:
+                    tasks.append({"kind": "watch", "key": f"uniq:{vname}", "video": f"Уникализация: {vname}", "title": "3 версии готовы — выбери",
+                                  "link": "/uniq", "time": mtime})
+    except Exception:
+        pass
     # «Куда отнести файл» ей больше не показываем (13.11: «я не знаю, куда отнести файл… я вообще не знаю, как он выглядит») — разносит Claude сам
     # «Застряло» не показываем ей: это заказы, которые ждёт Клод, от неё ничего не нужно (список: страница «Очередь» и tools/check.py)
     return sorted(tasks, key=lambda t: t["time"], reverse=True)
@@ -239,6 +266,7 @@ def seen_recent(limit: int = 8) -> list[dict[str, Any]]:
     return out
 
 
+@serialized(lambda *args, **kwargs: SEEN)
 def unseen(key: str) -> None:
     s = _load(SEEN)
     s.pop(key, None)
@@ -275,6 +303,6 @@ def run_forever(period: float = 30.0) -> None:
     while True:
         try:
             scan()
-        except Exception:  # сторож не должен падать из-за одного плохого файла
-            pass
+        except Exception:
+            logging.getLogger(__name__).exception("Сторож Студии: ошибка обхода черновиков")
         time.sleep(period)

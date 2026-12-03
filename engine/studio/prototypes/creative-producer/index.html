@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Креативный продюсер · Студия</title>
+  <link rel="stylesheet" href="../../src/tokens.css">
+  <style>
+    main { max-width: 1190px; margin: auto; padding: 0 20px 16px; }
+    header { position: sticky; top: 0; background: var(--table); z-index: 1; padding: 14px 0 10px; }
+    .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .principles, .hooks, .beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; }
+    .principles { margin: 0; padding: 8px 12px 8px 30px; background: var(--glow); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+    .principles li { padding-right: 8px; margin-left: 3px; }
+    form { padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+    label { font-weight: 600; }
+    .input-row, .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .input-row { margin: 4px 0 6px; }
+    input, button, .voice { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 5px 9px; background: var(--glow); color: var(--ink); }
+    #topic { flex: 1 1 240px; min-width: 0; }
+    button, .voice { cursor: pointer; }
+    button:hover, .voice:hover { border-color: var(--muted); }
+    button[type=submit] { background: var(--film); color: white; }
+    .voice { font-weight: 400; }
+    .voice-label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .voice input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .examples button { font-size: 12px; padding: 3px 8px; }
+    .examples button[aria-pressed=true] { border-color: var(--pencil); color: var(--pencil); }
+    #status:not(:empty) { margin-top: 6px; }
+    #plan { padding-top: 10px; }
+    #plan h2 { margin-bottom: 4px; }
+    .hooks { padding-bottom: 10px; }
+    article { background: var(--glow); border-top: 2px solid var(--line); padding: 7px 9px; }
+    .beats article { border-top-color: var(--film); }
+    .cue { color: var(--muted); font-size: 12px; margin: 3px 0 5px; }
+    time { color: var(--muted); font-size: 12px; }
+    .speech + .speech { margin-top: 5px; }
+    small { display: block; color: var(--muted); font-size: 11px; }
+    details { font-size: 12px; margin-top: 8px; }
+    summary { cursor: pointer; }
+    details ul { margin: 4px 0; padding-left: 18px; }
+    @media (max-width: 760px) {
+      main { padding-inline: 12px; }
+      .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; }
+      .hooks, .beats { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script defer src="samples.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="line"><h1>Креативный продюсер</h1><span class="small muted">Макет</span></div>
+      <ol class="principles" aria-label="Шпаргалка перед съёмкой">
+        <li><b>Хук в первые секунды.</b> Цифра, показ в камеру, чужая история с твоим комментарием, провокация или резкий вопрос.</li>
+        <li><b>История + разбор.</b> В 85% лучших роликов из гайда есть разбор или список.</li>
+        <li><b>1,5–3 минуты.</b> Ориентир для экспертного блога. Ролик до 10 секунд может завируситься.</li>
+        <li><b>Узнавание в финале.</b> Зритель узнаёт себя или кого-то близкого.</li>
+        <li><b>Одна проверенная мысль.</b> Раскрой её через свою историю.</li>
+        <li><b>Твоя речь.</b> Бери реплики из голосовых и Telegram, правь по минимуму.</li>
+      </ol>
+    </header>
+    <form id="theme">
+      <label for="topic">Тема</label>
+      <div class="input-row">
+        <input type="text" id="topic" required placeholder="О чём хочешь рассказать?">
+        <span class="voice-label"><label class="voice">Выбрать голосовую<input id="voice" type="file" accept="audio/*"></label></span>
+        <button type="submit">Собрать план</button>
+      </div>
+      <div class="examples" id="examples" aria-label="Готовые пробы"><span class="small muted">Пробы</span></div>
+      <p id="status" class="small muted" role="status"></p>
+    </form>
+    <section id="plan" aria-label="План ролика" aria-live="polite"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+ "_о_файле": "Единое расписание завода (её «да» 21.11). Диспетчер tools/dispatcher.py читает ТОЛЬКО этот файл. Новый будильник = новая строка здесь, а не новый LaunchAgent. ai=true — задача тратит лимит Claude/Codex: такие идут строго по одной. at — время ЧЧ:ММ (по Вьетнаму), every — минуты.",
+ "tasks": [
+  {
+   "name": "Статистика каруселей",
+   "every": 4320,
+   "cmd": "/usr/bin/python3 tools/carousel_stats.py",
+   "ai": false,
+   "note": "раз в 3 дня (её решение 21.11)"
+  },
+  {
+   "name": "Очередь Threads (выкладка)",
+   "every": 10,
+   "cmd": "engine/remotion/.venv/bin/python tools/threads_queue.py",
+   "ai": false
+  },
+  {
+   "name": "Очередь прогрева Telegram",
+   "every": 30,
+   "cmd": "engine/remotion/.venv/bin/python tools/tg_channel_queue.py",
+   "ai": false
+  },
+  {
+   "name": "Вечернее напоминание",
+   "at": [
+    "22:00"
+   ],
+   "cmd": "/usr/bin/python3 tools/evening_reminder.py",
+   "ai": false
+  },
+  {
+   "name": "Дайджест утра",
+   "at": [
+    "10:00"
+   ],
+   "cmd": "/bin/zsh tools/daily_digest_task.sh",
+   "ai": true,
+   "who": "Claude (фон)",
+   "must": true
+  },
+  {
+   "name": "Ночная сводка",
+   "at": [
+    "00:05"
+   ],
+   "cmd": "/bin/zsh tools/night/summary.sh",
+   "ai": true,
+   "who": "Claude (фон)"
+  },
+  {
+   "name": "Очередь Codex",
+   "every": 10,
+   "cmd": "/usr/bin/python3 tools/codex_queue.py run",
+   "ai": true,
+   "who": "Codex"
+  },
+  {
+   "name": "Оживить Codex",
+   "at": [
+    "20:12"
+   ],
+   "cmd": "/bin/zsh tools/codex_revive.sh",
+   "ai": false
+  },
+  {
+   "name": "Будильник Claude (хвосты Codex)",
+   "every": 30,
+   "cmd": "/bin/zsh tools/claude_wake.sh",
+   "ai": true,
+   "who": "Claude (фон)"
+  },
+  {
+   "name": "Оборванные задачи из очереди",
+   "every": 30,
+   "cmd": "/bin/bash tools/queue_resume.sh",
+   "ai": true,
+   "who": "Claude (фон)",
+   "max_min": 180,
+   "note": "28.11: добавлен max_min 180 — queue_resume.sh синхронно ждёт claude_job.sh (слот до 45 мин + Claude 90 мин = до 135 мин, дефолт 120 вызывал ложное срабатывание)"
+  },
+  {
+   "name": "Проверка чистовиков (1080, звук)",
+   "every": 30,
+   "cmd": "/usr/bin/python3 tools/verify_ready.py --finals",
+   "ai": false
+  },
+  {
+   "name": "Сторож диска",
+   "every": 30,
+   "cmd": "/bin/zsh tools/disk_watch.sh",
+   "ai": false,
+   "note": "её просьба 22.11: <15 ГБ чистит сам, <10 ГБ уведомляет"
+  },
+  {
+   "name": "Выкладчик (ролики в Metricool + отчёт)",
+   "at": [
+    "09:00",
+    "15:00"
+   ],
+   "cmd": "/bin/bash tools/vykladchik.sh"
+  },
+  {
+   "name": "Проверка очереди Threads (< 3 постов)",
+   "every": 360,
+   "cmd": "/usr/bin/python3 tools/threads_low_check.py",
+   "ai": false,
+   "note": "уведомляет и ставит задачу на доске, если готовых постов меньше 3"
+  },
+  {
+   "name": "Редактор Threads (посты + аналитика)",
+   "at": [
+    "21:30"
+   ],
+   "cmd": "/bin/bash tools/threads_editor.sh",
+   "ai": true,
+   "who": "Claude (фон)",
+   "note": "23.11: хозяин количества постов"
+  },
+  {
+   "name": "Утренние напоминания ей",
+   "at": [
+    "09:00"
+   ],
+   "cmd": "/bin/bash tools/morning_once.sh",
+   "ai": false,
+   "note": "разовые строки из knowledge/me/morning-once.txt (24.11)"
+  },
+  {
+   "name": "Работа Claude по очереди и правкам (день и ночь)",
+   "at": [
+    "01:30",
+    "03:00",
+    "04:30",
+    "06:00",
+    "07:30",
+    "10:30",
+    "13:00",
+    "15:30",
+    "18:00",
+    "20:30",
+    "23:00"
+   ],
+   "cmd": "/bin/bash tools/night_work.sh",
+   "ai": true,
+   "who": "Claude (фон, при лимите — второй аккаунт)",
+   "note": "её «включай самостоятельный режим» 24.11; 27.11 её «правки можем вносить и днём» — и днём"
+  },
+  {
+   "name": "Итог дня в Telegram (что вышло и где)",
+   "at": [
+    "00:00"
+   ],
+   "cmd": "/bin/bash tools/day_report.sh",
+   "ai": true,
+   "who": "Claude (фон)",
+   "must": true
+  }
+ ],
+ "_не_будильники": "Работают постоянно, диспетчер их не трогает: Студия (com.dasha.factory-studio), сборщик чистовиков (local.content-factory.finals), Журнал сайта (com.dasha.journal, вне завода).",
+ "kill_hung": true,
+ "note_kill_hung": "27.11 её «да, я разрешаю»: зависшие >2 ч снимать самому"
+}

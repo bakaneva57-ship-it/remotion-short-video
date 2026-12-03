@@ -3,6 +3,8 @@ import { VoiceTextarea } from "../ui/VoiceField";
 // Колонки её: создать, переименовать, перекрасить, переставить (перетащить заголовок), удалить пустую (её решение 11.11).
 // Карточки перетаскиваются или переносятся «→»; служебные задачи Claude свёрнуты внизу. Идея из пузыря появляется сразу
 // (событие «plan-changed»). Данные knowledge/plan.json (columns, tasks).
+import { Link, useLocation } from "react-router-dom";
+import { ReplyStatus, WaitingMark } from "../ui/ReplyStatus";
 import { useEffect, useState } from "react";
 import { api, type PlanColumn, type PlanData, type PlanTask } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -12,6 +14,7 @@ import "./plan.css";
 import "./board.css";
 
 const PALETTE = ["#141414", "#f4f9e6", "#e3f0ff", "#efeaff", "#fff1e6", "#ffe8ef", "#e6f7f1", "#fff7c2"];
+const isOpen = (t: PlanTask) => !["done", "later", "dropped"].includes(t.status);
 const dark = (c: string) => c === "#141414";
 
 const kind = (t: PlanTask) =>
@@ -37,22 +40,28 @@ export function YouReply({ t, onDone, onDrop }: { t: PlanTask; onDone: () => voi
   );
 }
 
-function Card({ t, cols, color, onColor, onMove, onDrop, onAnswered, onRemove }: { t: PlanTask; color?: string; onColor: (c: string) => void; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void;
-  onAnswered: () => void; onRemove: (t: PlanTask) => void }) {
+function Card({ t, cols, color, onColor, onMove, onDrop, onAnswered, onRemove, onClose }: { t: PlanTask; color?: string; onColor: (c: string) => void; cols: PlanColumn[]; onMove: (id: string, board: string) => void; onDrop: (t: PlanTask) => void;
+  onAnswered: () => void; onRemove: (t: PlanTask) => void; onClose: (t: PlanTask) => void }) {
   const k = kind(t);
   return (
     <article id={t.id} className={`bd-card k-${k}${location.hash === `#${t.id}` ? " bd-hit" : ""}`} draggable style={color ? { background: color } : undefined} onDragStart={(e) => e.dataTransfer.setData("text/plain", t.id)}>
       <div className="bd-top">
-        <span className="bd-kind">{KIND_NAME[k]}</span>
+        {k === "you" ? <WaitingMark text="Ждёт тебя" /> : <span className="bd-kind">{KIND_NAME[k]}</span>}
         {t.stage && <span className="bd-stage" title="этап пути">этап {t.stage}</span>}
         <ColorPick value={color} onPick={onColor} />
         <select className="bd-move" value="" aria-label="Перенести в колонку" onChange={(e) => e.target.value && onMove(t.id, e.target.value)}>
           <option value="">→</option>
           {cols.filter((c) => c.id !== (t.board ?? "later")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
+        {t.status !== "done" && !t.merged_into && <button className="bd-close" title="Отметить задачу выполненной" onClick={() => onClose(t)}>Закрыть</button>}
         <button className="bd-del" onClick={() => onDrop(t)} aria-label={`Удалить «${t.title}»`} title="Удалить (можно вернуть внизу)">✕</button>
       </div>
       <b>{t.title}</b>
+      {t.closed_where && t.status === "done" && <small>{t.closed_where}</small>}
+      {t.deferred_reason && t.status === "later" && <small>{t.deferred_reason}</small>}
+      {t.merged_into ? <Link to={`#${t.merged_into}`}>Основная карточка</Link>
+        : t.status === "later" && <button className="kit-link" onClick={() => onRemove(t)}>Вернуть в открытые</button>}
+      {t.status !== "wait" && !!t.answers?.length && <ReplyStatus waiting={false} reply={t.reply_status} />}
       {t.done_when && <Collapse lines={2} className="bd-when">готово, когда: {t.done_when}</Collapse>}
       {k === "you" && <YouReply t={t} onDone={onAnswered} onDrop={() => onRemove(t)} />}
       {t.quote && t.quote !== t.title && <details><summary>твои слова · {t.said}</summary><q>{t.quote}</q></details>}
@@ -63,15 +72,21 @@ function Card({ t, cols, color, onColor, onMove, onDrop, onAnswered, onRemove }:
 export default function Board() {
   const { data, error, reload } = useLoad<PlanData>(api.plan);
   const { colors, set: setColor } = useColors();
+  const { hash } = useLocation();
+  const [openOnly, setOpenOnly] = useState(true);
   const [over, setOver] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   useEffect(() => {
     window.addEventListener("plan-changed", reload);
     return () => window.removeEventListener("plan-changed", reload);
   }, [reload]);
-  useEffect(() => {  // переход из «Плана» на карточку (#id)
-    if (data && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "center" });
-  }, [data]);
+  const target = data?.tasks.find((t) => `#${t.id}` === hash);
+  useEffect(() => {
+    if (!target) return;
+    const el = document.getElementById(target.id);
+    el?.closest("details")?.setAttribute("open", "");
+    el?.scrollIntoView({ block: "center" });
+  }, [target, openOnly]);
   if (error) return <Problem error={error} />;
   if (!data) return <p className="muted">Загружаю…</p>;
   const cols = data.columns ?? [];
@@ -79,6 +94,10 @@ export default function Board() {
   // удалить карточку (её просьба 11.11: «если вдруг случайно добавила»): не стирается, уходит в «Удалённые» с «Вернуть»
   const drop1 = (t: PlanTask) => { if (confirm(`Удалить «${t.title}»?`)) api.planStatus(t.id, "dropped").then(reload, fail); };
   const remove1 = (t: PlanTask) => api.planStatus(t.id, "dropped").then(reload, fail);  // «Убрать» у «ждёт тебя» — без подтверждения, вернуть можно внизу
+  const close = (t: PlanTask) => {
+    const where = prompt("Где сделано? Можно оставить пустым.");
+    if (where !== null) api.planStatus(t.id, "done", where).then(reload, fail);
+  };
   const back = (t: PlanTask) => api.planStatus(t.id, "queue").then(reload, fail);
   const move = (id: string, board: string) => api.planBoard(id, board).then(reload, fail);
   const saveCols = (next: PlanColumn[]) => api.planColumns(next).then(reload, fail);
@@ -104,7 +123,7 @@ export default function Board() {
     if (v.startsWith("col:")) { if (v.slice(4) !== colId) reorder(v.slice(4), colId); } else if (v) move(v, colId);
   };
   const live = data.tasks.filter((t) => t.status !== "dropped");
-  const mine = live.filter((t) => t.internal);
+  const mine = live.filter((t) => t.internal && !openOnly);
   const order = (t: PlanTask) => ["work", "wait", "queue", "todo", "later", "done"].indexOf(t.status);
   return (
     <div className="bd">
@@ -113,16 +132,20 @@ export default function Board() {
         <div className="bd-legend">
           {Object.entries(KIND_NAME).map(([k, n]) => <span key={k} className={`bd-dot k-${k}`}>{n}</span>)}
         </div>
+        <button aria-pressed={openOnly} onClick={() => setOpenOnly(!openOnly)}>
+          {openOnly ? `Открытые · ${live.filter(isOpen).length}` : "Все карточки"}
+        </button>
         <button className="bd-add" onClick={addCol}>+ колонка</button>
       </header>
       <p className="bd-note">Карточку перетащи мышкой или нажми «→». Колонку можно переставить за заголовок; ✎ — название, ● — цвет.</p>
       {msg && <p className="bd-msg" role="alert">{msg}</p>}
       <div className="bd-cols">
         {cols.map((c) => {
-          const items = live.filter((t) => !t.internal && (t.board ?? "later") === c.id).sort((a, b) => order(a) - order(b));
-          const open = items.filter((t) => t.status !== "done").length;
+          const items = live.filter((t) => (!t.internal || (openOnly && isOpen(t))) && (t.board ?? "later") === c.id)
+            .sort((a, b) => Number(b === target) - Number(a === target) || order(a) - order(b));
+          const open = items.filter(isOpen).length;
           const openItems = [...items.filter((t) => t.status === "work" || t.status === "wait"), ...items.filter((t) => t.status === "queue" || t.status === "todo")];
-          const card = (t: PlanTask) => <Card key={t.id} t={t} cols={cols} color={colors[`task:${t.id}`]} onColor={(c) => setColor(`task:${t.id}`, c)} onMove={move} onDrop={drop1} onAnswered={reload} onRemove={remove1} />;
+          const card = (t: PlanTask) => <Card key={t.id} t={t} cols={cols} color={colors[`task:${t.id}`]} onColor={(c) => setColor(`task:${t.id}`, c)} onMove={move} onDrop={drop1} onAnswered={reload} onClose={close} onRemove={t.status === "later" ? back : remove1} />;
           return (
             <section key={c.id} className={`bd-col ${dark(c.color) ? "dark" : ""} ${over === c.id ? "over" : ""}`} style={{ background: c.color }}
               onDragOver={(e) => { e.preventDefault(); setOver(c.id); }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(e, c.id)}>
@@ -137,7 +160,7 @@ export default function Board() {
               </header>
               {/* 17.11: в колонке не больше 7 карточек, остальное за «Ещё N»; «сверху делаю и жду тебя»; отложенное и сделанное — свёрнутый архив */}
               <Limited items={openItems} limit={7} render={card} />
-              {(["later", "done"] as const).map((s) => {
+              {(!openOnly || target?.board === c.id && !isOpen(target)) && (["later", "done"] as const).map((s) => {
                 const part = items.filter((t) => t.status === s);
                 return part.length ? (
                   <details key={s} className="bd-more">
@@ -150,7 +173,7 @@ export default function Board() {
           );
         })}
       </div>
-      {data.tasks.some((t) => t.status === "dropped" && !t.internal) && (
+      {!openOnly && data.tasks.some((t) => t.status === "dropped" && !t.internal) && (
         <details className="bd-internal">
           <summary>Удалённые ({data.tasks.filter((t) => t.status === "dropped" && !t.internal).length})</summary>
           <ul>{data.tasks.filter((t) => t.status === "dropped" && !t.internal).map((t) => <li key={t.id}>{t.title} <button onClick={() => back(t)}>Вернуть</button></li>)}</ul>

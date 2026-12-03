@@ -21,3 +21,7 @@
 python3 projects/dadaria-reels/carousels/17-nachala-s-nulya/src/build.py --html-only
 engine/remotion/.venv/bin/python tools/photo_check.py projects/dadaria-reels/carousels/17-nachala-s-nulya
 ```
+
+## 20.11 · Каркас 10
+
+Пять разных фото из ✓. На 07 — запись от 27 января о первом заказе на 14-й день. Собран HTML на 10 слайдов. PNG и отчёты, если лежат рядом, относятся к прежней редакции.

@@ -1,0 +1,159 @@
+{
+  "brand_id": 8241890,
+  "start": "2026-11-18",
+  "end": "2026-11-24",
+  "measured_at": "2026-11-25T10:00:00+07:00",
+  "networks": {
+    "instagram": {
+      "name": "Instagram Reels",
+      "source": "Metricool MCP (connector: reels)",
+      "posts": 23,
+      "views": 16151,
+      "interactions": 365,
+      "note": "Метрика охвата: views. Целевые действия: interactions (likes+comments+saves+shares).",
+      "top3": [
+        {
+          "title": "что думаете?",
+          "url": "https://www.instagram.com/reel/Df6606XSMFA/",
+          "views": 8300,
+          "interactions": 278,
+          "date": "2026-11-19"
+        },
+        {
+          "title": "(без текста)",
+          "url": "https://www.instagram.com/reel/DgByxPqDdL0/",
+          "views": 1580,
+          "interactions": 21,
+          "date": "2026-11-22"
+        },
+        {
+          "title": "а тут есть адекватные мужчины, кем эта игра не обладает?",
+          "url": "https://www.instagram.com/reel/Df66TtTSlFd/",
+          "views": 1547,
+          "interactions": 35,
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "source": "Metricool MCP (connector: posts)",
+      "posts": 10,
+      "views": 3058,
+      "interactions": 168,
+      "note": "Метрика охвата: views. Целевые действия: likes.",
+      "top3": [
+        {
+          "title": "Вайб-кодинг — это не просто инструмент. Это зависимость, как вирус.",
+          "url": "https://www.tiktok.com/@bak_dar/video/7711596887740042502",
+          "views": 485,
+          "interactions": 21,
+          "date": "2026-11-24"
+        },
+        {
+          "title": "Отношения с мужчинами убивают женский прайм и мешают реализации и финансам.",
+          "url": "https://www.tiktok.com/@bak_dar/video/7710857103769881864",
+          "views": 477,
+          "interactions": 50,
+          "date": "2026-11-22"
+        },
+        {
+          "title": "В отношениях повторяется одна и та же история.",
+          "url": "https://www.tiktok.com/@bak_dar/video/7710663439672151314",
+          "views": 402,
+          "interactions": 23,
+          "date": "2026-11-21"
+        }
+      ]
+    },
+    "youtube": {
+      "name": "YouTube",
+      "source": "Metricool MCP (connector: videos published in range)",
+      "posts": 9,
+      "views": 8343,
+      "interactions": 99,
+      "note": "Метрика охвата: views. Целевые действия: likes.",
+      "top3": [
+        {
+          "title": "ГТА6 разрушила дружбу",
+          "url": "https://www.youtube.com/watch?v=6F2rxChTxNI",
+          "views": 1488,
+          "interactions": 25,
+          "date": "2026-11-19"
+        },
+        {
+          "title": "Отношения убивают женский прайм?",
+          "url": "https://www.youtube.com/watch?v=hlL8blSQWn8",
+          "views": 1400,
+          "interactions": 23,
+          "date": "2026-11-22"
+        },
+        {
+          "title": "Мы реально не хотим друг друга понять",
+          "url": "https://www.youtube.com/watch?v=xXKi8DcSDvw",
+          "views": 1275,
+          "interactions": 8,
+          "date": "2026-11-21"
+        }
+      ]
+    },
+    "facebook": {
+      "name": "Facebook Reels",
+      "source": "Metricool MCP (connector: reels)",
+      "posts": 4,
+      "views": 0,
+      "interactions": 0,
+      "note": "Метрика охвата: videoViews. Целевые действия: actions. Данные Metricool показали 0 — возможна задержка.",
+      "top3": []
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "source": "Metricool MCP (connector: posts)",
+      "posts": 9,
+      "views": 18,
+      "interactions": 0,
+      "note": "Метрика охвата: impressions. Целевые действия: clicks. Часть данных ещё не пришла (null у свежих публикаций).",
+      "top3": [
+        {
+          "title": "Что вы думаете про ограничения нейросетей в России?",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530186292782096384",
+          "views": 6,
+          "interactions": 0,
+          "date": "2026-11-22"
+        },
+        {
+          "title": "Мы реально не хотим друг друга понять.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529933140845379584",
+          "views": 6,
+          "interactions": 0,
+          "date": "2026-11-21"
+        },
+        {
+          "title": "Если ты ненавидишь камеру, ненавидишь сниматься, вообще думать про контент — это решаемо.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530239681372770304",
+          "views": 3,
+          "interactions": 0,
+          "date": "2026-11-22"
+        }
+      ]
+    },
+    "vk": {
+      "name": "ВКонтакте",
+      "source": "Postmypost (нет API аналитики)",
+      "posts": null,
+      "views": null,
+      "interactions": null,
+      "note": "Postmypost не предоставляет API аналитики. Данные недоступны.",
+      "top3": []
+    },
+    "threads": {
+      "name": "Threads",
+      "source": "Локальный журнал threads.json",
+      "posts": 14,
+      "views": null,
+      "interactions": null,
+      "note": "Просмотры и целевые действия Threads недоступны через API. Только счётчик публикаций.",
+      "top3": []
+    }
+  }
+}

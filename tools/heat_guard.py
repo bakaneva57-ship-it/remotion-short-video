@@ -51,8 +51,8 @@ def reasons(ignore_pid: int | None = None, kind: str = "draft") -> list[str]:
     batt = _out(["pmset", "-g", "batt"])
     # 17.11 её ответ на карточке: «ставь и на батарее норм» — батарея больше не стоп, только низкий заряд (< 20 %)
     pct = re.search(r"(\d+)%", batt or "")
-    if batt and "AC Power" not in batt and pct and int(pct.group(1)) < 20:
-        why.append(f"Mac на батарее, заряд {pct.group(1)} %")
+    # 24.11 её слово: «чтобы работа не зависела от заряда вообще никогда» — заряд больше не стоп ни при каком проценте
+    _ = (batt, pct)
     therm = _out(["pmset", "-g", "therm"])
     lvl = re.search(r"(?:Thermal|Performance) warning level\D*(\d+)", therm, re.I)
     if lvl and int(lvl.group(1)) > 0:

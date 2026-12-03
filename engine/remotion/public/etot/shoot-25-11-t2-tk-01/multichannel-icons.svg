@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" role="img" aria-label="TikTok, YouTube, Facebook, Instagram">
+  <rect width="640" height="150" rx="22" fill="#1C191D" fill-opacity=".94"/>
+  <g transform="translate(17 16)">
+    <path d="M69 9v51a17 17 0 1 1-17-17h4V33h-4a27 27 0 1 0 27 27V34a29 29 0 0 0 19 7V30A19 19 0 0 1 79 9Z" fill="#25F4EE" transform="translate(-2 2)"/>
+    <path d="M69 9v51a17 17 0 1 1-17-17h4V33h-4a27 27 0 1 0 27 27V34a29 29 0 0 0 19 7V30A19 19 0 0 1 79 9Z" fill="#FE2C55" transform="translate(2 -1)"/>
+    <path d="M69 9v51a17 17 0 1 1-17-17h4V33h-4a27 27 0 1 0 27 27V34a29 29 0 0 0 19 7V30A19 19 0 0 1 79 9Z" fill="#fff"/>
+  </g>
+  <g transform="translate(181 31)">
+    <rect x="0" y="1" width="116" height="69" rx="16" fill="#FF0033"/>
+    <path d="M49 20v31l26-15.5z" fill="#fff"/>
+  </g>
+  <g transform="translate(340 20)">
+    <circle cx="59" cy="48" r="44" fill="#0866FF"/>
+    <path d="M52 92V60H40V48h12V39c0-12 7-19 19-19 5 0 10 1 12 1v11h-7c-6 0-8 3-8 8v8h14l-2 12H68v32z" fill="#fff"/>
+  </g>
+  <g transform="translate(504 25)">
+    <rect x="25" y="6" width="72" height="72" rx="20" fill="none" stroke="#E76C94" stroke-width="8"/>
+    <circle cx="61" cy="42" r="16" fill="none" stroke="#E76C94" stroke-width="8"/>
+    <circle cx="82" cy="21" r="5" fill="#E76C94"/>
+  </g>
+  <g fill="#FFF6EF" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <text x="80" y="127">TikTok</text>
+    <text x="239" y="127">YouTube</text>
+    <text x="399" y="127">Facebook</text>
+    <text x="565" y="127">Instagram</text>
+  </g>
+</svg>

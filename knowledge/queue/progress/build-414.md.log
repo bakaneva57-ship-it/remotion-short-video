@@ -1,0 +1,170 @@
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (1 проц.)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+сторож нагрева: жду — идёт другой черновик (2 проц.)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json) | ночь 
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+usage: etot_build.py [-h] [--plan-only] [--unapproved] src n t_from t_to
+etot_build.py: error: argument t_to: invalid float value: ''
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+/Users/darabakaneva/content-factory/projects/dadaria-reels/media/clip-inserts/ochki-danang/01/words.raw.json: 348 слов
+/Users/darabakaneva/Movies/Ролики/ЧЕРНОВИКИ/нарезка/нарезка-ochki-danang-01-вариант-Б-без-пауз.mp4: 30 кусков, 120.97 → 112.36 с
+итог: вся речь на месте
+
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+вставки без её ответа (ставит Claude, решение 15.11): нет плана вставок (inserts.plan.json)  
+⚠ не согласовано: нет плана вставок (inserts.plan.json)
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался
+итог: вся речь на месте
+
+Traceback (most recent call last):
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 661, in <module>
+    main()
+  File "/Users/darabakaneva/content-factory/tools/etot_build.py", line 643, in main
+    raise RuntimeError("рендер Remotion не удался")
+RuntimeError: рендер Remotion не удался

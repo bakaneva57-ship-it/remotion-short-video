@@ -1,0 +1,255 @@
+{
+	"systeminfo": "AVX = 0 | AVX2 = 0 | AVX512 = 0 | FMA = 0 | NEON = 1 | ARM_FMA = 1 | METAL = 1 | F16C = 0 | FP16_VA = 1 | WASM_SIMD = 0 | BLAS = 1 | SSE3 = 0 | SSSE3 = 0 | VSX = 0 | CUDA = 0 | COREML = 0 | OPENVINO = 0",
+	"model": {
+		"type": "medium",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/darabakaneva/content-factory/engine/remotion/whisper.cpp/ggml-medium.bin",
+		"language": "ru",
+		"translate": false
+	},
+	"result": {
+		"language": "ru"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,100"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3100
+			},
+			"text": " и за увеличение объемов, а не качества.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.985353,
+					"t_dtw": -1
+				},
+				{
+					"text": " и",
+					"timestamps": {
+						"from": "00:00:00,100",
+						"to": "00:00:00,100"
+					},
+					"offsets": {
+						"from": 100,
+						"to": 100
+					},
+					"id": 1006,
+					"p": 0.566889,
+					"t_dtw": -1
+				},
+				{
+					"text": " за",
+					"timestamps": {
+						"from": "00:00:00,140",
+						"to": "00:00:00,300"
+					},
+					"offsets": {
+						"from": 140,
+						"to": 300
+					},
+					"id": 4396,
+					"p": 0.812662,
+					"t_dtw": -1
+				},
+				{
+					"text": " увелич",
+					"timestamps": {
+						"from": "00:00:00,300",
+						"to": "00:00:00,890"
+					},
+					"offsets": {
+						"from": 300,
+						"to": 890
+					},
+					"id": 41511,
+					"p": 0.995467,
+					"t_dtw": -1
+				},
+				{
+					"text": "ение",
+					"timestamps": {
+						"from": "00:00:00,890",
+						"to": "00:00:01,280"
+					},
+					"offsets": {
+						"from": 890,
+						"to": 1280
+					},
+					"id": 5627,
+					"p": 0.991879,
+					"t_dtw": -1
+				},
+				{
+					"text": " объ",
+					"timestamps": {
+						"from": "00:00:01,280",
+						"to": "00:00:01,580"
+					},
+					"offsets": {
+						"from": 1280,
+						"to": 1580
+					},
+					"id": 16646,
+					"p": 0.998272,
+					"t_dtw": -1
+				},
+				{
+					"text": "ем",
+					"timestamps": {
+						"from": "00:00:01,580",
+						"to": "00:00:01,670"
+					},
+					"offsets": {
+						"from": 1580,
+						"to": 1670
+					},
+					"id": 1504,
+					"p": 0.635484,
+					"t_dtw": -1
+				},
+				{
+					"text": "ов",
+					"timestamps": {
+						"from": "00:00:01,700",
+						"to": "00:00:02,000"
+					},
+					"offsets": {
+						"from": 1700,
+						"to": 2000
+					},
+					"id": 1055,
+					"p": 0.992014,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:02,000",
+						"to": "00:00:02,080"
+					},
+					"offsets": {
+						"from": 2000,
+						"to": 2080
+					},
+					"id": 11,
+					"p": 0.78888,
+					"t_dtw": -1
+				},
+				{
+					"text": " а",
+					"timestamps": {
+						"from": "00:00:02,080",
+						"to": "00:00:02,160"
+					},
+					"offsets": {
+						"from": 2080,
+						"to": 2160
+					},
+					"id": 2559,
+					"p": 0.897022,
+					"t_dtw": -1
+				},
+				{
+					"text": " не",
+					"timestamps": {
+						"from": "00:00:02,260",
+						"to": "00:00:02,320"
+					},
+					"offsets": {
+						"from": 2260,
+						"to": 2320
+					},
+					"id": 1725,
+					"p": 0.998475,
+					"t_dtw": -1
+				},
+				{
+					"text": " каче",
+					"timestamps": {
+						"from": "00:00:02,320",
+						"to": "00:00:02,650"
+					},
+					"offsets": {
+						"from": 2320,
+						"to": 2650
+					},
+					"id": 28595,
+					"p": 0.99568,
+					"t_dtw": -1
+				},
+				{
+					"text": "ства",
+					"timestamps": {
+						"from": "00:00:02,650",
+						"to": "00:00:02,980"
+					},
+					"offsets": {
+						"from": 2650,
+						"to": 2980
+					},
+					"id": 12115,
+					"p": 0.939272,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:02,990",
+						"to": "00:00:03,100"
+					},
+					"offsets": {
+						"from": 2990,
+						"to": 3100
+					},
+					"id": 13,
+					"p": 0.806761,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_155]",
+					"timestamps": {
+						"from": "00:00:03,100",
+						"to": "00:00:03,100"
+					},
+					"offsets": {
+						"from": 3100,
+						"to": 3100
+					},
+					"id": 50519,
+					"p": 0.0208353,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}

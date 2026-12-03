@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { api, img, type PlanData, type VideoRow } from "../api";
 import { Problem, useLoad } from "../ui/useLoad";
 import "./plan.css";
+import { ReplyStatus, WaitingMark } from "../ui/ReplyStatus";
 import { FindingsList } from "./Findings";
 import { Collapse, Limited } from "../ui/Collapse";
 import Week from "./Week";
@@ -107,7 +108,7 @@ export default function Plan() {
       <section className="pm-you">
         <h2>Ждёт тебя <i>{you.length}</i></h2>
         {saved && <p className="pm-saved">✓ {saved}</p>}
-        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : <Limited items={you} limit={7} render={(t) => <div key={t.id} className="pm-card"><Collapse lines={2}>{t.title}</Collapse>
+        {you.length === 0 ? <p>Сейчас ничего — отдыхай.</p> : <Limited items={you} limit={7} render={(t) => <div key={t.id} className="pm-card"><WaitingMark /><Collapse lines={2}>{t.title}</Collapse>
           {/* 16.11 её слова: «я не вижу возможность отвечать в "план" в "ждут тебя"» — тот же ответ/«Убрать», что на доске */}
           <YouReply t={t} onDone={() => { setSaved(`Ответ на «${t.title}» сохранён — карточка ушла Claude в работу`); plan.reload(); }} onDrop={() => api.planStatus(t.id, "dropped").then(plan.reload)} /></div>} />}
       </section>
@@ -116,7 +117,8 @@ export default function Plan() {
         <h2>Сейчас делает Claude</h2>
         <Limited items={now} limit={7} render={(t) => (
           <div key={t.id} className={`pm-card ${t.status === "work" ? "on" : ""}`}>
-            <span>{t.status === "work" ? "делаю" : "следом"}</span><Collapse lines={2}>{t.title}</Collapse>
+            <span>{t.status === "work" ? "делаю" : "следом"}</span>
+            {!!t.answers?.length && <ReplyStatus waiting={false} reply={t.reply_status} />}<Collapse lines={2}>{t.title}</Collapse>
           </div>
         )} />
       </section>

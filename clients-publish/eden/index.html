@@ -1,0 +1,592 @@
+<title>EDEN NYE — команда</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: left page menu (top bar on phone) + one page per idea; palette THE NEW EDEN: green, silver, warm light */
+:root{--bg:#f5f4ee;--card:#fff;--fg:#1d2820;--mute:#67726a;--line:#dde1d8;--accent:#2f5d45;--warm:#a87a2a;--bad:#b0483a;
+--disp:"Manrope",system-ui,sans-serif;--text:"Manrope",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111714;--card:#19211c;--fg:#e8ebe4;--mute:#9ba69e;--line:#2b352f;--accent:#8fc3a2;--warm:#e0b35e;--bad:#e2816f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111714;--card:#19211c;--fg:#e8ebe4;--mute:#9ba69e;--line:#2b352f;--accent:#8fc3a2;--warm:#e0b35e;--bad:#e2816f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.shell{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:32px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:grid;gap:2px}
+nav .brand{font-family:var(--disp);font-size:28px;font-weight:600;line-height:1;margin-bottom:14px}
+nav .brand small{display:block;font-family:var(--text);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+nav a{color:var(--fg);text-decoration:none;padding:7px 10px;border-radius:8px;font-weight:600;font-size:14px}
+nav a:hover{background:var(--line)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--bg)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+main{min-width:0}
+section.page{display:grid;gap:22px}
+h1{font-family:var(--disp);font-weight:600;font-size:42px;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--disp);font-weight:600;font-size:24px;margin:0}
+.lead{color:var(--mute);margin:4px 0 0;max-width:62ch}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.lbl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.big{font-family:var(--disp);font-size:26px;font-weight:600;line-height:1.1}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
+.t-done{color:var(--accent)}.t-doing{color:var(--warm)}.t-blocked{color:var(--bad)}.t-todo{color:var(--mute)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.person h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.person h3 span{color:var(--mute);font-weight:400;font-size:13px}
+.task{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.task>div{min-width:0}
+.task button{font:inherit;cursor:pointer;background:none;padding:0;border:0}
+.task .due{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.task .need{font-size:12px;color:var(--bad)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.gallery.wide img{aspect-ratio:3/2}
+figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.comp img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.comp ul{margin:6px 0 0;padding-left:18px}
+.vision{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.vision img{width:120px;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.vision>div{min-width:0}
+ol.flow{margin:0;padding-left:20px;display:grid;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.sync{font-size:12px;color:var(--mute)}
+@media (max-width:760px){.shell{grid-template-columns:1fr;gap:16px}nav{position:static;display:flex;flex-wrap:wrap;gap:4px}nav .brand{width:100%;margin-bottom:4px}.comp{grid-template-columns:1fr}h1{font-size:34px}}
+@media (max-width:420px){.vision{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){section.page{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+
+.call-shot{width:100%;height:auto;display:block;border-radius:8px}
+.call-teaser{display:grid;grid-template-columns:minmax(95px,170px) 1fr;align-items:center;gap:18px}
+.call-teaser video{width:100%;border-radius:8px;background:#000}
+.call-style{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.call-style figure,.call-highlights figure,.call-sample{margin:0;text-align:center}
+.call-style img{max-height:440px;object-fit:contain}
+.call-highlights{display:flex;flex-wrap:wrap;gap:16px}
+.call-highlights img,.call-sample span{width:70px;height:70px;display:block;margin:0 auto 5px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+.call-sample span{width:92px;height:92px;background:radial-gradient(ellipse at 50% 100%,#728da0,#142437 56%,#0c1422);position:relative}
+.call-sample span::before{content:"";position:absolute;inset:19% 28% 19%;border:5px solid #b9c6cf;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(130deg,#2f4556,#111c2a);box-shadow:2px 0 6px #a5c7dc,inset 1px 0 5px #8ba6ba}
+@media(max-width:480px){.call-teaser{grid-template-columns:1fr}.call-teaser video{max-width:190px}.call-style{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.n2{--soft:#e9eefb;--ok:#2f7a4f;--wait:#a8651d}
+.n2 h2{font-size:22px;font-weight:800;margin:36px 0 6px;letter-spacing:-.01em}
+.n2 h2:first-child{margin-top:0}
+.n2 h3{font-size:16px;font-weight:800;margin:0 0 6px}
+.n2 p{margin:0 0 10px}
+.n2 .lead{color:var(--mute);margin-bottom:14px}
+.n2 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.n2 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.n2 ul{margin:0;padding-left:20px}
+.n2 li{margin:4px 0}
+.n2 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.n2 th,.n2 td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.n2 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.n2 tr:last-child td{border-bottom:0}
+.n2 .tw{overflow-x:auto}
+.n2 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.n2 .tag.ok{color:var(--ok)}
+.n2 .tag.wait{color:var(--wait)}
+.n2 .who{font-weight:800}
+.n2 .q{border-left:3px solid var(--accent)}
+.n2 .refs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.n2 .ref{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.n2 .ref img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.n2 .ref .t{padding:8px 10px;font-size:13px;flex:1}
+.n2 .ref .t b{display:block}
+.n2 .btn{display:inline-block;margin:0 10px 10px;padding:6px 12px;border-radius:8px;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;text-decoration:none;text-align:center}
+.n2 .wide img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.n2 .cap{font-size:13px;color:var(--mute);margin-top:6px}
+.n2 .oleg{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.n2 .oleg img{width:100%;border-radius:10px;display:block}
+.n2 .oleg{grid-template-columns:1fr}
+.n2 .grid{grid-template-columns:1fr}
+.n2 a,.box a{color:#2b4fa8;font-weight:700}
+.gallery figure{margin:0;min-width:0}.gallery video{width:100%;height:auto;max-width:none;aspect-ratio:9/16;object-fit:cover;display:block}
+.ig{max-width:440px;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.ig-top{display:flex;align-items:center;gap:22px}.ig-ava img{width:86px;height:86px;border-radius:50%;display:block}
+.ig-stats{display:flex;gap:18px;font-size:13px;text-align:center}.ig-stats b{display:block;font-size:16px}
+.ig-bio{font-size:13px;line-height:1.45;margin:12px 0}.ig-link{color:#3b5bdb}
+.ig-hl{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}.ig-hl div{text-align:center;font-size:11px;font-weight:700}
+.ig-hl img{width:72px;height:72px;border-radius:50%;display:block;border:2px solid var(--line);padding:2px;margin-bottom:4px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px}.ig-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.prof{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.prof img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}.prof p{font-size:13px;margin:6px 0 0}.prof span{color:var(--mute)}
+.pair.liked{border:2px solid #2f9e5b}.liked-tag{position:absolute;top:14px;right:14px;background:#2f9e5b;color:#fff;font-weight:700;border-radius:99px;padding:2px 10px;font-size:13px}
+details.fold{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:20px}details.fold>summary{cursor:pointer;font-weight:800;font-size:16px}
+.refpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}.refpics img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+.vrow.af{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1000px}.vrow.af a{display:block;cursor:zoom-in}</style>
+
+<style>
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files a{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600;font-size:13px}
+.files a:hover{border-color:var(--accent)}
+.files a::before{content:"ДОК";font-size:10px;color:var(--accent);letter-spacing:.05em}
+.yesno{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.yesno ul{margin:6px 0 0;padding-left:18px}
+.yes .lbl{color:var(--accent)}.no .lbl{color:var(--bad)}
+.tl{display:grid;gap:10px}
+.tl .box{display:grid;grid-template-columns:70px 1fr;gap:14px}
+.tl .date{font-family:var(--disp);font-size:22px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.tl .box>div{min-width:0}
+.feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.feeds img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+table.tasks{width:100%;border-collapse:collapse;font-size:14px}
+.tasks th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+.tasks td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tasks td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.scroll{overflow-x:auto}
+.doc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.doc .pages{display:grid;gap:10px;margin-top:12px}.doc .pages img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.vids figure{margin:0}.vlink{position:relative;display:block}.vlink span{position:absolute;inset:auto auto 8px 8px;background:#000a;color:#fff;border-radius:99px;padding:2px 10px;font-size:13px}.vids img,.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000;display:block}
+.upd{font-size:12px;color:var(--mute)}
+</style>
+<div class="shell">
+<nav aria-label="Страницы">
+<div class="brand">EDEN NYE<small>31.12 · Sapta Bayu, Bali</small></div>
+<a href="#kp">Контент-план</a>
+<a href="#obzor">Итоги 30.11</a>
+<a href="#upakovka">Упаковка</a>
+<a href="#bilety">Билеты</a>
+<a href="#refy">Референсы</a>
+<a href="#stil">Стиль и вижн</a>
+<a href="#rezonans">REZONANS</a>
+<a href="#konkurenty">Конкуренты</a>
+<a href="#villa">Вилла</a>
+<a href="#dokumenty">Документы</a>
+<small style="margin-top:14px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding-left:10px">Архив</small>
+<a href="#paket">Что в работе</a>
+<a href="#instagram">Флоу Instagram</a>
+<a href="#resheniya">Решения</a>
+<a href="#rezultaty">Результаты</a>
+</nav>
+<main>
+<section class="page" id="p-kp" hidden><div class="n2"><h1>Контент-план · 2–8.12</h1><p class="lead">Что и когда выкладываем. Собрано из решений 30.11. Дни — предложение Даши, команда утверждает.</p><h2>Посты и Reels</h2><div class="tw"><table class="ckt"><tr><th>Когда</th><th>Формат</th><th>Что</th><th>Статус</th></tr><tr><td>ср 2.12</td><td>Reels</td><td><b>3D-афиша с глазом</b> — анонс</td><td><span class="tag wait">правки текста</span></td></tr><tr><td>ср 2.12</td><td>Карусель</td><td><b>Resonance</b> — комьюнити</td><td><span class="tag wait">согласуем</span></td></tr><tr><td>ср 2.12</td><td>Пост-карусель</td><td><b>Вилла</b> — ночь и вечер, «тут будет…»</td><td><span class="tag wait">согласуем</span></td></tr><tr><td>пт 4.12</td><td>Reels</td><td>Вайб: перемонтаж прошлой тусовки + ИИ-кадры</td><td><span class="tag wait">на согласовании</span></td></tr><tr><td>сб 5.12</td><td>Карусель</td><td><b>Первый диджей</b> — Слава Ли</td><td><span class="tag wait">ждём подтверждение</span></td></tr><tr><td>пн 7.12</td><td>Карусель</td><td><b>Волны цен</b></td><td><span class="tag wait">ждём Богдана</span></td></tr><tr><td>вт 8.12</td><td>Карусель</td><td><b>Прошлые годы</b> — 2024 и 2025</td><td><span class="tag wait">ждём фото</span></td></tr></table></div><h2>Сторис</h2><div class="card"><ul><li>Сторис — те же карусели в формате 9:16: выходит пост, выходят и сторис.</li><li><b>Сегодня, ср 2.12:</b> репост афиши, карусель Resonance и карусель «Вилла» в 9:16.</li><li><b>Первый хайлайт, сегодня:</b> прогрев «Скоро большая вечеринка».</li></ul></div>
+<h2>Актуальное (хайлайты) · что куда кладём, без повторов</h2><p class="note">Сегодня добавляем один — прогревающий. Остальные по мере выхода постов.</p><p class="note">Набор повторяет то, что чаще всего есть у аккаунтов из <a href="#upakovka">подборки Олега</a>.</p><div class="tw"><table class="ckt"><tr><th>Хайлайт</th><th>Что внутри</th><th>Откуда берём</th></tr><tr><td>Resonance</td><td>Название, как появился, что это сегодня, ценности</td><td><a href="#rezonans">Текст Олега</a></td></tr><tr><td>EDEN</td><td>Идея вечера, 4 зоны, дата и место</td><td>Документ THE NEW EDEN</td></tr><tr><td>Tickets</td><td>От $150, VIP, что входит, ссылка на бот</td><td><a href="#bilety">Билеты</a> · ждём ссылку на бот</td></tr><tr><td>Villa</td><td>Фото ночью и вечером, как добраться</td><td><a href="#villa">Вилла</a></td></tr><tr><td>Lineup</td><td>Диджеи по одному, по мере подтверждения</td><td>Ждём подтверждения</td></tr><tr><td>FAQ</td><td>Возраст, дресс-код, еда, алкоголь, такси, возврат</td><td>Ждём возраст, дресс-код, возврат</td></tr></table></div><p class="cap">Перед каруселями и сторис сначала сверяем стиль, потом делаем.</p></div></section>
+
+<style>.n2 .mk{background:#fbe3ef;color:#9b2c62;font-weight:800;padding:0 6px;border-radius:6px}.n2 .card.mine{border-left:3px solid #d0468a;background:#fdf2f7}.n2 tr.mine td{background:#fdf2f7}.n2 tr.mine td.who{color:#9b2c62}.n2 td.d{white-space:nowrap;color:var(--mute)}.n2 .ck{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}.n2 tr.done td:not(:first-child){text-decoration:line-through;opacity:.55}@media(prefers-color-scheme:dark){.n2 .card.mine,.n2 tr.mine td{background:#2a1b23}}</style><section class="page" id="p-obzor">
+<div class="n2">
+<h1>Итоги созвонов 30.11</h1>
+<p class="lead">Два созвона: Олег, Саша, Катя, Даша. <span class="mk">Розовым</span> — работа Даши, что утверждаем.</p>
+
+<h2>Утверждаем · работа Даши</h2>
+<div class="grid">
+<div class="card q mine"><h3>Афиша v2 — по правкам Олега</h3><ul>
+<li><b>Глаз оставляем</b> — за Катя и Саша, Олег не против</li>
+<li><b>Шрифт из №12:</b> хромовые «надутые» буквы — EDEN · NYE · 2027 одним шрифтом</li>
+<li>Строка даты и места — гротеском из №12</li>
+<li><b>by Resonance</b> — отдельным шрифтом под названием</li>
+<li><b>Новогодние детали из №2</b> в хроме: козлёнок вместо барашка, пряник, шарики, ёлочка. Без попсы</li>
+<li><b>Без лайн-апа</b> — диджеев добавим во второй афише</li>
+<li>Формат: видео-Reels, выход <b>вт 1.12</b></li>
+</ul><p class="cap"><a href="#v2">Смотреть афишу →</a></p></div>
+<div class="card q mine"><h3>Упаковка</h3><ul>
+<li><b>by Resonance</b> везде: аватар, шапка, афиша</li><li><b>Аватарка — буква R</b> → <a href="#upakovka">смотреть</a></li>
+<li>Хайлайты: <b>Resonance</b> (что за комьюнити) · <b>EDEN</b> · <b>Tickets</b> (от $150, VIP, ссылка на бот) · <b>Villa</b> · <b>Lineup</b> · <b>FAQ</b></li>
+<li>Цены открытые: «от $150», VIP «от $1050», все цены — в боте</li>
+</ul></div>
+</div>
+
+<h2>Решили</h2>
+<div class="grid">
+<div class="card q"><h3>Бренд</h3><ul>
+<li>Качаем <b>Resonance</b>, Eden — флагманская вечеринка. Другие ивенты тоже «by Resonance»: кофе-рейвы, выезды</li>
+<li>Про Resonance: <b>хайлайт + карусель + Reels</b></li>
+</ul></div>
+<div class="card q"><h3>Анонс и диджеи</h3><ul>
+<li>Анонс <b>вт 1.12</b>: сегодня команда доводит CRM, бота, воронки</li>
+<li>Диджеи: подтвердятся до анонса — ставим (цель Олега: Слава Ли + Изото), нет — афиша без имён, о музыке общими словами</li>
+<li>Во второй афише — ещё 3 имени</li>
+</ul></div>
+<div class="card q"><h3>Билеты и продажи</h3><ul>
+<li><b>1-я волна — 30 мест</b>, дёшево, для самых лояльных (Олег предлагал 50, Саша — 30)</li>
+<li>Прошлый год: продали ~70–80 из 450, по $100 / $200, себестоимость $150–180</li>
+<li><b>Богдан</b> — продажник, ведёт людей в Telegram-боте, считает волны</li>
+<li><b>Никита</b> — бот и CRM: оплата, VIP-столы, презентация, промокоды</li>
+<li>Именные промокоды блогеров и партнёров со скидкой</li>
+</ul></div>
+<div class="card q"><h3>Вилла и видео</h3><ul>
+<li>Дрона и видеографа сейчас нет. Сначала анонс из того, что есть</li>
+<li>Вилла — <b>карусель</b>: ночь и вечер, на каждом слайде текст «тут будет…», референсы декора, «было / стало»</li>
+<li>ИИ-пролёт по фото виллы. Ролик с диджеями и декором — ко 2–3 волне</li>
+<li><b>Видеоприглашение начинаем сейчас</b> — сроки в задачах ниже</li>
+<li>В анонсе с глазом живых кадров нет</li>
+</ul></div>
+<div class="card q"><h3>Блогеры и партнёры · роли</h3><ul>
+<li><b>Милана</b> — ищет, пишет и договаривается: 100 сообщений → 30 разговоров → 10 блогеров; партнёры-бренды так же (подарки, призы, мерч, брендвол)</li>
+<li><b>Олег</b> — утверждает каждого, пишет знакомым сам, даёт прошлогодний чат (40 блогеров, сработали 10)</li>
+<li><b>Даша</b> — ТЗ и сценарии для блогеров, совместные публикации, встраивает в контент-план</li>
+<li><b>Никита</b> — промокод на каждого · <b>Саша</b> — проходки и процент</li>
+<li><b>Цель:</b> 10 амбассадоров подтверждены <b>до 10.12</b>, каждый выкладывает раз в неделю до 31.12</li>
+<li>Искать по комьюнити Бали: спорт, бизнес, серф и другие</li>
+</ul></div>
+<div class="card q"><h3>Контент-план</h3><ul>
+<li><b>Даша предлагает — команда утверждает</b> (Саша)</li>
+<li>Саша: пока 2–3 публикации, остальное — когда будет информация</li>
+</ul></div>
+</div>
+
+<h2>Предложения Олега</h2>
+<div class="grid">
+<div class="card q"><h3>Карусели · «лучше шесть»</h3><ul>
+<li><b>Resonance</b> — комьюнити: wellness, кофе-рейвы, выезды на острова, закаты, закрытый чат</li>
+<li><b>Вилла</b> — площадка Нового года, «тут будет…»</li>
+<li><b>Прошлые годы</b> — как было в 2024 и 2025</li>
+<li><b>Первый диджей</b> — Слава Ли</li>
+<li><b>Волны цен</b> — первая волна → повышение → лайн-ап → концепция</li>
+<li>+ анонс = 6</li>
+</ul></div>
+<div class="card q"><h3>Reels</h3><ul>
+<li>Микс ИИ и живых кадров прошлых тусовок</li>
+<li>Видеоприглашение с виллы + пролёт + ИИ-декор («какой будет мир»)</li>
+<li>Ажиотаж</li>
+<li><b>Bali FM:</b> ведущий записывает «твой идеальный Новый год», совместная публикация (платно)</li>
+</ul></div>
+</div>
+
+<h2 id="zadachi">Задачи · все в одном месте</h2>
+<p class="cap" id="ck-note">Отмечай галочкой — сохраняется для всех.</p>
+<div class="tw"><table class="ckt">
+<tr><th></th><th>Кто</th><th>Что</th><th>Когда</th></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t0" aria-label="готово"></td><td class="who">Даша</td><td><b>Афиша v2</b> по правкам Олега → показать команде</td><td class="d">пн 30.11</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t1" aria-label="готово"></td><td class="who">Даша</td><td><b>Лента</b> — отложена, вернёмся после анонса</td><td class="d">пн 30.11</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t2" aria-label="готово"></td><td class="who">Даша</td><td><b>Упаковка</b>: «by Resonance» в аватаре и шапке, хайлайты Resonance · EDEN · Tickets · Villa · Lineup · FAQ</td><td class="d">вт 1.12</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t3" aria-label="готово"></td><td class="who">Даша</td><td><b>Перемонтаж</b> ролика с тусовки Олега → в общий чат</td><td class="d">пн 30.11</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t4" aria-label="готово"></td><td class="who">Даша</td><td><b>Контент-план на неделю + вопросы</b> → в общий чат</td><td class="d">пн 30.11</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t5" aria-label="готово"></td><td class="who">Даша</td><td>Прочитать документ Олега в Notion: план Telegram и Instagram прошлого года</td><td class="d">вт 1.12</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t6" aria-label="готово"></td><td class="who">Даша · Олег</td><td><b>Созвон по смыслам</b> для видеоприглашения: зоны, активности, эмоции, гости</td><td class="d">вт 1.12</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t7" aria-label="готово"></td><td class="who">Даша</td><td><b>Сценарий видеоприглашения</b> → на утверждение</td><td class="d">чт 3.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t8" aria-label="готово"></td><td class="who">Олег · Саша · Катя</td><td><b>Диджеи:</b> подтвердить Изото рядом со Славой Ли, переговоры с диджейкой (цена, без подтанцовки)</td><td class="d">ответ вт 1.12 утром</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t9" aria-label="готово"></td><td class="who">Саша · Никита</td><td>CRM, бот, воронки, ссылка на оплату — к выходу анонса</td><td class="d">пн 30.11</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t10" aria-label="готово"></td><td class="who">Олег · Саша</td><td>Скидка по промокодам и % партнёрам и промоутерам</td><td class="d">пн 30.11</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t11" aria-label="готово"></td><td class="who">Богдан</td><td>Волны цен: сколько мест и по чём во 2-й и 3-й волне (1-я — 30 мест)</td><td class="d">ср 2.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t12" aria-label="готово"></td><td class="who">Олег · Саша</td><td>Текст «что такое Resonance» — по вопросам ниже</td><td class="d">ср 2.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t13" aria-label="готово"></td><td class="who">Олег</td><td>8-минутное видео виллы файлом в Telegram</td><td class="d">пн 30.11</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t14" aria-label="готово"></td><td class="who">Олег</td><td>Чат по блогерам: Милана, Даша, Олег</td><td class="d">вт 1.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t15" aria-label="готово"></td><td class="who">Олег</td><td>Прошлогодний чат блогеров и сметы: кто из 40 сработал (10 лучших)</td><td class="d">ср 2.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t16" aria-label="готово"></td><td class="who">Саша</td><td>Вилла, видеограф и бюджет для видеоприглашения: дата съёмки</td><td class="d">пт 5.12</td></tr>
+<tr class=""><td><input type="checkbox" class="ck" data-id="t17" aria-label="готово"></td><td class="who">Все</td><td><b>Съёмка видеоприглашения</b> (+2 дня запаса)</td><td class="d">8–10.12</td></tr>
+<tr class="mine"><td><input type="checkbox" class="ck" data-id="t18" aria-label="готово"></td><td class="who">Даша</td><td>Монтаж видеоприглашения</td><td class="d">до 14.12</td></tr>
+</table></div>
+<p class="cap">Сроки видеоприглашения предложены с запасом 2 дня — подтверждаем в чате.</p>
+
+<h2>Вопросы к ребятам · для каруселей</h2>
+<div class="grid">
+<div class="card q mine"><h3>Resonance</h3><ul>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q1"> <span>Сколько людей в комьюнити, с какого года</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q2"> <span>Список прошедших событий: даты, сколько гостей, фото и видео</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q3"> <span>Какие ивенты регулярные: кофе-рейвы, выезды, закаты — как часто, сколько стоят</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q4"> <span>Закрытый чат: как туда попасть</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q5"> <span>Кто основатели, что говорить о себе</span></label></li>
+</ul></div>
+<div class="card q mine"><h3>Утверждённый список мероприятий</h3><ul>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q6"> <span>Что будет 30.12, 31.12, 1.01: ужин, вечеринка, афтепати, баня, практика</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q7"> <span>Зоны на вилле и что в каждой</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q8"> <span>Декор: есть ли референсы</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q9"> <span>Дресс-код — финально</span></label></li>
+</ul></div>
+<div class="card q mine"><h3>Вилла и прошлые годы</h3><ul>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q10"> <span>Видео виллы (8 мин) и ночные фото</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q11"> <span>Фото и видео с НГ 2024 и 2025, можно ли показывать гостей</span></label></li>
+</ul></div>
+<div class="card q mine"><h3>Билеты</h3><ul>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q12"> <span>Цены и количество во 2-й и 3-й волне (Богдан)</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q13"> <span>Дата старта и конца 1-й волны</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q14"> <span>Ссылка на бот</span></label></li>
+</ul></div>
+</div>
+
+<h2>Осталось без ответа</h2>
+<div class="grid">
+<div class="card q"><ul>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q15"> <span><b>Telegram-канал:</b> ведём или нет, кто: Даша или комьюнити-менеджер. Олег: нужна рубрика из 20–30 постов (дресс-код, лайн-ап, декор, партнёры). Ответ Саши на созвоне не расслышан — переспросить</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q16"> <span><b>Видеоприглашение:</b> кто актёр, кто видеограф, бюджет (Саша)</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q17"> <span><b>Bali FM:</b> сколько стоит, кто договаривается</span></label></li>
+<li><label class="cq"><input type="checkbox" class="ck" data-id="q18"> <span><b>Трек на фон анонса:</b> какой — Олег или диджей</span></label></li>
+</ul></div>
+</div>
+
+<p class="cap" id="plan">Актуальный план → <a href="#kp">Контент-план</a>.</p>
+</div>
+</section>
+
+<section class="page" id="p-upakovka" hidden>
+<div class="n2">
+<h1>Упаковка профиля</h1>
+<p class="lead">Как оформлены аккаунты из подборки Олега. Наш профиль — после согласования стиля.</p>
+<h2>Наш вариант · черновик</h2><div class="vrow af av"><figure><a href="i/aw_1.jpg"><img src="i/aw_1.jpg" alt="Аватарка" loading="lazy"></a><figcaption>Аватарка · серебряная R с крыльями, светлое небо</figcaption></figure></div><p class="cap">Хайлайты: Resonance · EDEN · Tickets · Villa · Lineup · FAQ</p><a href="i/hw_all.jpg"><img src="i/hw_all.jpg" alt="Хайлайты" style="max-width:560px;width:100%;border-radius:10px;display:block"></a>
+
+
+
+<details class="fold"><summary>Прошлые буквы R и хайлайты · черновики, не согласованы (нажми, чтобы открыть)</summary>
+<h2>Аватарка · новогодние варианты</h2><p class="note">Разные шрифты, материалы и цвета, в каждой — глаз. Нажми, чтобы открыть крупно.</p><div class="vrow af axs"><figure><a href="i/ax_1.jpg"><img src="i/ax_1.jpg" alt="Надутый хром, глаз в букве, шары" loading="lazy"></a><figcaption>1 · Надутый хром, глаз в букве, шары</figcaption></figure><figure><a href="i/ax_2.jpg"><img src="i/ax_2.jpg" alt="Ледяная R с инеем, снег" loading="lazy"></a><figcaption>2 · Ледяная R с инеем, снег</figcaption></figure><figure><a href="i/ax_3.jpg"><img src="i/ax_3.jpg" alt="Перламутр, золотое кольцо-гирлянда" loading="lazy"></a><figcaption>3 · Перламутр, золотое кольцо-гирлянда</figcaption></figure><figure><a href="i/ax_4.jpg"><img src="i/ax_4.jpg" alt="Голографический хром, салют, светлый фон" loading="lazy"></a><figcaption>4 · Голографический хром, салют, светлый фон</figcaption></figure><figure><a href="i/ax_5.jpg"><img src="i/ax_5.jpg" alt="R в стеклянном шаре с крыльями" loading="lazy"></a><figcaption>5 · R в стеклянном шаре с крыльями</figcaption></figure><figure><a href="i/ax_6.jpg"><img src="i/ax_6.jpg" alt="Готическая R, омела и ель" loading="lazy"></a><figcaption>6 · Готическая R, омела и ель</figcaption></figure></div><style>.vrow.axs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}.vrow.axs img{border-radius:50%}</style>
+<details class="fold"><summary>R с кольцом, светлые (кодом)</summary><p class="note">Светлые фоны, серебряная R и тонкое кольцо. Сделано настоящими шрифтами, без нейросети. Нажми, чтобы открыть крупно.</p><div class="vrow af rvs"><figure><a href="i/rv_1.jpg"><img src="i/rv_1.jpg" alt="Instrument Serif · белый" loading="lazy"></a><figcaption>1 · Instrument Serif · белый</figcaption></figure><figure><a href="i/rv_2.jpg"><img src="i/rv_2.jpg" alt="Bodoni · перламутр" loading="lazy"></a><figcaption>2 · Bodoni · перламутр</figcaption></figure><figure><a href="i/rv_3.jpg"><img src="i/rv_3.jpg" alt="Playfair курсив · небо" loading="lazy"></a><figcaption>3 · Playfair курсив · небо</figcaption></figure><figure><a href="i/rv_4.jpg"><img src="i/rv_4.jpg" alt="Cinzel · слоновая кость" loading="lazy"></a><figcaption>4 · Cinzel · слоновая кость</figcaption></figure><figure><a href="i/rv_5.jpg"><img src="i/rv_5.jpg" alt="Italiana · белый" loading="lazy"></a><figcaption>5 · Italiana · белый</figcaption></figure><figure><a href="i/rv_6.jpg"><img src="i/rv_6.jpg" alt="Marcellus · небо" loading="lazy"></a><figcaption>6 · Marcellus · небо</figcaption></figure><figure><a href="i/rv_7.jpg"><img src="i/rv_7.jpg" alt="Cormorant · перламутр" loading="lazy"></a><figcaption>7 · Cormorant · перламутр</figcaption></figure><figure><a href="i/rv_8.jpg"><img src="i/rv_8.jpg" alt="Pinyon Script · слоновая кость" loading="lazy"></a><figcaption>8 · Pinyon Script · слоновая кость</figcaption></figure><figure><a href="i/rv_9.jpg"><img src="i/rv_9.jpg" alt="Unbounded · белый" loading="lazy"></a><figcaption>9 · Unbounded · белый</figcaption></figure><figure><a href="i/rv_10.jpg"><img src="i/rv_10.jpg" alt="Michroma · небо" loading="lazy"></a><figcaption>10 · Michroma · небо</figcaption></figure><figure><a href="i/rv_11.jpg"><img src="i/rv_11.jpg" alt="Bodoni курсив · перламутр" loading="lazy"></a><figcaption>11 · Bodoni курсив · перламутр</figcaption></figure><figure><a href="i/rv_12.jpg"><img src="i/rv_12.jpg" alt="Great Vibes · слоновая кость" loading="lazy"></a><figcaption>12 · Great Vibes · слоновая кость</figcaption></figure></div><style>.vrow.rvs{grid-template-columns:repeat(6,minmax(0,1fr));max-width:900px}.vrow.rvs img{border-radius:50%}@media(max-width:600px){.vrow.rvs{grid-template-columns:repeat(3,1fr)}}</style>
+</details>
+<h2>Варианты · аватарка</h2><p class="note">Новые — по обложкам, которые выбрал Олег.</p>
+<div class="vrow av"><figure><img src="i/av_1.jpg" alt="A · как №1: серебряная R, крылья, глаз" loading="lazy"><figcaption>A · как №1: серебряная R, крылья, глаз</figcaption></figure><figure><img src="i/av_2.jpg" alt="B · как №10: белая R, арки, сад" loading="lazy"><figcaption>B · как №10: белая R, арки, сад</figcaption></figure><figure><img src="i/av_3.jpg" alt="C · как №13: R из колец с глазами" loading="lazy"><figcaption>C · как №13: R из колец с глазами</figcaption></figure><figure><img src="i/av_4.jpg" alt="D · глаз с крыльями, маленькая R" loading="lazy"><figcaption>D · глаз с крыльями, маленькая R</figcaption></figure></div>
+<details class="fold"><summary>Прошлые версии аватарки</summary><div class="vrow av" style="margin-top:10px"><figure><img src="i/r_a.jpg" alt="v1 · кольца с глазами (сейчас в профиле)" loading="lazy"><figcaption>v1 · кольца с глазами (сейчас в профиле)</figcaption></figure><figure><img src="i/r_b.jpg" alt="v2" loading="lazy"><figcaption>v2</figcaption></figure><figure><img src="i/r2.jpg" alt="v3 · хром" loading="lazy"><figcaption>v3 · хром</figcaption></figure><figure><img src="i/r3.jpg" alt="v4 · хром" loading="lazy"><figcaption>v4 · хром</figcaption></figure></div></details>
+<h2>Варианты · хайлайты</h2>
+<p class="note"><b>1 · кольца с глазами</b></p><div class="ig-hl"><div><img src="i/hm_1.jpg" alt=""></div><div><img src="i/hm_2.jpg" alt=""></div><div><img src="i/hm_3.jpg" alt=""></div><div><img src="i/hm_4.jpg" alt=""></div><div><img src="i/hm_5.jpg" alt=""></div><div><img src="i/hm_6.jpg" alt=""></div></div>
+<p class="note"><b>2 · светлый хром</b></p><div class="ig-hl"><div><img src="i/hn_1.jpg" alt=""></div><div><img src="i/hn_2.jpg" alt=""></div><div><img src="i/hn_3.jpg" alt=""></div><div><img src="i/hn_4.jpg" alt=""></div><div><img src="i/hn_5.jpg" alt=""></div><div><img src="i/hn_6.jpg" alt=""></div></div>
+<p class="note"><b>3 · хром на тёмно-синем</b> (первые)</p><div class="ig-hl"><div><img src="i/hc_1.jpg" alt=""></div><div><img src="i/hc_2.jpg" alt=""></div><div><img src="i/hc_3.jpg" alt=""></div><div><img src="i/hc_4.jpg" alt=""></div><div><img src="i/hc_5.jpg" alt=""></div></div>
+</details>
+<style>.vrow.av{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px}.vrow.av img{border-radius:50%;aspect-ratio:1;object-fit:cover}</style>
+<h2>Аккаунты из подборки Олега</h2>
+<div class="prof">
+<div><img src="i/p_odyssey_festival.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/odyssey_festival/" target="_blank" rel="noopener"><b>@odyssey_festival</b></a><br>NEXT · 28.11 BALI · 31.10 BALI · ARCHIVE · LOOKS · ASIA · TICKETS · 31.12 NY<br><span>анонсы, прошлые события по датам, образы, билеты</span></p></div>
+<div><img src="i/p_thesnowlodgeaspen.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/thesnowlodgeaspen/" target="_blank" rel="noopener"><b>@thesnowlodgeaspen</b></a><br>NYE 26-27 · Dec 26 · Press · seen at · Après Ski · Jade Room<br><span>Новый год отдельно, пресса, гости, залы</span></p></div>
+<div><img src="i/p_somosnomadasvzla.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/somosnomadasvzla/" target="_blank" rel="noopener"><b>@somosnomadasvzla</b></a><br>TRANSCENDENCIA · ANIVERSARIO · RESET · SECRET · CANAL · EVENTS · TRIBU<br><span>события по названиям, канал, комьюнити</span></p></div>
+<div><img src="i/p_evolution.xperience.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/evolution.xperience/" target="_blank" rel="noopener"><b>@evolution.xperience</b></a><br>2026 · программа · 2025 · дресс-код<br><span>этот год, программа, прошлый год, дресс-код</span></p></div>
+<div><img src="i/p_hypebelgrade.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/hypebelgrade/" target="_blank" rel="noopener"><b>@hypebelgrade</b></a><br>Saturday · Friday · Wednesday<br><span>вечеринки по дням, шрифт на чёрном</span></p></div>
+<div><img src="i/p_kubarcelonaclub.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/kubarcelonaclub/" target="_blank" rel="noopener"><b>@kubarcelonaclub</b></a><br>This Week · Fundación<br><span>афиша недели, о клубе</span></p></div>
+<div><img src="i/p_setcasablanca.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/setcasablanca/" target="_blank" rel="noopener"><b>@setcasablanca</b></a><br>What's Next? · CB x BV<br><span>что дальше, коллаборация</span></p></div>
+<div><img src="i/p_panoramaeventplace.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/panoramaeventplace/" target="_blank" rel="noopener"><b>@panoramaeventplace</b></a><br>АКЦИИ · Новогодняя ночь · ДЕКАБРЬ · меню · корпоративы…<br><span>Новый год отдельной подборкой</span></p></div>
+<div><img src="i/p_champers.events.bali.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/champers.events.bali/" target="_blank" rel="noopener"><b>@champers.events.bali</b></a><br>Review · Events · How we work · Show · Full event management · Music & Lights · Bar<br><span>услуги, одинаковые круги со словами</span></p></div>
+<div><img src="i/p_argy.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/argy/" target="_blank" rel="noopener"><b>@argy</b></a><br>без хайлайтов</p></div>
+<div><img src="i/p_tusanatuse.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/tusanatuse/" target="_blank" rel="noopener"><b>@tusanatuse</b></a><br>без хайлайтов</p></div>
+<div><img src="i/p_wipasana.music.jpg" alt="" loading="lazy"><p><a href="https://www.instagram.com/wipasana.music/" target="_blank" rel="noopener"><b>@wipasana.music</b></a><br>без хайлайтов</p></div>
+</div>
+<p class="cap"><b>Чаще всего повторяются:</b> билеты, программа, отдельная подборка про NYE, образы / дресс-код, прошлые события.</p>
+</div>
+</section>
+
+
+
+
+
+
+<section class="page" id="p-paket" hidden>
+<div><h1>Что в работе до 8.12</h1><p class="lead">Объём пилота, о котором договорились. Новые идеи сверяем с этим списком.</p></div>
+<div class="yesno">
+<div class="box yes"><div class="lbl">Входит</div><ul>
+<li>Оформление профиля: шапка, аватар, закрепы, обложки сторис</li>
+<li>Визуальный стиль, первый анонс, сторис</li>
+<li>4 Reels</li>
+<li>4 карусели или поста</li>
+<li>Контент-план на 2 недели</li>
+<li>Аналитика рынка и аудитории</li>
+<li>Сценарии для совместных публикаций с блогерами</li>
+<li>Сценарии для съёмок на вилле</li>
+<li>Помощь в поиске блогеров и людей для съёмок</li>
+<li>Кастдев: короткие интервью с аудиторией</li>
+</ul></div>
+<div class="box no"><div class="lbl">Не входит, обсуждаем отдельно</div><ul>
+<li>Сами съёмки на вилле: дрон, оператор</li>
+<li>Ведение Telegram-канала и чата</li>
+<li>Таргетированная реклама</li>
+<li>Ведение блогеров и партнёров (это этап 2)</li>
+<li>Суперсложные видео-генерации (ИИ-концепты второго транша)</li>
+</ul></div>
+</div>
+<p class="note">Идея вне списка → сначала решаем, нужна ли она и зачем, потом кто делает.</p>
+</section>
+
+<section class="page" id="p-instagram" hidden>
+<div><h1>Как движется Instagram</h1><p class="lead">Каждый шаг начинается, когда закрыт предыдущий.</p></div>
+<div class="box"><ol class="flow">
+<li><b>Стиль.</b> Созвон 1.12: финальный вижн, шрифты, цвета.</li>
+<li><b>Анонс.</b> Видео-анонс в приоритете на обсуждение. Есть референсы Олега и черновик карусели.</li>
+<li><b>Упаковка.</b> Шапка, аватар, 3 закрепа (когда/где, билеты/волна, расписание), хайлайты.</li>
+<li><b>Пресейл.</b> Пост о старте продаж → комментарий-лидген → Telegram-чат → билеты.</li>
+<li><b>Контент-план.</b> От даты концепта агентства. До него только лёгкая упаковка, всё обратимо.</li>
+<li><b>Ритм 1–8.12.</b> Афиша или инфо → живое лицо → атмосфера виллы.</li>
+</ol></div>
+</section>
+
+<section class="page" id="p-stil" hidden>
+<div><h1>Стиль и вижн</h1><p class="lead">Как менялось направление: от первого вижна Олега к общему документу команды и вариантам ленты.</p></div>
+<div class="n2" id="v2"><h2 style="margin-top:0">Обложки Олега · шрифт как у ÆDEN · черновик</h2><p class="note">Картинки №1, №10, №13 без изменений, новый только шрифт: широкий жирный гротеск (как ÆDEN у Anyma) и простой гротеск для деталей. Текст: EDEN NYE 27 · by RESONANCE · Bali, Canggu. Первая — финальная: №1, горы заменены на вулкан Агунг. На №1 новогодней — шарики и снежинки. Нажми — откроется крупно.</p>
+<div class="vrow af" style="grid-template-columns:repeat(5,minmax(0,1fr))"><figure><a href="i/ae1a.jpg"><img src="i/ae1a.jpg" alt="№1 с вулканом Агунг" loading="lazy"></a><figcaption><b>№1 · вулкан Агунг · финал</b></figcaption></figure><figure><a href="i/ae1.jpg"><img src="i/ae1.jpg" alt="№1 с новогодними деталями" loading="lazy"></a><figcaption><b>№1 · новогодняя</b></figcaption></figure><figure><a href="i/ae1o.jpg"><img src="i/ae1o.jpg" alt="№1" loading="lazy"></a><figcaption>№1</figcaption></figure><figure><a href="i/ae2.jpg"><img src="i/ae2.jpg" alt="№10" loading="lazy"></a><figcaption>№10</figcaption></figure><figure><a href="i/ae3.jpg"><img src="i/ae3.jpg" alt="№13" loading="lazy"></a><figcaption>№13</figcaption></figure></div>
+<h2>Ориентир · обложки, которые выбрал Олег</h2><p class="note">№1, №10, №13 — на них равняем афишу, аватарку и ленту: ночь, Новый год, шрифт и глаза-сферы отсюда.</p><div class="pairs"><figure class="pair liked"><div class="num">№1</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/d2a618d1ae.jpg" alt="Референс и наш вариант №1"><figcaption><b>№1.</b> THE NEW EDEN (ChatGPT) — Instrument Serif<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair liked"><div class="num">№10</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/e65ef47aa4.jpg" alt="Референс и наш вариант №10"><figcaption><b>№10.</b> Evolution — Playfair Italic<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair liked"><div class="num">№13</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/42c696e30e.jpg" alt="Референс и наш вариант №13"><figcaption><b>№13.</b> NEWORLD красный — Archivo Black<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure></div>
+<h2>Выбрано · афиша по правкам Олега</h2>
+<p class="note">Глаз · хромовые буквы как в №12 · by Resonance · новогодние игрушки из №2 · без лайн-апа. Слева направо — от первой версии к последней.</p>
+<div class="vrow af"><figure><a href="i/af2_b.jpg" target="_blank" rel="noopener"><img src="i/af2_b.jpg" alt="v2 · игрушки ниже глаза" loading="lazy"></a><figcaption>v2 · игрушки ниже глаза</figcaption></figure><figure><a href="i/af3.jpg" target="_blank" rel="noopener"><img src="i/af3.jpg" alt="v3 · цветные игрушки" loading="lazy"></a><figcaption>v3 · цветные игрушки</figcaption></figure><figure><a href="i/af4.jpg" target="_blank" rel="noopener"><img src="i/af4.jpg" alt="v4" loading="lazy"></a><figcaption>v4 · светлый хром как в №12</figcaption></figure><figure><a href="i/af5.jpg" target="_blank" rel="noopener"><img src="i/af5.jpg" alt="v5" loading="lazy"></a><figcaption>v5 · by Resonance на тёмной подложке</figcaption></figure><figure><a href="i/af6.jpg"><img src="i/af6.jpg" alt="v6" loading="lazy"></a><figcaption><b>v6 · by Resonance внизу, без рамки, без человечка и козы</b></figcaption></figure></div><p class="cap">Нажми на афишу — откроется в полном размере.</p><details class="fold"><summary>v1</summary><div class="vrow af" style="margin-top:10px"><figure><a href="i/af2_a.jpg" target="_blank" rel="noopener"><img src="i/af2_a.jpg" alt="v1 · игрушки по краям" loading="lazy"></a><figcaption>v1 · игрушки по краям</figcaption></figure></div></details>
+</div>
+<style>.vrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:820px}.vrow img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}.vrow.rr{max-width:560px}.vrow.rr img{border-radius:50%}.n2 figure{margin:0}.n2 figcaption{font-size:12px;margin-top:4px}
+.igp{max-width:420px;background:#fff;color:#111;border:1px solid var(--line);border-radius:16px;padding:14px 0 0;overflow:hidden}.igp-top{display:flex;gap:16px;align-items:center;padding:0 14px}.igp-top img{width:72px;height:72px;border-radius:50%}.igp-top span{display:block;font-size:12px;color:#666}.igp-bio{font-size:13px;padding:10px 14px}.igp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.igp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.n2 label.cq{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.n2 label.cq input{margin-top:3px;flex:none}.n2 label.cq:has(input:checked) span{text-decoration:line-through;opacity:.55}</style>
+
+<h2 id="anonsy">Варианты обложек анонса: конкурент → наш, 28.11</h2>
+<p class="note"><b>Зелёным отмечены варианты, которые выбрал Олег: №1, №10, №13.</b> Каждый вариант повторяет шрифт и расположение текста у конкурента, но с нашими словами. Выберите номер, который нравится больше всего. Пока ничего не утверждено; выбранный вариант потом переносим на видео.</p>
+<div class="pairs"><figure class="pair liked"><div class="num">№1</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/d2a618d1ae.jpg" alt="Референс и наш вариант №1"><figcaption><b>№1.</b> THE NEW EDEN (ChatGPT) — Instrument Serif<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№2</div><img loading="lazy" src="media/362543f88f.jpg" alt="Референс и наш вариант №2"><figcaption><b>№2.</b> Атланта — Monsieur La Doulaise + Anton с красной обводкой<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№3</div><img loading="lazy" src="media/f97fb303db.jpg" alt="Референс и наш вариант №3"><figcaption><b>№3.</b> New Year Carnival — Anton<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№4</div><img loading="lazy" src="media/6673ac11c7.jpg" alt="Референс и наш вариант №4"><figcaption><b>№4.</b> Odyssey — Unbounded контур + Manrope<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№5</div><img loading="lazy" src="media/871bdc3b92.jpg" alt="Референс и наш вариант №5"><figcaption><b>№5.</b> NOMADAS — Marcellus, объёмное золото<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№6</div><img loading="lazy" src="media/950f39a1bb.jpg" alt="Референс и наш вариант №6"><figcaption><b>№6.</b> NEWORLD — Archivo Expanded Black<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№7</div><img loading="lazy" src="media/96742ec6b4.jpg" alt="Референс и наш вариант №7"><figcaption><b>№7.</b> РЕЙС 2027 — Playfair Display<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№8</div><img loading="lazy" src="media/74f9685d4a.jpg" alt="Референс и наш вариант №8"><figcaption><b>№8.</b> CHASING 2027 — Italiana + золото<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№9</div><img loading="lazy" src="media/618e023634.jpg" alt="Референс и наш вариант №9"><figcaption><b>№9.</b> Snow Lodge — Manrope по краям<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair liked"><div class="num">№10</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/e65ef47aa4.jpg" alt="Референс и наш вариант №10"><figcaption><b>№10.</b> Evolution — Playfair Italic<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№11</div><img loading="lazy" src="media/0344437082.jpg" alt="Референс и наш вариант №11"><figcaption><b>№11.</b> New Years Eve — Monsieur La Doulaise<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair"><div class="num">№12</div><img loading="lazy" src="media/9b159ae517.jpg" alt="Референс и наш вариант №12"><figcaption><b>№12.</b> hype NYE — Manrope + металлический хром<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure><figure class="pair liked"><div class="num">№13</div><div class="liked-tag">Олегу нравится</div><img loading="lazy" src="media/42c696e30e.jpg" alt="Референс и наш вариант №13"><figcaption><b>№13.</b> NEWORLD красный — Archivo Black<br><span>слева — конкурент, справа — наш вариант</span></figcaption></figure></div>
+<style>.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.pair{margin:0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}.pair img{width:100%;height:auto;display:block;border-radius:6px}.pair figcaption{font-size:13px;margin-top:6px}.pair figcaption span{color:var(--mute);font-size:12px}.num{position:absolute;top:14px;left:14px;background:var(--accent);color:var(--bg);font-weight:700;border-radius:99px;padding:2px 10px;font-size:14px}</style>
+
+
+
+<h2>Исходники для анонса (красная метка), 28.11</h2>
+<p class="note">Наши исходники: 3 видео и 4 картинки, у каждого номер. На любой из них можно перенести выбранный вариант анонса.</p>
+<div class="gallery">
+<figure><video src="media/c065e613a1.mp4" poster="media/1f1b27d11d.jpg" muted loop playsinline controls></video><figcaption>Исходник 1: Видео bxeiJth5Y2 (+ оранжевая метка)</figcaption></figure>
+<figure><video src="media/87da31ab04.mp4" poster="media/52933b1a53.jpg" muted loop playsinline controls></video><figcaption>Исходник 2: Видео 3zrI1NVREY</figcaption></figure>
+<figure><video src="media/6cc6b6f857.mp4" poster="media/10fb2050d3.jpg" muted loop playsinline controls></video><figcaption>Исходник 3: Видео 1loZoJnr4r</figcaption></figure>
+<figure><img src="media/1cd3b32fe4.jpg" alt=""><figcaption>Исходник 4: Хромированный глаз с крыльями</figcaption></figure>
+<figure><img src="media/e3af1b38d5.jpg" alt=""><figcaption>Исходник 5: Небесный организм</figcaption></figure>
+<figure><img src="media/18fc92beec.jpg" alt=""><figcaption>Исходник 6: Запретное яблоко</figcaption></figure>
+<figure><img src="media/8c3b0510d1.jpg" alt=""><figcaption>Исходник 7: Ангел у входа</figcaption></figure>
+</div>
+
+<h2>THE NEW EDEN — документ команды</h2>
+<div class="box"><p>Временный мир на вилле: природа, архитектура, свет, музыка, люди. Рай будущего, где живая зелень и технологичные детали вместе. Палитра: тёплый белый, зелёный, серебро, графит. Четыре зоны: Portal, Oasis, Frequency, Club Room. Дресс-код: elegant futurism.</p>
+<div class="files" style="margin-top:10px"><a href="#dokumenty" onclick="openDoc('THE-NEW-EDEN-документ-команды')">Документ THE NEW EDEN</a></div></div>
+<div class="gallery">
+<figure><img src="media/e90cef23e5.jpg" alt=""><figcaption>Portal</figcaption></figure>
+<figure><img src="media/b6b52424f3.jpg" alt=""><figcaption>Oasis</figcaption></figure>
+<figure><img src="media/b349b4895b.jpg" alt=""><figcaption>Frequency</figcaption></figure>
+<figure><img src="media/174a8eb45a.jpg" alt=""><figcaption>Club Room</figcaption></figure>
+<figure><img src="media/87f3681d1d.jpg" alt=""><figcaption>Рассвет</figcaption></figure>
+</div>
+
+<details class="fold"><summary>Первые пробы и ранние вижны, 25–27.11</summary><h2>0. Первые пробы, 25.11</h2>
+<p class="note">Первые варианты на согласовании, чтобы поймать настроение: 1 тёплая ночь, 2 кобальт, 3 хромовая ночь. Олегу ближе 2 (тёплый, но заезженный) и 3 (в яблочко, но нужно больше души).</p>
+<img src="media/8ac13e0411.jpg" alt="Первые три варианта ленты" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+
+<h2>1. CHROME EDEN — первый вижн Олега, 25.11</h2>
+<p class="note">Год Козы + Эдем. Персонаж-козёл с нимбом, хромовая R, ночь у бассейна, диско-шары, свечи. Дальше Олег выбрал другие цвета, идея перешла в THE NEW EDEN.</p>
+<div class="gallery">
+<figure><img src="media/5d1c9d3418.jpg" alt=""><figcaption>Концепт Олега</figcaption></figure>
+<figure><img src="media/fc3186e81c.jpg" alt=""><figcaption>Символ: Коза</figcaption></figure>
+<figure><img src="media/53bdc08afb.jpg" alt=""><figcaption>Хромовая R</figcaption></figure>
+<figure><img src="media/ec9245375f.jpg" alt=""><figcaption>Ночь у бассейна</figcaption></figure>
+<figure><img src="media/9ac2dd4b60.jpg" alt=""><figcaption>Лаунж</figcaption></figure>
+</div>
+
+<h2>3. Варианты ленты A–D</h2>
+<p class="note">Как может выглядеть профиль. Предварительно выбрана D: THE NEW EDEN на реальной вилле. Финал — на созвоне 1.12.</p>
+<div class="feeds">
+<figure style="margin:0"><img src="media/d0d0c23d5a.jpg" alt="Лента A"><figcaption>A</figcaption></figure>
+<figure style="margin:0"><img src="media/438ab9a1ed.jpg" alt="Лента B"><figcaption>B</figcaption></figure>
+<figure style="margin:0"><img src="media/624d47a620.jpg" alt="Лента C"><figcaption>C</figcaption></figure>
+<figure style="margin:0"><img src="media/ef05948299.jpg" alt="Лента D"><figcaption>D — предварительно выбрана</figcaption></figure>
+</div>
+
+<h2>4. Обложки анонса</h2>
+<div class="gallery">
+<figure><img src="media/2ff47f320d.jpg" alt=""><figcaption>1</figcaption></figure>
+<figure><img src="media/4609025143.jpg" alt=""><figcaption>2</figcaption></figure>
+<figure><img src="media/8eee0505a5.jpg" alt=""><figcaption>3</figcaption></figure>
+<figure><img src="media/2921f2a855.jpg" alt=""><figcaption>4</figcaption></figure>
+<figure><img src="media/4c28efeb34.jpg" alt=""><figcaption>5</figcaption></figure>
+<figure><img src="media/8379b5127c.jpg" alt=""><figcaption>6</figcaption></figure>
+</div>
+<div class="files"><a href="#dokumenty" onclick="openDoc('брендбук-v2')">Брендбук v2</a></div>
+</details>
+</section>
+
+<section class="page" id="p-resheniya" hidden>
+<div><h1>Решения по дням</h1><p class="lead">Что команда согласовала.</p></div>
+<div class="tl">
+<div class="box"><div class="date">25.11</div><div>Название EDEN NYE 2027 by RESONANCE · 31.12 · вилла Sapta Bayu. Олег выбрал CHROME EDEN, «чуть больше души».</div></div>
+<div class="box"><div class="date">26.11</div><div>Пришёл документ THE NEW EDEN. Статуй не будет. Главный символ (буква R) и световая арка — позже. Нравится формат погружения.</div></div>
+<div class="box"><div class="date">27.11</div><div>Ролики разные: генерации, живые приглашения, микс. Нужен срочный анонс + пресейл, лидген в Telegram-чат. Предварительный стиль — лента D.</div></div>
+<div class="box"><div class="date">27.11</div><div>Текст анонса утверждён: где, кто, музыка, рассвет, что в билете, Wave 1. Пресейл: другой шрифт у «Новый год среди своих» и фото с эмоциями людей.</div></div>
+<div class="box"><div class="date">28.11</div><div>В команде новый советник по стилю — Екатерина. Финальный стиль решаем на созвоне 1.12. Анонс пробуем видео вместо карусели.</div></div>
+</div>
+</section>
+
+<section class="page" id="p-konkurenty" hidden>
+<div><h1>Конкуренты</h1><p class="lead">Что нравится, что нет, что берём себе.</p></div>
+<div class="files"><a href="#dokumenty" onclick="openDoc('исследование-рынка-и-конкурентов')">Исследование рынка и конкурентов</a><a href="#dokumenty" onclick="openDoc('разбор-профилей-конкурентов')">Разбор профилей</a></div>
+<div class="box comp"><img src="media/93ebb855fe.jpg" alt="Лента Savaya"><div><h2>Savaya · 556 тыс.</h2><div class="yesno"><div class="yes"><div class="lbl">Берём</div><ul><li>3 закрепа: календарь и главное событие</li><li>Одна палитра и один шрифт</li><li>Хайлайты: расписание, бронь, FAQ</li></ul></div><div class="no"><div class="lbl">Не берём</div><ul><li>Люди без лиц, одни силуэты</li></ul></div></div></div></div>
+<div class="box comp"><img src="media/ee0fbe4362.jpg" alt="Лента FINNS"><div><h2>FINNS · 642 тыс.</h2><div class="yesno"><div class="yes"><div class="lbl">Берём</div><ul><li>Волна продаж на афише: «second release», «selling fast»</li><li>Афиша чередуется с живыми лицами</li></ul></div><div class="no"><div class="lbl">Не берём</div><ul><li>Кричащие цвета и много рекламы партнёров</li></ul></div></div></div></div>
+<div class="box comp"><img src="media/23b850afcf.jpg" alt="Лента Slavic Vibe"><div><h2>Slavic Vibe · 958</h2><p class="note">Прямой конкурент на 31.12, тоже вилла.</p><div class="yesno"><div class="yes"><div class="lbl">Берём</div><ul><li>Тёплые лица, «все свои»</li></ul></div><div class="no"><div class="lbl">Не берём</div><ul><li>Слабый визуал, одинаковые хайлайты</li></ul></div></div></div></div>
+<div class="box comp"><img src="media/72527f1532.jpg" alt="Лента Anyma"><div><h2>Anyma · ÆDEN · 4 млн</h2><p class="note">Референс из документа THE NEW EDEN.</p><div class="yesno"><div class="yes"><div class="lbl">Берём</div><ul><li>Цельную вселенную и один сильный символ на кадр</li></ul></div><div class="no"><div class="lbl">Не берём</div><ul><li>Копировать CGI-эстетику и LED-экраны</li></ul></div></div></div></div>
+</section>
+
+<section class="page" id="p-villa" hidden>
+<div><h1>Вилла Sapta Bayu</h1><p class="lead">Реальные кадры. Вилла узнаётся в каждом визуале.</p></div>
+<h2>Прошлая вечеринка</h2><div class="vids"><figure><img src="media/b4bfdb842e.jpg" alt="Кадр прошлой вечеринки" class="vimg"><figcaption>Кадр из видео прошлого ивента (50 с). Само видео — в папке проекта</figcaption></figure></div>
+<h2>Фото виллы</h2>
+<div class="gallery wide">
+<figure><img src="media/55048eeb3b.jpg" alt=""><figcaption>Ночь, бассейн</figcaption></figure>
+<figure><img src="media/cd72e2a714.jpg" alt=""><figcaption>Закат, сад</figcaption></figure>
+<figure><img src="media/6f8189019e.jpg" alt=""><figcaption>Шезлонги</figcaption></figure>
+<figure><img src="media/7421a2fdc4.jpg" alt=""><figcaption>Длинный бассейн</figcaption></figure>
+<figure><img src="media/f4d192d774.jpg" alt=""><figcaption>Пальмы</figcaption></figure>
+<figure><img src="media/70e98794d9.jpg" alt=""><figcaption>Ночной сад</figcaption></figure>
+<figure><img src="media/2b5e28233c.jpg" alt=""><figcaption>Лаунж-бар</figcaption></figure>
+<figure><img src="media/18f2adc928.jpg" alt=""><figcaption>Лаунж</figcaption></figure>
+<figure><img src="media/35a1dc5729.jpg" alt=""><figcaption>Терраса</figcaption></figure>
+</div>
+</section>
+
+<section class="page" id="p-rezultaty" hidden>
+<div><h1>Результаты</h1><p class="lead">Цифры появятся после первых публикаций.</p></div>
+<div class="row">
+<div class="box"><div class="lbl">Охват</div><div class="big">—</div></div>
+<div class="box"><div class="lbl">Переходы в Telegram</div><div class="big">—</div></div>
+<div class="box"><div class="lbl">Заявки</div><div class="big">—</div></div>
+<div class="box"><div class="lbl">Билеты</div><div class="big">—</div></div>
+</div>
+</section>
+
+
+<section class="page" id="p-dokumenty" hidden>
+<div><h1>Документы</h1><p class="lead">Всё, что собрали, открывается прямо здесь. Нажми на документ, страницы листаются вниз.</p></div>
+<details class="box doc" id="d-THE-NEW-EDEN-документ-команды"><summary><h2>Документ THE NEW EDEN</h2><span class="note">2 стр. · нажми, чтобы открыть</span></summary><div class="pages"><img loading="lazy" src="media/b8deb07ad3.jpg" alt="Документ THE NEW EDEN, стр. 1"><img loading="lazy" src="media/f836b0c4b5.jpg" alt="Документ THE NEW EDEN, стр. 2"></div></details><details class="box doc" id="d-брендбук-v2"><summary><h2>Брендбук v2 · отсеян</h2><span class="note">Не используем: концепт пересобран под THE NEW EDEN. 11 стр. · нажми, чтобы открыть</span></summary><div class="pages"><img loading="lazy" src="media/6b94498f40.jpg" alt="Брендбук v2, стр. 1"><img loading="lazy" src="media/c9fc448077.jpg" alt="Брендбук v2, стр. 2"><img loading="lazy" src="media/ede4ea5c84.jpg" alt="Брендбук v2, стр. 3"><img loading="lazy" src="media/ac78d402c8.jpg" alt="Брендбук v2, стр. 4"><img loading="lazy" src="media/0addf01258.jpg" alt="Брендбук v2, стр. 5"><img loading="lazy" src="media/7dcab431ca.jpg" alt="Брендбук v2, стр. 6"><img loading="lazy" src="media/c65578c771.jpg" alt="Брендбук v2, стр. 7"><img loading="lazy" src="media/8f46da6515.jpg" alt="Брендбук v2, стр. 8"><img loading="lazy" src="media/dbfc8ef16e.jpg" alt="Брендбук v2, стр. 9"><img loading="lazy" src="media/cfd5559e48.jpg" alt="Брендбук v2, стр. 10"><img loading="lazy" src="media/6565f3c187.jpg" alt="Брендбук v2, стр. 11"></div></details><details class="box doc" id="d-исследование-рынка-и-конкурентов"><summary><h2>Исследование рынка и конкурентов</h2><span class="note">3 стр. · нажми, чтобы открыть</span></summary><div class="pages"><img loading="lazy" src="media/6138fe5e0f.jpg" alt="Исследование рынка и конкурентов, стр. 1"><img loading="lazy" src="media/3c2fd94c53.jpg" alt="Исследование рынка и конкурентов, стр. 2"><img loading="lazy" src="media/dfa9559ef9.jpg" alt="Исследование рынка и конкурентов, стр. 3"></div></details><details class="box doc" id="d-разбор-профилей-конкурентов"><summary><h2>Разбор профилей конкурентов</h2><span class="note">7 стр. · нажми, чтобы открыть</span></summary><div class="pages"><img loading="lazy" src="media/054fd984be.jpg" alt="Разбор профилей конкурентов, стр. 1"><img loading="lazy" src="media/17e7b0d068.jpg" alt="Разбор профилей конкурентов, стр. 2"><img loading="lazy" src="media/8a0cc02e68.jpg" alt="Разбор профилей конкурентов, стр. 3"><img loading="lazy" src="media/67396c23df.jpg" alt="Разбор профилей конкурентов, стр. 4"><img loading="lazy" src="media/ae4ff50e10.jpg" alt="Разбор профилей конкурентов, стр. 5"><img loading="lazy" src="media/633ab10fc0.jpg" alt="Разбор профилей конкурентов, стр. 6"><img loading="lazy" src="media/e3acbb60d2.jpg" alt="Разбор профилей конкурентов, стр. 7"></div></details>
+</section>
+
+<section class="page" id="p-bilety" hidden>
+<div><h1>Билеты и тарифы</h1><p class="lead">От Олега, 25.11. Цены примерные, точные будут на днях.</p></div>
+<div class="box"><div class="lbl">Волны продаж</div><p>Три волны. Каждая закрывается, когда продан лимит или прошло 7 дней, что раньше.</p>
+<div class="scroll"><table class="tasks"><tr><th>Волна</th><th>Стандарт (парни / девушки)</th><th>VIP (парни / девушки)</th><th>Мест за столами</th></tr>
+<tr><td>1</td><td>200 / 150 $ · 30 шт.</td><td>400 / 350 $ · 5 шт.</td><td>3</td></tr>
+<tr><td>2</td><td>250 / 200 $ · 50 шт.</td><td>450 / 400 $ · 10 шт.</td><td>7</td></tr>
+<tr><td>3</td><td>300 / 250 $ · 70 шт.</td><td>500 / 450 $ · 15 шт.</td><td>10</td></tr></table></div>
+<p class="note">Основной вечер — 200 мест: 150 стандарт, 30 VIP, 20 за столами. Базовый сценарий — продаём ~90%: 135 / 27 / 18.</p></div>
+<div class="row">
+<div class="box"><div class="lbl">Стандарт</div><p>Вход на вечер 31-го, фуршет и еда, безлимитный безалкогольный бар и чай, вся программа, вилла до 06:00. Алкоголь отдельно, у партнёра с лицензией.</p></div>
+<div class="box"><div class="lbl">VIP</div><p>Всё из стандарта + вход без очереди, диваны и стол в зоне с кондиционером, улучшенный кейтеринг, закрытый VIP-чат, закрытая практика 1 января, скидка на баню, подарок. Возможно — лежачая чилл-зона.</p></div>
+<div class="box"><div class="lbl">Стол</div><p>Группа от 4–5 человек покупает VIP и доплачивает +100 $ с человека (минимум +50 $). Стол на танцполе до 02:00, потом диван в клаб-руме. Своё меню, официант; шампанское и вино за доплату. 3–4 стола, 15–20 мест.</p></div>
+<div class="box"><div class="lbl">Афтепати</div><p>01:00–06:00, второй танцпол, три диджея (Слава Ли, Изотов + ещё один). 100–150 билетов: первые 50 по 70 $, дальше 100 $. Продажа — за 3 дня до НГ или после продажи основных мест. Только безалкогольный бар.</p></div>
+<div class="box"><div class="lbl">Full Pack</div><p>6 спален, 12 человек, сверх 200 мест. Комната на двоих на 4 ночи (30.12–3.01) с завтраком, закрытый ужин 30.12, два VIP-билета и большой стол, баня 1.01. Мастер-спальня 2 000 $ (2 шт.), обычная 1 500 $ (4 шт.). Катамаран не входит.</p></div>
+<div class="box"><div class="lbl">Отдельные билеты</div><p>Ужин 30.12 — 20 мест по 100 $. Баня 1.01 — 30 мест по 30 $ + 10–12 бесплатно для проживающих. Катамаран — отдельное событие.</p></div>
+</div>
+<div class="box"><div class="lbl">Логистика</div><p>Парковка маленькая: машины не вариант, только байки. Гостям — такси.</p></div>
+</section>
+
+<section class="page" id="p-refy" hidden>
+<div><h1>Референсы</h1><p class="lead">Нажми на кадр — откроется в Instagram. Как оформлены эти аккаунты → <a href="#upakovka">Упаковка</a>.</p></div>
+<h2 id="r-oleg">От Олега · 29.11 · для Reels</h2><p class="note">Олег прислал два примера: какой вайб хотим в Reels «Среди своих» и как снять живое приглашение.</p><div class="refpics"><a href="https://www.instagram.com/reel/DSU-PoUjLUg/" target="_blank" rel="noopener"><img src="i/ref_simach.jpg" alt="SIMACH и ZORKA"></a><a href="https://www.instagram.com/reel/DfKhlnbpTck/" target="_blank" rel="noopener"><img src="i/n_DfKhlnbpTck.jpg" alt="Живое приглашение"></a></div>
+<div class="row">
+<div class="box"><div class="lbl">Атмосфера · SIMACH и ZORKA</div><p>Олег выделил два эпизода из уже сохранённого ролика. На кадрах — тёплый локальный свет, нарядные гости и камерное ощущение компании. Для EDEN: люди общаются и танцуют на ночной вилле, крупные планы лиц и деталей. Ссылка на ролик есть в галерее ниже.</p></div>
+<div class="box"><div class="lbl">Формат · живое приглашение</div><p>Олег предлагает начать с контраста с типичным новогодним сценарием и назвать идею вечеринки. Рабочий вариант для обсуждения: «Новый год среди своих. На одну ночь превращаем виллу в Чангу в EDEN». Снять обращение организатора в камеру, показать виллу и людей, закончить датой и подтверждённым способом попасть.</p><p><a href="https://www.instagram.com/reel/DfKhlnbpTck/" target="_blank" rel="noopener">Открыть Reel Олега</a></p></div>
+</div>
+<h2 id="r-new">Новая подборка от Олега · 29.11 · анонсы</h2><p class="note">Как другие анонсируют NYE. По ним сделаны варианты обложек → <a href="#anonsy">Стиль</a>. Профили этих аккаунтов → <a href="#upakovka">Упаковка</a>.</p><div class="vids"><figure><a href="https://www.instagram.com/reel/DfUczDYMNMB/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DfUczDYMNMB.jpg" alt=""><span>▶</span></a><figcaption><b>hype NYE</b> · @hypebelgrade</figcaption></figure><figure><a href="https://www.instagram.com/reel/Dd19vVCquJP/" target="_blank" rel="noopener" class="vlink"><img src="i/n_Dd19vVCquJP.jpg" alt=""><span>▶</span></a><figcaption><b>ANOTR NYE'27</b> · @thesnowlodgeaspen</figcaption></figure><figure><a href="https://www.instagram.com/reel/DdZHZZmt23M/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DdZHZZmt23M.jpg" alt=""><span>▶</span></a><figcaption><b>NEWORLD</b> · @argy</figcaption></figure><figure><a href="https://www.instagram.com/reel/DeMuH89IK13/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DeMuH89IK13.jpg" alt=""><span>▶</span></a><figcaption><b>New Years Eve</b> · @kubarcelonaclub</figcaption></figure><figure><a href="https://www.instagram.com/reel/Ddr9LPoRj7M/" target="_blank" rel="noopener" class="vlink"><img src="i/n_Ddr9LPoRj7M.jpg" alt=""><span>▶</span></a><figcaption><b>Chasing 2027</b> · @setcasablanca</figcaption></figure><figure><a href="https://www.instagram.com/reel/DbaQ5V9NAH3/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DbaQ5V9NAH3.jpg" alt=""><span>▶</span></a><figcaption><b>Prime Evolution</b> · @evolution.xperience</figcaption></figure><figure><a href="https://www.instagram.com/reel/Df-czVfz7Zx/" target="_blank" rel="noopener" class="vlink"><img src="i/n_Df-czVfz7Zx.jpg" alt=""><span>▶</span></a><figcaption><b>Nomadas</b> · @somosnomadasvzla</figcaption></figure><figure><a href="https://www.instagram.com/reel/DeMFc3HOokZ/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DeMFc3HOokZ.jpg" alt=""><span>▶</span></a><figcaption><b>Odyssey Halloween</b> · @odyssey_festival</figcaption></figure><figure><a href="https://www.instagram.com/reel/DfPaaG3Mj3R/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DfPaaG3Mj3R.jpg" alt=""><span>▶</span></a><figcaption><b>Рейс 2027</b> · @panoramaeventplace</figcaption></figure><figure><a href="https://www.instagram.com/reel/Cy5l-e3xWh-/" target="_blank" rel="noopener" class="vlink"><img src="i/n_Cy5l-e3xWh-.jpg" alt=""><span>▶</span></a><figcaption><b>Hologram</b> · @champers.events.bali</figcaption></figure><figure><a href="https://www.instagram.com/reel/DAX_cG0yZf2/" target="_blank" rel="noopener" class="vlink"><img src="i/n_DAX_cG0yZf2.jpg" alt=""><span>▶</span></a><figcaption><b>Epic Party</b> · @champers.events.bali</figcaption></figure></div>
+<h2 id="r-anons">Видео-анонс</h2><div class="vids"><figure><a href="https://www.instagram.com/reel/DerqIGutL8K/" target="_blank" rel="noopener" class="vlink"><img src="media/631dfab885.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Главный реф (Даша): «сделаем такой видос?»</figcaption></figure><figure><a href="https://www.instagram.com/reel/DU6MAunEri1/" target="_blank" rel="noopener" class="vlink"><img src="media/89fa578b75.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Реф 2, исходники можно запросить</figcaption></figure><figure><a href="https://www.instagram.com/reel/DU-yMcNDR4E/" target="_blank" rel="noopener" class="vlink"><img src="media/cfcbe60a7d.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Реф 3</figcaption></figure><figure><a href="https://www.instagram.com/reel/Dd3zTVToLei/" target="_blank" rel="noopener" class="vlink"><img src="media/6250ad9fd7.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Видео-приглашение с ИИ</figcaption></figure><figure><a href="https://www.instagram.com/reel/DgIGEIrCO2H/" target="_blank" rel="noopener" class="vlink"><img src="media/2809b4320c.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Анонс Slavic Vibe</figcaption></figure></div><h2 id="r-first">Первые 4–5 рилсов (Даша)</h2><div class="vids"><figure><a href="https://www.instagram.com/reel/DfhQK5Txhhy/" target="_blank" rel="noopener" class="vlink"><img src="media/7010f90a37.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Микс ИИ и реальной съёмки, но реалистичнее</figcaption></figure><figure><a href="https://www.instagram.com/reel/DfgiAkpO6zR/" target="_blank" rel="noopener" class="vlink"><img src="media/757828372d.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>С блогерами, недостающее в ИИ</figcaption></figure><figure><a href="https://www.instagram.com/reel/DeuHAIBAO5-/" target="_blank" rel="noopener" class="vlink"><img src="media/9a0c26b500.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Ажиотаж</figcaption></figure></div><h2 id="r-second">Второй транш: сложные ИИ-концепты</h2><div class="vids"><figure><a href="https://www.instagram.com/reel/DSU-PoUjLUg/" target="_blank" rel="noopener" class="vlink"><img src="media/28df8ba9c4.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>SIMACH и ZORKA — по вайбу EDEN, комментарий Олега от 29.11</figcaption></figure><figure><a href="https://www.instagram.com/reel/DBn6Y6ZydyD/" target="_blank" rel="noopener" class="vlink"><img src="media/af36503897.jpg" alt="Открыть реф"><span>▶</span></a><figcaption>Анимация для кэмпа Олега, сделать в нашем стиле</figcaption></figure></div>
+
+
+</section>
+<section class="page" id="p-rezonans" hidden>
+<div class="n2"><h1>REZONANS — смыслы и философия</h1><p class="lead">Основа для хайлайта «Что такое REZONANS», карусели и Reels. Текст Олега, 30.11.</p>
+<div class="card q"><h3>Задача</h3><p>Раздел «Что такое REZONANS» в актуальных сторис: новый человек на странице понимает, что это за проект, как он появился, какие ценности несёт и куда движется.</p></div>
+<h2>1. Что означает название</h2><div class="card"><p>У резонанса два смысла.</p><p><b>Масштаб.</b> Что-то значимое, вызывающее общественный отклик, способное объединять людей и влиять на окружающий мир.</p><p><b>Внутренний отклик.</b> Когда ты встречаешь человека, идею, место или событие и понимаешь, что это тебе близко.</p><p>Мы хотим создавать масштабные вещи, в основе которых лежит настоящий человеческий отклик.</p></div>
+<h2>2. Как появился REZONANS</h2><div class="card"><p>Всё начиналось с личного блога: мировоззрение и обратная сторона путешествий — обман, мошенничество, несправедливость.</p><p>Один из первых резонансных роликов разошёлся по турецким новостным каналам. Люди начали откликаться, делиться своим опытом, поддерживать позицию.</p><p>Со временем пришло понимание: недостаточно показывать плохое. Важно показывать другую сторону мира — красивые места, порядочных людей, достойные проекты — и самому создавать что-то хорошее. Так начала формироваться идея REZONANS.</p></div>
+<h2>3. Что такое REZONANS сегодня</h2><div class="card"><p>Развивающаяся экосистема проектов и сообщество людей, объединённых близкими ценностями, стремлением к развитию, свободе и познанию мира.</p><p>Это не просто коммерческий проект, турагентство или блог. Это среда, в которой люди знакомятся, путешествуют, развиваются, создают совместные проекты и становятся лучше.</p></div>
+<h2>4. Ценности</h2><div class="card"><ul><li>Честность</li><li>Свобода и ответственность</li><li>Уважение к людям</li><li>Развитие и дисциплина</li><li>Духовный рост</li><li>Открытость миру</li><li>Созидание</li><li>Взаимопомощь</li></ul><p class="cap">Не навязываем мировоззрение — объединяем тех, кому оно откликается.</p></div>
+<h2>5. Направления</h2><div class="tw"><table><tr><th>Направление</th><th>Что это</th></tr>
+<tr><td><b>REZONANS Travel</b></td><td>Путешествия, авторские туры, гайды, индивидуальные маршруты, проверенные партнёры и услуги по всему миру</td></tr>
+<tr><td><b>REZONANS Community</b></td><td>Сообщество, знакомства, общение, совместные инициативы, окружение близких по духу людей</td></tr>
+<tr><td><b>REZONANS Events</b></td><td>Мероприятия, встречи и события, которые объединяют людей</td></tr>
+<tr><td><b>REZONANS App</b></td><td>Единое цифровое пространство для продуктов и услуг</td></tr></table></div>
+<p class="cap">Часть направлений уже работает, часть формируется. Показываем, что строим, — не выдаём планы за готовый результат.</p>
+<h2>6. Миссия</h2><div class="card"><p>Сделать мир лучше через людей, собственный пример и то, что мы создаём. Начать с себя, своего окружения, своих поступков и проектов. Если это откликается другим — масштаб растёт.</p></div>
+<h2>7. Как это транслировать</h2><div class="card q mine"><p>Просто, искренне, глубоко, без лишнего пафоса и громких обещаний. Передать не только продукты, но и причину, по которой существует REZONANS. Человек должен почувствовать: за названием стоит идея, а за идеей — люди.</p><p><b>REZONANS — живи тем, что откликается.</b></p></div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const PAGES=["kp","obzor","upakovka","paket","instagram","stil","resheniya","konkurenty","villa","rezultaty","bilety","refy","dokumenty","rezonans"];
+function route(){const h=decodeURIComponent(location.hash.slice(1));let cur=PAGES.includes(h)?h:null;let el=null;if(!cur&&h){el=document.getElementById(h);const pg=el&&el.closest(".page");if(pg)cur=pg.id.slice(2)}cur=cur||"kp";
+PAGES.forEach(p=>{const s=document.getElementById("p-"+p);if(s)s.hidden=p!==cur});
+document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30);else window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+function openDoc(x){setTimeout(()=>{const d=document.getElementById("d-"+x);if(d){d.open=true;d.scrollIntoView()}},50)}
+</script>
+<script>
+(async()=>{const boxes=[...document.querySelectorAll(".ck")];const mark=()=>boxes.forEach(b=>{const r=b.closest("tr");if(r)r.classList.toggle("done",b.checked)});
+const db=await claude.use("db");const note=document.getElementById("ck-note");
+if(!db){boxes.forEach(b=>b.disabled=true);note.textContent="Галочки сохраняются только у участников с правом редактирования.";return}
+const ref=db.doc("checks/tasks");let state={};
+ref.onSnapshot(s=>{state=Object.assign({},s.exists?s.data():{});boxes.forEach(b=>b.checked=!!state[b.dataset.id]);mark()},()=>{note.textContent="Не удалось загрузить отметки."});
+boxes.forEach(b=>b.addEventListener("change",async()=>{state[b.dataset.id]=b.checked;mark();try{await ref.set(state)}catch(e){b.checked=!b.checked;mark();note.textContent="Нет права ставить отметки."}}));
+})();
+</script>
+<div id="lb" hidden style="position:fixed;inset:0;background:#000d;z-index:99;display:flex;align-items:center;justify-content:center;cursor:zoom-out"><img style="max-height:96vh;max-width:96vw;border-radius:8px"></div>
+<script>document.addEventListener("click",e=>{const a=e.target.closest(".vrow.af a");const lb=document.getElementById("lb");if(a){e.preventDefault();lb.querySelector("img").src=a.getAttribute("href");lb.hidden=false}else if(e.target.closest("#lb"))lb.hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("lb").hidden=true})</script>

@@ -10,8 +10,8 @@
 
 ## Файлы
 
-- [Расшифровка № 10](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/transcript-10.md), [паспорт](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/PASSPORT.md) и [каркас с источниками](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/story-frame.md).
-- [Сборка](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/src/build.py), [HTML](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/html/), [структура](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/structure.json) и [отчёт проверки фото](../../projects/dadaria-reels/carousels/17-nachala-s-nulya/qa/photos.json).
+- [Расшифровка № 10](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/transcript-10.md), [паспорт](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/PASSPORT.md) и [каркас с источниками](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/story-frame.md).
+- [Сборка](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/src/build.py), [HTML](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/html/), [структура](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/structure.json) и [отчёт проверки фото](../../archive/карусели-отклонены-24-11/17-nachala-s-nulya/qa/photos.json).
 
 ## Открыто для Claude
 

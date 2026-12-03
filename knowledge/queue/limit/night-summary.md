@@ -1,0 +1,413 @@
+status: taken-by-fallback
+причина: лимит Claude ещё не обновился (03.12 00:07)
+
+## Задача
+Ты подводишь итог дня 2026-12-02 контент-завода. Правила: knowledge/rules/night-summary.md (прочитай). Выжимка дня ниже. Правь ТОЛЬКО knowledge/plan.json.
+
+# День 2026-12-02
+
+## Коммиты
+- Итог дня 2026-12-01 (ночной, автоматически)
+
+## События Базы (кратко)
+- 03:04 video.version_rendered video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12
+- 03:21 analysis.done video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12
+- 03:21 work.updated video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 03:21 work.requested video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 05:57 video.version_rendered video:dadaria-reels/yujisi-11-1-5-mln правки-02.12
+- 05:58 video.version_rendered video:dadaria-reels/yujisi-11-1-5-mln правки-02.12
+- 06:16 analysis.done video:dadaria-reels/yujisi-11-1-5-mln правки-02.12
+- 06:16 analysis.done video:dadaria-reels/yujisi-11-1-5-mln правки-02.12
+- 06:16 work.updated video:dadaria-reels/yujisi-11-1-5-mln 
+- 06:16 work.requested video:dadaria-reels/yujisi-11-1-5-mln 
+- 10:52 job.started job:codex-0digest-2026-12-02 
+- 12:15 job.finished job:codex-0digest-2026-12-02 
+- 09:00 video.version_rendered video:ugc-2026-11-30/ugc3-byvshiy чистовой (rename)
+- 13:07 video.version_rendered video:ugc-2026-11-30/ugc3-byvshiy чистовой (публикация)
+- 13:07 analysis.done video:ugc-2026-11-30/ugc3-byvshiy чистовой (публикация)
+- 13:07 question.asked video:ugc-2026-11-30/ugc3-byvshiy Загрузи файл вручную в Metricool и поставь сегодня TT+YT+FB (160 МБ, 2:10).
+- 13:41 job.started job:codex-418-eden-highlight 
+- 13:44 job.finished job:codex-418-eden-highlight 
+- 14:11 job.started job:codex-419-eden-хайлайт-кадры-1-6-карусель-сторис 
+- 14:13 job.finished job:codex-419-eden-хайлайт-кадры-1-6-карусель-сторис 
+- 14:13 job.started job:codex-420-eden-хайлайт-поправка-светлый-a 
+- 14:18 job.finished job:codex-420-eden-хайлайт-поправка-светлый-a 
+- 15:10 job.started job:codex-421-eden-хайлайт-альт-без-людей-элементы-афи 
+- 15:13 job.finished job:codex-421-eden-хайлайт-альт-без-людей-элементы-афи 
+- 15:37 question.asked video:ugc-2026-11-30/ugc3-byvshiy Готов, но я не могу загрузить файл. Загрузи в Metricool сама и поставь ~18:00 TT+YT+FB?
+- 15:41 work.updated video:dadaria-reels/yujisi-11-1-5-mln 
+- 17:36 video.version_rendered video:dadaria-reels/yujisi-11-1-5-mln правки-02.12-acc_top
+- 17:42 analysis.done video:dadaria-reels/yujisi-11-1-5-mln правки-02.12-acc_top
+- 17:42 work.updated video:dadaria-reels/yujisi-11-1-5-mln 
+- 17:42 work.requested video:dadaria-reels/yujisi-11-1-5-mln 
+- 17:51 video.version_rendered video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12-acc_top
+- 17:59 analysis.done video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12-acc_top
+- 17:59 work.updated video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 17:59 work.requested video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 18:02 video.version_rendered video:dadaria-reels/yujisi-13-pochemu-slozhno правки-02.12-acc_top
+- 18:10 analysis.done video:dadaria-reels/yujisi-13-pochemu-slozhno правки-02.12-acc_top
+- 18:10 work.updated video:dadaria-reels/yujisi-13-pochemu-slozhno 
+- 18:10 work.requested video:dadaria-reels/yujisi-13-pochemu-slozhno 
+- 18:35 video.created video:dadaria-reels/dec02-timochko 
+- 18:35 video.version_rendered video:dadaria-reels/dec02-timochko монтаж 02.12
+- 18:35 analysis.done video:dadaria-reels/dec02-timochko монтаж 02.12
+- 18:35 question.asked video:dadaria-reels/dec02-timochko Посмотри монтаж и субтитры
+- 18:35 video.created video:dadaria-reels/dec02-ai-2027 
+- 18:35 video.version_rendered video:dadaria-reels/dec02-ai-2027 монтаж 02.12
+- 18:35 analysis.done video:dadaria-reels/dec02-ai-2027 монтаж 02.12
+- 18:35 question.asked video:dadaria-reels/dec02-ai-2027 Посмотри монтаж и субтитры
+- 18:36 video.created video:dadaria-reels/dec02-claude-code 
+- 18:36 video.version_rendered video:dadaria-reels/dec02-claude-code монтаж 02.12
+- 18:36 analysis.done video:dadaria-reels/dec02-claude-code монтаж 02.12
+- 18:36 question.asked video:dadaria-reels/dec02-claude-code Посмотри монтаж и субтитры
+- 18:39 video.created video:dadaria-reels/dec02-content-factory 
+- 18:39 video.version_rendered video:dadaria-reels/dec02-content-factory монтаж 02.12
+- 18:39 analysis.done video:dadaria-reels/dec02-content-factory монтаж 02.12
+- 18:39 question.asked video:dadaria-reels/dec02-content-factory Посмотри монтаж и субтитры
+- 18:39 video.created video:dadaria-reels/dec02-bot-button 
+- 18:39 video.version_rendered video:dadaria-reels/dec02-bot-button монтаж 02.12
+- 18:39 analysis.done video:dadaria-reels/dec02-bot-button монтаж 02.12
+- 18:39 question.asked video:dadaria-reels/dec02-bot-button Посмотри монтаж и субтитры
+- 18:39 video.created video:dadaria-reels/dec02-emotion-bot 
+- 18:39 video.version_rendered video:dadaria-reels/dec02-emotion-bot монтаж 02.12
+- 18:39 analysis.done video:dadaria-reels/dec02-emotion-bot монтаж 02.12
+- 18:39 question.asked video:dadaria-reels/dec02-emotion-bot Посмотри монтаж и субтитры
+- 18:44 feedback.said video:dadaria-reels/dec02-timochko давай возьмем шрифты как в "юджиси", + затемнить экран снизу чтобы текст было видно + заголовок "До чего докатились - ре
+- 18:44 work.requested video:dadaria-reels/dec02-timochko 
+- 18:45 decision.recorded video:dadaria-reels/dec02-timochko отметка: перемонтировать
+- 18:46 feedback.said video:dadaria-reels/dec02-ai-2027 заголовок - топ , шрифт субтитров меняем на тот что в "юджиси" + шрифтом заголовка добавляем "раньше" "до" на такие две 
+- 18:46 work.requested video:dadaria-reels/dec02-ai-2027 
+- 18:46 decision.recorded video:dadaria-reels/dec02-ai-2027 отметка: перемонтировать
+- 18:48 feedback.said video:dadaria-reels/dec02-claude-code "тильда и разработчик" - отдельно пусть ключевые слова появляются нашим шрифтом заголовки, + показываем мои вставки про 
+- 18:48 work.requested video:dadaria-reels/dec02-claude-code 
+- 18:53 feedback.said video:dadaria-reels/dec02-claude-code и заголовок "выучите это чтобы оставаться актуальными" и остальные правки как в прошлым роликам этой серии
+- 18:53 decision.recorded video:dadaria-reels/dec02-claude-code отметка: перемонтировать
+- 18:56 feedback.said video:dadaria-reels/dec02-bot-button заголовок "бот не дает написать бывшему" + показывать как мне бот отвечает, можно в конце я там показала пальцем какие в
+- 18:56 work.requested video:dadaria-reels/dec02-bot-button 
+- 18:56 decision.recorded video:dadaria-reels/dec02-bot-button отметка: перемонтировать
+- 18:57 feedback.said video:dadaria-reels/dec02-emotion-bot заголовок "я переношу свою психику в нейросети потому что я з@ебалась" + сюда вставку из прошлого ролика где я снимала к
+- 18:57 work.requested video:dadaria-reels/dec02-emotion-bot 
+- 18:57 decision.recorded video:dadaria-reels/dec02-emotion-bot отметка: перемонтировать
+- 19:02 work.updated video:dadaria-reels/dec02-timochko 
+- 19:02 work.updated video:dadaria-reels/dec02-ai-2027 
+- 19:02 work.updated video:dadaria-reels/dec02-claude-code 
+- 19:02 work.updated video:dadaria-reels/dec02-bot-button 
+- 19:02 work.updated video:dadaria-reels/dec02-emotion-bot 
+- 19:08 video.version_rendered video:dadaria-reels/dec02-timochko правки 02.12 · v2
+- 19:08 analysis.done video:dadaria-reels/dec02-timochko правки 02.12 · v2
+- 19:08 work.updated video:dadaria-reels/dec02-timochko 
+- 19:08 note.resolved video:dadaria-reels/dec02-timochko правки 02.12 · v2
+- 19:08 work.updated video:dadaria-reels/dec02-timochko 
+- 19:09 video.version_rendered video:dadaria-reels/dec02-ai-2027 правки 02.12 · v2
+- 19:09 analysis.done video:dadaria-reels/dec02-ai-2027 правки 02.12 · v2
+- 19:09 work.updated video:dadaria-reels/dec02-ai-2027 
+- 19:09 note.resolved video:dadaria-reels/dec02-ai-2027 правки 02.12 · v2
+- 19:09 work.updated video:dadaria-reels/dec02-ai-2027 
+- 19:09 video.version_rendered video:dadaria-reels/dec02-bot-button правки 02.12 · v2
+- 19:09 analysis.done video:dadaria-reels/dec02-bot-button правки 02.12 · v2
+- 19:09 work.updated video:dadaria-reels/dec02-bot-button 
+- 19:09 note.resolved video:dadaria-reels/dec02-bot-button правки 02.12 · v2
+- 19:09 work.updated video:dadaria-reels/dec02-bot-button 
+- 19:11 video.version_rendered video:dadaria-reels/dec02-claude-code правки 02.12 · v2
+- 19:11 analysis.done video:dadaria-reels/dec02-claude-code правки 02.12 · v2
+- 19:11 work.updated video:dadaria-reels/dec02-claude-code 
+- 19:11 note.resolved video:dadaria-reels/dec02-claude-code правки 02.12 · v2
+- 19:11 note.resolved video:dadaria-reels/dec02-claude-code правки 02.12 · v2
+- 19:11 work.updated video:dadaria-reels/dec02-claude-code 
+- 19:11 video.version_rendered video:dadaria-reels/dec02-emotion-bot правки 02.12 · v2
+- 19:11 analysis.done video:dadaria-reels/dec02-emotion-bot правки 02.12 · v2
+- 19:11 work.updated video:dadaria-reels/dec02-emotion-bot 
+- 19:11 note.resolved video:dadaria-reels/dec02-emotion-bot правки 02.12 · v2
+- 19:11 work.updated video:dadaria-reels/dec02-emotion-bot 
+- 19:11 video.version_rendered video:dadaria-reels/dec02-content-factory правки 02.12 · v2
+- 19:11 analysis.done video:dadaria-reels/dec02-content-factory правки 02.12 · v2
+- 19:19 video.version_rendered video:dadaria-reels/dec02-ai-2027 правки вставок · v3
+- 19:19 analysis.done video:dadaria-reels/dec02-ai-2027 правки вставок · v3
+- 19:19 video.version_rendered video:dadaria-reels/dec02-claude-code правки вставок · v3
+- 19:19 analysis.done video:dadaria-reels/dec02-claude-code правки вставок · v3
+- 19:19 video.version_rendered video:dadaria-reels/dec02-content-factory правки вставок · v3
+- 19:19 analysis.done video:dadaria-reels/dec02-content-factory правки вставок · v3
+- 19:19 video.version_rendered video:dadaria-reels/dec02-emotion-bot правки вставок · v3
+- 19:19 analysis.done video:dadaria-reels/dec02-emotion-bot правки вставок · v3
+- 22:19 video.version_rendered video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 22:22 video.version_rendered video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 22:27 analysis.done video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 22:27 work.updated video:dadaria-reels/yujisi-14-blokirovki 
+- 22:28 work.requested video:dadaria-reels/yujisi-14-blokirovki 
+- 22:31 analysis.done video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 22:31 work.updated video:dadaria-reels/yujisi-14-blokirovki 
+- 22:35 video.version_rendered video:dadaria-reels/yujisi-14-blokirovki чистовой
+- 23:06 video.version_rendered video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12-acc_top
+- 23:10 video.version_rendered video:dadaria-reels/yujisi-13-pochemu-slozhno правки-02.12-acc_top
+- 23:10 video.version_rendered video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 23:11 analysis.done video:dadaria-reels/yujisi-12-neuroset-komanda правки-02.12-acc_top
+- 23:11 work.updated video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 23:11 work.requested video:dadaria-reels/yujisi-12-neuroset-komanda 
+- 23:18 analysis.done video:dadaria-reels/yujisi-14-blokirovki правки-02.12-acc_top
+- 23:18 work.updated video:dadaria-reels/yujisi-14-blokirovki 
+- 23:18 work.requested video:dadaria-reels/yujisi-14-blokirovki 
+- 23:19 analysis.done video:dadaria-reels/yujisi-13-pochemu-slozhno правки-02.12-acc_top
+- 23:19 work.updated video:dadaria-reels/yujisi-13-pochemu-slozhno 
+- 23:19 work.requested video:dadaria-reels/yujisi-13-pochemu-slozhno 
+- 23:24 video.version_rendered video:dadaria-reels/yujisi-14-blokirovki чистовой
+
+## Открытые карточки доски (id | колонка | статус | заголовок | готово, когда)
+- t-carousels-01-28-finish | key | doing | Доделать карусели 01–28 и открыть допущенные в Студии | Сверены 28 статусов. У исправленных версий свежие кадры, техническая проверка и независимая рецензия. Допущенные доступны в Студии.
+- t-expert-content-pains-059-1120 | important | queue | Проверить боли экспертов и оффер на контент под ключ | Проверены прямые реплики экспертов из соцсетей и десять видео с 100 тыс.+, открытием и датой. Готовы предложения для пилота.
+- t-youtube-factory-1120 | important | queue | Сверить сценарий YouTube о том, как Даша собрала Студию | Сверены поминутные разборы рефов, пара версий сниппета и путь к бесплатному гайду. Сценарий и съёмочный список видны в Студии.
+- t-viral-reels-niche-1120 | key | queue | Собрать вирусные темы рилсов об ИИ и запуске экспертов | Сверены 20–30 роликов с датами, метриками, открытием 0:00–0:03 и форматами. Есть примеры русскоязычных Reels и запуска экспертов. Темы и идеи доступны в Студии.
+- t-uniq-fresh-reels-1120 | important | wait | Выбрать 2–3 новых рилса для теста с тем же хуком | Даша выбрала 2–3 свежих ролика и указала исходники. Claude собрал локальные пары с тем же хуком и показал их на проверку.
+- t-studio-digest | Важное | queue | Добавить «Сводку» рядом с «Мне» в Студии | В меню «Сводка», сверху последний утренний выпуск и архив, ниже карточки исследований с ответами в Базе
+- t-psychologist-tg | Идеи | later | Продукт: психолог в Телеграме — продумать идею, кому и как продавать | 1-страничный разбор: для кого, что делает бот/сервис, чем отличается, риски (этика, ответственность), как проверить спрос за неделю
+- t-edit-text-everywhere | Важное | queue | Править текст прямо в Студии везде: карусели, подписи роликов, Threads | в любом месте Студии, где есть её текст, можно кликнуть и поправить; правка сохраняется и пересобирает результат
+- t-carousels-photos-1119 | Ключевое | later | Карусели 03, 05, 06, 08, 10: тексты готовы, нужны твои фото по списку | фото по спискам «Нужна картинка» в PASSPORT лежат в папках; Claude собирает, Критик ≥85, показ
+- t-her-speech-style | Ключевое | queue | Исследование «Мой стиль речи»: как она формулирует мысли и почему | knowledge/cd/her-speech-style.md по её текстам и голосовым; сборщик и Критик сверяют с ним; на одной карусели она узнаёт свой голос
+- t-codex-queue-on | Ключевое | later | Включить службу очереди Codex (одна команда) | launchctl list показывает local.content-factory.codex-queue
+- t-crypto-payments-id | Важное | later | Выбрать приём оплаты для жизни в Индонезии: крипта (USDT) или Lemon Squeezy | Проверено: выплаты Lemon Squeezy в Индонезию, крипто-шлюз (NOWPayments/CryptoCloud/Telegram Wallet) — комиссия, KYC; выбран один
+- t-products-fakedoor-week | Важное | later | Тест спроса: 3–5 форматов продукта × 5 роликов «уже сделала, покупайте» | На следующей неделе (с 24.11) выпущено по 5 роликов на формат, замерены заявки/предзаказы, выбран 1 формат
+- t-friend-bible-bot | Важное | later | Схема партнёрства: мультики подруги в бот, новогодняя версия, доход пополам | Схема ролей и денег + риски в исследовании; созвон с подругой; вопросы к созвону 19.11: аудитория и продажи, как делает сейчас, готова ли отдать боту, покупатель/дети, новогодний продукт и дата, деление 50/50 и кто платит за генерации, валюта, тест на неделю; математика подписки посчитана (research/2026-11-19-бот-подарок.md, дополнение): деньги в общем сериале, не в персональных
+- t-payments-partners | Идеи | later | Гипотеза: партнёрство с платёжками и обменниками | Пара абзацев в исследовании продуктов: кто платит блогерам, условия
+- t-carousel-rebuild-heard | Ключевое | later | Пересобрать карусели 03, 05, 06, 07 по списку «Что я услышал» | Все 25 пунктов HEARD.md соблюдены в каждой, сверка по пунктам в паспорте, в Студии
+- t-fresh-photos-carousels | Ключевое | wait | Пополнить пул её фото в нынешнем образе (средний план, 20+) | В media/photo-pool ≥20 фото 2026 с чёлкой, средний план, разные места; Критик не ставит блокер «одна съёмка»
+- t-carousel-format | Ключевое | work | Формат каруселей: правки 02–05 внести, она одобряет — только потом новые | все её правки к 02–05 погашены после проверки, она одобрила; правила формата записаны в formats/carousels/RULES.md
+- t-viettel | Ключевое | later | Viettel: посмотреть баланс и тариф номера, пополнить, вернуть SMS | баланс и тариф известны по-русски; пополнение сделано ею после моего «к оплате: сумма»
+- t-approve-executor | important | work | Одобренная идея сама уходит исполнителю: Claude или Кодекс по лимитам | нажала «Одобрить» → в течение часа заказ взят Claude или Кодексом, черновик в Студии
+- t-card-back | important | later | «Назад» из черновика — на то же место, правки сохранены | проверено на 3 роликах
+- t-uniq | important | later | 1 ролик → 3 вариации для разных площадок | вариации проходят проверку непохожести
+- t-yt-shorts | important | later | Длинное YouTube-видео → лучшие моменты → шортсы | 5 шортсов из 1 видео без твоих правок
+- t-pastor-style | later | later | Нарезки пастора — в один стиль | все нарезки пастора собираются одним стилем
+- t-studio-chat | important | later | Узнать: Claude помощником прямо в Студии — цена и как | исследование с ценой и выводом
+- t-voices | later | later | Слепой тест голосов: свой / Fish / локальные | выбран голос для озвучки
+- t-server | later | later | Студия на сервере, вход с телефона | Студия открывается с телефона
+- t-reel-30min | important | later | Ролик из исходника за 30 мин: вопросы кнопками → черновик | замер на 2 роликах ≤ 30 мин
+- t-inserts-test | important | later | Проверка вставок по смыслу до монтажа | 3 ролика без вставок «не в тему»
+- h-leadgen | idea | later | Гипотеза: лидогенерация как услуга — найти, написать, вести CRM, продать | проба на 1 нише
+- t-upload-choice | important | later | «Загрузить»: сначала выбор — смонтировать / нарезать / разобрать чужой стиль | файл сразу уходит в нужную работу
+- t-youtube-menu | important | later | YouTube — отдельная работа в меню: куда кидать ссылки | ссылка YouTube → нарезка без вопросов «куда»
+- t-sell-desc | important | later | Продающее описание рядом с роликом + «скопировать» | у каждого готового ролика есть текст для описания
+- t-music-rules | important | later | Музыка по тону нарезки: мысль и настрой спикера → трек, тише голоса | музыка по тону (research/2026-11-13-музыка-по-тону.md) включена в рецепты всех стилей; 2–3 ролика разных стилей с музыкой в «Мне»
+- t-free-stock | idea | later | Вставки только из бесплатного стока, кредиты не тратим | сборка берёт сток Pixabay/Mixkit, без платных вызовов
+- t-clip-ending | idea | later | Концовка нарезок: блюр 2–3 с + «Полное интервью уже на канале» | концовка есть во всех нарезках
+- t-edit-transcript | idea | later | Править распознанный текст в Студии → субтитры пересобираются | правка текста видна в пересобранной нарезке
+- t-millionaires | important | later | YouTube: одиночество, доверие и ИИ — согласовать полный сценарий | Разобраны разные сценарные подходы Арденского, предложены узкие темы; автор выбрала интересный ей вопрос и понимает нить выпуска.
+- t-quick-edits | idea | later | Кнопки частых правок без Claude: громкость, длина, выше/ниже, заменить из 3 | правка кнопкой → пересборка без чата
+- t-add-style-check | idea | later | Проверить в браузере «Добавить стиль» и «Скачать» | обе кнопки работают на снимке Студии | internal
+- t-rules-approve | important | later | «Правила на утверждение»: правка → правило → судьи | в Студии список правил на «да», утверждённое ловит Проверяющий
+- t-space | idea | later | Креативный спейс: разбор моего опыта и гипотез, вкладкой в Студии | вкладка «Спейс» работает
+- t-my-brain | idea | later | «Мой_мозг»: цифровая копия, интервью блоками | скелет и первый блок интервью
+- i-20261111-221951 | idea | later | Проба пузыря «Идеи»: тестовая запись, задачи за ней нет | 
+- t-intended-repeat | important | later | Отличать нарочный повтор фразы от оговорки при вырезке | на tf-scripts и 1 новом: нарочный повтор оставлен, оговорки вырезаны
+- t-caption-drag | important | later | Самой двигать подписи в Студии на странице черновика | двигает подпись мышкой → пересборка → место сохранено в montage.json
+- t-upload-autostart | idea | later | «Загрузить»: после загрузки — вопросы кнопками и запуск разбора без чата | Загрузила реф → в Студии вопросы (имя стиля, что сделать) → ответ запускает заказ дежурному, без сообщения в чат
+- t-podcast-cuts-quality | idea | later | Нарезки с подкаста: поднять качество картинки (резкость, разрешение) | Черновик нарезки пастора/подкаста в улучшенном качестве показан в Студии рядом с прежним, она приняла
+- t-insert-rhythm-rule | idea | later | Правило: новая вставка каждые ≤5 с, длина 3–5 с — проверка у Проверяющего | Проверяющий считает разрывы между вставками > 5 с и длину вне 3–5 с
+- t-keyword-insert-rule | important | later | Вставка на ключевое слово каждые ≤2 предложения + цифры крупно (UGC) | Правило у Проверяющего (ключевые слова без вставки) и в сборке; цифры в речи — графикой
+- t-inserts-session | important | later | Отдельная сессия: её видение вставок по смыслу фразы → в правила | записано её объяснение с примерами, стало правилом и проверкой
+- t-reel-package | important | later | Готовый пакет к каждому ролику: ролик + описание + музыка по общим правилам | под каждым роликом в «Мне» описание с «скопировать» и музыка
+- t-title-font-craft | important | later | Стиль «заголовок красивым шрифтом»: научиться филигранно подбирать шрифт | подбор шрифта под тему с 3 вариантами, она выбирает
+- t-me-questions-format | important | later | «Мне»: вопросы по ролику одной строкой → страница ролика; общие — без ролика | в «Мне» один ролик = одна строка «N вопросов», видео только для согласования, общий вопрос без привязки к ролику; проверено снимком
+- t-day-summary-human | important | later | Итог дня в 00:00 сам и человеческим языком: 3–5 строк, что сделали и поняли | каждый день к полуночи запись дня в «Плане» без кодовых слов, утром — понятный план из 3 карточек
+- t-handoff-clarity | important | later | Задачи между чатами — только карточками со статусом, без пересказа | Новый чат берёт открытое только из доски и непогашенных правок; повторов работы нет 3 чата подряд
+- t-project-names | important | later | Понятные имена проектов и исходников, которые можно менять в Студии | У каждого исходника/серии нарезок имя людским языком («Подкаст пастор Ольга»), его можно переименовать в Студии; Claude и агенты пользуются этими именами
+- t-director-control | important | later | Claude-режиссёр: проверять работу агентов кадром, не отчётом | Перед запуском агента — кадр исходника; после — ps и кадр результата; 0 «не того ролика» 2 недели
+- t-capcut-guide | important | later | CapCut: открыть наш черновик и менять заголовок/шрифт самой | По её гайду черновик открывается в CapCut, заголовок меняется без Claude
+- t-1311-girl | important | later | Смонтировать 3 новых ролика в стиле Девчачий | первый согласован ею, потом остальные; все черновики в «Мне», П ≥85
+- t-1311-ultra | important | later | Смонтировать 3 новых ролика в стиле Ультра UGC (ЮДЖИСИ Ультра) | первый согласован ею, потом остальные; все черновики в «Мне», П ≥85
+- t-caption-desk | important | later | Отдел «Описание»: продающий текст под ролик → ссылка в шапке | у ролика отдельная страница описания; текст другими словами, через боль и хук аудитории проекта, ведёт на ссылку в шапке (обучение или услуга); на 3 роликах она говорит «подходит»
+- t-best-final | important | later | «Лучший» → сам рендерит чистовик 1080 и даёт «Скачать» | нажала «Лучший» → через ≤ 15 мин на странице ролика и в «Мне» кнопка «Скачать чистовик» 1080p; проверено на 2 роликах
+- t-title-underline | idea | later | Заголовок: ключевые слова подчёркнуты шрифтом заголовка | в заголовке ролика ключевое слово (*слово*) подчёркнуто линией в стиле шрифта; проба на «Будущем», её «да»
+- t-need-from-her | important | later | От неё: анализ ЦА, ссылки шапки, 2–3 лучших описания | три вещи загружены: анализ аудитории dadaria-reels; что за ссылками в шапке (обучение/услуга); 2–3 её продающих описания
+- t-rea-video | idea | later | Проба rea-video на 1 рефе: перенять формат VIDEO.md | разбор «Дананг vs Бали» через rea-video рядом с нашим; решение брать/нет
+- t-critic-compare | important | later | Сравнить ролик «только Проверяющий» и «+Критик» рядом | в Студии два варианта одного ролика, она выбрала, нужен ли Критик
+- t-disk-free | important | work | Разгрузить диск до ≥ 40 ГБ свободно | список кандидатов (public 8,7 ГБ, inbox 3,6 ГБ, старые черновики) показан, после её «да» удалено
+- t-video-week | important | later | Неделя только ролики: 3 образца стилей без новых модулей | Ультра, Девчачий, UGC «Повтори сервис» в Студии
+- t-rules-to-code | idea | later | Перенести 6 повторяющихся ошибок из текста в проверки кода | шаги 3,2,1,5,9,6 из research/2026-11-14-работа-над-ошибками.md в коде и проверены на старых роликах
+- t-style-brief | important | later | Перед роликом уточнять у неё стиль и приоритет задания | у каждого нового ролика в PASSPORT её ответ: стиль, реф, что главное — до prep
+- t-unique-engine | important | later | Движок под УНИКАЛЬНЫЙ: холст 4:3, она слева, картинка справа, холодный цвет | reel_make build со style:ref-3 собирает черновик (рецепт knowledge/recipes/ref-3.json без needs_engine)
+- t-checker-by-style | important | later | Проверяющий судит по стилю; запрет не пускает ролик в «Мне» | «Сервис» ч1 получает «на правки», «Будущее» — «пользователю»; таблица сверки баллов с её отметками
+- t-style-passports | important | later | Паспорт в коде для Ультра, Девчачьего, Уникального: состав + правила стиля | У каждого из 3 стилей рецепт с must (с её образца) и слой правил в rules for; без этого сборщик не собирает
+- t-style-pipeline | important | later | Механика «реф → разбор → паспорт стиля → проверки» одной командой | Новый реф проходит цепочку командой; check.py ругается на стиль с роликами без паспорта
+- t-one-style-first | important | later | Решить: один стиль до потока (ЮДЖИСИ) или три сразу | Её слово записано в PRODUCT.md; остальные стили в очереди по одному
+- t-threads-autopost | later | later | Автопубликация готовых роликов и постов (Threads и др.) | Исследование: что разрешают площадки, план; первая публикация по её кнопке
+- t-cofounder | important | later | Claude как кофаундер: своё мнение, идеи, одно решение вместо меню | В каждом отчёте есть «что предлагаю дальше и почему»; раз в неделю сверка с целью «поток роликов»
+- t-podcast-hq-finals | important | later | Чистовики подкаста с Костей из исходника 1080p (сейчас чистовые из 720p) | У нарезок подкаста кнопка «Скачать» отдаёт файл из HQ-исходника; она подтвердила качество на одной
+- t-music-toggle | important | later | Кнопка «скачать без музыки»: музыка отдельной дорожкой, переключение за секунды | У черновика и чистовика в Студии два скачивания — с музыкой и без; без повторного рендера
+- t-download-names | important | later | Кнопки «Скачать черновик» и «Скачать чистовик» везде | На «Нарезках», в списке и на странице ролика кнопки названы прямо
+- t-disk-more | important | later | Освободить ещё ~9 ГБ до нормы 30 ГБ: корзина Mac и законченные ролики | Свободно ≥ 30 ГБ; список показан ей до удаления
+- t-ultra-exact | important | later | Ультра UGC: шрифт, появление текста и вставок, цвета, стикеры — в точности как в рефе | Кадры нашего ролика рядом с кадрами рефа: шрифт, цвета, появление текста и вставок совпадают; она сказала «похоже»; вставки — из присланных ею
+- t-girl-fast | important | later | Девчачий как быстрый стиль: заголовок, шрифт и появление субтитров из рефа, почти без вставок | Ролик в Девчачьем собирается без плана вставок за ≤ 20 минут; шрифт и появление подписей как в рефе; первый согласован ею
+- t-intake-takes | important | later | Приёмка исходников: завод сам раскладывает файлы на ролики и склеивает дубли одного ролика | Команда приёмки читает расшифровки всей порции и выдаёт раскладку «ролик → дубли по порядку»; дубль без хука отдельно не собирается; на съёмке 6.11 сама находит 9706–9711 как один ролик
+- t-week-whole | important | later | «Что я сделала за неделю»: собрать целиком из 6 дублей вместо обрубка «Мой ИИ-продюсер» | Черновик 107 с из IMG_9706–9711 с началом «Что я сделала за эту неделю…» в «Мне»; «Мой ИИ-продюсер» помечен как неполный
+- t-cloud-render | important | later | Рендер и тяжёлые расчёты — вне её Mac: выбрать способ и проверить на одном ролике | Исследование в knowledge/research с ценой за ролик и временем; один ролик отрендерен вне Mac; она может параллельно запускать разбор и монтаж без замедления
+- t-final-button | important | later | Кнопка «Чистовик» на странице ролика; отметка «нормальный» сама запускает чистовой рендер | Она жмёт кнопку или ставит «нормальный/хороший» — без чата появляется чистовой файл и «Скачать»; проверено на одном ролике
+- t-inserts-logic | important | later | Вставки без согласования: Claude выбирает по логике её 122 ответов, экран «Вставки» — для правок после просмотра | 3 ролика подряд без согласования, в каждом её «своя/убрать» ≤ 3; судья вставок совпал с ней ≥ 80 % на 30 скрытых решениях
+- t-inserts-one-look | important | later | Вставки в одном виде на ролик: генерацию (ChatGPT) с фото не мешать | Правило в своде и рецепте; проверка «файл из генераций рядом с фото» у Проверяющего
+- t-publish-calendar | important | later | Календарь публикаций + жёсткий пуш: каждый день 1 ролик, напоминания на телефон | в Студии календарь: ролик из «Готовых» → дата; утром и вечером пуш на телефон, жёстко и с матом, пока не отметит «выложила»
+- t-batch-run | important | later | Пакетный запуск: папка из 5–10 исходников → черновики ночью | Одна команда: предпроверка всех, сборка по одному, сбой одного не стопорит; все в «Мне»
+- t-client-space | later | later | Рабочая область заказчика и ссылка на ревью | Проект заказчика отдельно; ссылка, где он смотрит и комментирует по секундам
+- t-virality-score | idea | later | Проба балла вирусности Higgsfield на 3 роликах (платно, по «да») | Баллы 3 роликов рядом с её оценками; решение, брать ли
+- t-done-notify | idea | later | Уведомление на телефон: черновик или чистовик готов | Готовый рендер → сообщение на телефон без открытия Студии
+- t-judge-ban-not-score | important | later | Судья: запрет вместо балла — «чисто» или список замечаний | «Сервис» ч1, «Жестокость» ч2, «Мужчины» ч4 → запрет; tf-content ч3 и «Будущее» ч9 → чисто; в Студии нет числа 0–100 как ворот; музыка решена по стилю
+- t-judge-exam | important | later | Экзамен судьи по её правкам: ≥ 70 % правок по форме пойманы до неё | tools/factory critic exam считает долю (сейчас 1 из 8); добавлены проверки: контраст подписи, наклейки и заголовок в рамке Instagram и не на лице, вид вставки по стилю, прошлая правка погашена
+- t-factory-start | important | later | Одна команда начала чата и сторож заказов службой Mac | tools/factory start печатает правки, заказы, нажатия, её действия и передачу дел; сторож работает без чата (launchd)
+- t-stills-before-render | important | later | Сборщик показывает 3 кадра до рендера: один рендер на круг правок | etot_build печатает кадры начала, середины, вставки; рендер запускается после проверки кадров; 0 перезапусков из-за чисел
+- t-two-agents-worktree | important | later | Claude и Codex — каждый в своей рабочей копии | несохранённый код одного агента не мешает другому собирать Студию и не вызывает ложных проверок
+- t-capcut-finish | later | later | CapCut как ручная доводка: проба 2 на одном ролике | проект открывается в её CapCut, наклейки, подписи и музыка — отдельные клипы, она двигает их руками; её оценка удобства
+- t-rules-one-page | later | later | Правила и память — одна страница актуального, остальное в архив или в код | чтение в начале чата ≤ 30 тыс. токенов; каждое повторное правило имеет проверку
+- t-all-day-work | important | later | Claude работает весь день без неё: сам берёт карточки и отчитывается в Студии | она запускает одну команду и уходит; за день сделано ≥ 3 карточек без её сообщений; в Студии «План» — что сделано по часам; ни одного ответа «жду» без следующего дела
+- t-translate | important | later | Перевод роликов на английский и другие языки: субтитры и голос | исследование (субтитры vs озвучка её голосом, lip-sync, цена); 1 готовый ролик на английском в Студии с её оценкой; дальше кнопкой «Перевести» на странице ролика
+- t-analytics | important | later | Страница «Аналитика»: графики охватов и советы агента | слева пункт «Аналитика»: цифры каждого рилса графиками, сбор раз в сутки сам, агент пишет 3 вывода «что поменять» по её роликам
+- t-uniq-test | important | later | Тест уникализации: 1 ролик → 3 монтажа → 3 пробных рилса | 3 версии ролика «в шлеме» (и второго) вышли пробными рилсами по её «да»; через 3 дня сравнены охват и пролистывания на «Аналитике»
+- t-uniq-upload | important | later | «Уникализация»: загрузка её старых роликов и пакетная уникализация | на странице «Уникализация» кнопка загрузки; каждый загруженный ролик получает 3 версии
+- t-autoreply | important | later | Автоответ по кодовому слову в комментариях Instagram | на @bak.dariya: комментарий «хочу» → ей в директ приходит её текст со ссылкой; журнал ответов в Студии
+- t-posts-pdf | important | later | Посты под рилсами в стиле её PDF, одно слово ХОЧУ | 20 постов переписаны (сделано 17.11); её оценка стиля; что слать по ХОЧУ — её текст
+- t-insta-2nd | important | later | Подключить аналитику второго (раскачанного) аккаунта Instagram | страница «Instagram» в Студии показывает охваты обоих аккаунтов с переключателем
+- t-quality-look | important | later | Исследование: чистая «вкусная» картинка без пережара | research/…-качество-картинки.md + проба на 1 ролике: её оценка «лучше, чем было»
+- t-tests-to-main | important | later | Перенести удачные тесты Threads и Instagram на основной аккаунт | по замеру: тесты Threads и Instagram дали рост → её решение о переносе на основной аккаунт
+- t-log-every-msg | important | later | Каждое её сообщение — сразу в файл, даже во время рендеров | правило в CLAUDE.md + каждое сообщение чата даёт карточку в тот же ответ
+- t-threads-ux | important | later | Threads: понятно, что делает «одобрить» и кто принял её правку | на странице Threads видно: правка принята Claude / пост переписан; кнопка «одобрить» подписана, что дальше будет
+- t-threads-topics | important | later | Темы постов Threads: кнопки «ок / плохо / хорошо» | у каждой темы кнопки оценки, оценки читает Claude при выборе тем
+- t-insta-shelf | important | later | Полка Instagram: превью видео и понятная аналитика | у каждого ролика превью + просмотры/охват; недельная сводка по роликам
+- t-morning-report | important | later | Утренний отчёт к 10–11 по всем задачам доски | каждое утро к 10:00 отчёт в Студии «План» + в чате: что сделано ночью, что ждёт её
+- t-creative-helper-merged | important | later | Креативный помощник: что снимать и выкладывать, мозговой штурм | страница «Идеи» в Студии: ≥10 тем роликов в неделю под её рубрики, с оценкой ок/плохо
+- t-niche-facts | important | later | Подборка новостей и «охуевших» фактов ниши из иностранных источников | отдельная страница: свежие факты/истории по её рубрикам, источник и ссылка, обновляется сама
+- t-money-content | important | later | Контент, который ведёт на деньги: что продавать и как (исследование) | research/…-что-продавать.md: оффер, воронка, 10 тем роликов под продажу; её «да» по выбору
+- t-tg-posts | important | later | Отдельные посты для Telegram | рубрика постов Telegram и 5 черновиков постов в Студии
+- t-creative-director | important | later | Креативный директор в Студии: свой чат, разбор рефов и шанс залёта | вкладка «Креатив» в Студии: чат с Claude-креативщиком + разборы рефов (сценарий дословно, приёмы монтажа и сценария, что берём, оценка шанса залёта); исследование навыков в research/
+- t-uniq-stats | important | later | Уникализация: свести статистику прогретого аккаунта с версиями А/Б/В | на «Уникализации» у каждой выложенной версии — просмотры/охват из прогретого аккаунта и вывод, сработала ли уникализация; если нет — следующая проба
+- t-cd-train | important | later | Креативный директор: правка её сценария вместе + оценки удержания и вирусности | пишет без звёздочек/разметки; режим «мой сценарий → правки → новая версия» с оценками по шкалам (хук, удержание, вирусность); библиотека ≥50 разобранных рефов с цифрами; отвечает быстрее
+- t-mono-audio | important | work | Звук в одно ухо в выложенных роликах: найти причину и исправить | Каждый новый разговорный ролик: проверены каналы исходного голоса, односторонняя запись исправлена до микса; итоговый файл слышен с обеих сторон. Общая проверка ловит пропуск во всех используемых путях сборки; старые чистовики проверены отдельно.
+- t-insta-2nd-dup | Важное | later | Дубль карточки t-insta-2nd | охваты второго аккаунта видны в Студии с выбором аккаунта
+- t-daily-refs | important | later | Каждый день 5 чужих залетевших рефов: почему снять и как адаптировать под неё | каждое утро на странице Instagram блок «Рефы дня»: 5 роликов со ссылкой, цифрами, почему залетел, как переснять под неё
+- t-autopost-official | important | later | Автопубликация через официальные API (IG, TikTok, YouTube), не ферму | 1 ролик ушёл в Instagram из Студии через Graph API; план для TikTok и YouTube записан
+- t-shoot-today | important | later | С креативным директором решить, что снять сегодня на монтаж | список 2–3 роликов с темой и хуком, она сняла исходники
+- t-idea-vibecode-niches | idea | later | Ролики-идеи: что я бы навайбкодила для разных ниш | 5+ тем по нишам в карточках креативного директора
+- t-ai-hook | important | later | Проба: ИИ-хук на первые 3–5 с ролика (Magnific/Higgsfield) | 1 ролик с ИИ-хуком в Студии; траты кредитов — по её «да»
+- t-cd-brains | important | later | «Мозги» креативного директора: каталог хуков и сценариев с её цифрами | файл knowledge/roles/cd-brains.md: типы хуков, структуры, разбор её рефов и её роликов с охватами; директор ссылается на него в ответах
+- t-cd-foreign | important | later | Мозги директора: англо- и индоязычные залёты (датасеты + YouTube) | разборы ≥100 зарубежных залётов в knowledge/cd/breakdowns, свод в patterns.md
+- t-market-daily | important | later | Ежедневная сводка рынка: что вышло и залетело в нише | утром в Студии 5–10 свежих залётов ниши с разбором; расход токенов замерен
+- t-tg-news-idea | idea | later | Идея: автоканал новостей в Telegram в стиле автора (как монетизируют) | research: трафик, монетизация, стоит ли нам
+- t-support | important | later | Психологическая поддержка: со мной или отдельный помощник в Студии | решено, где поддержка; если отдельно — роль в Студии
+- t-money-leads | key | later | Отдельный разговор: что даст деньги и заявки из контента | отдельный чат: план заявок и продаж на месяц с цифрами
+- t-plan-simple | important | later | Упростить «План»: 3–5 ключевых шагов к цели вместо кучи плашек | на «Плане» сверху цель и 3–5 шагов, у каждого «готово, когда»; остальное свернуто
+- t-hardware | idea | later | После первых денег — купить железо (диск/компьютер) | сумма и что купить — после первых заработков
+- t-autofunnel | important | later | Воронка без её участия: контент → прогрев → покупка (как раньше в Instagram) | схема воронки на 1 продукт: этапы, что закрывает каждый ролик, автоответ/оплата без неё; проверена на 1 потоке
+- t-audience-research | important | later | Разобрать ЦА: боли их словами, опрос подписчиков | документ ЦА: 3 сегмента, боли их словами из опроса/комментариев, возражения
+- t-product-recurring | important | later | Продукт с ежемесячной оплатой (клуб / агенты-услуга) + перезапись интенсива | 1 продукт выбран: формат, цена, что внутри; решение по интенсиву
+- t-talent-agency-idea | idea | later | Идея: агентство талантов/креаторов (как Полина Ньоли, как Trendsee платит креаторам) | research: модель, деньги, подходит ли нам
+- t-ecosystem-utp | important | later | УТП через экосистему, не продажа в лоб — проверить гипотезой | гипотеза записана и проверена на 1 воронке против прямой продажи
+- t-know-me | key | later | Интервью-знакомство: Claude задаёт вопросы и пишет её портрет для работы | файл-портрет по итогам интервью; читается в начале чатов
+- t-her-bloggers | important | later | Её список блогеров → разбор форматов (звук, визуал, текст) | её 5–10 блогеров разобраны; её комментарии к разбору записаны в dasha-vision.md
+- t-ig-long-check | important | later | Проверить тренд: длинные ролики в Instagram получают больше показов | research по 3+ независимым источникам + свой тест 1 длинного ролика
+- t-push-yt-tiktok | important | later | Календарь: пушить выкладку и в YouTube, и в TikTok + зачем ей это | в календаре отметки по 3 площадкам; цель для YouTube/TikTok записана
+- t-autopost-x-reddit | idea | later | Гипотеза: автопубликации в X (Twitter) и Reddit для зарубежного трафика | research: API, правила, риск бана, стоит ли
+- t-disk-plan | key | later | Диск 5 ГБ: чистка сейчас + где хранить дальше (облако) до Mac mini | ≥ 30 ГБ свободно; правило хранения: что в облаке, что локально
+- t-notes-inbox | important | later | Заметки «для Клода» → в работу в начале каждого чата | папка/заметки читаются скриптом в начале чата, идеи → доска и продюсер, рефы → dasha-vision
+- t-carousels | key | later | Карусели: её фото из галереи + текст → автопостинг в тестовый аккаунт | папка рефов каруселей, 1 пробная карусель в Студии, затем автопост на аккаунт с доступом
+- t-week-timeline | key | later | «План»: таймлайн недели пн–вс — её и мои дела по дням, ключевая задача, итог недели | на «Плане» вид недели с днями, ключевой задачей и отметкой достигнута/нет, итог в вс
+- t-sunday-autonomy | important | later | Воскресенье: завод работает без неё весь день | расписание /loop или ночной режим на вс с отчётом в понедельник
+- t-old-funnel | important | later | Её прошлая воронка: кодовое слово → цепочка → оплата; анализ ЦА — загрузить в проект | материалы в projects/bakaneva-case/, схема воронки в t-autofunnel
+- t-market-compare | important | later | Честный разбор Студии против конкурентов (Opus Clip, Submagic и др.) и её уровня | research-файл: сравнение, её сильное/слабое, шаги роста
+- t-product-no-support | important | later | Продукт без поддержки: купил — пользуется, не понравилось — не продлил | требование записано в PRODUCT.md, учтено в выборе продукта
+- t-tg-agent | key | later | Телеграм-агент: её пересылки и каналы → оценка «нам нужно?» и сводка по нише | исследование готовых ботов (open source) в research/; бот принимает пересылку и отвечает вердиктом; сводка по её каналам раз в день
+- t-carousel-1to1 | key | later | Карусели 1:1 по рефу: снять все слайды, разбор, директор, сборка, сравнение | 3 рефа сняты целиком, разбор по слайдам, 2 карусели (ИИ-тренд и «я создала…») рядом с рефом в Студии
+- t-carousel-interview | Ключевое | later | Карусели из интервью: её голос → вопросы → слайды из лучших фото | 1 карусель собрана из её голосовых ответов и качественных фото
+- t-carousels-2-per-day | Ключевое | later | Поток: 2 карусели в день из её ответов и идей | 3 дня подряд по 2 карусели в «Каруселях»
+- t-autopost-service-choice | Важное | later | Сравнить сервисы автопостинга (IG пробные, YouTube, TikTok) и выбрать один | таблица 3–5 сервисов: пробные Reels, площадки, цена, оплата из РФ, API/MCP; её выбор
+- t-notes-faith-threads | Важное | later | Заметки с горниц и церковного обучения → посты Threads (микс: Бог + Claude-кодинг) | заметки разобраны, 10 черновиков постов в «Threads», она выбрала направление микса
+- t-own-analytics-10 | Важное | queue | Разбор цифр 10 последних роликов dadaria_ai: что зашло и почему | таблица 10 роликов (тема, хук, охват, удержание) + 3 вывода «какие смыслы заходят»; обновляется ежедневно
+- t-5-reels-a-day-flow | Важное | queue | Поток 5 роликов в день: утром съёмка → днём монтаж → вечером выкладка → аналитика | описан и опробован один полный день цикла
+- t-studio-collapsible | Важное | later | Блоки Студии сворачиваются (разборы роликов в Instagram) | у блока разборов есть свернуть/развернуть, состояние запоминается
+- t-note-1118-598535 | ideas | later | Ии ролики идея | разобрать: идея/реф → в работу
+- t-note-1118-851943 | ideas | later | https://www.instagram.com/reel/DfzOsnpKZM2/?mdxt=MWNhM29tdzM3cDU4MA== | разобрать: идея/реф → в работу
+- t-ai-reels-idea | Важное | later | ИИ-ролики: разобрать реф из Заметок и решить, делаем ли формат | реф разобран в «Выводах», есть решение: берём/нет и как
+- t-trial-status-access | important | wait | Подтвердить статус trial у отобранных собственных Reels | Есть видимое доказательство статуса пробный, либо его отдаёт подтверждённый API. Пока никаких предположений вместо данных.
+- t-gta6-carousel | key | work | Собрать личную карусель про GTA VI и рынок вокруг выхода | Готовая карусель с её личной позицией, фактами со ссылками/датами, примерами рынка без гарантий заработка, фото и вставками; техника и независимый Критик пройдены.
+- t-recipe-instagram | Ключевое | queue | Рецепт дня только из Instagram: собрать залёты IG-авторов ниши с цифрами | в библиотеке ≥ 5 IG-авторов с медианой; рецепт берёт только IG
+- t-tiktok-autopost | Важное | work | Выкладка в TikTok без неё: официальный путь (API/Higgsfield), не клики браузера | вариант с ценой и риском показан ей; пробная выкладка после её «да»
+- t-rolemodels-research | Важное | later | Разобрать её ориентиры: Семянников (ТГ), Полина Ньелли, Миша Тимочка | в findings.json по каждому: что делают, что берём нам; 10 блогов на языках — вывод о связке
+- t-multi-blog-languages | Важное | later | Гипотеза: одна рабочая связка → несколько блогов на разных языках | исследование: цена, риски бана, что нужно от неё; решение да/нет
+- t-self-image-gallery | Важное | later | Пересборка образа: по её галерее собрать «кто я сейчас» (вайб, образ) | мудборд из её Фото + 3 варианта образа на выбор в Студии
+- t-small-team-weird-products | Важное | later | Исследование: команды 2–3 чел. со странным продуктом и большим доходом | 10 кейсов в findings.json: продукт, трафик, деньги, что повторимо нами
+- t-traffic-not-only-instagram | Ключевое | later | Стабильный трафик не только из Instagram: YouTube, TikTok, Threads, ТГ | исследование: какие площадки дают автопродажи дешёвого продукта, план проверки на 2 недели
+- t-partner-content-revshare | Важное | later | Гипотеза: контент для тех, у кого воронка готова, — оплата долей | 1 страница оффера: кому, что даём, как считаем деньги; её «да/нет»
+- t-agent-learns-from-reels | Важное | later | Агент учится на роликах, которые она кидает (разбор → правила в Базу) | кнопка/папка «научись на этом» в Студии → разбор ролика в Базу и правило-кандидат
+- t-mic-mono-check | Ключевое | later | Петличка DJI Mic Mini + iPhone 16 Pro: голос в оба канала, проверка | её 10-секундная проба проверена: голос в L и R, без перегруза
+- t-quality-time-raw | Важное | later | (уточнить) «научиться создавать качественное время с человеком» | уточнить у неё смысл: продукт (игра для пар?) или личное
+- t-flipnote-mult | Важное | work | Проба мульта в стиле «рисунок от руки + слова по слогам песни» (13 с) кодом | текст трека распознан; отрывок 10 с выбран с креативным директором; v3 со сценами по словам (крутая героиня, погоня, тачка, звери, пролёты как в рефе) согласована ею; потом 30 с
+- t-note-1118-454176 | ideas | later | ЗАМЕТКА ДЛЯ КЛОДА | разобрать: идея/реф → в работу
+- t-note-1118-688382 | ideas | later | Посты карусели | разобрать: идея/реф → в работу
+- t-note-1118-852541 | ideas | later | https://www.instagram.com/p/Df1h-3PDY9w/?img_index=5&cplk=MXI1emx5ZjB0ZzM2dg== | разобрать: идея/реф → в работу
+- t-note-1118-136630 | ideas | later | Формат залетный | разобрать: идея/реф → в работу
+- t-note-1118-694052 | ideas | later | https://www.instagram.com/reel/DcrTnIEoXSy/?vrfl=MWdzbWtjYjEzeWh0eA== | разобрать: идея/реф → в работу
+- t-note-1118-986353 | ideas | later | https://www.instagram.com/p/DfuZPWXjTOo/?img_index=2&dlrf=YWVrYWZpd3ZmeGd0 | разобрать: идея/реф → в работу
+- t-note-1118-713711 | ideas | later | Посты карусели | разобрать: идея/реф → в работу
+- t-note-1118-604297 | ideas | later | Тоже интересный формат для постов каруселей, все про то «а каким бы был я если б | разобрать: идея/реф → в работу
+- t-note-1118-426124 | ideas | later | https://www.instagram.com/p/DfxYwHdjdMn/?img_index=14&dlrf=MTNmNWk4bG1odXVvYw== | разобрать: идея/реф → в работу
+- t-note-1118-763494 | ideas | later | Ии ролики идея | разобрать: идея/реф → в работу
+- t-note-1118-37253 | ideas | later | https://www.instagram.com/reel/DfzOsnpKZM2/?mdxt=MWNhM29tdzM3cDU4MA== | разобрать: идея/реф → в работу
+- t-carousel-08-09-critic-1119 | Ключевое | work | Довести карусели 08 и 09 до допуска Критика | Актуальные слайды обеих каруселей проходят технический QA и получают ≥85 у независимого Критика. Предыдущие версии сохранены.
+- t-car-pick-from-old | Важное | later | Выбор кадров из прошлых версий кнопкой в Студии | в Студии у слайда — прошлые варианты, клик = выбрать
+- t-reels-hooks-test | Важное | later | Проба двух хуков: чужой вопрос и ответ на фразу, по 3 ролика | 6 роликов вышли с двумя хуками, итог по просмотрам записан в «Выводы»
+- t-reels-6of10 | Важное | later | Конвейер простых разговорных рилсов на 6 из 10 | в неделю 5+ простых роликов без кругов правок вкуса, только Проверяющий
+- t-reels-ai-angles | Важное | later | Список 20 тем про ИИ по углам «задача → сервис» | 20 тем в плане, у каждой: задача человека, вход для не-айтишника
+- t-reels-second-voice | Идеи | later | Второй голос в начале ролика: скрин вопроса или голос за кадром | в 3 роликах первые 3 с — вопрос зрителя, итог в «Выводах»
+- t-reels-ending-recognize | Идеи | later | Финал на пересылку «отправь тому, кто так делает» | правило в формате роликов и каруселей, 3 ролика с таким финалом
+- t-reels-no-numbers | Важное | later | Убрать номера «часть N» из названий и кадров серий | в мультах и каруселях нет видимых номеров частей, правило в rules
+- t-reels-first-person | Идеи | later | Первая фраза от «я», проверка хуков каруселей и роликов | чек-лист Критика/Проверяющего ловит «ты» в хуке; 3 хука переписаны
+- t-reels-repost-winners | Идеи | later | Перезалив залётов и повтор начала после первого залёта | в плане есть правило: залёт → перезалив через 2 мес. + 5 роликов с тем же началом
+- t-reels-simplify-captions | Идеи | later | Описание без трат времени: автохэштеги и призыв только на заявки | рецепт описаний сокращён, хэштеги не обязательный шаг
+- t-unpack-9360 | Важное | later | Карусель: нейрослоп — почему стиль без причины не продаёт | карусель собрана и прошла Критика ≥85, в Студии «Карусели»
+- t-unpack-6905 | Важное | later | Карусель: полгода назад страдала в Kling 2.5 — было/стало | карусель собрана и прошла Критика ≥85, в Студии «Карусели»
+- t-unpack-9929 | Важное | later | Карусель: не меняй профессию — добавь ИИ к своей | карусель собрана и прошла Критика ≥85, в Студии «Карусели»
+- t-carousel10-real-numbers | Ключевое | wait | Карусель 10: вписать реальные время и деньги по мульту | таблица на слайде 6 заполнена её цифрами (часы, подписки, кредиты), Критик ≥85
+- t-carousel09-photos-check | Важное | later | Карусель 09: сверить, что фото — она в нынешнем образе и есть луки | она подтвердила фото или заменены на свежие с чёлкой и одеждой крупно
+- t-critic-calibration | Ключевое | work | Ум команды: эталоны её вкуса для Продюсера и Критика + замер совпадения | единый «мозг вкуса» читают директор, сборщик и Критик; эталоны из её «да/нет» собираются сами; замер совпадения Критика с ней ≥80 %
+- t-metrics-feedback | Позже | later | Возврат результата: сохранения, переходы, продажи из Instagram и ТГ в Базу | метрики каждой карусели/рилса в Базе через 24 ч и 7 дн, видны в Студии
+- t-pipelines-beyond-carousels | Ключевое | queue | Конвейер для задач кроме каруселей, чтобы шли без неё | для 2 типов задач (ролик, исследование) есть сборка → проверка → допуск, ночью идут сами
+- t-photos-mark-20 | key | later | Отметить 15–20 своих фото в «Фото: выбери» | в /photos ≥ 15 ✓
+- t-carousels-redo-new-rule | key | queue | Переделать 05, 06, 07, 08, 09, 11, 12, 15–18 по новому правилу: текст как TG-посты, фото её ✓ | ≥ 5 каруселей допущены (Критик ≥ 85)
+- t-mult-flipnote-lines | key | later | Мульт flipnote-test: сцены по её разбору каждой строки (собака, пьедестал, слова→предметы, GPT-голова…) | v6 в «Мне» по её списку сцен
+- t-selfknow-product | important | queue | Продукт «узнай себя»: дождаться разбора Codex по её личному каналу → решить русский TG-бот | её решение по боту после результатов Codex
+- t-tg-studio-edits | important | work | Принимать правки к постам Telegram в Студии | Под постом можно оставить текстовую или голосовую правку и изменить сам пост. В Базе сохраняются ID поста и диф, урок из tg-002 применён к tg-003–006.
+- t-tg-channel-posts | important | queue | Telegram «Тихое место»: 2–3 поста в неделю её голосом на странице «Telegram» | 3 одобренных поста
+- t-linkedin-blog | important | wait | LinkedIn: завести страницу и вести блог (что и как выкладывать: формат, частота, язык, из каких её материалов) | исследование формата LinkedIn + план первых 5 постов в Студии на её одобрение
+- t-carousel-edits-audit | important | queue | Карусели: заново прочитать ВСЕ её правки из Базы, свести в один список «сделано/потеряно», внедрить потерянное | список в research + правила в RULES.md + потерянное исправлено
+- t-carousel-world-research | important | later | Карусели: глобальное исследование, как делают другие (готовые решения, шаблоны, инструменты) — и внедрить в сборку | исследование в «Исследованиях» + изменения в сборке/правилах + 1 карусель по новому способу
+- t-vk-publishing | important | queue | ВКонтакте: проверить посты сообщества и отдельную публикацию Клипов | Выбрано сообщество; тестовая запись подтверждена по ID; вертикальное видео проверено в разделе Клипы
+- t-threads-daily-insights | important | queue | Threads: ежедневные метрики в Студии | По ID опубликованных постов сохраняются срезы, видны просмотры, реакции и ответы с датой замера
+- t-research-base-restore | important | queue | Проверить восстановление копии журнала Базы | Проверены правила хранения, подтверждено наличие копии и выполнено восстановление на отдельном временном пути со сверкой числа и идентификаторов событий.
+- t-research-reader-cuts | important | later | Проверить полноту чтения трёх видео разных форматов | На разговорном, рекламном и анимированном рефах сопоставлены ручная разметка и данные читателя о сменах планов и вставках. Записано, где нужен второй способ.
+- t-research-cost-pilot | important | queue | Замерить время и себестоимость трёх выпусков | Для трёх заказов записаны минуты по этапам, активное время, ожидание, пересборки и подтверждённые расходы. Видно, какое изменение стоит проверить следующим.
+- t-research-ref-pilot | later | later | Проверить подачу хука на пробе рекламного разбора | Подготовлена одна проба на её словах с доказательством из кейса и двумя вариантами подачи. Есть её выбор или точные замечания по дублям.
+- t-research-facebook-pilot | later | later | Проверить условия пилота Facebook Reels для её аккаунта | В её аккаунте подтверждены доступность публикации и условия выплат. На её одобрение вынесен короткий пилот с порогом охвата и заявок.
+- t-research-gumroad-pilot | later | later | Подтвердить путь выплат Gumroad для одного продукта | По её фактическим данным подтверждён доступный способ получения выплат. Выбран один продукт и критерий теста спроса.
+- t-studio-cleanup-1120 | key | work | Принять обновлённые «Карусели», «Мне» и доску | После приёмки в Chrome работают фото внутри «Каруселей», общий счётчик ответа, метки и закрытие карточки.
+- t-yujisi-one-recipe-1120 | key | todo | ЮДЖИСИ: один рецепт появления текста и выдача всей партии | Сверены с одобренным образцом смена слов и шрифт; ключевые реплики оформлены антиквой отдельно от обычных субтитров; все четыре последних версии показаны одним списком со статусами и ссылками
+- t-weekly-platform-report | important | wait | Заполнить недельную сводку по шести площадкам в Студии | В Студии виден выпуск с подтверждёнными публикациями и метриками шести площадок, рейтингом и выводами. Пробелы в данных подписаны.
+- t-captions-platforms-063 | important | wait | Подготовить подписи для шести площадок из текста ролика | У трёх роликов в «Готовых» доступны шесть подписей. Claude проверил отображение и тон LinkedIn.
+- t-competitor-news-research-1123 | important | новая | Исследование конкурентов в формате обзоров новостей/аналитики (как Ната) | Есть 3–5 авторов-аналитиков в нише ИИ, разобраны их хуки и форматы, готов список тем для пробы
+- t-promise-1123-0 | important | новая | Аналитика охвата в сводке 22:00: Threads, Instagram, TikTok, YouTube | В сводке 22:00 блок 📊: просмотры и подписчики за день по каждой сети и один вывод
+- t-promise-1123-1 | important | новая | Сводка дня и все отчёты бота по одному шаблону, только выводы | Сводка 24.11 пришла в шаблоне; за сутки ни одного сообщения про файлы, «нарезки» и «12 из 28»
+- t-promise-1123-2 | important | новая | Пригласительные ссылки канала по сетям в профили | Она прислала ссылки; Claude расписал, какую куда вставить, и подставил в подписи
+- t-promise-1123-3 | important | новая | ВК: выкладка через Postmypost (Chrome) | Первый ролик стоит в расписании Postmypost на ВК
+- t-promise-1123-4 | important | новая | Проверка выкладки утром: Metricool, Threads, без задвоений | В 11:00 строка в сводке: что вышло по сетям, задвоений нет
+- t-strategy-1124 | important | новая | Стратегия развития + мини-продукт (клуб/мини-курс по подписке) | Разбор @alenaaloha и @al_shanin (что продают, как, воронка, цены, форматы рилс); 2–3 варианта мини-продукта с ценой; план трафика по сетям — в Студии
+- t-music-library-1124 | important | в работе | Библиотека музыки по настроениям: какая музыка подо что | Каталог настроений (исповедь, эксперт, история, флирт, интрига…) с треками и лицензиями; её отметки в Студии; правило «тема → настроение → трек» в стиле аккаунта, чтобы код сам ставил музыку
+- t-youtube-covers-1124 | key | ждёт её 2 шага | Обложки YouTube/TikTok сами: кадр с заголовком | Выкладчик рендерит jpg-обложку (кадр с заголовком ~1 с) и ставит её через videoThumbnailUrl; она больше не меняет обложки руками
+
+## Запись дня сейчас
+null
+
+Готово к 01:07 (предварительная оценка)
+
+## Что уже сделано (из knowledge/queue/progress/night-summary.md)
+## Итог дня 2026-11-28 — шаги
+
+1. Прочитать правила night-summary.md ✓
+2. Прочитать текущий конец plan.json ✓
+3. Определить, какие карточки закрыть (нет полностью выполненных) ✓
+4. Добавить done для 2026-11-28 → knowledge/plan.json ✓
+5. Добавить plan на 2026-11-29 с focus (t-gta6-carousel первым) ✓
+6. JSON валидный ✓
+ГОТОВО

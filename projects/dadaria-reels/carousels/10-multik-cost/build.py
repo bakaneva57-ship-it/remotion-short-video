@@ -4,8 +4,10 @@
 import sys
 from pathlib import Path
 
-from src.build import D, __doc__ as description, build, items
+from src.build import D, build_story10, slides
+
 
 if __name__ == '__main__':
-    target = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else D
-    build(target, items, description)
+    args = [arg for arg in sys.argv[1:] if arg != '--html-only']
+    target = Path(args[0]).resolve() if args else D
+    build_story10(target, slides, html_only='--html-only' in sys.argv[1:])

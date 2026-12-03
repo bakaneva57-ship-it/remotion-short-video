@@ -1,0 +1,145 @@
+{
+  "brand_id": 8241890,
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "measured_at": "2026-11-30T01:40:00+07:00",
+  "networks": {
+    "instagram": {
+      "name": "Instagram Reels",
+      "source": "Metricool MCP (connector: reels)",
+      "posts": 23,
+      "views": 936,
+      "interactions": 10,
+      "note": "23 ролика при лимите ≤2/день; у 18 из 23 ноль просмотров — похоже на ограничение показа (пауза IG действует). Ссылка в подписи на dadaria.ru, не на TG.",
+      "top3": [
+        {
+          "title": "Люди, которые зарабатывали от миллиона…",
+          "url": "",
+          "views": 390,
+          "interactions": null,
+          "date": "2026-11-28"
+        },
+        {
+          "title": "Перед его смертью мы увиделись…",
+          "url": "",
+          "views": 176,
+          "interactions": null,
+          "date": "2026-11-29"
+        },
+        {
+          "title": "Почему ты так быстро выбрала другого парня",
+          "url": "",
+          "views": 133,
+          "interactions": null,
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "source": "Metricool MCP (connector: posts)",
+      "posts": 18,
+      "views": 5057,
+      "interactions": 213,
+      "note": "Медиана ~250, прострелов нет.",
+      "top3": [
+        {
+          "title": "Сервис, который знает о вас всё",
+          "url": "",
+          "views": 647,
+          "interactions": null,
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Вайб-кодинг — это зависимость",
+          "url": "",
+          "views": 500,
+          "interactions": null,
+          "date": "2026-11-24"
+        },
+        {
+          "title": "Представьте, 8 часов на съёмку",
+          "url": "",
+          "views": 464,
+          "interactions": null,
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    "youtube": {
+      "name": "YouTube",
+      "source": "Metricool MCP (connector: videos published in range)",
+      "posts": 8,
+      "views": 7809,
+      "interactions": 64,
+      "note": "Лучшая площадка недели. После 26.11 новых видео в выборке нет — выкладка на YT остановилась.",
+      "top3": [
+        {
+          "title": "Деньги заканчиваются",
+          "url": "",
+          "views": 2281,
+          "interactions": null,
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Я пыталась набить себе цену",
+          "url": "",
+          "views": 1363,
+          "interactions": null,
+          "date": "2026-11-24"
+        },
+        {
+          "title": "Вайб-кодинг — это зависимость",
+          "url": "",
+          "views": 1266,
+          "interactions": null,
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    "facebook": {
+      "name": "Facebook Reels",
+      "source": "Metricool MCP (connector: reels)",
+      "posts": 8,
+      "views": 196,
+      "interactions": null,
+      "note": "Почти ноль.",
+      "top3": [
+        {
+          "title": "Я будто всем телом ощущала",
+          "url": "",
+          "views": 174,
+          "interactions": null,
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "source": "Metricool MCP (connector: posts)",
+      "posts": 4,
+      "views": 11,
+      "interactions": 6,
+      "note": "Последний пост 25.11 — выкладка остановилась.",
+      "top3": []
+    },
+    "vk": {
+      "name": "ВКонтакте",
+      "source": "Postmypost (нет API аналитики)",
+      "posts": 0,
+      "views": 0,
+      "interactions": null,
+      "note": "Тариф Postmypost истёк, ничего не вышло.",
+      "top3": []
+    },
+    "threads": {
+      "name": "Threads",
+      "source": "Локальный журнал threads.json",
+      "posts": 12,
+      "views": null,
+      "interactions": null,
+      "note": "12 постов из плановых 21; Metricool показывает 0 — Threads не подключён к Metricool, просмотры не видим.",
+      "top3": []
+    }
+  }
+}

@@ -68,3 +68,10 @@ engine/remotion/public/*/ins/
 knowledge/cd_chat.jsonl
 knowledge/me/voice-drafts/
 **/critic/status-cache.json
+
+# Локальное состояние фоновой очереди
+/.claude/job-due/
+/.claude/job-slots.pending/
+
+# Замок очереди прогрева Telegram
+/knowledge/.tg-channel.json.lock

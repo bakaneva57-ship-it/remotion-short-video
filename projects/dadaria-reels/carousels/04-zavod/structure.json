@@ -1,0 +1,54 @@
+{
+  "slides": [
+    {
+      "file": "01.png",
+      "step": "Хук",
+      "layout": "cover"
+    },
+    {
+      "file": "02.png",
+      "step": "Где я была",
+      "layout": "bottom"
+    },
+    {
+      "file": "03.png",
+      "step": "Что болело",
+      "layout": "top"
+    },
+    {
+      "file": "04.png",
+      "step": "Что пробовала и не вышло",
+      "layout": "bottom"
+    },
+    {
+      "file": "05.png",
+      "step": "Поворот",
+      "layout": "top"
+    },
+    {
+      "file": "06.png",
+      "step": "Как сделала",
+      "layout": "bottom"
+    },
+    {
+      "file": "07.png",
+      "step": "Доказательство",
+      "layout": "top"
+    },
+    {
+      "file": "08.png",
+      "step": "Что стало",
+      "layout": "bottom"
+    },
+    {
+      "file": "09.png",
+      "step": "Неожиданное / вывод",
+      "layout": "top"
+    },
+    {
+      "file": "10.png",
+      "step": "Призыв",
+      "layout": "bottom"
+    }
+  ]
+}

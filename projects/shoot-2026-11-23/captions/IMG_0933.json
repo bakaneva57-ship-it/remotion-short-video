@@ -1,0 +1,146 @@
+[
+  {
+    "text": "Недавно",
+    "startMs": 490,
+    "endMs": 1010,
+    "timestampMs": 750,
+    "confidence": 1.0,
+    "speechEndMs": 1010
+  },
+  {
+    "text": " я",
+    "startMs": 1010,
+    "endMs": 1130,
+    "timestampMs": 1070,
+    "confidence": 1.0,
+    "speechEndMs": 1170
+  },
+  {
+    "text": " запускала",
+    "startMs": 1130,
+    "endMs": 1690,
+    "timestampMs": 1410,
+    "confidence": 1.0,
+    "speechEndMs": 1690
+  },
+  {
+    "text": " онлайн-продукт",
+    "startMs": 1690,
+    "endMs": 2610,
+    "timestampMs": 2150,
+    "confidence": 1.0,
+    "speechEndMs": 2570
+  },
+  {
+    "text": " на",
+    "startMs": 2610,
+    "endMs": 2770,
+    "timestampMs": 2690,
+    "confidence": 1.0,
+    "speechEndMs": 2770
+  },
+  {
+    "text": " полтора",
+    "startMs": 2770,
+    "endMs": 3170,
+    "timestampMs": 2970,
+    "confidence": 1.0,
+    "speechEndMs": 3170
+  },
+  {
+    "text": " миллиона.",
+    "startMs": 3170,
+    "endMs": 3730,
+    "timestampMs": 3450,
+    "confidence": 1.0,
+    "speechEndMs": 3690
+  },
+  {
+    "text": " И",
+    "startMs": 3730,
+    "endMs": 3930,
+    "timestampMs": 3830,
+    "confidence": 1.0,
+    "speechEndMs": 3890
+  },
+  {
+    "text": " вот",
+    "startMs": 3930,
+    "endMs": 4130,
+    "timestampMs": 4030,
+    "confidence": 1.0,
+    "speechEndMs": 4090
+  },
+  {
+    "text": " три",
+    "startMs": 4130,
+    "endMs": 4370,
+    "timestampMs": 4250,
+    "confidence": 1.0,
+    "speechEndMs": 4370
+  },
+  {
+    "text": " вещи,",
+    "startMs": 4370,
+    "endMs": 4730,
+    "timestampMs": 4550,
+    "confidence": 1.0,
+    "speechEndMs": 4690
+  },
+  {
+    "text": " где",
+    "startMs": 4730,
+    "endMs": 4930,
+    "timestampMs": 4830,
+    "confidence": 1.0,
+    "speechEndMs": 4930
+  },
+  {
+    "text": " я",
+    "startMs": 4930,
+    "endMs": 5010,
+    "timestampMs": 4970,
+    "confidence": 1.0,
+    "speechEndMs": 5090
+  },
+  {
+    "text": " потратила",
+    "startMs": 5010,
+    "endMs": 5530,
+    "timestampMs": 5270,
+    "confidence": 1.0,
+    "speechEndMs": 5490
+  },
+  {
+    "text": " время",
+    "startMs": 5530,
+    "endMs": 5890,
+    "timestampMs": 5710,
+    "confidence": 1.0,
+    "speechEndMs": 5850
+  },
+  {
+    "text": " и",
+    "startMs": 5890,
+    "endMs": 6090,
+    "timestampMs": 5990,
+    "confidence": 1.0,
+    "speechEndMs": 6050
+  },
+  {
+    "text": " деньги",
+    "startMs": 6090,
+    "endMs": 6450,
+    "timestampMs": 6270,
+    "confidence": 1.0,
+    "speechEndMs": 6450
+  },
+  {
+    "text": " зря.",
+    "startMs": 6450,
+    "endMs": 7020,
+    "timestampMs": 6735,
+    "confidence": 1.0,
+    "speechEndMs": 6730
+  }
+]

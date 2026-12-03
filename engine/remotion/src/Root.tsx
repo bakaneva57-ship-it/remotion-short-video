@@ -1,3 +1,5 @@
+import { EdenMotionPoster, EDEN_FRAMES, EDEN_FPS } from "./eden/EdenMotionPoster";
+import { MirrorChat, MirrorTracking, MirrorEvening, MirrorPatterns } from "./dec02/MirrorInserts";
 import { Composition, Folder, staticFile } from "remotion";
 import { Closeness90 } from "./closeness/Closeness90";
 import { Closeness20 } from "./closeness/Closeness20";
@@ -8,9 +10,19 @@ import { TenfoldTest, TENFOLD_TEST_FRAMES } from "./tenfold/TenfoldTest";
 import { OpusLifehack, OPUS_FRAMES } from "./tenfold/OpusLifehack";
 import { Blog15k, BLOG_FRAMES } from "./tenfold/Blog15k";
 import { EtotClip, etotFrames, type EtotPlan } from "./etot/EtotClip";
+import { FontSheet } from "./etot/FontSheet";
 import etot04 from "./etot/plan04.json";
 import { RusuTalk, rusuFrames, type RusuPlan } from "./rusu/RusuTalk";
 import rusuOpus from "./rusu/rusu-opus.json";
+import { UgcReel, ugcFrames, type UgcPlan } from "./ugc/UgcReel";
+import ugc1 from "./ugc/v1.json";
+import paradoksDraft3 from "./ugc/paradoks-draft3.json";
+import ugc2 from "./ugc/v2.json";
+import ugc3 from "./ugc/v3.json";
+import ugc2Draft3 from "./ugc/v2-draft3.json";
+import ugc3Draft3 from "./ugc/v3-draft3.json";
+import ugc2Draft4 from "./ugc/v2-draft4.json";
+import ugc3Draft4 from "./ugc/v3-draft4.json";
 import { TENFOLD_BATCH } from "./tenfold/registry";
 import { TenfoldTalk, tenfoldFrames } from "./tenfold/TenfoldTalk";
 import {
@@ -189,6 +201,7 @@ const buildNewFormat = (): React.ReactNode[] =>
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="EdenMotionPoster" component={EdenMotionPoster} durationInFrames={EDEN_FRAMES} fps={EDEN_FPS} width={1080} height={1920} />
       <Composition id="Closeness90" component={Closeness90} width={1920} height={1080} fps={30} durationInFrames={2700} />
       <Composition id="Closeness120" component={Closeness120} width={1280} height={720} fps={30} durationInFrames={3540} />
       <Composition id="Closeness60" component={Closeness60} width={1280} height={720} fps={30} durationInFrames={1800} />
@@ -264,10 +277,24 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Etot">
         <Composition id="Etot-Clip" component={EtotClip} width={1080} height={1920} fps={30} durationInFrames={etotFrames(etot04 as unknown as EtotPlan)} defaultProps={{ plan: etot04 as unknown as EtotPlan }} calculateMetadata={({ props }) => ({ durationInFrames: etotFrames(props.plan as EtotPlan) })} />
+        <Composition id="Etot-FontSheet" component={FontSheet} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ bg: "etot/fontsheet-bg.jpg" }} />
         <Composition id="Etot-Clip04" component={EtotClip} width={1080} height={1920} fps={30} durationInFrames={etotFrames(etot04 as unknown as EtotPlan)} defaultProps={{ plan: etot04 as unknown as EtotPlan }} />
       </Folder>
       <Folder name="Rusu">
         <Composition id="Rusu-Opus" component={RusuTalk} width={1080} height={1920} fps={30} durationInFrames={rusuFrames(rusuOpus as unknown as RusuPlan)} defaultProps={{ plan: rusuOpus as unknown as RusuPlan }} />
+      </Folder>
+      <Folder name="UGC">
+        {([paradoksDraft3, ugc2Draft3, ugc3Draft3] as UgcPlan[]).map((plan, i) => (
+          <Composition key={i} id={`UGC-${i + 1}-Draft3`} component={UgcReel} width={1080} height={1920} fps={30}
+            durationInFrames={ugcFrames(plan)} defaultProps={{ plan }} />
+        ))}
+        {([ugc2Draft4, ugc3Draft4] as UgcPlan[]).map((plan, i) => (
+          <Composition key={i} id={`UGC-${i + 2}-Draft4`} component={UgcReel} width={1080} height={1920} fps={30}
+            durationInFrames={ugcFrames(plan)} defaultProps={{ plan }} />
+        ))}
+        {([ugc1, ugc2, ugc3] as UgcPlan[]).map((plan, i) => (
+          <Composition key={i} id={`UGC-${i + 1}`} component={UgcReel} width={1080} height={1920} fps={30} durationInFrames={ugcFrames(plan)} defaultProps={{ plan }} />
+        ))}
       </Folder>
       <Folder name="Tenfold">
         <Composition id="Tenfold-Test" component={TenfoldTest} width={1080} height={1920} fps={30} durationInFrames={TENFOLD_TEST_FRAMES} />
@@ -343,6 +370,12 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="What-if">
         <Composition id="WhatIf-claude-president" component={WhatIfClaude} width={1080} height={1920} fps={WHATIF_FPS} durationInFrames={WHATIF_FRAMES} />
+      </Folder>
+      <Folder name="Dec02-Mirror">
+        <Composition id="Dec02-MirrorChat" component={MirrorChat} width={1080} height={1920} fps={30} durationInFrames={120} />
+        <Composition id="Dec02-MirrorTracking" component={MirrorTracking} width={1080} height={1920} fps={30} durationInFrames={120} />
+        <Composition id="Dec02-MirrorEvening" component={MirrorEvening} width={1080} height={1920} fps={30} durationInFrames={105} />
+        <Composition id="Dec02-MirrorPatterns" component={MirrorPatterns} width={1080} height={1920} fps={30} durationInFrames={120} />
       </Folder>
       <Folder name="Archive">
         <Folder name="Mult-tests">

@@ -1,6 +1,6 @@
 // Каркас Студии: меню слева — только рабочие разделы (rules/studio-ui.md), внизу состояние очереди и что появится позже.
 import { useEffect, useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { Help, Pencil } from "./ui/marks";
 import { PageGuard, useLoad } from "./ui/useLoad";
@@ -22,18 +22,23 @@ import ForYou from "./pages/ForYou";
 import MenuMockup from "./pages/MenuMockup";
 import Threads from "./pages/Threads";
 import Telegram from "./pages/Telegram";
-import PhotoPick from "./pages/PhotoPick";
+import { WaitingMark } from "./ui/ReplyStatus";
 import Research from "./pages/Research";
 import Uniq from "./pages/Uniq";
 import Carousels from "./pages/Carousels";
 import Instagram from "./pages/Instagram";
 import Plan from "./pages/Plan";
+import Publishing from "./pages/Publishing";
+import Digest from "./pages/Digest";
 import Board from "./pages/Board";
 import { IdeaBubble } from "./ui/IdeaBubble";
 import Styles from "./pages/Styles";
+import Analytics from "./pages/Analytics";
 
 const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/", label: "Мне", help: "nav.me" },
+  { to: "/digest", label: "Сводка", help: "nav.digest" },
+  { to: "/analytics", label: "Аналитика", help: "nav.digest" },
   { to: "/ready", label: "Готовые", help: "nav.talk" },
   { to: "/youtube", label: "YouTube", help: "yt.page" },
   { to: "/clips", label: "Нарезки", help: "nav.clips" },
@@ -42,9 +47,9 @@ const DOORS: { to: string; label: string; help: string }[] = [
   { to: "/plan", label: "План", help: "nav.plan" },
   { to: "/threads", label: "Threads", help: "nav.plan" },
   { to: "/telegram", label: "Telegram", help: "nav.plan" },
-  { to: "/photos", label: "Фото: выбери", help: "nav.plan" },
   { to: "/research", label: "Исследования", help: "nav.plan" },
   { to: "/instagram", label: "Instagram", help: "nav.plan" },
+  { to: "/publishing", label: "Выкладка", help: "nav.plan" },
   { to: "/carousels", label: "Карусели", help: "nav.plan" },
   { to: "/uniq", label: "Уникализация", help: "nav.plan" },
   { to: "/board", label: "Задачи и идеи", help: "nav.board" },
@@ -86,8 +91,8 @@ function QueueMark() {
   );
 }
 
-function MeCount() {
-  const { data, reload } = useLoad(api.me);
+function ReplyCount() {
+  const { data, reload } = useLoad(api.meWaiting);
   useEffect(() => {  // «Посмотрела» на странице «Мне» → счётчик в меню сразу меньше
     window.addEventListener("me-changed", reload);
     // 16.11 её правка: «красной двойкой висит процесс, который уже передан» — счётчик видел только «Посмотрела» на «Мне»;
@@ -95,9 +100,7 @@ function MeCount() {
     const t = setInterval(reload, 20000);
     return () => { window.removeEventListener("me-changed", reload); clearInterval(t); };
   }, [reload]);
-  const loc = useLocation();
-  useEffect(() => { reload(); }, [loc.pathname, reload]);
-  return data?.count ? <b className="you-badge" aria-label={`ждёт вас: ${data.count}`}>{data.count}</b> : null;
+  return data?.waiting != null ? <Link className="nav-replies" to="/#waiting"><WaitingMark count={data.waiting} /></Link> : null;
 }
 
 export default function App() {
@@ -106,11 +109,12 @@ export default function App() {
     <div className="shell">
       <nav className="nav" aria-label="Разделы">
         <div className="nav-title">Студия завода</div>
+        <ReplyCount />
         <ul>
           {DOORS.map((d) => (
             <li key={d.to} className="nav-item">
               <NavLink to={d.to} end={d.to === "/"}>
-                {({ isActive }) => <>{isActive ? <Pencil>{d.label}</Pencil> : d.label}{d.to === "/" && <MeCount />}</>}
+                {({ isActive }) => <>{isActive ? <Pencil>{d.label}</Pencil> : d.label}</>}
               </NavLink>
               <Help k={d.help} />
             </li>
@@ -129,15 +133,18 @@ export default function App() {
         <PageGuard resetKey={pathname}>
         <Routes>
           <Route path="/" element={<ForYou />} />
+          <Route path="/digest" element={<Digest />} />
+          <Route path="/analytics" element={<Analytics />} />
           <Route path="/desk" element={<Home />} />
           <Route path="/styles" element={<Styles />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/threads" element={<Threads />} />
           <Route path="/telegram" element={<Telegram />} />
-          <Route path="/photos" element={<PhotoPick />} />
+          <Route path="/photos" element={<Navigate to="/carousels#carousel-photos" replace />} />
           <Route path="/research" element={<Research />} />
           <Route path="/uniq" element={<Uniq />} />
           <Route path="/instagram" element={<Instagram />} />
+          <Route path="/publishing" element={<Publishing />} />
           <Route path="/carousels" element={<Carousels />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/ready" element={<Ready />} />

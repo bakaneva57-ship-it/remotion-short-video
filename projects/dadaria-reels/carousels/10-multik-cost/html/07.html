@@ -53,17 +53,34 @@ html,body{background:var(--paper);color:#20252b}
 .story-page .tb p em{color:var(--accent)}
 .story-page.bottom .tb{order:1}
 .story-page.bottom{padding-top:155px}
+.story-page.type{
+ justify-content:center;padding:160px 88px 110px;
+ background:radial-gradient(ellipse at 100% 0%,var(--mat),transparent 65%),var(--paper)
+}
+.story-page.type .tb{border-top:4px solid var(--accent);padding-top:38px}
+.story-page.type .tb h2{font-size:94px;line-height:1.02;color:var(--accent);margin-bottom:34px}
+.story-page.type .tb p{font-size:46px;line-height:1.35}
+.story-page.type .tb p+p{border-top:1px solid var(--accent);padding-top:22px;margin-top:22px}
+.story-page.type.cover .tb h2{font-size:96px}
+.story-page.type.bottom{justify-content:flex-end;padding-bottom:170px}
 .story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
  padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
 :root{--paper:#fff8ee;--mat:#f3e9e3;--accent:#9c3054;--on-black:#ffd3e6}
-.story-page.hero-cover {background:#fff;padding-top:164px;gap:14px}
-.story-page.hero-cover .tb h2 {font-size:86px}
-.story-page.hero-cover .visual {background:#fff;border-radius:0}
-.story-page.hero-cover .visual img {object-fit:contain;object-position:center bottom}
-.story-page .visual.track-photo {background:transparent}
-.story-page .visual.track-photo img {object-fit:cover;object-position:center 35%}
+.story-page:not(:has(.visual)){justify-content:center;padding-bottom:180px}
+.story-page.cover {background:#fff;padding-top:164px;gap:14px}
+.story-page.cover .tb h2 {font-size:86px}
+.story-page.cover .visual {background:#fff;border-radius:0}
+.story-page.cover .visual img {object-fit:contain;object-position:center bottom}
 .story-page .visual.frame-pair {
  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px
 }
 .story-page .visual.frame-pair img { min-height: 0 }
-</style><section class="story-page"><div class="tb" data-block><h2>Вот что у меня получилось</h2><p><span>Включи звук. Это 10 секунд «Демагогии».</span></p></div><figure class="visual"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/story.jpg" alt=""></figure></section>
+
+.story-page .photo img{object-fit:cover;object-position:center 34%}
+.story-page.cover .photo img{object-fit:contain}
+.story-page.bg .photo{position:absolute;inset:0;height:100%;border-radius:0}
+.story-page.bg .tb{position:relative;margin-top:auto;background:var(--paper);
+ padding:26px 36px;border-radius:20px}
+.story-page .count{position:absolute;right:64px;bottom:20px;color:var(--accent);
+ background:var(--paper);border-radius:10px;padding:4px 14px;font-size:37px}
+</style><section class="story-page"><div class="tb" data-block><h2>Под слова должен быть визуал</h2><p><span>Пою про скорость, и начинается погоня. Дохожу до ускорителей, и у тачки появляется реактивная тяга.</span></p></div><figure class="visual"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/10-multik-cost/src/sound.jpg" alt=""></figure><span class="count">7 / 10</span></section>

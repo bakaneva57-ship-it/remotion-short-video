@@ -47,6 +47,8 @@ FONT_EXT = [".otf", ".ttf", ".woff2", ".woff"]  # порядок = какой ф
 # адреса файлов, которые Студия может показать: только эти папки (всё остальное — 404)
 SERVED = {"base": BASE / "images", "inserts": INSERTS, "fonts": FONTS, "renders": RENDERS, "public": ENGINE / "public", "refs": LIBRARY / "refs"}
 
+VK_GROUP = PROJECTS / "vk-group"
+
 app = FastAPI(title="Студия контент-завода")
 
 
@@ -62,6 +64,7 @@ def _rows(sql: str, *args: Any) -> list[dict[str, Any]]:
 
 _INDEX_REFRESH = threading.Lock()
 _MEDIA_LIMITER = CapacityLimiter(4)
+_FAST_LIMITER = CapacityLimiter(8)  # 24.11: «Мне» и счётчик — не конкурируют с тяжёлыми carousel/desk операциями
 
 
 def _fresh() -> None:
@@ -146,8 +149,13 @@ def _video_extra(v: dict[str, Any]) -> dict[str, Any]:
     mark = next((e["data"]["mark"] for e in reversed(decisions) if e["data"].get("kind") == "mark"), None)
     file = next((f"/files/renders/{f.relative_to(RENDERS)}" for f in reversed(files) if f.is_absolute() and f.is_relative_to(RENDERS) and f.exists()), None)
     # чистовой для выкладки (ловушка 11.11): «Скачать» отдаёт только его, черновик не скачивается
-    final = next((f"/files/renders/{Path(e['data']['path']).relative_to(RENDERS)}" for e in reversed(E.find("video.version_rendered", v["id"]))
-                  if e["data"].get("kind") == "final" and Path(e["data"]["path"]).is_file() and Path(e["data"]["path"]).is_relative_to(RENDERS)), None)
+    # 24.11 (её вопрос): старый чистовик не показывать, если после него собран новый черновик — иначе «Скачать» до оценки отдаёт прошлую версию
+    final = None
+    for e in reversed(E.find("video.version_rendered", v["id"])):
+        if e["data"].get("kind") != "final":
+            break
+        if Path(e["data"]["path"]).is_file() and Path(e["data"]["path"]).is_relative_to(RENDERS):
+            final = f"/files/renders/{Path(e['data']['path']).relative_to(RENDERS)}"; break
     st = next((e["data"]["style"] for e in reversed(decisions) if e["data"].get("kind") == "style"), None)
     style = next(({"id": r["id"], "name": r["name"]} for r in _rows("SELECT id, name FROM styles WHERE id = ?", st)), None) if st else None
     hid = next((e["data"]["hidden"] for e in reversed(decisions) if e["data"].get("kind") == "hidden"), None)
@@ -1619,6 +1627,31 @@ def shipped_publish(video_id: str, body: PublishIn) -> dict[str, Any]:
     return {"ok": True}
 
 
+# ---------- выкладка: что вышло и стоит по всем сетям (t-publish-calendar) ----------
+
+@app.get("/api/publishing")
+def publishing_calendar() -> dict[str, Any]:
+    """История публикаций из published.jsonl + кэш расписания Metricool."""
+    pub_path = KNOWLEDGE / "me" / "published.jsonl"
+    published: list[dict[str, Any]] = []
+    if pub_path.exists():
+        for line in pub_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line:
+                published.append(json.loads(line))
+    published.sort(key=lambda x: x.get("date", ""), reverse=True)
+
+    cache_path = KNOWLEDGE / "me" / "metricool-schedule-cache.json"
+    scheduled: dict[str, Any] = {"posts": [], "fetched": ""}
+    if cache_path.exists():
+        try:
+            scheduled = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    return {"published": published, "scheduled": scheduled}
+
+
 # ---------- субтитры: размер и шрифт сама (t-caption-size-ui) ----------
 CAP_FONTS = {"inter": "Inter", "montserrat": "Montserrat", "playfair": "Playfair (антиква)"}
 
@@ -1677,7 +1710,14 @@ def timeline(video_id: str) -> dict[str, Any]:
                            "captions": [], "inserts": [], "windows": [], "music": None}
     if f:
         out["duration"] = _probe_seconds(f) or None
-    if plan:
+    if plan and "caps" in plan and "dur" in plan:
+        out["duration"] = out["duration"] or plan["dur"]
+        out["captions"] = [{"from": c["s"], "to": c["e"], "accent": False, "text": c["t"]} for c in plan["caps"]]
+        out["inserts"] = [{"n": n, "from": i["s"], "to": i["e"], "kind": "insert", "kind_name": "вставка",
+                           "label": Path(i["src"]).stem} for n, i in enumerate(plan.get("inserts", []))]
+        out["windows"] = [{"from": i["s"], "to": i["e"], "kind": "motion", "label": "Remotion"}
+                          for i in [*plan.get("motion", []), *([plan["montage"]] if plan.get("montage") else [])]]
+    elif plan:
         out["duration"] = out["duration"] or plan["duration"] + plan.get("end", {}).get("hold", 0)
         out["captions"] = [{"from": p["from"], "to": p["to"], "accent": p["accent"], "text": " ".join(w["text"] for w in p["words"])}
                            for p in plan.get("phrases", [])]
@@ -1803,6 +1843,17 @@ def add_comment(video_id: str, body: CommentIn) -> dict[str, Any]:
     ev = E.emit("feedback.said", video_id, data, actor="user", source="Студия: комментарий к ролику")
     where = f"{tc} {body.target.get('label', '')}".strip() if body.target else tc
     _passport_note(video_id, data["quote"], where)
+    # 24.11 её «добавь это именно в код»: каждая правка сразу в общий входящий список правил монтажа;
+    # tools/feedback_gate.py не даёт черновику уйти в «Мне», пока правка не разобрана в правило/проверку
+    if body.kind != "like":
+        # Если текст правки уже покрыт знакомым правилом — помечаем [~] (не блокирует gate), иначе [ ] (требует разбора)
+        quote_lc = data["quote"].lower()
+        _KNOWN_RULES = ["во-перв", "во перв", "первое", "второе", "третье", "во вторых", "в третьих",
+                        "шрифт", "заголовок", "ключев", "вставка", "перечислен", "цифр", "музык",
+                        "склейк", "щелчк", "голос", "звук", "subtitr", "числ", "скрин", "галере"]
+        marker = "[~]" if any(k in quote_lc for k in _KNOWN_RULES) else "[ ]"
+        with open(KNOWLEDGE / "rules" / "feedback-inbox.md", "a") as f:
+            f.write(f"- {marker} {now:%d.%m %H:%M} {video_id} {where}: {data['quote'].replace(chr(10), ' ')} — {ev['id']}\n")
     msg = _to_work(video_id, "rework") if body.kind != "like" else ""  # похвала — на заметку, правка — в работу (11.11 п. 39)
     _fresh()
     return {"event": ev["id"], **({"message": f"правка {msg}"} if msg else {})}
@@ -2138,6 +2189,9 @@ def video_mark(video_id: str, body: VideoMarkIn) -> dict[str, Any]:
     ev = E.emit("decision.recorded", video_id, {"topic": "оценка ролика", "quote": f"отметка: {VIDEO_MARKS[body.mark]}", "kind": "mark",
                                                 "mark": body.mark}, actor="user", source="Студия: отметка ролика")
     sent = _deliver_on_mark(video_id) if body.mark in ("best", "good", "ok") else None  # 19.11: только в ЧИСТОВЫЕ; iCloud — лишь по её просьбе
+    # 25.11 её «исправь в коде»: «Перемонтировать» сразу открывает заказ, не нужно нажимать «Отдать в работу»
+    if body.mark == "redo":
+        _to_work(video_id, "rework")
     return {"event": ev["id"], "mark": body.mark, "sent": sent}
 
 
@@ -2150,6 +2204,24 @@ def _deliver_on_mark(video_id: str) -> str | None:
     src = Path(last["data"]["path"]).expanduser() if last else None
     if not src or not src.is_file():
         return None
+    # 21.11: не копировать сборку ниже 1080px как чистовик — ETOT_DRAFT даёт 540×960 ~0,3 Мбит/с
+    # 22.11: также проверять битрейт — crf=20 без --video-bitrate даёт ~5 Мбит/с, нужно ≥9
+    try:
+        import json as _json_probe
+        _probe_j = _json_probe.loads(subprocess.run(
+            ["ffprobe", "-v", "quiet", "-select_streams", "v:0",
+             "-show_entries", "stream=width:format=bit_rate",
+             "-of", "json", str(src)],
+            capture_output=True, text=True, timeout=15,
+        ).stdout)
+        width = int(_probe_j["streams"][0].get("width", 0)) if _probe_j.get("streams") else 0
+        bit_rate = int(_probe_j.get("format", {}).get("bit_rate", 0)) if _probe_j.get("format") else 0
+    except (ValueError, subprocess.TimeoutExpired, OSError, KeyError, IndexError):
+        width, bit_rate = 0, 0
+    if 0 < width < 1080:
+        return None  # черновик 540p — не чистовик; пересобрать без ETOT_DRAFT, затем отметить снова
+    if 0 < bit_rate < 9_000_000:
+        return None  # низкий битрейт (< 9 Мбит/с) — не чистовик; пересобрать через tools/final_render.py
     name = f"{video_id.split('/')[-1]}-{str(last['data'].get('version', '')).split(' ')[0] or 'final'}.mp4"
     try:
         (RENDERS / "ЧИСТОВЫЕ").mkdir(exist_ok=True)
@@ -2158,6 +2230,15 @@ def _deliver_on_mark(video_id: str) -> str | None:
         return None
     E.emit("decision.recorded", video_id, {"topic": "выдача", "quote": f"готовый файл в ЧИСТОВЫЕ: {name}", "kind": "delivered", "file": name},
            actor="claude", source="Студия: отметка → выдача")
+    # 21.11 её решение: «после одобренных черновики пусть удаляются» — только файлы этого ролика в ЧЕРНОВИКИ, чистовик уже скопирован
+    drafts_dir = (RENDERS / "ЧЕРНОВИКИ").resolve()
+    for ev in E.find("video.version_rendered", video_id):
+        p = Path(str((ev.get("data") or {}).get("path", ""))).expanduser()
+        try:
+            if p.suffix == ".mp4" and p.is_file() and drafts_dir in p.resolve().parents:
+                p.unlink()
+        except OSError:
+            pass
     # 19.11 её слова: «реклама ушла из "мне"… его вообще нигде нет» — «Готовые» показывают только чистовую версию
     E.emit("video.version_rendered", video_id, {"version": str(last["data"].get("version", "")), "path": str(RENDERS / "ЧИСТОВЫЕ" / name),
            "kind": "final", "plan_path": str(last["data"].get("plan_path", "")), "note": "чистовая по её отметке"}, actor="claude", source="Студия: отметка → Готовые")
@@ -2227,7 +2308,10 @@ def codex_queue():
 
 
 def _me_waiting(inserts: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    questions = [q for q in _questions() if q["answer"] is None]
+    from . import autopilot
+    _seen = autopilot._load(autopilot.SEEN)
+    # 24.11 «в Мне каша»: скрытое («Посмотрела»/чистка) не показываем; отчёты Выкладчика — не вопросы ей, они в Telegram-сводке
+    questions = [q for q in _questions() if q["answer"] is None and q["id"] not in _seen and not q["subject"].startswith("video:выкладка/")]
     titles = {e["subject"]: e["data"].get("title") for e in E.find("video.created")}
     carousel_links = {}
     for png in _carousel_dirs() if questions else []:
@@ -2251,7 +2335,12 @@ def _me_waiting(inserts: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if t["status"] == "wait":
             tasks.append({"kind": "plan", "key": t["id"], "video": t["title"], "title": t.get("ask") or "",
                           "link": f"/board#{t['id']}", "time": t.get("said", "")})
-    return _recent_waiting(tasks)
+    tasks = _recent_waiting(tasks)
+    for post in _telegram_data(TG_WARM_FILE)["posts"]:
+        if post["status"] == "draft":
+            tasks.append({"kind": "finding", "key": post["id"], "video": post["title"],
+                          "title": "Ок для канала?", "link": f"/telegram?post={post['id']}", "time": post["date"]})
+    return tasks
 
 
 WAIT_DAYS = 3  # её слова 21.11: старое (Пусан, Тенфолд…) в «Ждёт ответа» не нужно; вопросы остаются в Базе
@@ -2264,17 +2353,37 @@ def _recent_waiting(tasks: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 @app.get("/api/me/waiting")
-def me_waiting() -> dict[str, Any]:
+async def me_waiting() -> dict[str, Any]:
     """Счётчик и вопросы доступны до загрузки допусков готовых каруселей."""
-    from . import autopilot
-
-    tasks = _me_waiting([t for t in autopilot.for_you() if t["kind"] == "inserts"])
-    return {"waiting": len(tasks), "tasks": tasks}
+    def _waiting() -> dict[str, Any]:
+        from . import autopilot
+        tasks = _me_waiting([t for t in autopilot.for_you() if t["kind"] == "inserts"])
+        return {"waiting": len(tasks), "tasks": tasks}
+    return await to_thread.run_sync(_waiting, limiter=_FAST_LIMITER)
 
 
 @app.get("/api/me")
 async def me_route() -> dict[str, Any]:
-    return await to_thread.run_sync(me_tasks, limiter=_MEDIA_LIMITER)
+    return await to_thread.run_sync(me_tasks, limiter=_FAST_LIMITER)
+
+
+_CAR_CACHE: dict[str, Any] = {"t": 0.0, "v": []}
+
+
+def _carousels_cached() -> list[dict[str, Any]]:
+    """22.11: carousels() идёт ~31 с, «Мне» падала по таймауту 30 с. Кэш 5 мин, обновление в фоне."""
+    import threading
+    import time as _t
+    c = _CAR_CACHE
+    if _t.time() - c["t"] > 300 and not c.get("busy"):
+        c["busy"] = True
+        def _fill() -> None:
+            try:
+                c["v"], c["t"] = carousels(), _t.time()
+            finally:
+                c["busy"] = False
+        threading.Thread(target=_fill, daemon=True).start()
+    return c["v"]
 
 
 def me_tasks() -> dict[str, Any]:
@@ -2285,7 +2394,7 @@ def me_tasks() -> dict[str, Any]:
     waiting = _me_waiting([t for t in incoming if t["kind"] == "inserts"])
     tasks = [t for t in incoming if t["kind"] == "watch"]
     seen = autopilot._load(autopilot.SEEN)
-    for c in carousels():
+    for c in _carousels_cached():
         r = c["review"]
         key = f"{c['id']}@{r.get('revision', '')[:12]}"
         if (r.get("allowed") and not c["published"] and c.get("editorial_decision") not in ("accepted", "taken_in_work")
@@ -2294,6 +2403,77 @@ def me_tasks() -> dict[str, Any]:
                 and not any(n["status"] in ("waiting", "working") for n in c["notes"])):
             tasks.append({"kind": "watch", "key": key, "video": c["title"], "title": "Карусель",
                           "link": f"/carousels#{c['id']}", "time": ""})
+    # 24.11: свежий чистовик/переделка после её последней отметки — наверх «Готово смотреть», с понятным названием
+    have = {t.get("key") for t in tasks}
+    from datetime import datetime as _dt, timedelta as _td
+    _two_days_ago = (_dt.now().astimezone() - _td(days=2)).isoformat(timespec="seconds")
+    for ev in reversed(E.find("video.version_rendered")):
+        vid = ev["subject"]
+        # 24.11: и черновики последних 2 суток (сегодняшняя съёмка 11–14 не была видна в «Мне»)
+        if ev["data"].get("kind") not in ("final", "draft") or vid in have or ev["time"] <= seen.get(vid, "") or ev["time"] < _two_days_ago:
+            continue
+        marks = [e for e in E.find("decision.recorded", vid) if e["data"].get("kind") == "mark"]
+        if marks and marks[-1]["time"] > ev["time"]:
+            continue
+        if ev["data"].get("kind") == "final" and marks and marks[-1]["data"].get("mark") in ("best", "good", "ok"):
+            continue  # 24.11 её «зачем одобренные снова в Мне?»: чистовик после одобрения — не новый ролик для просмотра
+        # 25.11 её «исправь в коде»: черновик, не прошедший Проверяющего/Критика — не показывать, перемонтаж идёт сам
+        if ev["data"].get("kind") == "draft" and not autopilot.judged_ok(vid, ev["data"].get("version", ""), ev["time"]):
+            continue
+        have.add(vid)
+        title = next((e["data"].get("title") for e in E.find("video.created", vid)), None) or vid.split("/")[-1]
+        tasks.insert(len([t for t in tasks if t.get("title", "").startswith("Ролик готов")]), {"kind": "watch", "key": vid, "video": title, "title": "Ролик готов — посмотри и отметь",
+                         "link": f"/video/{quote(vid, safe='')}", "time": ev["time"]})
+    # 24.11: свежие исследования «для неё» — показываем в «Мне» пока не нажала «Посмотрела» (key: research:<stem>)
+    _three_days_ago = (_dt.now().astimezone() - _td(days=3)).astimezone()
+    for rf in sorted((KNOWLEDGE / "research").glob("*.md"), key=lambda f: f.stat().st_mtime, reverse=True)[:20]:
+        if _dt.fromtimestamp(rf.stat().st_mtime).astimezone() < _three_days_ago:
+            break
+        peek = rf.read_text(encoding="utf-8", errors="ignore")
+        first_h = next((l.lstrip("# ").strip() for l in peek.splitlines() if l.startswith("#")), rf.stem)
+        low = (rf.name + " " + first_h).lower()
+        for_her = any(k in low for k in RESEARCH_FOR_HER) and not any(k in low for k in RESEARCH_INNER)
+        if not for_her:
+            continue
+        rkey = f"research:{rf.stem}"
+        if rkey in seen or rkey in have:
+            continue
+        rtitle = first_h
+        have.add(rkey)
+        tasks.append({"kind": "watch", "key": rkey, "video": rtitle, "title": "Исследование → прочитай",
+                      "link": f"/research#{quote(rf.name, safe='')}", "time": mtime_iso(rf)})
+    # 25.11: карточка «Аналитика за неделю» — показываем в «Мне», пока не нажала «Посмотрела» (key: analytics:<end>)
+    analytics_dir = KNOWLEDGE / "analytics"
+    if analytics_dir.is_dir():
+        for af in sorted(analytics_dir.glob("*.json"), reverse=True)[:2]:
+            akey = f"analytics:{af.stem}"
+            if akey not in seen and akey not in have:
+                try:
+                    adata = json.loads(af.read_text(encoding="utf-8"))
+                    start_a, end_a = adata.get("start", ""), adata.get("end", "")
+                    if start_a and end_a:
+                        label = f"{start_a[8:10]}.{start_a[5:7]} — {end_a[8:10]}.{end_a[5:7]}"
+                        have.add(akey)
+                        tasks.append({"kind": "watch", "key": akey, "video": f"Аналитика {label}",
+                                      "title": "Недельная аналитика готова", "link": "/analytics",
+                                      "time": mtime_iso(af)})
+                except (json.JSONDecodeError, OSError, KeyError):
+                    pass
+    themes_key = f"carousel-themes:{CAROUSEL_THEMES.name}"
+    if CAROUSEL_THEMES.is_file() and themes_key not in seen:
+        tasks.append({"kind": "watch", "key": themes_key, "video": "10 тем каруселей из записей Даши",
+                      "title": "Темы каруселей — посмотри",
+                      "link": f"/research#{CAROUSEL_THEMES.name}", "time": mtime_iso(CAROUSEL_THEMES)})
+    vk_summary = VK_GROUP / "SUMMARY.md"
+    if vk_summary.is_file() and "vk-group:411" not in seen:
+        tasks.append({"kind": "watch", "key": "vk-group:411", "video": "Переупаковка группы ВК",
+                      "title": "ВК: выбери название и оформление",
+                      "link": "/research#vk-group-summary.md", "time": mtime_iso(vk_summary)})
+    vk_v2 = VK_GROUP / "assets" / "v2" / "_board.png"
+    if vk_v2.is_file() and "vk-group:v2" not in seen:
+        tasks.append({"kind": "watch", "key": "vk-group:v2", "video": "Оформление ВК по рефу Neurofam",
+                      "title": "ВК v2: посмотри обложку, меню, услуги, закреп",
+                      "link": "/files/vk-group/v2/_board.png", "time": mtime_iso(vk_v2)})
     done = [t for t in autopilot.seen_recent() if t["what"] != "вопрос"]
     return {"count": len(tasks) + len(waiting), "waiting": len(waiting), "tasks": tasks + waiting, "done": done}
 
@@ -2513,11 +2693,49 @@ def digest_issues(directory: Path) -> list[dict[str, str]]:
     return items
 
 
+@app.get("/api/reach")
+def reach_get() -> dict[str, Any]:
+    """21.11 её просьба: одна главная цифра — охват (показы) за день и за неделю по всем площадкам, цель 1 000 000.
+    Источник — cache/reach.json (Metricool brandSummary: показы по каждому посту; обновляет чат с Metricool)."""
+    from datetime import datetime, timedelta
+    f = Path(__file__).resolve().parents[2] / "cache" / "reach.json"
+    if not f.is_file():
+        return {"ok": False}
+    d = json.loads(f.read_text())
+    now = datetime.now()
+    def since(days: int) -> list[dict[str, Any]]:
+        edge = (now - timedelta(days=days)).strftime("%Y%m%d%H%M%S")
+        return [x for x in d.get("posts", []) if x.get("date", "") >= edge]
+    def pack(items: list[dict[str, Any]]) -> dict[str, Any]:
+        nets: dict[str, dict[str, int]] = {}
+        for x in items:
+            n = nets.setdefault(x["network"], {"posts": 0, "reach": 0})
+            n["posts"] += 1; n["reach"] += int(x.get("impressions") or 0)
+        return {"posts": len(items), "reach": sum(v["reach"] for v in nets.values()), "networks": nets}
+    return {"ok": True, "pulled": d.get("pulled"), "goal_week": d.get("goal_week", 1000000), "day": pack(since(1)), "week": pack(since(7))}
+
+
 @app.get("/api/digest")
 def digest_get() -> dict[str, Any]:
     """Утренние и еженедельные сводки, от свежих к старым."""
     directory = KNOWLEDGE / "digest"
     return {"items": digest_issues(directory), "weekly": digest_issues(directory / "weekly")}
+
+
+@app.get("/api/analytics")
+def analytics_get() -> dict[str, Any]:
+    """Недельная аналитика по всем сетям (25.11). Источник knowledge/analytics/<end>.json, заполняется tools/weekly_analytics.py."""
+    directory = KNOWLEDGE / "analytics"
+    weeks = []
+    if directory.is_dir():
+        for f in sorted(directory.glob("*.json"), reverse=True):
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+                if data.get("start") and data.get("end"):
+                    weeks.append(data)
+            except (json.JSONDecodeError, OSError):
+                pass
+    return {"weeks": weeks}
 
 
 @app.get("/api/findings")
@@ -3125,6 +3343,27 @@ def base_file(path: str) -> FileResponse:
     return _served(SERVED["base"], path)
 
 
+@app.get("/files/vk-group/index.html")
+def vk_group_artwork() -> FileResponse:
+    return _served(VK_GROUP / "assets", "index.html")
+
+
+@app.get("/files/vk-group/{design}/{filename}")
+def vk_group_png(design: str, filename: str) -> FileResponse:
+    v2 = {"_board.png", "desktop.png", "avatar.png", "pin.png",
+          *(f"live-0{i}.png" for i in range(1, 5)), *(f"offer-0{i}.png" for i in range(1, 4)),
+          *(f"menu-{m}.png" for m in ("start", "club", "experts", "brands", "telegram"))}
+    if design == "v2":  # 26.11: оформление ВК по её рефу Neurofam (Codex 413, PNG — Claude)
+        if filename not in v2:
+            raise HTTPException(404)
+    elif design not in {"gate", "relay", "floor"} or filename not in {
+        "avatar.png", "desktop.png", "mobile.png", "wide.png", "crop.png",
+        "menu-clips.png", "menu-start.png",
+    }:
+        raise HTTPException(404)
+    return _served(VK_GROUP / "assets", f"{design}/{filename}")
+
+
 @app.get("/files/{area}/{path:path}")
 def area_file(area: str, path: str) -> FileResponse:
     """Вставки и шрифты для Медиатеки — только из своих папок."""
@@ -3225,12 +3464,25 @@ def photo_pick_set(body: PhotoPickIn) -> dict[str, Any]:
 TG_FILE = PROJECTS / "tg-channel" / "posts.json"
 
 
-@app.get("/api/telegram")
-def telegram_get() -> dict[str, Any]:
+TG_WARM_FILE = KNOWLEDGE / "tg-channel.json"
+
+
+def _telegram_data(path: Path) -> dict[str, Any]:
     try:
-        return json.loads(TG_FILE.read_text())
+        return json.loads(path.read_text())
     except FileNotFoundError:
         return {"channel": "", "posts": []}
+
+
+def _telegram_file(post_id: str) -> Path:
+    return TG_WARM_FILE if post_id.startswith("tg-warm-") else TG_FILE
+
+
+@app.get("/api/telegram")
+def telegram_get() -> dict[str, Any]:
+    current = _telegram_data(TG_FILE)
+    warm = _telegram_data(TG_WARM_FILE)
+    return {**current, "posts": [*warm["posts"], *current["posts"]]}
 
 
 class TelegramPostIn(ThreadsPostIn):
@@ -3239,11 +3491,12 @@ class TelegramPostIn(ThreadsPostIn):
 
 
 @app.post("/api/telegram/post/{post_id}")
-@serialized(lambda *args, **kwargs: TG_FILE)
+@serialized(lambda post_id, body: _telegram_file(post_id))
 def telegram_post_set(post_id: str, body: TelegramPostIn) -> dict[str, Any]:
     from difflib import unified_diff
 
-    data = telegram_get()
+    path = _telegram_file(post_id)
+    data = _telegram_data(path)
     p = next((x for x in data["posts"] if x["id"] == post_id), None)
     if not p:
         raise HTTPException(404, f"нет поста {post_id}")
@@ -3259,6 +3512,17 @@ def telegram_post_set(post_id: str, body: TelegramPostIn) -> dict[str, Any]:
         raise HTTPException(409, "Текст поста уже изменился. Скопируй свою версию и обнови страницу.")
 
     changed = before != after
+    if path == TG_WARM_FILE:
+        if status == "published" and p["status"] != "published":
+            raise HTTPException(400, "Публикацию отмечает очередь Telegram")
+        if (p["status"] == "published" or data.get("pending_post") == post_id) and (
+            changed or status != p["status"]
+        ):
+            raise HTTPException(409, "Пост отправлен или ожидает сверки отправки")
+        if len(after) > 4096:
+            raise HTTPException(400, "Текст Telegram должен содержать до 4096 знаков")
+        if changed:
+            status = "draft"
     save = changed or status != p["status"]
     if not save and not note:
         return {"ok": True, "event": None, "post": p}
@@ -3280,7 +3544,7 @@ def telegram_post_set(post_id: str, body: TelegramPostIn) -> dict[str, Any]:
     if save:
         p.update(text=after, status=status)
         # Снимок подготавливается до записи в Базу и становится виден только после неё.
-        with replacement(TG_FILE) as tmp:
+        with replacement(path) as tmp:
             tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             event = record()
     else:
@@ -3290,6 +3554,7 @@ def telegram_post_set(post_id: str, body: TelegramPostIn) -> dict[str, Any]:
 
 # ---------- Исследования (её просьба 20.11: «группа папок реально классных исследований… открывать по кнопке… чтобы можно было переслать») ----------
 RESEARCH_DIR = KNOWLEDGE / "research"
+CAROUSEL_THEMES = KNOWLEDGE / "formats/carousels/themes-2026-11-25.md"
 # «Для тебя» — бизнес-модели, рынки, продукты, чужие реализации; остальное — внутренняя кухня завода.
 RESEARCH_FOR_HER = ("рынок", "окупаем", "продукт", "воронк", "трафик", "бот", "монетиз", "голуб", "бизнес", "конкурент", "trendsee",
                     "бушман", "дейтинг", "канал", "автопостинг", "reels", "цифровая", "подар", "телеграм", "карусел", "хуки", "триггер", "сценарист")
@@ -3305,6 +3570,8 @@ def _md_html(md: str) -> str:
         t = H.escape(t)
         t = R.sub(r"`([^`]+)`", r"<code>\1</code>", t)
         t = R.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+        # 25.11: картинки своих файлов Студии (страница «Стили анимации — выбери»)
+        t = R.sub(r"!\[([^\]]*)\]\((/files/[^)\s]+)\)", r'<img src="\2" alt="\1" style="max-width:320px;border-radius:8px;margin:4px">', t)
         t = R.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noreferrer">\1</a>', t)
         t = R.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", t)
         t = R.sub(r"(?<![\"=>])(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noreferrer">\1</a>', t)
@@ -3359,6 +3626,14 @@ def research_list() -> list[dict[str, Any]]:
 
 
 def _research_file(name: str) -> Path:
+    vk_docs = {"vk-group-summary.md": "SUMMARY.md", "vk-group-copy.md": "copy.md",
+               "vk-group-checklist.md": "checklist.md"}
+    if name in vk_docs:
+        vk_doc = VK_GROUP / vk_docs[name]
+        if vk_doc.is_file():
+            return vk_doc
+    if name == CAROUSEL_THEMES.name and CAROUSEL_THEMES.is_file():
+        return CAROUSEL_THEMES
     f = (RESEARCH_DIR / name).resolve()
     if f.parent != RESEARCH_DIR.resolve() or f.suffix != ".md" or not f.is_file():
         raise HTTPException(404, "нет исследования")
@@ -3368,7 +3643,7 @@ def _research_file(name: str) -> Path:
 @app.get("/api/research/doc/{name}")
 def research_doc(name: str) -> dict[str, Any]:
     f = _research_file(name)
-    return {"file": f.name, "html": _md_html(f.read_text(encoding="utf-8"))}
+    return {"file": name, "html": _md_html(f.read_text(encoding="utf-8"))}
 
 
 class ResearchNoteIn(BaseModel):

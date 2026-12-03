@@ -8,15 +8,87 @@
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+from factory.storage import atomic_text, file_lock
 
 API = "https://graph.threads.net/v1.0"
 ENV = Path.home() / ".config/content-factory/threads.env"
+PAUSE = ROOT / "knowledge/queue/threads-paused.flag"
+
+
+def pause_message() -> str:
+    try:
+        return f"Выкладка Threads на паузе: {PAUSE.read_text().strip()}"
+    except FileNotFoundError:
+        return ""
+
+
+def account_error(error: dict) -> str:
+    code = str(error.get("code"))
+    if code in {"190", "10"}:
+        return {"190": "Недействительный токен (код 190)", "10": "Доступ к аккаунту ограничен (код 10)"}[code]
+    if str(error.get("type")).casefold() == "oauthexception":
+        return "Ошибка авторизации (OAuthException)"
+    message = str(error.get("message", ""))
+    if re.search(r"\b(disabled|suspended)\b|account.{0,40}\b(blocked|locked|deactivated)\b", message, re.I):
+        return "Аккаунт отключён или заблокирован"
+    if re.search(r"\b(invalid|expired)\b.{0,50}\btoken\b|\btoken\b.{0,50}\b(invalid|expired)\b", message, re.I):
+        return "Токен недействителен или истёк"
+    return ""
+
+
+def pause_for_account_error(error: dict) -> str:
+    reason = account_error(error)
+    if not reason:
+        return ""
+    with file_lock(PAUSE):
+        if PAUSE.exists():
+            return reason
+        stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+        atomic_text(PAUSE, f"{stamp} · {reason}\n")
+    try:
+        subprocess.run(
+            [str(ROOT / "tools/notify_phone.sh"), "🛑 Threads на паузе",
+             f"{reason}. Автовыкладка приостановлена. Следующий шаг — проверить аккаунт и доступ."],
+            cwd=ROOT, timeout=60, check=True,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"Уведомление Threads вызвано с ошибкой: {exc}", file=sys.stderr)
+    return reason
+
+
+def read_api(request) -> dict:
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as exc:
+        with exc:
+            body = exc.read().decode(errors="replace")
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            payload = {"error": {"message": body}}
+        if not isinstance(payload, dict):
+            payload = {"error": {"message": body}}
+        error = payload.get("error", payload)
+        reason = pause_for_account_error(error if isinstance(error, dict) else {"message": error})
+        sys.exit(f"Threads: HTTP {exc.code}" + (f" · {reason}" if reason else ""))
+    if "error" in payload:
+        error = payload["error"]
+        reason = pause_for_account_error(error if isinstance(error, dict) else {"message": error})
+        sys.exit(f"Threads: {reason or 'API вернул ошибку'}")
+    return payload
 
 
 def token() -> str:
@@ -27,15 +99,13 @@ def token() -> str:
 
 
 def call(method: str, path: str, **params: str) -> dict:
+    if paused := pause_message():
+        sys.exit(paused)
     params["access_token"] = token()
     data = urllib.parse.urlencode(params).encode()
     url = f"{API}/{path}"
     req = urllib.request.Request(url + ("?" + data.decode() if method == "GET" else ""), data=None if method == "GET" else data, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"Threads: {e.code} {e.read().decode()[:400]}")
+    return read_api(req)
 
 
 def upload(video: Path) -> str:
@@ -76,6 +146,8 @@ def main() -> int:
         if st.get("status") == "FINISHED":
             break
         if st.get("status") in ("ERROR", "EXPIRED"):
+            if reason := pause_for_account_error({"message": st.get("error_message", "")}):
+                sys.exit(f"Threads: {reason}")
             sys.exit(f"Threads не принял видео: {st}")
         time.sleep(10)
     else:
@@ -84,7 +156,11 @@ def main() -> int:
         print(f"ПРОВЕРКА ОК: @{me['username']}, Threads принял пост, он НЕ опубликован (контейнер истечёт сам)")
         return 0
     post = call("POST", f"{me['id']}/threads_publish", creation_id=box["id"])
-    link = call("GET", post["id"], fields="permalink").get("permalink", "")
+    try:
+        link = call("GET", post["id"], fields="permalink").get("permalink", "")
+    except (SystemExit, urllib.error.URLError) as exc:
+        print(f"Threads: пост {post['id']} опубликован, ссылка недоступна ({exc})", file=sys.stderr)
+        link = ""
     print(f"ОПУБЛИКОВАНО: {link}")
     if a.vid:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))

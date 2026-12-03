@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даша Баканева • ИИ-контент</title>
+<style>
+@font-face{font-family:Druk;src:url("../../../library/fonts/fonts/font/DrukCyr-Heavy.woff2") format("woff2"),url("/files/fonts/fonts/font/DrukCyr-Heavy.woff2") format("woff2");font-weight:800}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2fa;color:#131a31;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px clamp(16px,4vw,48px) 60px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.05}
+h2{margin-bottom:4px}
+section{margin-top:36px}
+.samples{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.samples a{display:block}
+.samples img{display:block;width:100%;height:auto;border-radius:8px}
+.formats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+a{color:#233a91}
+.art{display:block}
+@media(max-width:480px){.samples{grid-template-columns:62px minmax(0,1fr)}}
+</style>
+<main></main>
+<script>
+const designs = {
+  gate: {
+    name: 'Мегамозг в ноутбуке',
+    basis: '«У меня мегамозг в ноутбуке»',
+    tagline: 'Мегамозг в ноутбуке',
+    colors: ['#ffb7de','#271943','#e4fb68','#fff8ed'],
+    mark: `<g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="75" y="73" width="170" height="133" rx="17" fill="#fff8ed"/>
+      <path d="M77 204h166l33 35H44z" fill="#bca8ff"/>
+      <path d="M44 239h232v10H44z" fill="currentColor"/>
+      <path d="M117 120l19 6-16 12m82-18l-19 6 16 12m-61 31q22 20 44 0" fill="none"/>
+      <path d="M238 58l12 17 19 4-15 12-1 20-16-11-19 5 6-18-11-16 20 1z" fill="#e4fb68"/>
+      </g>`,
+  },
+  relay: {
+    name: 'Нейронки, ваш выход',
+    basis: '«Операционка не нравится, передаю её нейронкам»',
+    tagline: 'Операционку отдаю нейронкам',
+    colors: ['#d7c8ff','#261747','#ff824f','#fff4a9'],
+    mark: `<g stroke="currentColor" stroke-width="8" stroke-linejoin="round">
+      <path d="M73 107h65l17 21h89q12 0 12 12v90q0 12-12 12H73q-12 0-12-12V119q0-12 12-12z" fill="#fff4a9"/>
+      <path d="M65 155h151l-33 87H73q-12 0-12-12z" fill="#ff824f"/>
+      <path d="M199 49l61 60-33 6 13 36-18 7-14-35-23 22z" fill="#fff8ed"/>
+      <circle cx="101" cy="183" r="6" fill="currentColor" stroke="none"/><circle cx="151" cy="183" r="6" fill="currentColor" stroke="none"/>
+      <path d="M113 203q14 14 27 0" fill="none" stroke-linecap="round"/>
+      </g>`,
+  },
+  floor: {
+    name: 'Собираю сама',
+    basis: '«Мне дают задачку, я вижу, как её решить, и автоматизирую»',
+    tagline: 'Собираю себе контент-завод',
+    colors: ['#dff769','#192e36','#8ce4ff','#fff8ed'],
+    mark: `<g stroke="currentColor" stroke-width="8" stroke-linejoin="round">
+      <path d="M56 144l103-48 105 48-105 53z" fill="#fff8ed"/>
+      <path d="M56 144v78l103 53v-78z" fill="#8ce4ff"/>
+      <path d="M159 197v78l105-53v-78z" fill="#ff9dcb"/>
+      <path d="M171 45l-57 83h42l-13 47 71-82h-48z" fill="#dff769"/>
+      <path d="M195 229l34-17" fill="none" stroke-linecap="round"/>
+      </g>`,
+  }
+};
+
+const formats = {
+  avatar:[800,800], desktop:[1920,768], wide:[1590,400],
+  crop:[1196,400], mobile:[1080,1920], 'menu-clips':[376,256], 'menu-start':[376,256],
+};
+
+function artwork(id, format) {
+  const [outputWidth,height] = formats[format];
+  const width = format === 'crop' ? formats.wide[0] : outputWidth;
+  const cropX = (width - outputWidth)/2;
+  const d = designs[id];
+  const [background,ink,accent,paper] = d.colors;
+  const avatar = format === 'avatar';
+  const menu = format.startsWith('menu-');
+  const vertical = format === 'mobile';
+  const label = avatar ? d.name : menu ? (format === 'menu-clips' ? 'Смотреть клипы' : 'С чего начать') : 'Даша Баканева • ИИ-контент';
+  const centered = vertical;
+  const scale = Math.min(width/1200,height/450);
+  const sign = avatar ? width*.82 : menu ? height*.52 : vertical ? 690 : centered ? 0 : 300*scale;
+  const signX = avatar || menu || vertical ? (width-sign)/2 : width*.64;
+  const signY = avatar ? (height-sign)/2 : menu ? 18 : vertical ? 305 : (height-sign)/2;
+  const x = centered || menu ? width/2 : width*.19;
+  const y = vertical ? 1080 : menu ? 190 : height*.455;
+  const base = vertical ? 102 : menu ? 55 : 103*scale;
+  const align = centered || menu ? 'middle' : 'start';
+  const graphic = sign ? `<svg x="${signX}" y="${signY}" width="${sign}" height="${sign}" viewBox="0 0 320 320">
+      <g color="${ink}">
+        <circle cx="166" cy="164" r="137" fill="${ink}"/>
+        <circle cx="155" cy="155" r="137" fill="${accent}" stroke="${ink}" stroke-width="6"/>
+        ${d.mark}
+      </g>
+    </svg>` : '';
+  const words = avatar ? '' : menu
+    ? `<text x="${x}" y="${y}" font-family="Druk, sans-serif" font-weight="800" font-size="${base}" text-anchor="${align}" fill="${ink}">${label}</text>`
+    : `<g text-anchor="${align}" fill="${ink}">
+      <text x="${x}" y="${y}" font-family="Druk, sans-serif" font-weight="800" font-size="${base}">Даша Баканева</text>
+      <text x="${x}" y="${y+base*.78}" font-family="Druk, sans-serif" font-weight="800" font-size="${base*.69}">ИИ-контент</text>
+      <text x="${x}" y="${y+base*1.37}" font-family="system-ui, sans-serif" font-weight="600" font-size="${base*.31}">${d.tagline}</text>
+    </g>`;
+  return `<svg class="art" xmlns="http://www.w3.org/2000/svg" width="${outputWidth}" height="${height}" viewBox="${cropX} 0 ${outputWidth} ${height}" role="img" aria-label="${label}">
+    <rect width="${width}" height="${height}" fill="${background}"/>
+    ${avatar || menu ? '' : `<svg width="${width}" height="${height}" viewBox="0 0 1200 450" preserveAspectRatio="none">
+      <path d="M0 0h146L0 136zm1200 450h-146l146-136z" fill="${accent}"/>
+      <path d="M0 378q320-60 640 18t560-6v60H0z" fill="${paper}"/>
+      <path d="M128 75l7 19 20 7-20 7-7 20-7-20-20-7 20-7zM1050 57l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="${ink}"/>
+      <path d="M974 363q18-20 40-12t38-12m-62 45q18-20 40-12t38-12" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+      </svg>`}
+    ${graphic}${words}
+  </svg>`;
+}
+
+const params = new URLSearchParams(location.search);
+const id = params.get('design');
+const format = params.get('format');
+const main = document.querySelector('main');
+if (Object.hasOwn(designs,id) && Object.hasOwn(formats,format)) {
+  document.body.innerHTML = artwork(id,format);
+} else {
+  main.innerHTML = '<h1>Оформление ВК</h1><p>Собираю себе контент-завод. Показываю, что передаю нейронкам и как собираю это через вайб-кодинг. Если у вас есть охваты, давайте вас запустим.</p>';
+  for (const [design,d] of Object.entries(designs)) {
+    const png = kind => `${design}/${kind}.png`;
+    main.insertAdjacentHTML('beforeend',`<section><h2>${d.name}</h2><p>${d.basis}</p>
+      <div class="samples"><a href="${png('avatar')}"><img src="${png('avatar')}" alt="Аватар"></a>
+      <a href="${png('desktop')}"><img src="${png('desktop')}" alt="Основная обложка"></a></div>
+      <div class="formats"><a href="${png('avatar')}" download>Скачать аватар</a>
+      <a href="${png('desktop')}" download>Скачать обложку</a>
+      <a href="${png('mobile')}" download>Мобильная обложка</a>
+      <a href="${png('menu-clips')}" download>Меню «Смотреть клипы»</a>
+      <a href="${png('menu-start')}" download>Меню «С чего начать»</a></div>
+      </section>`);
+  }
+}
+</script>
+</html>

@@ -8,24 +8,96 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/stop_check.py\"",
             "timeout": 60,
             "statusMessage": "Проверка паспорта изменений"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/agreement_check.py\"",
+            "timeout": 30,
+            "statusMessage": "Проверка договорённостей"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/chat_length_check.py\"",
+            "timeout": 15,
+            "statusMessage": "Проверка длины чата"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/content-factory/tools/studio_link_check.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__metricool__createScheduledPost",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/no_repeat_hook.py\" pre",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__metricool__createScheduledPost",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/no_repeat_hook.py\" post",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c \"cd ~/content-factory && (nohup tools/queue_resume.sh >/dev/null 2>&1 &) ; grep -l '^status: open' knowledge/queue/limit/*.md 2>/dev/null | sed 's/^/Оборванная задача, уже перезапущена: /'; grep '^- \\[ \\]' knowledge/queue/night.md 2>/dev/null | head -3 | sed 's/^/Ночная очередь: /'\""
           }
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$CLAUDE_PROJECT_DIR/tools/statusline.sh\""
   },
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "permissions": {
     "allow": [
+      "mcp__metricool__*",
       "Edit(projects/*/carousels/*/critic/taste.json)",
       "Bash(tools/factory critic-carousel *)"
+    ],
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/dist/**)",
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.wav)",
+      "Read(**/*.mp3)",
+      "Read(**/.venv/**)"
     ]
   },
   "autoMode": {
     "allow": [
       "$defaults",
-      "Критик каруселей (агент или Claude) записывает свою оценку в projects/*/carousels/*/critic/taste.json и запускает tools/factory critic-carousel — пользователь явно разрешила 18.11.2026 для всех каруселей"
+      "Критик каруселей (агент или Claude) записывает свою оценку в projects/*/carousels/*/critic/taste.json и запускает tools/factory critic-carousel — пользователь явно разрешила 18.11.2026 для всех каруселей",
+      "Останавливать зависшие фоновые процессы завода (claude -p, задачи tools/claude_job.sh, tools/dispatcher.py) командами kill/pkill — пользователь разрешила 27.11.2026",
+      "Ставить, переносить и снимать посты в Metricool и Postmypost по правилам knowledge/roles/выкладчик.md — пользователь разрешила 27.11.2026",
+      "Удалять черновики и временные файлы завода (рендеры-черновики, _raw-*, файлы в scratchpad и /tmp), но никогда не готовые ролики, ЧИСТОВЫЕ и Базу — пользователь разрешила 27.11.2026",
+      "Запускать и перезапускать скрипты завода из tools/ и engine/, launchctl для служб local.content-factory.* — пользователь разрешила 27.11.2026"
     ]
   }
 }

@@ -16,3 +16,7 @@
 python3 projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/src/build.py --html-only
 engine/remotion/.venv/bin/python tools/photo_check.py projects/dadaria-reels/carousels/16-ii-k-svoim-navykam
 ```
+
+## 20.11 · Каркас 10
+
+Пять разных фото из ✓. На 07 — пример из ответа Даши про её курс. Собран HTML на 10 слайдов. PNG и отчёты, если лежат рядом, относятся к прежней редакции.

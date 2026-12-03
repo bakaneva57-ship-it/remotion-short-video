@@ -9,8 +9,8 @@
 
 ## Файлы
 
-- [Паспорт](../../projects/dadaria-reels/carousels/14-neyroslop/PASSPORT.md) и [дословная опора для каждого слайда](../../projects/dadaria-reels/carousels/14-neyroslop/story-frame.md).
-- [Исходник сборки](../../projects/dadaria-reels/carousels/14-neyroslop/src/build.py), [HTML](../../projects/dadaria-reels/carousels/14-neyroslop/html), [структура](../../projects/dadaria-reels/carousels/14-neyroslop/structure.json), [проверка фото](../../projects/dadaria-reels/carousels/14-neyroslop/old-codex-before-critic-1120/qa/photos.json).
+- [Паспорт](../../archive/карусели-отклонены-24-11/14-neyroslop/PASSPORT.md) и [дословная опора для каждого слайда](../../archive/карусели-отклонены-24-11/14-neyroslop/story-frame.md).
+- [Исходник сборки](../../archive/карусели-отклонены-24-11/14-neyroslop/src/build.py), [HTML](../../archive/карусели-отклонены-24-11/14-neyroslop/html), [структура](../../archive/карусели-отклонены-24-11/14-neyroslop/structure.json), [проверка фото](../../archive/карусели-отклонены-24-11/14-neyroslop/old-codex-before-critic-1120/qa/photos.json).
 - [Реестр использованных фото](../../projects/dadaria-reels/carousels/used-photos.txt), [каталог исходников](../../projects/dadaria-reels/media/photo-pool/pool.json).
 
 ## Открыто у Claude

@@ -1,91 +1,75 @@
 #!/usr/bin/env python3
-"""09-shein: как Claude в Chrome общается с поддержкой Shein."""
+"""Карусель 09. Каркас 10 и сборка HTML без Chrome."""
+import argparse
 import sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D.parent))
-from heardlib import B, LOGO, build
+
 from approved_layout import palette, screen
-from story_layout import story
+from story_layout import build_story10
 
-palette('#fcf4f4', '#f1e3e4', '#8b3456', '#ffc8de')
-B.CSS += '''
-.story-page .grid { grid-template-rows:minmax(0,1fr) }
-.story-page .grid img { height:100%;min-height:0;object-fit:cover;object-position:center 38% }
-.story-page .claude-mark { position:absolute;inset:auto 24px 24px auto;
- width:170px;height:170px;border-radius:28px;background:var(--paper) }
-.story-page .claude-mark .logo { inset:17px;width:136px;height:136px }
-.story-page .sample { gap:22px;padding:44px;color:#25212a }
-.story-page .sample.with-mark { padding-bottom:110px }
-.story-page .sample .bubble { max-width:100%;background:var(--paper) }
-.story-page .sample-label { color:var(--accent);font-size:30px;font-weight:700 }
-.story-page .workflow { display:flex;flex-direction:column;justify-content:center;
- padding:44px 56px;color:#25212a }
-.story-page .workflow ol { list-style:none;margin:32px 0 0;padding:0;
- font:500 38px/1.3 -apple-system,system-ui,sans-serif }
-.story-page .workflow li { display:flex;gap:22px;align-items:baseline;
- padding:22px 0;border-top:2px solid var(--accent) }
-.story-page .workflow li span { color:var(--accent);font-weight:700 }
-'''
+palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
+POOL = D.parent.parent / 'media/photo-pool'
 
-
-def claude_mark():
-    return f'<div class="claude-mark">{LOGO}</div>'
-
-
-def outfits(*looks, claude=False):
-    photos = ''.join(
-        f'<img src="{(D / "src" / look).as_uri()}" alt="">'
-        for look in looks
-    )
-    mark = claude_mark() if claude else ''
-    return (f'<div class="zone"><div class="grid" style="grid-template-columns:'
-            f'repeat({len(looks)},minmax(0,1fr))">{photos}</div>{mark}</div>')
-
-
-def example(label, *lines, claude=False):
-    bubbles = ''.join(f'<div class="bubble">{line}</div>' for line in lines)
-    mark = claude_mark() if claude else ''
-    return (f'<div class="visual sample{" with-mark" if mark else ""}">'
-            f'<div class="sample-label">{label}</div>{bubbles}{mark}</div>')
-
-
-def workflow(*steps):
-    rows = ''.join(f'<li><span>{index:02}</span>{step}</li>'
-                   for index, step in enumerate(steps, 1))
-    return ('<div class="visual workflow"><div class="sample-label">Схема</div>'
-            f'<ol role="list">{rows}</ol></div>')
-
-
-denim_full = (D / "src/looks-1119/denim-full.jpg").as_uri()
-# Границы прежнего кадрирования в координатах полного фото 768×1024.
-denim_portrait = (
-    f'<figure class="visual"><img src="{denim_full}" alt="" '
-    'style="object-view-box:inset(262px 224px 52px 132px)"></figure>'
-)
-
-
-items = [
-    (story(screen(D / "src/looks-1119/wide-leg.jpg"),
-           'У меня случилась беда с <em>Shein</em>',
-           ['Надо было писать в поддержку, а я не хотела разбираться ни во вьетнамском, ни в английском.'], order='cover'), 'Хук'),
-    (story(screen(D / "src/looks-1119/black-sport.jpg"),
-           'Перевести первое сообщение я могу',
-           ['Но потом надо понять, что ответила поддержка, и написать ей снова. И так с каждым сообщением.']), 'Языковой барьер'),
-    (story(outfits("IMG_2944.jpg", "details-r4/chain-and-knit.jpg"),
-           'Я объяснила Клоду всё по-русски',
-           ['Рассказала своими словами, что у меня случилось с Shein. Как рассказала бы подруге.']), 'Что я рассказала'),
-    (story(outfits("looks-1119/pink.jpg", claude=True),
-           'В поддержку пошёл <em>Claude в Chrome</em>',
-           ['Он по сути заходит, сам общается за меня и рассказывает мне новости.']), 'Claude в браузере'),
-    (story(outfits("looks-1119/burgundy.jpg", claude=True),
-           'Спрашиваю: ну что там?',
-           ['Claude пересказывает мне по-русски, что ответила поддержка и о чём они сейчас говорят.']), 'Что я получила'),
-    (story(outfits("looks-1119/scarf-detail.jpg", "looks-1119/brown.jpg"),
-           'Хочешь посмотреть, как я работаю с Claude?',
-           ['Напиши <em>«СТУДИЯ»</em> в директ.']), 'Призыв'),
+SLIDES = [
+    # 01 — хук
+    ('Заказ завис в Shein, а я не хочу разбираться ни в каком языке', [
+    ], 'cover', '@looks-1119/wide-leg.jpg'),
+    # 02 — проблема
+    ('Нужно писать в поддержку', [
+        'Только они на вьетнамском и английском. И так с каждым сообщением — туда-обратно.',
+    ], 'top', '%photo-pool/shein/app.png'),
+    # 03 — мысль
+    ('А если за меня будет писать Клод?', [
+        'Я объяснила по-русски что случилось. Он зашёл в их чат и написал сам.',
+    ], 'bottom', '@looks-1119/black-sport.jpg'),
+    # 04 — как работало
+    ('Пока Клод общался с поддержкой', [
+        'Я занималась своим. Только спрашивала: «ну что там?»',
+    ], 'top', '@looks-1119/burgundy.jpg'),
+    # 05 — пересказ по-русски
+    ('Он пересказывал мне по-русски', [
+        'Что сказала поддержка, что им нужно, что он им ответил.',
+    ], 'top', 'gallery-1119/IMG_2487.jpg'),
+    # 06 — диалог
+    ('Я ни разу не открыла переводчик', [
+        'Только спрашивала Клода: «что происходит?» Он докладывал.',
+    ], 'bottom', 'gallery-1119/IMG_3757.jpg'),
+    # 07 — итог
+    ('Чем закончилось?', [
+        'Ничем особенным. Просто переоформила заказ. Он сам всё оформил.',
+    ], 'top', 'gallery-1119/IMG_0703.jpg'),
+    # 08 — интересный факт
+    ('Но вот что важно', [
+        'Это работает. Не нужно знать язык.',
+        'Любой сервис. Любая поддержка. Если объяснила по-русски — Клод справился сам.',
+    ], 'bottom', '@looks-1119/pink.jpg'),
+    # 09 — зачем это знать
+    ('Это можно внедрить', [
+        'Если ты часто сталкиваешься с иностранными сервисами и не хочешь разбираться —',
+        'это работает прямо сейчас.',
+    ], 'top', '@looks-1119/denim-full.jpg'),
+    # 10 — CTA
+    ('Хочешь посмотреть, как я работаю с Claude?', [
+        'Напиши <em>«СТУДИЯ»</em> в директ.',
+    ], 'cover', '@looks-1119/brown.jpg'),
 ]
 
+
+def visual_for(asset):
+    if asset.startswith('%'):
+        return screen((POOL.parent / asset[1:]).resolve(strict=True))
+    path = D / 'src' / asset[1:] if asset.startswith('@') else POOL / asset
+    return screen(path.resolve(strict=True)).replace('class="visual"', 'class="visual photo"', 1)
+
+
 if __name__ == '__main__':
-    build(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else D, items, __doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path, default=D)
+    parser.add_argument('--html-only', action='store_true')
+    args = parser.parse_args()
+    rows = [(title, paragraphs, order, visual_for(asset))
+            for title, paragraphs, order, asset in SLIDES]
+    build_story10(args.output.resolve(), rows, html_only=args.html_only)

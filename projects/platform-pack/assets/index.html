@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даша собирает ИИ-студию</title>
+<style>
+@font-face {
+  font-family: Druk;
+  src: url("../../../library/fonts/fonts/font/DrukCyr-Heavy.woff2") format("woff2");
+  font-weight: 800;
+}
+body { margin: 0; font: 16px system-ui, sans-serif; color: #192e36; }
+main { padding: 24px; }
+svg.art { display: block; }
+</style>
+<main></main>
+<script>
+const formats = {
+  'instagram-avatar': [320, 320],
+  'tiktok-avatar': [400, 400],
+  'youtube-avatar': [800, 800],
+  'youtube-banner': [2560, 1440, 735, 524, 133, 123],
+  'facebook-avatar': [320, 320],
+  'facebook-banner': [851, 315, 248, 116, 58, 63],
+  'linkedin-banner': [1584, 396, 465, 115, 104, 86],
+  'threads-avatar': [320, 320],
+  'telegram-avatar': [640, 640],
+};
+
+const lime = '#dff769';
+const ink = '#192e36';
+const accent = '#8ce4ff';
+const paper = '#fff8ed';
+
+// The floor mark and sticker outline come from the approved VK source.
+function sticker(x, y, size) {
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 320 320">
+    <g color="${ink}">
+      <circle cx="166" cy="164" r="137" fill="${ink}"/>
+      <circle cx="155" cy="155" r="137" fill="${accent}" stroke="${ink}" stroke-width="6"/>
+      <g stroke="currentColor" stroke-width="8" stroke-linejoin="round">
+        <path d="M56 144l103-48 105 48-105 53z" fill="${paper}"/>
+        <path d="M56 144v78l103 53v-78z" fill="${accent}"/>
+        <path d="M159 197v78l105-53v-78z" fill="#ff9dcb"/>
+        <path d="M171 45l-57 83h42l-13 47 71-82h-48z" fill="${lime}"/>
+        <path d="M195 229l34-17" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`;
+}
+
+function artwork(format) {
+  const [width, height, textX, textY, fontSize, lineHeight] = formats[format];
+  const avatar = format.endsWith('-avatar');
+  const english = format === 'linkedin-banner';
+  const lines = english ? ['Dasha is building', 'an AI studio'] : ['Даша собирает', 'ИИ-студию'];
+  const size = width * .82;
+  const layout = avatar ? sticker((width - size) / 2, (height - size) / 2, size) : `
+    <svg width="${width}" height="${height}" viewBox="0 0 1200 450" preserveAspectRatio="none">
+      <path d="M0 0h146L0 136zm1200 450h-146l146-136z" fill="${accent}"/>
+      <path d="M0 378q320-60 640 18t560-6v60H0z" fill="${paper}"/>
+    </svg>
+    <text x="${textX}" y="${textY + fontSize}" font-family="Druk, sans-serif"
+      font-weight="800" font-size="${fontSize}" fill="${ink}">
+      <tspan x="${textX}">${lines[0]}</tspan>
+      <tspan x="${textX}" dy="${lineHeight}">${lines[1]}</tspan>
+    </text>
+    ${format === 'youtube-banner' ? sticker(1490, 550, 295)
+      : format === 'facebook-banner' ? sticker(596, 84, 148)
+      : sticker(1165, 68, 252)}`;
+  const title = avatar ? 'Коробка с молнией' : lines.join(' ');
+  return `<svg class="art" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"
+    viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}"${english ? ' lang="en"' : ''}>
+    <rect width="${width}" height="${height}" fill="${lime}"/>
+    ${layout}
+  </svg>`;
+}
+
+const asset = new URLSearchParams(location.search).get('asset');
+if (Object.hasOwn(formats, asset)) {
+  document.documentElement.lang = asset === 'linkedin-banner' ? 'en' : 'ru';
+  if (asset === 'linkedin-banner') document.title = 'Dasha is building an AI studio';
+  document.body.insertAdjacentHTML('beforeend', artwork(asset));
+  document.querySelector('main').hidden = true;
+} else {
+  document.querySelector('main').innerHTML = '<h1>Даша собирает ИИ-студию</h1><ul>' +
+    Object.entries(formats).map(([name, [width, height]]) =>
+      `<li><a href="?asset=${name}">${name}</a> · ${width} × ${height}</li>`).join('') + '</ul>';
+}
+</script>
+</html>

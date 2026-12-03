@@ -1,7 +1,10 @@
 {
  "folder": "09-shein",
- "photos": 8,
- "blockers": [],
+ "photos": 10,
+ "blockers": [
+  "слайд 05: повтор кадра из 13-kanal-kto-ya (IMG_2487.jpg)",
+  "слайд 06: повтор кадра из 13-kanal-kto-ya (IMG_3757.jpg)"
+ ],
  "rows": [
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/wide-leg.jpg",
@@ -11,51 +14,69 @@
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/black-sport.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/shein/app.png",
    "slides": [
     "02"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/IMG_2944.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/black-sport.jpg",
    "slides": [
     "03"
-   ],
-   "problems": []
-  },
-  {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/details-r4/chain-and-knit.jpg",
-   "slides": [
-    "03"
-   ],
-   "problems": []
-  },
-  {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/pink.jpg",
-   "slides": [
-    "04"
    ],
    "problems": []
   },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/burgundy.jpg",
    "slides": [
-    "05"
+    "04"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/scarf-detail.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_2487.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": [
+    "повтор кадра из 13-kanal-kto-ya (IMG_2487.jpg)"
+   ]
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_3757.jpg",
    "slides": [
     "06"
+   ],
+   "problems": [
+    "повтор кадра из 13-kanal-kto-ya (IMG_3757.jpg)"
+   ]
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_0703.jpg",
+   "slides": [
+    "07"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/pink.jpg",
+   "slides": [
+    "08"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/denim-full.jpg",
+   "slides": [
+    "09"
    ],
    "problems": []
   },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/09-shein/src/looks-1119/brown.jpg",
    "slides": [
-    "06"
+    "10"
    ],
    "problems": []
   }

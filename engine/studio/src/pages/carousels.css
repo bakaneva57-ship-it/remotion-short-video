@@ -1,0 +1,41 @@
+.carousel-tools { display: grid; gap: 5px; margin-bottom: 14px; }
+.carousel-fold {
+  padding: 7px 10px;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 7px;
+}
+.carousel-fold > summary { cursor: pointer; font-weight: 600; }
+.carousel-fold[open] > summary { margin-bottom: 8px; }
+.carousel-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.carousel-entry {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding: 6px;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 8px;
+  background: var(--card, #fff);
+}
+.carousel-tile {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  align-self: stretch;
+}
+.carousel-tile:hover b { text-decoration: underline; }
+.carousel-tile img { border-radius: 4px; object-fit: cover; background: #eee; flex: none; }
+.carousel-tile b { display: block; margin-bottom: 4px; line-height: 1.2; overflow-wrap: anywhere; }
+.carousel-ready { color: #176241; background: #e5f3eb; }
+.carousel-her { color: #91251f; background: #fce8e5; }
+.carousel-work { color: #214d86; background: #e7effc; }
+.carousel-posted { color: #554e64; background: #efedf3; }
+.carousel-detail-top { display: flex; gap: 12px; margin-bottom: 8px; }

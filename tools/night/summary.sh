@@ -7,7 +7,8 @@ PROMPT="Ты подводишь итог дня $DAY контент-завода
 
 $B"
 echo "== $(date) итог $DAY" >> $LOG
-claude -p "$PROMPT" --model sonnet --max-turns 12 --allowedTools "Read" "Edit(knowledge/plan.json)" >> $LOG 2>&1
+# через обёртку (её «да» 21.11): по одному, Sonnet, передача при лимите
+CF_TOOLS="Read;Edit(knowledge/plan.json);Edit(knowledge/queue/progress/night-summary.md)" tools/claude_job.sh night-summary "$PROMPT" >> $LOG 2>&1
 python3 -c "import json;json.load(open('knowledge/plan.json'))" || { git checkout knowledge/plan.json; echo "plan.json сломан — откат" >> $LOG; exit 1; }
 git add knowledge/plan.json && git commit -qm "Итог дня $DAY (ночной, автоматически)
 

@@ -1,4 +1,4 @@
-"""Карусель 06 по голосовой правке ev-20261119-151333-592a."""
+"""Карусель 06 по голосовой правке ev-20261119-151333-592a. v2: эмоция, до/после, человеческий опыт."""
 import sys
 from pathlib import Path
 
@@ -6,83 +6,105 @@ D = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(D.parent))
 
 from approved_layout import B, palette, screen
-from heardlib import M, build
-from story_layout import note, story
+from heardlib import build
+from story_layout import story
 
 palette('#f5f7fc', '#e5eaf3', '#324e91', '#bcd4ff')
 B.CSS += """
+.story-page:not(.type) .tb h2 {font:400 58px/1.1 Anticva,Georgia,serif}
+.story-page:not(.cover) {padding-top:160px}
 .story-page .visual.photo img {object-fit:cover;object-position:center 43%}
-.story-page .visual.studio {flex:none;margin:auto 0;background:transparent}
-.story-page .visual.studio img {width:100%;height:auto}
-.story-page .visual.code-mark img {width:240px;height:auto;margin:auto}
-.story-page .visual.code-mark {display:flex;background:transparent}
-.story-page .compare {display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1}
-.story-page .compare div {display:flex;flex-direction:column;justify-content:center;
- gap:22px;background:var(--mat);border-radius:20px;padding:34px;font-size:36px;line-height:1.4}
-.story-page .compare b {font:48px Anticva,Georgia,serif}
-.story-page .steps {gap:16px;text-align:left;padding:40px}
-.story-page .steps div {font-size:42px}
+.story-page .visual.studio {background:transparent}
+.story-page.studio-focus{justify-content:center;gap:60px}
+.story-page.studio-focus .studio{flex:none;margin-inline:-16px;width:calc(100% + 32px);
+ border:3px solid var(--accent);border-radius:18px}
+.story-page.studio-focus .studio img{width:100%;height:100%;object-fit:cover}
+.story-page.studio-focus .timeline{aspect-ratio:4.1}
+.story-page.studio-focus .timeline img{object-position:left bottom}
+.story-page.studio-focus .editor{aspect-ratio:2.05}
+.story-page.studio-focus .editor img{object-position:left bottom}
 """
 
 
 def photo(name):
-    return screen(D / 'src' / f'IMG_{name}.jpg').replace('class="visual"', 'class="visual photo"')
+    return screen(D / 'src' / name).replace('class="visual"', 'class="visual photo"')
 
 
-def studio(name):
-    return screen(D / 'src' / name).replace('class="visual"', 'class="visual studio"')
+def studio_focus(path, title, paragraphs, *, panel):
+    visual = screen(path.resolve(strict=True)).replace('class="visual"', f'class="visual studio {panel}"')
+    return story(visual, title, paragraphs).replace('class="story-page"', 'class="story-page studio-focus"', 1)
 
-
-def comparison(before, after):
-    return (f'<div class="compare"><div><b>Раньше</b>{before}</div>'
-            f'<div><b>Сейчас</b>{after}</div></div>')
-
-
-CLAUDE = screen(M / 'clip-inserts/tf-content/01/claude-official.png').replace(
-    'class="visual"', 'class="visual code-mark"'
-)
-STEPS = ('<div class="visual note-panel steps">'
-         '<div><b>1.</b> Объясняю задачу голосом</div>'
-         '<div><b>2.</b> Смотрю первую версию</div>'
-         '<div><b>3.</b> Говорю, что поправить</div></div>')
 
 items = [
-    (story(photo('8133'), 'Честно, я всегда хейтила автоматизации', [
-        'Боялась, что и мой ролик получится как у всех.',
-    ], order='cover'), 'Хук'),
-    (story(comparison('Одни и те же склейки', 'Другой текст, те же титры')
-           .replace('<b>Раньше</b>', '<b>Один ролик</b>').replace('<b>Сейчас</b>', '<b>Другой ролик</b>'),
-           'Когда ролики как под копирку', [
-        'Вот что меня бесит в шаблонах: меняется тема, а у ролика всё та же форма.',
-    ]), 'Что раздражало в шаблонах'),
-    (story(photo('8052'), 'Я люблю монтировать', [
-        'Но когда собираю всё руками, на пробы других форматов уже меньше сил. Поэтому я пробовала отдавать монтаж.',
-    ]), 'Что болело'),
-    (story(photo('8543'), 'Задачи и файлы отправляла в Telegram', [
-        'Но монтажёрка ушла в декрет. Пришлось бы искать человека и объяснять всё заново.',
-    ]), 'Что пробовала'),
-    (story(CLAUDE, 'С Claude Code я попробовала ещё раз', [
-        'Полгода назад я уже пробовала нейронки. В этот раз дошла до того, что отдала Студии часть первой сборки.',
-    ]), 'Поворот'),
-    (story(studio('studio-timeline-round2.jpg'), 'Здесь видна дорожка с кадрами', [
-        'Отдаю Студии часть монтажа. Здесь могу пройтись по кадрам и посмотреть, что получилось.',
-    ]), 'Фрагмент таймлайна'),
-    (story(STEPS, 'От задачи до правки', [
-        'Так я могу сказать, что оставить, а что пересобрать.',
-    ]), 'Три шага'),
-    (story(comparison('Сама собирала первую версию или ждала монтажёрку.',
-                      'Получаю первую сборку куска от Студии и могу сразу её посмотреть.'),
-           'Первая сборка появляется быстрее', []), 'До и после'),
-    (story(photo('7772'),
-           'Время на сборке экономлю', [
-        'А силы пока не всегда. Систему всё ещё приходится настраивать.',
+    # 01 — хук
+    (story(photo('gallery-1119/day-outside.jpg'),
+           'Честно, я всегда хейтила автоматизации', [
+               'Боялась: ролик получится как у всех. Вот как я передумала.',
+           ], order='cover'), 'Хук'),
+
+    # 02 — шаблоны (TODO: нужен скрин с YouTube/Reddit: пример шаблонного рилса)
+    (story(None, 'Шаблонный ролик — это видно сразу', [
+        'Одни и те же склейки. Одни и те же титры. Только тема другая.',
+        'Смотришь — и кажется, что видел это сто раз.',
+    ]), 'Как выглядят шаблоны'),
+
+    # 03 — боль
+    (story(photo('gallery-1119/work-table.jpg'),
+           'Монтаж одного ролика — 2–3 часа', [
+               'Снимать надо много. Монтировать — вручную.',
+               'Пять роликов в неделю = вся неделя уходит только на это.',
+           ]), 'Цена ручного монтажа'),
+
+    # 04 — монтажёрка
+    (story(photo('gallery-1119/glasses.jpg'),
+           'Нашла монтажёрку. Задачи отправляла в Telegram', [
+               'Это работало. Но она ушла в декрет.',
+               'Искать нового человека и объяснять всё с нуля — не хотела.',
+           ]), 'Что пробовала'),
+
+    # 05 — поворот
+    (story(photo('gallery-1119/winter.jpg'),
+           'Тогда обновился Клод', [
+               'Появился Claude Code. Opus 4. Новый уровень.',
+               'Решила попробовать ещё раз. Только теперь я сама создаю систему и управляю ей.',
+           ]), 'Поворот'),
+
+    # 06 — три шага
+    (studio_focus(D / 'src/studio-montage.png',
+                  'Три шага', [
+                      'Объясняю голосом, что нужно сделать.',
+                      'Смотрю первую версию.',
+                      'Говорю, что поправить.',
+                  ], panel='editor'), 'Три шага'),
+
+    # 07 — таймлайн
+    (studio_focus(D / 'src/studio-timeline-round2.jpg',
+                  'Вот мой таймлайн в Студии', [
+                      'Прохожусь по кадрам и смотрю, что получилось.',
+                      'Первая сборка уже там — не надо ждать.',
+                  ], panel='timeline'), 'Таймлайн'),
+
+    # 08 — до/после
+    (story(None, 'Раньше — 2–3 часа на первую сборку', [
+        'Теперь — Студия собирает первую версию за 20 минут.',
+        'Дальше я правлю сама. Это уже другой разговор.',
+    ]), 'До и после'),
+
+    # 09 — честная оговорка
+    (story(None, 'Сил это не всегда экономит', [
+        'Систему всё ещё настраиваю. Иногда это дольше, чем сделать самой.',
+        'Но результат вижу сразу. И это меняет всё.',
     ]), 'Честная оговорка'),
-    (story(note('Убери длинные паузы из этого видео. Сохрани порядок фраз и паузы, которые нужны по смыслу. Собери черновик'),
-           'Попробуй на одном куске речи', [
-        'Открой Claude Code в проекте, где уже настроена нарезка видео. Дай путь к короткому файлу с речью и этот промпт.',
-        'Послушай склейки. Если фраза звучит обрубленно, попроси вернуть паузу в этом месте.',
-    ]), 'Проба на одном фрагменте'),
-    (story(photo('8408'), 'Хочешь посмотреть, как у меня это работает?', [
-        'Напиши в директ <em>«СТУДИЯ»</em>. Покажу, как отдаю ей часть монтажа.',
+
+    # 10 — промпт (actionable)
+    (story(None, 'Вот промпт, который я даю Студии', [
+        '«Убери длинные паузы. Сохрани порядок фраз и паузы по смыслу. Собери черновик.»',
+        'Дай этот промпт на короткий кусок своей речи. Послушай склейки.',
+        'Если фраза звучит обрубленно — попроси вернуть паузу.',
+    ]), 'Промпт'),
+
+    # 11 — CTA
+    (story(None, 'Хочешь посмотреть, как это работает у меня?', [
+        'Напиши в директ <em>«СТУДИЯ»</em>. Покажу свой процесс.',
     ]), 'Призыв'),
 ]

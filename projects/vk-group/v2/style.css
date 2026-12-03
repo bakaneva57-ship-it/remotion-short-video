@@ -1,0 +1,83 @@
+@font-face {
+  font-family: Druk;
+  src: url("../../../library/fonts/fonts/font/DrukCyr-Heavy.woff2") format("woff2"),
+       url("/files/fonts/fonts/font/DrukCyr-Heavy.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root { --paper:#fff3e3; --ink:#25201f; --accent:#ad2356; --line:#d7bdb5; --board:#eae0d7; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--board); color:var(--ink); font: 500 18px/1.2 system-ui,sans-serif }
+h1,h2,p,ul { margin:0 }
+.art { position:relative; display:block; isolation:isolate; overflow:hidden; background:var(--paper); color:var(--ink) }
+.art h2,.device strong,.board h1 { font:800 100px/.91 Druk,"Arial Narrow",sans-serif; text-transform:uppercase; letter-spacing:.003em }
+.portrait { position:absolute; display:block; object-fit:cover }
+.sun { position:absolute; width:var(--sun,430px); aspect-ratio:1; background:repeating-conic-gradient(from 3deg,var(--accent) 0deg 3deg,transparent 3deg 15deg); border-radius:50%; -webkit-mask:radial-gradient(circle,transparent 0 24%,#000 25%); mask:radial-gradient(circle,transparent 0 24%,#000 25%) }
+.chips { display:flex; align-items:flex-start; flex-direction:column; gap:12px; padding:0; list-style:none }
+.chips li,.plate { background:var(--paper); border:2px solid var(--line); border-radius:100px; padding:.37em .75em; font-weight:650 }
+.plate { display:inline-flex; align-items:center; gap:.65em; color:white; background:var(--accent); border-color:var(--accent); margin-top:18px }
+.desktop { background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 58px 0 / 112px 100%,var(--paper) }
+.desktop .facts { position:absolute; left:245px; top:274px; font-size:25px; z-index:2 }
+.desktop h2 { position:absolute; z-index:3; top:70px; left:548px; font-size:230px; color:var(--accent); white-space:nowrap }
+.desktop h2 small { display:block; font-size:76px; color:var(--ink) }
+.desktop .portrait { bottom:0; left:747px; width:458px; height:414px; object-position:50% 42%; border-radius:50% 50% 0 0 }
+.desktop .sun { --sun:388px; left:608px; bottom:-77px }
+.device { position:absolute; right:258px; top:191px; width:248px; height:428px; transform: rotate(8deg); background:#fff9f0; border:8px solid var(--ink); border-radius:39px; padding:35px 17px 22px; box-shadow:11px 13px 0 #3c222723; font-size:16px }
+.device strong { display:block; color:var(--accent); font-size:59px; margin:31px 0 24px }
+.device ul { padding-left:17px; display:grid; gap:6px; font-size:14px }
+.device .plate { font-size:14px }
+.avatar .portrait { inset:0; width:100%; height:100%; object-position:49% 37% }
+.avatar { border-radius:50% }
+.live h2 { position:absolute; left:94px; right:70px; top:184px; font-size:172px; z-index:3; color:var(--accent) }
+.live .portrait { width:782px; height:1010px; left:150px; top:570px; border-radius:410px 410px 0 0; object-position:center 36% }
+.live .sun { --sun:690px; right:-160px; bottom:305px }
+.live .chips { position:absolute; left:104px; bottom:219px; font-size:37px }
+.live-03,.live-04 { background:var(--ink); color:var(--paper) }
+.live-03 h2,.live-04 h2 { color:var(--paper) }
+.live-03 .chips,.live-04 .chips { color:var(--ink) }
+.live-03 .portrait { object-position:52% 28% }
+.live-04 .portrait { object-position:50% 28% }
+.menu h2 { position:absolute; z-index:1; left:24px; top:36px; font-size:58px }
+.menu .sun { --sun:208px; right:-71px; bottom:-67px }
+.menu .portrait { width:147px; height:186px; right:13px; bottom:0; border-radius:80px 80px 0 0; object-position:48% 24% }
+.menu-club,.menu-brands { background:var(--accent); color:white }
+.menu-club .sun,.menu-brands .sun { filter:brightness(1.5) }
+.menu-telegram { background:var(--ink); color:var(--paper) }
+.menu-telegram h2 { top:93px; font-size:76px }
+.tile-link { position:absolute; inset:0; color:inherit }
+.tile-link:focus-visible { outline:4px solid white; outline-offset:-6px }
+.offer .step { position:absolute; left:65px; top:62px; font-size:29px; color:var(--accent); font-weight:750 }
+.offer h2 { position:absolute; left:65px; top:127px; z-index:2; font-size:136px }
+.offer .portrait { width:515px; height:714px; right:48px; bottom:48px; border-radius:270px 270px 0 0; object-position:center 32% }
+.offer .sun { right:-151px; bottom:160px; --sun:561px }
+.offer-copy { position:absolute; left:65px; bottom:87px; font-size:30px }
+.offer-02 .portrait { object-position:55% 32% }
+.offer-03 .portrait { object-position:57% 32% }
+.pin { background:var(--ink); color:var(--paper) }
+.pin .portrait { width:576px; height:870px; right:48px; top:187px; border-radius:300px 300px 0 0; object-position:center 34% }
+.pin .sun { --sun:640px; right:-88px; top:143px }
+.pin-copy { position:absolute; left:76px; bottom:159px }
+.pin h2 { font-size:190px; margin-bottom:53px; text-shadow:4px 5px 0 var(--ink) }
+.pin .chips { font-size:34px; color:var(--ink) }
+.export { background:transparent }
+.board-fit { max-width:1440px; margin:auto; overflow:hidden }
+.board { width:1440px; padding:45px; transform-origin:top left }
+.board header { display:flex; justify-content:space-between; align-items:end; margin-bottom:31px }
+.board h1 { font-size:76px }
+.board header p { text-align:right; font-size:18px; line-height:1.55 }
+.board-columns { display:grid; grid-template-columns:905px 412px; gap:33px }
+.board section { margin:0 0 19px }
+.board section > h2 { font-size:19px; margin:0 0 9px }
+.board .inset { overflow:hidden; width:100% }
+.board .art { transform-origin:top left }
+.community { overflow:hidden; border-radius:14px; background:var(--paper) }
+.community-name { display:flex; gap:16px; align-items:center; padding:11px 23px }
+.community-name .inset { width:67px }
+.community-name strong { font-size:25px }
+.row { display:grid; gap:10px }
+.menu-row { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.offer-row { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.live-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+.row > .inset,.pin-preview { border-radius:8px; overflow:hidden }
+.phone-frame { width:260px; margin:0 auto 21px; border:8px solid var(--ink); background:var(--ink); border-radius:28px; overflow:hidden }
+.pin-preview { width:235px; margin:auto }

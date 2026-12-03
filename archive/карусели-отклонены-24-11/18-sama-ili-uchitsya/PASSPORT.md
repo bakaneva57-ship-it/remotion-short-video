@@ -20,3 +20,7 @@
 python3 projects/dadaria-reels/carousels/18-sama-ili-uchitsya/src/build.py --html-only
 engine/remotion/.venv/bin/python tools/photo_check.py projects/dadaria-reels/carousels/18-sama-ili-uchitsya
 ```
+
+## 20.11 · Каркас 10
+
+Пять разных фото из ✓. На 07 — словесное сравнение двух роликов из № 22. Для визуального доказательства подобрать кадры обоих роликов в исходном видео. Собран HTML на 10 слайдов. PNG и отчёты, если лежат рядом, относятся к прежней редакции.

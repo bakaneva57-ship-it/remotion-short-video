@@ -1,80 +1,62 @@
 #!/usr/bin/env python3
-"""15. Полгода от раскадровок в Kling 2.5 до Seedance."""
+"""Карусель 15. Каркас 10 и сборка HTML без Chrome."""
 import argparse
-import json
 import sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(D.parent))
 
-from approved_layout import B, palette, screen
-from heardlib import build
-from story_layout import story
+from approved_layout import palette, screen
+from story_layout import build_story10
 
-POOL = D.parent.parent / 'media/photo-pool/export-1119/jpg'
 palette('#fff6f4', '#f5e3e5', '#9a365e', '#ffc2d9')
-B.CSS += """
-.story-page .visual img{object-fit:cover}
-.story-page.cover{padding-top:160px}
-"""
+POOL = D.parent.parent / 'media/photo-pool'
 
-
-def photo(name, position):
-    return screen(POOL / name).replace(
-        '<img ', f'<img style="object-position:{position}" ', 1,
-    )
-
-
-items = [
-    (story(photo('IMG_8100.jpg', 'center 45%'),
-           'Когда я начинала делать <em>ИИ-видео</em>, мы делали раскадровки в Kling 2.5.', [
-               'Вообще страдали. Я тогда не верила, что всё так быстро разовьётся.',
-           ], order='cover'), 'Раскадровки в Kling 2.5'),
-    (story(photo('IMG_9618.jpg', 'center 55%'),
-           'Потом появился <em>Seedance</em>.', [
-               'Я не думала, что он станет таким дешёвым.',
-               'Что он будет доступен всем, кто хочет.',
-           ], order='top'), 'Появился Seedance'),
-    (story(photo('IMG_9824.jpg', 'center 58%'),
-           'И я не думала, что так быстро начнут решаться проблемы, с которыми мы возились.', [
-               'Прошло буквально <em>полгода</em>. И всё изменилось.',
-           ], order='bottom'), 'Полгода спустя'),
-    (story(photo('IMG_8717.jpg', 'center 55%'),
-           'У меня в Азии вокруг очень много маркетологов, которые уже делают ИИ-видео.', [
-               'Не знаю, насколько это повсеместно в мире, но я вокруг себя вижу этого очень много.',
-           ], order='top'), 'Что заметила в Азии'),
-    (story(photo('IMG_6296.jpg', 'center 42%'),
-           'Тут новое окно для тех, кто хочет осваивать <em>новые технологии</em>.', [
-               'Столько всего стало доступно. А у вас как идёт?',
-           ], order='bottom'), 'Вопрос читателю'),
+SLIDES = [
+    ('Полгода. И всё изменилось', [
+    ], 'cover', 'export-1119/jpg/IMG_8100.jpg'),
+    ('Когда я начинала', [
+        'Мы делали раскадровки в Kling 2.5.',
+    ], 'top', 'gallery-1119/IMG_0294.jpg'),
+    ('Вообще страдали', [
+        'Я тогда не верила, что технология так быстро разовьётся.',
+    ], 'bottom', None),
+    ('Раскадровки собирали руками', [
+        'Тогда работали в Kling 2.5.',
+    ], 'top', None),
+    ('Потом появился Seedance', [
+        'Я не думала, что он станет таким дешёвым. Что это будет доступно всем, кто хочет.',
+    ], 'top', None),
+    ('Мне дали безлим на Higgsfield', [
+        'Я неделю по 13 часов там сижу. Делаю две работы, которыми горжусь.',
+    ], 'bottom', 'gallery-1119/IMG_1424.jpg'),
+    ('Две работы по семь минут', [
+        'И экономлю 1500 долларов на безлиме. Тогда всё стало проще, понятнее и дешевле, чем полгода назад.',
+    ], 'top', None),
+    ('Что я заметила в Азии', [
+        'Вокруг меня много маркетологов, которые этим занимаются.',
+    ], 'top', None),
+    ('Тут новое окно', [
+        'Для тех, кто хочет осваивать новые технологии. Столько всего стало доступно.',
+    ], 'top', 'gallery-1119/original 2023-11-03 182621.883.jpg'),
+    ('А у вас как идёт?', [
+    ], 'cover', 'gallery-1119/IMG_3013.jpg'),
 ]
 
 
-def main():
+def visual_for(asset):
+    if asset is None:
+        return None
+    path = D / 'src' / asset[1:] if asset.startswith('@') else POOL / asset
+    return screen(path.resolve(strict=True)).replace('class="visual"', 'class="visual photo"', 1)
+
+
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path, default=D)
     parser.add_argument('--html-only', action='store_true')
     args = parser.parse_args()
-    output = args.output.resolve()
-    if not args.html_only:
-        build(output, items, __doc__)
-        return
-
-    html_dir = output / 'html'
-    html_dir.mkdir(parents=True, exist_ok=True)
-    structure = []
-    for i, (page, step) in enumerate(items, 1):
-        (html_dir / f'{i:02d}.html').write_text(
-            '<!doctype html><meta charset="utf-8"><style>' + B.CSS + '</style>' + page,
-            encoding='utf-8',
-        )
-        structure.append({'file': f'{i:02d}.png', 'step': step})
-    (output / 'structure.json').write_text(
-        json.dumps({'slides': structure}, ensure_ascii=False, indent=1) + '\n',
-        encoding='utf-8',
-    )
-
-
-if __name__ == '__main__':
-    main()
+    rows = [(title, paragraphs, order, visual_for(asset))
+            for title, paragraphs, order, asset in SLIDES]
+    build_story10(args.output.resolve(), rows, html_only=args.html_only)

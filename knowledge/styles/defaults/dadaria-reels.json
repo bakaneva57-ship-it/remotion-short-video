@@ -1,0 +1,30 @@
+{
+ "small_size": 34,
+ "big_scale": 0.8,
+ "no_lists": true,
+ "max_words": 3,
+ "red_one": true,
+ "layout": "vertical",
+ "capY": 0.7,
+ "cap_back": "blur",
+ "cap_mode": "word",
+ "title_style": "serif",
+ "title_to": 3.8,
+ "word_smear": false,
+ "word_pop": true,
+ "cap_font": "montserrat",
+ "sticker_sync": true,
+ "sticker_w": 0.37,
+ "_from": "yujisi-7 (одобрен), её решение 23.11: стиль аккаунта dadaria-reels = ЮДЖИСИ",
+ "_title_from": "24.11 её слово: заголовок из «Девчачьего» = serif, кегль 70 (как girl-cruelty), субтитры как ЮДЖИСИ",
+ "title_size": 70,
+ "music": {
+  "src": "assets/music/mixkit-135-mono.mp3",
+  "volume": 0.05
+ },
+ "_music_from": "24.11 её правило на будущее: музыка тихо под вайб; трек по настроению — из каталога настроений (исследование 24.11)",
+ "auto_accents": true,
+ "auto_zooms": true,
+ "acc_top": 0.15,
+ "_accents_from": "24.11 её правки s24-01/04/07/09/10: ключевые мысли и пункты перечисления — шрифтом заголовка (антиква) вверху"
+}

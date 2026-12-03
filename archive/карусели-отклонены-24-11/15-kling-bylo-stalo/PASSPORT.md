@@ -21,3 +21,7 @@ Codex 031 обновил текст и HTML. PNG, визуальный QA и К�
 ```sh
 python3 projects/dadaria-reels/carousels/15-kling-bylo-stalo/src/build.py --html-only
 ```
+
+## 20.11 · Каркас 10
+
+Шесть разных фото из ✓. На 07 — результаты из поста 22.10. Собран HTML на 10 слайдов. PNG и отчёты, если лежат рядом, относятся к прежней редакции.

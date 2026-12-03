@@ -1,16 +1,18 @@
-#!/bin/zsh
-# Чистка ТОЛЬКО пересоздаваемых кэшей (её разрешение 20.11: «можешь сам удалять кэши программ и установщиков»).
-# Ролики, проекты, Базу, Загрузки не трогает. Запуск: tools/disk_clean.sh [--if-below ГБ]
-min=${2:-0}
-free_gb() { df -g / | tail -1 | awk '{print $4}'; }
-if [ "$1" = "--if-below" ] && [ "$(free_gb)" -ge "$min" ]; then exit 0; fi
-before=$(df -m / | tail -1 | awk '{print $4}')
-for p in "$HOME/.cache/huggingface" "$HOME/.cache/uv" "$HOME/.cache/pip" "$HOME/.npm/_cacache" \
-         "$HOME/Library/Caches/pip" "$HOME/Library/Caches/Homebrew" "$HOME/Library/Caches/ms-playwright" \
-         "$HOME/Library/Caches/com.apple.dt.Xcode" "$HOME/Library/Caches/node-gyp" "$HOME/Library/Caches/Google/Chrome/Default/Cache" \
-         "$HOME/Library/Caches/remotion" "$HOME/Library/Caches/yarn" "$HOME/Library/Caches/pnpm"; do
-  [ -e "$p" ] && rm -rf "$p"
-done
-find /private/tmp/claude-501 -mindepth 2 -maxdepth 2 -type d -mtime +2 -exec rm -rf {} + 2>/dev/null
-after=$(df -m / | tail -1 | awk '{print $4}')
-echo "$(date '+%F %T') свободно было ${before} МБ, стало ${after} МБ" | tee -a "$HOME/Library/Logs/content-factory/disk.log"
+#!/bin/bash
+# Еженедельная чистка диска (её «да» 24.11: «за чистку по воскресеньям… в код»). Воскресенье 04:00, launchd local.content-factory.diskclean.
+# Удаляет ТОЛЬКО пересобираемое: черновики >7 дней, склейки тем topic-*.mp4 >7 дней, кэши браузеров/обновлятора, кэш Remotion.
+# НЕ трогает: ЧИСТОВЫЕ, исходники IMG_*, Базу, одобренные ролики, Загрузки. Отчёт — knowledge/me/disk-clean.log.
+# Плюс: выгружает из диска папки, уже залитые в iCloud-архив (brctl evict). --dry = только показать.
+cd ~/content-factory; DRY=$1; LOG=knowledge/me/disk-clean.log
+R=$(python3 -c "import sys;sys.path.insert(0,'engine/remotion/scripts');import paths;print(paths.RENDERS)")
+before=$(df -g / | awk 'NR==2{print $4}')
+del(){ if [ "$DRY" = "--dry" ]; then echo "  был бы удалён: $1"; else rm -rf "$1"; fi; }
+find "$R/ЧЕРНОВИКИ" -type f -mtime +7 2>/dev/null | while read f; do del "$f"; done
+find projects/*/media -name 'topic-*.mp4' -mtime +7 2>/dev/null | while read f; do del "$f"; done
+for c in ~/Library/Caches/Yandex ~/Library/Caches/com.google.antigravity-ide.ShipIt ~/Library/Caches/Google engine/remotion/node_modules/.cache; do [ -d "$c" ] && del "$c"; done
+A=~/Library/Mobile\ Documents/com~apple~CloudDocs/content-factory-архив
+[ "$DRY" != "--dry" ] && [ -d "$A" ] && find "$A" -type f -exec brctl evict {} \; >/dev/null 2>&1
+after=$(df -g / | awk 'NR==2{print $4}')
+echo "- $(date '+%d.%m %H:%M') чистка${DRY:+ (проверка)}: свободно было ${before} ГБ → стало ${after} ГБ" >> $LOG
+[ "$after" -lt 10 ] && echo "- ⚠ после чистки меньше 10 ГБ — нужен перенос в iCloud-архив (её решение)" >> $LOG
+exit 0

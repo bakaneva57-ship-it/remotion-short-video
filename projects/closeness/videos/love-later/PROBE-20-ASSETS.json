@@ -1,0 +1,28 @@
+{
+  "provider": "Pixabay",
+  "assets": [
+    {
+      "id": 215751,
+      "page": "https://pixabay.com/videos/id-215751/",
+      "user": "G3Remote",
+      "duration": 18,
+      "tags": "man, office work, business, payroll, payroll management, working late night, computer, digital, tired"
+    },
+    {
+      "id": 50295,
+      "page": "https://pixabay.com/videos/id-50295/",
+      "user": "DtheDelinquent",
+      "duration": 14,
+      "tags": "couple, meeting, meeting up, walk, love, friendship, young, outdoors, conversation, woman, together, happy, hello, welcome"
+    },
+    {
+      "id": 152798,
+      "page": "https://pixabay.com/videos/id-152798/",
+      "user": "ghasoub",
+      "duration": 27,
+      "tags": "couple, lovers, hands, love, street, walking"
+    }
+  ],
+  "voice": "macOS Milena — temporary system voice, no cloning",
+  "reference_audio_reused": false
+}

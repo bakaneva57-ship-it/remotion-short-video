@@ -1,10 +1,17 @@
 {
  "folder": "05-voprosy-dlya-pary",
- "photos": 1,
+ "photos": 2,
  "blockers": [],
  "rows": [
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/studio.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/IMG_8776.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/05-voprosy-dlya-pary/src/studio-03-cover-round3.jpg",
    "slides": [
     "12"
    ],

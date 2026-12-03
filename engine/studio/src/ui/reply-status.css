@@ -1,0 +1,12 @@
+.reply-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.reply-wait { color: #91251f; background: #fce8e5; }
+.reply-accepted { color: #176241; background: #e5f3eb; }
+.nav-replies { margin: 6px 0; }

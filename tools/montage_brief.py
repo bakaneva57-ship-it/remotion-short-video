@@ -26,6 +26,9 @@ def q(con, sql, *a):
 def main(video: str, style: str) -> Path:
     con = sqlite3.connect(DB)
     out = [f"# Бриф монтажёру: {video}", "", INSERT_RULES]
+    hook = HOME / "knowledge" / "rules" / "hook-start.md"  # 21.11: правила хука шли в исследовании, не в бриф
+    if hook.exists():
+        out += ["## Старт ролика — хук (обязательно)", *[l for l in hook.read_text().splitlines() if re.match(r"\d\.", l)], ""]
     sname = style.split(":", 1)[-1]
     sf = HOME / "knowledge" / "styles" / f"{sname}.md"
     if sf.exists():

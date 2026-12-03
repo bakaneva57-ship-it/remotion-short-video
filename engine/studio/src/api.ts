@@ -1,6 +1,8 @@
+import type { ReplyState } from "./ui/ReplyStatus";
+export type CarouselStructure = "story" | "mistake" | "myth";
 // Обращения к API Студии (engine/factory/api.py). Типы — только то, что использует интерфейс.
 
-export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean; note?: string; ask?: string; answers?: { time: string; text: string }[]; done_at?: string };
+export type PlanTask = { id: string; title: string; said: string; quote: string; status: "queue" | "work" | "wait" | "done" | "later" | "dropped" | "todo"; plain?: string; kind?: string; ref?: string; board?: string; done_when?: string; stage?: string; internal?: boolean; note?: string; ask?: string; answers?: { time: string; text: string }[]; done_at?: string; reply_status?: ReplyState | null; closed_where?: string; merged_into?: string; deferred_reason?: string };
 export type PlanColumn = { id: string; name: string; sub?: string; color: string };
 export type PlanData = { focus: { date: string; title: string; why: string }; days: { date: string; plan?: string[]; done?: string[]; tomorrow?: string; focus?: string }[]; week?: { marks: Record<string, { reached?: boolean | null; you?: string; key?: string }>; summary: Record<string, string> }; columns?: PlanColumn[];
   stages?: { k: string; t: string; done_when: string; s: "done" | "now" | "next" }[];
@@ -71,7 +73,7 @@ export type InsertOption = { src: string; label?: string; why?: string; url: str
 export type FontPick = { name: string; family: string; url: string | null; source: string; cyrillic: boolean };
 export type Judges = { version: string; checker: number | null; taste: number | null; total: number | null; verdict: string; rounds: number; notes: string };
 export type Question = { id: string; text: string; time: string; answer: string | null; at?: number | null; to?: number | null;
-  kind?: string; options?: InsertOption[]; pick?: number | null };
+  kind?: string; options?: InsertOption[]; pick?: number | null; subject: string; choices?: string[]; reply_status?: ReplyState | null };
 export type YtItem = {
   playback_url?: string | null;
   ref: string; url: string; author: string; title: string | null; duration: number | null; added: string; thumb: string | null;
@@ -106,13 +108,24 @@ type CodexQueue = {
   recent: { name: string; status: "done" | "failed"; finished: string; exit: string | null }[];
 };
 
+export type PublishedEntry = { key: string; date: string; nets: string[]; text: string };
+export type ScheduledPost = { id: number; date: string; text: string; networks: string[]; status: string; draft: boolean; type: string };
+export type PublishingData = { published: PublishedEntry[]; scheduled: { posts: ScheduledPost[]; fetched: string; brand_id?: number; timezone?: string } };
+
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   // 17.11: при перезапуске Студии (секунды) запрос падал «Load failed» — чтения повторяем до 4 раз с паузой
   let r: Response | undefined;
   const reads = !init?.method || init.method === "GET";
   for (let i = 0; ; i++) {
-    try { r = await fetch(url, init); break; }
-    catch (e) { if (!reads || i >= 3) throw e; await new Promise((ok) => setTimeout(ok, 1500)); }
+    const timeout = reads && !init?.signal ? AbortSignal.timeout(30_000) : undefined;
+    try {
+      r = await fetch(url, timeout ? { ...init, signal: timeout } : init);
+      break;
+    } catch (e) {
+      if (timeout?.aborted) throw new Error("Студия не ответила за 30 секунд");
+      if (!reads || i >= 3 || init?.signal?.aborted) throw e;
+      await new Promise((ok) => setTimeout(ok, 1500));
+    }
   }
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
@@ -126,7 +139,7 @@ const post = <T,>(url: string, body: unknown) =>
   req<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export type CarouselPublished = { account: string; media_id: string; permalink: string; posted: string; measures: { label: string; day: number | null; time: string; metrics: Record<string, number> }[] };
-export type Carousel = { manual_edits?: number; versions?: { dir: string; time: number; slides: string[] }[]; published?: CarouselPublished | null; origin?: { permalink: string; views: number | null; measured: string; trial_status: string; selection: string } | null; review?: { required: boolean; allowed: boolean; revision: string; verdict: string; technical_passed?: boolean; taste_score?: number | null; criteria?: Record<string, { score: number; reason: string }>; reviewer?: string }; id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string; status?: string; what?: string; resolved?: string | null; who?: string | null }[] };
+export type Carousel = { questions?: Question[]; editorial_decision?: "accepted" | "taken_in_work" | "preview" | null; manual_edits?: number; versions?: { dir: string; time: number; slides: string[] }[]; published?: CarouselPublished | null; origin?: { permalink: string; views: number | null; measured: string; trial_status: string; selection: string } | null; review?: { required: boolean; allowed: boolean; revision: string; verdict: string; technical_passed?: boolean; blockers?: string[]; taste_score?: number | null; criteria?: Record<string, { score: number; reason: string }>; reviewer?: string }; id: string; project: string; name: string; title: string; slides: string[]; notes: { id: string; text: string; time: string; status?: string; what?: string; resolved?: string | null; who?: string | null }[] };
 export type PlanItem = { id: string; at: number; phrase: string; context?: string; scene: string; why: string; file?: string; url?: string;
   source?: string; verdict?: "yes" | "no" | "own" | null; own?: string };
 export type CapSettings = { exists: boolean; size: number; font: string; fonts: Record<string, string>; y?: number; status: { state: string; text: string; pct: number } | null };
@@ -141,7 +154,13 @@ export type DailyRecipe = { date: string; measured: string; note: string; cards:
   measured: string; mechanism: string; why: string; topics: string[]; analysis: string; selected_topic: number | null; comments?: { time: string; text: string }[];
 }[] };
 
+function notifyMe<T>(result: T): T {
+  window.dispatchEvent(new Event("me-changed"));
+  return result;
+}
+
 export const api = {
+  instaShoot: () => req<any>("/api/instagram/shoot"),
   dailyRecipe: () => req<DailyRecipe>("/api/instagram/recipe"),
   recipeComment: (id: string, text: string) => post<{ time: string; text: string }>(`/api/instagram/recipe/${encodeURIComponent(id)}/comment`, { text }),
   recipeFilmed: (id: string, topic: number) => post<{ ok: boolean; upload_url: string; context: RecipeContext }>(`/api/instagram/recipe/${encodeURIComponent(id)}/filmed`, { topic }),
@@ -178,7 +197,8 @@ export const api = {
   decide: (id: string, decision: "approve" | "reject", reason = "") =>
     post<{ event: string }>(`/api/rules/${encodeURIComponent(id)}`, { decision, reason }),
   codexQueue: () => req<CodexQueue>("/api/codex-queue", { cache: "no-store" }),
-  me: () => req<{ count: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[]; fixing?: { subject: string; video: string; stage: string; version: string; why: string; link: string }[] }>("/api/me"),
+  meWaiting: () => req<{ waiting: number; tasks: MeTask[] }>("/api/me/waiting"),
+  me: () => req<{ count: number; waiting?: number; tasks: MeTask[]; done: { key: string; time: string; video: string; what: string }[] }>("/api/me"),
   plan: () => req<PlanData>("/api/plan"),
   carousels: () => req<Carousel[]>("/api/carousels"),
   carouselPublish: (project: string, name: string, permalink: string) => post<{ published: CarouselPublished }>(`/api/carousels/${project}/${name}/publish`, { permalink }),
@@ -191,24 +211,28 @@ export const api = {
   photoPick: () => req<{ candidates: string[]; picked: string[]; rejected: string[] }>("/api/photo-pick"),
   photoPickSet: (file: string, mark: "picked" | "rejected" | "none") => post<{ ok: boolean; picked: number }>("/api/photo-pick", { file, mark }),
   telegram: () => req<{ channel: string; posts: TgPost[] }>("/api/telegram"),
-  telegramSet: (id: string, body: { status?: string; text?: string }) => post<{ ok: boolean }>(`/api/telegram/post/${encodeURIComponent(id)}`, body),
+  telegramSet: (id: string, body: { status?: TgPost["status"]; text?: string; before?: string; note?: string }) => post<{ ok: boolean; event: string | null; post: TgPost }>(`/api/telegram/post/${encodeURIComponent(id)}`, body),
+  digest: () => req<{ items: DigestIssue[]; weekly: DigestIssue[] }>("/api/digest"),
+  analytics: () => req<{ weeks: any[] }>("/api/analytics"),
   findingIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/findings/idea", { text }),
+  findingStructure: (id: string, structure: CarouselStructure) =>
+    post<{ ok: boolean; structure: CarouselStructure }>(`/api/findings/${encodeURIComponent(id)}/structure`, { structure }),
   findingApprove: (id: string) => post<{ work: string }>(`/api/findings/${id}/approve`, {}),
-  findings: () => req<{ items: { id: string; date: string; kind: string; section?: string; approved?: string; running?: boolean; result?: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
+  findings: () => req<{ items: { id: string; date: string; kind: string; section?: string; structure?: CarouselStructure | null; waiting_for_answer?: boolean; reply_status?: ReplyState | null; approved?: string; running?: boolean; result?: string; title: string; task?: string; points: string[]; take?: string[]; odds?: string; ask?: string; file?: string; page?: string; answers?: { time: string; text: string }[] }[] }>("/api/findings"),
   cdChat: () => req<{ busy: boolean; messages: { who: "me" | "cd"; text: string; time: string; card?: string }[] }>("/api/cd/chat"),
   cdSend: (text: string, card = "") => req<{ ok: boolean }>("/api/cd/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, card }) }),
   uniqMark: (video: string, variant: string, mark: string) => req<{ ok: boolean }>("/api/uniq/mark", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video, variant, mark }) }),
   uniq: () => req<{ videos: { key: string; name: string; made?: string; original?: string | null; source?: string; variants: { id: string; platform: string; changed: string[]; title?: string; url: string | null; pic?: number; sound?: number; mark?: string }[] }[] }>("/api/uniq"),
   threadsSet: (id: string, body: { status?: string; text?: string }) => post<{ ok: boolean }>(`/api/threads/post/${encodeURIComponent(id)}`, body),
-  planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }),
-  planStatus: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
+  planAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/answer`, { text }).then(notifyMe),
+  planStatus: (id: string, status: string, closed_where = "") => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status, closed_where }).then(notifyMe),
   planBoard: (id: string, board: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}/board`, { board }),
   planWeek: (kind: string, key: string, value: unknown) => post<{ ok: boolean }>("/api/plan/week", { kind, key, value }),
   planColumns: (columns: PlanColumn[]) => post<{ ok: boolean }>("/api/plan/columns", { columns }),
   planIdea: (text: string) => post<{ ok: boolean; id: string }>("/api/plan/idea", { text }),
   planTask: (id: string, status: string) => post<{ ok: boolean }>(`/api/plan/task/${encodeURIComponent(id)}`, { status }),
-  meUnseen: (key: string) => post<{ ok: boolean }>("/api/me/unseen", { key }),
-  meSeen: (key: string) => post<{ ok: boolean }>("/api/me/seen", { key }),
+  meUnseen: (key: string) => post<{ ok: boolean }>("/api/me/unseen", { key }).then(notifyMe),
+  meSeen: (key: string) => post<{ ok: boolean }>("/api/me/seen", { key }).then(notifyMe),
   mePlace: (path: string, video: string) => post<{ ok: boolean }>("/api/me/place", { path, video }),
   jobs: () => req<{ waiting: { id: string; step: string; args: string[] }[]; recent: Ev[]; orders: { id: string; time: string; subject: string; kind: string; items: number; stage: string; note: string; eta: string | null }[]; journal: { id: string; time: string; type: string; subject: string; text: string }[] }>("/api/jobs"),
   inbox: () => req<Inbox>("/api/inbox"),
@@ -222,6 +246,7 @@ export const api = {
   flow: () => req<{ total: number; accepted: number; median_h: number | null; in_norm: number; drafts_avg: number | null }>("/api/flow"),
   insta: () => req<{ reels: InstaReel[] }>("/api/insta"),
   instaPull: () => post<{ reels: number }>("/api/insta/pull", {}),
+  publishing: () => req<PublishingData>("/api/publishing"),
   shipped: () => req<{ platforms: Record<string, string>; videos: { id: string; title: string; mark: string; cover: string | null; final: string; changed: string | null; captions: Record<string, string>; music?: string; color?: string; plan_date?: string; posted?: string }[] }>("/api/shipped"),
   shippedPublish: (id: string, date: string, posted: string) => post<{ ok: boolean }>(`/api/shipped/${encodeURIComponent(id)}/publish`, { date, posted }),
   shippedColor: (id: string, color: string) => post<{ ok: boolean }>(`/api/shipped/${encodeURIComponent(id)}/color`, { color }),
@@ -253,7 +278,7 @@ export const api = {
   youtubePatterns: (text = "") => post<{ work: Ev }>("/api/youtube/patterns", { text }),
   colors: () => req<Record<string, string>>("/api/colors"),
   setColor: (key: string, color: string) => post<{ ok: boolean }>("/api/colors", { key, color }),
-  findingAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/findings/${encodeURIComponent(id)}/answer`, { text }),
+  findingAnswer: (id: string, text: string) => post<{ ok: boolean }>(`/api/findings/${encodeURIComponent(id)}/answer`, { text }).then(notifyMe),
   doc: (path: string) => req<{ path: string; text: string }>(`/api/doc?path=${encodeURIComponent(path)}`),
   colorStyle: (style: string, color: string) => post<{ color: string }>(`/api/styles/${encodeURIComponent(style)}/color`, { color }),
   renameStyle: (style: string, name: string) => post<{ name: string }>(`/api/styles/${encodeURIComponent(style)}/name`, { name }),
@@ -267,7 +292,7 @@ export const api = {
   videoMark: (id: string, mark: VideoMarkId) => post<{ event: string; mark: VideoMarkId }>(`/api/videos/${encodeURIComponent(id)}/mark`, { mark }),
   chooseFont: (id: string, font: string, source: string) => post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/font`, { font, source }),
   answer: (id: string, question: string, text: string, pick?: number) =>
-    post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }),
+    post<{ event: string; message?: string }>(`/api/videos/${encodeURIComponent(id)}/answers`, { question, text, pick }).then(notifyMe),
   workState: (id: string) => req<WorkState>(`/api/videos/${encodeURIComponent(id)}/work`),
   giveWork: (id: string, note = "") => post<{ event: string; work: Work }>(`/api/videos/${encodeURIComponent(id)}/work`, { note }),
   comment: (id: string, text: string, kind: "note" | "like" | "fix", timecode: string) =>
@@ -275,6 +300,8 @@ export const api = {
 };
 
 export const img = (path: string) => `/base/${path}`;
+
+export type DigestIssue = { date: string; text: string };
 
 export type ThreadsPost = { id: string; topic?: string; status: "draft" | "approved" | "published" | "rejected"; text: string; url?: string; published_at?: string; error?: string };
 export type ThreadsData = { goal: string; regime: { start: string; per_day_by_week: number[]; per_day_by_day: [number, number][]; windows_msk: string[]; rules: string[]; source: string };

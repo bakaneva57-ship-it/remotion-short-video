@@ -1,0 +1,3 @@
+23:25 — прочитаны условия слепой проверки и правила монтажа — knowledge/research/2026-11-27-эксперимент-codex-критик.md, knowledge/rules/checklist.md, knowledge/cd, knowledge/styles/dadaria-reels/rules-from-feedback.md
+23:26 — сверены пути из журнала сборки и временные копии; MP4 обнаружены в Корзине, ffprobe получает Operation not permitted — knowledge/queue/progress/build-414.md, ~/.Trash/ЧЕРНОВИКИ/нарезка
+23:27 — проверены все 14 имён: 13 MP4 в Корзине недоступны, выход t11 не найден; записана передача с первым незавершённым шагом — knowledge/sessions/HANDOFF-2026-11-27-CODEX-416-эксперимент-проверка-черновиков.md

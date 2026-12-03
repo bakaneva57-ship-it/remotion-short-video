@@ -12,6 +12,7 @@ export default function Instagram() {
   return (
     <div className="page" style={{ maxWidth: "none" }}>
       <h1>Instagram</h1>
+      <ShootCards />
       <DailyRecipe />
       <div className="ig-content-grid">
         <div><details><summary>Идеи, сценарии и разборы</summary><FindingsList page="instagram" onAnswer={setCard} /></details></div>
@@ -62,5 +63,27 @@ function InstaStats() {
         </Collapse>
       )}
     </section>
+  );
+}
+
+// «Перед съёмкой»: карточки из knowledge/cd/shoot/<дата>.json (данные, не код).
+function ShootCards() {
+  const { data } = useLoad(api.instaShoot, []);
+  if (!data || !data.cards) return null;
+  return (
+    <details open>
+      <summary><strong>{data.title}</strong> · {data.cards.length} карточек  · полный разбор: knowledge/research/2026-11-20-залетевшие-рефы-ниша.md</summary>
+      <p className="small muted">{data.note}</p>
+      {data.cards.map((c: any) => (
+        <details key={c.n} className="small">
+          <summary><strong>{c.n}. {c.title}</strong></summary>
+          <div>Рефы: {c.refs.map((k: string) => { const r = data.refs[k]; return <span key={k}><a href={r.url} target="_blank" rel="noreferrer">{r.author}</a> ({r.views}) </span>; })}</div>
+          <div><b>Хуки:</b><ol>{c.hooks.map((h: string) => <li key={h}>{h}</li>)}</ol></div>
+          <div><b>Триггер:</b> {c.trigger}</div>
+          <div><b>План кадров:</b><ul>{c.shots.map((h: string) => <li key={h}>{h}</li>)}</ul></div>
+          <div><b>Избегать:</b><ul>{c.avoid.map((h: string) => <li key={h}>{h}</li>)}</ul></div>
+        </details>
+      ))}
+    </details>
   );
 }

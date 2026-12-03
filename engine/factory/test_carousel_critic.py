@@ -19,6 +19,11 @@ class CarouselGateTest(unittest.TestCase):
         self.layout = {'revision': version, 'slides': [{'slide': 1, 'errors': []}]}
         self.taste = dict(revision=version, reviewer='Независимый редактор', viewed_slides=[1], sources=['её рассказ'], blockers=[],
                           criteria={k: {'score': 90, 'reason': 'Конкретное обоснование'} for k in C.CRITERIA})
+        (self.folder / 'review-policy.json').write_text('{"short_ok":true}')
+        self.taste['telegram_voice'] = dict(matches=True, reviewed_slides=[1], comparisons=[
+            dict(slide=1, slide_quote='История', telegram_quote='Пришел мой генетический тест',
+                 guide_quote='Как редактировать для слайда', reason='Пример заполнения редакторской сверки'),
+        ])
         self.write()
     def write(self):
         (self.folder / 'qa/layout.json').write_text(json.dumps(self.layout))
@@ -77,7 +82,7 @@ class CarouselGateTest(unittest.TestCase):
         p = self.folder / 'png/01.png'; p.write_bytes(p.read_bytes()[:24])
         self.assertFalse(C.check(self.folder)['allowed'])
     def test_new_build_requires_contrast_evidence(self):
-        (self.folder / 'review-policy.json').write_text('{"contrast_required":true}')
+        (self.folder / 'review-policy.json').write_text('{"short_ok":true,"contrast_required":true}')
         self.assertFalse(C.check(self.folder)['allowed'])
     def test_feedback_brief_must_be_reviewed_and_current(self):
         import hashlib

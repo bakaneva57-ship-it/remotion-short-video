@@ -1,7 +1,10 @@
 {
  "folder": "13-kanal-kto-ya",
  "photos": 10,
- "blockers": [],
+ "blockers": [
+  "слайд 04: повтор кадра из 09-shein (IMG_2487.jpg)",
+  "слайд 05: повтор кадра из 09-shein (IMG_3757.jpg)"
+ ],
  "rows": [
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_1797.jpg",
@@ -29,14 +32,18 @@
    "slides": [
     "04"
    ],
-   "problems": []
+   "problems": [
+    "повтор кадра из 09-shein (IMG_2487.jpg)"
+   ]
   },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_3757.jpg",
    "slides": [
     "05"
    ],
-   "problems": []
+   "problems": [
+    "повтор кадра из 09-shein (IMG_3757.jpg)"
+   ]
   },
   {
    "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/media/photo-pool/gallery-1119/IMG_1310.jpg",

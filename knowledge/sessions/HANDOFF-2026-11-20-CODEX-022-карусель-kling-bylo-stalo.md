@@ -9,8 +9,8 @@
 
 ## Файлы
 
-- [Паспорт](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/PASSPORT.md), [каркас и дословные цитаты по слайдам](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/story-frame.md).
-- [Сборка](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/src/build.py), [HTML](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/html), [структура](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/structure.json), [проверка фото](../../projects/dadaria-reels/carousels/15-kling-bylo-stalo/qa/photos.json).
+- [Паспорт](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/PASSPORT.md), [каркас и дословные цитаты по слайдам](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/story-frame.md).
+- [Сборка](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/src/build.py), [HTML](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/html), [структура](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/structure.json), [проверка фото](../../archive/карусели-отклонены-24-11/15-kling-bylo-stalo/qa/photos.json).
 - [Реестр фото](../../projects/dadaria-reels/carousels/used-photos.txt), [каталог пула](../../projects/dadaria-reels/media/photo-pool/pool.json).
 
 ## Открыто у Claude

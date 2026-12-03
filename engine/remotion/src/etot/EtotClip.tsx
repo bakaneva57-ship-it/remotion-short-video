@@ -1,11 +1,16 @@
 // Нарезка в стиле «ЭТОТ» (knowledge/styles/etot-panfil.md): база (слайд сверху, спикер снизу), вставки на весь экран,
 // субтитры в две строки: мелкая сверху, крупная узкая тёмно-красная под ней; перечисления — списком с цифрами 1-2-3.
-// План собирает tools/etot_build.py (plan.json).
+// Plan собирает tools/etot_build.py (plan.json). textStyle: "korea" — KineticText/Onest/cream; "yujisi-future" — hard cut.
 import React from "react";
 import { loadFont as sofia } from "@remotion/google-fonts/SofiaSansExtraCondensed";
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as playfair } from "@remotion/google-fonts/PlayfairDisplay";
 import { loadFont as inter } from "@remotion/google-fonts/Inter";
+import { loadFont as comfortaa } from "@remotion/google-fonts/Comfortaa";
+import { loadFont as montAlt } from "@remotion/google-fonts/MontserratAlternates";
+import { loadFont as pacifico } from "@remotion/google-fonts/Pacifico";
+import { loadFont as onest } from "@remotion/google-fonts/Onest";
+import { KineticText } from "../reel80/KineticText";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { UltraCaptions, type UltraTextPlan } from "./UltraCaptions";
 
@@ -32,7 +37,7 @@ type Cap = { from: number; to: number; small: string; big: string; key?: boolean
 type Ins = { from: number; to: number; src: string; trimIn?: number; noCap?: boolean };  // noCap: у вставки свои надписи — нашу подпись прячем (текст не на текст, 11.11)
 // стиль ЮДЖИСИ (knowledge/styles/yujisi.md): одно слово на экране; наклейки-картинки в % кадра, жёсткое появление
 type Word = { w: string; from: number; to: number };
-type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean; zoom?: number };  // zoom: обрезать вшитые полосы у видео во весь кадр (16.11, rule:0163)
+type Sticker = { src: string; from: number; to: number; x: number; y: number; w: number; h?: number; video?: boolean; label?: string; full?: boolean; zoom?: number; soft?: boolean };  // zoom: обрезать вшитые полосы у видео во весь кадр (16.11, rule:0163)
 // 19.11 Spoteeq v8: плашка-окно (закруглённое, с тенью) с кадром из видео поверх ролика; crop = [x, y, w, h] в пикселях исходника 1080x1920
 type Plate = { src: string; from: number; to: number; x: number; y: number; w: number; crop: [number, number, number, number] };
 type Promo = { text: string; from: number; to: number; top?: number };
@@ -54,7 +59,7 @@ const PromoView: React.FC<{ k: Promo; t: number }> = ({ k, t }) => {
 };
 type ListItem = { n: number; from: number; label: string };
 type List = { from: number; to: number; items: ListItem[] };
-export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number }; plates?: Plate[]; promo?: Promo; sfx?: { src: string; from: number; volume: number }[] };
+export type EtotPlan = { video: string; duration: number; captions: Cap[]; inserts: Ins[]; lists?: List[]; capY: number; capYIns?: number; smallSize?: number; capFont?: "inter" | "montserrat" | "playfair" | "comfortaa" | "montalt" | "pacifico"; bigScale?: number; capBack?: "blur" | "dark"; title?: { text: string; to: number; style?: "serif" | "serif-center"; sub?: string; size?: number }; capMode?: "word" | "phrase-small" | "ultra"; ultra?: UltraTextPlan; ultraTopSource?: number; capX?: number; wordSmear?: boolean; wordPop?: boolean; zooms?: { from: number; to: number; scale: number }[]; words?: Word[]; stickers?: Sticker[]; nums?: { n: number; from: number; to: number }[]; outro?: { text: string; from: number; cover?: string }; music?: { src: string; volume: number }; plates?: Plate[]; promo?: Promo; sfx?: { src: string; from: number; volume: number }[]; textStyle?: "korea" | "yujisi-future" };
 export const etotFrames = (p: EtotPlan) => Math.round(p.duration * FPS);
 
 type Slot = Ins & { s: number; e: number; fadeIn: boolean; fadeOut: boolean };
@@ -122,7 +127,42 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
   const [serif] = React.useState(() => playfair("normal", { weights: ["400"], subsets: ["latin", "cyrillic"] }).fontFamily);
   React.useState(() => playfair("italic", { weights: ["400"], subsets: ["latin", "cyrillic"] }));
   const [grot] = React.useState(() => inter("normal", { weights: ["400", "700"], subsets: ["latin", "cyrillic"] }).fontFamily);
-  const capF = plan.capFont === "montserrat" ? small : plan.capFont === "playfair" ? serif : grot;  // её выбор в Студии (t-caption-size-ui)
+  // 20.11 «шрифт более девчачий»: кандидаты с листа шрифтов (загружаются только когда выбраны)
+  const [girly] = React.useState(() => plan.capFont === "comfortaa" ? comfortaa("normal", { weights: ["700"], subsets: ["latin", "cyrillic"] }).fontFamily : plan.capFont === "montalt" ? montAlt("normal", { weights: ["700"], subsets: ["latin", "cyrillic"] }).fontFamily : plan.capFont === "pacifico" ? pacifico("normal", { weights: ["400"], subsets: ["latin", "cyrillic"] }).fontFamily : "");
+  // 25.11 textStyle="korea": Onest — шрифт стиля $80 Edit/Корея (KineticText)
+  const [onestFont] = React.useState(() => plan.textStyle === "korea" ? onest("normal", { weights: ["400", "500", "700"], subsets: ["latin", "cyrillic"] }).fontFamily : "");
+  const capF = girly || (plan.capFont === "montserrat" ? small : plan.capFont === "playfair" ? serif : grot);  // её выбор в Студии (t-caption-size-ui)
+  // 25.11 textStyle="korea": группируем слова в фразы (small+big) для KineticText по правилам buildPhrases
+  const koreaPhrases = React.useMemo(() => {
+    if (plan.textStyle !== "korea" || !plan.words?.length) return [];
+    const ws = plan.words;
+    const groups: Word[][] = [];
+    let cur: Word[] = [];
+    for (const w of ws) {
+      const prev = cur[cur.length - 1];
+      const next = prev !== undefined && (
+        cur.length >= 6 ||
+        (w.from - prev.to > 0.5) ||
+        /[.?!…]$/.test(prev.w.trim()) ||
+        (/[,;:—]$/.test(prev.w.trim()) && cur.length >= 3)
+      );
+      if (next) { groups.push(cur); cur = []; }
+      cur.push(w);
+    }
+    if (cur.length > 0) groups.push(cur);
+    return groups.map((g, i) => {
+      const sc = g.length <= 2 ? 0 : Math.floor(g.length / 2);
+      const startMs = g[0].from * 1000;
+      const lastMs = g[g.length - 1].to * 1000 + 400;
+      const nxt = i + 1 < groups.length ? groups[i + 1] : null;
+      const endMs = nxt ? Math.min(lastMs, nxt[0].from * 1000 + 150) : lastMs;
+      return {
+        startMs, endMs: Math.max(endMs, startMs + 400),
+        small: g.slice(0, sc).map((w) => ({ text: w.w, fromMs: w.from * 1000, toMs: w.to * 1000 })),
+        big: g.slice(sc).map((w) => ({ text: w.w, fromMs: w.from * 1000, toMs: w.to * 1000 })),
+      };
+    });
+  }, [plan.textStyle, plan.words]);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / FPS;
@@ -176,12 +216,26 @@ export const EtotClip: React.FC<{ plan: EtotPlan }> = ({ plan }) => {
       {plan.capMode === "word" && plan.capBack && (
         <AbsoluteFill style={{ pointerEvents: "none", background: `linear-gradient(to bottom, transparent ${Math.max(0, plan.capY * 100 - 14)}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) ${plan.capY * 100 + 4}%, rgba(0,0,0,${plan.capBack === "dark" ? 0.6 : 0.45}) 100%)` }} />
       )}
-      {plan.capMode === "word" && word && !(plan.outro && t >= plan.outro.from) && (
+      {plan.capMode === "word" && word && !plan.textStyle && !(plan.outro && t >= plan.outro.from) && (
         <div style={plan.capX !== undefined
           ? { position: "absolute", left: `${plan.capX * 100}%`, whiteSpace: "nowrap", top: `${plan.capY * 100}%`, textAlign: "left", fontFamily: capF, fontWeight: 600, fontSize: plan.smallSize ?? 45, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.55)",
               // реф-3: горизонтальная смазка слова 2 кадра на входе
               ...(plan.wordSmear ? { filter: `blur(${interpolate(t - word.from, [0, 2 / FPS], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`, transform: `translateX(${interpolate(t - word.from, [0, 2 / FPS], [-18, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` } : {}) }
+          : { position: "absolute", left: 60, right: 60, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)",
+              // 20.11 «прикольное появление»: слово выскакивает с отскоком (0,55 → 1,2 → 1) и лёгким наклоном
+              ...(plan.wordPop ? { transform: `scale(${interpolate(t - word.from, [0, 0.07, 0.15], [0.55, 1.2, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}) rotate(${interpolate(t - word.from, [0, 0.07, 0.15], [(word.from * 37) % 2 < 1 ? -4 : 4, 0, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg)`, opacity: interpolate(t - word.from, [0, 0.03], [0.2, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) } : {}) }}>{word.w}</div>
+      )}
+      {/* 25.11 textStyle="yujisi-future": то же слово-за-словом, но wordPop принудительно отключён (hard cut как tf-yujisi-future) */}
+      {plan.capMode === "word" && word && plan.textStyle === "yujisi-future" && !(plan.outro && t >= plan.outro.from) && (
+        <div style={plan.capX !== undefined
+          ? { position: "absolute", left: `${plan.capX * 100}%`, whiteSpace: "nowrap", top: `${plan.capY * 100}%`, textAlign: "left", fontFamily: capF, fontWeight: 600, fontSize: plan.smallSize ?? 45, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.55)" }
           : { position: "absolute", left: 60, right: 60, top: `${plan.capY * 100}%`, textAlign: "center", fontFamily: capF, fontWeight: 700, fontSize: (plan.smallSize ?? 45) * 1.6, color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,0.45)" }}>{word.w}</div>
+      )}
+      {/* 25.11 textStyle="korea": KineticText (Onest, кремовый, spring-анимация, два уровня) */}
+      {plan.textStyle === "korea" && koreaPhrases.length > 0 && !(plan.outro && t >= plan.outro.from) && (
+        <AbsoluteFill style={{ pointerEvents: "none", "--r80-font": onestFont, "--r80-text": "#f6ead7", "--r80-text-active": "#fffaf0", "--r80-glow": "255, 214, 160" } as React.CSSProperties}>
+          <KineticText phrases={koreaPhrases} top={plan.capY ? plan.capY * 1920 : 940} />
+        </AbsoluteFill>
       )}
       {plan.capMode === "ultra" && plan.ultra && (() => {
         // 16.11 её правка «Дананг»: на исходнике фразы выше (ultraTopSource), на вставках во весь кадр — как было (0,68);
@@ -303,7 +357,7 @@ const OutroCover: React.FC<{ cover: string; text: string; t: number; font: strin
   );
 };
 
-const STICKER_MAX_H = 300; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
+const STICKER_MAX_H = 640; // px из 1920: наклейка в верхних ~20 % и не опускается на лицо (реф: y 4–30 %)
 // Наклейка ЮДЖИСИ: картинка/видео без рамки и тени, позиция и ширина в долях кадра, жёсткое появление; подпись-антиква сбоку
 // Фото на весь кадр — медленный наезд 1→1,08 (14.11: неподвижное фото 3 с Проверяющий считает зависанием)
 const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, serif, t }) => k.full ? (
@@ -311,7 +365,7 @@ const StickerView: React.FC<{ k: Sticker; serif: string; t: number }> = ({ k, se
     {k.label && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "30%", background: "linear-gradient(to bottom, rgba(0,0,0,0.62), rgba(0,0,0,0.45) 60%, rgba(0,0,0,0))" }} />}
     {k.label && <div style={{ position: "absolute", left: "6.5%", top: 300, maxWidth: "80%", fontFamily: serif, fontSize: 60, lineHeight: 1.05, color: "#F3E4EE", textShadow: "0 2px 14px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6)" }}>{k.label}</div>}</AbsoluteFill>
 ) : (
-  <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%` }}>
+  <div style={{ position: "absolute", left: `${k.x * 100}%`, top: `${k.y * 100}%`, width: `${k.w * 100}%`, ...(k.soft ? { opacity: interpolate(t - k.from, [0, 0.3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: `scale(${interpolate(t - k.from, [0, 0.3], [0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) })})`, transformOrigin: "50% 0%" } : {}) }}>
     {k.video ? <OffthreadVideo src={staticFile(k.src)} muted style={{ width: "100%", maxHeight: STICKER_MAX_H, objectFit: "contain", objectPosition: "left top", display: "block" }} /> : <Img src={staticFile(k.src)} style={{ width: "100%", maxHeight: k.h ?? STICKER_MAX_H, objectFit: "contain", objectPosition: k.h ? "center top" : "left top", display: "block" }} />}
     {k.label && <div style={{ fontFamily: serif, fontSize: 54, lineHeight: 1.05, color: "#F3E4EE", marginTop: 12, textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>{k.label}</div>}
   </div>

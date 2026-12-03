@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Потому",
+    "startMs": 546,
+    "endMs": 866,
+    "timestampMs": 706,
+    "confidence": 1.0,
+    "speechEndMs": 906
+  },
+  {
+    "text": " что",
+    "startMs": 866,
+    "endMs": 986,
+    "timestampMs": 926,
+    "confidence": 1.0,
+    "speechEndMs": 1026
+  },
+  {
+    "text": " зачастую",
+    "startMs": 986,
+    "endMs": 1426,
+    "timestampMs": 1206,
+    "confidence": 1.0,
+    "speechEndMs": 1426
+  },
+  {
+    "text": " люди",
+    "startMs": 1426,
+    "endMs": 1706,
+    "timestampMs": 1566,
+    "confidence": 1.0,
+    "speechEndMs": 1706
+  },
+  {
+    "text": " любят",
+    "startMs": 1706,
+    "endMs": 2026,
+    "timestampMs": 1866,
+    "confidence": 1.0,
+    "speechEndMs": 2066
+  },
+  {
+    "text": " глазами.",
+    "startMs": 2026,
+    "endMs": 2916,
+    "timestampMs": 2471,
+    "confidence": 1.0,
+    "speechEndMs": 2506
+  }
+]

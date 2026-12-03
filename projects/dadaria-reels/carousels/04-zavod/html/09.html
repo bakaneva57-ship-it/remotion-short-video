@@ -10,17 +10,71 @@
 .lab{position:absolute;left:0;right:0;text-align:center;font-size:27px;line-height:30px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .half{position:absolute;left:0;width:1080px;height:675px;object-fit:cover}
 
-@font-face{font-family:Anticva;src:url('../src/fonts/Anticva-Regular.otf') format('opentype');font-weight:400}
-html,body{background:#FBF7F2;color:#20252B}
-.back{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;object-position:50% 38%}
-.tint{position:absolute;inset:0;background:#ECD5D8}
-.title04{position:absolute;left:65px;right:65px;font:400 62px/1.12 Anticva,Georgia,serif;letter-spacing:-.7px;padding:22px 30px;border-radius:18px;background:#FBF7F2;color:#20252B}
-.body04{position:absolute;font-size:37px;line-height:1.3;font-weight:400;letter-spacing:-.2px;color:#20252B}
-.panel04{position:absolute;background:#FBF7F2;color:#20252B;border-radius:18px;padding:27px 31px;font-size:37px;line-height:1.3}
-.evb{position:absolute;margin:0;overflow:hidden;border-radius:18px;background:#fff}
-.evb img{display:block;width:100%;height:100%;object-fit:cover}
-.pic{position:absolute;margin:0;overflow:hidden;border-radius:18px;background:#eee}
-.pic img{display:block;width:100%;height:100%;object-fit:cover}
-.label04{position:absolute;font-size:34px;line-height:1.18;font-weight:500;color:#20252B}
-.small04{position:absolute;font-size:34px;line-height:1.25;color:#20252B}
-</style><h1 class="title04" data-block style="top:170px;font-size:60px">8. Хочешь собрать такую же?</h1><figure class="pic" data-block style="left:65px;top:390px;width:430px;height:680px"><img src="../src/author1515/her-final.jpg" style="object-position:50% 35%"></figure><div class="panel04" data-block style="left:545px;top:460px;width:470px;font-size:38px;background:#ECD5D8">Напиши в директ<br>«СТУДИЯ» и задачу,<br>которую хочешь<br>передать ИИ.<br><br>Расскажу,<br>с чего начать.</div><div class="panel04" data-block style="left:65px;top:1115px;width:950px;font-size:34px;background:#FBF7F2">Эту карусель я тоже наговорила голосом.<br>Собрала её с ИИ.</div>
+html,body{background:#000}
+.zone{position:absolute;left:0;top:400px;width:1080px;height:950px;overflow:hidden;background:#000}
+.zone img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{position:absolute;inset:0;display:grid;gap:6px;background:#000}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.fade{position:absolute;left:0;top:400px;width:1080px;height:300px;background:linear-gradient(#000 0,#000c 45%,#0000)}
+.tb{position:absolute;left:64px;right:64px;top:170px;font-size:40px}
+.tb h2{font-family:"PT Serif","PT Serif Caption",Georgia,serif;font-weight:700;font-size:64px;line-height:1.1;color:#ffe14d;letter-spacing:-.5px;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 3px 14px rgba(0,0,0,.6);margin-bottom:26px}
+.tb p{font-family:"Helvetica Neue","SF Pro Text",Arial,sans-serif;font-weight:600;font-size:40px;line-height:1.6;margin-top:6px}
+.tb p span{background:rgba(12,12,14,.84);color:#fff;padding:4px 16px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tb p b{background:#ffe14d;color:#111;padding:0 6px;border-radius:6px;font-weight:700}
+.logo{position:absolute;right:56px;bottom:60px;width:150px;height:150px}
+.bub{position:absolute;padding:28px 34px;border-radius:30px;font:600 40px/1.3 "Helvetica Neue",Arial,sans-serif;color:#17151c;width:640px}
+@font-face{font-family:Anticva;src:url('file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/fonts/Anticva-Regular.otf');font-weight:400}
+html,body{background:var(--paper);color:#20252b}
+.story-page{display:flex;flex-direction:column;gap:26px;height:100%;padding:160px 64px 70px}
+.story-page.cover{padding-top:70px}
+.story-page.cover .visual,.story-page.cover .zone{order:-1}
+.story-page .zone,.story-page .visual{position:relative;inset:auto;width:100%;height:auto;
+ flex:1;min-height:0;overflow:hidden;border-radius:20px;background:var(--mat)}
+.story-page .grid{background:var(--paper)}
+.story-page .fade{display:none}
+.story-page .tb{position:static;font-size:37px}
+.story-page .tb h2{font:400 60px/1.1 Anticva,Georgia,serif;color:#20252b;letter-spacing:-.6px;
+ -webkit-text-stroke:0;text-shadow:none;margin-bottom:18px}
+.story-page .tb p{font-size:37px;font-weight:500;line-height:1.52;margin-top:6px}
+.story-page .tb p span{background:#111;color:#fff;padding:4px 12px;border-radius:8px}
+.story-page .tb p b{background:none;color:inherit;padding:0}
+.story-page .tb em{color:var(--on-black);font-style:normal}
+.story-page .tb h2 em{color:var(--accent)}
+.story-page .logo{width:110px;height:110px;bottom:96px;right:90px}
+.visual img{display:block;width:100%;height:100%;object-fit:contain}
+.visual.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:6px}
+.visual.split img:first-child{object-fit:cover}
+.story-page .sample{font:500 37px/1.35 -apple-system,system-ui,sans-serif;
+ display:flex;flex-direction:column;justify-content:center;gap:26px;padding:36px}
+.sample .bubble{width:fit-content;padding:20px 26px;border-radius:20px;background:#fff9f7}
+.sample .bubble:nth-child(2){align-self:flex-end;background:#fff0e6}
+
+.story-page .tb p span{background:transparent;color:#25212a;padding:0;border-radius:0}
+.story-page .tb p em{color:var(--accent)}
+.story-page.bottom .tb{order:1}
+.story-page.bottom{padding-top:155px}
+.story-page.type{
+ justify-content:center;padding:160px 88px 110px;
+ background:radial-gradient(ellipse at 100% 0%,var(--mat),transparent 65%),var(--paper)
+}
+.story-page.type .tb{border-top:4px solid var(--accent);padding-top:38px}
+.story-page.type .tb h2{font-size:94px;line-height:1.02;color:var(--accent);margin-bottom:34px}
+.story-page.type .tb p{font-size:46px;line-height:1.35}
+.story-page.type .tb p+p{border-top:1px solid var(--accent);padding-top:22px;margin-top:22px}
+.story-page.type.cover .tb h2{font-size:96px}
+.story-page.type.bottom{justify-content:flex-end;padding-bottom:170px}
+.story-page .note-panel{display:flex;flex-direction:column;gap:20px;justify-content:center;
+ padding:60px;font:400 52px/1.24 Anticva,Georgia,serif;color:#49262c;text-align:center}
+:root{--paper:#fbf7f2;--mat:#ecd5d8;--accent:#8a442d;--on-black:#ffcfac}
+.story-page:not(:has(.visual)){justify-content:center;padding-bottom:180px}
+.story-page .visual img,.story-page .visual.split img{object-fit:contain}
+.story-page .visual.split{background:transparent}
+
+.story-page .photo img{object-fit:cover;object-position:center 34%}
+.story-page.cover .photo img{object-fit:contain}
+.story-page.bg .photo{position:absolute;inset:0;height:100%;border-radius:0}
+.story-page.bg .tb{position:relative;margin-top:auto;background:var(--paper);
+ padding:26px 36px;border-radius:20px}
+.story-page .count{position:absolute;right:64px;bottom:20px;color:var(--accent);
+ background:var(--paper);border-radius:10px;padding:4px 14px;font-size:37px}
+</style><section class="story-page"><div class="tb" data-block><h2>Нейронка сама по себе не сделает</h2><p><span>Я решила быть тем самым менеджером, который эту систему создаёт и управляет.</span></p></div><figure class="visual"><img src="file:///Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/04-zavod/src/evidence-1118/05-feedback.png" alt=""></figure><span class="count">9 / 10</span></section>

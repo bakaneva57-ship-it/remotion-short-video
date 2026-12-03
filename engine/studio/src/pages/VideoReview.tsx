@@ -3,6 +3,8 @@ import { VoiceInput, VoiceTextarea } from "../ui/VoiceField";
 // вопросы и выбор вставки из вариантов, статус заказа. Всё в одном экране (rules/studio-ui.md п. 2).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { ReplyStatus, WaitingMark } from "../ui/ReplyStatus";
+import { AnswerBox } from "../ui/AnswerBox";
 import { api, img, type Question, type Target, type Timeline } from "../api";
 import { Crumbs, Help } from "../ui/marks";
 import { Problem, useLoad } from "../ui/useLoad";
@@ -129,32 +131,28 @@ function Choice({ videoId, q, onAnswered }: { videoId: string; q: Question; onAn
   );
 }
 
-function Questions({ videoId, items, onSeek, onAnswered }: { videoId: string; items: Question[]; onSeek: (s: number) => void; onAnswered: () => void }) {
+export function Questions({ videoId, items, onSeek, onAnswered }: { videoId: string; items: Question[]; onSeek?: (s: number) => void; onAnswered: () => void }) {
   const [list, setList] = useState(items);
-  const [draft, setDraft] = useState<Record<string, string>>({});
   useEffect(() => setList(items), [items]);
   const done = (q: Question) => { setList((l) => l.map((x) => (x.id === q.id ? q : x))); onAnswered(); };
-  const send = (q: Question) => {
-    const text = (draft[q.id] ?? "").trim();
-    if (text) api.answer(videoId, q.id, text).then(() => done({ ...q, answer: text }));
-  };
   const open = list.filter((q) => q.answer == null);
   const shown = [...open, ...list.filter((q) => q.answer != null)];
   if (!list.length) return null;
   return (
     <div className="rv-questions">
-      <div className="title-row"><span className="small"><strong>Вопросы Claude</strong>{open.length > 0 && <span className="pencil-text"> ждут ответа: {open.length}</span>}</span><Help k="video.questions" /></div>
+      <div className="title-row"><span className="small"><strong>Вопросы Claude</strong>{open.length > 0 && <WaitingMark count={open.length} />}</span><Help k="video.questions" /></div>
       <ol className="small">
         {shown.map((q) => (
           <li key={q.id} className={q.answer != null ? "muted" : ""}>
-            {q.at != null && <button className="small-btn seek-btn" onClick={() => onSeek(q.at as number)}>▶ {tcShort(q.at)}</button>} {q.text}
-            {q.kind === "insert" && (q.options ?? []).length > 0 ? <Choice videoId={videoId} q={q} onAnswered={done} />
+            {onSeek && q.at != null && <button className="small-btn seek-btn" onClick={() => onSeek(q.at as number)}>▶ {tcShort(q.at)}</button>} {q.text} <ReplyStatus waiting={q.answer == null} reply={q.reply_status} />
+            {q.kind === "insert" && (q.options ?? []).length > 0 ? <Choice videoId={q.subject || videoId} q={q} onAnswered={done} />
               : q.answer != null ? <div>Ваш ответ: {q.answer}</div> : (
-                <div className="row">
-                  <VoiceInput value={draft[q.id] ?? ""} onValueChange={(v) => setDraft({ ...draft, [q.id]: v })}
-                    onKeyDown={(e) => e.key === "Enter" && send(q)} placeholder="Ваш ответ" aria-label={`Ответ: ${q.text}`} />
-                  <button className="small-btn" onClick={() => send(q)} disabled={!(draft[q.id] ?? "").trim()}>Отправить</button>
-                </div>
+                <>
+                  {q.choices?.map((choice) => <button key={choice} onClick={() =>
+                    api.answer(q.subject || videoId, q.id, choice).then(() => done({ ...q, answer: choice }), (e: Error) => alert(e.message))
+                  }>{choice}</button>)}
+                  <AnswerBox onSend={(text) => api.answer(q.subject || videoId, q.id, text).then(() => done({ ...q, answer: text }))} />
+                </>
               )}
           </li>
         ))}
@@ -214,7 +212,12 @@ export default function VideoReview() {
     const at = target ? target.from : t;
     api.commentAt(id, text, Math.round(at * 10) / 10, target).then(() => {
       setText(""); setTarget(null); setErr(""); setBump((b) => b + 1); tl.reload(); full.reload();
-    }, (e: Error) => setErr(e.message));
+    }, (e: Error) => {
+      // 24.11: при нагрузке (рендер) ответ не доходит («Load failed»), а правка уже записана — проверяем и не пугаем
+      setErr("Студия отвечает медленно, проверяю, записалась ли правка…");
+      setTimeout(() => { tl.reload(); full.reload(); setBump((b) => b + 1);
+        setErr(`Если правки нет в списке ниже — нажми ещё раз (повтор не задублируется). (${e.message})`); }, 4000);
+    });
   };
   const comments = full.data.feedback;
   return (
@@ -268,19 +271,35 @@ export default function VideoReview() {
           <Questions videoId={id} items={v.questions ?? []} onSeek={seek} onAnswered={() => { setBump((b) => b + 1); tl.reload(); }} />
 
           <div className="rv-comments">
-            <div className="title-row"><span className="small muted">Правки {comments.length}</span><Help k="video.comments" /></div>
-            <ul className="comments">
-              {comments.map((c) => {
-                const at = c.at ?? secs(c.timecode);
-                return (
-                  <li key={c.event} className="note">
-                    {at != null ? <button className="small-btn seek-btn" onClick={() => seek(at)}>▶ {tcShort(at)}</button> : <span className="muted">весь</span>}
-                    <span>{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}
-                      {c.trail && <NoteTrail tr={c.trail} />}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            {(() => {
+              const pending = comments.filter((c) => !c.trail || c.trail.status === "waiting" || c.trail.status === "working");
+              const done = comments.filter((c) => c.trail && (c.trail.status === "applied" || c.trail.status === "rejected"));
+              const sorted = [...pending, ...done];
+              return <>
+                <div className="title-row">
+                  <span className="small">
+                    <strong>Правки</strong>{" "}
+                    {pending.length > 0
+                      ? <span className="note-badge note-waiting" style={{marginLeft: 4}}>{pending.length} ждут</span>
+                      : <span className="muted">{comments.length}</span>}
+                  </span>
+                  <Help k="video.comments" />
+                </div>
+                <ul className="comments">
+                  {sorted.map((c) => {
+                    const at = c.at ?? secs(c.timecode);
+                    const status = c.trail?.status ?? "waiting";
+                    return (
+                      <li key={c.event} className={`note note-${status}`}>
+                        {at != null ? <button className="small-btn seek-btn" onClick={() => seek(at)}>▶ {tcShort(at)}</button> : <span className="muted">весь</span>}
+                        <span>{c.quote}{c.done && <span className="small muted"> → {c.done}</span>}
+                          {c.trail && <NoteTrail tr={c.trail} />}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>;
+            })()}
           </div>
         </div>
       </div>

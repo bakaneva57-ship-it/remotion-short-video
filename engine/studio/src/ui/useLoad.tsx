@@ -1,16 +1,24 @@
 // Загрузка данных страницы: данные, ошибка, перезагрузка.
-import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 export function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const latest = useRef(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = useCallback(load, deps);
   const reload = useCallback(() => {
+    const request = ++latest.current;
     setError(null);
-    run().then(setData, (e: Error) => setError(e.message));
+    run().then(
+      (result) => { if (request === latest.current) setData(result); },
+      (e: Error) => { if (request === latest.current) setError(e.message); },
+    );
   }, [run]);
-  useEffect(reload, [reload]);
+  useEffect(() => {
+    reload();
+    return () => { latest.current++; };
+  }, [reload]);
   return { data, error, reload };
 }
 

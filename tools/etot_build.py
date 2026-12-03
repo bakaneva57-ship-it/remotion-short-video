@@ -19,20 +19,29 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 OUT = Path.home() / "Movies" / "Ролики" / "ЧЕРНОВИКИ" / "нарезка"
 REM = HOME / "engine" / "remotion"
-FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял"}
+FIX = {"человека.": "человеков.", "прихожаним,": "прихожанин,", "ночну": "начну", "бог?": "Бог?", "христос": "Христос", "есть": "если", "нечастивых": "нечестивых", "переведёт": "перейдёт", "правидных.": "праведных.", "Руки": "В руки", "потерял?": "потерял", "noу": "no", "Ноумен,": "No man,", "Ноумен": "No man", "вайп,": "вайб,", "вайп": "вайб", "анти-граaviти.": "антигравити.", "мegamosг,": "мозг,"}
 
 def accept_render(candidate: Path, target: Path) -> None:
     """Expose only a checked candidate; preserve the prior render before replacement."""
     sys.path.insert(0, str(HOME / "engine"))
     from factory.audio_channels import gate
     gate(candidate, "готовый ЭТОТ после музыки и повторного рендера")
+    # 24.11 её правило: голос −14 LUFS (нормализация всего микса после рендера)
+    normed = candidate.with_name(candidate.stem + "-lufs.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(candidate),
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",  # 26.11: loudnorm уводит звук в 96/192 кГц → дрейф голоса от губ/субтитров
+                   
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(normed)], check=True)
+    candidate.unlink()
+    normed.rename(candidate)
     if target.exists():
         backup = target.parent / "old-audio-checked"
         backup.mkdir(exist_ok=True)
         shutil.copy2(target, backup / f"{target.stem}-{time.time_ns()}{target.suffix}")
     os.replace(candidate, target)
 
-DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_size": None, "title_to": None, "cap_x": None, "word_smear": False, "zooms": [], "cap_font": None, "sticker_sync": False, "accents": [], "acc_top": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко
+HOME_STYLE = Path(__file__).resolve().parent.parent / "knowledge/styles/defaults"
+DEFAULTS = {"small_size": 40, "big_scale": 0.8, "red_share": 0.25, "min_gap": 1.5, "min_base": 2.0, "music": None, "sfx": None, "no_lists": False, "max_words": 3, "red_one": True, "inserts": {}, "title": None, "outro": None, "outro_cover": None, "ins_extra": [], "layout": None, "speaker_x": 880, "split_x": [293, 880], "capY": None, "cap_back": None, "source": None, "cap_mode": None, "stickers": [], "title_style": None, "title_sub": None, "title_size": None, "title_to": None, "cap_x": None, "word_smear": False, "word_pop": False, "zooms": [], "cap_font": None, "sticker_sync": False, "accents": [], "acc_top": None, "auto_accents": False, "auto_zooms": False, "text_style": None}  # music: {"src": "assets/music/….mp3", "volume": 0.07} — под вайб, негромко; auto_accents/auto_zooms: 24.11 её правило для dadaria-reels
 
 # перечисления: порядковые слова → номер пункта
 ORD = {1: ("во-первых", "первое", "первый", "первая", "первым"), 2: ("во-вторых", "второе", "второй", "вторая", "вторым"),
@@ -70,11 +79,15 @@ def detect_lists(words: list) -> list:
         n = ORD_ANY.get(w)
         if n is None and re.fullmatch(r"\d", w) and starts_phrase(i) and re.search(r"[.):]$", t.strip()):
             n = int(w)  # «1. …», «2) …»
-        if n and (w in ORD_ALWAYS or starts_phrase(i)):
+        if n and (w in ORD_ALWAYS or starts_phrase(i) or t.strip()[:1].isupper() or (i + 1 < nw and words[i + 1][0].strip() in ("—", "-", "–"))):  # 25.11: «Первое — это…» без паузы перед словом (s24-10) тоже маркер: заглавная или тире следом
             marks.append((i, n))
     chain = []
     for i, n in marks + [(nw, -1)]:
-        if chain and n == chain[-1][1] + 1 and words[i][1] - words[chain[-1][0]][1] <= 25:
+        # 25.11: случайное «первый» (первый раз) не рвёт начатую цепочку «во-первых → во-вторых»; «во-…» держит цепочку до 80 с (s24-09)
+        if n == 1 and len(chain) == 1 and i < nw and norm(words[i][0]) not in ORD_ALWAYS:
+            continue
+        strong = i < nw and norm(words[i][0]) in ORD_ALWAYS
+        if chain and n == chain[-1][1] + 1 and words[i][1] - words[chain[-1][0]][1] <= (80 if strong else 40):
             chain.append((i, n))
             continue
         if len(chain) >= 2:
@@ -255,6 +268,21 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
 
+FPS = 30  # Etot-Clip рендерит 30 к/с (fps=30 в подготовке)
+
+
+def splice(old: Path, piece: Path, t0: float, out: Path) -> None:
+    """Готовый ролик до t0 + новый кусок + готовый ролик после куска (27.11, правка без полного рендера)."""
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(piece)], capture_output=True, text=True).stdout)
+    t1 = t0 + dur
+    fc = (f"[0:v]trim=0:{t0},setpts=PTS-STARTPTS[a];[0:a]atrim=0:{t0},asetpts=PTS-STARTPTS[aa];"
+          f"[0:v]trim=start={t1},setpts=PTS-STARTPTS[c];[0:a]atrim=start={t1},asetpts=PTS-STARTPTS[ca];"
+          f"[a][aa][1:v][1:a][c][ca]concat=n=3:v=1:a=1[v][au]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(old), "-i", str(piece), "-filter_complex", fc, "-map", "[v]", "-map", "[au]",
+         "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac", "-movflags", "+faststart", str(out)])
+    piece.unlink(missing_ok=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
@@ -324,12 +352,26 @@ def main() -> None:
         from factory.audio_channels import gate as _audio_gate
         _audio_gate(base, "основа клипа до музыки (при дефекте пересобрать source/base)")
         heal_black(base)
+        # 24.11 её «жёсткий проёб»: съеденные слова (обрезки посреди фразы, пропавший призыв в конце). Сверка исходник ↔ база;
+        # пропало хоть одно слово, не помеченное в edl.json "repeats", — сборка останавливается, черновик не уходит ей.
+        if (d / "words.raw.json").is_file() and not os.environ.get("ETOT_SKIP_SPEECH_CHECK"):
+            r = subprocess.run([str(REM / ".venv/bin/python"), str(HOME / "tools/speech_diff_check.py"), str(d), str(base)], capture_output=True, text=True)
+            print(r.stdout)
+            if r.returncode:
+                sys.exit("СТОП: в базе съедена речь (см. выше). Верни слова в edl.json или пометь настоящие дубли в \"repeats\" и пересобери.")
         words_f = d / "words.json"
         if not words_f.is_file():
             run([str(REM / ".venv/bin/python"), str(REM / "scripts/gigaam_transcribe.py"), str(base), str(words_f)], cwd=REM)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(base)],
                                    capture_output=True, text=True, check=True).stdout)
-        par = {**DEFAULTS, **(json.loads((d / "montage.json").read_text(encoding="utf-8")) if (d / "montage.json").is_file() else {})}
+        # стиль аккаунта по умолчанию (23.11): для dadaria-reels — ЮДЖИСИ из последнего одобренного, а не красный «ЭТОТ»
+        acc = HOME_STYLE / "dadaria-reels.json" if "dadaria-reels" in str(d) else None
+        acc_d = {k: v for k, v in json.loads(acc.read_text(encoding="utf-8")).items() if k in DEFAULTS} if acc and acc.is_file() else {}
+        par = {**DEFAULTS, **acc_d, **(json.loads((d / "montage.json").read_text(encoding="utf-8")) if (d / "montage.json").is_file() else {})}
+        if acc_d and par.get("title_style") != acc_d.get("title_style"):
+            sys.exit(f"СТОП: стиль заголовка {par.get('title_style')!r} ≠ стиль аккаунта {acc_d.get('title_style')!r} ({acc}). Чтобы сменить стиль — её слово + правка файла стиля.")
+        for sk in par.get("stickers", []):
+            sk["w"] = max(sk.get("w", 0), 0.37)  # мемы не крошечные: не уже 37 % (~400 px) кадра (её правило, 23.11)
         words = []
         edited_f = d / "words.edited.json"  # её правки текста распознавания из Студии (таймкоды те же)
         edited = json.loads(edited_f.read_text(encoding="utf-8")) if edited_f.is_file() else None
@@ -473,7 +515,7 @@ def main() -> None:
             s0 = k.get("from", at_phrase(k["phrase"]) if k.get("phrase") else 0.0)
             stickers.append({"src": f"etot/{a.src}-{nn}/{k['file']}", "from": s0, "to": round(min(dur, s0 + k.get("len", 2.6)), 2),
                              "x": k.get("x", 0.06), "y": k.get("y", 0.07), "w": k.get("w", 0.36), **({"h": k["h"]} if k.get("h") else {}), "video": f.suffix.lower() in (".mp4", ".mov", ".webm"), **({"zoom": k["zoom"]} if k.get("zoom") else {}),
-                             **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {})})
+                             **({"label": k["label"]} if k.get("label") else {}), **({"full": True} if k.get("full") else {}), **({"soft": True} if k.get("soft") else {})})
             shutil.copy(f, pub / k["file"])
         # Правило в коде (её правки 13.11 и 14.11 tf-content: «появляются друг за другом… потом совместно исчезают»):
         # наклейки, что встречаются на экране, — группа ≤ 2, общий старт, общий конец, висит ≤ 4 с. Всегда, не по флагу.
@@ -511,12 +553,38 @@ def main() -> None:
             sys.exit("наклейки закрывают друг друга (правило 14.11): " + "; ".join(clash))
         plan = {"video": f"etot/{a.src}-{nn}/base.mp4", "duration": round(dur, 2), "capY": par.get("capY") or 0.40, "capYIns": par.get("capY") or 0.40,  # на вставках подпись там же, где на базе (её правка 11.11: «подпись внизу видна всегда»; зона Reels сверху 270)
                 **({"capBack": par["cap_back"]} if par.get("cap_back") else {}), **({"title": {"text": par["title"], "to": par.get("title_to") or 5.0, **({"style": par["title_style"]} if par.get("title_style") else {}), **({"sub": par["title_sub"]} if par.get("title_sub") else {}), **({"size": par["title_size"]} if par.get("title_size") else {})}} if par.get("title") else {}), **({"outro": {"text": par["outro"], "from": round(min(dur - 1.2, max(0.0, dur - (3.4 if par.get("outro_cover") else 2.6), (words[-1][2] + 0.15) if words else 0.0)), 2), **({"cover": par["outro_cover"]} if par.get("outro_cover") else {})}} if par.get("outro") else {}), "smallSize": par["small_size"], **({"capFont": par["cap_font"]} if par.get("cap_font") else {}), "bigScale": par["big_scale"],
-                "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
+                "captions": caps, **({"capMode": "word", "words": word_caps} if word_caps else {"capMode": par["cap_mode"]} if par.get("cap_mode") else {}), **({"stickers": stickers} if stickers else {}), **({"capX": par["cap_x"]} if par.get("cap_x") is not None else {}), **({"wordSmear": True} if par.get("word_smear") else {}), **({"wordPop": True} if par.get("word_pop") else {}), **({"zooms": [{"from": (z0 := z.get("from", at_phrase(z["phrase"]) if z.get("phrase") else 0.0)), "to": round(z0 + z.get("len", 1.3), 2), "scale": z.get("scale", 1.6)} for z in par["zooms"]]} if par.get("zooms") else {}), "lists": lists, **({"nums": nums} if nums else {}), **({"music": par["music"]} if par.get("music") else {}), **({"sfx": par["sfx"]} if par.get("sfx") else {}), **({"textStyle": par["text_style"]} if par.get("text_style") else {}), "inserts": [{"src": f"etot/{a.src}-{nn}/{x['file']}", "from": x["from"], "to": x["to"], "trimIn": x["trim_in"], **({"noCap": True} if x.get("no_cap") else {}), **({"own": True} if x.get("own") else {})} for x in ins]}
         if par.get("accents"):  # 15.11 её заказ: ключевые слова шрифтом заголовка (антиква) во всём ролике — [{phrase, text, len?}]
             acc = [{"from": (a0 := at_phrase(x["phrase"])), "to": round(min(dur, a0 + x.get("len", 2.2)), 2), "text": x["text"]} for x in par["accents"]]
-            plan["ultra"] = {"phrases": [], "accents": acc, "color": "#E8E4AD"} | ({"accTop": par["acc_top"]} if par.get("acc_top") else {})  # 17.11: высота акцентов из montage.json
+            acc_top_m = par.get("acc_top") or acc_d.get("acc_top")  # acc_d (стиль аккаунта) fallback, если montage.json перебил null из старых DEFAULTS
+            plan["ultra"] = {"phrases": [], "accents": acc, "color": "#E8E4AD"} | ({"accTop": acc_top_m} if acc_top_m else {})  # 17.11: высота акцентов из montage.json
             low = lambda t: set(re.sub(r"[^\wё ]", "", t.lower()).split())  # подпись-слово под тем же акцентом молчит (rule:0109)
             plan["words"] = [w for w in plan.get("words", []) if not any(x["from"] - .3 <= w["from"] < x["to"] and low(w["w"]) <= low(x["text"]) for x in acc)]
+        elif par.get("auto_accents"):  # 24.11 её правило: ключевые мысли и перечисления — шрифтом заголовка вверху (dadaria-reels)
+            auto_acc = []
+            title_end = par.get("title_to") or 0.0  # 25.11: акцент не должен наслаиваться на заголовок (s25-02)
+            for cap in caps:
+                if cap.get("key") and cap["from"] >= title_end:
+                    text = ((cap.get("small") or "") + " " + (cap.get("big") or "")).strip()
+                    if len(re.sub(r"\W", "", text)) > 2:
+                        auto_acc.append({"from": cap["from"], "to": round(min(dur, cap["to"] + 0.3), 2), "text": text})
+            for lst in lists:
+                for item in lst["items"]:
+                    if len(re.sub(r"\W", "", item["label"])) > 2:
+                        auto_acc.append({"from": item["from"], "to": round(min(dur, item["from"] + 1.8), 2), "text": item["label"]})
+            if auto_acc:
+                auto_acc.sort(key=lambda x: x["from"])
+                # acc_top: acc_d (стиль аккаунта) главнее montage.json (там может быть null из старых DEFAULTS)
+                acc_top_v = par.get("acc_top") or acc_d.get("acc_top")
+                plan["ultra"] = {"phrases": [], "accents": auto_acc, "color": "#E8E4AD"} | ({"accTop": acc_top_v} if acc_top_v else {})
+                low_a = lambda t: set(re.sub(r"[^\wё ]", "", t.lower()).split())
+                plan["words"] = [w for w in plan.get("words", []) if not any(x["from"] - .3 <= w["from"] < x["to"] and low_a(w["w"]) <= low_a(x["text"]) for x in auto_acc)]
+        # 24.11 её правило: небольшие зумы на ключевых фразах (dadaria-reels)
+        # 24.11 её правило: зум минимум 3 сек, не чаще (резкие склейки при коротких)
+        if par.get("auto_zooms") and not plan.get("zooms"):
+            zoom_caps = [c for c in caps if c.get("key") and c["to"] - c["from"] >= 3.0][:6]
+            if zoom_caps:
+                plan["zooms"] = [{"from": c["from"], "to": c["to"], "scale": 1.06} for c in zoom_caps]
         # 16.11: наклейка не встаёт на заголовок (в рамке Instagram они делят одно место; проверено кадром).
         # Заголовок уходит с первой наклейкой, но держится не меньше 2,8 с; наклейки, начавшиеся раньше, ждут его ухода.
         small = list(plan.get("stickers") or [])  # 16.11 «Клуб»: и вставка во весь кадр не идёт под заголовок (текст на тексте)
@@ -554,7 +622,7 @@ def main() -> None:
                 if sk.connect_ex(("127.0.0.1", PORT)) != 0:
                     break
             PORT += 1
-        st("run", "жду: Mac на зарядке и не горячий", 14)
+        st("run", "жду: Mac не горячий и нет другого рендера", 14)
         from heat_guard import wait_ok  # t-heat-guard (15.11): одна тяжёлая задача за раз, без перегрева
         wait_ok(kind="final" if HQ or "ЧИСТОВЫЕ" in str(OUT) else "draft")  # 17.11: черновики ей — первыми
         st("run", "рендер", 15)
@@ -562,7 +630,10 @@ def main() -> None:
         outf = OUT / f".нарезка-{tag}{nn}-candidate-{time.time_ns()}.mp4"
         props = d / "props.json"
         props.write_text(json.dumps({"plan": plan}, ensure_ascii=False), encoding="utf-8")
-        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])],
+        patch = os.environ.get("ETOT_PATCH")  # 27.11: «a-b» в секундах — рендер только куска и вклейка в готовый ролик
+        final_out, outf = outf, (outf.with_name(outf.stem + "-patch.mp4") if patch and target.exists() else outf)
+        pf = [f"--frames={int(float(patch.split('-')[0]) * FPS)}-{int(float(patch.split('-')[1]) * FPS) - 1}"] if outf != final_out else []
+        p = subprocess.Popen(["npx", "remotion", "render", "Etot-Clip", str(outf), *pf, f"--props={props}", "--concurrency=" + os.environ.get("ETOT_CONC", "2"), "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=" + os.environ.get("ETOT_CRF", "16")])],
                              cwd=REM, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             m = re.search(r"Rendered (\d+)/(\d+)", line)
@@ -573,9 +644,12 @@ def main() -> None:
         black = black_frames(outf)
         if black:  # ловушка 13.11: OffthreadVideo изредка отдаёт пустой кадр героя → рендер ещё раз
             st("run", f"чёрные кадры {black} — рендер заново", 50)
-            run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=1", "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=20"])], cwd=REM)
+            run(["npx", "remotion", "render", "Etot-Clip", str(outf), f"--props={props}", "--concurrency=" + os.environ.get("ETOT_CONC", "2"), "--port=" + str(PORT), *(["--scale=0.5", "--crf=32"] if os.environ.get("ETOT_DRAFT") else ["--crf=" + os.environ.get("ETOT_CRF", "16")])], cwd=REM)
             if (black := black_frames(outf)):
                 raise RuntimeError(f"чёрные кадры после повторного рендера: {black}")
+        if outf != final_out:
+            splice(target, outf, float(patch.split("-")[0]), final_out)
+            outf = final_out
         accept_render(outf, target)
         st("done", "готово", 100)
     except Exception as e:  # noqa: BLE001

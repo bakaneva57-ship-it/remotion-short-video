@@ -42,7 +42,7 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
   const [busy, setBusy] = useState(false);
   const [fold, setFoldState] = useState(() => getFold(c));
   const [showDone, setShowDone] = useState(false);
-  const [draft, setDraft] = useState(true);
+  // 21.11 её решение: непроверенные Критиком карусели не показывать
   const [taking, setTaking] = useState(false);
   const [taken, setTaken] = useState(() => { try { return localStorage.getItem(`carousel-taken:${c.id}`) === "1"; } catch { return false; } });
   const setFold = (v: boolean) => { setFoldState(v); putFold(c, v); };
@@ -100,9 +100,9 @@ function One({ c, reload, color, onColor }: { c: Carousel; reload: () => void; c
         {!c.review.allowed && !!c.review.blockers?.length && <ul className="small">
           {c.review.blockers.map((blocker, index) => <li key={index}>{blocker}</li>)}
         </ul>}
-        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Критик ещё не смотрел — слайды ниже черновые. <button className="small-btn" onClick={() => setDraft(!draft)}>{draft ? "Скрыть черновик" : "Показать черновик (ещё не проверен)"}</button></p>}
+        {!c.review.allowed && <p className="small" style={{ marginBottom: 0 }}>Критик ещё не пропустил — карусель скрыта до проверки (её решение 21.11).</p>}
       </div>}
-      {(c.review?.allowed !== false || draft) && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
+      {c.review?.allowed !== false && <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
         {c.slides.map((f, i) => (
           <div key={f} style={{ position: "relative", flex: "none" }}>
             <img src={src(c, f)} alt={`Слайд ${i + 1}`} loading="lazy" onClick={() => setBig(i)}

@@ -52,3 +52,6 @@
 .bd-reply textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px; border-radius: 6px; border: 1px solid rgba(0,0,0,.2); resize: vertical; box-sizing: border-box; }
 .bd-reply-btns { display: flex; gap: 6px; }
 .bd-reply-btns .bd-drop { margin-left: auto; opacity: .8; }
+
+.bd-card .bd-close { font-size: 11px; padding: 2px 5px; }
+.bd-head button[aria-pressed="true"] { font-weight: 650; border-color: currentColor; }

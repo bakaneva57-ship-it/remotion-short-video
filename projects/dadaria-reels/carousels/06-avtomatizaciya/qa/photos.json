@@ -1,17 +1,45 @@
 {
  "folder": "06-avtomatizaciya",
- "photos": 2,
+ "photos": 6,
  "blockers": [],
  "rows": [
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/studio-timeline-round2.jpg",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/gallery-1119/day-outside.jpg",
+   "slides": [
+    "01"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/gallery-1119/work-table.jpg",
+   "slides": [
+    "03"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/gallery-1119/glasses.jpg",
+   "slides": [
+    "04"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/gallery-1119/winter.jpg",
+   "slides": [
+    "05"
+   ],
+   "problems": []
+  },
+  {
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/studio-montage.png",
    "slides": [
     "06"
    ],
    "problems": []
   },
   {
-   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/08-auditoriya/src/fix-1119/studio-edit.png",
+   "file": "/Users/darabakaneva/content-factory/projects/dadaria-reels/carousels/06-avtomatizaciya/src/studio-timeline-round2.jpg",
    "slides": [
     "07"
    ],

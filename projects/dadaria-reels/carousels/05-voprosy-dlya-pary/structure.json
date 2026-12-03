@@ -2,55 +2,68 @@
  "slides": [
   {
    "file": "01.png",
-   "step": "Хук"
+   "step": "Хук",
+   "photo": "IMG_8776.jpg"
   },
   {
    "file": "02.png",
-   "step": "Где я была"
+   "step": "Где я была",
+   "layout": "type"
   },
   {
    "file": "03.png",
-   "step": "Боль"
+   "step": "Боль",
+   "layout": "type"
   },
   {
    "file": "04.png",
-   "step": "Зачем игра"
+   "step": "Зачем игра",
+   "layout": "type"
   },
   {
    "file": "05.png",
-   "step": "Что я пробовала"
+   "step": "Что я пробовала",
+   "layout": "type"
   },
   {
    "file": "06.png",
-   "step": "Что не подошло"
+   "step": "Что не подошло",
+   "layout": "type"
   },
   {
    "file": "07.png",
-   "step": "Поворот"
+   "step": "Поворот",
+   "layout": "type"
   },
   {
    "file": "08.png",
-   "step": "Первая версия"
+   "step": "MVP",
+   "layout": "type"
   },
   {
    "file": "09.png",
-   "step": "Как собирать"
+   "step": "Как работает",
+   "layout": "type"
   },
   {
    "file": "10.png",
-   "step": "Как настроить под себя"
+   "step": "Пример",
+   "layout": "type"
   },
   {
    "file": "11.png",
-   "step": "Что с этим делать"
+   "step": "Вывод",
+   "layout": "type"
   },
   {
    "file": "12.png",
-   "step": "Мой пример"
+   "step": "Мой пример",
+   "photo": "studio-03-cover-round3.jpg"
   },
   {
    "file": "13.png",
-   "step": "Призыв"
+   "step": "Призыв",
+   "layout": "type"
   }
  ]
 }

@@ -10,5 +10,5 @@ pgrep -qf "claude.*(vscode|--resume|^claude$)" && pgrep -qx claude && exit 0   #
 new=$(find knowledge/queue -name '0*.md' -newer $S -exec grep -l '^status: done' {} + 2>/dev/null)
 [ -z "$new" ] && exit 0
 echo $$ > $L; touch $S
-/usr/local/bin/claude -p --permission-mode auto "Будильник: Codex закончил задания: $new. Работай по CLAUDE.md: прочитай последний HANDOFF, приими результаты Codex (картинки, проверки, Критик), поставь Codex следующие задания, обнови HANDOFF и CHANGELOG, закоммить. Без трат, установок, удалений и публикаций." >> $HOME/Library/Logs/content-factory/claude-wake.log 2>&1
+tools/claude_job.sh "claude_wake-${n:-x}" "Будильник: Codex закончил задания: $new. Работай по CLAUDE.md: прочитай последний HANDOFF, приими результаты Codex (картинки, проверки, Критик), поставь Codex следующие задания, обнови HANDOFF и CHANGELOG, закоммить. Без трат, установок, удалений и публикаций." >> $HOME/Library/Logs/content-factory/claude-wake.log 2>&1
 rm -f $L

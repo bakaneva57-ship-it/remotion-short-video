@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from . import events as E
+from .storage import serialized
 from .paths import CACHE, EVENTS_DIR
 
 ALIVE = CACHE / "claude.alive"
@@ -54,11 +55,24 @@ def typical_minutes() -> float:
     return round(sum(spans) / len(spans), 1) if spans else DEFAULT_MIN
 
 
+def _orders_file(*args, **kwargs):
+    E.EVENTS_DIR.mkdir(parents=True, exist_ok=True)
+    return E.EVENTS_DIR / "work-orders"
+
+
+@serialized(_orders_file)
+def request_if_idle(subject: str, kind: str, items: list[str], note: str = "") -> dict[str, Any] | None:
+    if open_order(subject):
+        return None
+    return request(subject, kind, items, note)
+
+
 def request(subject: str, kind: str, items: list[str], note: str = "") -> dict[str, Any]:
     return E.emit("work.requested", subject, {"kind": kind, "items": items, **({"note": note} if note else {})},
                   actor="user", source="Студия: отдать в работу")
 
 
+@serialized(_orders_file)
 def update(request_id: str, stage: str, eta_min: float | None = None, note: str = "", actor: str = "",
            force: bool = False) -> dict[str, Any]:
     req = next((r["event"] for r in requests() if r["event"]["id"] == request_id), None)

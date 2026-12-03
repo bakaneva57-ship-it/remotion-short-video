@@ -1,0 +1,321 @@
+{
+  "generated": [
+    {
+      "file": "closeness120/cast-v5.png",
+      "role": "два вымышленных героя; собственная генерация built-in imagegen"
+    },
+    {
+      "file": "closeness120/emotions-v5.png",
+      "role": "те же герои, роскошь, небольшой букет, счета, одинокая женщина; генерация по референсу cast-v5"
+    }
+  ],
+  "stock": [
+    {
+      "query": "rose bouquet",
+      "id": 189020,
+      "user": "choxyltd",
+      "page": "https://pixabay.com/videos/id-189020/",
+      "duration": 15,
+      "tags": "flowers, bridal bouquet, roses, wedding day, marriage, tradition, ceremony",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 4827262,
+          "thumbnail": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 2606643,
+          "thumbnail": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_small.mp4",
+          "width": 960,
+          "height": 540,
+          "size": 1618513,
+          "thumbnail": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_tiny.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 1102307,
+          "thumbnail": "https://cdn.pixabay.com/video/2023/11/13/189020-884234925_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "rose bouquet",
+      "id": 132104,
+      "user": "madame-roseinlove",
+      "page": "https://pixabay.com/videos/id-132104/",
+      "duration": 14,
+      "tags": "roses, flowers, bouquet, garden, nature",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 9107554,
+          "thumbnail": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 4762072,
+          "thumbnail": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_small.mp4",
+          "width": 960,
+          "height": 540,
+          "size": 2943450,
+          "thumbnail": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_tiny.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 1219143,
+          "thumbnail": "https://cdn.pixabay.com/video/2022/09/21/132104-752303255_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "rose bouquet",
+      "id": 85791,
+      "user": "abaansaleem6398",
+      "page": "https://pixabay.com/videos/id-85791/",
+      "duration": 12,
+      "tags": "flowers, roses, bouquet, calming, calm, peace, nature",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_large.mp4",
+          "width": 2160,
+          "height": 3840,
+          "size": 19141947,
+          "thumbnail": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_medium.mp4",
+          "width": 1440,
+          "height": 2560,
+          "size": 8511248,
+          "thumbnail": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_small.mp4",
+          "width": 1080,
+          "height": 1920,
+          "size": 5177008,
+          "thumbnail": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_tiny.mp4",
+          "width": 720,
+          "height": 1280,
+          "size": 2451854,
+          "thumbnail": "https://cdn.pixabay.com/video/2021/08/20/85791-590014915_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "empty wallet",
+      "id": 50622,
+      "user": "Hassas_Arts",
+      "page": "https://pixabay.com/videos/id-50622/",
+      "duration": 20,
+      "tags": "money, income, salary, dollars, counting cash, payment, counting, finance, pay, currency, loan, amount, prices, wallet, investments",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 8965510,
+          "thumbnail": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 4683405,
+          "thumbnail": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_small.mp4",
+          "width": 960,
+          "height": 540,
+          "size": 3112219,
+          "thumbnail": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_tiny.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 1356007,
+          "thumbnail": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "luxury dinner",
+      "id": 3152,
+      "user": "Life-Of-Vids",
+      "page": "https://pixabay.com/videos/id-3152/",
+      "duration": 30,
+      "tags": "restaurant, wine glasses, wine, glass, drink, celebration, alcohol, dinner, table, romance, wineglass, beverage, luxury, romantic, anniversary, glasses, dining, food, people, taste, tasting, setting",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 13787714,
+          "thumbnail": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 6347651,
+          "thumbnail": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_small.mp4",
+          "width": 960,
+          "height": 540,
+          "size": 4384122,
+          "thumbnail": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_tiny.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 1858840,
+          "thumbnail": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "luxury car",
+      "id": 28543,
+      "user": "wowfactorfilms",
+      "page": "https://pixabay.com/videos/id-28543/",
+      "duration": 7,
+      "tags": "porsche, speedster, convertible, cars, 911, oldtimer, luxury, vintage car",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 4847273,
+          "thumbnail": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 2546531,
+          "thumbnail": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_small.mp4",
+          "width": 960,
+          "height": 540,
+          "size": 1608791,
+          "thumbnail": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_tiny.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 558591,
+          "thumbnail": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "luxury car",
+      "id": 536,
+      "user": "Vimeo-Free-Videos",
+      "page": "https://pixabay.com/videos/id-536/",
+      "duration": 20,
+      "tags": "driving, car, road trip, audi, automobile, travel, vacation, road, street, traffic, luxury, couple, love, trip, excursion, 114063706",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 9040733,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 4378143,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_small.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 1226725,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_tiny.mp4",
+          "width": 480,
+          "height": 270,
+          "size": 727176,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/23/536-137078182_tiny.jpg"
+        }
+      }
+    },
+    {
+      "query": "couple cooking",
+      "id": 267,
+      "user": "Life-Of-Vids",
+      "page": "https://pixabay.com/videos/id-267/",
+      "duration": 25,
+      "tags": "pot, cooking, steam, steaming, hot, food, kettle, preparation, kitchen, sepia, cook, heat, warm",
+      "videos": {
+        "large": {
+          "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_large.mp4",
+          "width": 1920,
+          "height": 1080,
+          "size": 14965247,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_large.jpg"
+        },
+        "medium": {
+          "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_medium.mp4",
+          "width": 1280,
+          "height": 720,
+          "size": 8324545,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_medium.jpg"
+        },
+        "small": {
+          "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_small.mp4",
+          "width": 640,
+          "height": 360,
+          "size": 2624907,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_small.jpg"
+        },
+        "tiny": {
+          "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_tiny.mp4",
+          "width": 480,
+          "height": 270,
+          "size": 1263362,
+          "thumbnail": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_tiny.jpg"
+        }
+      }
+    }
+  ],
+  "existing": "Дополнительно closeness20/medium-152798.mp4,px-180.mp4,px-3576.mp4,px-42305.mp4, источники в PROBE-20-ASSETS.json и PROBE-60-NOTES.md",
+  "claude": "Реконструкция узнаваемого светлого интерфейса с маркировкой «Иллюстрация диалога»; не реальный ответ Claude",
+  "voice": "Авторский дубль author-take-01.m4a, перестановка фраз по voice_edl без ускорения и синтеза"
+}

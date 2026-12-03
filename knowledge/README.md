@@ -56,3 +56,4 @@ CLAUDE.md (корень) ──► knowledge/README.md ──► rules/ formats/
 - Система (код, правила, структура) → `knowledge/CHANGELOG.md`.
 - Проект (решения по серии) → `projects/<п>/CHANGELOG.md`.
 - Ролик (правки пользователя, версии, ошибки) → `projects/<п>/videos/<ролик>/PASSPORT.md`.
+- [rules/ai-generation.md](rules/ai-generation.md) — правила ИИ-генераций фото и видео для всех моделей

@@ -8,11 +8,12 @@
 from __future__ import annotations
 
 import json
-import os
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from .storage import atomic_text, serialized
 from . import events as E
 from . import insta
 
@@ -29,32 +30,23 @@ def read(folder: Path) -> dict[str, Any] | None:
 
 
 def _write(folder: Path, data: dict[str, Any]) -> None:
-    tmp = _file(folder).with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(_file(folder))
+    atomic_text(_file(folder), json.dumps(data, ensure_ascii=False, indent=2))
 
 
+@contextmanager
 def _with_account(account: str):
-    class _Ctx:
-        def __enter__(self):
-            self.old = os.environ.get("INSTAGRAM_ACCOUNT")
-            if account:
-                os.environ["INSTAGRAM_ACCOUNT"] = account
-            else:
-                os.environ.pop("INSTAGRAM_ACCOUNT", None)
-
-        def __exit__(self, *a):
-            if self.old is None:
-                os.environ.pop("INSTAGRAM_ACCOUNT", None)
-            else:
-                os.environ["INSTAGRAM_ACCOUNT"] = self.old
-    return _Ctx()
+    token = insta.ACCOUNT_OVERRIDE.set(account)
+    try:
+        yield
+    finally:
+        insta.ACCOUNT_OVERRIDE.reset(token)
 
 
 def _parse(ts: str) -> datetime:
     return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z")
 
 
+@serialized(lambda folder, *args, **kwargs: _file(folder))
 def link(folder: Path, permalink: str, account: str = "dadaria_ai") -> dict[str, Any]:
     """Найти пост по ссылке среди последних 50 публикаций аккаунта и связать с каруселью."""
     key = permalink.split("?")[0].rstrip("/")
@@ -69,10 +61,13 @@ def link(folder: Path, permalink: str, account: str = "dadaria_ai") -> dict[str,
     return data
 
 
+@serialized(lambda folder, *args, **kwargs: _file(folder))
 def measure(folder: Path, label: str = "", day: int | None = None) -> dict[str, Any]:
     data = read(folder)
     if not data:
         raise insta.InstaError("карусель не связана с постом")
+    if day is not None and (previous := next((row for row in data["measures"] if row.get("day") == day), None)) is not None:
+        return previous
     with _with_account(data["account"]):
         metrics = insta.insights(data["media_id"])
     now = datetime.now(timezone.utc)

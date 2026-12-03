@@ -31,6 +31,34 @@
         "comments": 2,
         "total_interactions": 8
       }
+    },
+    {
+      "label": "3-й день",
+      "day": 3,
+      "time": "2026-11-20T19:44:37+00:00",
+      "metrics": {
+        "views": 234,
+        "reach": 86,
+        "saved": 1,
+        "shares": 0,
+        "likes": 5,
+        "comments": 2,
+        "total_interactions": 8
+      }
+    },
+    {
+      "label": "7-й день",
+      "day": 7,
+      "time": "2026-11-27T15:11:24+00:00",
+      "metrics": {
+        "views": 275,
+        "reach": 97,
+        "saved": 1,
+        "shares": 0,
+        "likes": 5,
+        "comments": 2,
+        "total_interactions": 8
+      }
     }
   ]
 }

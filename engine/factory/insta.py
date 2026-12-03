@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+from contextvars import ContextVar
 from pathlib import Path
 import urllib.error
 import urllib.parse
@@ -31,10 +32,15 @@ class InstaError(RuntimeError):
     pass
 
 
+ACCOUNT_OVERRIDE: ContextVar[str | None] = ContextVar("instagram_account", default=None)
+
+
 def _env(name: str) -> str | None:
     """Значение из окружения или из .env в корне дома (ключ на экран не выводится).
     INSTAGRAM_ACCOUNT=<ник> берёт ключ второго аккаунта: INSTAGRAM_TOKEN__<ник>, INSTAGRAM_USER_ID__<ник>."""
-    acc = os.environ.get("INSTAGRAM_ACCOUNT")
+    acc = ACCOUNT_OVERRIDE.get()
+    if acc is None:
+        acc = os.environ.get("INSTAGRAM_ACCOUNT")
     if acc and name in ("INSTAGRAM_TOKEN", "INSTAGRAM_USER_ID"):
         name = f"{name}__{acc}"
     if os.environ.get(name):

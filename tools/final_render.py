@@ -102,7 +102,8 @@ def main() -> None:
         sys.exit(f"рендер упал, код {r.returncode}")
     import time as _audio_time
     candidate = out.with_name(out.stem + ".audio-pending-" + str(_audio_time.time_ns()) + out.suffix)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-n", "-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy",
+    r = subprocess.run(["ffmpeg", "-v", "error", "-n", "-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",  # 26.11: loudnorm уводит звук в 96/192 кГц → дрейф голоса от губ/субтитров
+                    "-c:v", "copy",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(candidate)])
     if r.returncode:
         sys.exit("ffmpeg (громкость) упал")

@@ -9,8 +9,8 @@
 
 ## Файлы
 
-- [Паспорт](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/PASSPORT.md) и [каркас с цитатами](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/story-frame.md).
-- [Сборка](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/src/build.py), [HTML](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/html/), [структура](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/structure.json) и [текущий отчёт по фото](../../projects/dadaria-reels/carousels/16-ii-k-svoim-navykam/qa/photos.json).
+- [Паспорт](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/PASSPORT.md) и [каркас с цитатами](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/story-frame.md).
+- [Сборка](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/src/build.py), [HTML](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/html/), [структура](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/structure.json) и [текущий отчёт по фото](../../archive/карусели-отклонены-24-11/16-ii-k-svoim-navykam/qa/photos.json).
 
 ## Открыто для Claude
 

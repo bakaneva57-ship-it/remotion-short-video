@@ -15,6 +15,7 @@ import fcntl
 import hashlib
 import json
 import secrets
+import threading
 from collections.abc import Iterable, Iterator
 from datetime import datetime
 from typing import Any
@@ -68,13 +69,24 @@ def check(ev: dict[str, Any]) -> None:
 
 
 def iter_events() -> Iterator[tuple[dict[str, Any], str, int]]:
-    """Все события в порядке записи: (событие, файл, номер строки)."""
+    """Снимок журнала: читатель не застаёт незавершённое добавление строки."""
     if not EVENTS_DIR.exists():
         return
-    for f in sorted(EVENTS_DIR.glob("*.jsonl")):
-        for n, line in enumerate(f.read_text().splitlines(), 1):
+    with (EVENTS_DIR / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH)
+        documents = _documents()
+    yield from _parse_documents(documents)
+
+
+def _documents() -> list[tuple[str, str]]:
+    return [(f.name, f.read_text(encoding="utf-8")) for f in sorted(EVENTS_DIR.glob("*.jsonl"))]
+
+
+def _parse_documents(documents: list[tuple[str, str]]) -> Iterator[tuple[dict[str, Any], str, int]]:
+    for name, text in documents:
+        for n, line in enumerate(text.splitlines(), 1):
             if line.strip():
-                yield json.loads(line), f.name, n
+                yield json.loads(line), name, n
 
 
 def import_fingerprint(ev: dict[str, Any]) -> str | None:
@@ -121,13 +133,15 @@ class _Journal:
             return ()
         return tuple((f.name, f.stat().st_size, f.stat().st_mtime_ns) for f in sorted(EVENTS_DIR.glob("*.jsonl")))
 
-    def fresh(self) -> _Journal:
+    def fresh(self, *, locked: bool = False) -> _Journal:
         sig = self.signature()
         if sig != self.sig:
-            self.__init__()
-            for ev, _, _ in iter_events():
-                self.add(ev)
-            self.sig = sig
+            new = _Journal()
+            records = _parse_documents(_documents()) if locked else iter_events()
+            for ev, _, _ in records:
+                new.add(ev)
+            new.sig = sig
+            self.__dict__.update(new.__dict__)
         return self
 
     def add(self, ev: dict[str, Any]) -> None:
@@ -147,22 +161,34 @@ class _Journal:
 
 
 _J = _Journal()
+_STATE_LOCK = threading.RLock()
 
 
 def journal() -> _Journal:
-    return _J.fresh()
+    with _STATE_LOCK:
+        return _J.fresh()
 
 
 _LIVE: dict[str, Any] = {}
 
 
+def _live_snapshot() -> dict[str, Any]:
+    with _STATE_LOCK:
+        j = journal()
+        if _LIVE.get("sig") != j.sig:
+            events = [ev for ev, _, _ in iter_events() if ev["id"] not in j.superseded]
+            by_type: dict[str, list[dict[str, Any]]] = {}
+            by_subject: dict[str, list[dict[str, Any]]] = {}
+            for ev in events:
+                by_type.setdefault(ev["type"], []).append(ev)
+                by_subject.setdefault(ev["subject"], []).append(ev)
+            _LIVE.update(sig=j.sig, evs=events, by_type=by_type, by_subject=by_subject)
+        return _LIVE.copy()
+
+
 def iter_live() -> Iterator[dict[str, Any]]:
     """События, которые никто не исправил (их и показывают поиск, векторы, таблицы сущностей)."""
-    j = journal()
-    if _LIVE.get("sig") != j.sig:  # читать журнал с диска заново только когда он изменился (find звали 340 раз за запрос: 20 с, 10.11)
-        _LIVE["evs"] = [ev for ev, _, _ in iter_events() if ev["id"] not in j.superseded]
-        _LIVE["sig"] = j.sig
-    yield from _LIVE["evs"]
+    yield from _live_snapshot()["evs"]
 
 
 def media_subject(data: dict[str, Any]) -> str | None:
@@ -213,9 +239,9 @@ def append_many(evs: Iterable[dict[str, Any]], *, skip_duplicates: bool = False)
     skipped: list[str] = []
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
     # блокировка: обработчик очереди и команда не должны писать одновременно (иначе одинаковые номера и пропущенные повторы)
-    with (EVENTS_DIR / ".lock").open("w") as lock, (EVENTS_DIR / f"{datetime.now():%Y-%m}.jsonl").open("a", encoding="utf-8") as fh:
+    with _STATE_LOCK, (EVENTS_DIR / ".lock").open("a") as lock, (EVENTS_DIR / f"{datetime.now():%Y-%m}.jsonl").open("a", encoding="utf-8") as fh:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        j = journal()  # перечитать под блокировкой, если файлы менял другой процесс
+        j = _J.fresh(locked=True)
         for ev in evs:
             try:
                 _admit(ev, j)
@@ -264,5 +290,10 @@ def emit(type_: str, subject: str, data: dict[str, Any], **kw: Any) -> dict[str,
 def find(types: str | tuple[str, ...], subject: str | None = None) -> list[dict[str, Any]]:
     """Живые события нужного типа (и сущности), в порядке записи."""
     types = (types,) if isinstance(types, str) else types
-    return [ev for ev in iter_live() if ev["type"] in types and (subject is None or ev["subject"] == subject)]
+    snapshot = _live_snapshot()
+    if subject is not None:
+        return [ev for ev in snapshot["by_subject"].get(subject, ()) if ev["type"] in types]
+    if len(types) == 1:
+        return list(snapshot["by_type"].get(types[0], ()))
+    return [ev for ev in snapshot["evs"] if ev["type"] in types]
 

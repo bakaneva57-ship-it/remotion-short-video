@@ -10,8 +10,8 @@
 
 ## Файлы
 
-- [Паспорт](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/PASSPORT.md), [каркас с цитатами](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/story-frame.md), [расшифровка № 2](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/transcript-02.md).
-- [Сборка](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/src/build.py), [HTML](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/html/), [структура](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/structure.json), [отчёт проверки фото](../../projects/dadaria-reels/carousels/18-sama-ili-uchitsya/qa/photos.json).
+- [Паспорт](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/PASSPORT.md), [каркас с цитатами](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/story-frame.md), [расшифровка № 2](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/transcript-02.md).
+- [Сборка](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/src/build.py), [HTML](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/html/), [структура](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/structure.json), [отчёт проверки фото](../../archive/карусели-отклонены-24-11/18-sama-ili-uchitsya/qa/photos.json).
 
 ## Открыто для Claude
 

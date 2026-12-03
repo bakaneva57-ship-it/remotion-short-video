@@ -1,0 +1,1591 @@
+{
+  "format": "youtube",
+  "duration": 60,
+  "fps": 30,
+  "composition": "Closeness60",
+  "source_audio": "projects/closeness/media/2026-11-15-voice/author-take-01.m4a",
+  "source_in": 1.15,
+  "source_out": 61.15,
+  "voice": "closeness60/author-voice.wav",
+  "voice_processing": "Только loudnorm -16 LUFS, true peak -1.5 dB. Без ускорения и внутренних сокращений.",
+  "inserts": [
+    {
+      "from": 0.0,
+      "to": 4.466666666666667,
+      "kind": "full",
+      "label": "Вопрос · два героя",
+      "title": "Вопрос · два героя"
+    },
+    {
+      "from": 4.466666666666667,
+      "to": 9.266666666666667,
+      "kind": "full",
+      "label": "Первый · сначала заработаю",
+      "title": "Первый · сначала заработаю"
+    },
+    {
+      "from": 9.266666666666667,
+      "to": 11.966666666666667,
+      "kind": "full",
+      "label": "Успех · деловая встреча",
+      "title": "Успех · деловая встреча"
+    },
+    {
+      "from": 11.966666666666667,
+      "to": 14.833333333333334,
+      "kind": "full",
+      "label": "Деньги и работа · деталь",
+      "title": "Деньги и работа · деталь"
+    },
+    {
+      "from": 14.833333333333334,
+      "to": 17.233333333333334,
+      "kind": "full",
+      "label": "Второй · знакомство",
+      "title": "Второй · знакомство"
+    },
+    {
+      "from": 17.233333333333334,
+      "to": 19.433333333333334,
+      "kind": "full",
+      "label": "Хочу быть сейчас · встреча",
+      "title": "Хочу быть сейчас · встреча"
+    },
+    {
+      "from": 19.433333333333334,
+      "to": 21.366666666666667,
+      "kind": "full",
+      "label": "Не из-за денег · руки",
+      "title": "Не из-за денег · руки"
+    },
+    {
+      "from": 21.366666666666667,
+      "to": 24.766666666666666,
+      "kind": "full",
+      "label": "Выбор · запомни ответ",
+      "title": "Выбор · запомни ответ"
+    },
+    {
+      "from": 24.766666666666666,
+      "to": 28.533333333333335,
+      "kind": "full",
+      "label": "Ещё один собеседник · человек перед экраном",
+      "title": "Ещё один собеседник · человек перед экраном"
+    },
+    {
+      "from": 28.533333333333335,
+      "to": 32.733333333333334,
+      "kind": "full",
+      "label": "Всегда найдутся слова · ответ",
+      "title": "Всегда найдутся слова · ответ"
+    },
+    {
+      "from": 32.733333333333334,
+      "to": 35.833333333333336,
+      "kind": "full",
+      "label": "Менее одинокой · контакт с экраном",
+      "title": "Менее одинокой · контакт с экраном"
+    },
+    {
+      "from": 35.833333333333336,
+      "to": 39.4,
+      "kind": "full",
+      "label": "Это нейросеть · переписка",
+      "title": "Это нейросеть · переписка"
+    },
+    {
+      "from": 39.4,
+      "to": 43.5,
+      "kind": "full",
+      "label": "Между нами · два человека",
+      "title": "Между нами · два человека"
+    },
+    {
+      "from": 43.5,
+      "to": 45.666666666666664,
+      "kind": "full",
+      "label": "А теперь деталь · первый герой",
+      "title": "А теперь деталь · первый герой"
+    },
+    {
+      "from": 45.666666666666664,
+      "to": 49.46666666666667,
+      "kind": "full",
+      "label": "Не готов · честный ответ",
+      "title": "Не готов · честный ответ"
+    },
+    {
+      "from": 49.46666666666667,
+      "to": 52.36666666666667,
+      "kind": "full",
+      "label": "Максимум интрижка · встреча",
+      "title": "Максимум интрижка · встреча"
+    },
+    {
+      "from": 52.36666666666667,
+      "to": 56.1,
+      "kind": "full",
+      "label": "Может быть больно · портрет",
+      "title": "Может быть больно · портрет"
+    },
+    {
+      "from": 56.1,
+      "to": 60.0,
+      "kind": "full",
+      "label": "Не обещал отношений · разворот выбора",
+      "title": "Не обещал отношений · разворот выбора"
+    }
+  ],
+  "phrases": [
+    {
+      "from": 0.164,
+      "to": 0.804,
+      "accent": false,
+      "words": [
+        {
+          "text": "Посмотри"
+        }
+      ]
+    },
+    {
+      "from": 0.804,
+      "to": 1.004,
+      "accent": false,
+      "words": [
+        {
+          "text": "на"
+        }
+      ]
+    },
+    {
+      "from": 1.004,
+      "to": 1.284,
+      "accent": false,
+      "words": [
+        {
+          "text": "этих"
+        }
+      ]
+    },
+    {
+      "from": 1.284,
+      "to": 2.02,
+      "accent": false,
+      "words": [
+        {
+          "text": "двоих."
+        }
+      ]
+    },
+    {
+      "from": 2.02,
+      "to": 2.3,
+      "accent": false,
+      "words": [
+        {
+          "text": "Кто"
+        }
+      ]
+    },
+    {
+      "from": 2.3,
+      "to": 2.54,
+      "accent": false,
+      "words": [
+        {
+          "text": "из"
+        }
+      ]
+    },
+    {
+      "from": 2.54,
+      "to": 2.82,
+      "accent": false,
+      "words": [
+        {
+          "text": "них"
+        }
+      ]
+    },
+    {
+      "from": 2.82,
+      "to": 3.18,
+      "accent": false,
+      "words": [
+        {
+          "text": "готов"
+        }
+      ]
+    },
+    {
+      "from": 3.18,
+      "to": 3.3,
+      "accent": false,
+      "words": [
+        {
+          "text": "к"
+        }
+      ]
+    },
+    {
+      "from": 3.3,
+      "to": 4.452,
+      "accent": false,
+      "words": [
+        {
+          "text": "отношениям?"
+        }
+      ]
+    },
+    {
+      "from": 4.452,
+      "to": 4.972,
+      "accent": false,
+      "words": [
+        {
+          "text": "Первый"
+        }
+      ]
+    },
+    {
+      "from": 4.972,
+      "to": 5.532,
+      "accent": false,
+      "words": [
+        {
+          "text": "говорит:"
+        }
+      ]
+    },
+    {
+      "from": 5.532,
+      "to": 6.132,
+      "accent": false,
+      "words": [
+        {
+          "text": "«Сначала"
+        }
+      ]
+    },
+    {
+      "from": 6.132,
+      "to": 6.292,
+      "accent": false,
+      "words": [
+        {
+          "text": "я"
+        }
+      ]
+    },
+    {
+      "from": 6.292,
+      "to": 7.172,
+      "accent": false,
+      "words": [
+        {
+          "text": "заработаю,"
+        }
+      ]
+    },
+    {
+      "from": 7.172,
+      "to": 7.532,
+      "accent": false,
+      "words": [
+        {
+          "text": "стану"
+        }
+      ]
+    },
+    {
+      "from": 7.532,
+      "to": 8.612,
+      "accent": false,
+      "words": [
+        {
+          "text": "успешным»."
+        }
+      ]
+    },
+    {
+      "from": 8.612,
+      "to": 8.972,
+      "accent": false,
+      "words": [
+        {
+          "text": "Вот"
+        }
+      ]
+    },
+    {
+      "from": 8.972,
+      "to": 9.452,
+      "accent": false,
+      "words": [
+        {
+          "text": "когда"
+        }
+      ]
+    },
+    {
+      "from": 9.452,
+      "to": 9.572,
+      "accent": false,
+      "words": [
+        {
+          "text": "у"
+        }
+      ]
+    },
+    {
+      "from": 9.572,
+      "to": 9.852,
+      "accent": false,
+      "words": [
+        {
+          "text": "меня"
+        }
+      ]
+    },
+    {
+      "from": 9.852,
+      "to": 10.172,
+      "accent": false,
+      "words": [
+        {
+          "text": "будет"
+        }
+      ]
+    },
+    {
+      "from": 10.172,
+      "to": 10.572,
+      "accent": false,
+      "words": [
+        {
+          "text": "много"
+        }
+      ]
+    },
+    {
+      "from": 10.572,
+      "to": 11.172,
+      "accent": false,
+      "words": [
+        {
+          "text": "денег,"
+        }
+      ]
+    },
+    {
+      "from": 11.172,
+      "to": 11.572,
+      "accent": false,
+      "words": [
+        {
+          "text": "тогда"
+        }
+      ]
+    },
+    {
+      "from": 11.572,
+      "to": 11.652,
+      "accent": false,
+      "words": [
+        {
+          "text": "я"
+        }
+      ]
+    },
+    {
+      "from": 11.652,
+      "to": 12.012,
+      "accent": false,
+      "words": [
+        {
+          "text": "смогу"
+        }
+      ]
+    },
+    {
+      "from": 12.012,
+      "to": 12.412,
+      "accent": false,
+      "words": [
+        {
+          "text": "тратить"
+        }
+      ]
+    },
+    {
+      "from": 12.412,
+      "to": 12.572,
+      "accent": false,
+      "words": [
+        {
+          "text": "на"
+        }
+      ]
+    },
+    {
+      "from": 12.572,
+      "to": 13.252,
+      "accent": false,
+      "words": [
+        {
+          "text": "девушку,"
+        }
+      ]
+    },
+    {
+      "from": 13.252,
+      "to": 13.692,
+      "accent": false,
+      "words": [
+        {
+          "text": "тогда"
+        }
+      ]
+    },
+    {
+      "from": 13.692,
+      "to": 13.892,
+      "accent": false,
+      "words": [
+        {
+          "text": "и"
+        }
+      ]
+    },
+    {
+      "from": 13.892,
+      "to": 14.82,
+      "accent": false,
+      "words": [
+        {
+          "text": "семья»."
+        }
+      ]
+    },
+    {
+      "from": 14.82,
+      "to": 15.26,
+      "accent": false,
+      "words": [
+        {
+          "text": "Второй"
+        }
+      ]
+    },
+    {
+      "from": 15.26,
+      "to": 15.916,
+      "accent": false,
+      "words": [
+        {
+          "text": "говорит."
+        }
+      ]
+    },
+    {
+      "from": 15.916,
+      "to": 16.156,
+      "accent": false,
+      "words": [
+        {
+          "text": "Я"
+        }
+      ]
+    },
+    {
+      "from": 16.156,
+      "to": 16.396,
+      "accent": false,
+      "words": [
+        {
+          "text": "хочу"
+        }
+      ]
+    },
+    {
+      "from": 16.396,
+      "to": 16.556,
+      "accent": false,
+      "words": [
+        {
+          "text": "быть"
+        }
+      ]
+    },
+    {
+      "from": 16.556,
+      "to": 16.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "с"
+        }
+      ]
+    },
+    {
+      "from": 16.676,
+      "to": 16.956,
+      "accent": false,
+      "words": [
+        {
+          "text": "тобой"
+        }
+      ]
+    },
+    {
+      "from": 16.956,
+      "to": 17.596,
+      "accent": false,
+      "words": [
+        {
+          "text": "сейчас."
+        }
+      ]
+    },
+    {
+      "from": 17.596,
+      "to": 17.836,
+      "accent": false,
+      "words": [
+        {
+          "text": "Мне"
+        }
+      ]
+    },
+    {
+      "from": 17.836,
+      "to": 17.956,
+      "accent": false,
+      "words": [
+        {
+          "text": "не"
+        }
+      ]
+    },
+    {
+      "from": 17.956,
+      "to": 18.276,
+      "accent": false,
+      "words": [
+        {
+          "text": "нужно"
+        }
+      ]
+    },
+    {
+      "from": 18.276,
+      "to": 18.596,
+      "accent": false,
+      "words": [
+        {
+          "text": "ждать"
+        }
+      ]
+    },
+    {
+      "from": 18.596,
+      "to": 19.236,
+      "accent": false,
+      "words": [
+        {
+          "text": "успеха,"
+        }
+      ]
+    },
+    {
+      "from": 19.236,
+      "to": 19.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "ведь"
+        }
+      ]
+    },
+    {
+      "from": 19.676,
+      "to": 19.836,
+      "accent": false,
+      "words": [
+        {
+          "text": "ты"
+        }
+      ]
+    },
+    {
+      "from": 19.836,
+      "to": 19.996,
+      "accent": false,
+      "words": [
+        {
+          "text": "со"
+        }
+      ]
+    },
+    {
+      "from": 19.996,
+      "to": 20.196,
+      "accent": false,
+      "words": [
+        {
+          "text": "мной"
+        }
+      ]
+    },
+    {
+      "from": 20.196,
+      "to": 20.276,
+      "accent": false,
+      "words": [
+        {
+          "text": "не"
+        }
+      ]
+    },
+    {
+      "from": 20.276,
+      "to": 20.636,
+      "accent": false,
+      "words": [
+        {
+          "text": "из-за"
+        }
+      ]
+    },
+    {
+      "from": 20.636,
+      "to": 21.54,
+      "accent": false,
+      "words": [
+        {
+          "text": "денег."
+        }
+      ]
+    },
+    {
+      "from": 21.54,
+      "to": 21.9,
+      "accent": false,
+      "words": [
+        {
+          "text": "Кого"
+        }
+      ]
+    },
+    {
+      "from": 21.9,
+      "to": 22.1,
+      "accent": false,
+      "words": [
+        {
+          "text": "бы"
+        }
+      ]
+    },
+    {
+      "from": 22.1,
+      "to": 22.22,
+      "accent": false,
+      "words": [
+        {
+          "text": "ты"
+        }
+      ]
+    },
+    {
+      "from": 22.22,
+      "to": 23.044,
+      "accent": false,
+      "words": [
+        {
+          "text": "выбрала?"
+        }
+      ]
+    },
+    {
+      "from": 23.044,
+      "to": 23.484,
+      "accent": false,
+      "words": [
+        {
+          "text": "Пока"
+        }
+      ]
+    },
+    {
+      "from": 23.484,
+      "to": 23.964,
+      "accent": false,
+      "words": [
+        {
+          "text": "запомни"
+        }
+      ]
+    },
+    {
+      "from": 23.964,
+      "to": 24.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "ответ."
+        }
+      ]
+    },
+    {
+      "from": 24.676,
+      "to": 24.836,
+      "accent": false,
+      "words": [
+        {
+          "text": "К"
+        }
+      ]
+    },
+    {
+      "from": 24.836,
+      "to": 25.276,
+      "accent": false,
+      "words": [
+        {
+          "text": "концу"
+        }
+      ]
+    },
+    {
+      "from": 25.276,
+      "to": 25.556,
+      "accent": false,
+      "words": [
+        {
+          "text": "рядом"
+        }
+      ]
+    },
+    {
+      "from": 25.556,
+      "to": 25.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "с"
+        }
+      ]
+    },
+    {
+      "from": 25.676,
+      "to": 25.916,
+      "accent": false,
+      "words": [
+        {
+          "text": "ними"
+        }
+      ]
+    },
+    {
+      "from": 25.916,
+      "to": 26.516,
+      "accent": false,
+      "words": [
+        {
+          "text": "появляется"
+        }
+      ]
+    },
+    {
+      "from": 26.516,
+      "to": 26.796,
+      "accent": false,
+      "words": [
+        {
+          "text": "ещё"
+        }
+      ]
+    },
+    {
+      "from": 26.796,
+      "to": 27.116,
+      "accent": false,
+      "words": [
+        {
+          "text": "один"
+        }
+      ]
+    },
+    {
+      "from": 27.116,
+      "to": 28.116,
+      "accent": false,
+      "words": [
+        {
+          "text": "собеседник."
+        }
+      ]
+    },
+    {
+      "from": 28.116,
+      "to": 28.236,
+      "accent": false,
+      "words": [
+        {
+          "text": "У"
+        }
+      ]
+    },
+    {
+      "from": 28.236,
+      "to": 28.556,
+      "accent": false,
+      "words": [
+        {
+          "text": "него"
+        }
+      ]
+    },
+    {
+      "from": 28.556,
+      "to": 29.156,
+      "accent": false,
+      "words": [
+        {
+          "text": "всегда"
+        }
+      ]
+    },
+    {
+      "from": 29.156,
+      "to": 29.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "найдутся"
+        }
+      ]
+    },
+    {
+      "from": 29.676,
+      "to": 30.036,
+      "accent": false,
+      "words": [
+        {
+          "text": "слова"
+        }
+      ]
+    },
+    {
+      "from": 30.036,
+      "to": 30.316,
+      "accent": false,
+      "words": [
+        {
+          "text": "для"
+        }
+      ]
+    },
+    {
+      "from": 30.316,
+      "to": 30.676,
+      "accent": false,
+      "words": [
+        {
+          "text": "тебя."
+        }
+      ]
+    },
+    {
+      "from": 30.676,
+      "to": 31.036,
+      "accent": false,
+      "words": [
+        {
+          "text": "И,"
+        }
+      ]
+    },
+    {
+      "from": 31.036,
+      "to": 31.636,
+      "accent": false,
+      "words": [
+        {
+          "text": "возможно,"
+        }
+      ]
+    },
+    {
+      "from": 31.636,
+      "to": 31.916,
+      "accent": false,
+      "words": [
+        {
+          "text": "после"
+        }
+      ]
+    },
+    {
+      "from": 31.916,
+      "to": 32.436,
+      "accent": false,
+      "words": [
+        {
+          "text": "разговора"
+        }
+      ]
+    },
+    {
+      "from": 32.436,
+      "to": 32.556,
+      "accent": false,
+      "words": [
+        {
+          "text": "с"
+        }
+      ]
+    },
+    {
+      "from": 32.556,
+      "to": 32.836,
+      "accent": false,
+      "words": [
+        {
+          "text": "ним"
+        }
+      ]
+    },
+    {
+      "from": 32.836,
+      "to": 32.996,
+      "accent": false,
+      "words": [
+        {
+          "text": "ты"
+        }
+      ]
+    },
+    {
+      "from": 32.996,
+      "to": 33.636,
+      "accent": false,
+      "words": [
+        {
+          "text": "почувствуешь"
+        }
+      ]
+    },
+    {
+      "from": 33.636,
+      "to": 34.076,
+      "accent": false,
+      "words": [
+        {
+          "text": "себя"
+        }
+      ]
+    },
+    {
+      "from": 34.076,
+      "to": 34.396,
+      "accent": false,
+      "words": [
+        {
+          "text": "чуть"
+        }
+      ]
+    },
+    {
+      "from": 34.396,
+      "to": 34.716,
+      "accent": false,
+      "words": [
+        {
+          "text": "менее"
+        }
+      ]
+    },
+    {
+      "from": 34.716,
+      "to": 35.748,
+      "accent": false,
+      "words": [
+        {
+          "text": "одинокой."
+        }
+      ]
+    },
+    {
+      "from": 35.748,
+      "to": 36.068,
+      "accent": false,
+      "words": [
+        {
+          "text": "И"
+        }
+      ]
+    },
+    {
+      "from": 36.068,
+      "to": 36.348,
+      "accent": false,
+      "words": [
+        {
+          "text": "да,"
+        }
+      ]
+    },
+    {
+      "from": 36.348,
+      "to": 36.508,
+      "accent": false,
+      "words": [
+        {
+          "text": "ты"
+        }
+      ]
+    },
+    {
+      "from": 36.508,
+      "to": 36.708,
+      "accent": false,
+      "words": [
+        {
+          "text": "уже,"
+        }
+      ]
+    },
+    {
+      "from": 36.708,
+      "to": 37.068,
+      "accent": false,
+      "words": [
+        {
+          "text": "наверное,"
+        }
+      ]
+    },
+    {
+      "from": 37.068,
+      "to": 37.868,
+      "accent": false,
+      "words": [
+        {
+          "text": "догадалась,"
+        }
+      ]
+    },
+    {
+      "from": 37.868,
+      "to": 38.108,
+      "accent": false,
+      "words": [
+        {
+          "text": "это"
+        }
+      ]
+    },
+    {
+      "from": 38.108,
+      "to": 39.508,
+      "accent": false,
+      "words": [
+        {
+          "text": "нейросетока."
+        }
+      ]
+    },
+    {
+      "from": 39.508,
+      "to": 39.788,
+      "accent": false,
+      "words": [
+        {
+          "text": "Но"
+        }
+      ]
+    },
+    {
+      "from": 39.788,
+      "to": 39.988,
+      "accent": false,
+      "words": [
+        {
+          "text": "что"
+        }
+      ]
+    },
+    {
+      "from": 39.988,
+      "to": 40.628,
+      "accent": false,
+      "words": [
+        {
+          "text": "тогда"
+        }
+      ]
+    },
+    {
+      "from": 40.628,
+      "to": 41.268,
+      "accent": false,
+      "words": [
+        {
+          "text": "останется"
+        }
+      ]
+    },
+    {
+      "from": 41.268,
+      "to": 41.668,
+      "accent": false,
+      "words": [
+        {
+          "text": "между"
+        }
+      ]
+    },
+    {
+      "from": 41.668,
+      "to": 42.46,
+      "accent": false,
+      "words": [
+        {
+          "text": "нами?"
+        }
+      ]
+    },
+    {
+      "from": 42.46,
+      "to": 42.91,
+      "accent": false,
+      "words": [
+        {
+          "text": "юдьми"
+        }
+      ]
+    },
+    {
+      "from": 43.428,
+      "to": 43.748,
+      "accent": false,
+      "words": [
+        {
+          "text": "а"
+        }
+      ]
+    },
+    {
+      "from": 43.748,
+      "to": 44.484,
+      "accent": false,
+      "words": [
+        {
+          "text": "теперь"
+        }
+      ]
+    },
+    {
+      "from": 44.484,
+      "to": 45.764,
+      "accent": false,
+      "words": [
+        {
+          "text": "деталечка."
+        }
+      ]
+    },
+    {
+      "from": 45.764,
+      "to": 46.204,
+      "accent": false,
+      "words": [
+        {
+          "text": "Первый"
+        }
+      ]
+    },
+    {
+      "from": 46.204,
+      "to": 46.484,
+      "accent": false,
+      "words": [
+        {
+          "text": "честно"
+        }
+      ]
+    },
+    {
+      "from": 46.484,
+      "to": 46.844,
+      "accent": false,
+      "words": [
+        {
+          "text": "сказал"
+        }
+      ]
+    },
+    {
+      "from": 46.844,
+      "to": 47.284,
+      "accent": false,
+      "words": [
+        {
+          "text": "тебе:"
+        }
+      ]
+    },
+    {
+      "from": 47.284,
+      "to": 47.524,
+      "accent": false,
+      "words": [
+        {
+          "text": "«Я"
+        }
+      ]
+    },
+    {
+      "from": 47.524,
+      "to": 47.644,
+      "accent": false,
+      "words": [
+        {
+          "text": "не"
+        }
+      ]
+    },
+    {
+      "from": 47.644,
+      "to": 48.164,
+      "accent": false,
+      "words": [
+        {
+          "text": "готов."
+        }
+      ]
+    },
+    {
+      "from": 48.164,
+      "to": 48.364,
+      "accent": false,
+      "words": [
+        {
+          "text": "Не"
+        }
+      ]
+    },
+    {
+      "from": 48.364,
+      "to": 48.684,
+      "accent": false,
+      "words": [
+        {
+          "text": "жди"
+        }
+      ]
+    },
+    {
+      "from": 48.684,
+      "to": 49.044,
+      "accent": false,
+      "words": [
+        {
+          "text": "меня."
+        }
+      ]
+    },
+    {
+      "from": 49.044,
+      "to": 49.644,
+      "accent": false,
+      "words": [
+        {
+          "text": "Максимум,"
+        }
+      ]
+    },
+    {
+      "from": 49.644,
+      "to": 49.764,
+      "accent": false,
+      "words": [
+        {
+          "text": "что"
+        }
+      ]
+    },
+    {
+      "from": 49.764,
+      "to": 50.084,
+      "accent": false,
+      "words": [
+        {
+          "text": "сейчас"
+        }
+      ]
+    },
+    {
+      "from": 50.084,
+      "to": 50.524,
+      "accent": false,
+      "words": [
+        {
+          "text": "возможно"
+        }
+      ]
+    },
+    {
+      "from": 50.524,
+      "to": 50.844,
+      "accent": false,
+      "words": [
+        {
+          "text": "между"
+        }
+      ]
+    },
+    {
+      "from": 50.844,
+      "to": 51.164,
+      "accent": false,
+      "words": [
+        {
+          "text": "нами"
+        }
+      ]
+    },
+    {
+      "from": 51.164,
+      "to": 51.284,
+      "accent": false,
+      "words": [
+        {
+          "text": "—"
+        }
+      ]
+    },
+    {
+      "from": 51.284,
+      "to": 51.484,
+      "accent": false,
+      "words": [
+        {
+          "text": "это"
+        }
+      ]
+    },
+    {
+      "from": 51.484,
+      "to": 52.404,
+      "accent": false,
+      "words": [
+        {
+          "text": "интрижка."
+        }
+      ]
+    },
+    {
+      "from": 52.404,
+      "to": 52.644,
+      "accent": false,
+      "words": [
+        {
+          "text": "Нам"
+        }
+      ]
+    },
+    {
+      "from": 52.644,
+      "to": 52.924,
+      "accent": false,
+      "words": [
+        {
+          "text": "будет"
+        }
+      ]
+    },
+    {
+      "from": 52.924,
+      "to": 53.444,
+      "accent": false,
+      "words": [
+        {
+          "text": "кайфово,"
+        }
+      ]
+    },
+    {
+      "from": 53.444,
+      "to": 54.324,
+      "accent": false,
+      "words": [
+        {
+          "text": "прикольно."
+        }
+      ]
+    },
+    {
+      "from": 54.324,
+      "to": 54.604,
+      "accent": false,
+      "words": [
+        {
+          "text": "Может"
+        }
+      ]
+    },
+    {
+      "from": 54.604,
+      "to": 54.804,
+      "accent": false,
+      "words": [
+        {
+          "text": "быть,"
+        }
+      ]
+    },
+    {
+      "from": 54.804,
+      "to": 55.044,
+      "accent": false,
+      "words": [
+        {
+          "text": "тебе"
+        }
+      ]
+    },
+    {
+      "from": 55.044,
+      "to": 55.444,
+      "accent": false,
+      "words": [
+        {
+          "text": "больно"
+        }
+      ]
+    },
+    {
+      "from": 55.444,
+      "to": 55.604,
+      "accent": false,
+      "words": [
+        {
+          "text": "это"
+        }
+      ]
+    },
+    {
+      "from": 55.604,
+      "to": 56.124,
+      "accent": false,
+      "words": [
+        {
+          "text": "слышать,"
+        }
+      ]
+    },
+    {
+      "from": 56.124,
+      "to": 56.324,
+      "accent": false,
+      "words": [
+        {
+          "text": "но"
+        }
+      ]
+    },
+    {
+      "from": 56.324,
+      "to": 56.884,
+      "accent": false,
+      "words": [
+        {
+          "text": "серьёзных"
+        }
+      ]
+    },
+    {
+      "from": 56.884,
+      "to": 57.444,
+      "accent": false,
+      "words": [
+        {
+          "text": "отношений"
+        }
+      ]
+    },
+    {
+      "from": 57.444,
+      "to": 57.684,
+      "accent": false,
+      "words": [
+        {
+          "text": "он"
+        }
+      ]
+    },
+    {
+      "from": 57.684,
+      "to": 58.124,
+      "accent": false,
+      "words": [
+        {
+          "text": "тебе"
+        }
+      ]
+    },
+    {
+      "from": 58.124,
+      "to": 58.404,
+      "accent": false,
+      "words": [
+        {
+          "text": "не"
+        }
+      ]
+    },
+    {
+      "from": 58.404,
+      "to": 58.924,
+      "accent": false,
+      "words": [
+        {
+          "text": "обещал"
+        }
+      ]
+    },
+    {
+      "from": 58.924,
+      "to": 59.004,
+      "accent": false,
+      "words": [
+        {
+          "text": "с"
+        }
+      ]
+    },
+    {
+      "from": 59.004,
+      "to": 59.364,
+      "accent": false,
+      "words": [
+        {
+          "text": "самого"
+        }
+      ]
+    },
+    {
+      "from": 59.364,
+      "to": 60.0,
+      "accent": false,
+      "words": [
+        {
+          "text": "начала."
+        }
+      ]
+    }
+  ]
+}

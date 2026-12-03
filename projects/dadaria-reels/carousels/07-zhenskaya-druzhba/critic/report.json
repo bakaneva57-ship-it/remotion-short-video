@@ -1,7 +1,7 @@
 {
-  "revision": "dffd1031ff1f0286fe3cce861e9e94732e53df4795baf4a2202aa4fd10f9e928",
+  "revision": "aeed4631190db8c7574dc2eab4de057efac71c8a6fb9c43a7ffc0fc8a68e7d6f",
   "technical": {
-    "passed": true,
+    "passed": false,
     "checks": [
       {
         "id": "slides",
@@ -80,7 +80,7 @@
       },
       {
         "id": "layout-version",
-        "ok": true,
+        "ok": false,
         "detail": "DOM проверен для текущей версии"
       },
       {
@@ -286,6 +286,6 @@
   },
   "taste_score": 85.0,
   "editorial_blockers": [],
-  "allowed": true,
-  "verdict": "Можно смотреть"
+  "allowed": false,
+  "verdict": "На доработке"
 }
